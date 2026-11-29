@@ -5189,13 +5189,19 @@
           "id": "P118",
           "name": "识别轴对称图形与利用轴对称性质求角、求线段长",
           "type": "procedural_knowledge"
+        },
+        {
+          "id": "P133",
+          "name": "用尺规作一个角等于已知角（依据 SSS）与按条件作三角形",
+          "type": "procedural_knowledge"
         }
       ],
       "prerequisiteProcedureIds": [
         "P43",
         "P42",
         "P44",
-        "P118"
+        "P118",
+        "P133"
       ],
       "subsequentProcedureIds": [
         "P37",
@@ -5443,7 +5449,9 @@
         "P37",
         "P38",
         "P41",
-        "P44"
+        "P44",
+        "P133",
+        "P134"
       ],
       "relatedProcedureIds": [
         "P10",
@@ -5549,12 +5557,24 @@
           "id": "P129",
           "name": "运用三角形的高、中线与角平分线求面积、周长差与角度",
           "type": "procedural_knowledge"
+        },
+        {
+          "id": "P133",
+          "name": "用尺规作一个角等于已知角（依据 SSS）与按条件作三角形",
+          "type": "procedural_knowledge"
+        },
+        {
+          "id": "P134",
+          "name": "运用“斜边、直角边”（HL）判定直角三角形全等与求边角",
+          "type": "procedural_knowledge"
         }
       ],
       "prerequisiteProcedureIds": [
         "P42",
         "P43",
-        "P129"
+        "P129",
+        "P133",
+        "P134"
       ],
       "subsequentProcedureIds": [
         "P37",
@@ -12825,10 +12845,16 @@
           "id": "P114",
           "name": "运用切线的性质与判定定理求角、求长与证切线",
           "type": "procedural_knowledge"
+        },
+        {
+          "id": "P134",
+          "name": "运用“斜边、直角边”（HL）判定直角三角形全等与求边角",
+          "type": "procedural_knowledge"
         }
       ],
       "prerequisiteProcedureIds": [
-        "P114"
+        "P114",
+        "P134"
       ],
       "subsequentProcedureIds": [
         "P116"
@@ -14082,7 +14108,8 @@
       ],
       "subsequentProcedureIds": [
         "P38",
-        "P87"
+        "P87",
+        "P134"
       ],
       "relatedProcedureIds": [
         "P130",
@@ -14191,6 +14218,169 @@
         }
       ],
       "graphNodeId": "cnm_117",
+      "status": "published"
+    },
+    {
+      "id": "P133",
+      "name": "用尺规作一个角等于已知角（依据 SSS）与按条件作三角形",
+      "grade": "八年级",
+      "subject": "数学",
+      "chapterGroup": "第十四章 全等三角形",
+      "chapter": "14.2 三角形全等的判定（第4课时）",
+      "description": "掌握“作一个角等于已知角”的标准五步尺规作图流程（定圆心画等弧、量弦长截交弧、连射线），明确其几何理论依据为“边边边”（$SSS$）全等判定，并能由作图痕迹识别等角、平行线或计算倍角与和差角。",
+      "purpose": "打通尺规作图痕迹与全等判定（SSS）之间的逻辑桥梁，为尺规作角平分线（P44）和垂直平分线（P41）提供核心作图操作范式。",
+      "applicability": [
+        "识别“尺规作一个角等于已知角”的作图步骤排序、弧长半径含义及其理论依据（$SSS$）。",
+        "根据尺规作等角或过直线外一点作平行线的作图痕迹，识别相等的角并直接计算角度。"
+      ],
+      "conditions": [
+        "考查尺规作等角（或作平行线/按已知边角作三角形）的步骤辨析、依据判断或由痕迹求角",
+        "不含复杂无刻度直尺网格作图或多步开放探究综合证明题"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "action": "以已知角顶点为圆心画任意弧，再以新顶点为圆心画同半径弧",
+          "detail": "在已知角 $\\angle AOB$ 上以 $O$ 为圆心、任意长为半径画弧交两边于 $C,D$；在新射线 $O'A'$ 上以 $O'$ 为圆心、同样长 $OC$ 为半径画弧交 $O'A'$ 于 $C'$（保证两组半径边相等）。"
+        },
+        {
+          "step": 2,
+          "action": "量取弦长 $CD$ 作截弧交于 $D'$，构造三边对应相等（$SSS$）",
+          "detail": "以 $C'$ 为圆心、弦长 $CD$ 为半径画弧交前弧于 $D'$，连接 $O'D'$，由 $OC=O'C', OD=O'D', CD=C'D'$ 得 $\\triangle OCD\\cong\\triangle O'C'D'\\ (SSS)$。"
+        },
+        {
+          "step": 3,
+          "action": "由对应角相等导出等角、倍角或平行线求角度",
+          "detail": "由全等直接得 $\\angle A'O'B'=\\angle AOB$；若在已知角一侧继续作等角则构成 $2$ 倍角，若在截线同侧作同位角相等则直接导出两直线平行。"
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "P43",
+          "name": "选用 SAS、ASA、AAS、SSS 判定三角形全等并导出边角相等",
+          "type": "procedural_knowledge"
+        }
+      ],
+      "prerequisiteProcedureIds": [
+        "P43"
+      ],
+      "subsequentProcedureIds": [
+        "P44",
+        "P41"
+      ],
+      "relatedProcedureIds": [
+        "P43",
+        "P44",
+        "P41"
+      ],
+      "pitfalls": [
+        "混淆“作一个角等于已知角”与“作角平分线”的作图痕迹：前者第二步半径是原弧的**弦长** $CD$（以一个交点为圆心画弧），后者以两交点为圆心画**等半径**交弧。",
+        "误把作一个角等于已知角的判定依据写成 $SAS$（作图全程只用圆规量取三条线段相等，没有量角，故依据一定是 $SSS$）。"
+      ],
+      "exampleQuestionId": "ch14_2_l4_b_q1",
+      "exampleStepMapping": [
+        {
+          "step": 1,
+          "title": "对应步骤 1（识别两次等半径画弧得两组边相等）",
+          "detail": "由以 $B, F$ 为圆心同半径画弧得 $BM=FP, BN=FQ$。"
+        },
+        {
+          "step": 2,
+          "title": "对应步骤 2（识别量弦长画弧得第三组边相等）",
+          "detail": "以 $P$ 为圆心、$MN$ 长为半径画弧交于 $Q$，得 $MN=PQ$。"
+        },
+        {
+          "step": 3,
+          "title": "对应步骤 3（判定 $SSS$ 全等并得等角）",
+          "detail": "三边对应相等，故依据 $SSS$ 判定 $\\triangle BMN\\cong\\triangle FPQ$，选 C。"
+        }
+      ],
+      "graphNodeId": "cnm_127",
+      "status": "published"
+    },
+    {
+      "id": "P134",
+      "name": "运用“斜边、直角边”（HL）判定直角三角形全等与求边角",
+      "grade": "八年级",
+      "subject": "数学",
+      "chapterGroup": "第十四章 全等三角形",
+      "chapter": "14.2 三角形全等的判定（第5课时）",
+      "description": "先确认两个三角形均为直角三角形（$\\angle = 90^{\\circ}$），再核对“斜边对应相等（$H$）”与“一条直角边对应相等（$L$）”，运用 $HL$ 定理判定两个直角三角形全等，进而导出对应边、对应角相等求线段长或角度。",
+      "purpose": "补齐直角三角形专属全等判定方法 $HL$，厘清 $HL$ 与一般 $SAS/ASA/AAS/SSS$ 的选用边界，直接支撑角平分线判定（P44）与切线长定理（P115）。",
+      "applicability": [
+        "识别两个直角三角形满足斜边与一条直角边对应相等，补全 $HL$ 判定所需条件或辨析判定依据。",
+        "运用 $HL$ 判定直角三角形全等，并由全等三角形对应边相等、对应角相等求线段长或锐角度数。"
+      ],
+      "conditions": [
+        "两个三角形均为直角三角形（含明确垂直或 $90^{\\circ}$ 条件），且核心判定为斜边与直角边相等（$HL$）",
+        "不含多步复杂辅助线构造、动态旋转或多次全等嵌套证明综合题"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "action": "先写出“在 $Rt\\triangle\\dots$ 和 $Rt\\triangle\\dots$ 中”，确认两直角",
+          "detail": "由垂直条件或 $\\angle = 90^{\\circ}$ 明确两个三角形都是直角三角形（$HL$ 仅适用于直角三角形，且须先找准各自的斜边与直角边）。"
+        },
+        {
+          "step": 2,
+          "action": "配齐“斜边相等（$H$）”与“一条直角边相等（$L$）”，判定全等",
+          "detail": "常利用公共斜边（如 $AB=AB$）或已知斜边相等，再配一条直角边相等，规范写出 $\\begin{cases}\\text{斜边}=\\text{斜边}\\\\\\text{直角边}=\\text{直角边}\\end{cases} \\implies Rt\\triangle\\cong Rt\\triangle\\ (HL)$。"
+        },
+        {
+          "step": 3,
+          "action": "由全等对应边/角相等求解目标线段或角度",
+          "detail": "导出对应边相等或对应锐角相等，必要时结合直角三角形两锐角互余算出目标角度。"
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "P43",
+          "name": "选用 SAS、ASA、AAS、SSS 判定三角形全等并导出边角相等",
+          "type": "procedural_knowledge"
+        },
+        {
+          "id": "P131",
+          "name": "运用直角三角形两锐角互余及同角/等角余角相等求角与判定",
+          "type": "procedural_knowledge"
+        }
+      ],
+      "prerequisiteProcedureIds": [
+        "P43",
+        "P131"
+      ],
+      "subsequentProcedureIds": [
+        "P44",
+        "P115"
+      ],
+      "relatedProcedureIds": [
+        "P43",
+        "P131",
+        "P44",
+        "P115"
+      ],
+      "pitfalls": [
+        "把两直角边对应相等误写成 $HL$（两直角边相等夹着直角，依据应是 $SAS$ 而非 $HL$）。",
+        "未确认斜边对应斜边，把一个三角形的斜边和另一个三角形的直角边混配用 $HL$。"
+      ],
+      "exampleQuestionId": "ch14_2_l5_b_q4",
+      "exampleStepMapping": [
+        {
+          "step": 1,
+          "title": "对应步骤 1（确认两个直角三角形）",
+          "detail": "由 $AC\\perp BC, AD\\perp BD$ 得 $\\angle C=\\angle D=90^{\\circ}$，锁定 $Rt\\triangle ABC$ 与 $Rt\\triangle ABD$。"
+        },
+        {
+          "step": 2,
+          "title": "对应步骤 2（配齐公共斜边与已知直角边判 $HL$）",
+          "detail": "公共斜边 $AB=AB$，直角边 $AC=AD$，由 $HL$ 得 $Rt\\triangle ABC\\cong Rt\\triangle ABD$。"
+        },
+        {
+          "step": 3,
+          "title": "对应步骤 3（由对应边相等求 $BD$）",
+          "detail": "全等三角形对应边相等，故 $BD=BC=3$，选 A。"
+        }
+      ],
+      "graphNodeId": "cnm_125",
       "status": "published"
     }
   ];

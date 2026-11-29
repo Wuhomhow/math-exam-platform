@@ -36807,6 +36807,374 @@
           ]
         }
       }
+    },
+    "P133": {
+      "procedureId": "P133",
+      "title": "用尺规作一个角等于已知角（依据 SSS）与按条件作三角形",
+      "exampleTitle": "用尺规作 $\\angle EFG=\\angle ABC$，说明判定 $\\triangle BMN\\cong\\triangle FPQ$ 的依据",
+      "exampleFormula": "$SSS$",
+      "totalDuration": 24,
+      "scratchpadIdleHint": "旁白草稿演算区（先画等半径两弧得两组边等，再量弦长截弧得第三组边等 → SSS）",
+      "practiceSectionTitle": "尺规作等角与作图痕迹跟做练习",
+      "practiceSectionSub": "完成以下两道练习，检验尺规作等角原理与痕迹求角",
+      "steps": [
+        {
+          "step": 1,
+          "name": "等半径画弧，保证两组半径边相等",
+          "tStart": 0,
+          "tEnd": 8,
+          "explanation": "分别以 $B, F$ 为圆心、相同半径画弧，得到 $BM=FP$ 且 $BN=FQ$。"
+        },
+        {
+          "step": 2,
+          "name": "以弦长 $MN$ 为半径截弧，保证第三组边相等",
+          "tStart": 8,
+          "tEnd": 16,
+          "explanation": "以 $P$ 为圆心、$MN$ 长为半径画弧交前弧于 $Q$，得到 $MN=PQ$。"
+        },
+        {
+          "step": 3,
+          "name": "由三边对应相等（$SSS$）导出两角相等",
+          "tStart": 16,
+          "tEnd": 24,
+          "explanation": "三边对应相等得 $\\triangle BMN\\cong\\triangle FPQ\\ (SSS)$，故 $\\angle EFG=\\angle ABC$。"
+        }
+      ],
+      "microBeats": [
+        {
+          "time": 1,
+          "step": 1,
+          "label": "1.1 同半径画弧 → BM = FP, BN = FQ"
+        },
+        {
+          "time": 9,
+          "step": 2,
+          "label": "2.1 量弦长截弧 → MN = PQ"
+        },
+        {
+          "time": 17.5,
+          "step": 3,
+          "label": "3.1 依据 SSS 判全等 → ∠EFG = ∠ABC"
+        }
+      ],
+      "boardRows": [
+        {
+          "rowId": "p133_row_0",
+          "stepBadge": "作图目标",
+          "appearAt": 0,
+          "tokens": [
+            {
+              "id": "p133_r0_1",
+              "math": "$\\text{尺规作 }\\angle EFG = \\angle ABC$",
+              "appearAt": 0,
+              "dur": 0.01
+            }
+          ]
+        },
+        {
+          "rowId": "p133_row_1",
+          "stepBadge": "第 1 步 · 等半径弧",
+          "appearAt": 2.2,
+          "tokens": [
+            {
+              "id": "p133_r1_1",
+              "math": "$BM = FP,\\quad BN = FQ$",
+              "appearAt": 2.4,
+              "dur": 0.45
+            }
+          ]
+        },
+        {
+          "rowId": "p133_row_2",
+          "stepBadge": "第 2 步 · 截弦长弧",
+          "appearAt": 9,
+          "tokens": [
+            {
+              "id": "p133_r2_1",
+              "math": "$MN = PQ \\implies \\triangle BMN\\cong\\triangle FPQ\\ (SSS)$",
+              "appearAt": 9.2,
+              "dur": 0.45
+            }
+          ]
+        },
+        {
+          "rowId": "p133_row_3",
+          "stepBadge": "最终结论",
+          "appearAt": 17.5,
+          "isConclusion": true,
+          "tokens": [
+            {
+              "id": "p133_r3_conc",
+              "math": "$\\angle EFG = \\angle ABC\\text{（依据 }SSS\\text{）}$",
+              "appearAt": 17.6,
+              "dur": 0.45
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "tStart": 0,
+          "tEnd": 8,
+          "text": "第一步用相同半径画弧，保证两组半径边 $BM=FP, BN=FQ$。",
+          "focusToken": "p133_r1_1"
+        },
+        {
+          "tStart": 8,
+          "tEnd": 16,
+          "text": "第二步量取弦长 $MN$ 截弧得 $MN=PQ$，三边对应相等。",
+          "focusToken": "p133_r2_1"
+        },
+        {
+          "tStart": 16,
+          "tEnd": 24,
+          "text": "第三步依据 $SSS$ 判定全等，从而对应角 $\\angle EFG=\\angle ABC$。",
+          "focusToken": "p133_r3_conc"
+        }
+      ],
+      "practices": {
+        "practice1": {
+          "title": "练习一",
+          "givenLabel": "",
+          "givenFormula": "用尺规作 $\\angle A'O'B'=\\angle AOB$ 时，依据的三角形全等判定方法是（　　）",
+          "extractedLabel": "",
+          "extractedFormula": "",
+          "questionText": "",
+          "options": [
+            {
+              "key": "A",
+              "text": "A. $SSS$",
+              "isCorrect": true
+            },
+            {
+              "key": "B",
+              "text": "B. $SAS$",
+              "isCorrect": false
+            },
+            {
+              "key": "C",
+              "text": "C. $ASA$",
+              "isCorrect": false
+            }
+          ],
+          "correctFeedback": {
+            "title": "回答正确！三次圆规截取构造三边相等：",
+            "calcLines": [
+              "$OC=O'C',\\ OD=O'D',\\ CD=C'D' \\implies SSS$"
+            ],
+            "summary": "尺规作等角全程只量线段，理论依据一定是 SSS。"
+          },
+          "wrongTitle": "提示：圆规只量取三条线段相等，没有量角",
+          "wrongFeedback": "三边对应相等，判定依据是 $SSS$，应选 A。"
+        },
+        "practice2": {
+          "title": "练习二",
+          "givenLabel": "",
+          "givenFormula": "已知 $\\angle AOB=35^{\\circ}$，在角外侧用尺规作 $\\angle AOF=\\angle AOB$，则 $\\angle BOF =$ ______ $^{\\circ}$．",
+          "questionText": "",
+          "singleInput": true,
+          "input1Prefix": "∠BOF =",
+          "input1Placeholder": "如 70",
+          "input1Suffix": "°",
+          "expectedX": "70",
+          "expectedMin": "",
+          "allowOrderSwap": false,
+          "correctFeedback": "正确答案为 $70^{\\circ}$。",
+          "correctDetail": "$\\angle AOF=\\angle AOB=35^{\\circ}$，故 $\\angle BOF=35^{\\circ}+35^{\\circ}=70^{\\circ}$。",
+          "wrongFeedback": "作出的新角等于原角 $35^{\\circ}$，两角相加得 $70^{\\circ}$。",
+          "specificWrongHints": [
+            {
+              "checkType": "firstVal",
+              "val": "35",
+              "hint": "题目求合成后的大角 $\\angle BOF=2\\times 35^{\\circ}=70^{\\circ}$。"
+            }
+          ]
+        }
+      }
+    },
+    "P134": {
+      "procedureId": "P134",
+      "title": "运用“斜边、直角边”（HL）判定直角三角形全等与求边角",
+      "exampleTitle": "已知 $AC\\perp BC, AD\\perp BD, AC=AD, BC=3$，求 $BD$ 的长",
+      "exampleFormula": "$BD = 3$",
+      "totalDuration": 24,
+      "scratchpadIdleHint": "旁白草稿演算区（先确认两直角，再配齐斜边 H 与直角边 L → HL 判全等）",
+      "practiceSectionTitle": "HL 判定直角三角形全等跟做练习",
+      "practiceSectionSub": "完成以下两道练习，检验 HL 条件配齐与全等求边角",
+      "steps": [
+        {
+          "step": 1,
+          "name": "由垂直条件锁定两个直角三角形",
+          "tStart": 0,
+          "tEnd": 8,
+          "explanation": "由 $AC\\perp BC, AD\\perp BD$ 得 $\\angle C=\\angle D=90^{\\circ}$，锁定 $Rt\\triangle ABC$ 与 $Rt\\triangle ABD$。"
+        },
+        {
+          "step": 2,
+          "name": "配齐公共斜边与直角边，用 $HL$ 判全等",
+          "tStart": 8,
+          "tEnd": 16,
+          "explanation": "在两直角三角形中，斜边 $AB=AB$（公共边），直角边 $AC=AD$，故 $Rt\\triangle ABC\\cong Rt\\triangle ABD\\ (HL)$。"
+        },
+        {
+          "step": 3,
+          "name": "由对应边相等得出 $BD=BC=3$",
+          "tStart": 16,
+          "tEnd": 24,
+          "explanation": "全等三角形对应边相等，直接得 $BD=BC=3$。"
+        }
+      ],
+      "microBeats": [
+        {
+          "time": 1,
+          "step": 1,
+          "label": "1.1 确认 ∠C = ∠D = 90°（两个直角三角形）"
+        },
+        {
+          "time": 9,
+          "step": 2,
+          "label": "2.1 斜边 AB=AB，直角边 AC=AD → HL 全等"
+        },
+        {
+          "time": 17.5,
+          "step": 3,
+          "label": "3.1 对应边相等得 BD = BC = 3"
+        }
+      ],
+      "boardRows": [
+        {
+          "rowId": "p134_row_0",
+          "stepBadge": "锁定直角",
+          "appearAt": 0,
+          "tokens": [
+            {
+              "id": "p134_r0_1",
+              "math": "$\\angle C = \\angle D = 90^{\\circ}$",
+              "appearAt": 0,
+              "dur": 0.01
+            }
+          ]
+        },
+        {
+          "rowId": "p134_row_1",
+          "stepBadge": "第 1 步 · 找斜边与直角边",
+          "appearAt": 2.2,
+          "tokens": [
+            {
+              "id": "p134_r1_1",
+              "math": "$AB = AB\\text{（公共斜边）},\\quad AC = AD\\text{（直角边）}$",
+              "appearAt": 2.4,
+              "dur": 0.45
+            }
+          ]
+        },
+        {
+          "rowId": "p134_row_2",
+          "stepBadge": "第 2 步 · HL 判全等",
+          "appearAt": 9,
+          "tokens": [
+            {
+              "id": "p134_r2_1",
+              "math": "$Rt\\triangle ABC \\cong Rt\\triangle ABD\\ (HL)$",
+              "appearAt": 9.2,
+              "dur": 0.45
+            }
+          ]
+        },
+        {
+          "rowId": "p134_row_3",
+          "stepBadge": "最终结论",
+          "appearAt": 17.5,
+          "isConclusion": true,
+          "tokens": [
+            {
+              "id": "p134_r3_conc",
+              "math": "$BD = BC = 3$",
+              "appearAt": 17.6,
+              "dur": 0.45
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "tStart": 0,
+          "tEnd": 8,
+          "text": "第一步确认 $\\angle C=\\angle D=90^{\\circ}$，锁定两个直角三角形。",
+          "focusToken": "p134_r1_1"
+        },
+        {
+          "tStart": 8,
+          "tEnd": 16,
+          "text": "第二步配齐公共斜边 $AB=AB$ 与直角边 $AC=AD$，依据 $HL$ 判全等。",
+          "focusToken": "p134_r2_1"
+        },
+        {
+          "tStart": 16,
+          "tEnd": 24,
+          "text": "第三步由对应边相等直接得 $BD=BC=3$。",
+          "focusToken": "p134_r3_conc"
+        }
+      ],
+      "practices": {
+        "practice1": {
+          "title": "练习一",
+          "givenLabel": "",
+          "givenFormula": "在 $Rt\\triangle ABC$ 与 $Rt\\triangle BAD$ 中，$\\angle C=\\angle D=90^{\\circ}, AC=BD$，直接判全等的依据是（　　）",
+          "extractedLabel": "",
+          "extractedFormula": "",
+          "questionText": "",
+          "options": [
+            {
+              "key": "A",
+              "text": "A. $SAS$",
+              "isCorrect": false
+            },
+            {
+              "key": "B",
+              "text": "B. $HL$",
+              "isCorrect": true
+            },
+            {
+              "key": "C",
+              "text": "C. $ASA$",
+              "isCorrect": false
+            }
+          ],
+          "correctFeedback": {
+            "title": "回答正确！公共斜边 + 一条直角边：",
+            "calcLines": [
+              "$AB=BA\\text{（斜边）},\\ AC=BD\\text{（直角边）} \\implies HL$"
+            ],
+            "summary": "直角三角形配齐斜边与直角边即可直接用 HL 判全等。"
+          },
+          "wrongTitle": "提示：AB 是公共斜边，AC=BD 是一条直角边",
+          "wrongFeedback": "斜边 $AB=BA$、直角边 $AC=BD$，依据为 $HL$，应选 B。"
+        },
+        "practice2": {
+          "title": "练习二",
+          "givenLabel": "",
+          "givenFormula": "$\\angle B=\\angle E=90^{\\circ}, AC=CD, BC=DE, \\angle A=40^{\\circ}$，则 $Rt\\triangle CDE$ 中对应锐角 $\\angle D =$ ______ $^{\\circ}$．",
+          "questionText": "",
+          "singleInput": true,
+          "input1Prefix": "∠D =",
+          "input1Placeholder": "如 40",
+          "input1Suffix": "°",
+          "expectedX": "40",
+          "expectedMin": "",
+          "allowOrderSwap": false,
+          "correctFeedback": "正确答案为 $40^{\\circ}$。",
+          "correctDetail": "由 $HL$ 得 $Rt\\triangle ABC\\cong Rt\\triangle DEC$，故对应角 $\\angle D=\\angle A=40^{\\circ}$。",
+          "wrongFeedback": "先用 $HL$ 证全等，再由对应角相等得 $\\angle D=\\angle A=40^{\\circ}$。",
+          "specificWrongHints": [
+            {
+              "checkType": "firstVal",
+              "val": "50",
+              "hint": "$50^{\\circ}$ 是 $\\angle C$ 的度数，与 $\\angle A$ 对应的角是 $\\angle D=40^{\\circ}$。"
+            }
+          ]
+        }
+      }
     }
   };
 

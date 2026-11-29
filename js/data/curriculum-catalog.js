@@ -200,7 +200,7 @@
           id: 'g8_c14_s3',
           code: '14.3–14.6',
           title: '14.3–14.6 全等三角形的判定（SAS/ASA/AAS/SSS）',
-          procedureIds: ['P43'],
+          procedureIds: ['P43', 'P133', 'P134'],
           fallback: false
         },
         {

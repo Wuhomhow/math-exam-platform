@@ -986,15 +986,32 @@
     }
     window.ensureImageBase64Loaded = ensureImageBase64Loaded;
 
-    async function exportWordDoc() {
-      const selected = getSelectedQuestions();
+    async function exportWordDoc(paperOverride = null) {
+      const hasOverride = Boolean(paperOverride && Array.isArray(paperOverride.questionIds));
+      let selected = [];
+      if (hasOverride) {
+        const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+        selected = paperOverride.questionIds.map(id => byId.get(id)).filter(Boolean);
+      } else {
+        selected = getSelectedQuestions();
+      }
       if (selected.length === 0) {
-        showToast('试题篮为空，请先选择题目后再导出！', 'warn');
+        showToast('暂无可导出的题目，请先选择题目后再导出！', 'warn');
         return;
       }
 
-      const isTeacher = state.paperViewMode === 'teacher';
-      const isDouble = state.isDoubleColumn;
+      const isTeacher = hasOverride
+        ? ((paperOverride.paperViewMode || state.paperViewMode) === 'teacher')
+        : (state.paperViewMode === 'teacher');
+      const isDouble = hasOverride
+        ? Boolean(paperOverride.isDoubleColumn)
+        : state.isDoubleColumn;
+      const orderMode = hasOverride
+        ? (paperOverride.paperOrderMode || 'type')
+        : state.paperOrderMode;
+      const answerHeightsMap = hasOverride
+        ? (paperOverride.answerSpaceHeights || {})
+        : (state.answerSpaceHeights || {});
 
       const mediaFiles = [];
       const relsExtra = [];
@@ -1331,12 +1348,20 @@
       const hours = pad(now.getHours());
       const minutes = pad(now.getMinutes());
       const timeStr = `${year}年${month}月${date}日 ${hours}:${minutes}`;
-      const paperTitle = `题典网_${timeStr}`;
+      const customTitle = (hasOverride ? (paperOverride.title || '') : (state.paperTitle || '')).trim();
+      const customSubtitle = (hasOverride ? (paperOverride.subtitle || '') : (state.paperSubtitle || '')).trim();
+      const paperTitle = customTitle || `题典网_${timeStr}`;
 
       let bodyXml = makeParagraph(
         textWithMathAndImgToRuns(paperTitle, { sz: 32, bold: true, font: '黑体' }),
-        { align: 'center', before: 180, after: 80 }
+        { align: 'center', before: 180, after: customSubtitle ? 40 : 80 }
       );
+      if (customSubtitle) {
+        bodyXml += makeParagraph(
+          textWithMathAndImgToRuns(customSubtitle, { sz: 21, color: '475569' }),
+          { align: 'center', before: 0, after: 80 }
+        );
+      }
       bodyXml += makeParagraph(
         textWithMathAndImgToRuns('学校:___________姓名：___________班级：___________考号：___________', { sz: 20 }),
         { align: 'center', before: 20, after: 100 }
@@ -1377,7 +1402,7 @@
           }
 
           if (qIsCalc && !isTeacher) {
-            const answerSpaceTwips = Math.round((state.answerSpaceHeights[q.id] || 112) * 15);
+            const answerSpaceTwips = Math.round((answerHeightsMap[q.id] || 112) * 15);
             out += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${answerSpaceTwips}" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r></w:p>`;
           }
 
@@ -1424,7 +1449,7 @@
         return out;
       }
 
-      if (state.paperOrderMode === 'added') {
+      if (orderMode === 'added') {
         bodyXml += renderQuestionListXml(selected, null, null, 1);
       } else {
         if (choices.length > 0) {
@@ -1576,7 +1601,10 @@
       a.href = url;
       const fileTimeStr = `${year}${month}${date}_${hours}${minutes}`;
       const suffix = isTeacher ? '_教师解析版' : '_学生用卷';
-      a.download = `题典网_${fileTimeStr}${suffix}.docx`;
+      const safeBaseName = customTitle
+        ? customTitle.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, ' ').trim().slice(0, 60)
+        : `题典网_${fileTimeStr}`;
+      a.download = `${safeBaseName}${suffix}.docx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

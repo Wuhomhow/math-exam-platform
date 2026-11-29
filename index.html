@@ -49,8 +49,8 @@
           <button id="navProceduralBtn" type="button" class="nav-tab px-2.5 lg:px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-semibold transition-all whitespace-nowrap">
             程序性知识
           </button>
-          <button id="navPaperBtn" type="button" class="nav-tab px-2.5 lg:px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-medium transition-all whitespace-nowrap">
-            试卷排版与预览
+          <button id="navPaperBtn" type="button" class="nav-tab px-2.5 lg:px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-semibold transition-all whitespace-nowrap">
+            我的组卷
           </button>
         </nav>
 
@@ -83,7 +83,7 @@
       <button id="mobileNavBank" type="button" class="nav-tab is-active flex-1 py-1.5 px-1 rounded-md text-center text-xs font-semibold transition-all whitespace-nowrap">题库选题</button>
       <button id="mobileNavGraph" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-md text-center text-xs font-semibold transition-all whitespace-nowrap">题目图谱</button>
       <button id="mobileNavProcedural" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-md text-center text-xs font-semibold transition-all whitespace-nowrap">程序性知识</button>
-      <button id="mobileNavPaper" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-md text-center text-xs font-medium transition-all whitespace-nowrap">试卷排版</button>
+      <button id="mobileNavPaper" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-md text-center text-xs font-semibold transition-all whitespace-nowrap">我的组卷</button>
     </div>
   </div>
 
@@ -440,20 +440,55 @@
     </div>
   </main>
 
+  <!-- VIEW 1.9: 我的组卷管理中心 (My Papers & Featured Papers) -->
+  <main id="viewMyPapers" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-14 no-print">
+    <div id="myPapersWorkspace" class="space-y-5"></div>
+  </main>
+
   <!-- VIEW 2: 试卷排版与预览中心 (Exam Paper Preview & Print) -->
   <main id="viewPaperPreview" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6">
-    <!-- Top Action Toolbar (精简单行版) -->
-    <div class="ui-card px-4 py-3 mb-6 no-print flex flex-wrap items-center justify-between gap-3">
-      <!-- 左侧：返回与版式配置 -->
-      <div class="flex items-center flex-wrap gap-3">
-        <!-- 返回按钮 -->
-        <button id="btnBackToBank" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-          <span>返回选题</span>
-        </button>
+    <!-- Top Action Toolbar -->
+    <div class="ui-card px-4 py-3 mb-6 no-print space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- 左侧：返回与当前组卷状态 -->
+        <div class="flex items-center flex-wrap gap-2">
+          <button id="btnBackToMyPapers" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span>我的组卷</span>
+          </button>
+          <button id="btnBackToBank" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition">
+            <span>返回选题</span>
+          </button>
+          <div id="paperActiveMetaBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F0FDFA] border border-[#CCFBF1] text-xs text-slate-700"></div>
+        </div>
 
-        <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
+        <!-- 右侧：保存、截图、导出与打印核心操作 -->
+        <div class="flex items-center flex-wrap gap-2">
+          <button id="btnSavePaperToolbar" type="button" class="btn-secondary relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0F766E] border-[#99F6E4] hover:bg-[#F0FDFA] transition" title="将当前试卷保存到我的组卷">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+            <span class="save-paper-btn-text">保存组卷</span>
+            <span class="save-paper-dirty-dot hidden w-2 h-2 rounded-full bg-amber-500"></span>
+          </button>
 
+          <button id="btnScreenshotPaper" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="将当前预览试卷高清截图并复制到剪贴板">
+            <svg class="w-3.5 h-3.5 text-[#0F766E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
+            <span class="screenshot-btn-text">截图复制试卷</span>
+          </button>
+
+          <button id="btnExportWord" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>导出 Word</span>
+          </button>
+
+          <button id="btnPrintPaper" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>打印 / 保存 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 版式与模式配置行 -->
+      <div class="pt-2 border-t border-slate-100 flex items-center flex-wrap gap-3">
         <!-- 单/双栏排版模式 -->
         <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs">
           <button id="btnLayoutSingle" class="seg-btn is-active px-2.5 py-1 rounded-md">单栏</button>
@@ -472,28 +507,12 @@
           <span>包含答案与解析 (教师版)</span>
         </label>
       </div>
-
-      <!-- 右侧：截图、导出与打印核心操作 -->
-      <div class="flex items-center flex-wrap gap-2">
-        <button id="btnScreenshotPaper" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="将当前预览试卷高清截图并复制到剪贴板">
-          <svg class="w-3.5 h-3.5 text-[#0F766E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-          <span class="screenshot-btn-text">截图复制试卷</span>
-        </button>
-
-        <button id="btnExportWord" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span>导出 Word</span>
-        </button>
-
-        <button id="btnPrintPaper" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-          <span>打印 / 保存 PDF</span>
-        </button>
-      </div>
     </div>
 
     <!-- Paper Sheet Container (Realistic A4) -->
     <div id="printArea" class="paper-sheet mx-auto p-8 sm:p-12 rounded-xl text-slate-900 font-serif-sc">
+      <!-- Paper Header: Editable Main Title, Subtitle & Student Info -->
+      <div id="paperHeaderSection" class="mb-7 pb-4 border-b border-slate-300 text-center space-y-2"></div>
 
       <!-- Paper Body Columns Container -->
       <div id="paperContentContainer" class="space-y-6">
@@ -539,12 +558,15 @@
           <button id="btnDrawerOrderByType" type="button" class="seg-btn px-2 py-0.5 rounded-md">按题型分组</button>
         </div>
       </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button id="btnClearBasketDrawer" class="btn-danger-outline py-2 px-3 rounded-lg text-xs font-semibold transition">
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btnClearBasketDrawer" class="btn-danger-outline py-2 px-2 rounded-lg text-xs font-semibold transition">
           清空试题篮
         </button>
-        <button id="btnDrawerGoPaper" class="btn-primary py-2 px-3 rounded-lg text-xs font-bold transition">
-          生成排版试卷 &rarr;
+        <button id="btnSavePaperDrawer" type="button" class="btn-secondary py-2 px-2 rounded-lg text-xs font-semibold text-[#0F766E] transition">
+          保存组卷
+        </button>
+        <button id="btnDrawerGoPaper" class="btn-primary py-2 px-2 rounded-lg text-xs font-bold transition">
+          排版预览 &rarr;
         </button>
       </div>
     </div>
@@ -657,6 +679,7 @@
 
   <!-- 5. 业务视图渲染（程序性知识演示/视图与 Word 导出引擎改为按需加载） -->
   <script defer src="js/modules/render.js"></script>
+  <script defer src="js/modules/my-papers.js"></script>
 
   <!-- 6. 事件绑定与主程序启动 -->
   <script defer src="js/main.js"></script>

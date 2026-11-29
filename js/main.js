@@ -444,23 +444,36 @@ function initEvents() {
         changed = true;
       }
     });
-    if (changed) saveAnswerSpaceHeights();
+    if (changed) {
+      saveAnswerSpaceHeights();
+      if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+        window.MyPapersModule.syncSaveButtonState();
+      }
+    }
   });
 
   // Navigation
   document.getElementById('navBankBtn')?.addEventListener('click', () => switchView('bank'));
   document.getElementById('navGraphBtn')?.addEventListener('click', () => switchView('graph'));
   document.getElementById('navProceduralBtn')?.addEventListener('click', () => switchView('procedural'));
-  document.getElementById('navPaperBtn')?.addEventListener('click', () => switchView('paper'));
+  document.getElementById('navPaperBtn')?.addEventListener('click', () => switchView('myPapers'));
 
   document.getElementById('mobileNavBank')?.addEventListener('click', () => switchView('bank'));
   document.getElementById('mobileNavGraph')?.addEventListener('click', () => switchView('graph'));
   document.getElementById('mobileNavProcedural')?.addEventListener('click', () => switchView('procedural'));
-  document.getElementById('mobileNavPaper')?.addEventListener('click', () => switchView('paper'));
+  document.getElementById('mobileNavPaper')?.addEventListener('click', () => switchView('myPapers'));
 
-  // 返回按钮
+  // 返回按钮 & 保存组卷按钮
+  document.getElementById('btnBackToMyPapers')?.addEventListener('click', () => switchView('myPapers'));
   const backBtn = document.getElementById('btnBackToBank');
   if (backBtn) backBtn.addEventListener('click', () => switchView('bank'));
+  document.getElementById('btnSavePaperToolbar')?.addEventListener('click', () => {
+    if (window.MyPapersModule) window.MyPapersModule.openSavePaperModal({ mode: 'save' });
+  });
+  document.getElementById('btnSavePaperDrawer')?.addEventListener('click', () => {
+    closeDrawerGlobal();
+    if (window.MyPapersModule) window.MyPapersModule.openSavePaperModal({ mode: 'save' });
+  });
 
   // Drawer Open/Close
   document.getElementById('btnOpenBasket').addEventListener('click', openDrawerGlobal);
@@ -636,11 +649,13 @@ function initEvents() {
     const printArea = document.getElementById('printArea');
     const btn = document.getElementById('btnScreenshotPaper');
     const isTeacher = state.paperViewMode === 'teacher';
+    const customTitle = (state.paperTitle || '').trim();
+    const baseName = customTitle ? customTitle.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40) : '排版试卷';
     if (printArea && typeof window.captureElementScreenshot === 'function') {
       window.captureElementScreenshot(printArea, btn, {
-        label: '排版试卷',
+        label: customTitle || '排版试卷',
         modeLabel: isTeacher ? '（教师解析版）' : '（学生版）',
-        fileName: `排版试卷_${isTeacher ? '教师版' : '学生版'}.png`
+        fileName: `${baseName}_${isTeacher ? '教师版' : '学生版'}.png`
       });
     }
   });

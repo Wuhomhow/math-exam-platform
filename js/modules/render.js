@@ -134,9 +134,9 @@ function getDifficultyBadgeClass(diff) {
     }
     window.ensureDocxExportLoaded = ensureDocxExportLoaded;
 
-    // Switch Main Views (题库 / 题目图谱 / 程序性知识 / 试卷预览)
+    // Switch Main Views (题库 / 题目图谱 / 程序性知识 / 我的组卷 / 试卷预览)
     function switchView(viewName) {
-      if (viewName !== 'paper' && viewName !== 'graph' && viewName !== 'procedural') viewName = 'bank';
+      if (viewName !== 'paper' && viewName !== 'myPapers' && viewName !== 'graph' && viewName !== 'procedural') viewName = 'bank';
       const prevView = state.currentView;
       if (prevView === 'procedural' && viewName !== 'procedural' && window.ProceduralView && typeof window.ProceduralView.suspendCurrentDetailState === 'function') {
         window.ProceduralView.suspendCurrentDetailState();
@@ -150,8 +150,10 @@ function getDifficultyBadgeClass(diff) {
       document.getElementById('viewQuestionBank')?.classList.toggle('hidden', viewName !== 'bank');
       document.getElementById('viewKnowledgeGraph')?.classList.toggle('hidden', viewName !== 'graph');
       document.getElementById('viewProceduralKnowledge')?.classList.toggle('hidden', viewName !== 'procedural');
+      document.getElementById('viewMyPapers')?.classList.toggle('hidden', viewName !== 'myPapers');
       document.getElementById('viewPaperPreview')?.classList.toggle('hidden', viewName !== 'paper');
 
+      const isPaperFamily = viewName === 'myPapers' || viewName === 'paper';
       const bankBtn = document.getElementById('navBankBtn');
       const graphBtn = document.getElementById('navGraphBtn');
       const procBtn = document.getElementById('navProceduralBtn');
@@ -159,7 +161,7 @@ function getDifficultyBadgeClass(diff) {
       if (bankBtn) bankBtn.classList.toggle('is-active', viewName === 'bank');
       if (graphBtn) graphBtn.classList.toggle('is-active', viewName === 'graph');
       if (procBtn) procBtn.classList.toggle('is-active', viewName === 'procedural');
-      if (paperBtn) paperBtn.classList.toggle('is-active', viewName === 'paper');
+      if (paperBtn) paperBtn.classList.toggle('is-active', isPaperFamily);
 
       const mobileBankBtn = document.getElementById('mobileNavBank');
       const mobileGraphBtn = document.getElementById('mobileNavGraph');
@@ -168,9 +170,12 @@ function getDifficultyBadgeClass(diff) {
       if (mobileBankBtn) mobileBankBtn.classList.toggle('is-active', viewName === 'bank');
       if (mobileGraphBtn) mobileGraphBtn.classList.toggle('is-active', viewName === 'graph');
       if (mobileProcBtn) mobileProcBtn.classList.toggle('is-active', viewName === 'procedural');
-      if (mobilePaperBtn) mobilePaperBtn.classList.toggle('is-active', viewName === 'paper');
+      if (mobilePaperBtn) mobilePaperBtn.classList.toggle('is-active', isPaperFamily);
 
       saveUiPreferences();
+      if (viewName === 'myPapers' && window.MyPapersModule && typeof window.MyPapersModule.render === 'function') {
+        window.MyPapersModule.render();
+      }
       if (viewName === 'paper') renderPaper();
       if (viewName === 'graph') {
         if (window.GraphFilter && window._graphModulesInitialized) {
@@ -1648,7 +1653,9 @@ function getDifficultyBadgeClass(diff) {
       document.getElementById('basketBadge').textContent = count;
       document.getElementById('drawerCount').textContent = count;
       document.getElementById('drawerSummaryCount').textContent = count;
-
+      if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+        window.MyPapersModule.syncSaveButtonState();
+      }
     }
 
     // Render Drawer Content
@@ -1715,12 +1722,76 @@ function getDifficultyBadgeClass(diff) {
       renderMath();
     }
 
+    function renderPaperHeader(isTeacher) {
+      const headerEl = document.getElementById('paperHeaderSection');
+      if (!headerEl) return;
+      const rawTitle = (state.paperTitle || '').trim();
+      const rawSubtitle = (state.paperSubtitle || '').trim();
+      const displayTitle = rawTitle || '题典网智能组卷';
+      const safeTitle = escapeNavText(displayTitle);
+      const safeSubtitle = escapeNavText(rawSubtitle);
+
+      headerEl.innerHTML = `
+        <div class="relative group">
+          <h1 id="paperEditableTitle" contenteditable="true" spellcheck="false" title="点击可直接修改试卷主标题（同步应用于打印和 Word 导出）" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-wide outline-none rounded-lg px-2 py-0.5 hover:bg-slate-50 focus:bg-[#F0FDFA] focus:ring-1 focus:ring-[#0F766E]/40 transition cursor-text">${safeTitle}</h1>
+          <p id="paperEditableSubtitle" contenteditable="true" spellcheck="false" data-placeholder="点击添加副标题或考试说明（如：满分100分 · 45分钟，留空则不打印）" title="点击可直接修改副标题" class="mt-1 text-xs sm:text-sm text-slate-500 outline-none rounded-lg px-2 py-0.5 hover:bg-slate-50 focus:bg-[#F0FDFA] focus:ring-1 focus:ring-[#0F766E]/40 transition cursor-text empty:before:content-[attr(data-placeholder)] empty:before:text-slate-300 ${rawSubtitle ? '' : 'no-print'}" ${rawSubtitle ? '' : 'data-html2canvas-ignore="true"'}>${safeSubtitle}</p>
+        </div>
+        <div class="pt-1.5 text-xs sm:text-sm text-slate-700 tracking-wider font-sans">
+          学校：___________　姓名：___________　班级：___________　考号：___________
+        </div>
+        ${isTeacher ? '<div class="text-xs font-bold text-[#0F766E] font-sans">（教师解析版）</div>' : ''}
+      `;
+
+      const titleEl = headerEl.querySelector('#paperEditableTitle');
+      const subtitleEl = headerEl.querySelector('#paperEditableSubtitle');
+
+      const syncTitleFromDom = () => {
+        const val = (titleEl?.textContent || '').replace(/[\r\n]+/g, ' ').trim();
+        state.paperTitle = val;
+        saveUiPreferences();
+        if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+          window.MyPapersModule.syncSaveButtonState();
+        }
+      };
+      const syncSubtitleFromDom = () => {
+        const val = (subtitleEl?.textContent || '').replace(/[\r\n]+/g, ' ').trim();
+        state.paperSubtitle = val;
+        if (subtitleEl) {
+          subtitleEl.classList.toggle('no-print', !val);
+          if (val) subtitleEl.removeAttribute('data-html2canvas-ignore');
+          else subtitleEl.setAttribute('data-html2canvas-ignore', 'true');
+        }
+        saveUiPreferences();
+        if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+          window.MyPapersModule.syncSaveButtonState();
+        }
+      };
+
+      titleEl?.addEventListener('input', syncTitleFromDom);
+      titleEl?.addEventListener('blur', () => {
+        if (!(titleEl.textContent || '').trim()) {
+          titleEl.textContent = '题典网智能组卷';
+          state.paperTitle = '';
+          saveUiPreferences();
+        }
+      });
+      titleEl?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); titleEl.blur(); } });
+
+      subtitleEl?.addEventListener('input', syncSubtitleFromDom);
+      subtitleEl?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); subtitleEl.blur(); } });
+    }
+
     // Render Paper View
     function renderPaper() {
       const container = document.getElementById('paperContentContainer');
       const isTeacher = state.paperViewMode === 'teacher';
       const isDouble = state.isDoubleColumn;
       const isAddedOrder = state.paperOrderMode === 'added';
+
+      renderPaperHeader(isTeacher);
+      if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+        window.MyPapersModule.syncSaveButtonState();
+      }
 
       const selected = getSelectedQuestions();
       if (selected.length === 0) {

@@ -201,21 +201,8 @@
         return gradeMap.get(g);
       }
 
-      // 1. 收集成品试卷
-      QUESTION_BANK.forEach((question, order) => {
-        const chapter = String(question.chapter || '未命名专题');
-        const location = inferAcademicLocation(chapter);
-        const gradeEntry = ensureGradeEntry(location.grade);
-        if (isFinishedPaperChapter(chapter)) {
-          if (!gradeEntry.finishedPapers.has(chapter)) {
-            gradeEntry.finishedPapers.set(chapter, { label: location.label, count: 0, firstOrder: order });
-          }
-          gradeEntry.finishedPapers.get(chapter).count++;
-          gradeEntry.uniqueIds.add(question.id);
-        }
-      });
-
-      // 2. 按照「题目图谱」的二级章节 -> 三级知识点构建精细目录（统一以图谱名称为标准，并标注含程序性知识的节点）
+      // 1. 按照「题目图谱」的二级章节 -> 三级知识点构建精细目录（统一以图谱名称为标准，并标注含程序性知识的节点）
+      // 注：成品试卷已统一迁移至【我的组卷 → 平台精选】，不再在左侧题库目录重复展示
       const procQuestionIdSet = new Set();
       (Array.isArray(window.QUESTION_PROCEDURES) ? window.QUESTION_PROCEDURES : []).forEach(r => {
         if (r && r.questionId) procQuestionIdSet.add(r.questionId);
@@ -295,41 +282,8 @@
       }
 
       container.innerHTML = orderedGrades.map(grade => {
-        const { finishedPapers, semesters, uniqueIds } = gradeMap.get(grade);
-        const finishedList = [...finishedPapers.entries()].sort((a, b) => a[1].firstOrder - b[1].firstOrder);
-
-        const gradeCustomPapers = (window.CUSTOM_FINISHED_PAPERS || []).filter(p => p.grade === grade);
-        const customPapersList = gradeCustomPapers.map(p => [
-          `custom:${p.id}`,
-          { label: p.title, count: p.questionIds.length }
-        ]);
-
-        const allFinishedList = [...customPapersList, ...finishedList];
-        const finishedTotal = allFinishedList.reduce((sum, entry) => sum + entry[1].count, 0);
+        const { semesters, uniqueIds } = gradeMap.get(grade);
         const gradeTotal = uniqueIds.size;
-
-        const finishedHtml = allFinishedList.length > 0 ? `
-          <details class="nav-finished-paper-card mb-2.5">
-            <summary>
-              <span class="flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-teal-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                <span>成品试卷</span>
-              </span>
-              <span class="nav-finished-badge">${allFinishedList.length} 卷 · ${finishedTotal} 题</span>
-            </summary>
-            <div class="nav-finished-paper-content space-y-1">
-              ${allFinishedList.map(([chapter, meta], idx) => {
-                const cleanLabel = meta.label.replace(/^[0-9.]+\s*/, '').trim();
-                const displayTitle = `${idx + 1}. ${cleanLabel}`;
-                return `
-                <button type="button" class="chapter-tree-btn nav-topic-button" data-chapter="${escapeNavText(chapter)}">
-                  <span class="nav-topic-label">${escapeNavText(displayTitle)}</span>
-                  <span class="nav-topic-count">${meta.count}</span>
-                </button>
-              `;}).join('')}
-            </div>
-          </details>
-        ` : '';
 
         const orderedSemesters = [...semesters.keys()].sort((a, b) => {
           const ai = semesterOrder.indexOf(a) < 0 ? 999 : semesterOrder.indexOf(a);
@@ -378,7 +332,7 @@
         return `
           <details class="nav-grade-card" open>
             <summary><span>${escapeNavText(grade)}</span><span class="text-xs font-semibold text-slate-500">${gradeTotal} 题</span></summary>
-            <div class="nav-grade-content">${finishedHtml}${semesterHtml}</div>
+            <div class="nav-grade-content">${semesterHtml}</div>
           </details>
         `;
       }).join('');
@@ -389,6 +343,100 @@
     const ANSWER_SPACE_STORAGE_KEY = 'mathQuestionBank:answerSpaceHeights:v1';
     const LAST_VIEW_STORAGE_KEY = 'mathQuestionBank:lastView:v1';
     const UI_PREFS_STORAGE_KEY = 'mathQuestionBank:uiPreferences:v2';
+    const MY_PAPERS_STORAGE_KEY = 'mathQuestionBank:myPapers:v1';
+
+    function getAllFeaturedPapers() {
+      const result = [];
+      const seenIds = new Set();
+
+      // 1. 内置索引型成品卷 (CUSTOM_FINISHED_PAPERS)
+      (window.CUSTOM_FINISHED_PAPERS || []).forEach((p, idx) => {
+        const fid = `featured_custom_${p.id}`;
+        if (seenIds.has(fid)) return;
+        seenIds.add(fid);
+        result.push({
+          id: fid,
+          sourceType: 'featured',
+          title: p.title,
+          subtitle: `${p.grade || ''}${p.semester || ''} · 平台精选专题卷`.trim(),
+          grade: p.grade || '初一',
+          semester: p.semester || '上册',
+          tags: ['平台精选', '专题训练'],
+          questionIds: Array.isArray(p.questionIds) ? p.questionIds.slice() : [],
+          paperOrderMode: 'type',
+          paperViewMode: 'student',
+          isDoubleColumn: false,
+          answerSpaceHeights: {},
+          order: idx
+        });
+      });
+
+      // 2. 题库章节型成品卷 (FINISHED_PAPER_CHAPTERS)
+      const chapterMap = new Map();
+      (Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : []).forEach((q, idx) => {
+        const ch = String(q.chapter || '').trim();
+        if (!isFinishedPaperChapter(ch)) return;
+        if (!chapterMap.has(ch)) {
+          const loc = inferAcademicLocation(ch);
+          const cleanLabel = String(loc.label || ch).replace(/^成品卷[：:]\s*/, '').trim();
+          const isMidterm = /期中|期末|月考/.test(cleanLabel);
+          const isUnit = /单元测试|测试卷/.test(cleanLabel);
+          chapterMap.set(ch, {
+            id: `featured_ch_${chapterMap.size + 1}_${encodeURIComponent(ch).slice(0, 24)}`,
+            sourceType: 'featured',
+            chapterKey: ch,
+            title: cleanLabel,
+            subtitle: `${loc.grade || ''}${loc.semester || ''} · 平台精选成品卷`.trim(),
+            grade: loc.grade || '初一',
+            semester: loc.semester || '上册',
+            tags: isMidterm ? ['平台精选', '期中真题'] : (isUnit ? ['平台精选', '单元测试'] : ['平台精选', '同步专练']),
+            questionIds: [],
+            paperOrderMode: 'type',
+            paperViewMode: 'student',
+            isDoubleColumn: false,
+            answerSpaceHeights: {},
+            order: 100 + idx
+          });
+        }
+        chapterMap.get(ch).questionIds.push(q.id);
+      });
+
+      const gradeOrder = ['六年级', '初一', '初二', '初三', '高一', '高二', '高三', '其他年级'];
+      const chapterPapers = [...chapterMap.values()].filter(p => p.questionIds.length > 0);
+      result.push(...chapterPapers);
+
+      return result.sort((a, b) => {
+        const ga = gradeOrder.indexOf(a.grade) < 0 ? 999 : gradeOrder.indexOf(a.grade);
+        const gb = gradeOrder.indexOf(b.grade) < 0 ? 999 : gradeOrder.indexOf(b.grade);
+        if (ga !== gb) return ga - gb;
+        return (a.order || 0) - (b.order || 0);
+      });
+    }
+    window.getAllFeaturedPapers = getAllFeaturedPapers;
+
+    function restoreMyPapersFromStorage() {
+      try {
+        const saved = localStorage.getItem(MY_PAPERS_STORAGE_KEY);
+        if (!saved) return [];
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(p => p && typeof p === 'object' && typeof p.id === 'string' && Array.isArray(p.questionIds));
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveMyPapersToStorage() {
+      try {
+        localStorage.setItem(MY_PAPERS_STORAGE_KEY, JSON.stringify(state.myPapers || []));
+        return true;
+      } catch (error) {
+        if (typeof showToast === 'function') {
+          showToast('浏览器本地存储空间不足或受限，建议导出 JSON 备份以防丢失', 'warn');
+        }
+        return false;
+      }
+    }
 
     function saveUiPreferences() {
       try {
@@ -403,6 +451,9 @@
           paperViewMode: state.paperViewMode,
           paperOrderMode: state.paperOrderMode || 'added',
           isDoubleColumn: Boolean(state.isDoubleColumn),
+          activePaperId: state.activePaperId || null,
+          paperTitle: state.paperTitle || '',
+          paperSubtitle: state.paperSubtitle || '',
           scrollY: Math.round(window.scrollY || 0)
         };
         localStorage.setItem(UI_PREFS_STORAGE_KEY, JSON.stringify(prefs));
@@ -418,7 +469,7 @@
         if (!saved) return;
         const p = JSON.parse(saved);
         if (!p || typeof p !== 'object') return;
-        if (p.currentView === 'bank' || p.currentView === 'paper' || p.currentView === 'graph' || p.currentView === 'procedural') state.currentView = p.currentView;
+        if (p.currentView === 'bank' || p.currentView === 'paper' || p.currentView === 'myPapers' || p.currentView === 'graph' || p.currentView === 'procedural') state.currentView = p.currentView;
         if (typeof p.chapterFilter === 'string') {
           const isValidKp = p.chapterFilter.startsWith('kp:') &&
             Array.isArray(window.KNOWLEDGE_NODES) &&
@@ -427,10 +478,9 @@
             Boolean(window.CurriculumCatalogService && window.CurriculumCatalogService.getSectionById(p.chapterFilter.slice(8)));
           const isValidChapter = p.chapterFilter === 'all' ||
             p.chapterFilter === '2.3' ||
-            p.chapterFilter.startsWith('custom:') ||
             isValidKp ||
             isValidSection ||
-            (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.some(q => q.chapter === p.chapterFilter));
+            (!isFinishedPaperChapter(p.chapterFilter) && Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.some(q => q.chapter === p.chapterFilter));
           state.chapterFilter = isValidChapter ? p.chapterFilter : 'all';
         }
         if (typeof p.pedagogyFilter === 'string' && ['all', 'procedural_featured', 'procedural_bank', 'comprehensive'].includes(p.pedagogyFilter)) {
@@ -443,6 +493,9 @@
         if (p.paperViewMode === 'student' || p.paperViewMode === 'teacher') state.paperViewMode = p.paperViewMode;
         if (p.paperOrderMode === 'added' || p.paperOrderMode === 'type') state.paperOrderMode = p.paperOrderMode;
         if (typeof p.isDoubleColumn === 'boolean') state.isDoubleColumn = p.isDoubleColumn;
+        if (typeof p.activePaperId === 'string' && p.activePaperId) state.activePaperId = p.activePaperId;
+        if (typeof p.paperTitle === 'string') state.paperTitle = p.paperTitle;
+        if (typeof p.paperSubtitle === 'string') state.paperSubtitle = p.paperSubtitle;
         if (Number.isFinite(p.scrollY)) state.savedScrollY = Math.max(0, p.scrollY);
       } catch (error) {
         // Keep defaults if storage read fails
@@ -494,7 +547,7 @@
 
     // Application State
     const state = {
-      currentView: 'bank', // 'bank' | 'paper' | 'graph' | 'procedural'
+      currentView: 'bank', // 'bank' | 'myPapers' | 'paper' | 'graph' | 'procedural'
       selectedIds: new Set([
         'ch3_1_1_1', 'ch3_1_1_2', 'ch3_1_1_12', 'ch3_1_1_13',
         'ch3_1_2_1', 'ch3_1_2_2', 'ch3_1_2_6', 'ch3_1_3_3', 'ch3_1_3_4', 'ch3_2_1_1',
@@ -504,6 +557,10 @@
         'ch3_1_1_18', 'ch3_1_1_20', 'alg_oct30_7', 'alg_oct30_13', 'g7_2_9',
         'ch3_1_2_16', 'alg_oct30_17', 'op_oct30_13', 'ch3_2_1_14', 'alg_oct30_11'
       ]),
+      myPapers: [],
+      activePaperId: null,
+      paperTitle: '',
+      paperSubtitle: '',
       answerSpaceHeights: {},
       chapterFilter: 'all',
       pedagogyFilter: 'all',
@@ -520,12 +577,16 @@
       quizStartTime: null,
       quizTimerInterval: null,
     };
+    state.myPapers = restoreMyPapersFromStorage();
     restoreBasketFromStorage();
     restoreAnswerSpaceHeights();
     restoreUiPreferences();
+    if (state.activePaperId && !state.myPapers.some(p => p.id === state.activePaperId)) {
+      state.activePaperId = null;
+    }
     try {
       const lastView = localStorage.getItem(LAST_VIEW_STORAGE_KEY);
-      if (lastView === 'bank' || lastView === 'paper' || lastView === 'graph' || lastView === 'procedural') state.currentView = lastView;
+      if (lastView === 'bank' || lastView === 'paper' || lastView === 'myPapers' || lastView === 'graph' || lastView === 'procedural') state.currentView = lastView;
     } catch (error) {
       // Open the default question bank when browser storage is unavailable.
     }

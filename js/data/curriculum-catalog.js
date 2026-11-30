@@ -853,7 +853,7 @@
   const PEDAGOGY_TAG_META = {
     procedural_featured: {
       label: '程序性精选',
-      badgeClass: 'bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]'
+      badgeClass: 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]'
     },
     procedural_bank: {
       label: '程序性扩充',

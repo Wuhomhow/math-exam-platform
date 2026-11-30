@@ -187,10 +187,10 @@
 
       // Role visual styles
       const roleColors = {
-        center:       { fill: '#0F766E', stroke: '#115E59', text: '#FFFFFF', badge: '当前选中' },
+        center:       { fill: '#0071E3', stroke: '#005BB5', text: '#FFFFFF', badge: '当前选中' },
         parent:       { fill: '#F8FAFC', stroke: '#64748B', text: '#1E293B', badge: '上级章节' },
-        child:        { fill: '#F0FDFA', stroke: '#0D9488', text: '#115E59', badge: '下级考点' },
-        sibling:      { fill: '#F0FDFA', stroke: '#5EEAD4', text: '#115E59', badge: '同章考点' },
+        child:        { fill: '#F2F7FF', stroke: '#0077ED', text: '#005BB5', badge: '下级考点' },
+        sibling:      { fill: '#F2F7FF', stroke: '#5EEAD4', text: '#005BB5', badge: '同章考点' },
         prerequisite: { fill: '#FFFBEB', stroke: '#D97706', text: '#92400E', badge: '前置知识' },
         dependent:    { fill: '#EEF2FF', stroke: '#4F46E5', text: '#3730A3', badge: '后续进阶' },
         related:      { fill: '#FDF2F8', stroke: '#DB2777', text: '#9D174D', badge: '横向关联' },
@@ -218,7 +218,7 @@
           markerEnd = '';
           labelText = '关联';
         } else {
-          strokeColor = isSelectedEdge ? '#0F766E' : '#94A3B8';
+          strokeColor = isSelectedEdge ? '#0071E3' : '#94A3B8';
           dash = '3,3';
           labelText = '包含';
         }
@@ -277,7 +277,7 @@
                   fill="${st.fill}" stroke="${st.stroke}" stroke-width="${isCenter ? '2.5' : '1.8'}" />
             <!-- Role & question count top mini bar -->
             <text x="${-halfW + 10}" y="${-halfH + 16}" font-size="9.5" font-weight="700"
-                  fill="${isCenter ? '#CCFBF1' : st.stroke}">${escapeSvg(st.badge)}</text>
+                  fill="${isCenter ? '#E8F2FF' : st.stroke}">${escapeSvg(st.badge)}</text>
             <text x="${halfW - 10}" y="${-halfH + 16}" text-anchor="end" font-size="9.5" font-weight="700"
                   fill="${isCenter ? '#FFFFFF' : '#64748B'}">${qCount}题</text>
             <!-- Main Node Title -->
@@ -306,8 +306,8 @@
       const hopBtn = document.getElementById('btnGraphToggleHop');
       if (hopBtn) {
         hopBtn.textContent = window.GraphState.networkHopDepth === 2 ? '收起至直接关系 (1跳)' : '扩展二度关系 (2跳)';
-        hopBtn.classList.toggle('bg-[#F0FDFA]', window.GraphState.networkHopDepth === 2);
-        hopBtn.classList.toggle('text-[#0F766E]', window.GraphState.networkHopDepth === 2);
+        hopBtn.classList.toggle('bg-[#F2F7FF]', window.GraphState.networkHopDepth === 2);
+        hopBtn.classList.toggle('text-[#0071E3]', window.GraphState.networkHopDepth === 2);
       }
     },
 
@@ -336,7 +336,7 @@
             ${typeLabel}
             <span class="font-bold text-slate-800">${escapeSvg(srcNode?.name || edge.source)}</span>
             <span class="text-slate-400">${edge.relation === 'related' ? '↔' : '→'}</span>
-            <span class="font-bold text-[#0F766E]">${escapeSvg(tgtNode?.name || edge.target)}</span>
+            <span class="font-bold text-[#0071E3]">${escapeSvg(tgtNode?.name || edge.target)}</span>
             <span class="text-slate-300">|</span>
             <span class="text-slate-600">${escapeSvg(edge.description || '存在知识关联')}</span>
           </div>

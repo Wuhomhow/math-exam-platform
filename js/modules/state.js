@@ -50,15 +50,15 @@
     function getGradeSemesterTagClass(chapter) {
       const { grade, semester } = inferAcademicLocation(chapter);
       const gradeSemesterColors = {
-        '六年级': { '上册': 'bg-orange-50 text-orange-800 border border-orange-200', '下册': 'bg-amber-50 text-amber-800 border border-amber-200' },
-        '初一': { '上册': 'bg-[#F0FDFA] text-[#115E59] border border-[#CCFBF1]', '下册': 'bg-teal-50 text-teal-800 border border-teal-200' },
-        '初二': { '上册': 'bg-slate-100 text-slate-700 border border-slate-200', '下册': 'bg-slate-100 text-slate-700 border border-slate-200' },
-        '初三': { '上册': 'bg-amber-50 text-amber-800 border border-amber-200', '下册': 'bg-orange-50 text-orange-800 border border-orange-200' },
+        '六年级': { '上册': 'bg-amber-50/80 text-amber-800 border border-amber-200/70', '下册': 'bg-amber-50/80 text-amber-800 border border-amber-200/70' },
+        '初一': { '上册': 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]', '下册': 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]' },
+        '初二': { '上册': 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/70', '下册': 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/70' },
+        '初三': { '上册': 'bg-purple-50/80 text-purple-700 border border-purple-200/70', '下册': 'bg-purple-50/80 text-purple-700 border border-purple-200/70' },
         '高一': { '上册': 'bg-rose-50 text-rose-800 border border-rose-200', '下册': 'bg-pink-50 text-pink-800 border border-pink-200' },
         '高二': { '上册': 'bg-emerald-50 text-emerald-800 border border-emerald-200', '下册': 'bg-green-50 text-green-800 border border-green-200' },
-        '高三': { '上册': 'bg-teal-50 text-teal-800 border border-teal-200', '下册': 'bg-teal-50 text-teal-800 border border-teal-200' }
+        '高三': { '上册': 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]', '下册': 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]' }
       };
-      return gradeSemesterColors[grade]?.[semester] || 'bg-slate-100 text-slate-700 border border-slate-200';
+      return gradeSemesterColors[grade]?.[semester] || 'bg-[#F5F5F7] text-[#6E6E73] border border-black/5';
     }
 
     function getChapterDisplayLabel(chapter) {
@@ -196,6 +196,9 @@
       return null;
     }
 
+    window._bankChapterGroupMap = new Map();
+    const _expandedChapterGroupKeys = new Set();
+
     function buildChapterNavigation() {
       const container = document.getElementById('chapterNavigationTree');
       if (!container) return;
@@ -204,6 +207,7 @@
       const semesterOrder = ['上册', '下册', '未分类'];
       const graphGradeToNav = { '六年级': '六年级', '七年级': '初一', '八年级': '初二', '九年级': '初三' };
       const gradeMap = new Map();
+      window._bankChapterGroupMap.clear();
 
       function ensureGradeEntry(g) {
         if (!gradeMap.has(g)) {
@@ -216,8 +220,6 @@
         return gradeMap.get(g);
       }
 
-      // 1. 按照「题目图谱」的二级章节 -> 三级知识点构建精细目录（统一以图谱名称为标准，并标注含程序性知识的节点）
-      // 注：成品试卷已统一迁移至【我的组卷 → 平台精选】，不再在左侧题库目录重复展示
       const procQuestionIdSet = new Set();
       (Array.isArray(window.QUESTION_PROCEDURES) ? window.QUESTION_PROCEDURES : []).forEach(r => {
         if (r && r.questionId) procQuestionIdSet.add(r.questionId);
@@ -245,8 +247,19 @@
           }
           const semEntry = gradeEntry.semesters.get(sem);
           const baseTitle = String(mod.name || '').replace(/\s*综合与实践$/, '').trim() || mod.name;
+          const groupKey = `chapgroup:${navGrade}|${sem}|${baseTitle}`;
           if (!semEntry.chapters.has(baseTitle)) {
-            semEntry.chapters.set(baseTitle, { title: baseTitle, kps: [], kpIdSet: new Set(), uniqueIds: new Set(), firstOrder: modIdx });
+            semEntry.chapters.set(baseTitle, {
+              groupKey,
+              grade: navGrade,
+              semester: sem,
+              title: baseTitle,
+              kps: [],
+              kpIdSet: new Set(),
+              uniqueIds: new Set(),
+              questionMap: new Map(),
+              firstOrder: modIdx
+            });
           }
           const chEntry = semEntry.chapters.get(baseTitle);
           kps.forEach(item => {
@@ -256,12 +269,30 @@
             }
             item.questions.forEach(q => {
               chEntry.uniqueIds.add(q.id);
+              chEntry.questionMap.set(q.id, q);
               semEntry.uniqueIds.add(q.id);
               gradeEntry.uniqueIds.add(q.id);
             });
           });
         });
       }
+
+      // Register all whole-chapter groups globally for filtering & badge display
+      gradeMap.forEach((gEntry) => {
+        gEntry.semesters.forEach((sEntry) => {
+          sEntry.chapters.forEach((chEntry) => {
+            window._bankChapterGroupMap.set(chEntry.groupKey, {
+              key: chEntry.groupKey,
+              grade: chEntry.grade,
+              semester: chEntry.semester,
+              title: chEntry.title,
+              kpIds: [...chEntry.kpIdSet],
+              questions: [...chEntry.questionMap.values()],
+              count: chEntry.uniqueIds.size
+            });
+          });
+        });
+      });
 
       const orderedGrades = [...gradeMap.keys()].sort((a, b) => {
         const ai = gradeOrder.indexOf(a) < 0 ? 999 : gradeOrder.indexOf(a);
@@ -296,19 +327,35 @@
         return 9999;
       }
 
-      container.innerHTML = orderedGrades.map(grade => {
-        const { semesters, uniqueIds } = gradeMap.get(grade);
-        const gradeTotal = uniqueIds.size;
+      const activeFilter = state.chapterFilter || 'all';
+      const searchKw = String(state.sidebarSearch || '').trim().toLowerCase();
+      const selectedGradePill = state.sidebarGrade || '初一';
 
+      // Sync grade pills active state
+      document.querySelectorAll('.bank-grade-pill').forEach(pill => {
+        const g = pill.getAttribute('data-bank-grade');
+        pill.classList.toggle('is-active', !searchKw && g === selectedGradePill);
+      });
+
+      // Determine visible grades: search queries across all grades; otherwise filter by selectedGradePill
+      const visibleGrades = searchKw
+        ? orderedGrades
+        : (selectedGradePill === 'all' ? orderedGrades : orderedGrades.filter(g => g === selectedGradePill));
+
+      let totalRenderedChapters = 0;
+
+      const htmlParts = visibleGrades.map(grade => {
+        const { semesters } = gradeMap.get(grade);
         const orderedSemesters = [...semesters.keys()].sort((a, b) => {
           const ai = semesterOrder.indexOf(a) < 0 ? 999 : semesterOrder.indexOf(a);
           const bi = semesterOrder.indexOf(b) < 0 ? 999 : semesterOrder.indexOf(b);
           return ai - bi || a.localeCompare(b, 'zh-CN');
         });
 
-        const semesterHtml = orderedSemesters.map(semester => {
+        const semesterBlocks = [];
+
+        orderedSemesters.forEach(semester => {
           const semEntry = semesters.get(semester);
-          const semesterTotal = semEntry.uniqueIds.size;
           const chapterList = [...semEntry.chapters.values()].sort((a, b) => {
             const ka = getChapterSortKey(a.title);
             const kb = getChapterSortKey(b.title);
@@ -316,41 +363,78 @@
             return a.firstOrder - b.firstOrder;
           });
 
-          const itemsHtml = chapterList.map(ch => `
-            <details class="nav-chapter-group-card mb-2">
-              <summary>
-                <span>${escapeNavText(ch.title)}</span>
-                <span class="nav-chapter-group-badge">${ch.kps.length} 考点 · ${ch.uniqueIds.size} 题</span>
-              </summary>
-              <div class="nav-chapter-group-content space-y-1">
-                ${ch.kps.map(item => `
-                  <button type="button" class="chapter-tree-btn nav-topic-button" data-chapter="kp:${escapeNavText(item.node.id)}" title="${escapeNavText(item.node.name)}${item.hasProcedural ? '（含程序性知识）' : ''}">
-                    <span class="nav-topic-label flex items-center gap-1 min-w-0">
-                      <span class="truncate">${escapeNavText(item.node.name)}</span>
-                      ${item.hasProcedural ? '<span class="shrink-0 px-1 py-0.2 rounded text-[10px] font-semibold bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">程序性</span>' : ''}
-                    </span>
-                    <span class="nav-topic-count">${item.count}</span>
+          const chapterCards = [];
+          chapterList.forEach(ch => {
+            const chapMatches = !searchKw || ch.title.toLowerCase().includes(searchKw);
+            const visibleKps = searchKw && !chapMatches
+              ? ch.kps.filter(item => item.node.name.toLowerCase().includes(searchKw))
+              : ch.kps;
+
+            if (searchKw && !chapMatches && visibleKps.length === 0) return;
+
+            totalRenderedChapters++;
+            const hasActiveChild = visibleKps.some(item => `kp:${item.node.id}` === activeFilter);
+            const isGroupActive = activeFilter === ch.groupKey;
+            const isExpanded = Boolean(searchKw) || isGroupActive || hasActiveChild || _expandedChapterGroupKeys.has(ch.groupKey);
+
+            chapterCards.push(`
+              <div class="nav-chapter-group-card ${isGroupActive ? 'is-group-selected' : ''}" data-group-key="${escapeNavText(ch.groupKey)}">
+                <div class="nav-chapter-header-row">
+                  <button type="button" class="chapter-tree-btn nav-chapter-select-btn ${isGroupActive ? 'is-active' : ''}" data-chapter="${escapeNavText(ch.groupKey)}" title="点击筛选「${escapeNavText(ch.title)}」整章共 ${ch.uniqueIds.size} 题">
+                    <span class="truncate">${escapeNavText(ch.title)}</span>
+                    <span class="nav-chapter-group-badge">${ch.uniqueIds.size} 题</span>
                   </button>
-                `).join('')}
+                  <button type="button" class="nav-chapter-expand-btn" data-toggle-group="${escapeNavText(ch.groupKey)}" aria-label="展开或收起考点" title="展开/收起本章 ${ch.kps.length} 个考点">
+                    <svg class="w-3.5 h-3.5 transition-transform duration-150 ${isExpanded ? '' : '-rotate-90'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="nav-chapter-group-content space-y-0.5 ${isExpanded ? '' : 'hidden'}">
+                  ${visibleKps.map(item => {
+                    const kpVal = `kp:${item.node.id}`;
+                    const isKpActive = activeFilter === kpVal;
+                    return `
+                      <button type="button" class="chapter-tree-btn nav-topic-button ${isKpActive ? 'is-active' : ''}" data-chapter="${escapeNavText(kpVal)}" title="${escapeNavText(item.node.name)}${item.hasProcedural ? '（含程序性知识）' : ''}">
+                        <span class="nav-topic-label flex items-center gap-1.5 min-w-0">
+                          <span class="truncate">${escapeNavText(item.node.name)}</span>
+                          ${item.hasProcedural ? '<span class="shrink-0 px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-[#F2F7FF] text-[#0071E3]">程序性</span>' : ''}
+                        </span>
+                        <span class="nav-topic-count">${item.count}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
               </div>
-            </details>
-          `).join('');
+            `);
+          });
 
-          return `
-            <div class="mb-2 last:mb-0">
-              <div class="nav-semester-label"><span>${escapeNavText(semester)}</span><span>${semesterTotal} 题</span></div>
-              <div class="space-y-1">${itemsHtml}</div>
-            </div>
-          `;
-        }).join('');
+          if (chapterCards.length > 0) {
+            const semHeader = (searchKw || selectedGradePill === 'all')
+              ? `${escapeNavText(grade)} · ${escapeNavText(semester)}`
+              : `${escapeNavText(semester)}`;
+            semesterBlocks.push(`
+              <div class="mb-3 last:mb-0">
+                <div class="nav-semester-label"><span>${semHeader}</span><span>${semEntry.uniqueIds.size} 题</span></div>
+                <div class="space-y-1.5">${chapterCards.join('')}</div>
+              </div>
+            `);
+          }
+        });
 
-        return `
-          <details class="nav-grade-card" open>
-            <summary><span>${escapeNavText(grade)}</span><span class="text-xs font-semibold text-slate-500">${gradeTotal} 题</span></summary>
-            <div class="nav-grade-content">${semesterHtml}</div>
-          </details>
+        return semesterBlocks.join('');
+      }).filter(Boolean);
+
+      if (totalRenderedChapters === 0) {
+        container.innerHTML = `
+          <div class="py-8 text-center text-xs text-[#86868B]">
+            未找到匹配的章节或考点
+          </div>
         `;
-      }).join('');
+        return;
+      }
+
+      container.innerHTML = htmlParts.join('');
     }
 
     // Restore the basket on this browser; keep the built-in selection for first-time visitors.
@@ -457,6 +541,7 @@
       try {
         const prefs = {
           currentView: state.currentView,
+          sidebarGrade: state.sidebarGrade || '初一',
           chapterFilter: state.chapterFilter,
           pedagogyFilter: state.pedagogyFilter || 'all',
           typeFilter: state.typeFilter,
@@ -485,16 +570,21 @@
         const p = JSON.parse(saved);
         if (!p || typeof p !== 'object') return;
         if (p.currentView === 'bank' || p.currentView === 'paper' || p.currentView === 'myPapers' || p.currentView === 'graph' || p.currentView === 'procedural') state.currentView = p.currentView;
+        if (typeof p.sidebarGrade === 'string' && ['all', '六年级', '初一', '初二', '初三'].includes(p.sidebarGrade)) {
+          state.sidebarGrade = p.sidebarGrade;
+        }
         if (typeof p.chapterFilter === 'string') {
           const isValidKp = p.chapterFilter.startsWith('kp:') &&
             Array.isArray(window.KNOWLEDGE_NODES) &&
             window.KNOWLEDGE_NODES.some(n => n && n.id === p.chapterFilter.slice(3));
           const isValidSection = p.chapterFilter.startsWith('section:') &&
             Boolean(window.CurriculumCatalogService && window.CurriculumCatalogService.getSectionById(p.chapterFilter.slice(8)));
+          const isValidChapGroup = p.chapterFilter.startsWith('chapgroup:') && p.chapterFilter.split('|').length === 3;
           const isValidChapter = p.chapterFilter === 'all' ||
             p.chapterFilter === '2.3' ||
             isValidKp ||
             isValidSection ||
+            isValidChapGroup ||
             (!isFinishedPaperChapter(p.chapterFilter) && Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.some(q => q.chapter === p.chapterFilter));
           state.chapterFilter = isValidChapter ? p.chapterFilter : 'all';
         }
@@ -560,28 +650,23 @@
       }
     }
 
-    // Application State
+    // Application State (Cold-start empty basket; featured papers live in 我的组卷 -> 平台精选)
     const state = {
       currentView: 'bank', // 'bank' | 'myPapers' | 'paper' | 'graph' | 'procedural'
-      selectedIds: new Set([
-        'ch3_1_1_1', 'ch3_1_1_2', 'ch3_1_1_12', 'ch3_1_1_13',
-        'ch3_1_2_1', 'ch3_1_2_2', 'ch3_1_2_6', 'ch3_1_3_3', 'ch3_1_3_4', 'ch3_2_1_1',
-        'alg_oct30_20', 'ch3_1_3_10', 'ch3_2_1_5', 'alg_oct30_10',
-        'ch3_1_1_4', 'ch3_1_2_11', 'ch3_1_2_12', 'ch3_1_3_1', 'ch3_1_3_2', 'ch3_2_1_7', 'ch3_2_1_8',
-        'alg_oct30_9', 'ch3_1_2_20', 'alg_oct30_24',
-        'ch3_1_1_18', 'ch3_1_1_20', 'alg_oct30_7', 'alg_oct30_13', 'g7_2_9',
-        'ch3_1_2_16', 'alg_oct30_17', 'op_oct30_13', 'ch3_2_1_14', 'alg_oct30_11'
-      ]),
+      selectedIds: new Set(),
       myPapers: [],
       activePaperId: null,
       paperTitle: '',
       paperSubtitle: '',
       answerSpaceHeights: {},
+      sidebarGrade: '初一',
+      sidebarSearch: '',
       chapterFilter: 'all',
       pedagogyFilter: 'all',
       typeFilter: 'all',
       diffFilter: 'all',
       searchKeyword: '',
+      pageAnalysisExpanded: false,
       paperViewMode: 'student', // 'student' | 'teacher'
       paperOrderMode: 'added', // 'added' | 'type'
       isDoubleColumn: false,
@@ -611,6 +696,16 @@
       return [...state.selectedIds].map(id => byId.get(id)).filter(Boolean);
     }
 
+    function _getNormQType(q) {
+      if (typeof normalizeQuestionType === 'function') return normalizeQuestionType(q);
+      if (!q) return 'calc';
+      if (q.type === 'choice' || q.type === 'blank' || q.type === 'judge' || q.type === 'calc') return q.type;
+      if (q.typeName === '单选题') return 'choice';
+      if (q.typeName === '填空题') return 'blank';
+      if (q.typeName === '判断题') return 'judge';
+      return 'calc';
+    }
+
     function moveSelectedQuestion(id, offset) {
       const orderedIds = [...state.selectedIds];
       const index = orderedIds.indexOf(id);
@@ -621,10 +716,10 @@
         if (targetIndex < 0 || targetIndex >= orderedIds.length) return;
       } else {
         const questionById = new Map(QUESTION_BANK.map(question => [question.id, question]));
-        const movingType = questionById.get(id)?.type;
+        const movingType = _getNormQType(questionById.get(id));
         if (!movingType) return;
         const sameTypePositions = orderedIds
-          .map((questionId, position) => questionById.get(questionId)?.type === movingType ? position : -1)
+          .map((questionId, position) => _getNormQType(questionById.get(questionId)) === movingType ? position : -1)
           .filter(position => position >= 0);
         const typePosition = sameTypePositions.indexOf(index);
         const targetTypePosition = typePosition + offset;
@@ -635,8 +730,42 @@
       state.selectedIds = new Set(orderedIds);
       updateStats();
       renderBasketDrawer();
-      renderQuestionList();
       if (state.currentView === 'paper') renderPaper();
+    }
+
+    function reorderSelectedQuestion(draggedId, targetId, placeAfter = false) {
+      if (!draggedId || !targetId || draggedId === targetId) return;
+      const orderedIds = [...state.selectedIds];
+      const fromIdx = orderedIds.indexOf(draggedId);
+      if (fromIdx < 0) return;
+      orderedIds.splice(fromIdx, 1);
+      const toIdx = orderedIds.indexOf(targetId);
+      if (toIdx < 0) return;
+      orderedIds.splice(placeAfter ? toIdx + 1 : toIdx, 0, draggedId);
+      state.selectedIds = new Set(orderedIds);
+      updateStats();
+      renderBasketDrawer();
+      if (state.currentView === 'paper') renderPaper();
+    }
+
+    function replaceSelectedQuestion(oldId, newId) {
+      if (!oldId || !newId || oldId === newId) return null;
+      const prevIds = [...state.selectedIds];
+      const idx = prevIds.indexOf(oldId);
+      if (idx < 0) return null;
+      const nextIds = prevIds.filter(id => id !== newId);
+      const targetIdx = nextIds.indexOf(oldId);
+      if (targetIdx < 0) return null;
+      nextIds[targetIdx] = newId;
+      state.selectedIds = new Set(nextIds);
+      updateStats();
+      renderBasketDrawer();
+      if (typeof syncQuestionCardCartDom === 'function') {
+        syncQuestionCardCartDom(oldId);
+        syncQuestionCardCartDom(newId);
+      }
+      if (state.currentView === 'paper') renderPaper();
+      return prevIds;
     }
 
     // Helper: Toast notification

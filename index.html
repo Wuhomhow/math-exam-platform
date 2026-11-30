@@ -16,61 +16,61 @@
 
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+<body class="bg-[#F5F5F7] text-[#1D1D1F] min-h-screen flex flex-col antialiased">
 
-  <!-- Top Global Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 no-print">
+  <!-- Top Global Header (Apple Frosted Glass) -->
+  <header class="apple-glass-header sticky top-0 z-40 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between gap-2 h-14 sm:h-16">
+      <div class="flex items-center justify-between gap-2 h-14 sm:h-[60px]">
         <!-- Logo & Brand -->
         <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 shrink-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[#0F766E] bg-[#F0FDFA] flex items-center justify-center text-[#0F766E] shrink-0">
+          <div class="w-9 h-9 rounded-[11px] bg-[#0071E3] shadow-sm flex items-center justify-center text-white shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
             </svg>
           </div>
           <div class="flex flex-col justify-center min-w-0">
             <div class="flex items-baseline gap-2.5 whitespace-nowrap">
-              <span class="text-lg sm:text-xl font-bold tracking-tight text-[#0F766E] whitespace-nowrap">题典网</span>
-              <span class="hidden lg:inline-block text-xs font-medium text-[#115E59] tracking-wider border-l border-slate-200 pl-2.5 whitespace-nowrap">好题成典，组卷有方</span>
+              <span class="text-lg sm:text-[19px] font-semibold tracking-tight text-[#1D1D1F] whitespace-nowrap">题典网</span>
+              <span class="hidden lg:inline-block text-xs font-normal text-[#86868B] border-l border-black/10 pl-2.5 whitespace-nowrap">好题成典，组卷有方</span>
             </div>
-            <span class="md:hidden text-[11px] font-medium text-[#115E59] tracking-wide leading-tight whitespace-nowrap">好题成典，组卷有方</span>
+            <span class="md:hidden text-[11px] font-normal text-[#86868B] leading-tight whitespace-nowrap">好题成典，组卷有方</span>
           </div>
         </div>
 
         <!-- Navigation Tabs (Desktop & Tablet >= 768px) -->
-        <nav class="hidden md:flex items-center gap-1 rounded-lg bg-slate-100 border border-slate-200 p-1 shrink-0">
-          <button id="navBankBtn" type="button" class="nav-tab is-active px-2.5 lg:px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-semibold transition-all whitespace-nowrap">
+        <nav class="hidden md:flex items-center gap-0.5 apple-seg-track shrink-0">
+          <button id="navBankBtn" type="button" class="nav-tab is-active px-3 lg:px-4 py-1.5 rounded-[8px] text-xs lg:text-[13px] font-medium transition-all whitespace-nowrap">
             题库选题
           </button>
-          <button id="navGraphBtn" type="button" class="nav-tab px-2.5 lg:px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-semibold transition-all whitespace-nowrap">
+          <button id="navGraphBtn" type="button" class="nav-tab px-3 lg:px-4 py-1.5 rounded-[8px] text-xs lg:text-[13px] font-medium transition-all whitespace-nowrap">
             题目图谱
           </button>
-          <button id="navProceduralBtn" type="button" class="nav-tab px-2.5 lg:px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-semibold transition-all whitespace-nowrap">
+          <button id="navProceduralBtn" type="button" class="nav-tab px-3 lg:px-4 py-1.5 rounded-[8px] text-xs lg:text-[13px] font-medium transition-all whitespace-nowrap">
             程序性知识
           </button>
-          <button id="navPaperBtn" type="button" class="nav-tab px-2.5 lg:px-3.5 py-1.5 rounded-md text-xs lg:text-sm font-semibold transition-all whitespace-nowrap">
+          <button id="navPaperBtn" type="button" class="nav-tab px-3 lg:px-4 py-1.5 rounded-[8px] text-xs lg:text-[13px] font-medium transition-all whitespace-nowrap">
             我的组卷
           </button>
         </nav>
 
         <!-- Right Quick Actions -->
-        <div class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
+        <div class="flex items-center space-x-2 shrink-0">
           <!-- Guide Trigger Button -->
-          <button id="btnOpenGuide" type="button" class="btn-secondary inline-flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium transition whitespace-nowrap" aria-label="使用指引">
-            <svg class="w-4 h-4 text-[#0F766E] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button id="btnOpenGuide" type="button" class="btn-secondary inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs sm:text-[13px] font-medium transition whitespace-nowrap" aria-label="使用指引">
+            <svg class="w-4 h-4 text-[#0071E3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            <span class="hidden sm:inline">使用指引</span>
+            <span class="hidden sm:inline">指引</span>
           </button>
 
-          <!-- Basket Trigger Button -->
-          <button id="btnOpenBasket" class="btn-primary relative inline-flex items-center space-x-1.5 sm:space-x-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">
+          <!-- Basket Trigger Button (Apple Pill CTA) -->
+          <button id="btnOpenBasket" class="btn-primary relative inline-flex items-center space-x-1.5 sm:space-x-2 px-3 sm:px-4 py-1.5 text-xs sm:text-[13px] font-medium transition whitespace-nowrap">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
             </svg>
             <span>试题篮</span>
-            <span id="basketBadge" class="bg-[#CCFBF1] text-[#115E59] text-xs px-1.5 sm:px-2 py-0.5 rounded-full font-bold">0</span>
+            <span id="basketBadge" class="bg-white/25 text-white text-xs px-1.5 sm:px-2 py-0.2 rounded-full font-bold leading-5">0</span>
           </button>
         </div>
       </div>
@@ -78,48 +78,65 @@
   </header>
 
   <!-- Mobile Tab Switcher (< 768px) -->
-  <div class="md:hidden px-3 py-2 border-b border-slate-200 bg-white no-print">
-    <div class="flex gap-1 rounded-lg bg-slate-100 border border-slate-200 p-1">
-      <button id="mobileNavBank" type="button" class="nav-tab is-active flex-1 py-1.5 px-1 rounded-md text-center text-xs font-semibold transition-all whitespace-nowrap">题库选题</button>
-      <button id="mobileNavGraph" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-md text-center text-xs font-semibold transition-all whitespace-nowrap">题目图谱</button>
-      <button id="mobileNavProcedural" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-md text-center text-xs font-semibold transition-all whitespace-nowrap">程序性知识</button>
-      <button id="mobileNavPaper" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-md text-center text-xs font-semibold transition-all whitespace-nowrap">我的组卷</button>
+  <div class="md:hidden px-3 py-2 border-b border-black/5 bg-white/80 backdrop-blur-md no-print">
+    <div class="flex gap-0.5 apple-seg-track">
+      <button id="mobileNavBank" type="button" class="nav-tab is-active flex-1 py-1.5 px-1 rounded-[8px] text-center text-xs font-semibold transition-all whitespace-nowrap">题库选题</button>
+      <button id="mobileNavGraph" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-[8px] text-center text-xs font-semibold transition-all whitespace-nowrap">题目图谱</button>
+      <button id="mobileNavProcedural" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-[8px] text-center text-xs font-semibold transition-all whitespace-nowrap">程序性知识</button>
+      <button id="mobileNavPaper" type="button" class="nav-tab flex-1 py-1.5 px-1 rounded-[8px] text-center text-xs font-semibold transition-all whitespace-nowrap">我的组卷</button>
     </div>
   </div>
 
   <!-- VIEW 1: 题库选题中心 (Question Bank) -->
-  <main id="viewQuestionBank" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-12 no-print">
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6">
+  <main id="viewQuestionBank" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 pb-14 no-print">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 sm:gap-6">
 
-      <!-- Left Sidebar: Chapter & Knowledge Point Tree -->
+      <!-- Left Sidebar: Grade Capsules + Search + Chapter & Knowledge Point Tree -->
       <aside class="lg:col-span-1 space-y-4 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto">
-        <!-- Unified grade / semester navigation -->
         <div class="ui-card p-3.5 sm:p-4">
           <!-- Clickable Header on Mobile for folding -->
-          <div id="catalogHeaderToggle" class="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 border-b border-slate-100 cursor-pointer lg:cursor-default select-none">
-            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
-              <svg class="w-4 h-4 text-[#0F766E] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <div id="catalogHeaderToggle" class="flex items-center justify-between gap-2 pb-2.5 border-b border-black/5 cursor-pointer lg:cursor-default select-none">
+            <h3 class="text-sm font-semibold text-[#1D1D1F] flex items-center gap-2 shrink-0 whitespace-nowrap">
+              <svg class="w-4 h-4 text-[#0071E3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
               </svg>
               <span>题库目录</span>
             </h3>
-            <!-- Mobile Toggle Indicator & Active Chapter Badge -->
             <div class="flex items-center gap-1.5 sm:gap-2 lg:hidden min-w-0">
-              <span id="mobileActiveChapterBadge" class="text-xs text-[#0F766E] bg-[#F0FDFA] border border-[#CCFBF1] px-2 py-0.5 rounded font-medium max-w-[120px] sm:max-w-[180px] truncate">已选题库</span>
-              <span class="text-xs text-slate-400 font-normal whitespace-nowrap shrink-0">展开/收起</span>
-              <svg id="mobileCatalogChevron" class="w-4 h-4 text-slate-400 transition-transform duration-200 -rotate-90 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <span id="mobileActiveChapterBadge" class="text-xs text-[#0071E3] bg-[#F2F7FF] px-2 py-0.5 rounded-full font-medium max-w-[130px] sm:max-w-[180px] truncate">全部试题</span>
+              <span class="text-xs text-[#86868B] font-normal whitespace-nowrap shrink-0">展开</span>
+              <svg id="mobileCatalogChevron" class="w-4 h-4 text-[#86868B] transition-transform duration-200 -rotate-90 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
               </svg>
             </div>
           </div>
 
-          <!-- Catalog Body: Hidden by default on mobile (<lg), block on PC (lg) -->
-          <div id="catalogBodyContainer" class="mt-3 space-y-3">
-            <button id="treeChapterAll" type="button" class="chapter-tree-btn is-active w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold" data-chapter="all">
-              <span>已选题库</span>
-              <span id="allQuestionCount" class="text-xs font-bold">6160 题</span>
+          <!-- Catalog Body -->
+          <div id="catalogBodyContainer" class="mt-3 space-y-2.5">
+            <button id="treeChapterAll" type="button" class="chapter-tree-btn is-active w-full flex items-center justify-between gap-3 px-3 py-2 rounded-[10px] border border-black/5 text-[13px] font-semibold" data-chapter="all">
+              <span>全部试题</span>
+              <span id="allQuestionCount" class="text-xs font-semibold">6160 题</span>
             </button>
-            <div id="chapterNavigationTree" class="space-y-3" aria-label="按年级和册次浏览题目"></div>
+
+            <!-- Grade Segmented Switcher -->
+            <div class="grid grid-cols-5 gap-0.5 apple-seg-track" id="bankGradePills" role="tablist" aria-label="切换年级目录">
+              <button type="button" class="bank-grade-pill" data-bank-grade="六年级">六年级</button>
+              <button type="button" class="bank-grade-pill is-active" data-bank-grade="初一">初一</button>
+              <button type="button" class="bank-grade-pill" data-bank-grade="初二">初二</button>
+              <button type="button" class="bank-grade-pill" data-bank-grade="初三">初三</button>
+              <button type="button" class="bank-grade-pill" data-bank-grade="all">全部</button>
+            </div>
+
+            <!-- Instant Catalog Search -->
+            <div class="relative">
+              <input type="text" id="bankCatalogSearchInput" placeholder="搜章节或考点名称..." class="w-full pl-8 pr-7 py-1.5 text-xs">
+              <svg class="w-3.5 h-3.5 text-[#86868B] absolute left-2.5 top-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              <button type="button" id="btnClearBankCatalogSearch" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-[#86868B] hover:text-[#1D1D1F] hover:bg-black/5 flex items-center justify-center text-xs leading-none" aria-label="清空目录搜索">×</button>
+            </div>
+
+            <div id="chapterNavigationTree" class="space-y-2.5 pt-0.5" aria-label="按年级和册次浏览题目"></div>
           </div>
         </div>
       </aside>
@@ -128,11 +145,11 @@
       <section class="lg:col-span-3 space-y-4">
 
         <!-- Filter Toolbar -->
-        <div class="ui-card p-4 space-y-3">
+        <div class="ui-card p-4 sm:px-5 space-y-3">
 
           <!-- Type Filter -->
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-slate-500 font-medium w-16">试题题型：</span>
+            <span class="text-[#86868B] font-medium w-16">试题题型</span>
             <div class="flex flex-wrap gap-1.5" id="typeFilters">
               <button class="filter-type-btn is-active" data-type="all">全部</button>
               <button class="filter-type-btn" data-type="choice">单选题</button>
@@ -144,19 +161,19 @@
 
           <!-- Difficulty Filter -->
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-slate-500 font-medium w-16">难易程度：</span>
+            <span class="text-[#86868B] font-medium w-16">难易程度</span>
             <div class="flex flex-wrap gap-1.5" id="diffFilters">
-              <button class="filter-diff-btn px-3 py-1 rounded-md is-active" data-diff="all">全部</button>
-              <button class="filter-diff-btn px-3 py-1 rounded-md" data-diff="容易">容易</button>
-              <button class="filter-diff-btn px-3 py-1 rounded-md" data-diff="较易">较易</button>
-              <button class="filter-diff-btn px-3 py-1 rounded-md" data-diff="中等">中等</button>
-              <button class="filter-diff-btn px-3 py-1 rounded-md" data-diff="较难">较难</button>
+              <button class="filter-diff-btn px-3 py-1 is-active" data-diff="all">全部</button>
+              <button class="filter-diff-btn px-3 py-1" data-diff="容易">容易</button>
+              <button class="filter-diff-btn px-3 py-1" data-diff="较易">较易</button>
+              <button class="filter-diff-btn px-3 py-1" data-diff="中等">中等</button>
+              <button class="filter-diff-btn px-3 py-1" data-diff="较难">较难</button>
             </div>
           </div>
 
-          <!-- Pedagogy Tag Filter (Shown for Pilot Standard Sections) -->
-          <div id="pedagogyFilterRow" class="hidden flex flex-wrap items-center gap-2 text-xs pt-2 border-t border-slate-100">
-            <span class="text-slate-500 font-medium w-16">题目定位：</span>
+          <!-- Pedagogy Tag Filter -->
+          <div id="pedagogyFilterRow" class="hidden flex flex-wrap items-center gap-2 text-xs pt-2 border-t border-black/5">
+            <span class="text-[#86868B] font-medium w-16">题目定位</span>
             <div class="flex flex-wrap gap-1.5" id="pedagogyFilters">
               <button class="filter-pedagogy-btn filter-type-btn is-active" data-pedagogy="all">全部</button>
               <button class="filter-pedagogy-btn filter-type-btn" data-pedagogy="procedural_featured">程序性精选</button>
@@ -166,24 +183,30 @@
           </div>
 
           <!-- Search & Batch Actions Row -->
-          <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+          <div class="pt-3 border-t border-black/5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
             <div class="relative flex-1 max-w-md">
-              <input type="text" id="searchInput" placeholder="搜索题干内容、公式、考点标签..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs">
-              <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <input type="text" id="searchInput" placeholder="搜索题干、公式、考点标签（按 / 快捷聚焦）..." class="w-full pl-8 pr-8 py-2 text-xs">
+              <svg class="w-4 h-4 text-[#86868B] absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
               </svg>
+              <button type="button" id="btnClearSearchInput" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-[#86868B] hover:text-[#1D1D1F] hover:bg-black/5 flex items-center justify-center text-sm leading-none" aria-label="清空检索词">×</button>
             </div>
 
-            <!-- Batch Buttons -->
-            <div class="flex items-center space-x-2">
-              <button id="btnSelectAll" class="btn-secondary px-3 py-1.5 rounded-lg font-medium transition">
-                本页全选入篮
+            <!-- Batch Buttons (Removed accidental Clear Basket; added Expand All Analysis) -->
+            <div class="flex items-center gap-2">
+              <button id="btnTogglePageAnalysis" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 font-medium transition">
+                <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                <span id="togglePageAnalysisText">展开本页解析</span>
               </button>
-              <button id="btnClearBasket" class="btn-danger-outline px-3 py-1.5 rounded-lg font-medium transition">
-                清空试题篮
+              <button id="btnSelectAll" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 font-medium transition">
+                <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                <span>本页全选入篮</span>
               </button>
             </div>
           </div>
+
+          <!-- Active Filter Summary Breadcrumb -->
+          <div id="activeFilterBar" class="hidden pt-2.5 border-t border-black/5 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
 
         </div>
 
@@ -216,10 +239,10 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
           <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-[#F0FDFA] border border-[#CCFBF1] text-[#0F766E] flex items-center justify-center font-bold text-sm">🕸️</span>
+            <span class="w-8 h-8 rounded-lg bg-[#F2F7FF] border border-[#C7E0FF] text-[#0071E3] flex items-center justify-center font-bold text-sm">🕸️</span>
             <div>
-              <h2 class="text-sm sm:text-base font-bold text-slate-900">数学题目知识图谱</h2>
-              <p class="text-[11px] text-slate-500">覆盖六至九年级 432 个知识节点（363 个核心考点）· 637 条先修关系 · 3,521 道题目双向关联</p>
+              <h2 class="text-sm sm:text-base font-bold text-[#1D1D1F]">数学题目知识图谱</h2>
+              <p class="text-[11px] text-[#86868B]">覆盖六至九年级 432 个知识节点（363 个核心考点）· 637 条先修关系 · 6,160 道题目双向关联</p>
             </div>
           </div>
           <div id="graphSearchBoxWrapper" class="relative flex-1 max-w-xs ml-auto sm:ml-2">
@@ -278,7 +301,7 @@
             <span>仅显示有已审核题目的节点</span>
           </label>
         </div>
-        <button type="button" id="btnGraphResetFilters" class="text-slate-500 hover:text-[#0F766E] px-2.5 py-1 rounded border border-slate-200 hover:border-[#0F766E] transition">
+        <button type="button" id="btnGraphResetFilters" class="text-slate-500 hover:text-[#0071E3] px-2.5 py-1 rounded border border-slate-200 hover:border-[#0071E3] transition">
           重置筛选
         </button>
       </div>
@@ -289,7 +312,7 @@
       <aside class="lg:col-span-3 ui-card p-3.5 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
         <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
           <span class="text-xs font-bold text-slate-800">📚 知识体系目录</span>
-          <span id="graphSidebarNodeCount" class="text-[11px] font-semibold text-[#0F766E] bg-[#F0FDFA] px-2 py-0.5 rounded-full border border-[#CCFBF1]">363 个考点</span>
+          <span id="graphSidebarNodeCount" class="text-[11px] font-semibold text-[#0071E3] bg-[#F2F7FF] px-2 py-0.5 rounded-full border border-[#E8F2FF]">363 个考点</span>
         </div>
         <div id="graphSidebarTree"></div>
       </aside>
@@ -318,7 +341,7 @@
               </div>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="btnGraphToggleHop" class="px-2.5 py-1 rounded border border-slate-200 hover:border-[#0F766E] text-slate-700 font-medium transition">扩展二度关系 (2跳)</button>
+              <button type="button" id="btnGraphToggleHop" class="px-2.5 py-1 rounded border border-slate-200 hover:border-[#0071E3] text-slate-700 font-medium transition">扩展二度关系 (2跳)</button>
               <button type="button" id="btnGraphZoomIn" class="px-2 py-1 rounded border border-slate-200 hover:bg-slate-50" title="放大">＋</button>
               <button type="button" id="btnGraphZoomOut" class="px-2 py-1 rounded border border-slate-200 hover:bg-slate-50" title="缩小">－</button>
               <button type="button" id="btnGraphResetLayout" class="px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-50 text-slate-600" title="恢复初始布局">复位</button>
@@ -379,12 +402,12 @@
   <main id="viewProceduralKnowledge" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-14 no-print">
     <!-- 移动端顶部目录抽屉触发条 (< lg) -->
     <div class="lg:hidden mb-3 flex items-center justify-between gap-2 ui-card px-3.5 py-2.5">
-      <button type="button" id="btnProcMobileDrawerOpen" class="inline-flex items-center gap-2 text-xs font-bold text-[#0F766E] min-w-0">
+      <button type="button" id="btnProcMobileDrawerOpen" class="inline-flex items-center gap-2 text-xs font-bold text-[#0071E3] min-w-0">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
         </svg>
         <span class="shrink-0">章节目录</span>
-        <span id="procMobileActiveSectionBadge" class="px-2 py-0.5 rounded bg-[#F0FDFA] border border-[#CCFBF1] text-[#115E59] font-semibold truncate max-w-[180px]">加载中...</span>
+        <span id="procMobileActiveSectionBadge" class="px-2 py-0.5 rounded bg-[#F2F7FF] border border-[#E8F2FF] text-[#005BB5] font-semibold truncate max-w-[180px]">加载中...</span>
       </button>
       <span class="text-[11px] text-slate-400 shrink-0">点击切换小节</span>
     </div>
@@ -399,13 +422,13 @@
         <div class="ui-card p-3.5 sm:p-4 flex flex-col lg:max-h-[calc(100vh-6rem)] min-h-0">
           <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 shrink-0">
             <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0F766E] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-4 h-4 text-[#0071E3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
               </svg>
               <span>章节目录</span>
             </h3>
             <div class="flex items-center gap-2">
-              <span id="procSidebarTotalBadge" class="text-[11px] font-semibold text-[#0F766E] bg-[#F0FDFA] border border-[#CCFBF1] px-2 py-0.5 rounded-full"></span>
+              <span id="procSidebarTotalBadge" class="text-[11px] font-semibold text-[#0071E3] bg-[#F2F7FF] border border-[#E8F2FF] px-2 py-0.5 rounded-full"></span>
               <button type="button" id="btnProcMobileDrawerClose" class="lg:hidden p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100" aria-label="关闭目录">✕</button>
             </div>
           </div>
@@ -420,7 +443,7 @@
             </div>
 
             <div class="relative">
-              <input type="text" id="procSearchInput" placeholder="搜索小节号、名称或关键词..." class="w-full pl-8 pr-7 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#0F766E]">
+              <input type="text" id="procSearchInput" placeholder="搜索小节号、名称或关键词..." class="w-full pl-8 pr-7 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#0071E3]">
               <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
               </svg>
@@ -459,30 +482,35 @@
           <button id="btnBackToBank" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition">
             <span>返回选题</span>
           </button>
-          <div id="paperActiveMetaBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F0FDFA] border border-[#CCFBF1] text-xs text-slate-700"></div>
+          <div id="paperActiveMetaBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F2F7FF] border border-[#E8F2FF] text-xs text-slate-700"></div>
         </div>
 
-        <!-- 右侧：保存、截图、导出与打印核心操作 -->
+        <!-- 右侧：保存、投屏、截图、导出与打印核心操作 -->
         <div class="flex items-center flex-wrap gap-2">
-          <button id="btnSavePaperToolbar" type="button" class="btn-secondary relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0F766E] border-[#99F6E4] hover:bg-[#F0FDFA] transition" title="将当前试卷保存到我的组卷">
+          <button id="btnSpotlightPaper" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0071E3] transition" title="进入全屏课堂投屏讲题模式（支持明亮白板/深色黑板切换）">
+            <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <span>课堂投屏</span>
+          </button>
+
+          <button id="btnSavePaperToolbar" type="button" class="btn-secondary relative inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0071E3] transition" title="将当前试卷保存到我的组卷">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
             <span class="save-paper-btn-text">保存组卷</span>
             <span class="save-paper-dirty-dot hidden w-2 h-2 rounded-full bg-amber-500"></span>
           </button>
 
-          <button id="btnScreenshotPaper" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition" title="将当前预览试卷高清截图并复制到剪贴板">
-            <svg class="w-3.5 h-3.5 text-[#0F766E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-            <span class="screenshot-btn-text">截图复制试卷</span>
+          <button id="btnScreenshotPaper" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition" title="将当前预览试卷高清截图并复制到剪贴板">
+            <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
+            <span class="screenshot-btn-text">截图整卷</span>
           </button>
 
-          <button id="btnExportWord" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">
+          <button id="btnExportWord" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold transition">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>导出 Word</span>
           </button>
 
-          <button id="btnPrintPaper" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">
+          <button id="btnPrintPaper" type="button" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold transition">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            <span>打印 / 保存 PDF</span>
+            <span>打印 / PDF</span>
           </button>
         </div>
       </div>
@@ -526,18 +554,23 @@
     </div>
   </main>
 
-  <!-- DRAWER: 试题篮抽屉 (Slide-over Cart) -->
-  <div id="basketDrawerOverlay" class="fixed inset-0 bg-slate-900/40 z-50 transition-opacity hidden no-print"></div>
-  <div id="basketDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-50 border-l border-slate-200 transform translate-x-full transition-transform duration-300 flex flex-col no-print">
+  <!-- DRAWER: 试题篮抽屉 (Slide-over Cart with Drag-and-Drop & Type Grouping) -->
+  <div id="basketDrawerOverlay" class="fixed inset-0 bg-black/35 backdrop-blur-[2px] z-50 transition-opacity hidden no-print"></div>
+  <div id="basketDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[#F5F5F7] z-50 border-l border-black/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col no-print">
     <!-- Drawer Header -->
-    <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-[#F0FDFA]">
-      <div class="flex items-center space-x-2">
-        <svg class="w-5 h-5 text-[#0F766E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
-        </svg>
-        <h3 class="font-bold text-slate-900 text-base">试题篮 (<span id="drawerCount" class="text-[#0F766E]">0</span>)</h3>
+    <div class="px-5 py-4 border-b border-black/5 flex items-center justify-between bg-white/90 backdrop-blur-md">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-7 h-7 rounded-lg bg-[#F2F7FF] text-[#0071E3] flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-semibold text-[#1D1D1F] text-sm sm:text-base leading-tight">试题篮 (<span id="drawerCount" class="text-[#0071E3]">0</span>)</h3>
+          <p class="text-[11px] text-[#86868B]">支持按住手柄拖拽调序</p>
+        </div>
       </div>
-      <button id="btnCloseBasket" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition">
+      <button id="btnCloseBasket" class="p-1.5 rounded-full text-[#86868B] hover:text-[#1D1D1F] hover:bg-black/5 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
         </svg>
@@ -545,73 +578,79 @@
     </div>
 
     <!-- Drawer Body -->
-    <div class="flex-1 overflow-y-auto p-4 space-y-3" id="basketItemsList">
+    <div class="flex-1 overflow-y-auto p-4 space-y-2.5" id="basketItemsList">
       <!-- Items dynamically populated -->
     </div>
 
     <!-- Drawer Footer -->
-    <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-3">
-      <div class="flex items-center justify-between text-xs text-slate-600">
-        <div>当前选题题目：<b id="drawerSummaryCount" class="text-[#0F766E]">0</b> 题</div>
-        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-200/70 text-[11px]" title="组卷题目排列顺序">
-          <button id="btnDrawerOrderByAdded" type="button" class="seg-btn is-active px-2 py-0.5 rounded-md">按加入顺序</button>
-          <button id="btnDrawerOrderByType" type="button" class="seg-btn px-2 py-0.5 rounded-md">按题型分组</button>
+    <div class="p-4 border-t border-black/5 bg-white space-y-3">
+      <div class="flex items-center justify-between text-xs text-[#6E6E73]">
+        <div>已选共 <b id="drawerSummaryCount" class="text-[#0071E3]">0</b> 题</div>
+        <div class="inline-flex apple-seg-track text-[11px]" title="组卷题目排列顺序">
+          <button id="btnDrawerOrderByAdded" type="button" class="seg-btn is-active px-2.5 py-0.5 rounded-[7px]">按加入顺序</button>
+          <button id="btnDrawerOrderByType" type="button" class="seg-btn px-2.5 py-0.5 rounded-[7px]">按题型分组</button>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <button id="btnClearBasketDrawer" class="btn-danger-outline py-2 px-2 rounded-lg text-xs font-semibold transition">
+        <button id="btnClearBasketDrawer" class="btn-danger-outline py-2 px-2 text-xs font-semibold transition">
           清空试题篮
         </button>
-        <button id="btnSavePaperDrawer" type="button" class="btn-secondary py-2 px-2 rounded-lg text-xs font-semibold text-[#0F766E] transition">
+        <button id="btnSavePaperDrawer" type="button" class="btn-secondary py-2 px-2 text-xs font-semibold text-[#0071E3] transition">
           保存组卷
         </button>
-        <button id="btnDrawerGoPaper" class="btn-primary py-2 px-2 rounded-lg text-xs font-bold transition">
+        <button id="btnDrawerGoPaper" class="btn-primary py-2 px-2 text-xs font-semibold transition">
           排版预览 &rarr;
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none no-print"></div>
+  <!-- Toast Container (Apple Floating Capsule Center-Bottom) -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center space-y-2 pointer-events-none no-print"></div>
 
-  <!-- ================== 举一反三 · 相似题推荐弹窗 ================== -->
-  <div id="similarQuestionsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-3 sm:p-6 no-print">
-    <div class="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-xl border border-slate-200 flex flex-col overflow-hidden" id="similarModalCard">
-      <!-- 弹窗顶栏 (统一青绿色主色) -->
-      <div class="bg-[#0F766E] px-5 py-3.5 flex items-center justify-between text-white shrink-0">
+  <!-- ================== 举一反三 · 相似题推荐 / 换一题弹窗 ================== -->
+  <div id="similarQuestionsModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/45 backdrop-blur-sm p-3 sm:p-6 no-print">
+    <div class="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-[20px] shadow-2xl border border-black/5 flex flex-col overflow-hidden" id="similarModalCard">
+      <div class="px-5 py-4 border-b border-black/5 flex items-center justify-between bg-white shrink-0">
         <div class="flex items-center space-x-2.5">
-          <span class="text-xl">🎯</span>
+          <span class="w-8 h-8 rounded-xl bg-[#F2F7FF] text-[#0071E3] flex items-center justify-center text-base">✦</span>
           <div class="flex items-center gap-2">
-            <h3 class="font-bold text-base sm:text-lg" id="similarModalTitle">举一反三 · 相似题推荐</h3>
-            <span id="similarModalCountBadge" class="text-xs bg-[#115E59] text-[#CCFBF1] px-2.5 py-0.5 rounded-full font-semibold">0 题</span>
+            <h3 class="font-semibold text-base sm:text-lg text-[#1D1D1F]" id="similarModalTitle">举一反三 · 相似题推荐</h3>
+            <span id="similarModalCountBadge" class="text-xs bg-[#E8F2FF] text-[#0071E3] px-2.5 py-0.5 rounded-full font-semibold">0 题</span>
           </div>
         </div>
-        <button id="closeSimilarModalBtn" type="button" class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition text-xl leading-none" title="关闭 (Esc)">✕</button>
+        <button id="closeSimilarModalBtn" type="button" class="text-[#86868B] hover:text-[#1D1D1F] p-1.5 rounded-full hover:bg-black/5 transition text-lg leading-none" title="关闭 (Esc)">✕</button>
       </div>
 
-      <!-- 原题考法简要提示栏 -->
-      <div id="similarModalOriginBanner" class="px-5 py-2.5 bg-[#F0FDFA] border-b border-[#CCFBF1] text-xs text-slate-600 flex items-center gap-2 shrink-0">
-        <!-- JS 动态渲染精简原题考法标签 -->
-      </div>
+      <div id="similarModalOriginBanner" class="px-5 py-2.5 bg-[#F5F5F7] border-b border-black/5 text-xs text-[#6E6E73] flex items-center gap-2 shrink-0"></div>
 
-      <!-- 相似题卡片列表 -->
-      <div id="similarModalBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-slate-50">
-        <!-- JS 动态渲染相似题卡片 -->
-      </div>
+      <div id="similarModalBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#F5F5F7]/60"></div>
 
-      <!-- 弹窗底栏 -->
-      <div class="px-5 py-3 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
-        <span>点击题卡中的【加入试题篮】可直接编入试卷</span>
-        <button id="closeSimilarModalFooterBtn" type="button" class="btn-secondary px-4 py-1.5 rounded-lg font-medium transition">
+      <div class="px-5 py-3 bg-white border-t border-black/5 flex items-center justify-between text-xs text-[#86868B] shrink-0">
+        <span id="similarModalFooterHint">点击题卡中的【加入试题篮】可直接编入试卷</span>
+        <button id="closeSimilarModalFooterBtn" type="button" class="btn-secondary px-4 py-1.5 font-medium transition">
           关闭
         </button>
       </div>
     </div>
   </div>
 
+  <!-- ================== 配图高清放大灯箱 (Image Lightbox) ================== -->
+  <div id="imageLightboxModal" class="fixed inset-0 z-[75] hidden items-center justify-center img-lightbox-backdrop p-4 no-print">
+    <div class="relative flex flex-col items-center max-w-full max-h-full">
+      <div class="img-lightbox-card flex items-center justify-center">
+        <img id="imageLightboxTarget" src="" alt="题目配图放大预览" class="max-w-full max-h-[76vh] w-auto h-auto object-contain transition-transform duration-200 select-none">
+      </div>
+      <div class="mt-3 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 text-white text-xs">
+        <button type="button" id="btnLightboxZoomToggle" class="px-2.5 py-0.5 rounded-full hover:bg-white/15 font-medium transition">放大 1.6×</button>
+        <span class="text-white/30">|</span>
+        <button type="button" id="btnLightboxClose" class="px-2.5 py-0.5 rounded-full hover:bg-white/15 font-medium transition">关闭 (Esc)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- INLINE DATA & APPLICATION LOGIC -->
-  <!-- 1. 首屏必需的数据与模块（defer 并行下载、按序执行，不阻塞 HTML 解析） -->
+  <!-- 1. 首屏必需的数据与模块 -->
   <script defer src="js/data/questions.js"></script>
   <script defer src="js/data/knowledge-nodes.js"></script>
   <script defer src="js/data/knowledge-relations.js"></script>
@@ -629,13 +668,14 @@
   <script defer src="js/utils/math.js"></script>
   <script defer src="js/utils/similarity.js"></script>
 
-  <!-- 4. 知识图谱核心索引与题卡标签支持（树状图/网络图/筛选视图改为首次进入图谱时按需加载） -->
+  <!-- 4. 知识图谱核心索引与题卡标签支持 -->
   <script defer src="js/modules/knowledge-graph/graph-data.js"></script>
   <script defer src="js/modules/knowledge-graph/graph-detail.js"></script>
 
-  <!-- 5. 业务视图渲染（程序性知识演示/视图与 Word 导出引擎改为按需加载） -->
+  <!-- 5. 业务视图渲染与课堂投屏模块 -->
   <script defer src="js/modules/render.js"></script>
   <script defer src="js/modules/my-papers.js"></script>
+  <script defer src="js/modules/spotlight.js"></script>
 
   <!-- 6. 事件绑定与主程序启动 -->
   <script defer src="js/main.js"></script>

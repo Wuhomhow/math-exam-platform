@@ -174,7 +174,7 @@
         activeBadge.classList.remove('hidden');
         activeBadge.innerHTML = `
           <span class="truncate max-w-[180px] sm:max-w-[260px]" title="${escapeHtml(active.title)}">当前卷：${escapeHtml(active.title)}</span>
-          ${dirty ? '<span class="shrink-0 text-amber-600 font-semibold">· 未保存</span>' : '<span class="shrink-0 text-[#0F766E]">· 已同步</span>'}
+          ${dirty ? '<span class="shrink-0 text-amber-600 font-semibold">· 未保存</span>' : '<span class="shrink-0 text-[#0071E3]">· 已同步</span>'}
         `;
       } else {
         activeBadge.classList.add('hidden');
@@ -269,7 +269,7 @@
           <button type="button" class="mp-modal-close text-slate-400 hover:text-slate-600 text-lg leading-none px-1">✕</button>
         </div>
         <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600">
-          <p>当前试题篮中已有 <b class="text-[#0F766E]">${state.selectedIds.size}</b> 道题尚未保存，载入「<b class="text-slate-900">${escapeHtml(paper.title)}</b>」前请选择处理方式：</p>
+          <p>当前试题篮中已有 <b class="text-[#0071E3]">${state.selectedIds.size}</b> 道题尚未保存，载入「<b class="text-slate-900">${escapeHtml(paper.title)}</b>」前请选择处理方式：</p>
         </div>
         <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-end gap-2">
           <button type="button" id="mpConflictSaveFirst" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold transition">先保存当前再切换</button>
@@ -333,7 +333,7 @@
     modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 no-print';
     modal.innerHTML = `
       <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden">
-        <div class="bg-[#0F766E] px-5 py-3.5 flex items-center justify-between text-white">
+        <div class="bg-[#0071E3] px-5 py-3.5 flex items-center justify-between text-white">
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
             <h3 class="text-sm sm:text-base font-bold">${mode === 'edit' ? '编辑组卷信息' : '保存到我的组卷'}</h3>
@@ -343,8 +343,8 @@
 
         <form id="mpSavePaperForm" class="p-5 space-y-4 text-xs sm:text-sm">
           ${canOverwrite ? `
-            <div class="p-2.5 rounded-lg bg-[#F0FDFA] border border-[#CCFBF1] flex flex-wrap items-center gap-4 text-xs">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-[#115E59]">
+            <div class="p-2.5 rounded-lg bg-[#F2F7FF] border border-[#E8F2FF] flex flex-wrap items-center gap-4 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-[#005BB5]">
                 <input type="radio" name="mpSaveAction" value="overwrite" checked>
                 <span>覆盖更新「${escapeHtml(editingPaper.title)}」</span>
               </label>
@@ -357,25 +357,25 @@
 
           <div class="space-y-1.5">
             <label class="block text-xs font-semibold text-slate-700">试卷主标题 <span class="text-red-500">*</span></label>
-            <input type="text" id="mpInputTitle" required maxlength="80" value="${escapeHtml(initialTitle)}" placeholder="例如：八年级上册整式乘法周测卷（A卷）" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-[#0F766E]">
+            <input type="text" id="mpInputTitle" required maxlength="80" value="${escapeHtml(initialTitle)}" placeholder="例如：八年级上册整式乘法周测卷（A卷）" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-[#0071E3]">
             <p class="text-[11px] text-slate-400">主标题将同步显示在试卷预览卷首，并作为 Word 导出标题和默认文件名</p>
           </div>
 
           <div class="space-y-1.5">
             <label class="block text-xs font-semibold text-slate-700">副标题 / 备注（选填）</label>
-            <input type="text" id="mpInputSubtitle" maxlength="100" value="${escapeHtml(initialSubtitle)}" placeholder="例如：满分 100 分 · 建议用时 45 分钟 / 八(3)班周末巩固" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#0F766E]">
+            <input type="text" id="mpInputSubtitle" maxlength="100" value="${escapeHtml(initialSubtitle)}" placeholder="例如：满分 100 分 · 建议用时 45 分钟 / 八(3)班周末巩固" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#0071E3]">
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="space-y-1.5">
               <label class="block text-xs font-semibold text-slate-700">适用年级</label>
-              <select id="mpInputGrade" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-[#0F766E]">
+              <select id="mpInputGrade" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-[#0071E3]">
                 ${PRESET_GRADES.map(g => `<option value="${escapeHtml(g)}" ${g === initialGrade ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('')}
               </select>
             </div>
             <div class="space-y-1.5">
               <label class="block text-xs font-semibold text-slate-700">自定义标签（空格或逗号分隔）</label>
-              <input type="text" id="mpInputCustomTags" value="${escapeHtml([...initialTags].filter(t => !PRESET_TAGS.includes(t)).join(' '))}" placeholder="例如：一模、A卷" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#0F766E]">
+              <input type="text" id="mpInputCustomTags" value="${escapeHtml([...initialTags].filter(t => !PRESET_TAGS.includes(t)).join(' '))}" placeholder="例如：一模、A卷" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#0071E3]">
             </div>
           </div>
 
@@ -384,13 +384,13 @@
             <div class="flex flex-wrap gap-1.5" id="mpTagChipGroup">
               ${PRESET_TAGS.map(t => {
                 const active = initialTags.has(t);
-                return `<button type="button" class="mp-tag-chip px-2.5 py-1 rounded-full text-xs border transition ${active ? 'bg-[#0F766E] text-white border-[#0F766E]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-[#0F766E]'}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`;
+                return `<button type="button" class="mp-tag-chip px-2.5 py-1 rounded-full text-xs border transition ${active ? 'bg-[#0071E3] text-white border-[#0071E3]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-[#0071E3]'}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`;
               }).join('')}
             </div>
           </div>
 
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs text-slate-500">包含 <b class="text-[#0F766E]">${curIds.length}</b> 道题目</span>
+            <span class="text-xs text-slate-500">包含 <b class="text-[#0071E3]">${curIds.length}</b> 道题目</span>
             <div class="flex items-center gap-2">
               <button type="button" class="mp-modal-close btn-secondary px-4 py-1.5 rounded-lg text-xs font-semibold">取消</button>
               <button type="submit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">${mode === 'edit' ? '保存修改' : '确认保存'}</button>
@@ -411,10 +411,10 @@
         const tag = btn.getAttribute('data-tag');
         if (selectedTags.has(tag)) {
           selectedTags.delete(tag);
-          btn.className = 'mp-tag-chip px-2.5 py-1 rounded-full text-xs border transition bg-slate-50 text-slate-600 border-slate-200 hover:border-[#0F766E]';
+          btn.className = 'mp-tag-chip px-2.5 py-1 rounded-full text-xs border transition bg-slate-50 text-slate-600 border-slate-200 hover:border-[#0071E3]';
         } else {
           selectedTags.add(tag);
-          btn.className = 'mp-tag-chip px-2.5 py-1 rounded-full text-xs border transition bg-[#0F766E] text-white border-[#0F766E]';
+          btn.className = 'mp-tag-chip px-2.5 py-1 rounded-full text-xs border transition bg-[#0071E3] text-white border-[#0071E3]';
         }
       });
     });
@@ -695,24 +695,24 @@
     const tags = Array.isArray(paper.tags) ? paper.tags : [];
 
     return `
-      <div class="ui-card p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all hover:border-[#99F6E4] ${isActive ? 'ring-2 ring-[#0F766E]/25 border-[#0F766E]' : ''}" data-paper-card-id="${escapeHtml(paper.id)}">
+      <div class="ui-card p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all hover:border-[#C7E0FF] ${isActive ? 'ring-2 ring-[#0071E3]/25 border-[#0071E3]' : ''}" data-paper-card-id="${escapeHtml(paper.id)}">
         <div class="space-y-2.5">
           <!-- Card Header -->
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center flex-wrap gap-1.5">
                 ${!isFeatured && paper.pinned ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">置顶</span>' : ''}
-                ${isFeatured ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">平台精选</span>' : ''}
-                ${isActive ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0F766E] text-white">当前编辑中</span>' : ''}
+                ${isFeatured ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]">平台精选</span>' : ''}
+                ${isActive ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0071E3] text-white">当前编辑中</span>' : ''}
                 <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(paper.grade || '综合')}</span>
-                ${tags.filter(t => t !== '平台精选').map(t => `<span class="px-2 py-0.5 rounded text-[11px] bg-[#F0FDFA] text-[#115E59] border border-[#CCFBF1]">${escapeHtml(t)}</span>`).join('')}
+                ${tags.filter(t => t !== '平台精选').map(t => `<span class="px-2 py-0.5 rounded text-[11px] bg-[#F2F7FF] text-[#005BB5] border border-[#E8F2FF]">${escapeHtml(t)}</span>`).join('')}
               </div>
               <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug break-words">${escapeHtml(paper.title)}</h3>
               ${paper.subtitle ? `<p class="text-xs text-slate-500 line-clamp-1">${escapeHtml(paper.subtitle)}</p>` : ''}
             </div>
 
             <div class="shrink-0 flex items-center gap-1">
-              <span class="px-2.5 py-1 rounded-lg bg-[#F0FDFA] border border-[#CCFBF1] text-xs font-bold text-[#0F766E] whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-lg bg-[#F2F7FF] border border-[#E8F2FF] text-xs font-bold text-[#0071E3] whitespace-nowrap">
                 ${analysis.validQuestions.length} 题
               </span>
               ${!isFeatured ? `
@@ -753,20 +753,20 @@
               导出 Word
             </button>
             ${isFeatured ? `
-              <button type="button" class="mp-btn-clone-featured btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#0F766E] transition" data-id="${escapeHtml(paper.id)}">
+              <button type="button" class="mp-btn-clone-featured btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}">
                 复制为我的组卷
               </button>
             ` : `
               <button type="button" class="mp-btn-continue-bank btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" title="载入试题篮并返回题库继续增删题目">
                 继续选题
               </button>
-              <button type="button" class="mp-btn-edit-meta px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0F766E] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="编辑标题与标签">
+              <button type="button" class="mp-btn-edit-meta px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0071E3] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="编辑标题与标签">
                 编辑
               </button>
-              <button type="button" class="mp-btn-duplicate px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0F766E] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="复制一份副本（如制作 A/B 卷）">
+              <button type="button" class="mp-btn-duplicate px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0071E3] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="复制一份副本（如制作 A/B 卷）">
                 复制
               </button>
-              <button type="button" class="mp-btn-export-json px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0F766E] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="导出单卷 JSON 备份">
+              <button type="button" class="mp-btn-export-json px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0071E3] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="导出单卷 JSON 备份">
                 备份
               </button>
               <button type="button" class="mp-btn-delete px-2 py-1.5 rounded-lg text-xs text-slate-400 hover:text-red-600 hover:bg-red-50 transition" data-id="${escapeHtml(paper.id)}" title="删除组卷">
@@ -825,9 +825,9 @@
 
     root.innerHTML = `
       <!-- 顶部当前试题篮工作条 -->
-      <div class="ui-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-[#F0FDFA] to-white border-[#CCFBF1]">
+      <div class="ui-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-[#F2F7FF] to-white border-[#E8F2FF]">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-[#0F766E] text-white flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-[#0071E3] text-white flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
           </div>
           <div class="min-w-0">
@@ -835,7 +835,7 @@
               <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">
                 ${activePaper ? escapeHtml(activePaper.title) : (state.paperTitle ? escapeHtml(state.paperTitle) : '当前试题篮（未命名草稿）')}
               </h2>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white border border-[#99F6E4] text-[#0F766E]">${state.selectedIds.size} 题</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white border border-[#C7E0FF] text-[#0071E3]">${state.selectedIds.size} 题</span>
               ${activePaper && dirty ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">有未保存修改</span>' : ''}
             </div>
             <p class="text-xs text-slate-500 mt-0.5">
@@ -883,7 +883,7 @@
 
         <div class="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-2.5 text-xs">
           <div class="relative flex-1 min-w-[200px] max-w-md">
-            <input type="text" id="mpSearchInput" value="${escapeHtml(mpState.searchKeyword)}" placeholder="搜索试卷标题、备注、标签或核心考点..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#0F766E]">
+            <input type="text" id="mpSearchInput" value="${escapeHtml(mpState.searchKeyword)}" placeholder="搜索试卷标题、备注、标签或核心考点..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#0071E3]">
             <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
           </div>
 
@@ -919,7 +919,7 @@
         </div>
       ` : `
         <div class="ui-card py-14 px-6 text-center space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-[#F0FDFA] border border-[#CCFBF1] text-[#0F766E] flex items-center justify-center mx-auto text-2xl">
+          <div class="w-12 h-12 rounded-2xl bg-[#F2F7FF] border border-[#E8F2FF] text-[#0071E3] flex items-center justify-center mx-auto text-2xl">
             ${isFeaturedTab ? '📚' : '🗂️'}
           </div>
           <div class="text-sm font-semibold text-slate-800">

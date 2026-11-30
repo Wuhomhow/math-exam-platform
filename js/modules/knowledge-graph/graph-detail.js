@@ -5,7 +5,7 @@
   }
 
   const ROLE_BADGE_MAP = {
-    primary:       { label: '核心考点', cls: 'bg-[#0F766E] text-white' },
+    primary:       { label: '核心考点', cls: 'bg-[#0071E3] text-white' },
     secondary:     { label: '次要考点', cls: 'bg-teal-50 text-teal-800 border border-teal-200' },
     comprehensive: { label: '综合考查', cls: 'bg-amber-50 text-amber-800 border border-amber-200' }
   };
@@ -46,8 +46,8 @@
       const breadcrumbHtml = [...ancestors, node].map((item, idx, arr) => {
         const isCurrent = idx === arr.length - 1;
         return isCurrent
-          ? `<span class="font-bold text-[#0F766E]">${escapeHtml(item.name)}</span>`
-          : `<button type="button" class="text-slate-500 hover:text-[#0F766E] hover:underline" data-detail-nav="${item.id}">${escapeHtml(item.name)}</button><span class="text-slate-300 mx-1">/</span>`;
+          ? `<span class="font-bold text-[#0071E3]">${escapeHtml(item.name)}</span>`
+          : `<button type="button" class="text-slate-500 hover:text-[#0071E3] hover:underline" data-detail-nav="${item.id}">${escapeHtml(item.name)}</button><span class="text-slate-300 mx-1">/</span>`;
       }).join('');
 
       const renderNodePills = (list, emptyText, colorCls) => {
@@ -78,7 +78,7 @@
           <!-- Title & Meta -->
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F0FDFA] text-[#0F766E] border border-[#CCFBF1]">${levelBadge}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]">${levelBadge}</span>
               <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(gradeStr)}</span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">${escapeHtml(node.name)}</h3>
@@ -89,7 +89,7 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
             <div class="flex items-center justify-between text-xs">
               <span class="font-bold text-slate-700">${isStudent ? '🎯 学习与练习概览' : '📊 关联题目与考查角色分布'}</span>
-              <a href="#graphRelatedQuestionsSection" class="text-[#0F766E] font-bold hover:underline">查看 ${allQEntries.length} 道题目 &darr;</a>
+              <a href="#graphRelatedQuestionsSection" class="text-[#0071E3] font-bold hover:underline">查看 ${allQEntries.length} 道题目 &darr;</a>
             </div>
             <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
               <div class="p-1.5 rounded-lg bg-white border border-slate-200/70">
@@ -98,7 +98,7 @@
               </div>
               <div class="p-1.5 rounded-lg bg-white border border-slate-200/70">
                 <div class="text-[10px] text-slate-400">核心考点</div>
-                <div class="text-sm font-bold text-[#0F766E]">${primaryCount}</div>
+                <div class="text-sm font-bold text-[#0071E3]">${primaryCount}</div>
               </div>
               <div class="p-1.5 rounded-lg bg-white border border-slate-200/70">
                 <div class="text-[10px] text-slate-400">次要考点</div>
@@ -123,7 +123,7 @@
                 <span>📂 上级知识</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${parent ? renderNodePills([parent], '', 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#0F766E]') : '<span class="text-slate-400">当前为顶层知识领域</span>'}
+                ${parent ? renderNodePills([parent], '', 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#0071E3]') : '<span class="text-slate-400">当前为顶层知识领域</span>'}
               </div>
             </div>
 
@@ -131,7 +131,7 @@
               <div>
                 <div class="text-slate-500 font-semibold mb-1.5">🌿 下级细分知识 (${children.length})</div>
                 <div class="flex flex-wrap gap-1.5">
-                  ${renderNodePills(children, '无下级节点', 'bg-[#F0FDFA] text-[#115E59] border-[#CCFBF1] hover:bg-[#CCFBF1]/50')}
+                  ${renderNodePills(children, '无下级节点', 'bg-[#F2F7FF] text-[#005BB5] border-[#E8F2FF] hover:bg-[#E8F2FF]/50')}
                 </div>
               </div>
             ` : ''}
@@ -307,7 +307,7 @@
         pillsHtml += sortedKpList.map(item => {
           const isSelected = selectedKpSet.has(item.node.id);
           const coreBadge = item.isCore
-            ? `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-[#F0FDFA] text-[#0F766E] border border-[#CCFBF1]'}">核心考点</span>`
+            ? `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]'}">核心考点</span>`
             : '';
           return `
             <button type="button" class="graph-q-kp-btn filter-type-btn inline-flex items-center gap-1.5 ${isSelected ? 'is-active' : ''}" data-kp-id="${item.node.id}" title="点击单选或多选该知识点（单选时仅显示只含该考点的题目，支持多选组合）">
@@ -322,7 +322,7 @@
             ? '单选模式：仅显示独立考查该知识点的题目（不含其他知识点）'
             : `多选模式：已组合选中 ${selectedKpSet.size} 个知识点`;
           pillsHtml += `
-            <span class="text-[11px] text-[#0F766E] bg-[#F0FDFA] border border-[#CCFBF1] px-2 py-0.5 rounded-md font-medium ml-1">${modeHint}</span>
+            <span class="text-[11px] text-[#0071E3] bg-[#F2F7FF] border border-[#E8F2FF] px-2 py-0.5 rounded-md font-medium ml-1">${modeHint}</span>
             <button type="button" id="btnGraphClearKpFilter" class="text-[11px] text-slate-500 hover:text-rose-600 underline px-1.5 py-0.5">重置知识点</button>
           `;
         }
@@ -417,7 +417,7 @@
         const countText = selectedKpSet.size > 0 || window.GraphState.qTypeFilter !== 'all' || window.GraphState.qDiffFilter !== 'all'
           ? `${filteredEntries.length} / ${allEntries.length} 题`
           : `${allEntries.length} 题`;
-        titleEl.innerHTML = `「${escapeHtml(node.name)}」关联题目列表 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] border border-[#CCFBF1] ml-1">${countText}</span>`;
+        titleEl.innerHTML = `「${escapeHtml(node.name)}」关联题目列表 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF] ml-1">${countText}</span>`;
       }
 
       // Sync filter pill UI in question section
@@ -493,9 +493,9 @@
             <div id="graph_analysis_${q.id}" class="hidden q-analysis-panel text-sm space-y-1.5">
               ${typeof window.renderQuestionAnalysisBoxHtml === 'function' ? window.renderQuestionAnalysisBoxHtml(q) : `
               <div class="flex items-center space-x-2 font-bold text-slate-900">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
                 <span>参考答案：</span>
-                <span class="text-[#0F766E] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
+                <span class="text-[#0071E3] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
               </div>
               <div class="text-slate-600"><b class="text-slate-800">【分析】</b>${formatMathHtml(q.analysis)}</div>
               ${q.detail && q.detail !== '略' ? `<div class="text-slate-700 pt-1.5 border-t border-slate-200/70 leading-relaxed"><b class="text-slate-800">【详解】</b>${formatMathHtml(q.detail)}</div>` : ''}
@@ -648,12 +648,12 @@
     const pills = entries.map(({ node, role }) => {
       const rInfo = ROLE_BADGE_MAP[role] || ROLE_BADGE_MAP.primary;
       const roleDot = role === 'primary'
-        ? '<span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>'
+        ? '<span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>'
         : role === 'comprehensive'
         ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>'
         : '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>';
       return `
-        <button type="button" class="btn-jump-to-graph-node inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-50 hover:bg-[#F0FDFA] text-slate-700 hover:text-[#0F766E] border border-slate-200 hover:border-[#CCFBF1] transition" data-jump-graph-node="${node.id}" title="点击跳转到知识图谱：${escapeHtml(node.name)} (${rInfo.label})">
+        <button type="button" class="btn-jump-to-graph-node inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-50 hover:bg-[#F2F7FF] text-slate-700 hover:text-[#0071E3] border border-slate-200 hover:border-[#E8F2FF] transition" data-jump-graph-node="${node.id}" title="点击跳转到知识图谱：${escapeHtml(node.name)} (${rInfo.label})">
           ${roleDot}
           <span>${escapeHtml(node.name)}</span>
           <span class="text-[10px] text-slate-400">[${rInfo.label}]</span>
@@ -664,7 +664,7 @@
     return `
       <div data-html2canvas-ignore="true" class="mt-3 pt-2 border-t border-dashed border-slate-200/80 flex flex-wrap items-center gap-1.5 text-xs">
         <span class="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-          <svg class="w-3.5 h-3.5 text-[#0F766E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+          <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
           <span>图谱知识点：</span>
         </span>
         ${pills}

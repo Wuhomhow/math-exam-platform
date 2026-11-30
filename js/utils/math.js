@@ -469,10 +469,10 @@
       const parts = parseQuestionAnalysisDetail(q);
 
       let html = `
-        <div class="flex items-center space-x-2 font-bold text-slate-900">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>
+        <div class="flex items-center space-x-2 font-bold text-[#1D1D1F]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
           <span>参考答案：</span>
-          <span class="text-[#0F766E] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
+          <span class="text-[#0071E3] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
         </div>
       `;
 

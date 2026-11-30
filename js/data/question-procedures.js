@@ -45314,10 +45314,10 @@
     const pills = Array.from(byProc.values()).map(({ procedure, sortOrder, parts }) => {
       const partText = parts.length > 0 ? ` · 小问${parts.join('')}` : '';
       return `
-        <button type="button" class="btn-jump-to-proc inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F0FDFA] hover:bg-[#CCFBF1] text-[#0F766E] border border-[#CCFBF1] transition" data-jump-proc="${escapeHtml(procedure.id)}" title="点击进入程序性知识详情页：${escapeHtml(procedure.name)}">
-          <span class="px-1 rounded bg-[#0F766E] text-white text-[10px] font-bold">${escapeHtml(procedure.id)}</span>
+        <button type="button" class="btn-jump-to-proc inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F2F7FF] hover:bg-[#E8F2FF] text-[#0071E3] border border-[#E8F2FF] transition" data-jump-proc="${escapeHtml(procedure.id)}" title="点击进入程序性知识详情页：${escapeHtml(procedure.name)}">
+          <span class="px-1 rounded bg-[#0071E3] text-white text-[10px] font-bold">${escapeHtml(procedure.id)}</span>
           <span>${escapeHtml(procedure.name)}</span>
-          <span class="text-[10px] text-[#115E59] opacity-80">[#${sortOrder}${escapeHtml(partText)}]</span>
+          <span class="text-[10px] text-[#005BB5] opacity-80">[#${sortOrder}${escapeHtml(partText)}]</span>
         </button>
       `;
     }).join('');
@@ -45325,7 +45325,7 @@
     return `
       <div data-html2canvas-ignore="true" class="mt-2 pt-2 border-t border-dashed border-slate-200/80 flex flex-wrap items-center gap-1.5 text-xs">
         <span class="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-          <svg class="w-3.5 h-3.5 text-[#0F766E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
           <span>程序性知识：</span>
         </span>
         ${pills}

@@ -263,22 +263,8 @@ function getDifficultyBadgeClass(diff) {
       if (_pedagogyTagCache.has(questionId)) {
         return _pedagogyTagCache.get(questionId);
       }
-      // 尚未在 QUESTION_PROCEDURES 或 QUESTION_CATALOG_MAP 显式标注的题：
-      // 仅含单个图谱知识点且无综合考查属性 → 程序性扩充；否则 → 综合拓展
-      if (window.GraphData) {
-        const entries = window.GraphData.getKnowledgeForQuestion(questionId) || [];
-        const hasCompRole = entries.some(e => e.role === 'comprehensive');
-        if (entries.length === 1 && !hasCompRole) {
-          const q = window.GraphData.questionById ? window.GraphData.questionById.get(questionId) : null;
-          const rawKp = String((q && q.knowledge) || '').trim();
-          const rawParts = rawKp ? rawKp.split(/[、；;，,]/).map(s => s.trim()).filter(Boolean) : [];
-          const isSynth = /综合|压轴|探究|动点|折叠|割补|存在性|新定义/.test(rawKp);
-          if (!isSynth && rawParts.length <= 1) {
-            _pedagogyTagCache.set(questionId, 'procedural_bank');
-            return 'procedural_bank';
-          }
-        }
-      }
+      // 尚未在 QUESTION_PROCEDURES 或 QUESTION_CATALOG_MAP 显式标注的题，
+      // 一律归入综合拓展，避免未建程序性精选的知识点出现“精选0、扩充>0”的倒挂现象。
       _pedagogyTagCache.set(questionId, 'comprehensive');
       return 'comprehensive';
     }
@@ -294,6 +280,17 @@ function getDifficultyBadgeClass(diff) {
         if (counts[tag] !== undefined) counts[tag]++;
         return { question: q, pedagogyTag: tag };
       });
+      // 防倒挂红线：当前知识点若“程序性精选”为 0，则不允许展示“程序性扩充”，统一归入综合拓展
+      if (counts.procedural_featured === 0 && counts.procedural_bank > 0) {
+        items.forEach(it => {
+          if (it.pedagogyTag === 'procedural_bank') {
+            it.pedagogyTag = 'comprehensive';
+            tagByQuestionId.set(it.question.id, 'comprehensive');
+          }
+        });
+        counts.comprehensive += counts.procedural_bank;
+        counts.procedural_bank = 0;
+      }
       return { items, counts, tagByQuestionId };
     }
 
@@ -1811,15 +1808,16 @@ function getDifficultyBadgeClass(diff) {
             <div class="${isDouble ? 'grid grid-cols-2 gap-x-8 gap-y-4' : 'space-y-5'}">
               ${selected.map((q, index) => {
                 const idx = index + 1;
+                const qType = normalizeQuestionType(q);
                 const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
-                const optsHtml = (q.type === 'choice' && q.options && q.options.length > 0) ? `
+                const optsHtml = (qType === 'choice' && q.options && q.options.length > 0) ? `
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 mt-3 text-sm">
                     ${q.options.map(opt => `<div class="answer-option ${getOptionLayoutClass(opt)}">${formatMathHtml(opt)}</div>`).join('')}
                   </div>
                 ` : '';
 
                 let bottomHtml = '';
-                if (q.type === 'calc') {
+                if (qType === 'calc') {
                   bottomHtml = isTeacher ? `
                     <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded text-xs text-slate-700 font-sans space-y-1.5">
                       <div><b>【参考答案与解析】</b></div>
@@ -1865,11 +1863,13 @@ function getDifficultyBadgeClass(diff) {
         return;
       }
 
-      // Group by Part
-      const choices = selected.filter(q => q.type === 'choice');
-      const blanks = selected.filter(q => q.type === 'blank');
-      const judges = selected.filter(q => q.type === 'judge');
-      const calcs = selected.filter(q => q.type === 'calc');
+      // Group by Part (normalized type + dynamic Chinese section numerals)
+      const choices = selected.filter(q => normalizeQuestionType(q) === 'choice');
+      const blanks = selected.filter(q => normalizeQuestionType(q) === 'blank');
+      const judges = selected.filter(q => normalizeQuestionType(q) === 'judge');
+      const calcs = selected.filter(q => normalizeQuestionType(q) === 'calc');
+      const cnPartNums = ['一', '二', '三', '四'];
+      let partCounter = 0;
 
       const renderPaperQScreenshotBtn = (idx) => `
         <button type="button" data-html2canvas-ignore="true" class="btn-paper-q-screenshot no-print opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute -top-1 right-0 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/95 border border-slate-200 text-[11px] font-sans font-medium text-slate-600 hover:text-[#0F766E] hover:border-[#99F6E4] hover:bg-[#F0FDFA] shadow-sm" data-paper-q-idx="${idx}" title="单独截图复制第 ${idx} 题">
@@ -1878,13 +1878,15 @@ function getDifficultyBadgeClass(diff) {
         </button>
       `;
 
-      // Part 1: Choice
+      // Part: Choice
       if (choices.length > 0) {
+        const partNo = cnPartNums[partCounter++] || String(partCounter);
+        const isFirstPart = partCounter === 1;
         let questionIndex = 1;
         html += `
-          <div class="question-part">
+          <div class="question-part${isFirstPart ? '' : ' mt-6 pt-4 border-t border-slate-300'}">
             <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>一、选择题（本大题共 ${choices.length} 小题，在每小题列出的选项中，选出符合题目的一项）</span>
+              <span>${partNo}、选择题（本大题共 ${choices.length} 小题，在每小题列出的选项中，选出符合题目的一项）</span>
             </h3>
             <div class="${isDouble ? 'grid grid-cols-2 gap-x-8 gap-y-4' : 'space-y-4'}">
               ${choices.map(q => {
@@ -1919,17 +1921,20 @@ function getDifficultyBadgeClass(diff) {
         `;
       }
 
-      // Part 2: Blank continues after the selected choice questions.
+      // Part: Blank continues after the selected choice questions.
       if (blanks.length > 0) {
+        const partNo = cnPartNums[partCounter++] || String(partCounter);
+        const isFirstPart = partCounter === 1;
         let questionIndex = choices.length + 1;
         html += `
-          <div class="question-part mt-6 pt-4 border-t border-slate-300">
+          <div class="question-part${isFirstPart ? '' : ' mt-6 pt-4 border-t border-slate-300'}">
             <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>二、填空题（本大题共 ${blanks.length} 小题）</span>
+              <span>${partNo}、填空题（本大题共 ${blanks.length} 小题）</span>
             </h3>
             <div class="${isDouble ? 'grid grid-cols-2 gap-x-8 gap-y-4' : 'space-y-4'}">
               ${blanks.map(q => {
                 const idx = questionIndex++;
+                const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
                 const teacherHtml = isTeacher ? `
                   <div class="mt-2 p-2.5 bg-slate-50 border border-slate-200 rounded text-xs text-slate-700 font-sans space-y-1">
                     <div><b>【答案】</b><span class="text-[#0F766E] font-bold">${formatMathHtml(q.answer)}</span></div>
@@ -1942,6 +1947,7 @@ function getDifficultyBadgeClass(diff) {
                     ${renderPaperQScreenshotBtn(idx)}
                     <div>
                       <span class="font-bold mr-1">${idx}.</span><span>${formatMathHtml(q.stem)}</span>
+                      ${imgHtml}
                       ${teacherHtml}
                     </div>
                   </div>
@@ -1952,17 +1958,20 @@ function getDifficultyBadgeClass(diff) {
         `;
       }
 
-      // Part 3: Judge
+      // Part: Judge
       if (judges.length > 0) {
+        const partNo = cnPartNums[partCounter++] || String(partCounter);
+        const isFirstPart = partCounter === 1;
         let questionIndex = choices.length + blanks.length + 1;
         html += `
-          <div class="question-part mt-6 pt-4 border-t border-slate-300">
+          <div class="question-part${isFirstPart ? '' : ' mt-6 pt-4 border-t border-slate-300'}">
             <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>三、判断题（本大题共 ${judges.length} 小题，请判断正误）</span>
+              <span>${partNo}、判断题（本大题共 ${judges.length} 小题，请判断正误）</span>
             </h3>
             <div class="${isDouble ? 'grid grid-cols-2 gap-x-8 gap-y-4' : 'space-y-4'}">
               ${judges.map(q => {
                 const idx = questionIndex++;
+                const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
                 const teacherHtml = isTeacher ? `
                   <div class="mt-2 p-2.5 bg-slate-50 border border-slate-200 rounded text-xs text-slate-700 font-sans space-y-1">
                     <div><b>【答案】</b><span class="text-[#0F766E] font-bold">${formatMathHtml(q.answer)}</span></div>
@@ -1975,6 +1984,7 @@ function getDifficultyBadgeClass(diff) {
                     ${renderPaperQScreenshotBtn(idx)}
                     <div>
                       <span class="font-bold mr-1">${idx}.</span><span>${formatMathHtml(q.stem)}</span>
+                      ${imgHtml}
                       ${teacherHtml}
                     </div>
                   </div>
@@ -1985,17 +1995,20 @@ function getDifficultyBadgeClass(diff) {
         `;
       }
 
-      // Part 4: Calc / Answer
-if (calcs.length > 0) {
-  let questionIndex = choices.length + blanks.length + judges.length + 1;
+      // Part: Calc / Answer
+      if (calcs.length > 0) {
+        const partNo = cnPartNums[partCounter++] || String(partCounter);
+        const isFirstPart = partCounter === 1;
+        let questionIndex = choices.length + blanks.length + judges.length + 1;
         html += `
-          <div class="question-part mt-6 pt-4 border-t border-slate-300">
+          <div class="question-part${isFirstPart ? '' : ' mt-6 pt-4 border-t border-slate-300'}">
             <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>四、解答题（本大题共 ${calcs.length} 小题。解答应写出文字说明、演算步骤或推证过程）</span>
+              <span>${partNo}、解答题（本大题共 ${calcs.length} 小题。解答应写出文字说明、演算步骤或推证过程）</span>
             </h3>
             <div class="space-y-6">
               ${calcs.map(q => {
                 const idx = questionIndex++;
+                const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
                 const teacherHtml = isTeacher ? `
                   <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded text-xs text-slate-700 font-sans space-y-1.5">
                     <div><b>【参考答案与解析】</b></div>
@@ -2013,6 +2026,7 @@ if (calcs.length > 0) {
                     ${renderPaperQScreenshotBtn(idx)}
                     <div>
                       <span class="font-bold mr-1">${idx}.</span><span>${formatMathHtml(q.stem)}</span>
+                      ${imgHtml}
                       ${teacherHtml}
                     </div>
                   </div>

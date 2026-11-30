@@ -1,5 +1,5 @@
 // 题典网「题目图谱」题目与知识点关联数据表 (V2.0)
-// 覆盖全库 6168 道题目，支持一题多考点与考查角色 (primary/secondary/comprehensive)
+// 覆盖全库 6160 道题目，支持一题多考点与考查角色 (primary/secondary/comprehensive)
 window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_up_43",
@@ -9325,18 +9325,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   },
   {
     "questionId": "g7_2_29",
-    "knowledgeIds": [
-      "cnm_027",
-      "cnm_029"
-    ],
-    "roles": {
-      "cnm_027": "primary",
-      "cnm_029": "secondary"
-    },
-    "status": "reviewed"
-  },
-  {
-    "questionId": "g7_2_30",
     "knowledgeIds": [
       "cnm_027",
       "cnm_029"
@@ -21610,16 +21598,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "status": "reviewed"
   },
   {
-    "questionId": "ch16_test_b_q4",
-    "knowledgeIds": [
-      "cnm_148"
-    ],
-    "roles": {
-      "cnm_148": "primary"
-    },
-    "status": "reviewed"
-  },
-  {
     "questionId": "ch16_test_b_q5",
     "knowledgeIds": [
       "cnm_146",
@@ -21672,16 +21650,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "status": "reviewed"
   },
   {
-    "questionId": "ch16_test_b_q9",
-    "knowledgeIds": [
-      "cnm_148"
-    ],
-    "roles": {
-      "cnm_148": "primary"
-    },
-    "status": "reviewed"
-  },
-  {
     "questionId": "ch16_test_b_q10",
     "knowledgeIds": [
       "cnm_146",
@@ -21705,18 +21673,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   },
   {
     "questionId": "ch16_test_b_q12",
-    "knowledgeIds": [
-      "cnm_146",
-      "cnm_148"
-    ],
-    "roles": {
-      "cnm_146": "primary",
-      "cnm_148": "secondary"
-    },
-    "status": "reviewed"
-  },
-  {
-    "questionId": "ch16_test_b_q13",
     "knowledgeIds": [
       "cnm_146",
       "cnm_148"
@@ -21848,16 +21804,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "roles": {
       "cnm_146": "primary",
       "cnm_148": "secondary"
-    },
-    "status": "reviewed"
-  },
-  {
-    "questionId": "ch16_test_b_q24",
-    "knowledgeIds": [
-      "cnm_148"
-    ],
-    "roles": {
-      "cnm_148": "primary"
     },
     "status": "reviewed"
   },
@@ -22858,18 +22804,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "status": "reviewed"
   },
   {
-    "questionId": "ch17_test_b_q9",
-    "knowledgeIds": [
-      "cnm_152",
-      "cnm_154"
-    ],
-    "roles": {
-      "cnm_152": "primary",
-      "cnm_154": "secondary"
-    },
-    "status": "reviewed"
-  },
-  {
     "questionId": "ch17_test_b_q10",
     "knowledgeIds": [
       "cnm_153",
@@ -22939,20 +22873,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     ],
     "roles": {
       "cnm_151": "primary",
-      "cnm_154": "secondary"
-    },
-    "status": "reviewed"
-  },
-  {
-    "questionId": "ch17_test_b_q16",
-    "knowledgeIds": [
-      "cnm_152",
-      "cnm_137",
-      "cnm_154"
-    ],
-    "roles": {
-      "cnm_152": "primary",
-      "cnm_137": "secondary",
       "cnm_154": "secondary"
     },
     "status": "reviewed"
@@ -31504,16 +31424,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     ],
     "roles": {
       "cnm_p183": "primary"
-    },
-    "status": "reviewed"
-  },
-  {
-    "questionId": "g6_zy_q9",
-    "knowledgeIds": [
-      "cnm_p202"
-    ],
-    "roles": {
-      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },

@@ -23,6 +23,7 @@
   python3 scripts/check-math-quality.py
 """
 
+import hashlib
 import json
 import os
 import re
@@ -80,6 +81,8 @@ load("{ROOT_DIR}/js/data/procedural-dynamic-demos.js");
 load("{ROOT_DIR}/js/data/knowledge-nodes.js");
 load("{ROOT_DIR}/js/data/knowledge-relations.js");
 load("{ROOT_DIR}/js/data/question-knowledge.js");
+load("{ROOT_DIR}/js/data/curriculum-catalog.js");
+load("{ROOT_DIR}/js/data/question-catalog-map.js");
 
 function walkStrings(obj, path, cb) {{
   if (typeof obj === 'string') {{
@@ -152,6 +155,9 @@ function checkKatexSyntax(tex) {{
   }}
   if (/\\/bin\\/sh|(?<![0-9])\\.[0-9]{{4,}}/.test(tex)) {{
     issues.push('corrupted_token');
+  }}
+  if (/\\^\\{{\\^\\{{|_\\{{_\\{{/.test(tex)) {{
+    issues.push('double_nested_script');
   }}
   return issues;
 }}
@@ -274,11 +280,49 @@ function scanDataset(sourceName, fileLabel, items, isQuestionArray) {{
   }}
 
   var VALID_DIFFICULTIES = {{ '容易': 1, '较易': 1, '中等': 1, '较难': 1 }};
+  var VALID_TYPE_NAMES = {{
+    choice: {{ '单选题': 1 }},
+    blank: {{ '填空题': 1 }},
+    judge: {{ '判断题': 1 }},
+    calc: {{ '解答题': 1, '计算题': 1, '作图题': 1 }}
+  }};
+  var VALID_JUDGE_ANS = {{ '正确':1, '错误':1, '√':1, '×':1, '对':1, '错':1, 'T':1, 'F':1 }};
+  var LEAKED_MARKER_RE = /【(?:答案|解析|详解|点睛|分析|考点|思路|解答)】/;
+  var seenIds = {{}};
+
+  function hasGluedOptionMarker(optStr) {{
+    var s = String(optStr || '');
+    var inMath = false;
+    var inTag = false;
+    var found = 0;
+    for (var i = 0; i < s.length; i++) {{
+      var ch = s[i];
+      if (ch === '<' && !inMath) {{ inTag = true; continue; }}
+      if (ch === '>' && inTag) {{ inTag = false; continue; }}
+      if (ch === '$' && !inTag && (i === 0 || s[i - 1] !== '\\\\')) {{ inMath = !inMath; continue; }}
+      if (!inMath && !inTag && (ch === 'A' || ch === 'B' || ch === 'C' || ch === 'D')) {{
+        var prev = i === 0 ? ' ' : s[i - 1];
+        if (/[\\s\\u3000>$；;，,。.]/.test(prev) && /^[ABCD]\\s*[.．、:：)）]/.test(s.slice(i))) {{
+          found++;
+          if (found >= 2) return true;
+        }}
+      }}
+    }}
+    return false;
+  }}
+
   if (isQuestionArray) {{
     for (var qIdx = 0; qIdx < items.length; qIdx++) {{
       var q = items[qIdx];
       var qid = q.id || ('q_' + qIdx);
       if (sourceName.indexOf('1.') === 0) {{
+        if (!q.id || typeof q.id !== 'string' || !q.id.trim()) {{
+          stats.errors.schemaErrors.push({{ loc: qid + '.id', sample: 'missing or empty id' }});
+        }} else if (seenIds[q.id]) {{
+          stats.errors.schemaErrors.push({{ loc: qid + '.id', sample: 'duplicate id' }});
+        }} else {{
+          seenIds[q.id] = 1;
+        }}
         if (q.knowledge === undefined || q.knowledge === null || String(q.knowledge).trim() === '') {{
           stats.errors.schemaErrors.push({{ loc: qid + '.knowledge', sample: 'missing or empty knowledge' }});
         }}
@@ -287,6 +331,67 @@ function scanDataset(sourceName, fileLabel, items, isQuestionArray) {{
         }}
         if (typeof q.chapter !== 'string' || q.chapter !== q.chapter.trim() || q.chapter.trim() === '') {{
           stats.errors.schemaErrors.push({{ loc: qid + '.chapter', sample: 'invalid or untrimmed chapter: ' + JSON.stringify(q.chapter) }});
+        }}
+        if (!VALID_TYPE_NAMES[q.type] || !VALID_TYPE_NAMES[q.type][q.typeName]) {{
+          stats.errors.schemaErrors.push({{ loc: qid + '.type', sample: 'type/typeName mismatch: ' + String(q.type) + '/' + String(q.typeName) }});
+        }}
+        var stemStr = String(q.stem || '');
+        var ansStr = String(q.answer || '');
+        var anaStr = String(q.analysis || '');
+        var detStr = String(q.detail || '');
+        if (!stemStr.trim()) {{
+          stats.errors.schemaErrors.push({{ loc: qid + '.stem', sample: 'empty stem' }});
+        }}
+        if (!ansStr.trim()) {{
+          stats.errors.schemaErrors.push({{ loc: qid + '.answer', sample: 'empty answer' }});
+        }}
+        if (!anaStr.trim() && !detStr.trim()) {{
+          stats.errors.schemaErrors.push({{ loc: qid + '.detail', sample: 'both analysis and detail are empty' }});
+        }}
+        if (LEAKED_MARKER_RE.test(stemStr)) {{
+          stats.errors.schemaErrors.push({{ loc: qid + '.stem', sample: 'leaked answer/analysis marker in stem' }});
+        }}
+        var plainStem = stemStr.replace(/<[^>]+>/g, '').replace(/^\\s+/, '');
+        if (/^(?:\\d+\\s*[.．、]|第\\d+题)/.test(plainStem) && !/^\\d+\\.\\d/.test(plainStem)) {{
+          stats.errors.schemaErrors.push({{ loc: qid + '.stem', sample: 'leftover leading question number: ' + plainStem.slice(0, 40) }});
+        }}
+        if (q.type === 'choice') {{
+          var opts = q.options;
+          var isG6 = String(q.chapter || '').indexOf('六年级') === 0;
+          if (!Array.isArray(opts) || (opts.length !== 4 && !(isG6 && opts.length === 3))) {{
+            stats.errors.schemaErrors.push({{ loc: qid + '.options', sample: 'invalid choice options count: ' + (Array.isArray(opts) ? opts.length : typeof opts) }});
+          }} else {{
+            var optBodies = {{}};
+            for (var oi = 0; oi < opts.length; oi++) {{
+              var os = String(opts[oi] || '').trim();
+              if (!os || /^[A-H]\\s*[.．、:：)）]\\s*$/.test(os)) {{
+                stats.errors.schemaErrors.push({{ loc: qid + '.options[' + oi + ']', sample: 'empty option item' }});
+              }}
+              if (LEAKED_MARKER_RE.test(os)) {{
+                stats.errors.schemaErrors.push({{ loc: qid + '.options[' + oi + ']', sample: 'leaked marker in option' }});
+              }}
+              if (hasGluedOptionMarker(os)) {{
+                stats.errors.schemaErrors.push({{ loc: qid + '.options[' + oi + ']', sample: 'glued multiple options: ' + os.slice(0, 60) }});
+              }}
+              var optBody = os.replace(/^\\s*(?:<[^>]+>\\s*)*[A-H]\\s*[.．、:：)）]\\s*/, '').trim();
+              if (optBodies[optBody]) {{
+                stats.errors.schemaErrors.push({{ loc: qid + '.options[' + oi + ']', sample: 'duplicate option content: ' + optBody.slice(0, 50) }});
+              }}
+              optBodies[optBody] = 1;
+            }}
+            var cleanAns = ansStr.replace(/[\\s.．、]/g, '').toUpperCase();
+            var validLetters = opts.length === 3 ? {{ A:1, B:1, C:1 }} : {{ A:1, B:1, C:1, D:1 }};
+            if (!validLetters[cleanAns]) {{
+              stats.errors.schemaErrors.push({{ loc: qid + '.answer', sample: 'invalid choice answer: ' + JSON.stringify(ansStr) }});
+            }}
+          }}
+        }} else {{
+          if (Array.isArray(q.options) && q.options.length > 0) {{
+            stats.errors.schemaErrors.push({{ loc: qid + '.options', sample: 'non-choice question has options' }});
+          }}
+          if (q.type === 'judge' && !VALID_JUDGE_ANS[ansStr.trim()]) {{
+            stats.errors.schemaErrors.push({{ loc: qid + '.answer', sample: 'invalid judge answer: ' + JSON.stringify(ansStr) }});
+          }}
         }}
       }}
       var keys = Object.keys(q);
@@ -455,14 +560,316 @@ var scanResults = [
   scanDataset("5. Word 组卷及导出内容", "js/modules/docx-export.js (window.QUESTION_BANK 导出字段)", wordExportQuestions, true)
 ];
 
+function runIntegrityChecks() {{
+  var gates = [];
+  function addGate(name, errors, okDetail) {{
+    gates.push({{
+      name: name,
+      passed: errors.length === 0,
+      count: errors.length,
+      detail: errors.length === 0 ? okDetail : (errors.length + ' 项异常: ' + errors.slice(0, 5).join('; '))
+    }});
+  }}
+
+  var allQids = {{}};
+  for (var i = 0; i < mainQuestions.length; i++) {{
+    if (mainQuestions[i] && mainQuestions[i].id) allQids[mainQuestions[i].id] = 1;
+  }}
+
+  // Gate 1: question-knowledge.js 100% coverage & L2->L3 reachability
+  var nodes = window.KNOWLEDGE_NODES || [];
+  var nodeMap = {{}};
+  var l2Ids = {{}};
+  var l3Map = {{}};
+  for (var ni = 0; ni < nodes.length; ni++) {{
+    var n = nodes[ni];
+    if (!n || !n.id) continue;
+    nodeMap[n.id] = n;
+    if (n.level === 2) l2Ids[n.id] = 1;
+    if (n.level === 3) l3Map[n.id] = n;
+  }}
+  var qk = window.QUESTION_KNOWLEDGE || [];
+  var qkSeen = {{}};
+  var qkErrors = [];
+  var reachable = {{}};
+  for (var qi = 0; qi < qk.length; qi++) {{
+    var r = qk[qi];
+    if (!r || !r.questionId) continue;
+    var qid = r.questionId;
+    if (!allQids[qid]) qkErrors.push('orphan:' + qid);
+    if (qkSeen[qid]) qkErrors.push('dup:' + qid);
+    qkSeen[qid] = 1;
+    var kids = r.knowledgeIds || [];
+    var roles = r.roles || {{}};
+    if (kids.length === 0) qkErrors.push('empty_kids:' + qid);
+    var hasPrimaryL3 = false;
+    for (var ki = 0; ki < kids.length; ki++) {{
+      var kid = kids[ki];
+      if (!nodeMap[kid]) qkErrors.push('bad_node:' + qid + '->' + kid);
+      if (roles[kid] === 'primary' && l3Map[kid] && l2Ids[l3Map[kid].parentId]) hasPrimaryL3 = true;
+    }}
+    if (hasPrimaryL3) reachable[qid] = 1;
+  }}
+  var qidList = Object.keys(allQids);
+  for (var j = 0; j < qidList.length; j++) {{
+    if (!qkSeen[qidList[j]]) qkErrors.push('missing:' + qidList[j]);
+    else if (!reachable[qidList[j]]) qkErrors.push('unreachable_sidebar:' + qidList[j]);
+  }}
+  addGate('门禁 1: question-knowledge.js 100% 同步与侧边栏可达性', qkErrors, 'covered ' + qidList.length + '/' + qidList.length + ' questions');
+
+  // Gate 2: procedural-knowledge.js <-> procedural-dynamic-demos.js & prereq symmetry
+  var procs = window.PROCEDURAL_KNOWLEDGE || [];
+  var demos = window.PROCEDURAL_DYNAMIC_DEMOS || {{}};
+  var procMap = {{}};
+  var procErrors = [];
+  for (var pi = 0; pi < procs.length; pi++) {{
+    var p = procs[pi];
+    if (!p || !p.id) continue;
+    if (procMap[p.id]) procErrors.push('dup_proc:' + p.id);
+    procMap[p.id] = p;
+    if (!demos[p.id]) procErrors.push('missing_demo:' + p.id);
+    if (p.exampleQuestionId && !allQids[p.exampleQuestionId]) procErrors.push('bad_example:' + p.id + '->' + p.exampleQuestionId);
+    if (p.graphNodeId && !nodeMap[p.graphNodeId]) procErrors.push('bad_graph_node:' + p.id + '->' + p.graphNodeId);
+  }}
+  var demoKeys = Object.keys(demos);
+  for (var di = 0; di < demoKeys.length; di++) {{
+    if (!procMap[demoKeys[di]]) procErrors.push('extra_demo:' + demoKeys[di]);
+  }}
+  for (var pi2 = 0; pi2 < procs.length; pi2++) {{
+    var pr = procs[pi2];
+    var pres = pr.prerequisiteProcedureIds || [];
+    for (var a = 0; a < pres.length; a++) {{
+      if (!procMap[pres[a]]) procErrors.push('bad_prereq:' + pr.id + '->' + pres[a]);
+      else if ((procMap[pres[a]].subsequentProcedureIds || []).indexOf(pr.id) === -1) procErrors.push('asym_prereq:' + pres[a] + '->' + pr.id);
+    }}
+    var subs = pr.subsequentProcedureIds || [];
+    for (var b = 0; b < subs.length; b++) {{
+      if (!procMap[subs[b]]) procErrors.push('bad_subseq:' + pr.id + '->' + subs[b]);
+      else if ((procMap[subs[b]].prerequisiteProcedureIds || []).indexOf(pr.id) === -1) procErrors.push('asym_subseq:' + pr.id + '->' + subs[b]);
+    }}
+  }}
+  addGate('门禁 2: 程序性知识与动态演示 100% 匹配及先修链双向对称', procErrors, 'verified ' + procs.length + ' procedures & ' + demoKeys.length + ' demos');
+
+  // Gate 3: question-procedures.js referential integrity, <=3 per subType, contiguous sortOrder, anti-inversion
+  var qps = window.QUESTION_PROCEDURES || [];
+  var qpErrors = [];
+  var qpSeen = {{}};
+  var featByPid = {{}};
+  var bankByPid = {{}};
+  var featBySub = {{}};
+  for (var ri = 0; ri < qps.length; ri++) {{
+    var rel = qps[ri];
+    if (!rel) continue;
+    if (!allQids[rel.questionId]) qpErrors.push('bad_qid:' + rel.procedureId + '/' + rel.questionId);
+    if (!procMap[rel.procedureId]) qpErrors.push('bad_pid:' + rel.procedureId);
+    var rk = rel.questionId + '|' + rel.procedureId + '|' + String(rel.partId || '');
+    if (qpSeen[rk]) qpErrors.push('dup_rel:' + rk);
+    qpSeen[rk] = 1;
+    if (rel.visibility === 'bank_only') {{
+      bankByPid[rel.procedureId] = (bankByPid[rel.procedureId] || 0) + 1;
+    }} else {{
+      if (!featByPid[rel.procedureId]) featByPid[rel.procedureId] = [];
+      featByPid[rel.procedureId].push(Number(rel.sortOrder || rel.order || 0));
+      if (rel.subType) {{
+        var sk = rel.procedureId + '::' + rel.subType;
+        featBySub[sk] = (featBySub[sk] || 0) + 1;
+      }}
+    }}
+  }}
+  var pIds = Object.keys(procMap);
+  for (var k = 0; k < pIds.length; k++) {{
+    var pid = pIds[k];
+    var fOrders = (featByPid[pid] || []).slice().sort(function(x, y) {{ return x - y; }});
+    if (fOrders.length === 0 && (bankByPid[pid] || 0) > 0) qpErrors.push('inverted_proc:' + pid);
+    for (var oi = 0; oi < fOrders.length; oi++) {{
+      if (fOrders[oi] !== oi + 1) {{ qpErrors.push('non_contiguous_order:' + pid); break; }}
+    }}
+  }}
+  var subKeys = Object.keys(featBySub);
+  for (var si = 0; si < subKeys.length; si++) {{
+    if (featBySub[subKeys[si]] > 3) qpErrors.push('over_3_subtype:' + subKeys[si] + '=' + featBySub[subKeys[si]]);
+  }}
+  addGate('门禁 3: question-procedures.js 引用完整、单类精选≤3、防倒挂', qpErrors, 'verified ' + qps.length + ' procedure links');
+
+  // Gate 4: curriculum-catalog.js & question-catalog-map.js integrity & section-level anti-inversion
+  var catalog = window.CURRICULUM_CATALOG || (window.CurriculumCatalog && window.CurriculumCatalog.getCatalog ? window.CurriculumCatalog.getCatalog() : []);
+  var qcm = window.QUESTION_CATALOG_MAP || {{}};
+  var catErrors = [];
+  var secFeatCount = {{}};
+  var allSecIds = {{}};
+  for (var ci = 0; ci < catalog.length; ci++) {{
+    var secs = catalog[ci].sections || [];
+    for (var sc = 0; sc < secs.length; sc++) {{
+      var sec = secs[sc];
+      allSecIds[sec.id] = 1;
+      var cnt = 0;
+      var secPids = sec.procedureIds || [];
+      for (var sp = 0; sp < secPids.length; sp++) {{
+        if (!procMap[secPids[sp]]) catErrors.push('bad_catalog_pid:' + sec.id + '->' + secPids[sp]);
+        cnt += (featByPid[secPids[sp]] || []).length;
+      }}
+      secFeatCount[sec.id] = cnt;
+    }}
+  }}
+  var qcmKeys = Object.keys(qcm);
+  for (var mi = 0; mi < qcmKeys.length; mi++) {{
+    var mqid = qcmKeys[mi];
+    var ent = qcm[mqid];
+    if (!allQids[mqid]) catErrors.push('orphan_qcm:' + mqid);
+    if (!allSecIds[ent.sectionId]) catErrors.push('bad_section:' + mqid + '->' + ent.sectionId);
+    if (ent.pedagogyTag !== 'procedural_bank' && ent.pedagogyTag !== 'comprehensive' && ent.pedagogyTag !== 'procedural_featured') {{
+      catErrors.push('bad_tag:' + mqid + '->' + ent.pedagogyTag);
+    }}
+    if (ent.pedagogyTag === 'procedural_bank' && (secFeatCount[ent.sectionId] || 0) === 0) {{
+      catErrors.push('inverted_section:' + ent.sectionId + '(' + mqid + ')');
+    }}
+  }}
+  addGate('门禁 4: curriculum-catalog 与 question-catalog-map 小节防倒挂', catErrors, 'verified ' + qcmKeys.length + ' catalog mappings');
+
+  // Lightweight export for Python-side image/duplicate/index checks
+  var questionBriefs = mainQuestions.map(function(q) {{
+    return {{
+      id: q.id,
+      type: q.type || '',
+      chapter: q.chapter || '',
+      image: q.image || '',
+      stem: String(q.stem || ''),
+      options: Array.isArray(q.options) ? q.options : [],
+      allImgText: [q.stem || '', q.answer || '', q.analysis || '', q.detail || ''].concat(Array.isArray(q.options) ? q.options : []).join(' ')
+    }};
+  }});
+
+  return {{ gates: gates, questionBriefs: questionBriefs }};
+}}
+
 var regressionResults = runRegressionSuite();
+var integrityPayload = runIntegrityChecks();
 
 print(JSON.stringify({{
   scanResults: scanResults,
-  regressionResults: regressionResults
+  regressionResults: regressionResults,
+  integrityGates: integrityPayload.gates,
+  questionBriefs: integrityPayload.questionBriefs
 }}));
 """
     return js_code
+
+
+def _normalize_text_for_dup(text):
+    s = re.sub(r'<[^>]+>', '', str(text or ''))
+    s = re.sub(r'^[（(]\s*(?:20\d{2}|2\d-2\d)[^）)]*[）)]\s*', '', s)
+    s = re.sub(r'^\s*\d+\s*[.．、)）]\s*', '', s)
+    s = re.sub(r'[\s，。、；：！？（）()【】《》“”"\'·．.,;:!?　_]+', '', s)
+    return s.lower()
+
+
+def run_python_integrity_gates(question_briefs):
+    gates = []
+    img_src_re = re.compile(r'<img\b[^>]*\bsrc\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
+
+    # Gate 5: index.html #allQuestionCount sync
+    idx_path = os.path.join(ROOT_DIR, 'index.html')
+    with open(idx_path, 'r', encoding='utf-8') as f:
+        idx_html = f.read()
+    m_cnt = re.search(r'id="allQuestionCount"[^>]*>\s*(\d+)\s*题\s*<', idx_html)
+    html_cnt = int(m_cnt.group(1)) if m_cnt else -1
+    actual_cnt = len(question_briefs)
+    gates.append({
+        'name': '门禁 5: index.html 总题数角标与题库一致',
+        'passed': html_cnt == actual_cnt,
+        'count': 0 if html_cnt == actual_cnt else 1,
+        'detail': f'index.html={html_cnt}, QUESTION_BANK={actual_cnt}'
+    })
+
+    # Gate 6: Referenced images exist on disk (non-empty) & in Base64 shards (no cross-shard dup keys)
+    assets_dir = os.path.join(ROOT_DIR, 'assets', 'images')
+    disk_images = {}
+    if os.path.isdir(assets_dir):
+        for fn in os.listdir(assets_dir):
+            if fn.startswith('.'):
+                continue
+            fp = os.path.join(assets_dir, fn)
+            if os.path.isfile(fp):
+                disk_images[f'assets/images/{fn}'] = os.path.getsize(fp)
+
+    b64_keys = {}
+    b64_dup_keys = []
+    for part in (1, 2, 3, 4):
+        pfile = os.path.join(ROOT_DIR, f'js/data/images-base64-part{part}.js')
+        if not os.path.isfile(pfile):
+            continue
+        with open(pfile, 'r', encoding='utf-8') as f:
+            content = f.read()
+        for k in re.findall(r'"(assets/images/[^"]+)"\s*:', content):
+            if k in b64_keys:
+                b64_dup_keys.append(f'{k}(p{b64_keys[k]}/p{part})')
+            else:
+                b64_keys[k] = part
+
+    referenced_imgs = set()
+    img_errors = []
+    for qb in question_briefs:
+        qid = qb['id']
+        if qb.get('image'):
+            src = qb['image'].strip()
+            referenced_imgs.add(src)
+            if src not in disk_images or disk_images[src] == 0:
+                img_errors.append(f'missing_disk:{qid}->{src}')
+            if src not in b64_keys:
+                img_errors.append(f'missing_b64:{qid}->{src}')
+        for m in img_src_re.finditer(qb.get('allImgText') or ''):
+            src = m.group(1).strip()
+            if src.startswith('data:'):
+                continue
+            referenced_imgs.add(src)
+            if src not in disk_images or disk_images[src] == 0:
+                img_errors.append(f'missing_disk:{qid}->{src}')
+            if src not in b64_keys:
+                img_errors.append(f'missing_b64:{qid}->{src}')
+    for dk in b64_dup_keys:
+        img_errors.append(f'dup_b64_key:{dk}')
+
+    gates.append({
+        'name': '门禁 6: 配图磁盘原图与 Base64 离线分片 100% 完整',
+        'passed': len(img_errors) == 0,
+        'count': len(img_errors),
+        'detail': f'verified {len(referenced_imgs)} referenced images & {len(b64_keys)} Base64 keys' if not img_errors else f'{len(img_errors)} 项异常: ' + '; '.join(img_errors[:5])
+    })
+
+    # Gate 7: Exact duplicate question check (stem + stem image MD5 + options + option image MD5)
+    img_md5 = {}
+    for rel in referenced_imgs:
+        fp = os.path.join(ROOT_DIR, rel)
+        if os.path.isfile(fp):
+            with open(fp, 'rb') as f:
+                img_md5[rel] = hashlib.md5(f.read()).hexdigest()[:12]
+
+    fp_groups = defaultdict(list)
+    for qb in question_briefs:
+        norm_s = _normalize_text_for_dup(qb['stem'])
+        stem_imgs = [img_md5.get(m.group(1).strip(), m.group(1).strip()) for m in img_src_re.finditer(qb['stem'])]
+        if qb.get('image'):
+            stem_imgs.append(img_md5.get(qb['image'].strip(), qb['image'].strip()))
+        opts_norm = []
+        for o in qb['options']:
+            o_str = str(o or '')
+            o_txt = _normalize_text_for_dup(re.sub(r'^\s*(?:<[^>]+>\s*)*[A-H]\s*[.．、:：)）]\s*', '', o_str))
+            o_imgs = [img_md5.get(m.group(1).strip(), m.group(1).strip()) for m in img_src_re.finditer(o_str)]
+            opts_norm.append(o_txt + ('|' + ','.join(o_imgs) if o_imgs else ''))
+        if not norm_s and not stem_imgs:
+            continue
+        fp = (qb['type'], norm_s, tuple(stem_imgs), tuple(opts_norm))
+        fp_groups[fp].append(qb['id'])
+
+    dup_groups = [g for g in fp_groups.values() if len(g) > 1]
+    gates.append({
+        'name': '门禁 7: 全库完全重复题检测（题干+选项+配图 MD5 联合指纹）',
+        'passed': len(dup_groups) == 0,
+        'count': len(dup_groups),
+        'detail': f'0 exact duplicates across {actual_cnt} questions' if not dup_groups else f'{len(dup_groups)} 组重复: ' + '; '.join('=='.join(g) for g in dup_groups[:5])
+    })
+
+    return gates
 
 
 def main():
@@ -495,10 +902,11 @@ global.print = function(s) { process.stdout.write(String(s) + '\\n'); };
     payload = json.loads(res.stdout.strip().splitlines()[-1])
     scan_results = payload['scanResults']
     reg_results = payload['regressionResults']
+    integrity_gates = payload.get('integrityGates', []) + run_python_integrity_gates(payload.get('questionBriefs', []))
 
     # Build Markdown report and console summary
     lines = []
-    lines.append("# 题典网（math-exam-platform）全站数学公式质量检查报告\n")
+    lines.append("# 题典网（math-exam-platform）全站数学公式与题库质量检查报告\n")
     lines.append("## 一、回归测试结果\n")
     lines.append("| 测试项 | 状态 | 详情 |")
     lines.append("|---|---|---|")
@@ -534,7 +942,17 @@ global.print = function(s) { process.stdout.write(String(s) + '\\n'); };
             f"{katex_err} | {fb_err} | {omml_err} | {miss_def} | {brace_env} | {html_mix} | {schema_err} | {susp} |"
         )
 
-    lines.append("\n## 三、错误与疑似项明细定位\n")
+    lines.append("\n## 三、题库结构与多表同步门禁\n")
+    lines.append("| 门禁项 | 状态 | 详情 |")
+    lines.append("|---|---|---|")
+    all_gates_passed = True
+    for g in integrity_gates:
+        status = "PASS" if g['passed'] else "FAIL"
+        if not g['passed']:
+            all_gates_passed = False
+        lines.append(f"| {g['name']} | **{status}** | `{g['detail']}` |")
+
+    lines.append("\n## 四、错误与疑似项明细定位\n")
     for sr in scan_results:
         lines.append(f"### {sr['sourceName']} (`{sr['fileLabel']}`)")
         err = sr['errors']
@@ -561,7 +979,7 @@ global.print = function(s) { process.stdout.write(String(s) + '\\n'); };
 
     print(report_md)
     print(f"\n[完成] 检查报告已生成至: {REPORT_PATH}")
-    if not all_reg_passed or total_errors > 0:
+    if not all_reg_passed or not all_gates_passed or total_errors > 0:
         sys.exit(1)
 
 

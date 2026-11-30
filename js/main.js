@@ -239,7 +239,11 @@ class HandInHandTour {
     }
     this.spotlight.style.display = 'none';
     this.popover.style.display = 'none';
-    localStorage.setItem('math_exam_tour_done', 'true');
+    try {
+      localStorage.setItem('math_exam_tour_done', 'true');
+    } catch (error) {
+      // Ignore storage errors in restricted/incognito environments.
+    }
   }
 
   next() {
@@ -736,7 +740,13 @@ function bootstrapApp() {
 
   tourInstance = new HandInHandTour();
 
-  if (!localStorage.getItem('math_exam_tour_done')) {
+  let tourDone = false;
+  try {
+    tourDone = Boolean(localStorage.getItem('math_exam_tour_done'));
+  } catch (error) {
+    tourDone = true;
+  }
+  if (!tourDone) {
     setTimeout(() => {
       tourInstance.start();
     }, 450);

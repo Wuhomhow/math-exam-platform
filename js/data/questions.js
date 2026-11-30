@@ -1065,8 +1065,8 @@ window.QUESTION_BANK = [
     "number": 62,
     "origNumber": 67,
     "sectionNumber": 67,
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "中等",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
@@ -9022,7 +9022,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "10000000，4000，8500000，704000，$-39600$．",
     "analysis": "根据$a\\times {10}^{n}$（$1\\le |a| \\lt 10$ 其中$n$ 正整数）表示的数，“还原”成通常表示的数，就是把$a$ 的小数点向右移动$n$ 位所得的数，即可求解．",
-    "detail": "解：$1\\times {10}^{7}=10000000$ ；<br>$4\\times {10}^{3}=4000$ ；"
+    "detail": "解：$1\\times {10}^{7}=10000000$ ；<br>$4\\times {10}^{3}=4000$ ；<br>$8.5\\times {10}^{6}=8500000$ ；<br>$7.04\\times {10}^{5}=704000$ ；<br>$-3.96\\times {10}^{4}=-39600$ ．<br>【点睛】本题主要考查了绝对值较大的科学记数法，熟练掌握$a\\times {10}^{n}$（$1\\le |a| \\lt 10$ 其中$n$ 正整数）表示的数，“还原”成通常表示的数，就是把$a$ 的小数点向右移动$n$ 位所得的数是解题的关键．"
   },
   {
     "id": "sci2_3_2_15",
@@ -9034,7 +9034,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "将用科学记数法表示的数变回原数、用科学记数法表示绝对值大于1的数",
     "chapter": "2.3.2 科学记数法",
-    "stem": "$8.5\\times {10}^{6}=8500000$ ；<br>$7.04\\times {10}^{5}=704000$ ；<br>$-3.96\\times {10}^{4}=-39600$ ．<br>【点睛】本题主要考查了绝对值较大的科学记数法，熟练掌握$a\\times {10}^{n}$（$1\\le |a| \\lt 10$ 其中$n$ 正整数）表示的数，“还原”成通常表示的数，就是把$a$ 的小数点向右移动$n$ 位所得的数是解题的关键．<br>15．（1）用科学记数法表示下列各数：①2021；②576万；③0.027×10$^{4}$；④-70890．<br>（2）把下列用科学记数法表示的数还原成原数：①3.5×10$^{6}$；②1.20×10$^{5}$；③-9.3×10$^{4}$；④-2.34×10$^{8}$．<br>（3）下列的数各是几位数？①6×10$^{8}$；②1.4×10$^{7}$；③10$^{19}$；④5.2×10$^{n}$．",
+    "stem": "（1）用科学记数法表示下列各数：①2021；②576万；③0.027×10$^{4}$；④-70890．<br>（2）把下列用科学记数法表示的数还原成原数：①3.5×10$^{6}$；②1.20×10$^{5}$；③-9.3×10$^{4}$；④-2.34×10$^{8}$．<br>（3）下列的数各是几位数？①6×10$^{8}$；②1.4×10$^{7}$；③10$^{19}$；④5.2×10$^{n}$．",
     "options": [],
     "answer": "（1）①2.021×10$^{3}$；②5.76×10$^{6}$；③2.7×10$^{2}$；④-7.089×10$^{4}$；（2）①3500000；②120000；③-93000；④-234000000；（3）①是9位数；②是8位数；③是20位数；④是(n+1)位数．",
     "analysis": "（1）科学记数法的表示形式为a×10$^{n}$的形式，其中1≤|a|<10，n为整数．确定n的值时，要看把原数变成a时，小数点移动了多少位，n的绝对值与小数点移动的位数相同．当原数绝对值≥10时，n是正数；当原数的绝对值<1时，n是负数；<br>（2）将科学记数法a×10$^{n}$表示的数，“还原”成通常表示的数，就是把a的小数点向右移动n位所得到的数；<br>（3）将科学记数法a×10$^{n}$表示的数，“还原”成通常表示的数，就得出这个数是几位数．",
@@ -12658,8 +12658,8 @@ window.QUESTION_BANK = [
     "number": 15,
     "origNumber": 67,
     "sectionNumber": 15,
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "列代数式",
     "chapter": "3.1.2 列代数式解决实际问题",
@@ -14406,22 +14406,6 @@ window.QUESTION_BANK = [
     "detail": "设每千克苹果m元，6千克苹果$6m$元，<br>故答案为：每千克苹果m元，6千克苹果$6m$元（答案不唯一）．"
   },
   {
-    "id": "g7_2_30",
-    "number": 15,
-    "origNumber": 30,
-    "sectionNumber": 30,
-    "type": "calc",
-    "typeName": "解答题",
-    "difficulty": "容易",
-    "knowledge": "正（反）比例关系",
-    "chapter": "第三章 代数式单元测试",
-    "stem": "判断反比例关系：下列各组的两个变量间成反比例关系的是__________（填序号）．<br>①销售单价一定时，销售总价与销售数量的关系；<br>②等腰三角形的周长一定时，它的底边与腰长；<br>③三角形的面积一定时，它的一边长与该边上的高；<br>④圆的周长与它的半径．",
-    "options": [],
-    "answer": "③",
-    "analysis": "本题考查反比例关系，解题的关键是掌握两个变量的乘积一定时，这两个变量成反比例关系；<br>根据成反比关系的定义逐项判断即可．",
-    "detail": "解：销售单价一定时，销售总价与销售数量成正比例关系，故①不符合题意;<br>等腰三角形的周长一定时，它的底边与腰长不成反比例关系，故②不符合题意；<br>三角形的面积一定时，它的一边长与该边上的高成反比例关系，故③符合题意；<br>圆的周长与它的半径成正比例关系，故④不符合题意；<br>故答案为：③."
-  },
-  {
     "id": "g7_2_31",
     "number": 16,
     "origNumber": 31,
@@ -14712,8 +14696,8 @@ window.QUESTION_BANK = [
     "number": 7,
     "origNumber": 47,
     "sectionNumber": 47,
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "单项式的判断",
     "chapter": "4.1.1 单项式",
@@ -24961,8 +24945,8 @@ window.QUESTION_BANK = [
     "origNumber": 10,
     "sectionNumber": 24,
     "grade": "初三",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "因式分解法解一元二次方程",
     "chapter": "25.7 因式分解法解一元二次方程",
@@ -34114,26 +34098,6 @@ window.QUESTION_BANK = [
     "detail": "解：<br/>$(1-2x)(1+2x)=1-(2x)^{2}=1-4x^{2}$，<br/>∴“$\\square$”处的数字为 $-4$．<br/>故选：D．"
   },
   {
-    "id": "ch16_test_b_q4",
-    "grade": "初二",
-    "term": "上册",
-    "chapter": "第十六章 整式的乘法单元测试B卷",
-    "type": "choice",
-    "typeName": "单选题",
-    "difficulty": "较易",
-    "knowledge": "完全平方公式简便运算变形",
-    "stem": "将 $102^{2}$ 变形正确的是（　　）",
-    "options": [
-      "A．$102^{2}=(100+2)^{2}=100^{2}+2^{2}$",
-      "B．$102^{2}=(100+2)^{2}=100^{2}+100\\times 2+2^{2}$",
-      "C．$102^{2}=(100+2)^{2}=100^{2}+2\\times 100\\times 2+2^{2}$",
-      "D．$102^{2}=(100-2)^{2}=100^{2}-2\\times 100\\times 2+2^{2}$"
-    ],
-    "answer": "C",
-    "analysis": "本题考查完全平方公式的展开，熟记 $(a+b)^{2}=a^{2}+2ab+b^{2}$ 即可．",
-    "detail": "解：<br/>$102^{2}=(100+2)^{2}=100^{2}+2\\times 100\\times 2+2^{2}$．<br/>故选：C．"
-  },
-  {
     "id": "ch16_test_b_q5",
     "grade": "初二",
     "term": "上册",
@@ -34214,26 +34178,6 @@ window.QUESTION_BANK = [
     "detail": "解：<br/>∵$(12a^{3}-6a^{2}-3a)\\div 3a+2a=0$，<br/>∴$(4a^{2}-2a-1)+2a=0$，<br/>即 $4a^{2}-1=0$，解得 $a^{2}=\\frac{1}{4}$．<br/>又 $(\\frac{2}{3}ab^{2}-2ab)\\cdot\\frac{1}{2}ab = \\frac{1}{3}a^{2}b^{3}-a^{2}b^{2}$．<br/>将 $a^{2}=\\frac{1}{4}, b=2$ 代入得：<br/>原式 $= \\frac{1}{3}\\times\\frac{1}{4}\\times 2^{3} - \\frac{1}{4}\\times 2^{2} = \\frac{2}{3}-1 = -\\frac{1}{3}$．<br/>故选：A．"
   },
   {
-    "id": "ch16_test_b_q9",
-    "grade": "初二",
-    "term": "上册",
-    "chapter": "第十六章 整式的乘法单元测试B卷",
-    "type": "choice",
-    "typeName": "单选题",
-    "difficulty": "中等",
-    "knowledge": "完全平方公式在几何图形中的应用",
-    "stem": "有两个正方形 $A,B$，现将 $B$ 放在 $A$ 的内部得图甲，将 $A,B$ 重新放置后，构造新的正方形得图乙．若图甲和图乙中阴影部分的面积分别为 $4$ 和 $30$，现将三个正方形 $A$ 和两个正方形 $B$，按如图丙摆放，则阴影部分的面积为（　　）<br/><img src=\"assets/images/ch16_test_b_q9.png\" style=\"width:380px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\">",
-    "options": [
-      "A．$76$",
-      "B．$77$",
-      "C．$78$",
-      "D．$79$"
-    ],
-    "answer": "A",
-    "analysis": "本题考查完全平方公式与平方差公式在几何图形面积中的应用．设正方形 $A,B$ 边长为 $a,b$（$a \\gt b$），由图甲得 $(a-b)^{2}=4$，由图乙得 $2ab=30$，进而求出图丙阴影面积．",
-    "detail": "解：<br/>设正方形 $A,B$ 的边长分别为 $a,b$（$a \\gt b$），<br/>由图甲得：$(a-b)^{2}=4$，即 $a^{2}-2ab+b^{2}=4$；<br/>由图乙得：$(a+b)^{2}-a^{2}-b^{2}=30$，即 $2ab=30$；<br/>∴$a^{2}+b^{2}=4+30=34$，$(a+b)^{2}=34+30=64$，得 $a+b=8$．<br/>又 $a-b=2$，∴$a^{2}-b^{2}=(a+b)(a-b)=16$．<br/>由图丙知：$S_{\\text{阴影}}=(2a+b)^{2}-3a^{2}-2b^{2}=a^{2}-b^{2}+4ab=16+60=76$．<br/>故选：A．"
-  },
-  {
     "id": "ch16_test_b_q10",
     "grade": "初二",
     "term": "上册",
@@ -34292,20 +34236,6 @@ window.QUESTION_BANK = [
     "answer": "B",
     "analysis": "本题考查整式混合运算与几何图形面积割补．设两正方形边长分别为 $a,b$，用割补法表示阴影三角形面积并化简．",
     "detail": "解：<br/>设正方形 $ABCD$ 的边长为 $a$，正方形 $BEFG$ 的边长为 $b$，<br/>则 $CG=a-b$，$AE=a+b$．<br/>$S_{\\triangle CAF}=S_{\\text{正方形}ABCD}+S_{\\text{正方形}BEFG}+S_{\\triangle CFG}-S_{\\triangle ACD}-S_{\\triangle AEF}$<br/>$= a^{2}+b^{2}+\\frac{1}{2}b(a-b)-\\frac{1}{2}a^{2}-\\frac{1}{2}b(a+b)$<br/>$= a^{2}+b^{2}+\\frac{1}{2}ab-\\frac{1}{2}b^{2}-\\frac{1}{2}a^{2}-\\frac{1}{2}ab-\\frac{1}{2}b^{2}$<br/>$= \\frac{1}{2}a^{2}$．<br/>由此可知，阴影部分面积只与正方形 $ABCD$ 的边长 $a$（即 $AD$ 的长）有关．<br/>故选：B．"
-  },
-  {
-    "id": "ch16_test_b_q13",
-    "grade": "初二",
-    "term": "上册",
-    "chapter": "第十六章 整式的乘法单元测试B卷",
-    "type": "blank",
-    "typeName": "填空题",
-    "difficulty": "较易",
-    "knowledge": "求完全平方式中的字母系数",
-    "stem": "若 $9x^{2}+12x+m$ 是完全平方式，则常数 $m$ 的值为______．",
-    "answer": "$4$",
-    "analysis": "本题考查完全平方式的结构特点．",
-    "detail": "解：<br/>∵$9x^{2}+12x+m=(3x)^{2}+2\\times 3x\\times 2+m=(3x+2)^{2}$，<br/>∴$m=2^{2}=4$．<br/>故答案为：$4$．"
   },
   {
     "id": "ch16_test_b_q14",
@@ -34446,20 +34376,6 @@ window.QUESTION_BANK = [
     "answer": "(1) 绿化的面积是 $(5a^{2}+ab)$ 平方米；<br/>(2) 绿化部分与原长方形地块的面积之比是 $4:15$",
     "analysis": "本题考查多项式乘多项式与完全平方公式在实际几何面积问题中的应用．（1）用总面积减去雕塑面积及两条通道面积；（2）根据倍数关系求出 $b=3a$，再代入求面积比．",
     "detail": "解：<br/>(1) 绿化面积为：<br/>$S_{\\text{绿化}}=(3a+b)(2a+b)-(a+b)^{2}-2ab$<br/>$= (6a^{2}+5ab+b^{2})-(a^{2}+2ab+b^{2})-2ab$<br/>$= 5a^{2}+ab$（平方米）．<br/>答：绿化的面积是 $(5a^{2}+ab)$ 平方米；<br/><br/>(2) ∵雕塑面积恰好为绿化面积的 2 倍，<br/>∴$(a+b)^{2}=2(5a^{2}+ab)$，<br/>展开得：$a^{2}+2ab+b^{2}=10a^{2}+2ab$，<br/>即 $b^{2}=9a^{2}$．<br/>∵$a \\gt 0, b \\gt 0$，∴$b=3a$．<br/>此时绿化面积为：$5a^{2}+a\\cdot 3a=8a^{2}$；<br/>原长方形地块面积为：$(3a+3a)(2a+3a)=6a\\cdot 5a=30a^{2}$．<br/>∴绿化部分与原长方形地块的面积之比为：$8a^{2}:30a^{2}=4:15$．"
-  },
-  {
-    "id": "ch16_test_b_q24",
-    "grade": "初二",
-    "term": "上册",
-    "chapter": "第十六章 整式的乘法单元测试B卷",
-    "type": "calc",
-    "typeName": "解答题",
-    "difficulty": "中等",
-    "knowledge": "几何拼图与完全平方公式综合应用",
-    "stem": "将完全平方公式作适当变形，可以用来解决很多数学问题．<br/><img src=\"assets/images/ch16_test_b_q24.png\" style=\"width:380px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br/>(1) 观察图1，写出代数式 $(a+b)^{2}, (a-b)^{2}, ab$ 之间的等量关系：______；<br/>(2) 若 $x+y=6, xy=4$，求 $(x-y)^{2}$ 的值；<br/>(3) 如图2，边长为 $5$ 的正方形 $ABCD$ 中放置两个长和宽分别为 $m,n$（$m \\gt n$）的长方形，若一个长方形的周长为 $12$，面积为 $8.5$，求图中阴影部分的面积 $S_{1}+S_{2}+S_{3}$ 的值．",
-    "answer": "(1) $(a+b)^{2}-(a-b)^{2}=4ab$；<br/>(2) $20$；<br/>(3) $10$",
-    "analysis": "本题考查完全平方公式的几何意义与代数变形应用．",
-    "detail": "解：<br/>(1) 由图1中四个长方形面积等于大正方形面积减去中间小正方形面积可得：<br/>$4ab=(a+b)^{2}-(a-b)^{2}$；<br/><br/>(2) 由 $4xy=(x+y)^{2}-(x-y)^{2}$，代入 $x+y=6, xy=4$ 得：<br/>$4\\times 4=6^{2}-(x-y)^{2}$，解得 $(x-y)^{2}=36-16=20$；<br/><br/>(3) 由题意得 $m+n=6, mn=8.5$．<br/>三个阴影正方形的边长分别为 $5-m$、$5-n$ 和 $m+n-5=1$，<br/>∴$S_{1}+S_{2}+S_{3}=(5-m)^{2}+(5-n)^{2}+1^{2}$<br/>$= 51-10(m+n)+(m^{2}+n^{2})$<br/>$= 51-60+[(m+n)^{2}-2mn]$<br/>$= -9+(36-17)=10$．"
   },
   {
     "id": "ch16_test_b_q25",
@@ -35783,25 +35699,6 @@ window.QUESTION_BANK = [
     "analysis": "【分析】本题考查因式分解的应用，先提取公因式再用完全平方公式因式分解，然后代入计算．<br/>【详解】解：<br/>$3a^{2}+6ab+3b^{2}-47=3(a^{2}+2ab+b^{2})-47=3(a+b)^{2}-47$．<br/>∵$a+b=4$，<br/>∴原式 $=3 \\times 4^{2}-47=3 \\times 16-47=48-47=1$．<br/>故选：D．"
   },
   {
-    "id": "ch17_test_b_q9",
-    "grade": "初二",
-    "term": "上册",
-    "chapter": "第十七章 因式分解单元测试B卷",
-    "type": "choice",
-    "typeName": "单选题",
-    "difficulty": "较易",
-    "knowledge": "平方差公式分解因式",
-    "stem": "若 $5^{8}-1$ 可以被 $20$ 到 $30$ 之间的某两个整数整除，则这两个整数是（　　）",
-    "options": [
-      "A．$24$，$26$",
-      "B．$25$，$27$",
-      "C．$26$，$28$",
-      "D．$27$，$29$"
-    ],
-    "answer": "A",
-    "analysis": "【分析】本题考查平方差公式分解因式的应用，将 $5^{8}-1$ 连续运用平方差公式分解即可求解．<br/>【详解】解：<br/>$5^{8}-1=(5^{4}-1)(5^{4}+1)=(5^{2}-1)(5^{2}+1)(5^{4}+1)=(25-1) \\times (25+1) \\times (5^{4}+1)=24 \\times 26 \\times (5^{4}+1)$．<br/>因此这两个整数是 $24$ 和 $26$．<br/>故选：A．"
-  },
-  {
     "id": "ch17_test_b_q10",
     "grade": "初二",
     "term": "上册",
@@ -35896,19 +35793,6 @@ window.QUESTION_BANK = [
     "stem": "分解因式：$-3x^{3}+6x^{2}y-3xy^{2}=$______．",
     "answer": "$-3x(x-y)^{2}$",
     "analysis": "【分析】本题考查提公因式与完全平方公式结合分解因式．<br/>【详解】解：<br/>$-3x^{3}+6x^{2}y-3xy^{2}$<br/>$=-3x(x^{2}-2xy+y^{2})$<br/>$=-3x(x-y)^{2}$．<br/>故答案为：$-3x(x-y)^{2}$．"
-  },
-  {
-    "id": "ch17_test_b_q16",
-    "grade": "初二",
-    "term": "上册",
-    "chapter": "第十七章 因式分解单元测试B卷",
-    "type": "blank",
-    "typeName": "填空题",
-    "difficulty": "较易",
-    "knowledge": "等腰直角三角形的性质；平方差公式分解因式",
-    "stem": "如图，大小不一的两个等腰直角三角形用两种方法摆放，其中 $AB=15, CD=4$．设两个三角形的直角边长分别为 $x$ 和 $y$（$x \\gt y \\gt 0$），则图中阴影部分的面积为______．<br/><img src=\"assets/images/ch17_test_b_q16.png\" style=\"max-width:320px; display:block; margin:8px 0;\" />",
-    "answer": "30",
-    "analysis": "【分析】本题考查了列代数式与因式分解，根据大直角三角形的面积减去小直角三角形的面积等于阴影部分的面积列式求解．<br/>【详解】解：根据题意得：<br/>$S=\\frac{1}{2}x^{2}-\\frac{1}{2}y^{2}=\\frac{1}{2}(x^{2}-y^{2})=\\frac{1}{2}(x+y)(x-y)$．<br/>又∵$x+y=AB=15$，$x-y=CD=4$，<br/>∴$S=\\frac{1}{2} \\times 15 \\times 4=30$．<br/>故答案为：30．"
   },
   {
     "id": "ch17_test_b_q17",
@@ -38951,7 +38835,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求组合图形中阴影部分的面积；三角形面积的计算；长方形的面积；含圆的组合图形的面积",
     "chapter": "六年级上册 4.3.4 含圆的组合图形的面积",
-    "stem": "4. 图中阴影部分面积是______平方厘米。<br><img src=\"assets/images/g6_434_img6.png\" style=\"width:76px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"723900\" data-cy=\"781050\">",
+    "stem": "图中阴影部分面积是______平方厘米。<br><img src=\"assets/images/g6_434_img6.png\" style=\"width:76px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"723900\" data-cy=\"781050\">",
     "options": [],
     "answer": "25",
     "analysis": "通过割补法可得<br><img src=\"assets/images/g6_434_img7.png\" style=\"width:101px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"962025\" data-cy=\"942975\"><br>，则阴影部分的面积是一个长10厘米，宽10÷2＝5（厘米）的长方形面积减去一个底10厘米，高5厘米的三角形面积，根据长方形的面积公式＝长×宽，三角形的面积公式＝$\\frac{1}{2}$×底×高，代入数据计算即可解答。",
@@ -39194,7 +39078,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "方中圆和圆中方的面积问题",
     "chapter": "六年级上册 4.3.5 “外方内圆”和“外圆内方”的面积问题",
-    "stem": "7. 如图中圆的直径是5厘米，空白部分是圆内最大的正方形，涂色部分的面积是______平方厘米。<br><img src=\"assets/images/g6_435_img5.png\" style=\"width:104px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"990600\" data-cy=\"990600\">",
+    "stem": "如图中圆的直径是5厘米，空白部分是圆内最大的正方形，涂色部分的面积是______平方厘米。<br><img src=\"assets/images/g6_435_img5.png\" style=\"width:104px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"990600\" data-cy=\"990600\">",
     "options": [],
     "answer": "7.125",
     "analysis": "涂色部分的面积＝圆的面积－正方形的面积，根据$S=\\pi r^{2}$求出圆的面积，正方形的面积等于两个三角形的面积，三角形的面积＝圆的直径×半径÷2，据此解答。",
@@ -39310,7 +39194,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "半圆的周长",
     "chapter": "六年级上册 第四章 圆单元测试（A卷）",
-    "stem": "3. 把一个半圆平均分成若干偶数份，拼成一个新的图形（如图），这个新图形的周长与半圆周长相比，（　　）。<br><img src=\"assets/images/g6_ch4_a_img5.png\" style=\"width:328px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"3124200\" data-cy=\"781050\">",
+    "stem": "把一个半圆平均分成若干偶数份，拼成一个新的图形（如图），这个新图形的周长与半圆周长相比，（　　）。<br><img src=\"assets/images/g6_ch4_a_img5.png\" style=\"width:328px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"3124200\" data-cy=\"781050\">",
     "options": [
       "A．半圆周长更长",
       "B．新图形周长更长",
@@ -39332,7 +39216,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三角形的内角和；扇形的周长和面积",
     "chapter": "六年级上册 第四章 圆单元测试（A卷）",
-    "stem": "4. 如图，分别以三角形ABC的三个顶点为圆心，以r为半径画出三个扇形。这三个扇形的面积之和是（　　）。<br><img src=\"assets/images/g6_ch4_a_img6.png\" style=\"width:188px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"1790700\" data-cy=\"1057275\">",
+    "stem": "如图，分别以三角形ABC的三个顶点为圆心，以r为半径画出三个扇形。这三个扇形的面积之和是（　　）。<br><img src=\"assets/images/g6_ch4_a_img6.png\" style=\"width:188px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"1790700\" data-cy=\"1057275\">",
     "options": [
       "A．2πr²",
       "B．πr²",
@@ -39394,7 +39278,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "方中圆和圆中方的面积问题；圆的面积",
     "chapter": "六年级上册 第四章 圆单元测试（A卷）",
-    "stem": "7. 如图所示，在半径是4cm的圆里画一个最大的正方形，阴影部分的面积是______$cm^{2}$。<br><img src=\"assets/images/g6_ch4_a_img7.png\" style=\"width:122px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"1162050\" data-cy=\"1085850\">",
+    "stem": "如图所示，在半径是4cm的圆里画一个最大的正方形，阴影部分的面积是______$cm^{2}$。<br><img src=\"assets/images/g6_ch4_a_img7.png\" style=\"width:122px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"1162050\" data-cy=\"1085850\">",
     "options": [],
     "answer": "18.24",
     "analysis": "<img src=\"assets/images/g6_ch4_a_img8.png\" style=\"width:88px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\" data-cx=\"838200\" data-cy=\"847725\"><br>由图可知，在半径是4cm的圆里画一个最大的正方形，则这个正方形的对角线长为这个圆的直径，这个正方形由4个完全相等的等腰直角三角形组成，这个直角三角形的腰长为圆的半径4cm，再根据三角形的面积＝底×高÷2即可求出正方形的面积，用圆的面积＝$\\pi r^{2}$求出半径为4cm的圆的面积，用圆的面积减去正方形的面积即可求出阴影部分的面积。",
@@ -45238,7 +45122,7 @@ window.QUESTION_BANK = [
     "options": [
       "A．$(\\frac{y^{2}}{x})^{3}=\\frac{y^{5}}{x^{3}}$",
       "B．$(\\frac{y^{2}}{x})^{3}=\\frac{y^{6}}{x}$",
-      "C．$(\\frac{y^{2}}{x})^{3}=\\frac{y^{5}}{x^{3}}$",
+      "C．$(\\frac{y^{2}}{x})^{3}=\\frac{y^{5}}{x}$",
       "D．$(\\frac{y^{2}}{x})^{3}=\\frac{y^{6}}{x^{3}}$"
     ],
     "answer": "D",
@@ -48413,8 +48297,8 @@ window.QUESTION_BANK = [
     "term": "上册",
     "chapterGroup": "第28章 旋转",
     "chapter": "28.2.7 判断中心对称图形的对称中心",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "坐标与图形；判断中心对称图形的对称中心",
     "stem": "如图， 在平面直角坐标系中，<br/><img src=\"assets/images/ch28_2_2_b_image28.png\" style=\"width:247px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br/>若$\\triangle ABC$与$\\triangle A_{1}B_{1}C_{1}$关于$E$点成中心对称， 则对称中心$E$点的坐标是______．",
@@ -49018,8 +48902,8 @@ window.QUESTION_BANK = [
     "term": "上册",
     "chapterGroup": "第28章 旋转",
     "chapter": "28.2.10 判断两个点是否关于原点对称",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "判断两个点是否关于原点对称",
     "stem": "$A(-3,4)$和点$B(3,-4)$关于______对称．",
@@ -50534,25 +50418,6 @@ window.QUESTION_BANK = [
     "answer": "√",
     "analysis": "甲数除以乙数（0除外）等于甲数乘乙数的倒数，先将分数除法转化为分数乘法，再运用乘法分配律代入已知条件计算，即可判断正误。",
     "detail": "$□\\div \\frac{5}{2}=□\\times \\frac{2}{5}$<br/>原式可变形为：<br/>$Δ\\times \\frac{2}{5}+□\\times \\frac{2}{5}=(Δ+□)\\times \\frac{2}{5}$<br/>代入$Δ+□=\\frac{5}{7}$计算：<br/>$\\frac{5}{7}\\times \\frac{2}{5}=\\frac{2}{7}$，$\\frac{2}{7}=\\frac{2}{7}$，原题计算正确。<br/>故答案为：√。"
-  },
-  {
-    "id": "g6_zy_q9",
-    "number": 9,
-    "origNumber": 9,
-    "sectionNumber": 9,
-    "grade": "六年级",
-    "semester": "上册",
-    "term": "上册",
-    "chapter": "六年级上册 7.2.1 正负数的意义及应用",
-    "type": "judge",
-    "typeName": "判断题",
-    "difficulty": "中等",
-    "knowledge": "正负数的意义及应用",
-    "stem": "一种面粉的质量标识为“25±0.25kg”，一袋质量为24.7kg的这种面粉是合格产品。(　　)",
-    "options": [],
-    "answer": "×",
-    "analysis": "根据“25±0.25kg”计算出合格产品的最大质量和最小质量，确定合格范围，再将给定质量与合格范围进行比较。",
-    "detail": "合格产品的最大质量：25＋0.25＝25.25（kg）<br/>合格产品的最小质量：25－0.25＝24.75（kg）<br/>则合格产品的质量范围为24.75kg～25.25kg。<br/>24.7＜24.75，不合格。<br/>所以一袋质量为24.7kg的这种面粉是不合格产品。<br/>原题说法错误。<br/>故答案为：×"
   },
   {
     "id": "g6_zy_q10",
@@ -58546,8 +58411,8 @@ window.QUESTION_BANK = [
     "number": 23,
     "origNumber": 10,
     "sectionNumber": 84,
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "合并同类项",
     "chapter": "4.2.1 合并同类项",
@@ -59086,8 +58951,8 @@ window.QUESTION_BANK = [
     "number": 53,
     "origNumber": 10,
     "sectionNumber": 114,
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "合并同类项",
     "chapter": "4.2.1 合并同类项",
@@ -60124,8 +59989,8 @@ window.QUESTION_BANK = [
     "number": 25,
     "origNumber": 9,
     "sectionNumber": 102,
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "根据点在数轴的位置判断式子的正负、带有字母的绝对值化简问题、整式的加减运算",
     "chapter": "4.2.3 整式加减的应用",
@@ -61366,7 +61231,7 @@ window.QUESTION_BANK = [
     "origNumber": 12,
     "sectionNumber": 13,
     "grade": "六年级",
-    "type": "blank",
+    "type": "judge",
     "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "弧、圆心角、扇形的认识、扇形的周长和面积",
@@ -64540,7 +64405,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "求特殊三角形外接圆的半径、勾股定理",
     "chapter": "29.1.2 过三点的圆",
-    "stem": "如图，在$Rt\\triangle  ABC$中，$\\angle  C=90^{^{\\circ}}$，$AC=6cm$，$BC=8cm$，则它的外心与顶点$C$的距离为（　　）<br><img src=\"assets/images/ch29_1_2_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$Rt\\triangle  ABC$中，$\\angle  C=90^{\\circ}$，$AC=6cm$，$BC=8cm$，则它的外心与顶点$C$的距离为（　　）<br><img src=\"assets/images/ch29_1_2_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $10cm$",
       "B. $5cm$",
@@ -64549,7 +64414,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "直角三角形的外心是斜边的中点，因此外心到直角顶点$C$的距离等于斜边上的中线长，即斜边长的一半．由勾股定理求出斜边$AB$的长即可求解．",
-    "detail": "解：$\\because$在$Rt\\triangle  ABC$中，$\\angle  C=90^{^{\\circ}}$，$AC=6cm$，$BC=8cm$，<br>$\\therefore  AB=\\sqrt{AC^{2}+BC^{2}}=\\sqrt{6^{2}+8^{2}}=10cm$．<br>$\\because$直角三角形的外心是斜边$AB$的中点，<br>$\\therefore$外心与顶点$C$的距离等于斜边上的中线长，即$\\frac{1}{2}AB=5cm$．<br>故选：B．"
+    "detail": "解：$\\because$在$Rt\\triangle  ABC$中，$\\angle  C=90^{\\circ}$，$AC=6cm$，$BC=8cm$，<br>$\\therefore  AB=\\sqrt{AC^{2}+BC^{2}}=\\sqrt{6^{2}+8^{2}}=10cm$．<br>$\\because$直角三角形的外心是斜边$AB$的中点，<br>$\\therefore$外心与顶点$C$的距离等于斜边上的中线长，即$\\frac{1}{2}AB=5cm$．<br>故选：B．"
   },
   {
     "id": "ch29_1_2_g_q11",
@@ -64601,11 +64466,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "画旋转图形、旋转的性质、勾股定理与网格问题、求特殊三角形外接圆的半径",
     "chapter": "29.1.2 过三点的圆",
-    "stem": "如图，在边长为$1$个单位长度的小正方形组成的网格中，点$A$，$B$在小正方形的顶点上，将线段$AB$绕着点$O$顺时针方向旋转$90^{^{\\circ}}$，得到线段$A_{1}B_{1}$．<br><img src=\"assets/images/ch29_1_2_g_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在网格中画出线段$A_{1}B_{1}$；<br>（2）直接写出$\\triangle  BOB_{1}$的外接圆的直径的长．",
+    "stem": "如图，在边长为$1$个单位长度的小正方形组成的网格中，点$A$，$B$在小正方形的顶点上，将线段$AB$绕着点$O$顺时针方向旋转$90^{\\circ}$，得到线段$A_{1}B_{1}$．<br><img src=\"assets/images/ch29_1_2_g_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在网格中画出线段$A_{1}B_{1}$；<br>（2）直接写出$\\triangle  BOB_{1}$的外接圆的直径的长．",
     "options": [],
     "answer": "（1）作图见解析；（2）$\\sqrt{10}$",
-    "analysis": "（1）根据旋转中心$O$、旋转方向（顺时针）和旋转角（$90^{^{\\circ}}$），分别找出点$A$，$B$的对应点$A_{1}$，$B_{1}$，再顺次连接即可；<br>（2）由旋转的性质可得$\\triangle  BOB_{1}$为等腰直角三角形，其外接圆的直径即为斜边$BB_{1}$的长，利用网格与勾股定理求出$BB_{1}$即可．",
-    "detail": "（1）解：如图，线段$A_{1}B_{1}$即为所求．<br><img src=\"assets/images/ch29_1_2_g_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由旋转的性质可知，$OB=OB_{1}$，$\\angle  BOB_{1}=90^{^{\\circ}}$，<br>$\\therefore  \\triangle  BOB_{1}$是等腰直角三角形，<br>$\\therefore  \\triangle  BOB_{1}$的外接圆的直径是斜边$BB_{1}$．<br>由网格可得$BB_{1}=\\sqrt{1^{2}+3^{2}}=\\sqrt{10}$，<br>$\\therefore  \\triangle  BOB_{1}$的外接圆的直径的长为$\\sqrt{10}$．"
+    "analysis": "（1）根据旋转中心$O$、旋转方向（顺时针）和旋转角（$90^{\\circ}$），分别找出点$A$，$B$的对应点$A_{1}$，$B_{1}$，再顺次连接即可；<br>（2）由旋转的性质可得$\\triangle  BOB_{1}$为等腰直角三角形，其外接圆的直径即为斜边$BB_{1}$的长，利用网格与勾股定理求出$BB_{1}$即可．",
+    "detail": "（1）解：如图，线段$A_{1}B_{1}$即为所求．<br><img src=\"assets/images/ch29_1_2_g_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由旋转的性质可知，$OB=OB_{1}$，$\\angle  BOB_{1}=90^{\\circ}$，<br>$\\therefore  \\triangle  BOB_{1}$是等腰直角三角形，<br>$\\therefore  \\triangle  BOB_{1}$的外接圆的直径是斜边$BB_{1}$．<br>由网格可得$BB_{1}=\\sqrt{1^{2}+3^{2}}=\\sqrt{10}$，<br>$\\therefore  \\triangle  BOB_{1}$的外接圆的直径的长为$\\sqrt{10}$．"
   },
   {
     "id": "ch29_1_2_g_q14",
@@ -64618,11 +64483,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "确定圆心（尺规作图）、含30°角的直角三角形、勾股定理",
     "chapter": "29.1.2 过三点的圆",
-    "stem": "定义：我们称能完全覆盖某平面图形的圆（即该平面图形上所有的点均在圆内或圆上）为该平面图形的覆盖圆．其中，能完全覆盖平面图形的最小的圆（即直径最小）称为该平面图形的最小覆盖圆．爱动脑筋的小明思考：任意一个三角形都能被它的外接圆覆盖，那三角形的外接圆一定是该三角形的最小覆盖圆吗？如图，在$\\triangle  ABC$中，$\\angle  C=120^{^{\\circ}}$，$AC=3$，$BC=2$．<br><img src=\"assets/images/ch29_1_2_g_q14_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在图中，作出$\\triangle  ABC$的外接圆（要求用尺规作图，保留作图痕迹，不写作法）；<br>（2）$\\triangle  ABC$的外接圆是它的最小覆盖圆吗？如果是，请说明理由；如果不是，请求出$\\triangle  ABC$的最小覆盖圆的直径．",
+    "stem": "定义：我们称能完全覆盖某平面图形的圆（即该平面图形上所有的点均在圆内或圆上）为该平面图形的覆盖圆．其中，能完全覆盖平面图形的最小的圆（即直径最小）称为该平面图形的最小覆盖圆．爱动脑筋的小明思考：任意一个三角形都能被它的外接圆覆盖，那三角形的外接圆一定是该三角形的最小覆盖圆吗？如图，在$\\triangle  ABC$中，$\\angle  C=120^{\\circ}$，$AC=3$，$BC=2$．<br><img src=\"assets/images/ch29_1_2_g_q14_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在图中，作出$\\triangle  ABC$的外接圆（要求用尺规作图，保留作图痕迹，不写作法）；<br>（2）$\\triangle  ABC$的外接圆是它的最小覆盖圆吗？如果是，请说明理由；如果不是，请求出$\\triangle  ABC$的最小覆盖圆的直径．",
     "options": [],
     "answer": "（1）作图见解析；（2）不是，$\\sqrt{19}$",
-    "analysis": "（1）分别作线段$AC$，$AB$的垂直平分线，两线交于点$O$，再以点$O$为圆心，$OA$（或$OB$）的长为半径画圆，即得$\\triangle  ABC$的外接圆$\\odot  O$；<br>（2）因为$\\triangle  ABC$是钝角三角形（$\\angle  ACB=120^{^{\\circ}} \\gt 90^{^{\\circ}}$），点$C$在以$AB$为直径的圆内部，故以$AB$为直径的圆能完全覆盖$\\triangle  ABC$且直径小于外接圆直径，因此外接圆不是最小覆盖圆，最小覆盖圆的直径即为$AB$的长．过点$B$作$BH\\perp  AC$交$AC$的延长线于点$H$，利用含$30^{^{\\circ}}$角的直角三角形性质和勾股定理求出$AB$即可．",
-    "detail": "（1）解：如图，$\\odot  O$即为所求作的$\\triangle  ABC$的外接圆．<br><img src=\"assets/images/ch29_1_2_g_q14_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：$\\triangle  ABC$的外接圆不是它的最小覆盖圆．<br>$\\because  \\angle  ACB=120^{^{\\circ}} \\gt 90^{^{\\circ}}$，<br>$\\therefore$点$C$在以$AB$为直径的圆内部，即以$AB$为直径的圆能完全覆盖$\\triangle  ABC$，且任意覆盖$\\triangle  ABC$的圆其直径均不小于$AB$，<br>$\\therefore$以$AB$为直径的圆是$\\triangle  ABC$的最小覆盖圆，其直径为$AB$的长．<br>如图，过点$B$作$BH\\perp  AC$交$AC$的延长线于点$H$．<br><img src=\"assets/images/ch29_1_2_g_q14_img3.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because  \\angle  ACB=120^{^{\\circ}}$，<br>$\\therefore  \\angle  BCH=180^{^{\\circ}}-120^{^{\\circ}}=60^{^{\\circ}}$，<br>$\\therefore  \\angle  CBH=90^{^{\\circ}}-60^{^{\\circ}}=30^{^{\\circ}}$，<br>$\\therefore  CH=\\frac{1}{2}BC=1$，$BH=\\sqrt{BC^{2}-CH^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$，<br>$\\therefore  AH=AC+CH=3+1=4$．<br>在$Rt\\triangle  ABH$中，$AB=\\sqrt{AH^{2}+BH^{2}}=\\sqrt{4^{2}+(\\sqrt{3})^{2}}=\\sqrt{19}$，<br>$\\therefore  \\triangle  ABC$的最小覆盖圆的直径为$\\sqrt{19}$．"
+    "analysis": "（1）分别作线段$AC$，$AB$的垂直平分线，两线交于点$O$，再以点$O$为圆心，$OA$（或$OB$）的长为半径画圆，即得$\\triangle  ABC$的外接圆$\\odot  O$；<br>（2）因为$\\triangle  ABC$是钝角三角形（$\\angle  ACB=120^{\\circ} \\gt 90^{\\circ}$），点$C$在以$AB$为直径的圆内部，故以$AB$为直径的圆能完全覆盖$\\triangle  ABC$且直径小于外接圆直径，因此外接圆不是最小覆盖圆，最小覆盖圆的直径即为$AB$的长．过点$B$作$BH\\perp  AC$交$AC$的延长线于点$H$，利用含$30^{\\circ}$角的直角三角形性质和勾股定理求出$AB$即可．",
+    "detail": "（1）解：如图，$\\odot  O$即为所求作的$\\triangle  ABC$的外接圆．<br><img src=\"assets/images/ch29_1_2_g_q14_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：$\\triangle  ABC$的外接圆不是它的最小覆盖圆．<br>$\\because  \\angle  ACB=120^{\\circ} \\gt 90^{\\circ}$，<br>$\\therefore$点$C$在以$AB$为直径的圆内部，即以$AB$为直径的圆能完全覆盖$\\triangle  ABC$，且任意覆盖$\\triangle  ABC$的圆其直径均不小于$AB$，<br>$\\therefore$以$AB$为直径的圆是$\\triangle  ABC$的最小覆盖圆，其直径为$AB$的长．<br>如图，过点$B$作$BH\\perp  AC$交$AC$的延长线于点$H$．<br><img src=\"assets/images/ch29_1_2_g_q14_img3.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because  \\angle  ACB=120^{\\circ}$，<br>$\\therefore  \\angle  BCH=180^{\\circ}-120^{\\circ}=60^{\\circ}$，<br>$\\therefore  \\angle  CBH=90^{\\circ}-60^{\\circ}=30^{\\circ}$，<br>$\\therefore  CH=\\frac{1}{2}BC=1$，$BH=\\sqrt{BC^{2}-CH^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$，<br>$\\therefore  AH=AC+CH=3+1=4$．<br>在$Rt\\triangle  ABH$中，$AB=\\sqrt{AH^{2}+BH^{2}}=\\sqrt{4^{2}+(\\sqrt{3})^{2}}=\\sqrt{19}$，<br>$\\therefore  \\triangle  ABC$的最小覆盖圆的直径为$\\sqrt{19}$．"
   },
   {
     "id": "ch29_1_2_g_q15",
@@ -64638,8 +64503,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在等边三角形$ABC$中：<br><img src=\"assets/images/ch29_1_2_g_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请用尺规作图画出$\\triangle  ABC$的外接圆$\\odot  O$（保留作图痕迹）；<br>（2）若$AB=3$，求$\\odot  O$的半径$r$．",
     "options": [],
     "answer": "（1）作图见解析；（2）$r=\\sqrt{3}$",
-    "analysis": "（1）分别作边$AC$和边$BC$的垂直平分线，交点即为外心$O$，再以点$O$为圆心，$OA$的长为半径作圆即可；<br>（2）设$BC$的垂直平分线交$BC$于点$E$，连接$OB$，利用等边三角形的性质得到$\\angle  OBE=30^{^{\\circ}}$和$BE=\\frac{3}{2}$，在$Rt\\triangle  OBE$中利用含$30^{^{\\circ}}$角的直角三角形性质与勾股定理列方程求解即可．",
-    "detail": "（1）解：如图，$\\odot  O$即为所求作的$\\triangle  ABC$的外接圆．<br><img src=\"assets/images/ch29_1_2_g_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：如图，设$BC$的垂直平分线交$BC$于点$E$，连接$OB$．<br><img src=\"assets/images/ch29_1_2_g_q15_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because  \\triangle  ABC$是等边三角形，$AB=3$，<br>$\\therefore  BC=AB=3$，$\\angle  ABC=60^{^{\\circ}}$．<br>$\\because  OE$垂直平分$BC$，<br>$\\therefore  \\angle  OEB=90^{^{\\circ}}$，$BE=EC=\\frac{1}{2}BC=\\frac{3}{2}$．<br>$\\because$点$O$为等边三角形$ABC$的外心（即$OB$平分$\\angle  ABC$），<br>$\\therefore  \\angle  OBE=\\frac{1}{2}\\angle  ABC=30^{^{\\circ}}$．<br>在$Rt\\triangle  OBE$中，$OE=\\frac{1}{2}OB$，<br>由勾股定理得，$OB^{2}=OE^{2}+BE^{2}$，即$OB^{2}=\\left(\\frac{1}{2}OB\\right)^{2}+\\left(\\frac{3}{2}\\right)^{2}$，<br>解得$OB=\\sqrt{3}$（负值舍去），<br>$\\therefore  \\odot  O$的半径$r=\\sqrt{3}$．"
+    "analysis": "（1）分别作边$AC$和边$BC$的垂直平分线，交点即为外心$O$，再以点$O$为圆心，$OA$的长为半径作圆即可；<br>（2）设$BC$的垂直平分线交$BC$于点$E$，连接$OB$，利用等边三角形的性质得到$\\angle  OBE=30^{\\circ}$和$BE=\\frac{3}{2}$，在$Rt\\triangle  OBE$中利用含$30^{\\circ}$角的直角三角形性质与勾股定理列方程求解即可．",
+    "detail": "（1）解：如图，$\\odot  O$即为所求作的$\\triangle  ABC$的外接圆．<br><img src=\"assets/images/ch29_1_2_g_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：如图，设$BC$的垂直平分线交$BC$于点$E$，连接$OB$．<br><img src=\"assets/images/ch29_1_2_g_q15_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because  \\triangle  ABC$是等边三角形，$AB=3$，<br>$\\therefore  BC=AB=3$，$\\angle  ABC=60^{\\circ}$．<br>$\\because  OE$垂直平分$BC$，<br>$\\therefore  \\angle  OEB=90^{\\circ}$，$BE=EC=\\frac{1}{2}BC=\\frac{3}{2}$．<br>$\\because$点$O$为等边三角形$ABC$的外心（即$OB$平分$\\angle  ABC$），<br>$\\therefore  \\angle  OBE=\\frac{1}{2}\\angle  ABC=30^{\\circ}$．<br>在$Rt\\triangle  OBE$中，$OE=\\frac{1}{2}OB$，<br>由勾股定理得，$OB^{2}=OE^{2}+BE^{2}$，即$OB^{2}=\\left(\\frac{1}{2}OB\\right)^{2}+\\left(\\frac{3}{2}\\right)^{2}$，<br>解得$OB=\\sqrt{3}$（负值舍去），<br>$\\therefore  \\odot  O$的半径$r=\\sqrt{3}$．"
   },
   {
     "id": "ch29_1_2_t_q1",
@@ -64838,8 +64703,8 @@ window.QUESTION_BANK = [
       "D. $\\frac{5}{2}$"
     ],
     "answer": "C",
-    "analysis": "连接$OB$，$OC$，过点$O$作$OH\\perp  BC$于点$H$，结合圆周角定理和等腰三角形性质求出$\\angle  OBC=30^{^{\\circ}}$，再利用垂径定理、含$30^{^{\\circ}}$角的直角三角形性质和勾股定理求出$\\odot  O$的半径即可．",
-    "detail": "解：如图，连接$OB$，$OC$，过点$O$作$OH\\perp  BC$于点$H$．<br><img src=\"assets/images/ch29_1_2_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because  \\odot  O$是等边三角形$ABC$的外接圆，<br>$\\therefore  \\angle  BOC=2\\angle  A=2\\times  60^{^{\\circ}}=120^{^{\\circ}}$，$OB=OC$，<br>$\\therefore  \\angle  OBC=\\angle  OCB=\\frac{180^{^{\\circ}}-120^{^{\\circ}}}{2}=30^{^{\\circ}}$，<br>$\\therefore  OH=\\frac{1}{2}OB$．<br>又$\\because  OH\\perp  BC$，<br>$\\therefore  BH=\\frac{1}{2}BC=\\frac{3}{2}$．<br>在$Rt\\triangle  OBH$中，由勾股定理得$OB^{2}=OH^{2}+BH^{2}$，即$OB^{2}=\\left(\\frac{1}{2}OB\\right)^{2}+\\left(\\frac{3}{2}\\right)^{2}$，<br>解得$OB=\\sqrt{3}$（负值舍去）．<br>故选：C．"
+    "analysis": "连接$OB$，$OC$，过点$O$作$OH\\perp  BC$于点$H$，结合圆周角定理和等腰三角形性质求出$\\angle  OBC=30^{\\circ}$，再利用垂径定理、含$30^{\\circ}$角的直角三角形性质和勾股定理求出$\\odot  O$的半径即可．",
+    "detail": "解：如图，连接$OB$，$OC$，过点$O$作$OH\\perp  BC$于点$H$．<br><img src=\"assets/images/ch29_1_2_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because  \\odot  O$是等边三角形$ABC$的外接圆，<br>$\\therefore  \\angle  BOC=2\\angle  A=2\\times  60^{\\circ}=120^{\\circ}$，$OB=OC$，<br>$\\therefore  \\angle  OBC=\\angle  OCB=\\frac{180^{\\circ}-120^{\\circ}}{2}=30^{\\circ}$，<br>$\\therefore  OH=\\frac{1}{2}OB$．<br>又$\\because  OH\\perp  BC$，<br>$\\therefore  BH=\\frac{1}{2}BC=\\frac{3}{2}$．<br>在$Rt\\triangle  OBH$中，由勾股定理得$OB^{2}=OH^{2}+BH^{2}$，即$OB^{2}=\\left(\\frac{1}{2}OB\\right)^{2}+\\left(\\frac{3}{2}\\right)^{2}$，<br>解得$OB=\\sqrt{3}$（负值舍去）．<br>故选：C．"
   },
   {
     "id": "ch29_1_2_t_q11",
@@ -64908,11 +64773,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求特殊三角形外接圆的半径、确定圆心（尺规作图）、勾股定理",
     "chapter": "29.1.2 过三点的圆",
-    "stem": "已知$Rt\\triangle  ABC$，$\\angle  C=90^{^{\\circ}}$．<br><img src=\"assets/images/ch29_1_2_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求作一点$O$，使以$O$为圆心的圆经过$A$，$B$，$C$三点（要求用尺规作图，保留作图痕迹，不写作法和证明）；<br>（2）若$AC=8$，$BC=6$，求$\\odot  O$的半径．",
+    "stem": "已知$Rt\\triangle  ABC$，$\\angle  C=90^{\\circ}$．<br><img src=\"assets/images/ch29_1_2_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求作一点$O$，使以$O$为圆心的圆经过$A$，$B$，$C$三点（要求用尺规作图，保留作图痕迹，不写作法和证明）；<br>（2）若$AC=8$，$BC=6$，求$\\odot  O$的半径．",
     "options": [],
     "answer": "（1）作图见解析；（2）$5$",
     "analysis": "（1）作$Rt\\triangle  ABC$任意两条边的垂直平分线，交点即为外心$O$（也在斜边$AB$的中点处），再以$OA$长为半径画圆即可；<br>（2）先根据勾股定理求出斜边$AB$的长，再由直角三角形的外接圆半径等于斜边长的一半即可求解．",
-    "detail": "（1）解：如图，点$O$及$\\odot  O$即为所求．<br><img src=\"assets/images/ch29_1_2_t_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：在$Rt\\triangle  ABC$中，$\\angle  C=90^{^{\\circ}}$，$AC=8$，$BC=6$，<br>由勾股定理得$AB=\\sqrt{AC^{2}+BC^{2}}=\\sqrt{8^{2}+6^{2}}=10$．<br>设$\\odot  O$的半径为$r$．<br>$\\because$直角三角形的外心是斜边的中点，<br>$\\therefore  r=OA=\\frac{1}{2}AB=5$，即$\\odot  O$的半径为$5$．"
+    "detail": "（1）解：如图，点$O$及$\\odot  O$即为所求．<br><img src=\"assets/images/ch29_1_2_t_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：在$Rt\\triangle  ABC$中，$\\angle  C=90^{\\circ}$，$AC=8$，$BC=6$，<br>由勾股定理得$AB=\\sqrt{AC^{2}+BC^{2}}=\\sqrt{8^{2}+6^{2}}=10$．<br>设$\\odot  O$的半径为$r$．<br>$\\because$直角三角形的外心是斜边的中点，<br>$\\therefore  r=OA=\\frac{1}{2}AB=5$，即$\\odot  O$的半径为$5$．"
   },
   {
     "id": "ch29_1_2_t_q15",
@@ -64929,7 +64794,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析；（2）$\\frac{25}{8}$",
     "analysis": "（1）分别作线段$AB$，$AC$的垂直平分线，交点即为圆心$O$，再以点$O$为圆心、$OB$长为半径画圆即可；<br>（2）连接$AO$并延长交$BC$于点$D$，连接$OB$，利用等腰三角形三线合一和勾股定理求出$AD=4$，再设半径为$x$，在$Rt\\triangle  BOD$中利用勾股定理列方程求解即可．",
-    "detail": "（1）解：如图，$\\odot  O$即为所求作的$\\triangle  ABC$的外接圆．<br><img src=\"assets/images/ch29_1_2_t_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：如图，连接$AO$并延长交$BC$于点$D$，连接$OB$．<br>$\\because  AB=AC$，$OB=OC$，<br>$\\therefore  AD\\perp  BC$，$BD=DC=\\frac{1}{2}BC=3$，$\\angle  ODB=90^{^{\\circ}}$．<br>在$Rt\\triangle  ABD$中，由勾股定理得$AD=\\sqrt{AB^{2}-BD^{2}}=\\sqrt{5^{2}-3^{2}}=4$．<br>设$\\odot  O$的半径为$x$，则$OB=OA=x$，$OD=AD-OA=4-x$．<br>在$Rt\\triangle  BOD$中，由勾股定理得$OB^{2}=OD^{2}+BD^{2}$，<br>即$x^{2}=(4-x)^{2}+3^{2}$，<br>解得$x=\\frac{25}{8}$，<br>$\\therefore  \\triangle  ABC$的外接圆$\\odot  O$的半径为$\\frac{25}{8}$．"
+    "detail": "（1）解：如图，$\\odot  O$即为所求作的$\\triangle  ABC$的外接圆．<br><img src=\"assets/images/ch29_1_2_t_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：如图，连接$AO$并延长交$BC$于点$D$，连接$OB$．<br>$\\because  AB=AC$，$OB=OC$，<br>$\\therefore  AD\\perp  BC$，$BD=DC=\\frac{1}{2}BC=3$，$\\angle  ODB=90^{\\circ}$．<br>在$Rt\\triangle  ABD$中，由勾股定理得$AD=\\sqrt{AB^{2}-BD^{2}}=\\sqrt{5^{2}-3^{2}}=4$．<br>设$\\odot  O$的半径为$x$，则$OB=OA=x$，$OD=AD-OA=4-x$．<br>在$Rt\\triangle  BOD$中，由勾股定理得$OB^{2}=OD^{2}+BD^{2}$，<br>即$x^{2}=(4-x)^{2}+3^{2}$，<br>解得$x=\\frac{25}{8}$，<br>$\\therefore  \\triangle  ABC$的外接圆$\\odot  O$的半径为$\\frac{25}{8}$．"
   },
   {
     "id": "ch29_1_2_b_q1",
@@ -65128,8 +64993,8 @@ window.QUESTION_BANK = [
       "D. $2\\sqrt{3}$"
     ],
     "answer": "D",
-    "analysis": "利用等边三角形的性质与外心的性质，构造含$30^{^{\\circ}}$角的直角三角形，结合勾股定理即可求解．",
-    "detail": "解：如图，设等边$\\triangle  ABC$的边长为$6$，点$O$为其外接圆圆心，连接$OB$，过点$O$作$OD\\perp  BC$于点$D$．<br><img src=\"assets/images/ch29_1_2_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because  \\triangle  ABC$是等边三角形，点$O$是其外心，<br>$\\therefore  BD=\\frac{1}{2}BC=3$，$\\angle  OBD=\\frac{1}{2}\\angle  ABC=30^{^{\\circ}}$．<br>设外接圆半径$OB=r$．在$Rt\\triangle  BDO$中，$\\angle  ODB=90^{^{\\circ}}$，$\\angle  OBD=30^{^{\\circ}}$，<br>$\\therefore  OD=\\frac{1}{2}OB=\\frac{r}{2}$．<br>由勾股定理得$OB^{2}=OD^{2}+BD^{2}$，即$r^{2}=\\left(\\frac{r}{2}\\right)^{2}+3^{2}$，<br>整理得$\\frac{3}{4}r^{2}=9$，即$r^{2}=12$．<br>$\\because  r \\gt 0$，<br>$\\therefore  r=2\\sqrt{3}$．<br>故选：D．"
+    "analysis": "利用等边三角形的性质与外心的性质，构造含$30^{\\circ}$角的直角三角形，结合勾股定理即可求解．",
+    "detail": "解：如图，设等边$\\triangle  ABC$的边长为$6$，点$O$为其外接圆圆心，连接$OB$，过点$O$作$OD\\perp  BC$于点$D$．<br><img src=\"assets/images/ch29_1_2_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because  \\triangle  ABC$是等边三角形，点$O$是其外心，<br>$\\therefore  BD=\\frac{1}{2}BC=3$，$\\angle  OBD=\\frac{1}{2}\\angle  ABC=30^{\\circ}$．<br>设外接圆半径$OB=r$．在$Rt\\triangle  BDO$中，$\\angle  ODB=90^{\\circ}$，$\\angle  OBD=30^{\\circ}$，<br>$\\therefore  OD=\\frac{1}{2}OB=\\frac{r}{2}$．<br>由勾股定理得$OB^{2}=OD^{2}+BD^{2}$，即$r^{2}=\\left(\\frac{r}{2}\\right)^{2}+3^{2}$，<br>整理得$\\frac{3}{4}r^{2}=9$，即$r^{2}=12$．<br>$\\because  r \\gt 0$，<br>$\\therefore  r=2\\sqrt{3}$．<br>故选：D．"
   },
   {
     "id": "ch29_1_2_b_q12",
@@ -65159,11 +65024,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "求特殊三角形外接圆的半径、画旋转图形、勾股定理",
     "chapter": "29.1.2 过三点的圆",
-    "stem": "如图，在平面直角坐标系中，已知$\\triangle  ABC$的三个顶点的坐标分别为$A(-1,1)$，$B(-3,1)$，$C(-1,4)$．<br><img src=\"assets/images/ch29_1_2_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）$\\triangle  ABC$的外接圆的半径为　　　；<br>（2）将$\\triangle  ABC$绕点$B$顺时针旋转$90^{^{\\circ}}$后得到$\\triangle  A_{1}BC_{1}$，请在图中画出$\\triangle  A_{1}BC_{1}$．",
+    "stem": "如图，在平面直角坐标系中，已知$\\triangle  ABC$的三个顶点的坐标分别为$A(-1,1)$，$B(-3,1)$，$C(-1,4)$．<br><img src=\"assets/images/ch29_1_2_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）$\\triangle  ABC$的外接圆的半径为　　　；<br>（2）将$\\triangle  ABC$绕点$B$顺时针旋转$90^{\\circ}$后得到$\\triangle  A_{1}BC_{1}$，请在图中画出$\\triangle  A_{1}BC_{1}$．",
     "options": [],
     "answer": "（1）$\\frac{\\sqrt{13}}{2}$；（2）作图见解析",
     "analysis": "（1）由网格判断$\\triangle  ABC$为直角三角形，利用勾股定理求出斜边$BC$的长，其一半即为外接圆半径；<br>（2）根据旋转方向和旋转角分别找出点$A$，$C$的对应点$A_{1}$，$C_{1}$，顺次连接即可．",
-    "detail": "（1）解：观察网格可知，$\\triangle  ABC$是直角三角形，$\\angle  BAC=90^{^{\\circ}}$，$AB=2$，$AC=3$，<br>$\\therefore  BC=\\sqrt{AB^{2}+AC^{2}}=\\sqrt{2^{2}+3^{2}}=\\sqrt{13}$，<br>$\\therefore  \\triangle  ABC$的外接圆的半径为$\\frac{1}{2}BC=\\frac{\\sqrt{13}}{2}$．<br>（2）解：如图，$\\triangle  A_{1}BC_{1}$即为所求作的三角形．<br><img src=\"assets/images/ch29_1_2_b_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "（1）解：观察网格可知，$\\triangle  ABC$是直角三角形，$\\angle  BAC=90^{\\circ}$，$AB=2$，$AC=3$，<br>$\\therefore  BC=\\sqrt{AB^{2}+AC^{2}}=\\sqrt{2^{2}+3^{2}}=\\sqrt{13}$，<br>$\\therefore  \\triangle  ABC$的外接圆的半径为$\\frac{1}{2}BC=\\frac{\\sqrt{13}}{2}$．<br>（2）解：如图，$\\triangle  A_{1}BC_{1}$即为所求作的三角形．<br><img src=\"assets/images/ch29_1_2_b_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch29_1_2_b_q14",
@@ -65196,8 +65061,8 @@ window.QUESTION_BANK = [
     "stem": "如图，已知等边$\\triangle  ABC$．<br><img src=\"assets/images/ch29_1_2_b_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）用直尺和圆规作出$\\triangle  ABC$的外接圆；<br>（2）若$AB=2\\sqrt{3}$，求$\\triangle  ABC$的外接圆半径$R$．",
     "options": [],
     "answer": "（1）作图见解析；（2）$2$",
-    "analysis": "（1）因为$\\triangle  ABC$是等边三角形，其外心与内心重合，故可作$\\angle  BAC$和$\\angle  ABC$的平分线（或任意两边的垂直平分线）交于点$O$，再以点$O$为圆心、$OB$长为半径画圆即可；<br>（2）延长$AO$交$BC$于点$H$，利用等边三角形“三线合一”的性质得到$AH\\perp  BC$，$BH=\\sqrt{3}$，$\\angle  OBH=30^{^{\\circ}}$，再在$Rt\\triangle  OBH$中利用含$30^{^{\\circ}}$角的直角三角形性质和勾股定理求出$OB$即可．",
-    "detail": "（1）解：如图，作$\\angle  BAC$和$\\angle  ABC$的平分线交于点$O$，以点$O$为圆心、$OB$长为半径画圆，$\\odot  O$即为所求作的$\\triangle  ABC$的外接圆．<br><img src=\"assets/images/ch29_1_2_b_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：延长$AO$交$BC$于点$H$，如图所示．<br>$\\because  \\triangle  ABC$为等边三角形，<br>$\\therefore  AH\\perp  BC$，$BH=CH=\\frac{1}{2}BC=\\frac{1}{2}AB=\\sqrt{3}$，$\\angle  OBH=30^{^{\\circ}}$．<br>在$Rt\\triangle  OBH$中，$\\angle  OHB=90^{^{\\circ}}$，$\\angle  OBH=30^{^{\\circ}}$，<br>$\\therefore  OB=2OH$．<br>由勾股定理得$OB^{2}=OH^{2}+BH^{2}$，即$(2OH)^{2}=OH^{2}+(\\sqrt{3})^{2}$，<br>解得$OH=1$（负值舍去），<br>$\\therefore  OB=2OH=2$，即$\\triangle  ABC$的外接圆半径$R$为$2$．"
+    "analysis": "（1）因为$\\triangle  ABC$是等边三角形，其外心与内心重合，故可作$\\angle  BAC$和$\\angle  ABC$的平分线（或任意两边的垂直平分线）交于点$O$，再以点$O$为圆心、$OB$长为半径画圆即可；<br>（2）延长$AO$交$BC$于点$H$，利用等边三角形“三线合一”的性质得到$AH\\perp  BC$，$BH=\\sqrt{3}$，$\\angle  OBH=30^{\\circ}$，再在$Rt\\triangle  OBH$中利用含$30^{\\circ}$角的直角三角形性质和勾股定理求出$OB$即可．",
+    "detail": "（1）解：如图，作$\\angle  BAC$和$\\angle  ABC$的平分线交于点$O$，以点$O$为圆心、$OB$长为半径画圆，$\\odot  O$即为所求作的$\\triangle  ABC$的外接圆．<br><img src=\"assets/images/ch29_1_2_b_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：延长$AO$交$BC$于点$H$，如图所示．<br>$\\because  \\triangle  ABC$为等边三角形，<br>$\\therefore  AH\\perp  BC$，$BH=CH=\\frac{1}{2}BC=\\frac{1}{2}AB=\\sqrt{3}$，$\\angle  OBH=30^{\\circ}$．<br>在$Rt\\triangle  OBH$中，$\\angle  OHB=90^{\\circ}$，$\\angle  OBH=30^{\\circ}$，<br>$\\therefore  OB=2OH$．<br>由勾股定理得$OB^{2}=OH^{2}+BH^{2}$，即$(2OH)^{2}=OH^{2}+(\\sqrt{3})^{2}$，<br>解得$OH=1$（负值舍去），<br>$\\therefore  OB=2OH=2$，即$\\triangle  ABC$的外接圆半径$R$为$2$．"
   },
   {
     "id": "ch29_1_2_l2_b_q1",
@@ -65232,16 +65097,16 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "反证法证明中的假设",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明：在$Rt\\triangle  ABC$中，$\\angle  C=90^{^{\\circ}}$，$\\angle  B \\gt \\angle  A$，则$\\angle  A \\lt 45^{^{\\circ}}$，第一步应假设（　　）",
+    "stem": "用反证法证明：在$Rt\\triangle  ABC$中，$\\angle  C=90^{\\circ}$，$\\angle  B \\gt \\angle  A$，则$\\angle  A \\lt 45^{\\circ}$，第一步应假设（　　）",
     "options": [
       "A. $\\angle  B\\le  \\angle  A$",
       "B. $\\angle  B \\lt \\angle  A$",
-      "C. $\\angle  A\\ge  45^{^{\\circ}}$",
-      "D. $\\angle  A \\gt 45^{^{\\circ}}$"
+      "C. $\\angle  A\\ge  45^{\\circ}$",
+      "D. $\\angle  A \\gt 45^{\\circ}$"
     ],
     "answer": "C",
     "analysis": "用反证法证明命题时，第一步需假设所要证明结论的反面成立，写出结论的否定即可．",
-    "detail": "解：$\\because$本题要证明的结论是$\\angle  A \\lt 45^{^{\\circ}}$，<br>$\\therefore$反证法第一步应假设结论不成立，即假设$\\angle  A\\ge  45^{^{\\circ}}$．<br>故选：C．"
+    "detail": "解：$\\because$本题要证明的结论是$\\angle  A \\lt 45^{\\circ}$，<br>$\\therefore$反证法第一步应假设结论不成立，即假设$\\angle  A\\ge  45^{\\circ}$．<br>故选：C．"
   },
   {
     "id": "ch29_1_2_l2_b_q3",
@@ -65254,16 +65119,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "反证法证明中的假设",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明“四边形中至少有一个内角大于或等于$90^{^{\\circ}}$”时，应先假设（　　）",
+    "stem": "用反证法证明“四边形中至少有一个内角大于或等于$90^{\\circ}$”时，应先假设（　　）",
     "options": [
-      "A. 每一个内角都小于$90^{^{\\circ}}$",
-      "B. 每一个内角都大于$90^{^{\\circ}}$",
-      "C. 有一个内角小于或等于$90^{^{\\circ}}$",
-      "D. 有一个内角小于$90^{^{\\circ}}$"
+      "A. 每一个内角都小于$90^{\\circ}$",
+      "B. 每一个内角都大于$90^{\\circ}$",
+      "C. 有一个内角小于或等于$90^{\\circ}$",
+      "D. 有一个内角小于$90^{\\circ}$"
     ],
     "answer": "A",
     "analysis": "反证法第一步需假设原命题结论不成立，“至少有一个”的否定是“一个也没有（即每一个都不）”，据此写出反面即可．",
-    "detail": "解：原命题的结论为“四边形中至少有一个内角大于或等于$90^{^{\\circ}}$”，<br>其反面为“四边形的每一个内角都小于$90^{^{\\circ}}$”，<br>$\\therefore$应先假设每一个内角都小于$90^{^{\\circ}}$．<br>故选：A．"
+    "detail": "解：原命题的结论为“四边形中至少有一个内角大于或等于$90^{\\circ}$”，<br>其反面为“四边形的每一个内角都小于$90^{\\circ}$”，<br>$\\therefore$应先假设每一个内角都小于$90^{\\circ}$．<br>故选：A．"
   },
   {
     "id": "ch29_1_2_l2_b_q4",
@@ -65276,16 +65141,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "反证法证明中的假设、用反证法证明命题",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明命题“钝角三角形中必有一个内角小于$45^{^{\\circ}}$”时，首先应该假设这个三角形中（　　）",
+    "stem": "用反证法证明命题“钝角三角形中必有一个内角小于$45^{\\circ}$”时，首先应该假设这个三角形中（　　）",
     "options": [
-      "A. 有一个内角小于$45^{^{\\circ}}$",
-      "B. 每一个内角都大于或等于$45^{^{\\circ}}$",
-      "C. 有一个内角大于或等于$45^{^{\\circ}}$",
-      "D. 每一个内角都小于$45^{^{\\circ}}$"
+      "A. 有一个内角小于$45^{\\circ}$",
+      "B. 每一个内角都大于或等于$45^{\\circ}$",
+      "C. 有一个内角大于或等于$45^{\\circ}$",
+      "D. 每一个内角都小于$45^{\\circ}$"
     ],
     "answer": "B",
-    "analysis": "反证法第一步应假设原命题的结论不成立，写出“必有一个内角小于$45^{^{\\circ}}$”的反面即可．",
-    "detail": "解：用反证法证明“钝角三角形中必有一个内角小于$45^{^{\\circ}}$”时，<br>应先假设这个三角形中每一个内角都不小于$45^{^{\\circ}}$，即每一个内角都大于或等于$45^{^{\\circ}}$．<br>故选：B．"
+    "analysis": "反证法第一步应假设原命题的结论不成立，写出“必有一个内角小于$45^{\\circ}$”的反面即可．",
+    "detail": "解：用反证法证明“钝角三角形中必有一个内角小于$45^{\\circ}$”时，<br>应先假设这个三角形中每一个内角都不小于$45^{\\circ}$，即每一个内角都大于或等于$45^{\\circ}$．<br>故选：B．"
   },
   {
     "id": "ch29_1_2_l2_b_q5",
@@ -65298,7 +65163,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "用反证法证明命题",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "已知：如图，$\\triangle  ABC$．求证：在$\\triangle  ABC$中，如果它含直角，那么它只能有一个直角．下面写出运用反证法证明这个命题的四个步骤：①$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{^{\\circ}}$，这与“三角形内角和等于$180^{^{\\circ}}$”相矛盾；②因此，三角形有两个（或三个）直角的假设不成立，$\\therefore$如果三角形含直角，那么它只能有一个直角；③假设$\\triangle  ABC$有两个（或三个）直角，不妨设$\\angle  A=\\angle  B=90^{^{\\circ}}$；④$\\because  \\angle  A+\\angle  B=180^{^{\\circ}}$．这四个步骤正确的顺序应是（　　）<br><img src=\"assets/images/ch29_1_2_l2_b_q5_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "已知：如图，$\\triangle  ABC$．求证：在$\\triangle  ABC$中，如果它含直角，那么它只能有一个直角．下面写出运用反证法证明这个命题的四个步骤：①$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{\\circ}$，这与“三角形内角和等于$180^{\\circ}$”相矛盾；②因此，三角形有两个（或三个）直角的假设不成立，$\\therefore$如果三角形含直角，那么它只能有一个直角；③假设$\\triangle  ABC$有两个（或三个）直角，不妨设$\\angle  A=\\angle  B=90^{\\circ}$；④$\\because  \\angle  A+\\angle  B=180^{\\circ}$．这四个步骤正确的顺序应是（　　）<br><img src=\"assets/images/ch29_1_2_l2_b_q5_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. ④③①②",
       "B. ③④②①",
@@ -65381,11 +65246,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "反证法证明中的假设",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明“已知$\\triangle  ABC$，$AB=AC$，则$\\angle  B \\lt 90^{^{\\circ}}$”时，应假设　　　．",
+    "stem": "用反证法证明“已知$\\triangle  ABC$，$AB=AC$，则$\\angle  B \\lt 90^{\\circ}$”时，应假设　　　．",
     "options": [],
-    "answer": "$\\angle  B\\ge  90^{^{\\circ}}$",
-    "analysis": "反证法第一步需假设命题的结论不成立，即写出$\\angle  B \\lt 90^{^{\\circ}}$的反面即可．",
-    "detail": "解：原命题的结论是$\\angle  B \\lt 90^{^{\\circ}}$，其反面为$\\angle  B\\ge  90^{^{\\circ}}$，因此应假设$\\angle  B\\ge  90^{^{\\circ}}$．"
+    "answer": "$\\angle  B\\ge  90^{\\circ}$",
+    "analysis": "反证法第一步需假设命题的结论不成立，即写出$\\angle  B \\lt 90^{\\circ}$的反面即可．",
+    "detail": "解：原命题的结论是$\\angle  B \\lt 90^{\\circ}$，其反面为$\\angle  B\\ge  90^{\\circ}$，因此应假设$\\angle  B\\ge  90^{\\circ}$．"
   },
   {
     "id": "ch29_1_2_l2_b_q10",
@@ -65415,11 +65280,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用反证法证明命题、三角形内角和定理",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "我们可以用反证法来证明“在一个三角形中，至少有一个内角小于或等于$60^{^{\\circ}}$”．下面写出了证明该问题过程中的四个步骤：①这与“三角形的内角和等于$180^{^{\\circ}}$”这个定理矛盾；②所以在一个三角形中，至少有一个内角小于或等于$60^{^{\\circ}}$；③假设三角形没有一个内角小于或等于$60^{^{\\circ}}$，即三个内角都大于$60^{^{\\circ}}$；④则三角形的三个内角的和大于$180^{^{\\circ}}$．这四个步骤正确的顺序是　　　．",
+    "stem": "我们可以用反证法来证明“在一个三角形中，至少有一个内角小于或等于$60^{\\circ}$”．下面写出了证明该问题过程中的四个步骤：①这与“三角形的内角和等于$180^{\\circ}$”这个定理矛盾；②所以在一个三角形中，至少有一个内角小于或等于$60^{\\circ}$；③假设三角形没有一个内角小于或等于$60^{\\circ}$，即三个内角都大于$60^{\\circ}$；④则三角形的三个内角的和大于$180^{\\circ}$．这四个步骤正确的顺序是　　　．",
     "options": [],
     "answer": "③④①②",
     "analysis": "按照反证法“提出假设$rightarrow$逻辑推理$rightarrow$得出矛盾$rightarrow$肯定结论”的一般步骤排序即可．",
-    "detail": "解：先假设三个内角都大于$60^{^{\\circ}}$（③），由此推出三个内角之和大于$180^{^{\\circ}}$（④），<br>这与三角形内角和定理矛盾（①），故原结论成立（②）．<br>因此正确的顺序是③④①②．"
+    "detail": "解：先假设三个内角都大于$60^{\\circ}$（③），由此推出三个内角之和大于$180^{\\circ}$（④），<br>这与三角形内角和定理矛盾（①），故原结论成立（②）．<br>因此正确的顺序是③④①②．"
   },
   {
     "id": "ch29_1_2_l2_b_q12",
@@ -65502,8 +65367,8 @@ window.QUESTION_BANK = [
     "chapter": "29.1.2 过三点的圆（第2课时）",
     "stem": "如图，用反证法证明“同旁内角不互补的两条直线不平行”这个结论时，可假设（　　）<br><img src=\"assets/images/ch29_1_2_l2_g_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\angle  1+\\angle  2=180^{^{\\circ}}$",
-      "B. $\\angle  1+\\angle  2\\neq  180^{^{\\circ}}$",
+      "A. $\\angle  1+\\angle  2=180^{\\circ}$",
+      "B. $\\angle  1+\\angle  2\\neq  180^{\\circ}$",
       "C. $l_{1}\\parallel  l_{2}$",
       "D. $l_{1}$与$l_{2}$不平行"
     ],
@@ -65522,16 +65387,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "反证法证明中的假设",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明命题“在三角形中，至少有一个内角大于或等于$60^{^{\\circ}}$”时，应先假设（　　）",
+    "stem": "用反证法证明命题“在三角形中，至少有一个内角大于或等于$60^{\\circ}$”时，应先假设（　　）",
     "options": [
-      "A. 三个角都小于或等于$60^{^{\\circ}}$",
-      "B. 三个角都大于或等于$60^{^{\\circ}}$",
-      "C. 三个角都小于$60^{^{\\circ}}$",
-      "D. 三个角都大于$60^{^{\\circ}}$"
+      "A. 三个角都小于或等于$60^{\\circ}$",
+      "B. 三个角都大于或等于$60^{\\circ}$",
+      "C. 三个角都小于$60^{\\circ}$",
+      "D. 三个角都大于$60^{\\circ}$"
     ],
     "answer": "C",
-    "analysis": "用反证法证明命题时，第一步需假设原结论不成立，“至少有一个大于或等于$60^{^{\\circ}}$”的否定是“三个内角都小于$60^{^{\\circ}}$”．",
-    "detail": "解：原命题的结论为“在三角形中，至少有一个内角大于或等于$60^{^{\\circ}}$”，<br>其反面为“三角形的三个内角都小于$60^{^{\\circ}}$”，<br>$\\therefore$应先假设三个角都小于$60^{^{\\circ}}$．<br>故选：C．"
+    "analysis": "用反证法证明命题时，第一步需假设原结论不成立，“至少有一个大于或等于$60^{\\circ}$”的否定是“三个内角都小于$60^{\\circ}$”．",
+    "detail": "解：原命题的结论为“在三角形中，至少有一个内角大于或等于$60^{\\circ}$”，<br>其反面为“三角形的三个内角都小于$60^{\\circ}$”，<br>$\\therefore$应先假设三个角都小于$60^{\\circ}$．<br>故选：C．"
   },
   {
     "id": "ch29_1_2_l2_g_q3",
@@ -65544,16 +65409,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "反证法证明中的假设",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明命题“三角形中必有一个角不大于$60^{^{\\circ}}$”，第一步应先假设（　　）",
+    "stem": "用反证法证明命题“三角形中必有一个角不大于$60^{\\circ}$”，第一步应先假设（　　）",
     "options": [
-      "A. 三角形中的三个角都大于$60^{^{\\circ}}$",
-      "B. 三角形中必有一个角大于或等于$60^{^{\\circ}}$",
-      "C. 三角形中必有一个角小于$60^{^{\\circ}}$",
-      "D. 三角形中必有一个角小于或等于$60^{^{\\circ}}$"
+      "A. 三角形中的三个角都大于$60^{\\circ}$",
+      "B. 三角形中必有一个角大于或等于$60^{\\circ}$",
+      "C. 三角形中必有一个角小于$60^{\\circ}$",
+      "D. 三角形中必有一个角小于或等于$60^{\\circ}$"
     ],
     "answer": "A",
-    "analysis": "反证法第一步需假设原命题的结论不成立，写出“必有一个角不大于$60^{^{\\circ}}$”的反面即可．",
-    "detail": "解：$\\because$原命题的结论是“三角形中必有一个角不大于$60^{^{\\circ}}$”，<br>$\\therefore$该结论的否定是“三角形中的三个角都大于$60^{^{\\circ}}$”，<br>即第一步应假设三角形中的三个角都大于$60^{^{\\circ}}$．<br>故选：A．"
+    "analysis": "反证法第一步需假设原命题的结论不成立，写出“必有一个角不大于$60^{\\circ}$”的反面即可．",
+    "detail": "解：$\\because$原命题的结论是“三角形中必有一个角不大于$60^{\\circ}$”，<br>$\\therefore$该结论的否定是“三角形中的三个角都大于$60^{\\circ}$”，<br>即第一步应假设三角形中的三个角都大于$60^{\\circ}$．<br>故选：A．"
   },
   {
     "id": "ch29_1_2_l2_g_q4",
@@ -65588,7 +65453,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用反证法证明命题",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "已知$\\triangle  ABC$中，$AB=AC$，求证：$\\angle  B \\lt 90^{^{\\circ}}$．下面写出运用反证法证明这个命题的四个步骤：①因此假设不成立，$\\therefore  \\angle  B \\lt 90^{^{\\circ}}$；②$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{^{\\circ}}$，这与三角形内角和为$180^{^{\\circ}}$矛盾；③假设在$\\triangle  ABC$中，$\\angle  B\\ge  90^{^{\\circ}}$；④由$AB=AC$，得$\\angle  B=\\angle  C\\ge  90^{^{\\circ}}$，即$\\angle  B+\\angle  C\\ge  180^{^{\\circ}}$．这四个步骤正确的顺序应是（　　）",
+    "stem": "已知$\\triangle  ABC$中，$AB=AC$，求证：$\\angle  B \\lt 90^{\\circ}$．下面写出运用反证法证明这个命题的四个步骤：①因此假设不成立，$\\therefore  \\angle  B \\lt 90^{\\circ}$；②$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{\\circ}$，这与三角形内角和为$180^{\\circ}$矛盾；③假设在$\\triangle  ABC$中，$\\angle  B\\ge  90^{\\circ}$；④由$AB=AC$，得$\\angle  B=\\angle  C\\ge  90^{\\circ}$，即$\\angle  B+\\angle  C\\ge  180^{\\circ}$．这四个步骤正确的顺序应是（　　）",
     "options": [
       "A. ④③①②",
       "B. ①②③④",
@@ -65597,7 +65462,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "按照反证法“提出假设$→$逻辑推理$→$得出矛盾$→$肯定结论”的一般步骤排序即可．",
-    "detail": "解：运用反证法证明该命题的正确步骤为：<br>③假设在$\\triangle  ABC$中，$\\angle  B\\ge  90^{^{\\circ}}$；<br>④由$AB=AC$，得$\\angle  B=\\angle  C\\ge  90^{^{\\circ}}$，即$\\angle  B+\\angle  C\\ge  180^{^{\\circ}}$；<br>②$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{^{\\circ}}$，这与三角形内角和为$180^{^{\\circ}}$矛盾；<br>①因此假设不成立，$\\therefore  \\angle  B \\lt 90^{^{\\circ}}$．<br>综上所述，正确顺序为③④②①．<br>故选：C．"
+    "detail": "解：运用反证法证明该命题的正确步骤为：<br>③假设在$\\triangle  ABC$中，$\\angle  B\\ge  90^{\\circ}$；<br>④由$AB=AC$，得$\\angle  B=\\angle  C\\ge  90^{\\circ}$，即$\\angle  B+\\angle  C\\ge  180^{\\circ}$；<br>②$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{\\circ}$，这与三角形内角和为$180^{\\circ}$矛盾；<br>①因此假设不成立，$\\therefore  \\angle  B \\lt 90^{\\circ}$．<br>综上所述，正确顺序为③④②①．<br>故选：C．"
   },
   {
     "id": "ch29_1_2_l2_g_q6",
@@ -65666,16 +65531,16 @@ window.QUESTION_BANK = [
     "origNumber": 9,
     "sectionNumber": 24,
     "grade": "初三",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "反证法证明中的假设",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明命题“钝角三角形中必有一个内角小于$45^{^{\\circ}}$”时，首先应该假设这个三角形中　　　．",
+    "stem": "用反证法证明命题“钝角三角形中必有一个内角小于$45^{\\circ}$”时，首先应该假设这个三角形中　　　．",
     "options": [],
-    "answer": "每一个内角都大于或等于$45^{^{\\circ}}$",
-    "analysis": "反证法第一步应假设原命题的结论不成立，写出“必有一个内角小于$45^{^{\\circ}}$”的反面即可．",
-    "detail": "解：用反证法证明“钝角三角形中必有一个内角小于$45^{^{\\circ}}$”时，<br>应先假设这个三角形中每一个内角都不小于$45^{^{\\circ}}$，即每一个内角都大于或等于$45^{^{\\circ}}$．"
+    "answer": "每一个内角都大于或等于$45^{\\circ}$",
+    "analysis": "反证法第一步应假设原命题的结论不成立，写出“必有一个内角小于$45^{\\circ}$”的反面即可．",
+    "detail": "解：用反证法证明“钝角三角形中必有一个内角小于$45^{\\circ}$”时，<br>应先假设这个三角形中每一个内角都不小于$45^{\\circ}$，即每一个内角都大于或等于$45^{\\circ}$．"
   },
   {
     "id": "ch29_1_2_l2_g_q10",
@@ -65688,11 +65553,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "平行线的性质、用反证法证明命题",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明“同旁内角不互补的两条直线不平行”（填空）．<br><img src=\"assets/images/ch29_1_2_l2_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>已知：如图，直线$l_{1}$，$l_{2}$被直线$l_{3}$所截，$\\angle  1+\\angle  2$　　　$180^{^{\\circ}}$．<br>求证：直线$l_{1}$与$l_{2}$　　　．<br>证明：假设$l_{1}$　　　$l_{2}$，则$\\angle  1+\\angle  2$　　　$180^{^{\\circ}}$（　　）．这与　　　矛盾，故　　　不成立，所以　　　．",
+    "stem": "用反证法证明“同旁内角不互补的两条直线不平行”（填空）．<br><img src=\"assets/images/ch29_1_2_l2_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>已知：如图，直线$l_{1}$，$l_{2}$被直线$l_{3}$所截，$\\angle  1+\\angle  2$　　　$180^{\\circ}$．<br>求证：直线$l_{1}$与$l_{2}$　　　．<br>证明：假设$l_{1}$　　　$l_{2}$，则$\\angle  1+\\angle  2$　　　$180^{\\circ}$（　　）．这与　　　矛盾，故　　　不成立，所以　　　．",
     "options": [],
-    "answer": "$\\neq$；不平行；$\\parallel$；$=$；两直线平行，同旁内角互补；$\\angle  1+\\angle  2\\neq  180^{^{\\circ}}$；假设；直线$l_{1}$与$l_{2}$不平行",
-    "analysis": "先假设$l_{1}\\parallel  l_{2}$，根据平行线的性质得到$\\angle  1+\\angle  2=180^{^{\\circ}}$，这与已知条件$\\angle  1+\\angle  2\\neq  180^{^{\\circ}}$矛盾，从而否定假设，证得原结论成立．",
-    "detail": "解：已知：如图，直线$l_{1}$，$l_{2}$被直线$l_{3}$所截，$\\angle  1+\\angle  2\\neq  180^{^{\\circ}}$．<br>求证：直线$l_{1}$与$l_{2}$不平行．<br>证明：假设$l_{1}\\parallel  l_{2}$，<br>则$\\angle  1+\\angle  2=180^{^{\\circ}}$（两直线平行，同旁内角互补）．<br>这与$\\angle  1+\\angle  2\\neq  180^{^{\\circ}}$矛盾，故假设不成立，<br>所以直线$l_{1}$与$l_{2}$不平行．"
+    "answer": "$\\neq$；不平行；$\\parallel$；$=$；两直线平行，同旁内角互补；$\\angle  1+\\angle  2\\neq  180^{\\circ}$；假设；直线$l_{1}$与$l_{2}$不平行",
+    "analysis": "先假设$l_{1}\\parallel  l_{2}$，根据平行线的性质得到$\\angle  1+\\angle  2=180^{\\circ}$，这与已知条件$\\angle  1+\\angle  2\\neq  180^{\\circ}$矛盾，从而否定假设，证得原结论成立．",
+    "detail": "解：已知：如图，直线$l_{1}$，$l_{2}$被直线$l_{3}$所截，$\\angle  1+\\angle  2\\neq  180^{\\circ}$．<br>求证：直线$l_{1}$与$l_{2}$不平行．<br>证明：假设$l_{1}\\parallel  l_{2}$，<br>则$\\angle  1+\\angle  2=180^{\\circ}$（两直线平行，同旁内角互补）．<br>这与$\\angle  1+\\angle  2\\neq  180^{\\circ}$矛盾，故假设不成立，<br>所以直线$l_{1}$与$l_{2}$不平行．"
   },
   {
     "id": "ch29_1_2_l2_g_q11",
@@ -65812,16 +65677,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "反证法证明中的假设",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "用反证法证明命题“在$\\triangle  ABC$中，若$\\angle  C=90^{^{\\circ}}$，则$\\angle  A$，$\\angle  B$中至少有一个角不大于$45^{^{\\circ}}$”时，第一步应假设（　　）",
+    "stem": "用反证法证明命题“在$\\triangle  ABC$中，若$\\angle  C=90^{\\circ}$，则$\\angle  A$，$\\angle  B$中至少有一个角不大于$45^{\\circ}$”时，第一步应假设（　　）",
     "options": [
-      "A. $\\angle  A$，$\\angle  B$都大于$45^{^{\\circ}}$",
-      "B. $\\angle  A$，$\\angle  B$都不大于$45^{^{\\circ}}$",
-      "C. $\\angle  A$，$\\angle  B$中有一个大于$45^{^{\\circ}}$",
-      "D. $\\angle  A$，$\\angle  B$都小于$45^{^{\\circ}}$"
+      "A. $\\angle  A$，$\\angle  B$都大于$45^{\\circ}$",
+      "B. $\\angle  A$，$\\angle  B$都不大于$45^{\\circ}$",
+      "C. $\\angle  A$，$\\angle  B$中有一个大于$45^{\\circ}$",
+      "D. $\\angle  A$，$\\angle  B$都小于$45^{\\circ}$"
     ],
     "answer": "A",
-    "analysis": "反证法第一步需假设原命题的结论不成立，写出“$\\angle  A$，$\\angle  B$中至少有一个角不大于$45^{^{\\circ}}$”的反面即可．",
-    "detail": "解：原命题的结论为“$\\angle  A$，$\\angle  B$中至少有一个角不大于$45^{^{\\circ}}$”，<br>其否定为“$\\angle  A$，$\\angle  B$都大于$45^{^{\\circ}}$”，<br>$\\therefore$第一步应假设$\\angle  A$，$\\angle  B$都大于$45^{^{\\circ}}$．<br>故选：A．"
+    "analysis": "反证法第一步需假设原命题的结论不成立，写出“$\\angle  A$，$\\angle  B$中至少有一个角不大于$45^{\\circ}$”的反面即可．",
+    "detail": "解：原命题的结论为“$\\angle  A$，$\\angle  B$中至少有一个角不大于$45^{\\circ}$”，<br>其否定为“$\\angle  A$，$\\angle  B$都大于$45^{\\circ}$”，<br>$\\therefore$第一步应假设$\\angle  A$，$\\angle  B$都大于$45^{\\circ}$．<br>故选：A．"
   },
   {
     "id": "ch29_1_2_l2_t_q3",
@@ -65878,7 +65743,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "等边对等角、三角形内角和定理、用反证法证明命题",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "已知$\\triangle  ABC$中，$AB=AC$，求证：$\\angle  B \\lt 90^{^{\\circ}}$．下面写出运用反证法证明这个命题的四个步骤：①$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{^{\\circ}}$，这与三角形内角和为$180^{^{\\circ}}$矛盾；②因此假设不成立，$\\therefore  \\angle  B \\lt 90^{^{\\circ}}$；③假设在$\\triangle  ABC$中，$\\angle  B\\ge  90^{^{\\circ}}$；④由$AB=AC$，得$\\angle  B=\\angle  C\\ge  90^{^{\\circ}}$，即$\\angle  B+\\angle  C\\ge  180^{^{\\circ}}$．这四个步骤正确的顺序应是（　　）",
+    "stem": "已知$\\triangle  ABC$中，$AB=AC$，求证：$\\angle  B \\lt 90^{\\circ}$．下面写出运用反证法证明这个命题的四个步骤：①$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{\\circ}$，这与三角形内角和为$180^{\\circ}$矛盾；②因此假设不成立，$\\therefore  \\angle  B \\lt 90^{\\circ}$；③假设在$\\triangle  ABC$中，$\\angle  B\\ge  90^{\\circ}$；④由$AB=AC$，得$\\angle  B=\\angle  C\\ge  90^{\\circ}$，即$\\angle  B+\\angle  C\\ge  180^{\\circ}$．这四个步骤正确的顺序应是（　　）",
     "options": [
       "A. ④③①②",
       "B. ③④②①",
@@ -65887,7 +65752,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "按照反证法“提出假设$→$逻辑推理$→$得出矛盾$→$肯定结论”的一般步骤排序即可．",
-    "detail": "解：运用反证法证明该命题的正确步骤为：<br>③假设在$\\triangle  ABC$中，$\\angle  B\\ge  90^{^{\\circ}}$；<br>④由$AB=AC$，得$\\angle  B=\\angle  C\\ge  90^{^{\\circ}}$，即$\\angle  B+\\angle  C\\ge  180^{^{\\circ}}$；<br>①$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{^{\\circ}}$，这与三角形内角和为$180^{^{\\circ}}$矛盾；<br>②因此假设不成立，$\\therefore  \\angle  B \\lt 90^{^{\\circ}}$．<br>故这四个步骤正确的顺序应是③④①②．<br>故选：D．"
+    "detail": "解：运用反证法证明该命题的正确步骤为：<br>③假设在$\\triangle  ABC$中，$\\angle  B\\ge  90^{\\circ}$；<br>④由$AB=AC$，得$\\angle  B=\\angle  C\\ge  90^{\\circ}$，即$\\angle  B+\\angle  C\\ge  180^{\\circ}$；<br>①$\\therefore  \\angle  A+\\angle  B+\\angle  C \\gt 180^{\\circ}$，这与三角形内角和为$180^{\\circ}$矛盾；<br>②因此假设不成立，$\\therefore  \\angle  B \\lt 90^{\\circ}$．<br>故这四个步骤正确的顺序应是③④①②．<br>故选：D．"
   },
   {
     "id": "ch29_1_2_l2_t_q6",
@@ -65930,8 +65795,8 @@ window.QUESTION_BANK = [
       "D. <img src=\"assets/images/ch29_1_2_l2_t_q7_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
     ],
     "answer": "C",
-    "analysis": "要说明“两个锐角的和是锐角”是假命题，只需找出图形中$α+β\\ge  90^{^{\\circ}}$的情况，利用三角形内角和定理判断第三个角即可．",
-    "detail": "解：A．延长两边构成的三角形中，第三个角是钝角，则$α+β \\lt 90^{^{\\circ}}$，不符合题意；<br>B．延长两边构成的三角形中，第三个角是钝角，则$α+β \\lt 90^{^{\\circ}}$，不符合题意；<br>C．延长两边构成的三角形中，第三个角是锐角，则$α+β \\gt 90^{^{\\circ}}$（和为钝角），符合题意；<br>D．如图，延长锐角$α$的一边与锐角$β$的另一边相交构成钝角三角形，由对顶角相等可知$α+β \\lt 90^{^{\\circ}}$，不符合题意．<br><img src=\"assets/images/ch29_1_2_l2_t_q7_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：C．"
+    "analysis": "要说明“两个锐角的和是锐角”是假命题，只需找出图形中$α+β\\ge  90^{\\circ}$的情况，利用三角形内角和定理判断第三个角即可．",
+    "detail": "解：A．延长两边构成的三角形中，第三个角是钝角，则$α+β \\lt 90^{\\circ}$，不符合题意；<br>B．延长两边构成的三角形中，第三个角是钝角，则$α+β \\lt 90^{\\circ}$，不符合题意；<br>C．延长两边构成的三角形中，第三个角是锐角，则$α+β \\gt 90^{\\circ}$（和为钝角），符合题意；<br>D．如图，延长锐角$α$的一边与锐角$β$的另一边相交构成钝角三角形，由对顶角相等可知$α+β \\lt 90^{\\circ}$，不符合题意．<br><img src=\"assets/images/ch29_1_2_l2_t_q7_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：C．"
   },
   {
     "id": "ch29_1_2_l2_t_q8",
@@ -65944,11 +65809,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "反证法证明中的假设、同旁内角互补，两直线平行",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "如图，已知：直线$a$，$b$被直线$c$所截，$a$与$b$不平行．求证：$\\angle  1+\\angle  2\\neq  180^{^{\\circ}}$．在证明该结论时，可以用反证法先假设　　　，则由“同旁内角互补，两直线平行”，可得　　　．这与　　　矛盾，说明假设不成立，由此得到$\\angle  1+\\angle  2\\neq  180^{^{\\circ}}$．<br><img src=\"assets/images/ch29_1_2_l2_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，已知：直线$a$，$b$被直线$c$所截，$a$与$b$不平行．求证：$\\angle  1+\\angle  2\\neq  180^{\\circ}$．在证明该结论时，可以用反证法先假设　　　，则由“同旁内角互补，两直线平行”，可得　　　．这与　　　矛盾，说明假设不成立，由此得到$\\angle  1+\\angle  2\\neq  180^{\\circ}$．<br><img src=\"assets/images/ch29_1_2_l2_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$\\angle  1+\\angle  2=180^{^{\\circ}}$；$a\\parallel  b$；$a$与$b$不平行",
-    "analysis": "按照反证法的步骤，先假设结论不成立（$\\angle  1+\\angle  2=180^{^{\\circ}}$），再由平行线的判定定理推出与已知条件矛盾的结论即可．",
-    "detail": "解：用反证法证明时，先假设$\\angle  1+\\angle  2=180^{^{\\circ}}$，<br>则由“同旁内角互补，两直线平行”，可得$a\\parallel  b$，<br>这与已知条件“$a$与$b$不平行”矛盾，说明假设不成立，由此得到$\\angle  1+\\angle  2\\neq  180^{^{\\circ}}$．"
+    "answer": "$\\angle  1+\\angle  2=180^{\\circ}$；$a\\parallel  b$；$a$与$b$不平行",
+    "analysis": "按照反证法的步骤，先假设结论不成立（$\\angle  1+\\angle  2=180^{\\circ}$），再由平行线的判定定理推出与已知条件矛盾的结论即可．",
+    "detail": "解：用反证法证明时，先假设$\\angle  1+\\angle  2=180^{\\circ}$，<br>则由“同旁内角互补，两直线平行”，可得$a\\parallel  b$，<br>这与已知条件“$a$与$b$不平行”矛盾，说明假设不成立，由此得到$\\angle  1+\\angle  2\\neq  180^{\\circ}$．"
   },
   {
     "id": "ch29_1_2_l2_t_q9",
@@ -66024,18 +65889,13 @@ window.QUESTION_BANK = [
     "origNumber": 13,
     "sectionNumber": 43,
     "grade": "初三",
-    "type": "choice",
-    "typeName": "单选题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "较易",
     "knowledge": "用反证法证明命题、平行公理、平行线的判定",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "教科书告诉我们平行线的性质1：两条平行线被第三条直线所截，同位角相等（简称为“两直线平行，同位角相等”）．学习了反证法后，我们可以尝试给出证明．<br><img src=\"assets/images/ch29_1_2_l2_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>已知：如图，直线$AB\\parallel  CD$，直线$EF$分别交$AB$，$CD$于点$G$，$H$．求证：$\\angle  BGF=\\angle  DHF$．<br>证明：假设（1）　　　，过点$G$作直线$PQ$，使得$\\angle  PGF=\\angle  DHF$，$\\therefore  PQ\\parallel  CD$（（2）　　　）．$\\because  AB\\parallel  CD$，且$AB$也过点$G$，$\\therefore$与（3）　　　矛盾，所以假设错误，即$\\angle  BGF=\\angle  DHF$．<br>请完成上面（1）、（2）、（3）空：<br>（1）　　　；<br>（2）　　　；<br>（3）请选择合理的依据（　　）",
-    "options": [
-      "A. 两点确定一条直线",
-      "B. 两直线平行，同位角相等",
-      "C. 经过直线外一点，有且只有一条直线与这条直线平行",
-      "D. 如果两条直线都与第三条直线平行，那么这两条直线也互相平行"
-    ],
+    "stem": "教科书告诉我们平行线的性质1：两条平行线被第三条直线所截，同位角相等（简称为“两直线平行，同位角相等”）．学习了反证法后，我们可以尝试给出证明．<br><img src=\"assets/images/ch29_1_2_l2_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>已知：如图，直线$AB\\parallel  CD$，直线$EF$分别交$AB$，$CD$于点$G$，$H$．求证：$\\angle  BGF=\\angle  DHF$．<br>证明：假设（1）　　　，过点$G$作直线$PQ$，使得$\\angle  PGF=\\angle  DHF$，$\\therefore  PQ\\parallel  CD$（（2）　　　）．$\\because  AB\\parallel  CD$，且$AB$也过点$G$，$\\therefore$与（3）　　　矛盾，所以假设错误，即$\\angle  BGF=\\angle  DHF$．<br>请完成上面（1）、（2）、（3）空：<br>（1）　　　；<br>（2）　　　；<br>（3）请选择合理的依据（　　）<br>A. 两点确定一条直线<br>B. 两直线平行，同位角相等<br>C. 经过直线外一点，有且只有一条直线与这条直线平行<br>D. 如果两条直线都与第三条直线平行，那么这两条直线也互相平行",
+    "options": [],
     "answer": "（1）$\\angle  BGF\\neq  \\angle  DHF$；（2）同位角相等，两直线平行；（3）C",
     "analysis": "（1）根据反证法第一步先假设结论不成立，即$\\angle  BGF\\neq  \\angle  DHF$；<br>（2）由$\\angle  PGF=\\angle  DHF$推出$PQ\\parallel  CD$，依据是“同位角相等，两直线平行”；<br>（3）过直线$CD$外一点$G$有两条直线$AB$，$PQ$与$CD$平行，与平行公理矛盾，据此选择即可．",
     "detail": "解：（1）用反证法证明，第一步应假设结论不成立，即$\\angle  BGF\\neq  \\angle  DHF$；<br>（2）由$\\angle  PGF=\\angle  DHF$得到$PQ\\parallel  CD$，依据是“同位角相等，两直线平行”；<br>（3）过直线外一点$G$存在两条直线与$CD$平行，与基本事实“经过直线外一点，有且只有一条直线与这条直线平行”相矛盾，故选C．"
@@ -66046,18 +65906,16 @@ window.QUESTION_BANK = [
     "origNumber": 14,
     "sectionNumber": 44,
     "grade": "初三",
-    "type": "choice",
-    "typeName": "单选题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "圆内接四边形的性质、用反证法证明命题、尺规作图",
     "chapter": "29.1.2 过三点的圆（第2课时）",
-    "stem": "阅读与思考：在学习了“圆内接四边形的对角互补”后，数学兴趣小组的同学们研究了它的逆命题“如果一个四边形的对角互补，那么这个四边形内接于圆”，发现该逆命题是真命题．下面是他们按照“提出问题—分析问题—解决问题”的路径对该逆命题的探究过程，请你仔细阅读并完成相应的任务．<br>提出问题：证明命题“如果一个四边形的对角互补，那么这个四边形内接于圆”是真命题，即已知：在四边形$ABCD$中，$\\angle  ABC+\\angle  ADC=180^{^{\\circ}}$，求证：四边形$ABCD$内接于圆．<br>分析问题：不在同一条直线上的三个点确定一个圆，所以$\\triangle  ABC$一定内接于圆，若证明点$D$也在该圆上，则可得四边形$ABCD$内接于该圆．考虑采用反证法来证明．<br>解决问题：证明：在四边形$ABCD$中，过点$A$，$B$，$C$作$\\odot  O$．假设点$D$不在$\\odot  O$上，则点$D$在$\\odot  O$外或点$D$在$\\odot  O$内．分以下两种情况讨论：<br>①当点$D$在$\\odot  O$外时，如图1，设$CD$交$\\odot  O$于点$D'$，连接$AD'$，则四边形$ABCD'$是$\\odot  O$的内接四边形，$\\therefore  \\angle  ABC+\\angle  AD' C=180^{^{\\circ}}$．$\\because  \\angle  AD' C$是$\\triangle  ADD'$的外角，$\\therefore  \\angle  AD' C \\gt \\angle  ADC$，$\\therefore  \\angle  ABC+\\angle  ADC \\lt 180^{^{\\circ}}$，这与已知“$\\angle  ABC+\\angle  ADC=180^{^{\\circ}}$”相矛盾，即点$D$在$\\odot  O$外不成立．<br>②当点$D$在$\\odot  O$内时，如图2……<br><img src=\"assets/images/ch29_1_2_l2_t_q14_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>任务：<br>（1）下列四边形中，一定内接于圆的是　　　（填序号）；<br>（2）将材料中的证明过程补充完整；<br>（3）如图3，已知$\\triangle  ABC$，求作四边形$ABCD$和$\\odot  O$，使得四边形$ABCD$内接于$\\odot  O$，且对角线$BD$平分$\\angle  ABC$（要求：尺规作图，保留作图痕迹，不写作法）．<br><img src=\"assets/images/ch29_1_2_l2_t_q14_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
-    "options": [
-      "A. 平行四边形　　B．矩形　　C．菱形　　D．正方形"
-    ],
+    "stem": "阅读与思考：在学习了“圆内接四边形的对角互补”后，数学兴趣小组的同学们研究了它的逆命题“如果一个四边形的对角互补，那么这个四边形内接于圆”，发现该逆命题是真命题．下面是他们按照“提出问题—分析问题—解决问题”的路径对该逆命题的探究过程，请你仔细阅读并完成相应的任务．<br>提出问题：证明命题“如果一个四边形的对角互补，那么这个四边形内接于圆”是真命题，即已知：在四边形$ABCD$中，$\\angle  ABC+\\angle  ADC=180^{\\circ}$，求证：四边形$ABCD$内接于圆．<br>分析问题：不在同一条直线上的三个点确定一个圆，所以$\\triangle  ABC$一定内接于圆，若证明点$D$也在该圆上，则可得四边形$ABCD$内接于该圆．考虑采用反证法来证明．<br>解决问题：证明：在四边形$ABCD$中，过点$A$，$B$，$C$作$\\odot  O$．假设点$D$不在$\\odot  O$上，则点$D$在$\\odot  O$外或点$D$在$\\odot  O$内．分以下两种情况讨论：<br>①当点$D$在$\\odot  O$外时，如图1，设$CD$交$\\odot  O$于点$D'$，连接$AD'$，则四边形$ABCD'$是$\\odot  O$的内接四边形，$\\therefore  \\angle  ABC+\\angle  AD' C=180^{\\circ}$．$\\because  \\angle  AD' C$是$\\triangle  ADD'$的外角，$\\therefore  \\angle  AD' C \\gt \\angle  ADC$，$\\therefore  \\angle  ABC+\\angle  ADC \\lt 180^{\\circ}$，这与已知“$\\angle  ABC+\\angle  ADC=180^{\\circ}$”相矛盾，即点$D$在$\\odot  O$外不成立．<br>②当点$D$在$\\odot  O$内时，如图2……<br><img src=\"assets/images/ch29_1_2_l2_t_q14_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>任务：<br>（1）下列四边形中，一定内接于圆的是　　　（填序号）；<br>A. 平行四边形　　B. 矩形　　C. 菱形　　D. 正方形<br>（2）将材料中的证明过程补充完整；<br>（3）如图3，已知$\\triangle  ABC$，求作四边形$ABCD$和$\\odot  O$，使得四边形$ABCD$内接于$\\odot  O$，且对角线$BD$平分$\\angle  ABC$（要求：尺规作图，保留作图痕迹，不写作法）．<br><img src=\"assets/images/ch29_1_2_l2_t_q14_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "options": [],
     "answer": "（1）B，D；（2）见解析；（3）作图见解析",
-    "analysis": "（1）对角互补的四边形一定内接于圆，矩形和正方形的四个角都是直角，对角一定互补，而平行四边形与菱形的对角不一定互补；<br>（2）延长$AD$交$\\odot  O$于点$D'$，连接$CD'$，利用圆内接四边形性质及三角形外角性质推导出$\\angle  ABC+\\angle  ADC \\gt 180^{^{\\circ}}$，与已知矛盾，即可证得点$D$在$\\odot  O$上；<br>（3）先作$\\triangle  ABC$的外接圆$\\odot  O$，再作$\\angle  ABC$的平分线交$\\odot  O$于点$D$，连接$AD$，$CD$即可．",
-    "detail": "（1）解：$\\because$矩形和正方形的四个内角都是$90^{^{\\circ}}$，对角一定互补，<br>$\\therefore$矩形和正方形一定内接于圆；而平行四边形与菱形的对角不一定互补，故填B，D．<br>（2）证明：②当点$D$在$\\odot  O$内时，如图2，延长$AD$交$\\odot  O$于点$D'$，连接$CD'$，则四边形$ABCD'$是$\\odot  O$的内接四边形，<br><img src=\"assets/images/ch29_1_2_l2_t_q14_img3.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\therefore  \\angle  ABC+\\angle  AD' C=180^{^{\\circ}}$．<br>$\\because  \\angle  ADC$是$\\triangle  DD' C$的外角，<br>$\\therefore  \\angle  ADC \\gt \\angle  AD' C$，<br>$\\therefore  \\angle  ABC+\\angle  ADC \\gt 180^{^{\\circ}}$，<br>这与已知“$\\angle  ABC+\\angle  ADC=180^{^{\\circ}}$”相矛盾，即点$D$在$\\odot  O$内不成立．<br>综上所述，点$D$在$\\odot  O$上，即四边形$ABCD$内接于$\\odot  O$．<br>（3）解：如图所示，分别作$AB$，$BC$的垂直平分线交于点$O$，以点$O$为圆心、$OA$长为半径作$\\odot  O$；再作$\\angle  ABC$的平分线交$\\odot  O$于点$D$，连接$AD$，$CD$，则四边形$ABCD$与$\\odot  O$即为所求．<br><img src=\"assets/images/ch29_1_2_l2_t_q14_img4.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "analysis": "（1）对角互补的四边形一定内接于圆，矩形和正方形的四个角都是直角，对角一定互补，而平行四边形与菱形的对角不一定互补；<br>（2）延长$AD$交$\\odot  O$于点$D'$，连接$CD'$，利用圆内接四边形性质及三角形外角性质推导出$\\angle  ABC+\\angle  ADC \\gt 180^{\\circ}$，与已知矛盾，即可证得点$D$在$\\odot  O$上；<br>（3）先作$\\triangle  ABC$的外接圆$\\odot  O$，再作$\\angle  ABC$的平分线交$\\odot  O$于点$D$，连接$AD$，$CD$即可．",
+    "detail": "（1）解：$\\because$矩形和正方形的四个内角都是$90^{\\circ}$，对角一定互补，<br>$\\therefore$矩形和正方形一定内接于圆；而平行四边形与菱形的对角不一定互补，故填B，D．<br>（2）证明：②当点$D$在$\\odot  O$内时，如图2，延长$AD$交$\\odot  O$于点$D'$，连接$CD'$，则四边形$ABCD'$是$\\odot  O$的内接四边形，<br><img src=\"assets/images/ch29_1_2_l2_t_q14_img3.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\therefore  \\angle  ABC+\\angle  AD' C=180^{\\circ}$．<br>$\\because  \\angle  ADC$是$\\triangle  DD' C$的外角，<br>$\\therefore  \\angle  ADC \\gt \\angle  AD' C$，<br>$\\therefore  \\angle  ABC+\\angle  ADC \\gt 180^{\\circ}$，<br>这与已知“$\\angle  ABC+\\angle  ADC=180^{\\circ}$”相矛盾，即点$D$在$\\odot  O$内不成立．<br>综上所述，点$D$在$\\odot  O$上，即四边形$ABCD$内接于$\\odot  O$．<br>（3）解：如图所示，分别作$AB$，$BC$的垂直平分线交于点$O$，以点$O$为圆心、$OA$长为半径作$\\odot  O$；再作$\\angle  ABC$的平分线交$\\odot  O$于点$D$，连接$AD$，$CD$，则四边形$ABCD$与$\\odot  O$即为所求．<br><img src=\"assets/images/ch29_1_2_l2_t_q14_img4.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch29_1_2_l2_t_q15",
@@ -70434,8 +70292,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积",
     "stem": "如图，四边形 $ABCD$ 是边长为 $5$ 的正方形，$O$ 为对角线 $BD$ 上一动点，以 $O$ 为圆心，$2$ 为半径画弧交正方形边 $AD$ 于点 $E$，交 $CD$ 于点 $F$，交 $BD$ 于点 $M$．若 $\\angle EOF=150^{\\circ}$，则 $\\overset{\\frown}{EMF}$ 的长为（　　）<br><img src=\"assets/images/ch29_3_l1_t_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\frac{5\\pi }{3}$ B. $\\frac{7\\pi }{3}$",
-      "C. $\\frac{7\\pi }{3}$ 或 $\\frac{5\\pi }{3}$ D. $\\frac{2\\pi }{3}$"
+      "A. $\\frac{5\\pi }{3}$",
+      "B. $\\frac{7\\pi }{3}$",
+      "C. $\\frac{7\\pi }{3}$ 或 $\\frac{5\\pi }{3}$",
+      "D. $\\frac{2\\pi }{3}$"
     ],
     "answer": "C",
     "analysis": "本题考查弧长公式的应用，需分 $\\overset{\\frown}{EMF}$ 是劣弧与优弧两种情况讨论，再利用弧长公式求解即可．",
@@ -70454,8 +70314,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积",
     "stem": "图 1 是一个地铁站入口的双翼闸机．如图 2，它的双翼展开时，双翼边缘的端点 $A$ 与 $B$ 之间的距离为 $10 cm$，双翼的 $\\overset{\\frown}{AP}$ 与 $\\overset{\\frown}{BQ}$ 的长都为 $12\\pi  cm$，且与闸机侧立面夹角 $\\angle PCA=\\angle BDQ=30^{\\circ}$．当双翼收起时，可以通过闸机的物体的最大宽度为（　　）<br><img src=\"assets/images/ch29_3_l1_t_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $72 cm$ B. $(72\\sqrt{3}+10) cm$",
-      "C. $(72\\sqrt{2}+10) cm$ D. $82 cm$"
+      "A. $72 cm$",
+      "B. $(72\\sqrt{3}+10) cm$",
+      "C. $(72\\sqrt{2}+10) cm$",
+      "D. $82 cm$"
     ],
     "answer": "D",
     "analysis": "本题考查了弧长公式与含 $30^{\\circ}$ 角的直角三角形的性质．过点 $A$ 作 $AE\\perp CP$，过点 $B$ 作 $BF\\perp DQ$，在 $Rt\\triangle ACE$ 中求得 $AE=\\frac{1}{2}AC$，同理得 $BF=\\frac{1}{2}BD$，再由弧长公式求得 $AC=BD=72 cm$，进而得出 $AE=BF=36 cm$，即可求解．",
@@ -70474,7 +70336,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积",
     "stem": "在半径为 $6$ 的圆中，长度为 $3\\pi$ 的弧所对的圆周角的度数为（　　）",
     "options": [
-      "A. $30^{\\circ}$ B. $45^{\\circ}$ C. $60^{\\circ}$ D. $90^{\\circ}$"
+      "A. $30^{\\circ}$",
+      "B. $45^{\\circ}$",
+      "C. $60^{\\circ}$",
+      "D. $90^{\\circ}$"
     ],
     "answer": "B",
     "analysis": "本题考查弧长公式及圆周角定理，先根据弧长公式求出该弧所对的圆心角度数，再根据圆周角定理求出圆周角的度数即可．",
@@ -70561,7 +70426,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积",
     "stem": "如图，$\\angle AOB$ 内有一点 $P$，$PC\\perp OA$，垂足为 $C$，将 $PC$ 绕点 $P$ 顺时针旋转 $90^{\\circ}$ 后得到扇形 $PCD$，$\\overset{\\frown}{CD}$ 与 $OB$ 交于点 $E$．<br>结论Ⅰ：过点 $D$ 作 $PD$ 的垂线与 $OB$ 交于点 $M$，连接 $PM$，过圆心 $P$ 作 $PN\\perp PM$ 交 $OA$ 于点 $N$，则 $\\triangle PMN$ 是等腰直角三角形．<br>结论Ⅱ：若 $PC=a$，$\\angle DPE=\\alpha $，则扇形 $PEC$ 的面积为 $\\frac{(90^{\\circ}-\\alpha )\\pi a^{2}}{360^{\\circ}}$．<br>对于结论Ⅰ和Ⅱ，下列判断正确的是（　　）<br><img src=\"assets/images/ch29_3_l1_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. Ⅰ对Ⅱ不对 B. Ⅰ不对Ⅱ对 C. 都对 D. 都不对"
+      "A. Ⅰ对Ⅱ不对",
+      "B. Ⅰ不对Ⅱ对",
+      "C. 都对",
+      "D. 都不对"
     ],
     "answer": "C",
     "analysis": "先由旋转性质得 $PD=PC$，$\\angle CPD=90^{\\circ}$，结合 $PC\\perp OA$、$MD\\perp PD$、$PN\\perp PM$ 证得 $\\triangle PDM\\cong \\triangle PCN (ASA)$，得到 $PM=PN$，结合 $\\angle MPN=90^{\\circ}$ 即可判断结论Ⅰ；再确定扇形 $PEC$ 的半径 $a$ 与圆心角 $90^{\\circ}-\\alpha $，代入扇形面积公式即可判断结论Ⅱ．",
@@ -70580,7 +70448,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积",
     "stem": "如图 1 是某款汽车一扇车门打开实物图，如图 2 是车门侧开示意图．已知汽车车门的底边 $ON$ 长为 $\\frac{4}{5} m$，车门侧开后的最大角度为 $75^{\\circ}$，当车门关闭时，$OM=ON$，则这扇车门底边扫过区域的最大面积是（　　）<br><img src=\"assets/images/ch29_3_l1_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\frac{\\pi }{6} m^{2}$ B. $\\frac{2\\pi }{15} m^{2}$ C. $\\frac{4\\pi }{15} m^{2}$ D. $\\frac{\\sqrt{2}\\pi }{6} m^{2}$"
+      "A. $\\frac{\\pi }{6} m^{2}$",
+      "B. $\\frac{2\\pi }{15} m^{2}$",
+      "C. $\\frac{4\\pi }{15} m^{2}$",
+      "D. $\\frac{\\sqrt{2}\\pi }{6} m^{2}$"
     ],
     "answer": "B",
     "analysis": "根据题意可知这扇车门底边扫过的区域是扇形，确定扇形的半径和最大圆心角后，代入扇形面积公式计算即可．",
@@ -70599,7 +70470,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积",
     "stem": "如图，在扇形 $MON$ 中，$\\angle MON=105^{\\circ}$，$P$ 为 $OM$ 边上一点且 $OP=2$，连接 $PN$，将 $\\triangle OPN$ 沿 $PN$ 折叠，点 $O$ 恰好落在 $\\overset{\\frown}{MN}$ 上的点 $Q$ 处，则阴影部分的面积为（　　）<br><img src=\"assets/images/ch29_3_l1_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\frac{2}{3}\\pi -2\\sqrt{3}$ B. $\\frac{2}{3}\\pi -\\sqrt{3}$ C. $\\frac{4}{3}\\pi -2\\sqrt{3}$ D. $\\frac{4}{3}\\pi -\\sqrt{3}$"
+      "A. $\\frac{2}{3}\\pi -2\\sqrt{3}$",
+      "B. $\\frac{2}{3}\\pi -\\sqrt{3}$",
+      "C. $\\frac{4}{3}\\pi -2\\sqrt{3}$",
+      "D. $\\frac{4}{3}\\pi -\\sqrt{3}$"
     ],
     "answer": "C",
     "analysis": "本题考查了折叠问题、求扇形与弓形面积、等边三角形的判定与性质及勾股定理．连接 $OQ$ 交 $PN$ 于点 $S$，由折叠性质得出 $\\triangle OQN$ 是等边三角形，进而证得 $\\triangle POQ$ 是等腰直角三角形，求得扇形半径，最后根据 $S_{阴影}=S_{扇形OQN}-S_{\\triangle OQN}$ 求解即可．",
@@ -70645,8 +70519,8 @@ window.QUESTION_BANK = [
     "origNumber": 13,
     "sectionNumber": 43,
     "grade": "初三",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "勾股定理与网格问题、求弓形面积、在网格中判断直角三角形",
     "chapter": "29.3 弧长和扇形面积",
@@ -70703,7 +70577,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "若圆锥的底面半径为 $3 cm$，母线长为 $4 cm$，则这个圆锥的侧面积为（　　）",
     "options": [
-      "A. $12\\pi  cm^{2}$ B. $6\\pi  cm^{2}$ C. $24\\pi  cm^{2}$ D. $12 cm^{2}$"
+      "A. $12\\pi  cm^{2}$",
+      "B. $6\\pi  cm^{2}$",
+      "C. $24\\pi  cm^{2}$",
+      "D. $12 cm^{2}$"
     ],
     "answer": "A",
     "analysis": "本题考查圆锥侧面积的计算，直接代入圆锥侧面积公式 $S=\\pi rl$ 求解即可．",
@@ -70722,7 +70599,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "小明将某圆锥形的冰淇淋纸套沿它的一条母线展开，若不考虑接缝，它是一个半径为 $12 cm$，圆心角为 $60^{\\circ}$ 的扇形，则圆锥形冰淇淋纸套的底面半径为（　　）",
     "options": [
-      "A. $6 cm$ B. $4 cm$ C. $2 cm$ D. $1 cm$"
+      "A. $6 cm$",
+      "B. $4 cm$",
+      "C. $2 cm$",
+      "D. $1 cm$"
     ],
     "answer": "C",
     "analysis": "本题考查圆锥侧面展开图与底面周长的关系，圆锥底面周长等于侧面展开图扇形的弧长，圆锥母线长等于扇形半径，据此列方程即可求出底面半径．",
@@ -70741,7 +70621,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "一个圆锥的底面半径为 $3$，母线长为 $5$，则这个圆锥的高为（　　）",
     "options": [
-      "A. $2$ B. $4$ C. $6$ D. $8$"
+      "A. $2$",
+      "B. $4$",
+      "C. $6$",
+      "D. $8$"
     ],
     "answer": "B",
     "analysis": "本题考查求圆锥的高，圆锥的高、底面半径与母线长构成直角三角形，利用勾股定理即可求解．",
@@ -70760,7 +70643,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "若一个圆锥的母线长为 $60 cm$，它的底面半径为 $10 cm$，则这个圆锥的侧面展开图的圆心角度数为（　　）",
     "options": [
-      "A. $90^{\\circ}$ B. $80^{\\circ}$ C. $70^{\\circ}$ D. $60^{\\circ}$"
+      "A. $90^{\\circ}$",
+      "B. $80^{\\circ}$",
+      "C. $70^{\\circ}$",
+      "D. $60^{\\circ}$"
     ],
     "answer": "D",
     "analysis": "本题考查求圆锥侧面展开图的圆心角度数，根据圆锥侧面展开图扇形的弧长等于圆锥底面周长，利用弧长公式列方程求解圆心角即可．",
@@ -70779,7 +70665,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "某博物馆修复一把古代铜锁，锁头的装饰部分为圆锥形（如图）．已知装饰部分的底面圆半径为 $3 cm$，母线长为 $5 cm$，则该圆锥形装饰的侧面积为（　　）<br><img src=\"assets/images/ch29_3_l2_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $5\\pi  cm^{2}$ B. $15\\pi  cm^{2}$ C. $30\\pi  cm^{2}$ D. $45\\pi  cm^{2}$"
+      "A. $5\\pi  cm^{2}$",
+      "B. $15\\pi  cm^{2}$",
+      "C. $30\\pi  cm^{2}$",
+      "D. $45\\pi  cm^{2}$"
     ],
     "answer": "B",
     "analysis": "本题考查了圆锥侧面积的计算，根据圆锥侧面积公式 $S=\\pi rl$ 计算即可得解，熟练掌握相关公式是解此题的关键．",
@@ -70798,7 +70687,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "已知某建筑物的顶端为圆锥形（如图），为了美观，要在圆锥形建筑上装饰一条灯带，灯带自 $B$ 处开始绕侧面一周又回到点 $B$．若这个圆锥形建筑物的底面周长为 $40\\pi  cm$，母线 $AB$ 的长为 $60 cm$，则这条灯带的最短长度是（　　）<br><img src=\"assets/images/ch29_3_l2_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $40 cm$ B. $60 cm$ C. $30\\sqrt{3} cm$ D. $60\\sqrt{3} cm$"
+      "A. $40 cm$",
+      "B. $60 cm$",
+      "C. $30\\sqrt{3} cm$",
+      "D. $60\\sqrt{3} cm$"
     ],
     "answer": "D",
     "analysis": "本题考查了圆锥侧面上的最短路径问题，先根据圆锥底面周长等于侧面展开图扇形的弧长求出侧面展开图的圆心角度数，再作辅助线，结合等腰三角形三线合一及勾股定理求出 $BB_{1}$ 的长即可．",
@@ -70970,7 +70862,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "经典歌曲《听妈妈讲那过去的事情》里有一句歌词是“我们坐在高高的谷堆旁边，听妈妈讲那过去的事情．”如图，是一个底面半径为 $1 m$，高 $CO$ 为 $1 m$ 的圆锥形谷堆，则这个谷堆的侧面积是（　　）$m^{2}$．<br><img src=\"assets/images/ch29_3_l2_g_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $2\\sqrt{2}\\pi$ B. $\\pi$ C. $\\sqrt{2}\\pi$ D. $2\\pi$"
+      "A. $2\\sqrt{2}\\pi$",
+      "B. $\\pi$",
+      "C. $\\sqrt{2}\\pi$",
+      "D. $2\\pi$"
     ],
     "answer": "C",
     "analysis": "先使用勾股定理计算出母线 $AC$ 的长，再利用圆锥的侧面积公式进行计算即可．",
@@ -70989,7 +70884,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "若一个圆锥的侧面展开图的圆心角度数为 $120^{\\circ}$，母线长为 $60 cm$，则该圆锥的底面圆的半径为（　　）",
     "options": [
-      "A. $10 cm$ B. $11 cm$ C. $12 cm$ D. $20 cm$"
+      "A. $10 cm$",
+      "B. $11 cm$",
+      "C. $12 cm$",
+      "D. $20 cm$"
     ],
     "answer": "D",
     "analysis": "利用侧面展开图的扇形弧长等于圆锥底面圆的周长这一关系列方程求解即可．",
@@ -71008,7 +70906,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "如图，圆锥的侧面展开图是一个圆心角为 $72^{\\circ}$ 的扇形，若扇形的半径 $R$ 是 $5$，则该圆锥的高是（　　）<br><img src=\"assets/images/ch29_3_l2_g_q3_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $4\\sqrt{3}$ B. $\\sqrt{21}$ C. $3\\sqrt{3}$ D. $2\\sqrt{6}$"
+      "A. $4\\sqrt{3}$",
+      "B. $\\sqrt{21}$",
+      "C. $3\\sqrt{3}$",
+      "D. $2\\sqrt{6}$"
     ],
     "answer": "D",
     "analysis": "本题考查了弧长公式、圆锥侧面展开图及勾股定理．设圆锥的底面半径为 $r$，先根据弧长公式求出侧面展开图的弧长，由底面周长等于弧长求出 $r=1$，再利用勾股定理求出圆锥的高即可．",
@@ -71027,7 +70928,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "某校五四文艺汇演，需用扇形纸片制作锥形帽（不考虑接缝处损耗）．若锥形帽底面圆的直径为 $32 cm$，母线长为 $30 cm$，则扇形纸片的圆心角为（　　）",
     "options": [
-      "A. $86^{\\circ}$ B. $144^{\\circ}$ C. $150^{\\circ}$ D. $192^{\\circ}$"
+      "A. $86^{\\circ}$",
+      "B. $144^{\\circ}$",
+      "C. $150^{\\circ}$",
+      "D. $192^{\\circ}$"
     ],
     "answer": "D",
     "analysis": "本题考查求圆锥侧面展开图的圆心角．先求出圆锥底面圆的周长，再根据扇形弧长等于圆锥底面周长、扇形半径等于母线长，利用弧长公式列方程求解即可．",
@@ -71046,7 +70950,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "如图所示，圆锥形烟囱帽的底面半径为 $12 cm$，侧面展开图是圆心角为 $180^{\\circ}$ 的扇形，则它的母线长为（　　）<br><img src=\"assets/images/ch29_3_l2_g_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $24 cm$ B. $12 cm$ C. $10 cm$ D. $6 cm$"
+      "A. $24 cm$",
+      "B. $12 cm$",
+      "C. $10 cm$",
+      "D. $6 cm$"
     ],
     "answer": "A",
     "analysis": "根据圆锥底面圆的周长等于侧面展开图扇形的弧长，列方程计算即可．",
@@ -71065,7 +70972,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "如图所示，圆锥的母线长为 $4 cm$，底面圆半径为 $2 cm$，一只蚂蚁在圆锥表面从 $B$ 点爬到 $AC$ 的中点 $D$，最短路径长是（　　）$cm$．<br><img src=\"assets/images/ch29_3_l2_g_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $3\\sqrt{3}$ B. $2\\sqrt{2}$ C. $2\\sqrt{3}$ D. $2\\sqrt{5}$"
+      "A. $3\\sqrt{3}$",
+      "B. $2\\sqrt{2}$",
+      "C. $2\\sqrt{3}$",
+      "D. $2\\sqrt{5}$"
     ],
     "answer": "D",
     "analysis": "本题考查圆锥的侧面展开图、弧长公式、勾股定理及最短路径问题，正确求出圆锥侧面展开图的圆心角大小是解题关键．先求出圆心角，再结合勾股定理求解即可．",
@@ -71237,7 +71147,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "小红测量了某款冰淇淋蛋筒的圆锥形纸套，量得纸套的底部直径为 $4 cm$，纸套的侧面长度（即母线长）为 $8 cm$．把这个纸套沿母线剪开展平，所得图形的面积是（　　）",
     "options": [
-      "A. $32 cm^{2}$ B. $32\\pi  cm^{2}$ C. $16 cm^{2}$ D. $16\\pi  cm^{2}$"
+      "A. $32 cm^{2}$",
+      "B. $32\\pi  cm^{2}$",
+      "C. $16 cm^{2}$",
+      "D. $16\\pi  cm^{2}$"
     ],
     "answer": "D",
     "analysis": "圆锥沿母线剪开后侧面展开为扇形，所得扇形的面积就是圆锥的侧面积，利用扇形面积公式 $S=\\frac{1}{2}Cl$ 即可求解．",
@@ -71256,7 +71169,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "如图，$\\odot O$ 中，$\\overset{\\frown}{AB}=\\overset{\\frown}{AC}$，$\\angle ACB=75^{\\circ}$，半径 $r=1$．若将扇形 $BOC$ 围成一个圆锥，则圆锥的底面圆的半径为（　　）<br><img src=\"assets/images/ch29_3_l2_t_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\frac{1}{12}$ B. $\\frac{1}{6}$ C. $\\frac{1}{4}$ D. $\\frac{1}{3}$"
+      "A. $\\frac{1}{12}$",
+      "B. $\\frac{1}{6}$",
+      "C. $\\frac{1}{4}$",
+      "D. $\\frac{1}{3}$"
     ],
     "answer": "B",
     "analysis": "连接 $AB$，先由等弧对等弦得到 $AB=AC$，求出 $\\angle A$ 的度数，再由圆周角定理求出 $\\angle BOC$ 的度数，最后根据扇形 $BOC$ 的弧长等于圆锥底面圆的周长列方程求解即可．",
@@ -71275,7 +71191,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "如图，从半径为 $6 cm$ 的圆形纸片剪去 $\\frac{1}{3}$ 圆周的一个扇形，将余下的扇形围成一个圆锥（接缝处不重叠），则这个圆锥的高是（　　）<br><img src=\"assets/images/ch29_3_l2_t_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $6 cm$ B. $2\\sqrt{5} cm$ C. $3\\sqrt{5} cm$ D. $8 cm$"
+      "A. $6 cm$",
+      "B. $2\\sqrt{5} cm$",
+      "C. $3\\sqrt{5} cm$",
+      "D. $8 cm$"
     ],
     "answer": "B",
     "analysis": "根据圆的周长公式求出余下阴影扇形的弧长，再根据扇形弧长等于圆锥底面圆周长求出圆锥底面半径，最后利用勾股定理求出圆锥的高．",
@@ -71294,7 +71213,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "已知圆锥的底面圆半径是 $2.5$，母线长是 $9$，其侧面展开图的圆心角是（　　）",
     "options": [
-      "A. $90^{\\circ}$ B. $100^{\\circ}$ C. $120^{\\circ}$ D. $105^{\\circ}$"
+      "A. $90^{\\circ}$",
+      "B. $100^{\\circ}$",
+      "C. $120^{\\circ}$",
+      "D. $105^{\\circ}$"
     ],
     "answer": "B",
     "analysis": "利用圆锥的性质：侧面展开图为扇形，扇形弧长等于圆锥底面周长，扇形半径等于圆锥母线长，列方程求解即可．",
@@ -71313,8 +71235,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "如图，蒙古包可以近似地看作是由圆锥和圆柱组成．若用毛毡搭建一个底面半径为 $5$ 米，圆柱高 $3$ 米，圆锥高 $2$ 米的蒙古包，则需要毛毡的面积为（　　）<br><img src=\"assets/images/ch29_3_l2_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $(30+5\\sqrt{29})\\pi  平方米$ B. $40\\pi  平方米$",
-      "C. $(30+5\\sqrt{21})\\pi  平方米$ D. $55\\pi  平方米$"
+      "A. $(30+5\\sqrt{29})\\pi  平方米$",
+      "B. $40\\pi  平方米$",
+      "C. $(30+5\\sqrt{21})\\pi  平方米$",
+      "D. $55\\pi  平方米$"
     ],
     "answer": "A",
     "analysis": "由底面圆的半径为 $5$ 米、圆锥高为 $2$ 米，根据勾股定理求出圆锥母线长，再利用圆锥侧面积公式和圆柱侧面积公式分别求出两部分侧面积，最后求和即可．",
@@ -71333,7 +71257,10 @@ window.QUESTION_BANK = [
     "chapter": "29.3 弧长和扇形面积（第2课时）",
     "stem": "如图，已知圆锥的底面半径是 $2$，母线长是 $6$，如果 $A$ 是底面圆周上一点，从点 $A$ 拉一根绳子绕圆锥侧面一圈再回到 $A$ 点，则这根绳子的最短长度是（　　）<br><img src=\"assets/images/ch29_3_l2_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $8\\sqrt{3}$ B. $9\\sqrt{3}$ C. $10\\sqrt{3}$ D. $6\\sqrt{3}$"
+      "A. $8\\sqrt{3}$",
+      "B. $9\\sqrt{3}$",
+      "C. $10\\sqrt{3}$",
+      "D. $6\\sqrt{3}$"
     ],
     "answer": "D",
     "analysis": "先根据圆锥底面周长等于侧面展开图扇形的弧长求出展开图的圆心角，再作辅助线 $BD\\perp AC$，利用等腰三角形三线合一、含 $30^{\\circ}$ 角的直角三角形的性质及勾股定理求出 $AC$ 的长即可．",
@@ -72075,8 +72002,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.1 直线与圆相离、相切、相交",
     "stem": "如图，在 $Rt\\triangle ABC$ 中，$\\angle C=90^{\\circ}$，$AB=5$，$AC=3$，以 $AB$ 边的中点 $O$ 为圆心、$2$ 为半径作 $\\odot O$，下列判断错误的是（　　）<br><img src=\"assets/images/ch30_1_1_t_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. 点 $C$ 在 $\\odot O$ 外 B. 点 $A$ 在 $\\odot O$ 内",
-      "C. $BC$ 与 $\\odot O$ 相交 D. $AC$ 与 $\\odot O$ 相切"
+      "A. 点 $C$ 在 $\\odot O$ 外",
+      "B. 点 $A$ 在 $\\odot O$ 内",
+      "C. $BC$ 与 $\\odot O$ 相交",
+      "D. $AC$ 与 $\\odot O$ 相切"
     ],
     "answer": "B",
     "analysis": "连接 $OC$，过点 $O$ 作 $OE\\perp AC$ 于点 $E$、$OF\\perp BC$ 于点 $F$．由勾股定理得 $BC=4$，由直角三角形斜边中线性质得 $OA=OB=OC=\\frac{5}{2} \\gt 2$，可判定 A、B；再由中位线性质得 $OE=2$、$OF=\\frac{3}{2} \\lt 2$，即可判定 C、D．",
@@ -72095,7 +72024,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.1 直线与圆相离、相切、相交",
     "stem": "已知 $l_{1}\\parallel l_{2}$，$l_{1}$、$l_{2}$ 之间的距离是 $3 cm$，圆心 $O$ 到直线 $l_{1}$ 的距离是 $1 cm$．如果 $\\odot O$ 与直线 $l_{1}$、$l_{2}$ 共有三个公共点，那么 $\\odot O$ 的半径为（　　）",
     "options": [
-      "A. $2 cm$ B. $4 cm$ C. $2 cm$ 或 $4 cm$ D. $3 cm$ 或 $6 cm$"
+      "A. $2 cm$",
+      "B. $4 cm$",
+      "C. $2 cm$ 或 $4 cm$",
+      "D. $3 cm$ 或 $6 cm$"
     ],
     "answer": "C",
     "analysis": "圆与两条平行直线共有三个公共点，说明圆与其中一条直线相切且与另一条直线相交．分圆心 $O$ 在两平行线外侧与内侧两种情况画图计算半径即可．",
@@ -72114,8 +72046,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.1 直线与圆相离、相切、相交",
     "stem": "已知在 $Rt\\triangle ABC$ 中，$\\angle C=90^{\\circ}$，$AC=12$，$BC=5$，若以 $C$ 为圆心、$r$ 长为半径的 $\\odot C$ 与边 $AB$ 有交点，那么 $r$ 的取值范围是（　　）",
     "options": [
-      "A. $5\\le r\\le 12$ 或 $r=\\frac{60}{13}$ B. $5 \\lt r \\lt 12$",
-      "C. $\\frac{60}{13} \\lt r \\lt 12$ D. $\\frac{60}{13}\\le r\\le 12$"
+      "A. $5\\le r\\le 12$ 或 $r=\\frac{60}{13}$",
+      "B. $5 \\lt r \\lt 12$",
+      "C. $\\frac{60}{13} \\lt r \\lt 12$",
+      "D. $\\frac{60}{13}\\le r\\le 12$"
     ],
     "answer": "D",
     "analysis": "本题考查勾股定理与直线和圆的位置关系．过点 $C$ 作 $CD\\perp AB$，由勾股定理得 $AB=13$，由等面积法得 $CD=\\frac{60}{13}$，当 $r=\\frac{60}{13}$ 时 $\\odot C$ 与边 $AB$ 相切，当 $r=12$ 时 $\\odot C$ 过点 $A$，据此确定 $r$ 的取值范围．",
@@ -72134,7 +72068,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.1 直线与圆相离、相切、相交",
     "stem": "在平面直角坐标系中，以点 $P(3,-4)$ 为圆心、$r$ 为半径的 $\\odot P$ 与 $y$ 轴相交，与 $x$ 轴相离，则 $r$ 的取值范围是（　　）",
     "options": [
-      "A. $3 \\lt r \\lt 4$ B. $4 \\lt r \\lt 5$ C. $3 \\lt r \\lt 5$ D. $0 \\lt r \\lt 3$"
+      "A. $3 \\lt r \\lt 4$",
+      "B. $4 \\lt r \\lt 5$",
+      "C. $3 \\lt r \\lt 5$",
+      "D. $0 \\lt r \\lt 3$"
     ],
     "answer": "A",
     "analysis": "本题考查直线与圆的位置关系及点的坐标特征．先求出圆心 $P(3,-4)$ 到 $y$ 轴和 $x$ 轴的距离，再根据“相交时 $d \\lt r$、相离时 $d \\gt r$”列出不等式组即可求解．",
@@ -72153,7 +72090,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.1 直线与圆相离、相切、相交",
     "stem": "已知 $\\odot O$ 的半径为 $\\sqrt{3} cm$，直线 $l$ 与圆有公共点，且直线 $l$ 和圆心 $O$ 的距离为 $d cm$，则（　　）",
     "options": [
-      "A. $d=\\sqrt{3}$ B. $0\\le d\\le \\sqrt{3}$ C. $d \\gt \\sqrt{3}$ D. $0 \\lt d \\lt \\sqrt{3}$"
+      "A. $d=\\sqrt{3}$",
+      "B. $0\\le d\\le \\sqrt{3}$",
+      "C. $d \\gt \\sqrt{3}$",
+      "D. $0 \\lt d \\lt \\sqrt{3}$"
     ],
     "answer": "B",
     "analysis": "本题考查直线与圆的位置关系．设直线到圆心的距离为 $d$，圆的半径为 $r$，当直线与圆有公共点（相切或相交）时，满足 $0\\le d\\le r$，据此求解即可．",
@@ -72172,7 +72112,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.1 直线与圆相离、相切、相交",
     "stem": "如图，矩形 $ABCD$ 中，$AB=3$，$BC=4$，点 $P$ 是矩形 $ABCD$ 内一动点，且 $\\angle BPC=90^{\\circ}$，连接 $AP$、$PD$，则 $\\triangle APD$ 面积的最小值为（　　）<br><img src=\"assets/images/ch30_1_1_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\frac{\\sqrt{5}}{2}$ B. $3$ C. $2$ D. $5$"
+      "A. $\\frac{\\sqrt{5}}{2}$",
+      "B. $3$",
+      "C. $2$",
+      "D. $5$"
     ],
     "answer": "C",
     "analysis": "根据 $\\angle BPC=90^{\\circ}$ 可得点 $P$ 在以 $BC$ 为直径的矩形内半圆上运动，从而求得点 $P$ 到 $AD$ 的最短距离为 $1$，再代入三角形面积公式即可求解．",
@@ -72344,8 +72287,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线",
     "stem": "下列直线中可以判定为圆的切线的是（　　）",
     "options": [
-      "A. 与圆有公共点的直线 B. 经过半径外端的直线",
-      "C. 垂直于圆的半径的直线 D. 与圆心的距离等于半径的直线"
+      "A. 与圆有公共点的直线",
+      "B. 经过半径外端的直线",
+      "C. 垂直于圆的半径的直线",
+      "D. 与圆心的距离等于半径的直线"
     ],
     "answer": "D",
     "analysis": "根据圆的切线的定义与判定定理逐项分析即可．",
@@ -72364,7 +72309,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线",
     "stem": "如图，射线 $BA$ 与 $\\odot O$ 相切于点 $A$，经过圆心 $O$ 的射线 $BO$ 与 $\\odot O$ 相交于 $C$、$D$ 两点，连接 $AD$．若 $\\angle B=38^{\\circ}$，则 $\\angle ADB$ 的度数为（　　）<br><img src=\"assets/images/ch30_1_2_l1_b_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $38^{\\circ}$ B. $52^{\\circ}$ C. $26^{\\circ}$ D. $14^{\\circ}$"
+      "A. $38^{\\circ}$",
+      "B. $52^{\\circ}$",
+      "C. $26^{\\circ}$",
+      "D. $14^{\\circ}$"
     ],
     "answer": "C",
     "analysis": "连接 $OA$，利用切线的性质可得 $OA\\perp AB$，在 $Rt\\triangle OAB$ 中求出 $\\angle AOB$ 的度数，再利用圆周角定理求出 $\\angle ADB$ 的度数即可．",
@@ -72451,7 +72399,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线",
     "stem": "如图，$AB$ 是 $\\odot O$ 的直径，$C$ 是 $\\odot O$ 上一点，$D$ 是 $\\odot O$ 外一点，过点 $A$ 作 $AE\\perp CD$，垂足为 $E$，连接 $OC$．若使 $CD$ 切 $\\odot O$ 于点 $C$，添加的下列条件中，不正确的是（　　）<br><img src=\"assets/images/ch30_1_2_l1_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $OC\\parallel AE$ B. $\\angle OAC=\\angle CAE$ C. $\\angle OCA=\\angle CAE$ D. $OA=AC$"
+      "A. $OC\\parallel AE$",
+      "B. $\\angle OAC=\\angle CAE$",
+      "C. $\\angle OCA=\\angle CAE$",
+      "D. $OA=AC$"
     ],
     "answer": "D",
     "analysis": "根据圆的切线的判定定理及平行线的判定与性质，逐项判断即可得到答案．",
@@ -72470,7 +72421,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线",
     "stem": "如图，$A$ 是 $\\odot O$ 上一点，$AO=5$，$PO=13$，$PA=12$，则 $PA$ 与 $\\odot O$ 的位置关系是（　　）<br><img src=\"assets/images/ch30_1_2_l1_b_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. 相离 B. 相切 C. 相交 D. 无法确定"
+      "A. 相离",
+      "B. 相切",
+      "C. 相交",
+      "D. 无法确定"
     ],
     "answer": "B",
     "analysis": "根据勾股定理的逆定理判定 $\\triangle PAO$ 是直角三角形，得出 $OA\\perp PA$，再由切线的判定定理即可判断位置关系．",
@@ -72557,7 +72511,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线",
     "stem": "如图，$AB$ 为 $\\odot O$ 的直径，过圆上一点 $C$ 作 $\\odot O$ 的切线，交 $AB$ 的延长线于点 $D$，连接 $AC$．若 $\\angle A=35^{\\circ}$，则 $\\angle D$ 的度数为（　　）<br><img src=\"assets/images/ch30_1_2_l1_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $15^{\\circ}$ B. $20^{\\circ}$ C. $25^{\\circ}$ D. $30^{\\circ}$"
+      "A. $15^{\\circ}$",
+      "B. $20^{\\circ}$",
+      "C. $25^{\\circ}$",
+      "D. $30^{\\circ}$"
     ],
     "answer": "B",
     "analysis": "连接 $OC$，根据圆周角定理得到 $\\angle COD=2\\angle A=70^{\\circ}$，再根据切线的性质计算 $\\angle D$ 即可．",
@@ -73177,7 +73134,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查过圆外一点作圆的切线及切线的判定定理．要判断甲、乙两人的作法是否正确，只需证明所作直线满足“经过半径的外端且垂直于这条半径的直线是圆的切线”，即证明$OM\\perp PM$，$ON\\perp PN$．",
-    "detail": "解：分析甲的作法：<br>如图，连接$OM$、$GM$，<br><img src=\"assets/images/ch30_1_2_l2_b_q1_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由作法知，$G$是$OP$的中点，且$GO=GM=GN=GP$，<br>$\\therefore \\angle MOG=\\angle OMG$，$\\angle GMP=\\angle GPM$，<br>$\\because \\angle MOG+\\angle OMG+\\angle GMP+\\angle GPM=180^{^{\\circ}}$，<br>$\\therefore \\angle OMG+\\angle GMP=90^{^{\\circ}}$，即$\\angle OMP=90^{^{\\circ}}$，$OM\\perp PM$，<br>$\\because OM$是$\\odot O$的半径，$\\therefore$直线$PM$是$\\odot O$的切线，<br>同理可证$ON\\perp PN$，直线$PN$也是$\\odot O$的切线，因此甲的作法正确；<br>分析乙的作法：<br>由作法知，$PO=PD$，$BC=OD$，且$BC$是$\\odot O$的直径，<br>$\\therefore OM=OB=OC=\\frac{1}{2}BC=\\frac{1}{2}OD$，即点$M$为$OD$的中点，<br>在等腰$\\triangle POD$中，$\\because PO=PD$，点$M$为$OD$的中点，<br>$\\therefore PM\\perp OD$（等腰三角形“三线合一”），即$\\angle OMP=90^{^{\\circ}}$，$OM\\perp PM$，<br>$\\because OM$是$\\odot O$的半径，$\\therefore$直线$PM$是$\\odot O$的切线，<br>同理可证直线$PN$是$\\odot O$的切线，因此乙的作法正确．<br>综上，甲和乙的作法都正确．<br>故选：D．"
+    "detail": "解：分析甲的作法：<br>如图，连接$OM$、$GM$，<br><img src=\"assets/images/ch30_1_2_l2_b_q1_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由作法知，$G$是$OP$的中点，且$GO=GM=GN=GP$，<br>$\\therefore \\angle MOG=\\angle OMG$，$\\angle GMP=\\angle GPM$，<br>$\\because \\angle MOG+\\angle OMG+\\angle GMP+\\angle GPM=180^{\\circ}$，<br>$\\therefore \\angle OMG+\\angle GMP=90^{\\circ}$，即$\\angle OMP=90^{\\circ}$，$OM\\perp PM$，<br>$\\because OM$是$\\odot O$的半径，$\\therefore$直线$PM$是$\\odot O$的切线，<br>同理可证$ON\\perp PN$，直线$PN$也是$\\odot O$的切线，因此甲的作法正确；<br>分析乙的作法：<br>由作法知，$PO=PD$，$BC=OD$，且$BC$是$\\odot O$的直径，<br>$\\therefore OM=OB=OC=\\frac{1}{2}BC=\\frac{1}{2}OD$，即点$M$为$OD$的中点，<br>在等腰$\\triangle POD$中，$\\because PO=PD$，点$M$为$OD$的中点，<br>$\\therefore PM\\perp OD$（等腰三角形“三线合一”），即$\\angle OMP=90^{\\circ}$，$OM\\perp PM$，<br>$\\because OM$是$\\odot O$的半径，$\\therefore$直线$PM$是$\\odot O$的切线，<br>同理可证直线$PN$是$\\odot O$的切线，因此乙的作法正确．<br>综上，甲和乙的作法都正确．<br>故选：D．"
   },
   {
     "id": "ch30_1_2_l2_b_q2",
@@ -73194,7 +73151,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "本题考查直径所对的圆周角是直角以及切线的判定定理．连接$OP$，作$OP$的垂直平分线找到中点$C$，以$PO$为直径作$\\odot C$，与$\\odot O$交于$A$、$B$两点，作直线$PA$、$PB$即可．",
-    "detail": "解：作图步骤如下：<br>①连接$OP$，作线段$OP$的垂直平分线，交$OP$于点$C$；<br>②以点$C$为圆心、$CO$长为半径作$\\odot C$，交$\\odot O$于$A$、$B$两点；<br>③作直线$PA$、$PB$，则直线$PA$、$PB$即为所求作的$\\odot O$的两条切线，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_b_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>理由：连接$OA$、$OB$．$\\because PO$为$\\odot C$的直径，$\\therefore \\angle OAP=\\angle OBP=90^{^{\\circ}}$，即$OA\\perp PA$，$OB\\perp PB$．又$\\because OA$、$OB$为$\\odot O$的半径，$\\therefore$直线$PA$、$PB$为$\\odot O$的两条切线．"
+    "detail": "解：作图步骤如下：<br>①连接$OP$，作线段$OP$的垂直平分线，交$OP$于点$C$；<br>②以点$C$为圆心、$CO$长为半径作$\\odot C$，交$\\odot O$于$A$、$B$两点；<br>③作直线$PA$、$PB$，则直线$PA$、$PB$即为所求作的$\\odot O$的两条切线，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_b_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>理由：连接$OA$、$OB$．$\\because PO$为$\\odot C$的直径，$\\therefore \\angle OAP=\\angle OBP=90^{\\circ}$，即$OA\\perp PA$，$OB\\perp PB$．又$\\because OA$、$OB$为$\\odot O$的半径，$\\therefore$直线$PA$、$PB$为$\\odot O$的两条切线．"
   },
   {
     "id": "ch30_1_2_l2_b_q3",
@@ -73228,7 +73185,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析；（2）$\\frac{8}{3}\\pi$",
     "analysis": "本题考查作圆的切线、垂直平分线的性质、垂径定理及不规则图形面积的计算，掌握割补法求阴影面积是解题关键．<br>（1）连接$OE$，作$OE$的垂直平分线交$OE$于点$M$，以$M$为圆心、$OM$长为半径作$\\odot M$，交$\\odot O$于点$A$，连接$EA$即为所求；<br>（2）连接$OA$、$OB$，在$Rt\\triangle OAE$中，根据点$C$是斜边$OE$的中点得到$AC=OC=CE$，进而证得$\\triangle OAC$是等边三角形；再结合垂径定理与三角形全等将阴影面积转化为扇形$BOC$的面积即可求解．",
-    "detail": "解：（1）连接$OE$，作线段$OE$的垂直平分线交$OE$于点$M$，以点$M$为圆心、$OM$长为半径作$\\odot M$，交$\\odot O$于点$A$，作射线$EA$，则$EA$即为$\\odot O$的一条切线，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>理由：$\\because OE$为$\\odot M$的直径，$\\therefore \\angle OAE=90^{^{\\circ}}$，即$OA\\perp EA$．又$\\because OA$为$\\odot O$的半径，$\\therefore EA$为$\\odot O$的切线．<br>（2）如图，连接$OA$、$OB$．<br><img src=\"assets/images/ch30_1_2_l2_b_q4_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$在$Rt\\triangle OAE$中，点$C$是斜边$OE$的中点，$OE=8$，<br>$\\therefore AC=OC=CE=\\frac{1}{2}OE=4$，<br>又$\\because OA=OC=4$，$\\therefore OA=OC=AC=4$，$\\therefore \\triangle OAC$是等边三角形，$\\angle AOC=60^{^{\\circ}}$．<br>又$\\because$弦$AB\\perp$半径$OC$于点$D$，由等边三角形三线合一及垂径定理得$OD=DC$，$AD=BD$，$\\overset{\\frown}{AC}=\\overset{\\frown}{BC}$，<br>$\\therefore \\angle BOC=\\angle AOC=60^{^{\\circ}}$，且$\\triangle OBD\\cong \\triangle CAD$（SAS），<br>$\\therefore S_{\\triangle OBD}=S_{\\triangle CAD}$，<br>$\\therefore S_{阴影}=S_{扇形BOC}=\\frac{60\\pi \\times 4^{2}}{360}=\\frac{8}{3}\\pi$．"
+    "detail": "解：（1）连接$OE$，作线段$OE$的垂直平分线交$OE$于点$M$，以点$M$为圆心、$OM$长为半径作$\\odot M$，交$\\odot O$于点$A$，作射线$EA$，则$EA$即为$\\odot O$的一条切线，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>理由：$\\because OE$为$\\odot M$的直径，$\\therefore \\angle OAE=90^{\\circ}$，即$OA\\perp EA$．又$\\because OA$为$\\odot O$的半径，$\\therefore EA$为$\\odot O$的切线．<br>（2）如图，连接$OA$、$OB$．<br><img src=\"assets/images/ch30_1_2_l2_b_q4_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$在$Rt\\triangle OAE$中，点$C$是斜边$OE$的中点，$OE=8$，<br>$\\therefore AC=OC=CE=\\frac{1}{2}OE=4$，<br>又$\\because OA=OC=4$，$\\therefore OA=OC=AC=4$，$\\therefore \\triangle OAC$是等边三角形，$\\angle AOC=60^{\\circ}$．<br>又$\\because$弦$AB\\perp$半径$OC$于点$D$，由等边三角形三线合一及垂径定理得$OD=DC$，$AD=BD$，$\\overset{\\frown}{AC}=\\overset{\\frown}{BC}$，<br>$\\therefore \\angle BOC=\\angle AOC=60^{\\circ}$，且$\\triangle OBD\\cong \\triangle CAD$（SAS），<br>$\\therefore S_{\\triangle OBD}=S_{\\triangle CAD}$，<br>$\\therefore S_{阴影}=S_{扇形BOC}=\\frac{60\\pi \\times 4^{2}}{360}=\\frac{8}{3}\\pi$．"
   },
   {
     "id": "ch30_1_2_l2_b_q5",
@@ -73244,8 +73201,8 @@ window.QUESTION_BANK = [
     "stem": "如图，已知$\\odot O$及$\\odot O$上一点$P$，请利用无刻度直尺及圆规作出直线$PN$，使得$PN$与$\\odot O$相切．<br><img src=\"assets/images/ch30_1_2_l2_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>下面是小宇设计的作法：<br>①作射线$OP$；<br>②在$\\odot O$外取一点$Q$（点$Q$不在射线$OP$上），以点$Q$为圆心、$QP$长为半径作圆，$\\odot Q$与射线$OP$交于另一点$M$；<br>③连接$MQ$并延长交$\\odot Q$于点$N$；<br>④作直线$PN$，则直线$PN$即为所求作直线．<br>请在图中按小宇的作法作出直线$PN$（保留作图痕迹）．",
     "options": [],
     "answer": "作图见解析",
-    "analysis": "本题考查过圆上一点作圆的切线及圆周角定理．按小宇设计的四个步骤依次作图，利用直径$MN$所对的圆周角$\\angle MPN=90^{^{\\circ}}$可验证$PN\\perp OP$．",
-    "detail": "解：按小宇的作法依次作射线$OP$、以点$Q$为圆心作$\\odot Q$交射线$OP$于点$M$、连接$MQ$并延长交$\\odot Q$于点$N$、作直线$PN$，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_b_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>说明：$\\because MN$是$\\odot Q$的直径，$\\therefore \\angle MPN=90^{^{\\circ}}$，即$OP\\perp PN$．又$\\because OP$是$\\odot O$的半径，$\\therefore$直线$PN$与$\\odot O$相切．"
+    "analysis": "本题考查过圆上一点作圆的切线及圆周角定理．按小宇设计的四个步骤依次作图，利用直径$MN$所对的圆周角$\\angle MPN=90^{\\circ}$可验证$PN\\perp OP$．",
+    "detail": "解：按小宇的作法依次作射线$OP$、以点$Q$为圆心作$\\odot Q$交射线$OP$于点$M$、连接$MQ$并延长交$\\odot Q$于点$N$、作直线$PN$，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_b_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>说明：$\\because MN$是$\\odot Q$的直径，$\\therefore \\angle MPN=90^{\\circ}$，即$OP\\perp PN$．又$\\because OP$是$\\odot O$的半径，$\\therefore$直线$PN$与$\\odot O$相切．"
   },
   {
     "id": "ch30_1_2_l2_b_q6",
@@ -73302,7 +73259,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "等边三角形的判定和性质、应用切线长定理求解",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，$PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，连接$AB$，若$\\angle APB=60^{^{\\circ}}$，$PA=6$，则$\\triangle ABP$的周长为（　　）<br><img src=\"assets/images/ch30_1_2_l2_b_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，连接$AB$，若$\\angle APB=60^{\\circ}$，$PA=6$，则$\\triangle ABP$的周长为（　　）<br><img src=\"assets/images/ch30_1_2_l2_b_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 18",
       "B. 12",
@@ -73310,8 +73267,8 @@ window.QUESTION_BANK = [
       "D. $12\\sqrt{3}$"
     ],
     "answer": "A",
-    "analysis": "本题考查切线长定理与等边三角形的判定和性质．先由切线长定理得到$PA=PB$，结合$\\angle APB=60^{^{\\circ}}$判定$\\triangle ABP$是等边三角形，即可求出周长．",
-    "detail": "解：$\\because PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，<br>$\\therefore PA=PB$，<br>又$\\because \\angle APB=60^{^{\\circ}}$，<br>$\\therefore \\triangle ABP$是等边三角形，<br>$\\therefore PA=PB=AB=6$，<br>$\\therefore \\triangle ABP$的周长为$PA+PB+AB=18$．<br>故选：A．"
+    "analysis": "本题考查切线长定理与等边三角形的判定和性质．先由切线长定理得到$PA=PB$，结合$\\angle APB=60^{\\circ}$判定$\\triangle ABP$是等边三角形，即可求出周长．",
+    "detail": "解：$\\because PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，<br>$\\therefore PA=PB$，<br>又$\\because \\angle APB=60^{\\circ}$，<br>$\\therefore \\triangle ABP$是等边三角形，<br>$\\therefore PA=PB=AB=6$，<br>$\\therefore \\triangle ABP$的周长为$PA+PB+AB=18$．<br>故选：A．"
   },
   {
     "id": "ch30_1_2_l2_b_q9",
@@ -73324,16 +73281,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "圆周角定理、应用切线长定理求解、切线的性质定理",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，$PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，$DE$与$\\odot O$相切于点$C$，与$PA$、$PB$相交于$D$、$E$两点，若$PA=9$，$\\angle APB=50^{^{\\circ}}$，则$\\triangle PDE$的周长和$\\angle ACB$的度数分别为（　　）<br><img src=\"assets/images/ch30_1_2_l2_b_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，$DE$与$\\odot O$相切于点$C$，与$PA$、$PB$相交于$D$、$E$两点，若$PA=9$，$\\angle APB=50^{\\circ}$，则$\\triangle PDE$的周长和$\\angle ACB$的度数分别为（　　）<br><img src=\"assets/images/ch30_1_2_l2_b_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $9$，$130^{^{\\circ}}$",
-      "B. $18$，$130^{^{\\circ}}$",
-      "C. $9$，$115^{^{\\circ}}$",
-      "D. $18$，$115^{^{\\circ}}$"
+      "A. $9$，$130^{\\circ}$",
+      "B. $18$，$130^{\\circ}$",
+      "C. $9$，$115^{\\circ}$",
+      "D. $18$，$115^{\\circ}$"
     ],
     "answer": "D",
     "analysis": "本题考查切线长定理、切线的性质及圆周角定理．根据切线长定理可得$PA=PB=9$，$DA=DC$，$EB=EC$，进而将$\\triangle PDE$的周长转化为$PA+PB$；连接$OA$、$OB$、$OP$，求出劣弧$\\overset{\\frown}{ACB}$所对的圆心角$\\angle AOB$，再由周角及圆周角定理即可求出$\\angle ACB$的度数．",
-    "detail": "解：$\\because PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，<br>$\\therefore PA=PB=9$，<br>$\\because DA$、$DC$分别与$\\odot O$相切于$A$、$C$两点，$EB$、$EC$分别与$\\odot O$相切于$B$、$C$两点，<br>$\\therefore DA=DC$，$EB=EC$，<br>$\\therefore \\triangle PDE$的周长为$PD+DE+PE=PD+DC+EC+PE=PD+DA+EB+PE=PA+PB=9+9=18$．<br>如图所示，连接$OA$、$OB$、$OP$，<br><img src=\"assets/images/ch30_1_2_l2_b_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，$\\angle APB=50^{^{\\circ}}$，<br>$\\therefore OA\\perp AP$，$OB\\perp BP$，$\\angle APO=\\angle BPO=\\frac{1}{2}\\angle APB=\\frac{1}{2}\\times 50^{^{\\circ}}=25^{^{\\circ}}$，<br>在$Rt\\triangle APO$中，$\\angle AOP=90^{^{\\circ}}-\\angle APO=90^{^{\\circ}}-25^{^{\\circ}}=65^{^{\\circ}}$，<br>同理，$\\angle BOP=65^{^{\\circ}}$，<br>$\\therefore$劣弧$\\overset{\\frown}{ACB}$所对的圆心角$\\angle AOB=65^{^{\\circ}}+65^{^{\\circ}}=130^{^{\\circ}}$，<br>$\\therefore$优弧$\\overset{\\frown}{AB}$所对的圆心角为$360^{^{\\circ}}-130^{^{\\circ}}=230^{^{\\circ}}$，<br>由圆周角定理得$\\angle ACB=\\frac{1}{2}\\times 230^{^{\\circ}}=115^{^{\\circ}}$．<br>故选：D．"
+    "detail": "解：$\\because PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，<br>$\\therefore PA=PB=9$，<br>$\\because DA$、$DC$分别与$\\odot O$相切于$A$、$C$两点，$EB$、$EC$分别与$\\odot O$相切于$B$、$C$两点，<br>$\\therefore DA=DC$，$EB=EC$，<br>$\\therefore \\triangle PDE$的周长为$PD+DE+PE=PD+DC+EC+PE=PD+DA+EB+PE=PA+PB=9+9=18$．<br>如图所示，连接$OA$、$OB$、$OP$，<br><img src=\"assets/images/ch30_1_2_l2_b_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because PA$、$PB$分别与$\\odot O$相切于$A$、$B$两点，$\\angle APB=50^{\\circ}$，<br>$\\therefore OA\\perp AP$，$OB\\perp BP$，$\\angle APO=\\angle BPO=\\frac{1}{2}\\angle APB=\\frac{1}{2}\\times 50^{\\circ}=25^{\\circ}$，<br>在$Rt\\triangle APO$中，$\\angle AOP=90^{\\circ}-\\angle APO=90^{\\circ}-25^{\\circ}=65^{\\circ}$，<br>同理，$\\angle BOP=65^{\\circ}$，<br>$\\therefore$劣弧$\\overset{\\frown}{ACB}$所对的圆心角$\\angle AOB=65^{\\circ}+65^{\\circ}=130^{\\circ}$，<br>$\\therefore$优弧$\\overset{\\frown}{AB}$所对的圆心角为$360^{\\circ}-130^{\\circ}=230^{\\circ}$，<br>由圆周角定理得$\\angle ACB=\\frac{1}{2}\\times 230^{\\circ}=115^{\\circ}$．<br>故选：D．"
   },
   {
     "id": "ch30_1_2_l2_b_q10",
@@ -73344,13 +73301,13 @@ window.QUESTION_BANK = [
     "type": "blank",
     "typeName": "填空题",
     "difficulty": "容易",
-    "knowledge": "应用切线长定理求解、切线的性质定理、含$30^{^{\\circ}}$角的直角三角形、勾股定理",
+    "knowledge": "应用切线长定理求解、切线的性质定理、含$30^{\\circ}$角的直角三角形、勾股定理",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，$PA$、$PB$分别切$\\odot O$于$A$、$B$两点，连接$OP$、$OA$，若$\\angle APO=30^{^{\\circ}}$，$OA=3$，则$PB$的长为______．<br><img src=\"assets/images/ch30_1_2_l2_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$PA$、$PB$分别切$\\odot O$于$A$、$B$两点，连接$OP$、$OA$，若$\\angle APO=30^{\\circ}$，$OA=3$，则$PB$的长为______．<br><img src=\"assets/images/ch30_1_2_l2_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$3\\sqrt{3}$",
-    "analysis": "本题考查切线的性质定理、切线长定理及含$30^{^{\\circ}}$角的直角三角形的性质．由切线的性质得$OA\\perp PA$，在$Rt\\triangle OAP$中利用$30^{^{\\circ}}$角所对直角边等于斜边的一半求出$OP$，再由勾股定理求得$PA$，最后由切线长定理得$PB=PA$．",
-    "detail": "解：$\\because PA$、$PB$分别切$\\odot O$于$A$、$B$两点，<br>$\\therefore OA\\perp PA$，$PA=PB$，<br>在$Rt\\triangle OAP$中，$\\angle OAP=90^{^{\\circ}}$，$\\angle APO=30^{^{\\circ}}$，$OA=3$，<br>$\\therefore OP=2OA=6$，<br>由勾股定理得$PA=\\sqrt{OP^{2}-OA^{2}}=\\sqrt{6^{2}-3^{2}}=3\\sqrt{3}$，<br>$\\therefore PB=PA=3\\sqrt{3}$．<br>故答案为：$3\\sqrt{3}$．"
+    "analysis": "本题考查切线的性质定理、切线长定理及含$30^{\\circ}$角的直角三角形的性质．由切线的性质得$OA\\perp PA$，在$Rt\\triangle OAP$中利用$30^{\\circ}$角所对直角边等于斜边的一半求出$OP$，再由勾股定理求得$PA$，最后由切线长定理得$PB=PA$．",
+    "detail": "解：$\\because PA$、$PB$分别切$\\odot O$于$A$、$B$两点，<br>$\\therefore OA\\perp PA$，$PA=PB$，<br>在$Rt\\triangle OAP$中，$\\angle OAP=90^{\\circ}$，$\\angle APO=30^{\\circ}$，$OA=3$，<br>$\\therefore OP=2OA=6$，<br>由勾股定理得$PA=\\sqrt{OP^{2}-OA^{2}}=\\sqrt{6^{2}-3^{2}}=3\\sqrt{3}$，<br>$\\therefore PB=PA=3\\sqrt{3}$．<br>故答案为：$3\\sqrt{3}$．"
   },
   {
     "id": "ch30_1_2_l2_b_q11",
@@ -73397,11 +73354,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "应用切线长定理求解、等腰三角形的性质",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，$\\odot O$是$\\triangle ABC$的内切圆，点$D$、$E$、$F$为切点．<br><img src=\"assets/images/ch30_1_2_l2_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle B=34^{^{\\circ}}$，$\\angle C=62^{^{\\circ}}$，求$\\angle DEF$的度数；<br>（2）若$AB=8$，$AD=2$，$AC=5$，求$BC$的长．",
+    "stem": "如图，$\\odot O$是$\\triangle ABC$的内切圆，点$D$、$E$、$F$为切点．<br><img src=\"assets/images/ch30_1_2_l2_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle B=34^{\\circ}$，$\\angle C=62^{\\circ}$，求$\\angle DEF$的度数；<br>（2）若$AB=8$，$AD=2$，$AC=5$，求$BC$的长．",
     "options": [],
-    "answer": "（1）$48^{^{\\circ}}$；（2）$9$",
+    "answer": "（1）$48^{\\circ}$；（2）$9$",
     "analysis": "本题考查切线长定理及等腰三角形的性质．<br>（1）由切线长定理可得$BD=BE$，$CE=CF$，进而可得$\\angle BDE=\\angle BED$，$\\angle CEF=\\angle CFE$，利用三角形内角和与平角定义即可求解；<br>（2）由切线长定理得$AD=AF$，$BD=BE$，$CE=CF$，逐步等量代换即可求出$BC$的长．",
-    "detail": "解：（1）由切线长定理可得$BD=BE$，$CE=CF$，<br>$\\therefore \\angle BDE=\\angle BED$，$\\angle CEF=\\angle CFE$，<br>$\\because \\angle B=34^{^{\\circ}}$，$\\angle C=62^{^{\\circ}}$，<br>$\\therefore \\angle BED=\\frac{1}{2}(180^{^{\\circ}}-34^{^{\\circ}})=73^{^{\\circ}}$，$\\angle CEF=\\frac{1}{2}(180^{^{\\circ}}-62^{^{\\circ}})=59^{^{\\circ}}$，<br>$\\therefore \\angle DEF=180^{^{\\circ}}-\\angle BED-\\angle CEF=180^{^{\\circ}}-73^{^{\\circ}}-59^{^{\\circ}}=48^{^{\\circ}}$．<br>（2）由切线长定理可得$AD=AF$，$BD=BE$，$CE=CF$，<br>$\\because AB=8$，$AD=2$，$AC=5$，<br>$\\therefore AF=AD=2$，$BD=AB-AD=8-2=6$，$CF=AC-AF=5-2=3$，<br>$\\therefore BE=BD=6$，$CE=CF=3$，<br>$\\therefore BC=BE+CE=6+3=9$．"
+    "detail": "解：（1）由切线长定理可得$BD=BE$，$CE=CF$，<br>$\\therefore \\angle BDE=\\angle BED$，$\\angle CEF=\\angle CFE$，<br>$\\because \\angle B=34^{\\circ}$，$\\angle C=62^{\\circ}$，<br>$\\therefore \\angle BED=\\frac{1}{2}(180^{\\circ}-34^{\\circ})=73^{\\circ}$，$\\angle CEF=\\frac{1}{2}(180^{\\circ}-62^{\\circ})=59^{\\circ}$，<br>$\\therefore \\angle DEF=180^{\\circ}-\\angle BED-\\angle CEF=180^{\\circ}-73^{\\circ}-59^{\\circ}=48^{\\circ}$．<br>（2）由切线长定理可得$AD=AF$，$BD=BE$，$CE=CF$，<br>$\\because AB=8$，$AD=2$，$AC=5$，<br>$\\therefore AF=AD=2$，$BD=AB-AD=8-2=6$，$CF=AC-AF=5-2=3$，<br>$\\therefore BE=BD=6$，$CE=CF=3$，<br>$\\therefore BC=BE+CE=6+3=9$．"
   },
   {
     "id": "ch30_1_2_l2_b_q14",
@@ -73414,11 +73371,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "圆周角定理、应用切线长定理求证与求解、用勾股定理解三角形",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，在$Rt\\triangle ABC$中，$\\angle ABC=90^{^{\\circ}}$，$O$为$BC$上一点，以点$O$为圆心，$OB$长为半径的圆恰好与$AC$相切于点$D$，交$BC$于点$E$，连接$DO$，并延长交$\\odot O$于点$F$．<br><img src=\"assets/images/ch30_1_2_l2_b_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$\\angle BAO=\\angle F$；<br>（2）若$AD=3$，$CD=2$，求$\\odot O$的半径及$EF$的长．",
+    "stem": "如图，在$Rt\\triangle ABC$中，$\\angle ABC=90^{\\circ}$，$O$为$BC$上一点，以点$O$为圆心，$OB$长为半径的圆恰好与$AC$相切于点$D$，交$BC$于点$E$，连接$DO$，并延长交$\\odot O$于点$F$．<br><img src=\"assets/images/ch30_1_2_l2_b_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$\\angle BAO=\\angle F$；<br>（2）若$AD=3$，$CD=2$，求$\\odot O$的半径及$EF$的长．",
     "options": [],
     "answer": "（1）见解析；（2）$\\odot O$的半径为$1.5$，$EF=\\frac{6\\sqrt{5}}{5}$",
-    "analysis": "本题考查切线的判定与性质、切线长定理、圆周角定理及勾股定理．<br>（1）先证$AB$与$\\odot O$相切，由切线长定理得$\\angle BAO=\\angle DAO=\\frac{1}{2}\\angle BAD$；再由切线性质得$\\angle ODC=90^{^{\\circ}}$，利用同角的余角相等得$\\angle BAD=\\angle COD$，结合圆周角定理$\\angle F=\\frac{1}{2}\\angle COD$即可求证；<br>（2）由切线长定理得$AB=AD=3$，在$Rt\\triangle ABC$中由勾股定理求得$BC=4$；设$\\odot O$半径为$x$，在$Rt\\triangle COD$中列勾股方程求出半径；连接$DE$，利用$\\angle F=\\angle BAO$结合正切值与勾股定理即可求出$EF$的长．",
-    "detail": "解：（1）证明：$\\because OB$为$\\odot O$的半径，且$\\angle ABC=90^{^{\\circ}}$，即$OB\\perp AB$，<br>$\\therefore AB$与$\\odot O$相切于点$B$．<br>又$\\because AC$与$\\odot O$相切于点$D$，<br>$\\therefore \\angle BAO=\\angle DAO=\\frac{1}{2}\\angle BAD$，$OD\\perp AC$，即$\\angle ODC=90^{^{\\circ}}$．<br>$\\because$在$Rt\\triangle ABC$中，$\\angle BAD=90^{^{\\circ}}-\\angle C$，在$Rt\\triangle ODC$中，$\\angle COD=90^{^{\\circ}}-\\angle C$，<br>$\\therefore \\angle BAD=\\angle COD$，<br>由圆周角定理得$\\angle F=\\frac{1}{2}\\angle COD$，<br>$\\therefore \\angle BAO=\\frac{1}{2}\\angle BAD=\\frac{1}{2}\\angle COD=\\angle F$．<br>（2）如图，连接$DE$．<br><img src=\"assets/images/ch30_1_2_l2_b_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because AB$、$AD$均与$\\odot O$相切，$\\therefore AB=AD=3$．<br>$\\because CD=2$，$\\therefore AC=AD+CD=5$．<br>在$Rt\\triangle ABC$中，$BC=\\sqrt{AC^{2}-AB^{2}}=\\sqrt{5^{2}-3^{2}}=4$．<br>设$\\odot O$的半径为$x$，则$OD=OB=x$，$OC=4-x$．<br>在$Rt\\triangle COD$中，由勾股定理得$OD^{2}+CD^{2}=OC^{2}$，<br>即$x^{2}+2^{2}=(4-x)^{2}$，解得$x=1.5$，<br>$\\therefore \\odot O$的半径为$1.5$，即$OB=1.5$，直径$DF=3$．<br>$\\because DF$为$\\odot O$的直径，$\\therefore \\angle DEF=90^{^{\\circ}}$．<br>由（1）知$\\angle F=\\angle BAO$，$\\therefore tanF=tan\\angle BAO=\\frac{OB}{AB}=\\frac{1.5}{3}=\\frac{1}{2}$，<br>即$\\frac{DE}{EF}=\\frac{1}{2}$，$\\therefore DE=\\frac{1}{2}EF$．<br>在$Rt\\triangle DEF$中，由勾股定理得$DE^{2}+EF^{2}=DF^{2}$，<br>即$\\left(\\frac{1}{2}EF\\right)^{2}+EF^{2}=3^{2}$，解得$EF=\\frac{6\\sqrt{5}}{5}$或$EF=-\\frac{6\\sqrt{5}}{5}$（舍去），<br>$\\therefore \\odot O$的半径为$1.5$，$EF=\\frac{6\\sqrt{5}}{5}$．"
+    "analysis": "本题考查切线的判定与性质、切线长定理、圆周角定理及勾股定理．<br>（1）先证$AB$与$\\odot O$相切，由切线长定理得$\\angle BAO=\\angle DAO=\\frac{1}{2}\\angle BAD$；再由切线性质得$\\angle ODC=90^{\\circ}$，利用同角的余角相等得$\\angle BAD=\\angle COD$，结合圆周角定理$\\angle F=\\frac{1}{2}\\angle COD$即可求证；<br>（2）由切线长定理得$AB=AD=3$，在$Rt\\triangle ABC$中由勾股定理求得$BC=4$；设$\\odot O$半径为$x$，在$Rt\\triangle COD$中列勾股方程求出半径；连接$DE$，利用$\\angle F=\\angle BAO$结合正切值与勾股定理即可求出$EF$的长．",
+    "detail": "解：（1）证明：$\\because OB$为$\\odot O$的半径，且$\\angle ABC=90^{\\circ}$，即$OB\\perp AB$，<br>$\\therefore AB$与$\\odot O$相切于点$B$．<br>又$\\because AC$与$\\odot O$相切于点$D$，<br>$\\therefore \\angle BAO=\\angle DAO=\\frac{1}{2}\\angle BAD$，$OD\\perp AC$，即$\\angle ODC=90^{\\circ}$．<br>$\\because$在$Rt\\triangle ABC$中，$\\angle BAD=90^{\\circ}-\\angle C$，在$Rt\\triangle ODC$中，$\\angle COD=90^{\\circ}-\\angle C$，<br>$\\therefore \\angle BAD=\\angle COD$，<br>由圆周角定理得$\\angle F=\\frac{1}{2}\\angle COD$，<br>$\\therefore \\angle BAO=\\frac{1}{2}\\angle BAD=\\frac{1}{2}\\angle COD=\\angle F$．<br>（2）如图，连接$DE$．<br><img src=\"assets/images/ch30_1_2_l2_b_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because AB$、$AD$均与$\\odot O$相切，$\\therefore AB=AD=3$．<br>$\\because CD=2$，$\\therefore AC=AD+CD=5$．<br>在$Rt\\triangle ABC$中，$BC=\\sqrt{AC^{2}-AB^{2}}=\\sqrt{5^{2}-3^{2}}=4$．<br>设$\\odot O$的半径为$x$，则$OD=OB=x$，$OC=4-x$．<br>在$Rt\\triangle COD$中，由勾股定理得$OD^{2}+CD^{2}=OC^{2}$，<br>即$x^{2}+2^{2}=(4-x)^{2}$，解得$x=1.5$，<br>$\\therefore \\odot O$的半径为$1.5$，即$OB=1.5$，直径$DF=3$．<br>$\\because DF$为$\\odot O$的直径，$\\therefore \\angle DEF=90^{\\circ}$．<br>由（1）知$\\angle F=\\angle BAO$，$\\therefore tanF=tan\\angle BAO=\\frac{OB}{AB}=\\frac{1.5}{3}=\\frac{1}{2}$，<br>即$\\frac{DE}{EF}=\\frac{1}{2}$，$\\therefore DE=\\frac{1}{2}EF$．<br>在$Rt\\triangle DEF$中，由勾股定理得$DE^{2}+EF^{2}=DF^{2}$，<br>即$\\left(\\frac{1}{2}EF\\right)^{2}+EF^{2}=3^{2}$，解得$EF=\\frac{6\\sqrt{5}}{5}$或$EF=-\\frac{6\\sqrt{5}}{5}$（舍去），<br>$\\therefore \\odot O$的半径为$1.5$，$EF=\\frac{6\\sqrt{5}}{5}$．"
   },
   {
     "id": "ch30_1_2_l2_b_q15",
@@ -73435,7 +73392,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）见解析；（2）$800\\pi cm^{2}$",
     "analysis": "本题考查切线长定理、线段垂直平分线的判定、正方形的性质及圆的面积计算．<br>（1）由切线长定理得$AB=AC$，结合同圆半径$OB=OC$，根据线段垂直平分线的判定定理即可证明；<br>（2）先根据正方形的性质与勾股定理求出半径$OB$，再代入圆的面积公式求解即可．",
-    "detail": "解：（1）证明：$\\because$悬挂绳$AB$、$AC$分别切$\\odot O$于点$B$、$C$，<br>$\\therefore AB=AC$，$\\therefore$点$A$在线段$BC$的垂直平分线上．<br>又$\\because OB=OC$，$\\therefore$点$O$在线段$BC$的垂直平分线上，<br>$\\therefore OA$垂直平分$BC$．<br>（2）$\\because$四边形$ABOC$为正方形，<br>$\\therefore \\angle BOC=90^{^{\\circ}}$，$OB=OC$，<br>在$Rt\\triangle BOC$中，$OB^{2}+OC^{2}=BC^{2}$，<br>$\\therefore OB=\\frac{\\sqrt{2}}{2}BC=\\frac{\\sqrt{2}}{2}\\times 40=20\\sqrt{2}(cm)$，<br>$\\therefore S_{\\odot O}=\\pi \\cdot OB^{2}=\\pi \\times (20\\sqrt{2})^{2}=800\\pi (cm^{2})$．"
+    "detail": "解：（1）证明：$\\because$悬挂绳$AB$、$AC$分别切$\\odot O$于点$B$、$C$，<br>$\\therefore AB=AC$，$\\therefore$点$A$在线段$BC$的垂直平分线上．<br>又$\\because OB=OC$，$\\therefore$点$O$在线段$BC$的垂直平分线上，<br>$\\therefore OA$垂直平分$BC$．<br>（2）$\\because$四边形$ABOC$为正方形，<br>$\\therefore \\angle BOC=90^{\\circ}$，$OB=OC$，<br>在$Rt\\triangle BOC$中，$OB^{2}+OC^{2}=BC^{2}$，<br>$\\therefore OB=\\frac{\\sqrt{2}}{2}BC=\\frac{\\sqrt{2}}{2}\\times 40=20\\sqrt{2}(cm)$，<br>$\\therefore S_{\\odot O}=\\pi \\cdot OB^{2}=\\pi \\times (20\\sqrt{2})^{2}=800\\pi (cm^{2})$．"
   },
   {
     "id": "ch30_1_2_l2_g_q1",
@@ -73457,7 +73414,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查作圆的切线、直径所对的圆周角是直角及切线的判定定理．根据两种作图方法分别判断$OA$与$PA$是否垂直，即可求解．",
-    "detail": "解：对于方案Ⅰ，如图，连接$OA$，<br><img src=\"assets/images/ch30_1_2_l2_g_q1_img3.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because PO$是$\\odot D$的直径，<br>$\\therefore \\angle PAO=90^{^{\\circ}}$，即$OA\\perp PA$，<br>又$\\because OA$是$\\odot O$的半径，$\\therefore PA$是$\\odot O$的切线，故方案Ⅰ可行；<br>对于方案Ⅱ，如图，<br><img src=\"assets/images/ch30_1_2_l2_g_q1_img4.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据作图可得$PO=PD=OD$，则$\\triangle POD$是等边三角形，<br>而$OA=AD$不一定成立，故$PA\\perp OA$不一定成立，<br>$\\therefore PA$不一定是$\\odot O$的切线，故方案Ⅱ不可行．<br>故选：A．"
+    "detail": "解：对于方案Ⅰ，如图，连接$OA$，<br><img src=\"assets/images/ch30_1_2_l2_g_q1_img3.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because PO$是$\\odot D$的直径，<br>$\\therefore \\angle PAO=90^{\\circ}$，即$OA\\perp PA$，<br>又$\\because OA$是$\\odot O$的半径，$\\therefore PA$是$\\odot O$的切线，故方案Ⅰ可行；<br>对于方案Ⅱ，如图，<br><img src=\"assets/images/ch30_1_2_l2_g_q1_img4.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据作图可得$PO=PD=OD$，则$\\triangle POD$是等边三角形，<br>而$OA=AD$不一定成立，故$PA\\perp OA$不一定成立，<br>$\\therefore PA$不一定是$\\odot O$的切线，故方案Ⅱ不可行．<br>故选：A．"
   },
   {
     "id": "ch30_1_2_l2_g_q2",
@@ -73490,8 +73447,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在由边长为$1$的小正方形组成的$7\\times 7$网格中，每个小正方形的顶点叫做格点，且$A$、$B$、$C$是格点．仅用无刻度的直尺在给定的网格中完成画图，画图过程用虚线表示，画图结果用实线表示．<br><img src=\"assets/images/ch30_1_2_l2_g_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在图1中先作直径$CE$，再过点$E$作$\\odot O$的切线；<br>（2）在图2中，点$D$是$\\odot O$与网格线的交点，先在$AB$上方作$\\overset{\\frown}{BF}=2\\overset{\\frown}{AD}$；再在$AB$下方作弦$DG=BC$．",
     "options": [],
     "answer": "（1）作图见解析；（2）作图见解析",
-    "analysis": "本题考查格点作图、垂径定理、相似三角形及圆心角、弧、弦的关系，利用网格对称性与垂径定理构造直角和等弧是解题关键．<br>（1）连接$AB$确定圆心$O$（$AB$的中点），连接$CO$并延长交$\\odot O$于点$E$得直径$CE$；利用格点$P$、$Q$连线交垂直网格线$l$于点$D$，由$\\triangle DFE∽\\triangle EGC$（SAS）得$\\angle DEC=90^{^{\\circ}}$，即$DE$为切线；<br>（2）先确定圆心$O$，①利用对称性作点$D$关于垂直中线的对称点$D^{'}$，连接$BD^{'}$交水平线$l$于点$K$，连接$AK$交$\\odot O$于点$F$，由中位线得$OD^{'}\\parallel AK$，进而证得$\\overset{\\frown}{BF}=2\\overset{\\frown}{AD}$；②利用对称性作出弦$BD$的垂直平分线$OH$交$CD$于点$T$，作射线$BT$交$\\odot O$于点$G$，证得$DB\\parallel CG$，即可得$DG=BC$．",
-    "detail": "解：（1）如图，连接格点$A$、$B$，取$AB$中点即为圆心$O$；连接$CO$并延长交$\\odot O$于格点$E$，则$CE$即为$\\odot O$的直径．取格点$P$、$Q$，连接$PQ$交过点$C$左侧一格的竖直网格线$l$于点$D$，作直线$DE$，则直线$DE$即为过点$E$的$\\odot O$的切线．<br><img src=\"assets/images/ch30_1_2_l2_g_q3_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>说明：由网格特点知$DF=1.5$，$EF=2$，$EG=3$，$CG=4$，且$\\angle DFE=\\angle EGC=90^{^{\\circ}}$，$\\frac{DF}{EG}=\\frac{EF}{CG}=\\frac{1}{2}$，故$\\triangle DFE∽\\triangle EGC$（SAS），从而$\\angle DEF=\\angle ECG$，得$\\angle DEC=\\angle DEF+\\angle GEC=90^{^{\\circ}}$，故$DE$为$\\odot O$的切线．<br>（2）如图所示，连接$AB$、$CE$确定圆心$O$：<br><img src=\"assets/images/ch30_1_2_l2_g_q3_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①利用网格对称性作点$D$关于$AB$垂直平分线的对称点$D^{'}$（有$\\overset{\\frown}{BD'}=\\overset{\\frown}{AD}$），过点$E$作水平网格线$l$，连接$BD^{'}$并延长交直线$l$于点$K$，连接$AK$交$\\odot O$于点$F$，则点$F$满足$\\overset{\\frown}{BF}=2\\overset{\\frown}{AD}$（因$O$、$D^{'}$分别为$AB$、$BK$的中点，故$OD^{'}\\parallel AK$，$\\angle FAB=\\angle D^{'}OB$，又$\\angle FAB=\\frac{1}{2}\\angle FOB$，从而$\\angle FOB=2\\angle D^{'}OB$，即$\\overset{\\frown}{BF}=2\\overset{\\frown}{BD'}=2\\overset{\\frown}{AD}$）；<br>②作点$D$关于直线$a$（即$AB$）的对称点$D^{''}$，$DD^{''}$交直线$a$于点$M$，记$D^{'}$为点$N$，连接$DB$和$MN$交于点$H$，作射线$OH$（即$DB$的垂直平分线），连接$CD$交$OH$于点$T$，作射线$BT$交$\\odot O$于点$G$，连接$DG$，则弦$DG$即为所求（由垂直平分线得$TD=TB$，故$\\angle BDC=\\angle DBG$，又同弧$\\overset{\\frown}{BC}$所对圆周角$\\angle BGC=\\angle BDC$，故$\\angle BGC=\\angle DBG$，得$DB\\parallel CG$，从而$\\overset{\\frown}{DG}=\\overset{\\frown}{BC}$，即$DG=BC$）．"
+    "analysis": "本题考查格点作图、垂径定理、相似三角形及圆心角、弧、弦的关系，利用网格对称性与垂径定理构造直角和等弧是解题关键．<br>（1）连接$AB$确定圆心$O$（$AB$的中点），连接$CO$并延长交$\\odot O$于点$E$得直径$CE$；利用格点$P$、$Q$连线交垂直网格线$l$于点$D$，由$\\triangle DFE∽\\triangle EGC$（SAS）得$\\angle DEC=90^{\\circ}$，即$DE$为切线；<br>（2）先确定圆心$O$，①利用对称性作点$D$关于垂直中线的对称点$D^{'}$，连接$BD^{'}$交水平线$l$于点$K$，连接$AK$交$\\odot O$于点$F$，由中位线得$OD^{'}\\parallel AK$，进而证得$\\overset{\\frown}{BF}=2\\overset{\\frown}{AD}$；②利用对称性作出弦$BD$的垂直平分线$OH$交$CD$于点$T$，作射线$BT$交$\\odot O$于点$G$，证得$DB\\parallel CG$，即可得$DG=BC$．",
+    "detail": "解：（1）如图，连接格点$A$、$B$，取$AB$中点即为圆心$O$；连接$CO$并延长交$\\odot O$于格点$E$，则$CE$即为$\\odot O$的直径．取格点$P$、$Q$，连接$PQ$交过点$C$左侧一格的竖直网格线$l$于点$D$，作直线$DE$，则直线$DE$即为过点$E$的$\\odot O$的切线．<br><img src=\"assets/images/ch30_1_2_l2_g_q3_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>说明：由网格特点知$DF=1.5$，$EF=2$，$EG=3$，$CG=4$，且$\\angle DFE=\\angle EGC=90^{\\circ}$，$\\frac{DF}{EG}=\\frac{EF}{CG}=\\frac{1}{2}$，故$\\triangle DFE∽\\triangle EGC$（SAS），从而$\\angle DEF=\\angle ECG$，得$\\angle DEC=\\angle DEF+\\angle GEC=90^{\\circ}$，故$DE$为$\\odot O$的切线．<br>（2）如图所示，连接$AB$、$CE$确定圆心$O$：<br><img src=\"assets/images/ch30_1_2_l2_g_q3_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①利用网格对称性作点$D$关于$AB$垂直平分线的对称点$D^{'}$（有$\\overset{\\frown}{BD'}=\\overset{\\frown}{AD}$），过点$E$作水平网格线$l$，连接$BD^{'}$并延长交直线$l$于点$K$，连接$AK$交$\\odot O$于点$F$，则点$F$满足$\\overset{\\frown}{BF}=2\\overset{\\frown}{AD}$（因$O$、$D^{'}$分别为$AB$、$BK$的中点，故$OD^{'}\\parallel AK$，$\\angle FAB=\\angle D^{'}OB$，又$\\angle FAB=\\frac{1}{2}\\angle FOB$，从而$\\angle FOB=2\\angle D^{'}OB$，即$\\overset{\\frown}{BF}=2\\overset{\\frown}{BD'}=2\\overset{\\frown}{AD}$）；<br>②作点$D$关于直线$a$（即$AB$）的对称点$D^{''}$，$DD^{''}$交直线$a$于点$M$，记$D^{'}$为点$N$，连接$DB$和$MN$交于点$H$，作射线$OH$（即$DB$的垂直平分线），连接$CD$交$OH$于点$T$，作射线$BT$交$\\odot O$于点$G$，连接$DG$，则弦$DG$即为所求（由垂直平分线得$TD=TB$，故$\\angle BDC=\\angle DBG$，又同弧$\\overset{\\frown}{BC}$所对圆周角$\\angle BGC=\\angle BDC$，故$\\angle BGC=\\angle DBG$，得$DB\\parallel CG$，从而$\\overset{\\frown}{DG}=\\overset{\\frown}{BC}$，即$DG=BC$）．"
   },
   {
     "id": "ch30_1_2_l2_g_q4",
@@ -73504,11 +73461,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "作已知线段的垂直平分线、半圆（直径）所对的圆周角是直角、证明某直线是圆的切线、过圆外一点作圆的切线（尺规作图）",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "已知：如图，$\\odot O$及$\\odot O$外一点$P$．<br><img src=\"assets/images/ch30_1_2_l2_g_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求作：过点$P$的$\\odot O$的切线$PA$、$PB$（要求使用直尺和圆规补全图形，保留作图痕迹）；<br>（2）完成下面的证明．<br>证明：连接$OA$，$\\because OP$是$\\odot M$的直径，<br>$\\therefore \\angle OAP$ = ______$^{^{\\circ}}$（__________________）（填依据），<br>$\\therefore OA\\perp AP$．<br>又$\\because OA$为$\\odot O$的半径，<br>$\\therefore$直线$PA$是$\\odot O$的切线（______________________________）（填依据）．<br>同理可证，直线$PB$也是$\\odot O$的切线．",
+    "stem": "已知：如图，$\\odot O$及$\\odot O$外一点$P$．<br><img src=\"assets/images/ch30_1_2_l2_g_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求作：过点$P$的$\\odot O$的切线$PA$、$PB$（要求使用直尺和圆规补全图形，保留作图痕迹）；<br>（2）完成下面的证明．<br>证明：连接$OA$，$\\because OP$是$\\odot M$的直径，<br>$\\therefore \\angle OAP$ = ______$^{\\circ}$（__________________）（填依据），<br>$\\therefore OA\\perp AP$．<br>又$\\because OA$为$\\odot O$的半径，<br>$\\therefore$直线$PA$是$\\odot O$的切线（______________________________）（填依据）．<br>同理可证，直线$PB$也是$\\odot O$的切线．",
     "options": [],
     "answer": "（1）作图见解析；（2）$90$；直径所对的圆周角是直角；经过半径的外端并且垂直于这条半径的直线是圆的切线",
     "analysis": "本题考查圆的切线的判定、圆周角定理及尺规作线段的垂直平分线，关键是通过作图构造直径所对的圆周角．<br>（1）连接$OP$，作出$OP$的中点$M$，以点$M$为圆心、$MO$长为半径作$\\odot M$交$\\odot O$于点$A$、$B$，作直线$PA$、$PB$即为所求；<br>（2）依次根据“直径所对的圆周角是直角”和“切线的判定定理”补全证明依据即可．",
-    "detail": "解：（1）连接$OP$，作线段$OP$的垂直平分线交$OP$于点$M$；以点$M$为圆心、$MO$长为半径作$\\odot M$，交$\\odot O$于$A$、$B$两点；作直线$PA$、$PB$，则$PA$、$PB$即为所求作的切线，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_g_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）证明：连接$OA$，$\\because OP$是$\\odot M$的直径，<br>$\\therefore \\angle OAP=90^{^{\\circ}}$（直径所对的圆周角是直角），<br>$\\therefore OA\\perp AP$．<br>又$\\because OA$是$\\odot O$的半径，<br>$\\therefore$直线$PA$是$\\odot O$的切线（经过半径的外端并且垂直于这条半径的直线是圆的切线）．<br>同理可证，直线$PB$也是$\\odot O$的切线．<br>故答案为：$90$；直径所对的圆周角是直角；经过半径的外端并且垂直于这条半径的直线是圆的切线．"
+    "detail": "解：（1）连接$OP$，作线段$OP$的垂直平分线交$OP$于点$M$；以点$M$为圆心、$MO$长为半径作$\\odot M$，交$\\odot O$于$A$、$B$两点；作直线$PA$、$PB$，则$PA$、$PB$即为所求作的切线，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_g_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）证明：连接$OA$，$\\because OP$是$\\odot M$的直径，<br>$\\therefore \\angle OAP=90^{\\circ}$（直径所对的圆周角是直角），<br>$\\therefore OA\\perp AP$．<br>又$\\because OA$是$\\odot O$的半径，<br>$\\therefore$直线$PA$是$\\odot O$的切线（经过半径的外端并且垂直于这条半径的直线是圆的切线）．<br>同理可证，直线$PB$也是$\\odot O$的切线．<br>故答案为：$90$；直径所对的圆周角是直角；经过半径的外端并且垂直于这条半径的直线是圆的切线．"
   },
   {
     "id": "ch30_1_2_l2_g_q5",
@@ -73538,16 +73495,16 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "等边对等角、圆周角定理、应用切线长定理求解、切线的性质定理",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，$PA$、$PB$是$\\odot O$的切线，$A$、$B$是切点，点$C$在$\\odot O$上，且$\\angle ACB=58^{^{\\circ}}$，则$\\angle APB$ =（　　）<br><img src=\"assets/images/ch30_1_2_l2_g_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$PA$、$PB$是$\\odot O$的切线，$A$、$B$是切点，点$C$在$\\odot O$上，且$\\angle ACB=58^{\\circ}$，则$\\angle APB$ =（　　）<br><img src=\"assets/images/ch30_1_2_l2_g_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $54^{^{\\circ}}$",
-      "B. $58^{^{\\circ}}$",
-      "C. $64^{^{\\circ}}$",
-      "D. $68^{^{\\circ}}$"
+      "A. $54^{\\circ}$",
+      "B. $58^{\\circ}$",
+      "C. $64^{\\circ}$",
+      "D. $68^{\\circ}$"
     ],
     "answer": "C",
-    "analysis": "连接$AO$并延长交$\\odot O$于点$E$，连接$BE$，根据圆周角定理得出$\\angle ABE=90^{^{\\circ}}$，$\\angle AEB=\\angle ACB=58^{^{\\circ}}$，进而求出$\\angle EAB=32^{^{\\circ}}$；再根据切线的性质及切线长定理得$AE\\perp PA$，$PA=PB$，求出$\\angle PAB=58^{^{\\circ}}$，由等腰三角形性质即可求出$\\angle APB$．",
-    "detail": "解：如图，连接$AO$并延长交$\\odot O$于点$E$，连接$BE$，则$AE$为$\\odot O$的直径，<br><img src=\"assets/images/ch30_1_2_l2_g_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because AE$为$\\odot O$的直径，$\\therefore \\angle ABE=90^{^{\\circ}}$．<br>$\\because \\angle ACB$和$\\angle AEB$都是$\\overset{\\frown}{AB}$所对的圆周角，$\\angle ACB=58^{^{\\circ}}$，<br>$\\therefore \\angle AEB=\\angle ACB=58^{^{\\circ}}$，<br>$\\therefore \\angle EAB=90^{^{\\circ}}-\\angle AEB=32^{^{\\circ}}$．<br>$\\because PA$、$PB$是$\\odot O$的切线，$A$、$B$是切点，<br>$\\therefore AE\\perp PA$，$PA=PB$，<br>$\\therefore \\angle PAB=90^{^{\\circ}}-\\angle EAB=58^{^{\\circ}}$，$\\angle PAB=\\angle PBA$，<br>$\\therefore \\angle APB=180^{^{\\circ}}-2\\angle PAB=64^{^{\\circ}}$．<br>故选：C．"
+    "analysis": "连接$AO$并延长交$\\odot O$于点$E$，连接$BE$，根据圆周角定理得出$\\angle ABE=90^{\\circ}$，$\\angle AEB=\\angle ACB=58^{\\circ}$，进而求出$\\angle EAB=32^{\\circ}$；再根据切线的性质及切线长定理得$AE\\perp PA$，$PA=PB$，求出$\\angle PAB=58^{\\circ}$，由等腰三角形性质即可求出$\\angle APB$．",
+    "detail": "解：如图，连接$AO$并延长交$\\odot O$于点$E$，连接$BE$，则$AE$为$\\odot O$的直径，<br><img src=\"assets/images/ch30_1_2_l2_g_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because AE$为$\\odot O$的直径，$\\therefore \\angle ABE=90^{\\circ}$．<br>$\\because \\angle ACB$和$\\angle AEB$都是$\\overset{\\frown}{AB}$所对的圆周角，$\\angle ACB=58^{\\circ}$，<br>$\\therefore \\angle AEB=\\angle ACB=58^{\\circ}$，<br>$\\therefore \\angle EAB=90^{\\circ}-\\angle AEB=32^{\\circ}$．<br>$\\because PA$、$PB$是$\\odot O$的切线，$A$、$B$是切点，<br>$\\therefore AE\\perp PA$，$PA=PB$，<br>$\\therefore \\angle PAB=90^{\\circ}-\\angle EAB=58^{\\circ}$，$\\angle PAB=\\angle PBA$，<br>$\\therefore \\angle APB=180^{\\circ}-2\\angle PAB=64^{\\circ}$．<br>故选：C．"
   },
   {
     "id": "ch30_1_2_l2_g_q7",
@@ -73582,16 +73539,16 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "已知圆内接四边形求角度、圆周角定理、应用切线长定理求解、切线的性质定理",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，$PA$、$PB$是$\\odot O$的切线，切点分别为$A$、$B$，点$C$在$\\odot O$上，如果$\\angle ACB=113^{^{\\circ}}$，那么$\\angle AOP$的大小为（　　）<br><img src=\"assets/images/ch30_1_2_l2_g_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$PA$、$PB$是$\\odot O$的切线，切点分别为$A$、$B$，点$C$在$\\odot O$上，如果$\\angle ACB=113^{\\circ}$，那么$\\angle AOP$的大小为（　　）<br><img src=\"assets/images/ch30_1_2_l2_g_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $65^{^{\\circ}}$",
-      "B. $66^{^{\\circ}}$",
-      "C. $67^{^{\\circ}}$",
-      "D. $68^{^{\\circ}}$"
+      "A. $65^{\\circ}$",
+      "B. $66^{\\circ}$",
+      "C. $67^{\\circ}$",
+      "D. $68^{\\circ}$"
     ],
     "answer": "C",
-    "analysis": "在优弧$\\overset{\\frown}{AB}$上取一点$D$，连接$AD$、$BD$，利用圆内接四边形对角互补由$\\angle ACB=113^{^{\\circ}}$求出$\\angle D=67^{^{\\circ}}$，再由圆周角定理求得$\\angle AOB=134^{^{\\circ}}$；接着根据切线的性质与切线长定理得出$OP$平分$\\angle AOB$，即可求出$\\angle AOP$的大小．",
-    "detail": "解：如图，在优弧$\\overset{\\frown}{AB}$上取一点$D$，连接$AD$、$BD$，<br><img src=\"assets/images/ch30_1_2_l2_g_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$四边形$ACBD$内接于$\\odot O$，$\\angle ACB=113^{^{\\circ}}$，<br>$\\therefore \\angle D=180^{^{\\circ}}-113^{^{\\circ}}=67^{^{\\circ}}$，<br>$\\therefore \\angle AOB=2\\angle D=134^{^{\\circ}}$．<br>$\\because PA$、$PB$是$\\odot O$的切线，切点分别为$A$、$B$，<br>$\\therefore \\angle APO=\\angle BPO$，$\\angle OAP=\\angle OBP=90^{^{\\circ}}$，<br>$\\therefore \\angle APO+\\angle AOP=90^{^{\\circ}}$，$\\angle BPO+\\angle BOP=90^{^{\\circ}}$，<br>$\\therefore \\angle AOP=\\angle BOP$，即$OP$平分$\\angle AOB$，<br>$\\therefore \\angle AOP=\\frac{1}{2}\\angle AOB=67^{^{\\circ}}$．<br>故选：C．"
+    "analysis": "在优弧$\\overset{\\frown}{AB}$上取一点$D$，连接$AD$、$BD$，利用圆内接四边形对角互补由$\\angle ACB=113^{\\circ}$求出$\\angle D=67^{\\circ}$，再由圆周角定理求得$\\angle AOB=134^{\\circ}$；接着根据切线的性质与切线长定理得出$OP$平分$\\angle AOB$，即可求出$\\angle AOP$的大小．",
+    "detail": "解：如图，在优弧$\\overset{\\frown}{AB}$上取一点$D$，连接$AD$、$BD$，<br><img src=\"assets/images/ch30_1_2_l2_g_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$四边形$ACBD$内接于$\\odot O$，$\\angle ACB=113^{\\circ}$，<br>$\\therefore \\angle D=180^{\\circ}-113^{\\circ}=67^{\\circ}$，<br>$\\therefore \\angle AOB=2\\angle D=134^{\\circ}$．<br>$\\because PA$、$PB$是$\\odot O$的切线，切点分别为$A$、$B$，<br>$\\therefore \\angle APO=\\angle BPO$，$\\angle OAP=\\angle OBP=90^{\\circ}$，<br>$\\therefore \\angle APO+\\angle AOP=90^{\\circ}$，$\\angle BPO+\\angle BOP=90^{\\circ}$，<br>$\\therefore \\angle AOP=\\angle BOP$，即$OP$平分$\\angle AOB$，<br>$\\therefore \\angle AOP=\\frac{1}{2}\\angle AOB=67^{\\circ}$．<br>故选：C．"
   },
   {
     "id": "ch30_1_2_l2_g_q9",
@@ -73604,16 +73561,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "圆周角定理、应用切线长定理求解、切线的性质定理",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，$AB$是$\\odot O$的直径，点$C$是$\\odot O$外一点，过点$C$的两条直线分别与$\\odot O$相切于点$B$、$D$，点$E$是圆周上任意一点，连接$AE$、$DE$，若$\\angle C=70^{^{\\circ}}$，则$\\angle AED$ =（　　）<br><img src=\"assets/images/ch30_1_2_l2_g_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$AB$是$\\odot O$的直径，点$C$是$\\odot O$外一点，过点$C$的两条直线分别与$\\odot O$相切于点$B$、$D$，点$E$是圆周上任意一点，连接$AE$、$DE$，若$\\angle C=70^{\\circ}$，则$\\angle AED$ =（　　）<br><img src=\"assets/images/ch30_1_2_l2_g_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $50^{^{\\circ}}$",
-      "B. $40^{^{\\circ}}$",
-      "C. $25^{^{\\circ}}$",
-      "D. $35^{^{\\circ}}$"
+      "A. $50^{\\circ}$",
+      "B. $40^{\\circ}$",
+      "C. $25^{\\circ}$",
+      "D. $35^{\\circ}$"
     ],
     "answer": "D",
-    "analysis": "本题考查切线长定理、切线的性质及圆周角定理．连接$BD$，根据切线长定理与等腰三角形性质求出$\\angle CBD$的度数，再由切线性质得$\\angle ABC=90^{^{\\circ}}$进而求出$\\angle ABD$，最后由同弧所对的圆周角相等即可求解．",
-    "detail": "解：如图，连接$BD$，<br><img src=\"assets/images/ch30_1_2_l2_g_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because CB$、$CD$分别切$\\odot O$于点$B$、$D$，<br>$\\therefore CB=CD$，$\\angle CBD=\\angle CDB$．<br>$\\because \\angle C=70^{^{\\circ}}$，$\\therefore \\angle CBD=\\frac{1}{2}\\times (180^{^{\\circ}}-70^{^{\\circ}})=55^{^{\\circ}}$．<br>$\\because AB$是$\\odot O$的直径，$CB$是$\\odot O$的切线，<br>$\\therefore AB\\perp BC$，即$\\angle ABC=90^{^{\\circ}}$，<br>$\\therefore \\angle ABD=\\angle ABC-\\angle CBD=90^{^{\\circ}}-55^{^{\\circ}}=35^{^{\\circ}}$，<br>$\\therefore \\angle AED=\\angle ABD=35^{^{\\circ}}$．<br>故选：D．"
+    "analysis": "本题考查切线长定理、切线的性质及圆周角定理．连接$BD$，根据切线长定理与等腰三角形性质求出$\\angle CBD$的度数，再由切线性质得$\\angle ABC=90^{\\circ}$进而求出$\\angle ABD$，最后由同弧所对的圆周角相等即可求解．",
+    "detail": "解：如图，连接$BD$，<br><img src=\"assets/images/ch30_1_2_l2_g_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because CB$、$CD$分别切$\\odot O$于点$B$、$D$，<br>$\\therefore CB=CD$，$\\angle CBD=\\angle CDB$．<br>$\\because \\angle C=70^{\\circ}$，$\\therefore \\angle CBD=\\frac{1}{2}\\times (180^{\\circ}-70^{\\circ})=55^{\\circ}$．<br>$\\because AB$是$\\odot O$的直径，$CB$是$\\odot O$的切线，<br>$\\therefore AB\\perp BC$，即$\\angle ABC=90^{\\circ}$，<br>$\\therefore \\angle ABD=\\angle ABC-\\angle CBD=90^{\\circ}-55^{\\circ}=35^{\\circ}$，<br>$\\therefore \\angle AED=\\angle ABD=35^{\\circ}$．<br>故选：D．"
   },
   {
     "id": "ch30_1_2_l2_g_q10",
@@ -73643,11 +73600,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "切线的性质定理、等边对等角、应用切线长定理求解",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "如图，$PA$、$PB$是$\\odot O$的切线，$A$、$B$为切点，$AC$是$\\odot O$的直径，若$\\angle P=26^{^{\\circ}}$，则$\\angle BAC$的度数为______．<br><img src=\"assets/images/ch30_1_2_l2_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$PA$、$PB$是$\\odot O$的切线，$A$、$B$为切点，$AC$是$\\odot O$的直径，若$\\angle P=26^{\\circ}$，则$\\angle BAC$的度数为______．<br><img src=\"assets/images/ch30_1_2_l2_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$13^{^{\\circ}}$",
-    "analysis": "本题考查切线的性质与切线长定理．由切线长定理得$PA=PB$，利用等边对等角求出$\\angle PAB$的度数，再由切线的性质得$\\angle CAP=90^{^{\\circ}}$，利用角的和差关系即可求出$\\angle BAC$的度数．",
-    "detail": "解：$\\because PA$、$PB$是$\\odot O$的切线，$AC$是$\\odot O$的直径，<br>$\\therefore CA\\perp PA$，$PA=PB$，<br>$\\therefore \\angle CAP=90^{^{\\circ}}$，$\\angle PAB=\\angle PBA=\\frac{1}{2}(180^{^{\\circ}}-\\angle P)=\\frac{1}{2}(180^{^{\\circ}}-26^{^{\\circ}})=77^{^{\\circ}}$，<br>$\\therefore \\angle BAC=\\angle CAP-\\angle PAB=90^{^{\\circ}}-77^{^{\\circ}}=13^{^{\\circ}}$．<br>故答案为：$13^{^{\\circ}}$．"
+    "answer": "$13^{\\circ}$",
+    "analysis": "本题考查切线的性质与切线长定理．由切线长定理得$PA=PB$，利用等边对等角求出$\\angle PAB$的度数，再由切线的性质得$\\angle CAP=90^{\\circ}$，利用角的和差关系即可求出$\\angle BAC$的度数．",
+    "detail": "解：$\\because PA$、$PB$是$\\odot O$的切线，$AC$是$\\odot O$的直径，<br>$\\therefore CA\\perp PA$，$PA=PB$，<br>$\\therefore \\angle CAP=90^{\\circ}$，$\\angle PAB=\\angle PBA=\\frac{1}{2}(180^{\\circ}-\\angle P)=\\frac{1}{2}(180^{\\circ}-26^{\\circ})=77^{\\circ}$，<br>$\\therefore \\angle BAC=\\angle CAP-\\angle PAB=90^{\\circ}-77^{\\circ}=13^{\\circ}$．<br>故答案为：$13^{\\circ}$．"
   },
   {
     "id": "ch30_1_2_l2_g_q12",
@@ -73660,11 +73617,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "全等三角形的判定与性质（SSS）、求弧长、圆周角定理、应用切线长定理求解",
     "chapter": "30.1.2 圆的切线（第2课时）",
-    "stem": "已知，如图，$AB$是$\\odot O$的直径，直线$DC$、$DA$分别切$\\odot O$于点$C$、点$A$，连接$BC$、$OD$．<br><img src=\"assets/images/ch30_1_2_l2_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$BC\\parallel OD$；<br>（2）若$\\angle ODC=35^{^{\\circ}}$，$AB=12$，求$\\overset{\\frown}{BC}$的长．",
+    "stem": "已知，如图，$AB$是$\\odot O$的直径，直线$DC$、$DA$分别切$\\odot O$于点$C$、点$A$，连接$BC$、$OD$．<br><img src=\"assets/images/ch30_1_2_l2_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$BC\\parallel OD$；<br>（2）若$\\angle ODC=35^{\\circ}$，$AB=12$，求$\\overset{\\frown}{BC}$的长．",
     "options": [],
     "answer": "（1）见解析；（2）$\\frac{7}{3}\\pi$",
-    "analysis": "本题考查切线长定理、全等三角形的判定与性质、圆周角定理及弧长公式．<br>（1）连接$OC$，由切线长定理得$CD=AD$，证$\\triangle ADO\\cong \\triangle CDO$（SSS），得$\\angle AOD=\\frac{1}{2}\\angle AOC$；再由圆周角定理得$\\angle B=\\frac{1}{2}\\angle AOC$，从而$\\angle B=\\angle AOD$，即可证明$BC\\parallel OD$；<br>（2）由全等三角形性质得$\\angle ADC=2\\angle ODC=70^{^{\\circ}}$，结合切线性质求出$\\angle AOC=110^{^{\\circ}}$，进而得$\\angle BOC=70^{^{\\circ}}$，代入弧长公式计算即可．",
-    "detail": "解：（1）证明：如图，连接$OC$，<br><img src=\"assets/images/ch30_1_2_l2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$直线$DC$、$DA$分别切$\\odot O$于点$C$、点$A$，<br>$\\therefore CD=AD$．<br>在$\\triangle ADO$与$\\triangle CDO$中，$\\begin{cases}CD=AD \\\\ OC=OA \\\\ OD=OD\\end{cases}$，<br>$\\therefore \\triangle ADO\\cong \\triangle CDO$（SSS），<br>$\\therefore \\angle AOD=\\angle COD=\\frac{1}{2}\\angle AOC$．<br>又$\\because \\angle B=\\frac{1}{2}\\angle AOC$，$\\therefore \\angle B=\\angle AOD$，$\\therefore BC\\parallel OD$．<br>（2）$\\because \\triangle ADO\\cong \\triangle CDO$，$\\angle ODC=35^{^{\\circ}}$，<br>$\\therefore \\angle ADC=2\\angle ODC=70^{^{\\circ}}$．<br>由切线的性质知$\\angle OAD=\\angle OCD=90^{^{\\circ}}$，在四边形$AOCD$中，$\\angle AOC=180^{^{\\circ}}-\\angle ADC=110^{^{\\circ}}$，<br>$\\therefore \\angle BOC=180^{^{\\circ}}-\\angle AOC=70^{^{\\circ}}$．<br>$\\because AB=12$，$\\therefore OB=6$，<br>$\\therefore \\overset{\\frown}{BC}$的长为$\\frac{70\\cdot \\pi \\times 6}{180}=\\frac{7}{3}\\pi$．"
+    "analysis": "本题考查切线长定理、全等三角形的判定与性质、圆周角定理及弧长公式．<br>（1）连接$OC$，由切线长定理得$CD=AD$，证$\\triangle ADO\\cong \\triangle CDO$（SSS），得$\\angle AOD=\\frac{1}{2}\\angle AOC$；再由圆周角定理得$\\angle B=\\frac{1}{2}\\angle AOC$，从而$\\angle B=\\angle AOD$，即可证明$BC\\parallel OD$；<br>（2）由全等三角形性质得$\\angle ADC=2\\angle ODC=70^{\\circ}$，结合切线性质求出$\\angle AOC=110^{\\circ}$，进而得$\\angle BOC=70^{\\circ}$，代入弧长公式计算即可．",
+    "detail": "解：（1）证明：如图，连接$OC$，<br><img src=\"assets/images/ch30_1_2_l2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$直线$DC$、$DA$分别切$\\odot O$于点$C$、点$A$，<br>$\\therefore CD=AD$．<br>在$\\triangle ADO$与$\\triangle CDO$中，$\\begin{cases}CD=AD \\\\ OC=OA \\\\ OD=OD\\end{cases}$，<br>$\\therefore \\triangle ADO\\cong \\triangle CDO$（SSS），<br>$\\therefore \\angle AOD=\\angle COD=\\frac{1}{2}\\angle AOC$．<br>又$\\because \\angle B=\\frac{1}{2}\\angle AOC$，$\\therefore \\angle B=\\angle AOD$，$\\therefore BC\\parallel OD$．<br>（2）$\\because \\triangle ADO\\cong \\triangle CDO$，$\\angle ODC=35^{\\circ}$，<br>$\\therefore \\angle ADC=2\\angle ODC=70^{\\circ}$．<br>由切线的性质知$\\angle OAD=\\angle OCD=90^{\\circ}$，在四边形$AOCD$中，$\\angle AOC=180^{\\circ}-\\angle ADC=110^{\\circ}$，<br>$\\therefore \\angle BOC=180^{\\circ}-\\angle AOC=70^{\\circ}$．<br>$\\because AB=12$，$\\therefore OB=6$，<br>$\\therefore \\overset{\\frown}{BC}$的长为$\\frac{70\\cdot \\pi \\times 6}{180}=\\frac{7}{3}\\pi$．"
   },
   {
     "id": "ch30_1_2_l2_g_q13",
@@ -73680,8 +73637,8 @@ window.QUESTION_BANK = [
     "stem": "足球是跨越国界与文化的通用语言，用激情与拼搏连接人心，成为全世界情感交流的桥梁．图①是某次足球比赛的奖杯，图②是从奖杯中抽象出的几何模型，$PA$、$PB$是圆的切线，$A$、$B$为切点．<br><img src=\"assets/images/ch30_1_2_l2_g_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请用无刻度的直尺和圆规作出这个圆的圆心$O$（不写作法，保留作图痕迹）；<br>（2）在（1）的条件下，延长$BO$交射线$PA$于点$C$，若$PB=6$，$PC=10$，请补全图形，并求$OC$的长．",
     "options": [],
     "answer": "（1）作图见解析；（2）补全图形见解析，$OC=5$",
-    "analysis": "本题考查尺规确定圆心、切线的性质、切线长定理及勾股定理．<br>（1）在圆上任取一点$D$，分别作弦$AB$、$BD$的垂直平分线，交点即为圆心$O$；<br>（2）按题意补全图形并连接$AO$，由切线性质与切线长定理得$\\angle CBP=\\angle OAC=90^{^{\\circ}}$，$PA=PB=6$，求出$AC=4$及$BC=8$；设$OC=x$，在$Rt\\triangle AOC$中由勾股定理列方程求解即可．",
-    "detail": "解：（1）在圆上任取一点$D$，分别作弦$AB$、$BD$的垂直平分线，两垂直平分线相交于点$O$，则点$O$即为所求圆心，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_g_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）补全图形并连接$AO$，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_g_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because PA$、$PB$是$\\odot O$的切线，$A$、$B$为切点，<br>$\\therefore \\angle CBP=90^{^{\\circ}}$，$\\angle OAC=90^{^{\\circ}}$，$PA=PB=6$，<br>$\\therefore AC=PC-PA=10-6=4$．<br>在$Rt\\triangle BCP$中，由勾股定理得$BC=\\sqrt{PC^{2}-PB^{2}}=\\sqrt{10^{2}-6^{2}}=8$．<br>设$OC=x$，则$BO=OA=8-x$．<br>在$Rt\\triangle AOC$中，由勾股定理得$OA^{2}+AC^{2}=OC^{2}$，<br>即$(8-x)^{2}+4^{2}=x^{2}$，解得$x=5$，<br>$\\therefore OC=5$．"
+    "analysis": "本题考查尺规确定圆心、切线的性质、切线长定理及勾股定理．<br>（1）在圆上任取一点$D$，分别作弦$AB$、$BD$的垂直平分线，交点即为圆心$O$；<br>（2）按题意补全图形并连接$AO$，由切线性质与切线长定理得$\\angle CBP=\\angle OAC=90^{\\circ}$，$PA=PB=6$，求出$AC=4$及$BC=8$；设$OC=x$，在$Rt\\triangle AOC$中由勾股定理列方程求解即可．",
+    "detail": "解：（1）在圆上任取一点$D$，分别作弦$AB$、$BD$的垂直平分线，两垂直平分线相交于点$O$，则点$O$即为所求圆心，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_g_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）补全图形并连接$AO$，如图所示．<br><img src=\"assets/images/ch30_1_2_l2_g_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because PA$、$PB$是$\\odot O$的切线，$A$、$B$为切点，<br>$\\therefore \\angle CBP=90^{\\circ}$，$\\angle OAC=90^{\\circ}$，$PA=PB=6$，<br>$\\therefore AC=PC-PA=10-6=4$．<br>在$Rt\\triangle BCP$中，由勾股定理得$BC=\\sqrt{PC^{2}-PB^{2}}=\\sqrt{10^{2}-6^{2}}=8$．<br>设$OC=x$，则$BO=OA=8-x$．<br>在$Rt\\triangle AOC$中，由勾股定理得$OA^{2}+AC^{2}=OC^{2}$，<br>即$(8-x)^{2}+4^{2}=x^{2}$，解得$x=5$，<br>$\\therefore OC=5$．"
   },
   {
     "id": "ch30_1_2_l2_g_q14",
@@ -73698,7 +73655,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）见解析；（2）$AB=4\\sqrt{2}$",
     "analysis": "本题考查切线的判定与性质、切线长定理、矩形的性质、等腰三角形的判定及勾股定理．<br>（1）先证$AB$、$CD$为$\\odot O$的切线，由切线长定理得$AB=AE$，推得$\\angle ABE=\\angle AEB$；再由$AB\\parallel CD$与对顶角相等证得$\\angle EDF=\\angle DEF$，得$FE=FD$；最后由切线长定理得$FE=FC$，即可证得结论；<br>（2）设$FD=FC=FE=x$，则$AE=AB=CD=2x$，$AF=3x$，在$Rt\\triangle ADF$中由勾股定理列方程求出$x$，即可求得$AB$的长．",
-    "detail": "解：（1）证明：$\\because$四边形$ABCD$是矩形，$\\therefore \\angle ABC=\\angle BCD=90^{^{\\circ}}$．<br>$\\because BC$为半圆$O$的直径，$\\therefore AB$、$CD$为$\\odot O$的切线．<br>又$\\because AE$为$\\odot O$的切线，$\\therefore AB=AE$，$\\therefore \\angle ABE=\\angle AEB$．<br>在矩形$ABCD$中，$AB\\parallel CD$，$\\therefore \\angle ABE=\\angle EDF$．<br>又$\\because \\angle AEB=\\angle DEF$，$\\therefore \\angle EDF=\\angle DEF$，$\\therefore FE=FD$．<br>$\\because FE$、$FC$为$\\odot O$的切线，$\\therefore FE=FC$，<br>$\\therefore FD=FC$，即点$F$为$CD$的中点．<br>（2）由（1）知$AB=AE$，$FD=FC=FE$．<br>设$FD=FC=FE=x$（$x \\gt 0$），则$AE=AB=CD=2x$，$AF=AE+EF=3x$．<br>在矩形$ABCD$中，$\\angle ADC=90^{^{\\circ}}$，在$Rt\\triangle ADF$中，由勾股定理得$AD^{2}+DF^{2}=AF^{2}$，<br>即$8^{2}+x^{2}=(3x)^{2}$，解得$x=2\\sqrt{2}$（负值已舍去），<br>$\\therefore AB=2x=4\\sqrt{2}$．"
+    "detail": "解：（1）证明：$\\because$四边形$ABCD$是矩形，$\\therefore \\angle ABC=\\angle BCD=90^{\\circ}$．<br>$\\because BC$为半圆$O$的直径，$\\therefore AB$、$CD$为$\\odot O$的切线．<br>又$\\because AE$为$\\odot O$的切线，$\\therefore AB=AE$，$\\therefore \\angle ABE=\\angle AEB$．<br>在矩形$ABCD$中，$AB\\parallel CD$，$\\therefore \\angle ABE=\\angle EDF$．<br>又$\\because \\angle AEB=\\angle DEF$，$\\therefore \\angle EDF=\\angle DEF$，$\\therefore FE=FD$．<br>$\\because FE$、$FC$为$\\odot O$的切线，$\\therefore FE=FC$，<br>$\\therefore FD=FC$，即点$F$为$CD$的中点．<br>（2）由（1）知$AB=AE$，$FD=FC=FE$．<br>设$FD=FC=FE=x$（$x \\gt 0$），则$AE=AB=CD=2x$，$AF=AE+EF=3x$．<br>在矩形$ABCD$中，$\\angle ADC=90^{\\circ}$，在$Rt\\triangle ADF$中，由勾股定理得$AD^{2}+DF^{2}=AF^{2}$，<br>即$8^{2}+x^{2}=(3x)^{2}$，解得$x=2\\sqrt{2}$（负值已舍去），<br>$\\therefore AB=2x=4\\sqrt{2}$．"
   },
   {
     "id": "ch30_1_2_l2_g_q15",
@@ -73709,13 +73666,13 @@ window.QUESTION_BANK = [
     "type": "calc",
     "typeName": "解答题",
     "difficulty": "中等",
-    "knowledge": "含$30^{^{\\circ}}$角的直角三角形、应用切线长定理求证与求解、用勾股定理解三角形、切线的判定与性质定理",
+    "knowledge": "含$30^{\\circ}$角的直角三角形、应用切线长定理求证与求解、用勾股定理解三角形、切线的判定与性质定理",
     "chapter": "30.1.2 圆的切线（第2课时）",
     "stem": "日晷仪也称日晷，是观测日影计时的仪器．如图，日晷的平面是以点$O$为圆心的圆，线段$BC$是日晷的底座，点$D$为日晷与底座的接触点（即$BC$与$\\odot O$相切于点$D$）．点$A$在$\\odot O$上，$OA$为某一时刻晷针的影长，$AO$的延长线与$\\odot O$交于点$E$，与$BC$交于点$B$，连接$AC$、$OC$、$CE$，$BD=CD=3$，$OA\\perp AC$．<br><img src=\"assets/images/ch30_1_2_l2_g_q15_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$\\angle B=\\angle ACO$；<br>（2）求$CE$的长．",
     "options": [],
     "answer": "（1）见解析；（2）$CE=\\sqrt{21}$",
-    "analysis": "本题考查切线的判定与性质、切线长定理、含$30^{^{\\circ}}$角的直角三角形及勾股定理．<br>（1）连接$OD$，由切线性质得$OD\\perp BC$，结合$BD=CD$证得$OB=OC$，得$\\angle OCB=\\angle B$；再由$OA\\perp AC$知$AC$也是$\\odot O$的切线，由切线长定理得$\\angle ACO=\\angle OCB$，即可得证；<br>（2）由（1）得$\\angle B=\\angle OCB=\\angle ACO=30^{^{\\circ}}$，由切线长定理得$CA=CD=3$，在$Rt\\triangle AOC$中求出$OA$与$AE$，再在$Rt\\triangle ACE$中由勾股定理求得$CE$的长．",
-    "detail": "解：（1）证明：如图，连接$OD$．<br><img src=\"assets/images/ch30_1_2_l2_g_q15_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BC$与$\\odot O$相切于点$D$，$\\therefore OD\\perp BC$．<br>又$\\because BD=CD$，$\\therefore OD$垂直平分$BC$，$\\therefore OB=OC$，$\\therefore \\angle OCB=\\angle B$．<br>又$\\because OA\\perp AC$且$OA$为$\\odot O$的半径，$\\therefore AC$与$\\odot O$相切于点$A$．<br>由切线长定理得$\\angle ACO=\\angle OCB$，$\\therefore \\angle B=\\angle ACO$．<br>（2）由（1）知$\\angle B=\\angle OCB=\\angle ACO$．<br>$\\because OA\\perp AC$，即$\\angle BAC=90^{^{\\circ}}$，在$Rt\\triangle ABC$中，$\\angle B+\\angle ACB=90^{^{\\circ}}$，<br>$\\therefore 3\\angle B=90^{^{\\circ}}$，$\\therefore \\angle B=30^{^{\\circ}}$，$\\therefore \\angle ACO=\\angle B=30^{^{\\circ}}$．<br>$\\because CA$、$CD$均与$\\odot O$相切，$\\therefore CA=CD=3$．<br>在$Rt\\triangle AOC$中，$\\angle OAC=90^{^{\\circ}}$，$\\angle ACO=30^{^{\\circ}}$，$\\therefore OC=2AO$，<br>$\\therefore AC=\\sqrt{OC^{2}-AO^{2}}=\\sqrt{3}AO$，$\\therefore OA=\\frac{\\sqrt{3}}{3}AC=\\sqrt{3}$，<br>$\\therefore AE=2OA=2\\sqrt{3}$．<br>在$Rt\\triangle ACE$中，$CE=\\sqrt{AE^{2}+AC^{2}}=\\sqrt{(2\\sqrt{3})^{2}+3^{2}}=\\sqrt{21}$．"
+    "analysis": "本题考查切线的判定与性质、切线长定理、含$30^{\\circ}$角的直角三角形及勾股定理．<br>（1）连接$OD$，由切线性质得$OD\\perp BC$，结合$BD=CD$证得$OB=OC$，得$\\angle OCB=\\angle B$；再由$OA\\perp AC$知$AC$也是$\\odot O$的切线，由切线长定理得$\\angle ACO=\\angle OCB$，即可得证；<br>（2）由（1）得$\\angle B=\\angle OCB=\\angle ACO=30^{\\circ}$，由切线长定理得$CA=CD=3$，在$Rt\\triangle AOC$中求出$OA$与$AE$，再在$Rt\\triangle ACE$中由勾股定理求得$CE$的长．",
+    "detail": "解：（1）证明：如图，连接$OD$．<br><img src=\"assets/images/ch30_1_2_l2_g_q15_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BC$与$\\odot O$相切于点$D$，$\\therefore OD\\perp BC$．<br>又$\\because BD=CD$，$\\therefore OD$垂直平分$BC$，$\\therefore OB=OC$，$\\therefore \\angle OCB=\\angle B$．<br>又$\\because OA\\perp AC$且$OA$为$\\odot O$的半径，$\\therefore AC$与$\\odot O$相切于点$A$．<br>由切线长定理得$\\angle ACO=\\angle OCB$，$\\therefore \\angle B=\\angle ACO$．<br>（2）由（1）知$\\angle B=\\angle OCB=\\angle ACO$．<br>$\\because OA\\perp AC$，即$\\angle BAC=90^{\\circ}$，在$Rt\\triangle ABC$中，$\\angle B+\\angle ACB=90^{\\circ}$，<br>$\\therefore 3\\angle B=90^{\\circ}$，$\\therefore \\angle B=30^{\\circ}$，$\\therefore \\angle ACO=\\angle B=30^{\\circ}$．<br>$\\because CA$、$CD$均与$\\odot O$相切，$\\therefore CA=CD=3$．<br>在$Rt\\triangle AOC$中，$\\angle OAC=90^{\\circ}$，$\\angle ACO=30^{\\circ}$，$\\therefore OC=2AO$，<br>$\\therefore AC=\\sqrt{OC^{2}-AO^{2}}=\\sqrt{3}AO$，$\\therefore OA=\\frac{\\sqrt{3}}{3}AC=\\sqrt{3}$，<br>$\\therefore AE=2OA=2\\sqrt{3}$．<br>在$Rt\\triangle ACE$中，$CE=\\sqrt{AE^{2}+AC^{2}}=\\sqrt{(2\\sqrt{3})^{2}+3^{2}}=\\sqrt{21}$．"
   },
   {
     "id": "ch30_1_2_l2_t_q1",
@@ -73820,7 +73777,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线（第2课时）",
     "stem": "不倒翁是一种受人喜爱的儿童玩具，小华在手工课上用一球形物体制作了一个戴帽子的不倒翁（如图①），图②是从正面看到的该不倒翁的形状示意图（设圆心为 $O$）．已知帽子的边缘 $PA$、$PB$ 分别与 $\\odot O$ 相切于点 $A$、$B$，若该圆半径是 $1$，$\\angle P=60^{\\circ}$，则图中阴影部分的面积是（　　）<br><img src=\"assets/images/ch30_1_2_l2_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\sqrt{3}-\\frac{\\pi }{3}$ B. $4\\sqrt{3}-\\frac{4\\pi }{3}$ C. $\\sqrt{3}$ D. $2\\sqrt{3}-\\frac{\\pi }{3}$"
+      "A. $\\sqrt{3}-\\frac{\\pi }{3}$",
+      "B. $4\\sqrt{3}-\\frac{4\\pi }{3}$",
+      "C. $\\sqrt{3}$",
+      "D. $2\\sqrt{3}-\\frac{\\pi }{3}$"
     ],
     "answer": "A",
     "analysis": "连接 $OP$，由切线性质与切线长定理得 $\\triangle APO\\cong \\triangle BPO$，求出 $OP=2$、$\\angle AOB=120^{\\circ}$ 及 $PA=\\sqrt{3}$，再利用 $S_{阴影}=2S_{\\triangle APO}-S_{扇形ABO}$ 计算即可．",
@@ -73839,7 +73799,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线（第2课时）",
     "stem": "如图，$PA$、$PB$ 与半径为 $2$ 的 $\\odot O$ 相切于 $A$、$B$ 两点，$AC$ 是 $\\odot O$ 的直径，$\\angle BOC=60^{\\circ}$，则 $AP$ 的长是（　　）<br><img src=\"assets/images/ch30_1_2_l2_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\sqrt{2}$ B. $\\sqrt{3}$ C. $2\\sqrt{2}$ D. $2\\sqrt{3}$"
+      "A. $\\sqrt{2}$",
+      "B. $\\sqrt{3}$",
+      "C. $2\\sqrt{2}$",
+      "D. $2\\sqrt{3}$"
     ],
     "answer": "D",
     "analysis": "连接 $OP$，由圆周角定理得 $\\angle BAC=30^{\\circ}$，进而得 $\\angle BAP=60^{\\circ}$，证得 $\\triangle ABP$ 是等边三角形，再得 $\\angle APO=30^{\\circ}$、$PO=4$，由勾股定理求出 $AP$ 即可．",
@@ -73858,7 +73821,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线（第2课时）",
     "stem": "如图，$P$ 为 $\\odot O$ 外一点，连接 $OP$，分别以 $O$、$P$ 为圆心、$OP$ 长为半径画弧，两弧交于点 $C$、$D$．连接 $CD$ 交 $OP$ 于点 $N$，以 $N$ 为圆心、$NO$ 为半径作圆，交 $\\odot O$ 于点 $E$、$F$，连接 $OE$、$OF$、$EP$．若 $\\angle EPO=\\alpha $，则 $\\angle EOF$ 的大小为（　　）<br><img src=\"assets/images/ch30_1_2_l2_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $180^{\\circ}-2\\alpha $ B. $90^{\\circ}-\\alpha $ C. $2\\alpha $ D. $3\\alpha $"
+      "A. $180^{\\circ}-2\\alpha $",
+      "B. $90^{\\circ}-\\alpha $",
+      "C. $2\\alpha $",
+      "D. $3\\alpha $"
     ],
     "answer": "A",
     "analysis": "由题意得点 $E$、$F$ 在以 $OP$ 为直径的 $\\odot N$ 上，连接 $PF$，证明 $PE$ 和 $PF$ 都是 $\\odot O$ 的切线，再由切线长定理及四边形内角和定理求解即可．",
@@ -73877,7 +73843,10 @@ window.QUESTION_BANK = [
     "chapter": "30.1.2 圆的切线（第2课时）",
     "stem": "如图，$P$ 为 $\\odot O$ 外一点，$PA$ 和 $PB$ 为 $\\odot O$ 的两条切线，$A$ 和 $B$ 为切点，$BC$ 为直径，连接 $AC$、$PO$．如果 $\\angle C=58^{\\circ}$，那么 $\\angle APO$ 的度数是（　　）<br><img src=\"assets/images/ch30_1_2_l2_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $20^{\\circ}$ B. $22^{\\circ}$ C. $32^{\\circ}$ D. $36^{\\circ}$"
+      "A. $20^{\\circ}$",
+      "B. $22^{\\circ}$",
+      "C. $32^{\\circ}$",
+      "D. $36^{\\circ}$"
     ],
     "answer": "C",
     "analysis": "连接 $OA$，证 $\\triangle PAO\\cong \\triangle PBO (SSS)$ 得 $\\angle AOP=\\angle BOP$，由圆周角定理得 $\\angle AOB=2\\angle C=116^{\\circ}$，从而得 $\\angle AOP=58^{\\circ}$，进而求出 $\\angle APO$ 即可．",
@@ -73998,7 +73967,10 @@ window.QUESTION_BANK = [
     "chapter": "30.2 三角形的内切圆",
     "stem": "如图，在 $\\triangle ABC$ 中，$\\angle A=60^{\\circ}$，点 $I$ 是 $\\triangle ABC$ 的内心，连接 $BI$、$CI$，则 $\\angle BIC$ 的度数是（　　）<br><img src=\"assets/images/ch30_2_b_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $110^{\\circ}$ B. $120^{\\circ}$ C. $130^{\\circ}$ D. $140^{\\circ}$"
+      "A. $110^{\\circ}$",
+      "B. $120^{\\circ}$",
+      "C. $130^{\\circ}$",
+      "D. $140^{\\circ}$"
     ],
     "answer": "B",
     "analysis": "本题主要考查了角平分线的定义、三角形内角和定理及三角形内心的定义．先由三角形内角和定理求出 $\\angle ABC+\\angle ACB$ 的度数，再由内心的定义得到 $BI$、$CI$ 分别平分 $\\angle ABC$、$\\angle ACB$，进而求出 $\\angle IBC+\\angle ICB$ 的度数即可得到答案．",
@@ -74017,7 +73989,10 @@ window.QUESTION_BANK = [
     "chapter": "30.2 三角形的内切圆",
     "stem": "如图，将三角形纸片 $ABC$ 沿 $EF$ 折叠，点 $C$ 恰好与 $\\triangle ABC$ 的内心 $I$ 重合．若 $\\angle ACB=40^{\\circ}$，则 $\\angle EIA+\\angle FIB=$（　　）<br><img src=\"assets/images/ch30_2_b_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $210^{\\circ}$ B. $220^{\\circ}$ C. $230^{\\circ}$ D. $240^{\\circ}$"
+      "A. $210^{\\circ}$",
+      "B. $220^{\\circ}$",
+      "C. $230^{\\circ}$",
+      "D. $240^{\\circ}$"
     ],
     "answer": "A",
     "analysis": "本题考查了三角形内角和定理、折叠的性质及三角形内心的性质．先由内角和得出 $\\angle BAC+\\angle ABC=140^{\\circ}$，再由折叠得 $\\angle EIF=40^{\\circ}$、由内心性质求得 $\\angle AIB=110^{\\circ}$，最后利用周角 $360^{\\circ}$ 求解即可．",
@@ -74036,7 +74011,10 @@ window.QUESTION_BANK = [
     "chapter": "30.2 三角形的内切圆",
     "stem": "如图，在 $\\triangle ABC$ 中，$\\angle ABC=46^{\\circ}$，$\\angle ACB=84^{\\circ}$，$\\odot O$ 是 $\\triangle ABC$ 的内切圆，连接 $OB$、$OC$，则 $\\angle BOC$ 的度数为（　　）<br><img src=\"assets/images/ch30_2_b_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $105^{\\circ}$ B. $110^{\\circ}$ C. $115^{\\circ}$ D. $125^{\\circ}$"
+      "A. $105^{\\circ}$",
+      "B. $110^{\\circ}$",
+      "C. $115^{\\circ}$",
+      "D. $125^{\\circ}$"
     ],
     "answer": "C",
     "analysis": "本题考查了三角形内切圆的定义、角平分线的定义及三角形内角和定理．由内切圆定义得 $OB$、$OC$ 分别平分 $\\angle ABC$、$\\angle ACB$，分别求出 $\\angle OBC$ 与 $\\angle OCB$ 后由内角和求解即可．",
@@ -74055,7 +74033,10 @@ window.QUESTION_BANK = [
     "chapter": "30.2 三角形的内切圆",
     "stem": "如图，$\\odot O$ 是 $\\triangle ABC$ 的内切圆，与 $AB$、$BC$、$AC$ 分别相切于点 $D$、$E$、$F$．若 $\\odot O$ 的半径为 $2$，$\\triangle ABC$ 的周长为 $26$，则 $\\triangle ABC$ 的面积为（　　）<br><img src=\"assets/images/ch30_2_b_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $12\\sqrt{3}$ B. $24$ C. $26$ D. $52$"
+      "A. $12\\sqrt{3}$",
+      "B. $24$",
+      "C. $26$",
+      "D. $52$"
     ],
     "answer": "C",
     "analysis": "本题考查了三角形面积与周长、内切圆半径的关系，根据三角形面积 $=\\frac{1}{2}\\times$ 周长 $\\times$ 内切圆半径列式计算即可．",
@@ -74074,7 +74055,10 @@ window.QUESTION_BANK = [
     "chapter": "30.2 三角形的内切圆",
     "stem": "如图，若等边 $\\triangle A_{1}B_{1}C_{1}$ 内接于等边 $\\triangle ABC$ 的内切圆，则 $\\frac{A_{1}B_{1}}{AB}$ 的值为（　　）<br><img src=\"assets/images/ch30_2_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\frac{1}{2}$ B. $\\frac{\\sqrt{2}}{2}$ C. $\\frac{1}{3}$ D. $\\frac{\\sqrt{3}}{3}$"
+      "A. $\\frac{1}{2}$",
+      "B. $\\frac{\\sqrt{2}}{2}$",
+      "C. $\\frac{1}{3}$",
+      "D. $\\frac{\\sqrt{3}}{3}$"
     ],
     "answer": "A",
     "analysis": "本题考查等边三角形的性质及内切圆、外接圆的性质．两个等边三角形的内心与外心重合，过圆心 $O$ 作 $OD\\perp AB$ 于点 $D$（交 $A_{1}B_{1}$ 于点 $E$），连接 $OA$、$OA_{1}$，在含 $30^{\\circ}$ 角的直角三角形中用半径 $R$ 分别表示 $AB$ 与 $A_{1}B_{1}$ 即可求比值．",
@@ -74283,16 +74267,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "与角平分线有关的三角形内角和问题、三角形内心有关应用",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，$\\odot O$是$\\triangle ABC$的内切圆，$\\angle BOC=117^{^{\\circ}}$，则$\\angle A$的度数为（　　）<br><img src=\"assets/images/ch30_2_g_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$\\odot O$是$\\triangle ABC$的内切圆，$\\angle BOC=117^{\\circ}$，则$\\angle A$的度数为（　　）<br><img src=\"assets/images/ch30_2_g_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $54^{^{\\circ}}$",
-      "B. $55^{^{\\circ}}$",
-      "C. $56^{^{\\circ}}$",
-      "D. $60^{^{\\circ}}$"
+      "A. $54^{\\circ}$",
+      "B. $55^{\\circ}$",
+      "C. $56^{\\circ}$",
+      "D. $60^{\\circ}$"
     ],
     "answer": "A",
-    "analysis": "根据三角形内角和定理可得$\\angle OBC+\\angle OCB=63^{^{\\circ}}$，再由三角形内心的性质可得$\\angle ABC+\\angle ACB=2(\\angle OBC+\\angle OCB)=126^{^{\\circ}}$，即可求出$\\angle A$的度数．",
-    "detail": "解：$\\because \\angle BOC=117^{^{\\circ}}$，<br>$\\therefore \\angle OBC+\\angle OCB=180^{^{\\circ}}-\\angle BOC=63^{^{\\circ}}$．<br>$\\because \\odot O$是$\\triangle ABC$的内切圆，$\\therefore OB$、$OC$分别平分$\\angle ABC$、$\\angle ACB$，<br>$\\therefore \\angle ABC=2\\angle OBC$，$\\angle ACB=2\\angle OCB$，<br>$\\therefore \\angle ABC+\\angle ACB=2\\angle OBC+2\\angle OCB=2(\\angle OBC+\\angle OCB)=126^{^{\\circ}}$，<br>$\\therefore \\angle A=180^{^{\\circ}}-(\\angle ABC+\\angle ACB)=180^{^{\\circ}}-126^{^{\\circ}}=54^{^{\\circ}}$．<br>故选：A．"
+    "analysis": "根据三角形内角和定理可得$\\angle OBC+\\angle OCB=63^{\\circ}$，再由三角形内心的性质可得$\\angle ABC+\\angle ACB=2(\\angle OBC+\\angle OCB)=126^{\\circ}$，即可求出$\\angle A$的度数．",
+    "detail": "解：$\\because \\angle BOC=117^{\\circ}$，<br>$\\therefore \\angle OBC+\\angle OCB=180^{\\circ}-\\angle BOC=63^{\\circ}$．<br>$\\because \\odot O$是$\\triangle ABC$的内切圆，$\\therefore OB$、$OC$分别平分$\\angle ABC$、$\\angle ACB$，<br>$\\therefore \\angle ABC=2\\angle OBC$，$\\angle ACB=2\\angle OCB$，<br>$\\therefore \\angle ABC+\\angle ACB=2\\angle OBC+2\\angle OCB=2(\\angle OBC+\\angle OCB)=126^{\\circ}$，<br>$\\therefore \\angle A=180^{\\circ}-(\\angle ABC+\\angle ACB)=180^{\\circ}-126^{\\circ}=54^{\\circ}$．<br>故选：A．"
   },
   {
     "id": "ch30_2_g_q3",
@@ -74327,7 +74311,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求不规则图形的面积、一般三角形周长、面积与内切圆半径的关系",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，已知$\\triangle ABC$中，$\\angle C=70^{^{\\circ}}$，$AB=10$，内切圆$\\odot O$半径为$3$，则图中阴影部分面积和是（　　）<br><img src=\"assets/images/ch30_2_g_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，已知$\\triangle ABC$中，$\\angle C=70^{\\circ}$，$AB=10$，内切圆$\\odot O$半径为$3$，则图中阴影部分面积和是（　　）<br><img src=\"assets/images/ch30_2_g_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $15-\\frac{25}{8}\\pi$",
       "B. $15-\\frac{15}{8}\\pi$",
@@ -74336,7 +74320,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "根据三角形内切圆的性质可得图中阴影部分面积和等于$\\triangle AOB$的面积与扇形$TOQ$的面积之差，求出$\\angle AOB$的度数后分别计算面积即可求解．",
-    "detail": "解：如图，令$BO$、$AO$分别交$\\odot O$于点$T$、$Q$，<br><img src=\"assets/images/ch30_2_g_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是$\\triangle ABC$的内切圆，切点分别为$G$、$D$、$R$，<br>$\\therefore$图中阴影部分面积和为$S_{\\triangle AOB}-S_{扇形TOQ}$．<br>$\\because OA$、$OB$分别是$\\angle CAB$、$\\angle CBA$的角平分线，<br>$\\therefore \\angle OAB=\\frac{1}{2}\\angle CAB$，$\\angle OBA=\\frac{1}{2}\\angle CBA$．<br>$\\because \\angle C=70^{^{\\circ}}$，$\\therefore \\angle CAB+\\angle CBA=180^{^{\\circ}}-70^{^{\\circ}}=110^{^{\\circ}}$，<br>$\\therefore \\angle OAB+\\angle OBA=\\frac{1}{2}(\\angle CAB+\\angle CBA)=55^{^{\\circ}}$，<br>$\\therefore \\angle AOB=180^{^{\\circ}}-(\\angle OAB+\\angle OBA)=125^{^{\\circ}}$．<br>$\\therefore S_{阴影}=S_{\\triangle AOB}-S_{扇形TOQ}=\\frac{1}{2}\\times 10\\times 3-\\frac{125\\pi \\times 3^{2}}{360}=15-\\frac{25}{8}\\pi$．<br>故选：A．"
+    "detail": "解：如图，令$BO$、$AO$分别交$\\odot O$于点$T$、$Q$，<br><img src=\"assets/images/ch30_2_g_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是$\\triangle ABC$的内切圆，切点分别为$G$、$D$、$R$，<br>$\\therefore$图中阴影部分面积和为$S_{\\triangle AOB}-S_{扇形TOQ}$．<br>$\\because OA$、$OB$分别是$\\angle CAB$、$\\angle CBA$的角平分线，<br>$\\therefore \\angle OAB=\\frac{1}{2}\\angle CAB$，$\\angle OBA=\\frac{1}{2}\\angle CBA$．<br>$\\because \\angle C=70^{\\circ}$，$\\therefore \\angle CAB+\\angle CBA=180^{\\circ}-70^{\\circ}=110^{\\circ}$，<br>$\\therefore \\angle OAB+\\angle OBA=\\frac{1}{2}(\\angle CAB+\\angle CBA)=55^{\\circ}$，<br>$\\therefore \\angle AOB=180^{\\circ}-(\\angle OAB+\\angle OBA)=125^{\\circ}$．<br>$\\therefore S_{阴影}=S_{\\triangle AOB}-S_{扇形TOQ}=\\frac{1}{2}\\times 10\\times 3-\\frac{125\\pi \\times 3^{2}}{360}=15-\\frac{25}{8}\\pi$．<br>故选：A．"
   },
   {
     "id": "ch30_2_g_q5",
@@ -74349,7 +74333,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用勾股定理解三角形、直角三角形周长、面积与内切圆半径的关系",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，在$Rt\\triangle ABC$中，$\\angle C=90^{^{\\circ}}$，$AC=6$，$BC=8$，$\\odot O$是$\\triangle ABC$的内切圆，则$\\odot O$的半径为（　　）<br><img src=\"assets/images/ch30_2_g_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$Rt\\triangle ABC$中，$\\angle C=90^{\\circ}$，$AC=6$，$BC=8$，$\\odot O$是$\\triangle ABC$的内切圆，则$\\odot O$的半径为（　　）<br><img src=\"assets/images/ch30_2_g_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $1$",
       "B. $2$",
@@ -74358,7 +74342,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查勾股定理及直角三角形内切圆半径的求法．先由勾股定理求出斜边$AB$的长，再利用等面积法（或直角三角形内切圆半径公式$r=\\frac{AC+BC-AB}{2}$）即可求解．",
-    "detail": "解：在$Rt\\triangle ABC$中，$\\angle C=90^{^{\\circ}}$，$AC=6$，$BC=8$，<br>由勾股定理得$AB=\\sqrt{AC^{2}+BC^{2}}=\\sqrt{6^{2}+8^{2}}=10$．<br>设$\\odot O$的半径为$r$，由等面积法得$S_{\\triangle ABC}=\\frac{1}{2}AC\\cdot BC=\\frac{1}{2}(AC+BC+AB)\\cdot r$，<br>即$\\frac{1}{2}\\times 6\\times 8=\\frac{1}{2}\\times (6+8+10)r$，解得$r=2$，<br>$\\therefore \\odot O$的半径为$2$．<br>故选：B．"
+    "detail": "解：在$Rt\\triangle ABC$中，$\\angle C=90^{\\circ}$，$AC=6$，$BC=8$，<br>由勾股定理得$AB=\\sqrt{AC^{2}+BC^{2}}=\\sqrt{6^{2}+8^{2}}=10$．<br>设$\\odot O$的半径为$r$，由等面积法得$S_{\\triangle ABC}=\\frac{1}{2}AC\\cdot BC=\\frac{1}{2}(AC+BC+AB)\\cdot r$，<br>即$\\frac{1}{2}\\times 6\\times 8=\\frac{1}{2}\\times (6+8+10)r$，解得$r=2$，<br>$\\therefore \\odot O$的半径为$2$．<br>故选：B．"
   },
   {
     "id": "ch30_2_g_q6",
@@ -74371,11 +74355,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "等边对等角、三角形内角和定理的应用、三角形内心有关应用",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，在$\\triangle ABC$中，$AC=BC$，$\\angle A=50^{^{\\circ}}$，点$D$是$AB$边上一点（不与点$A$、$B$重合），点$I$是$\\triangle BCD$的内心，则$\\angle CID$ = ______．<br><img src=\"assets/images/ch30_2_g_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$\\triangle ABC$中，$AC=BC$，$\\angle A=50^{\\circ}$，点$D$是$AB$边上一点（不与点$A$、$B$重合），点$I$是$\\triangle BCD$的内心，则$\\angle CID$ = ______．<br><img src=\"assets/images/ch30_2_g_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$115^{^{\\circ}}$",
+    "answer": "$115^{\\circ}$",
     "analysis": "本题考查等腰三角形的性质、三角形内角和定理及三角形内心的定义与性质．先由等腰三角形性质求出$\\angle B$，再结合三角形内心性质求出$\\angle IDC+\\angle ICD$，进而求得$\\angle CID$的度数．",
-    "detail": "解：$\\because$在$\\triangle ABC$中，$AC=BC$，$\\angle A=50^{^{\\circ}}$，$\\therefore \\angle B=\\angle A=50^{^{\\circ}}$．<br>又$\\because$点$I$是$\\triangle BCD$的内心，$\\therefore DI$平分$\\angle BDC$，$CI$平分$\\angle BCD$，<br>$\\therefore \\angle BDC=2\\angle IDC$，$\\angle BCD=2\\angle ICD$．<br>在$\\triangle BCD$中，$\\angle B+\\angle BDC+\\angle BCD=180^{^{\\circ}}$，<br>$\\therefore 50^{^{\\circ}}+2(\\angle IDC+\\angle ICD)=180^{^{\\circ}}$，解得$\\angle IDC+\\angle ICD=65^{^{\\circ}}$．<br>在$\\triangle CID$中，$\\angle CID=180^{^{\\circ}}-(\\angle IDC+\\angle ICD)=180^{^{\\circ}}-65^{^{\\circ}}=115^{^{\\circ}}$．<br>故答案为：$115^{^{\\circ}}$．"
+    "detail": "解：$\\because$在$\\triangle ABC$中，$AC=BC$，$\\angle A=50^{\\circ}$，$\\therefore \\angle B=\\angle A=50^{\\circ}$．<br>又$\\because$点$I$是$\\triangle BCD$的内心，$\\therefore DI$平分$\\angle BDC$，$CI$平分$\\angle BCD$，<br>$\\therefore \\angle BDC=2\\angle IDC$，$\\angle BCD=2\\angle ICD$．<br>在$\\triangle BCD$中，$\\angle B+\\angle BDC+\\angle BCD=180^{\\circ}$，<br>$\\therefore 50^{\\circ}+2(\\angle IDC+\\angle ICD)=180^{\\circ}$，解得$\\angle IDC+\\angle ICD=65^{\\circ}$．<br>在$\\triangle CID$中，$\\angle CID=180^{\\circ}-(\\angle IDC+\\angle ICD)=180^{\\circ}-65^{\\circ}=115^{\\circ}$．<br>故答案为：$115^{\\circ}$．"
   },
   {
     "id": "ch30_2_g_q7",
@@ -74392,7 +74376,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$16-8\\sqrt{2}$",
     "analysis": "连接$AC$，由正方形的对称性可知对角线$AC$经过点$O$、$M$，设$\\odot O$的直径为$x$，用含$x$的式子分别表示$AC$与$AB$，利用$AC=\\sqrt{2}AB$列方程求解即可．",
-    "detail": "解：如图所示，连接$AC$，过点$O$作$OP\\perp AD$于点$P$，过点$O$作$OQ\\perp AB$于点$Q$，<br><img src=\"assets/images/ch30_2_g_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$正方形$EBFI$、正方形$MFCG$和正方形$HLGD$都在正方形$ABCD$内，$\\therefore \\angle ACD=\\angle MCD=\\angle DAC=45^{^{\\circ}}$．<br>$\\because \\odot O$分别与$AE$、$EI$、$HL$、$AH$相切，$\\therefore$四边形$AQOP$是正方形，$\\therefore$对角线$AC$经过点$O$、$M$．<br>$\\because$四边形$ABCD$为正方形，$\\therefore AC=\\sqrt{2}AB$，$OA=\\sqrt{2}OP$，$AD=BC$．<br>$\\because BF=HD$，$\\therefore AH=AD-HD=BC-BF=FC$．<br>设$\\odot O$的直径为$x$，则半径$OP=OM=\\frac{1}{2}x$，$FC=AH=x$．<br>$\\because BF=4$，$\\therefore AB=BC=x+4$，$MC=\\sqrt{2}x$，$AM=OA+OM=\\frac{\\sqrt{2}}{2}x+\\frac{1}{2}x=\\frac{\\sqrt{2}+1}{2}x$，<br>$\\therefore AC=AM+MC=\\frac{3\\sqrt{2}+1}{2}x$．<br>$\\because AC=\\sqrt{2}AB$，$\\therefore \\frac{3\\sqrt{2}+1}{2}x=\\sqrt{2}(x+4)$，解得$x=16-8\\sqrt{2}$．<br>故答案为：$16-8\\sqrt{2}$．"
+    "detail": "解：如图所示，连接$AC$，过点$O$作$OP\\perp AD$于点$P$，过点$O$作$OQ\\perp AB$于点$Q$，<br><img src=\"assets/images/ch30_2_g_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$正方形$EBFI$、正方形$MFCG$和正方形$HLGD$都在正方形$ABCD$内，$\\therefore \\angle ACD=\\angle MCD=\\angle DAC=45^{\\circ}$．<br>$\\because \\odot O$分别与$AE$、$EI$、$HL$、$AH$相切，$\\therefore$四边形$AQOP$是正方形，$\\therefore$对角线$AC$经过点$O$、$M$．<br>$\\because$四边形$ABCD$为正方形，$\\therefore AC=\\sqrt{2}AB$，$OA=\\sqrt{2}OP$，$AD=BC$．<br>$\\because BF=HD$，$\\therefore AH=AD-HD=BC-BF=FC$．<br>设$\\odot O$的直径为$x$，则半径$OP=OM=\\frac{1}{2}x$，$FC=AH=x$．<br>$\\because BF=4$，$\\therefore AB=BC=x+4$，$MC=\\sqrt{2}x$，$AM=OA+OM=\\frac{\\sqrt{2}}{2}x+\\frac{1}{2}x=\\frac{\\sqrt{2}+1}{2}x$，<br>$\\therefore AC=AM+MC=\\frac{3\\sqrt{2}+1}{2}x$．<br>$\\because AC=\\sqrt{2}AB$，$\\therefore \\frac{3\\sqrt{2}+1}{2}x=\\sqrt{2}(x+4)$，解得$x=16-8\\sqrt{2}$．<br>故答案为：$16-8\\sqrt{2}$．"
   },
   {
     "id": "ch30_2_g_q8",
@@ -74439,11 +74423,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三角形内心有关应用、切线长定理、三角形内角和定理、三角形的外角性质",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，在$\\triangle ABC$中，$\\angle ACB=58^{^{\\circ}}$，$\\triangle ABC$的内切圆$\\odot O$与$AB$、$AC$分别相切于点$D$、$E$，连接$DE$，$BO$的延长线交$DE$于点$F$，则$\\angle BFD$ = ______．<br><img src=\"assets/images/ch30_2_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$\\triangle ABC$中，$\\angle ACB=58^{\\circ}$，$\\triangle ABC$的内切圆$\\odot O$与$AB$、$AC$分别相切于点$D$、$E$，连接$DE$，$BO$的延长线交$DE$于点$F$，则$\\angle BFD$ = ______．<br><img src=\"assets/images/ch30_2_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$29^{^{\\circ}}$",
-    "analysis": "本题考查三角形的内切圆性质、切线长定理、三角形内角和定理及三角形外角性质．连接$AO$、$EO$、$DO$，由切线长定理与等腰三角形三线合一得$AO\\perp DE$，再由内心性质求出$\\angle AOB=119^{^{\\circ}}$，最后由三角形外角性质即可求出$\\angle BFD$．",
-    "detail": "解：如图所示，连接$AO$、$EO$、$DO$，设$AO$交$DE$于点$M$，<br><img src=\"assets/images/ch30_2_g_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是$\\triangle ABC$的内切圆，与$AB$、$AC$分别相切于点$D$、$E$，<br>$\\therefore AD=AE$，$AO$平分$\\angle CAB$，$OB$平分$\\angle ABC$，<br>由等腰三角形“三线合一”得$AO\\perp DE$，$\\therefore \\angle OMF=\\angle OME=90^{^{\\circ}}$．<br>$\\because \\angle OAB=\\frac{1}{2}\\angle CAB$，$\\angle OBA=\\frac{1}{2}\\angle ABC$，<br>在$\\triangle AOB$中，$\\angle AOB=180^{^{\\circ}}-\\angle OAB-\\angle OBA=180^{^{\\circ}}-\\frac{1}{2}(\\angle CAB+\\angle CBA)$．<br>又$\\because \\angle CAB+\\angle CBA=180^{^{\\circ}}-\\angle ACB=180^{^{\\circ}}-58^{^{\\circ}}=122^{^{\\circ}}$，<br>$\\therefore \\angle AOB=180^{^{\\circ}}-\\frac{1}{2}\\times 122^{^{\\circ}}=119^{^{\\circ}}$．<br>$\\because \\angle AOB$是$\\triangle OMF$的外角，$\\therefore \\angle AOB=\\angle OMF+\\angle BFD$，<br>$\\therefore \\angle BFD=\\angle AOB-\\angle OMF=119^{^{\\circ}}-90^{^{\\circ}}=29^{^{\\circ}}$．<br>故答案为：$29^{^{\\circ}}$．"
+    "answer": "$29^{\\circ}$",
+    "analysis": "本题考查三角形的内切圆性质、切线长定理、三角形内角和定理及三角形外角性质．连接$AO$、$EO$、$DO$，由切线长定理与等腰三角形三线合一得$AO\\perp DE$，再由内心性质求出$\\angle AOB=119^{\\circ}$，最后由三角形外角性质即可求出$\\angle BFD$．",
+    "detail": "解：如图所示，连接$AO$、$EO$、$DO$，设$AO$交$DE$于点$M$，<br><img src=\"assets/images/ch30_2_g_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是$\\triangle ABC$的内切圆，与$AB$、$AC$分别相切于点$D$、$E$，<br>$\\therefore AD=AE$，$AO$平分$\\angle CAB$，$OB$平分$\\angle ABC$，<br>由等腰三角形“三线合一”得$AO\\perp DE$，$\\therefore \\angle OMF=\\angle OME=90^{\\circ}$．<br>$\\because \\angle OAB=\\frac{1}{2}\\angle CAB$，$\\angle OBA=\\frac{1}{2}\\angle ABC$，<br>在$\\triangle AOB$中，$\\angle AOB=180^{\\circ}-\\angle OAB-\\angle OBA=180^{\\circ}-\\frac{1}{2}(\\angle CAB+\\angle CBA)$．<br>又$\\because \\angle CAB+\\angle CBA=180^{\\circ}-\\angle ACB=180^{\\circ}-58^{\\circ}=122^{\\circ}$，<br>$\\therefore \\angle AOB=180^{\\circ}-\\frac{1}{2}\\times 122^{\\circ}=119^{\\circ}$．<br>$\\because \\angle AOB$是$\\triangle OMF$的外角，$\\therefore \\angle AOB=\\angle OMF+\\angle BFD$，<br>$\\therefore \\angle BFD=\\angle AOB-\\angle OMF=119^{\\circ}-90^{\\circ}=29^{\\circ}$．<br>故答案为：$29^{\\circ}$．"
   },
   {
     "id": "ch30_2_g_q11",
@@ -74459,8 +74443,8 @@ window.QUESTION_BANK = [
     "stem": "如图，点$A$、$B$、$D$在$\\odot O$上，$BD$是直径，点$I$是$\\triangle ABD$的内心，连接$AI$并延长交$\\odot O$于点$C$，过点$C$作$CE\\parallel BD$交$AB$的延长线于点$E$．<br><img src=\"assets/images/ch30_2_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$CE$是$\\odot O$的切线；<br>（2）若$BE=2\\sqrt{10}$，$CE=\\frac{4}{3}OB$，求图中阴影部分的面积．",
     "options": [],
     "answer": "（1）见解析；（2）$42-9\\pi$",
-    "analysis": "本题考查圆周角定理、三角形内心、切线的判定、正方形的判定与性质、勾股定理及扇形面积计算．<br>（1）连接$OC$，由直径得$\\angle BAD=90^{^{\\circ}}$，结合内心得$\\angle BAC=45^{^{\\circ}}$，进而由圆周角定理得$\\angle BOC=90^{^{\\circ}}$，再由$CE\\parallel BD$证得$OC\\perp CE$即可；<br>（2）过点$B$作$BF\\perp CE$于点$F$，证得四边形$BOCF$为正方形；设$OB=3x$，在$Rt\\triangle BEF$中由勾股定理求出$x=2$，最后利用$S_{阴影}=S_{\\triangle BEF}+S_{正方形BOCF}-S_{扇形BOC}$求解．",
-    "detail": "解：（1）证明：如图，连接$OC$，<br><img src=\"assets/images/ch30_2_g_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BD$是$\\odot O$的直径，$\\therefore \\angle BAD=90^{^{\\circ}}$．<br>$\\because$点$I$是$\\triangle ABD$的内心，$\\therefore AI$平分$\\angle BAD$，$\\therefore \\angle BAC=45^{^{\\circ}}$，<br>$\\therefore \\angle BOC=2\\angle BAC=90^{^{\\circ}}$．<br>$\\because CE\\parallel BD$，$\\therefore \\angle OCE+\\angle BOC=180^{^{\\circ}}$，$\\therefore \\angle OCE=90^{^{\\circ}}$，即$OC\\perp CE$．<br>又$\\because OC$是$\\odot O$的半径，$\\therefore CE$是$\\odot O$的切线．<br>（2）如图，过点$B$作$BF\\perp CE$于点$F$，则$\\angle BFE=\\angle BFC=90^{^{\\circ}}$．<br><img src=\"assets/images/ch30_2_g_q11_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle BFC=\\angle OCF=\\angle BOC=90^{^{\\circ}}$，$\\therefore$四边形$BOCF$是矩形．<br>又$\\because OC=OB$，$\\therefore$四边形$BOCF$是正方形，$\\therefore BF=CF=OB$．<br>由$CE=\\frac{4}{3}OB$，设$OB=3x$（$x \\gt 0$），则$BF=CF=3x$，$CE=4x$，$\\therefore EF=CE-CF=x$．<br>在$Rt\\triangle BEF$中，由勾股定理得$BE^{2}=BF^{2}+EF^{2}$，即$(2\\sqrt{10})^{2}=(3x)^{2}+x^{2}$，<br>解得$x=2$（负值已舍去），$\\therefore EF=2$，$BF=OB=6$．<br>$\\therefore S_{阴影}=S_{\\triangle BEF}+S_{正方形BOCF}-S_{扇形BOC}$<br>= $\\frac{1}{2}\\times 2\\times 6+6^{2}-\\frac{90\\pi \\times 6^{2}}{360}$<br>= $42-9\\pi$．"
+    "analysis": "本题考查圆周角定理、三角形内心、切线的判定、正方形的判定与性质、勾股定理及扇形面积计算．<br>（1）连接$OC$，由直径得$\\angle BAD=90^{\\circ}$，结合内心得$\\angle BAC=45^{\\circ}$，进而由圆周角定理得$\\angle BOC=90^{\\circ}$，再由$CE\\parallel BD$证得$OC\\perp CE$即可；<br>（2）过点$B$作$BF\\perp CE$于点$F$，证得四边形$BOCF$为正方形；设$OB=3x$，在$Rt\\triangle BEF$中由勾股定理求出$x=2$，最后利用$S_{阴影}=S_{\\triangle BEF}+S_{正方形BOCF}-S_{扇形BOC}$求解．",
+    "detail": "解：（1）证明：如图，连接$OC$，<br><img src=\"assets/images/ch30_2_g_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BD$是$\\odot O$的直径，$\\therefore \\angle BAD=90^{\\circ}$．<br>$\\because$点$I$是$\\triangle ABD$的内心，$\\therefore AI$平分$\\angle BAD$，$\\therefore \\angle BAC=45^{\\circ}$，<br>$\\therefore \\angle BOC=2\\angle BAC=90^{\\circ}$．<br>$\\because CE\\parallel BD$，$\\therefore \\angle OCE+\\angle BOC=180^{\\circ}$，$\\therefore \\angle OCE=90^{\\circ}$，即$OC\\perp CE$．<br>又$\\because OC$是$\\odot O$的半径，$\\therefore CE$是$\\odot O$的切线．<br>（2）如图，过点$B$作$BF\\perp CE$于点$F$，则$\\angle BFE=\\angle BFC=90^{\\circ}$．<br><img src=\"assets/images/ch30_2_g_q11_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle BFC=\\angle OCF=\\angle BOC=90^{\\circ}$，$\\therefore$四边形$BOCF$是矩形．<br>又$\\because OC=OB$，$\\therefore$四边形$BOCF$是正方形，$\\therefore BF=CF=OB$．<br>由$CE=\\frac{4}{3}OB$，设$OB=3x$（$x \\gt 0$），则$BF=CF=3x$，$CE=4x$，$\\therefore EF=CE-CF=x$．<br>在$Rt\\triangle BEF$中，由勾股定理得$BE^{2}=BF^{2}+EF^{2}$，即$(2\\sqrt{10})^{2}=(3x)^{2}+x^{2}$，<br>解得$x=2$（负值已舍去），$\\therefore EF=2$，$BF=OB=6$．<br>$\\therefore S_{阴影}=S_{\\triangle BEF}+S_{正方形BOCF}-S_{扇形BOC}$<br>= $\\frac{1}{2}\\times 2\\times 6+6^{2}-\\frac{90\\pi \\times 6^{2}}{360}$<br>= $42-9\\pi$．"
   },
   {
     "id": "ch30_2_g_q12",
@@ -74473,11 +74457,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用勾股定理解三角形、切线的性质定理、一般三角形周长、面积与内切圆半径的关系",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，在$Rt\\triangle ABC$中，$\\angle A=90^{^{\\circ}}$，$\\odot O$是它的内切圆，与$AB$、$BC$、$CA$分别切于点$D$、$E$、$F$．<br><img src=\"assets/images/ch30_2_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle DOE=130^{^{\\circ}}$，则$\\angle ACB$ = ______；<br>（2）若$AB=3$，$AC=4$，求$\\odot O$的半径．",
+    "stem": "如图，在$Rt\\triangle ABC$中，$\\angle A=90^{\\circ}$，$\\odot O$是它的内切圆，与$AB$、$BC$、$CA$分别切于点$D$、$E$、$F$．<br><img src=\"assets/images/ch30_2_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle DOE=130^{\\circ}$，则$\\angle ACB$ = ______；<br>（2）若$AB=3$，$AC=4$，求$\\odot O$的半径．",
     "options": [],
-    "answer": "（1）$40^{^{\\circ}}$；（2）$1$",
-    "analysis": "本题考查三角形内切圆、切线的性质、四边形内角和及勾股定理．<br>（1）由切线的性质得$\\angle BDO=\\angle BEO=90^{^{\\circ}}$，利用四边形内角和与直角三角形两锐角互余即可求解；<br>（2）先由勾股定理求出$BC$，再利用等面积法列方程即可求得$\\odot O$的半径．",
-    "detail": "解：（1）$\\because AB$、$BC$是$\\odot O$的切线，$\\therefore \\angle BDO=\\angle BEO=90^{^{\\circ}}$．<br>又$\\because \\angle DOE=130^{^{\\circ}}$，在四边形$BDOE$中，$\\angle B=360^{^{\\circ}}-90^{^{\\circ}}-90^{^{\\circ}}-130^{^{\\circ}}=50^{^{\\circ}}$．<br>$\\because \\angle A=90^{^{\\circ}}$，$\\therefore \\angle ACB=90^{^{\\circ}}-\\angle B=40^{^{\\circ}}$．<br>故答案为：$40^{^{\\circ}}$．<br>（2）如图，连接$OF$、$AO$、$BO$、$CO$，<br><img src=\"assets/images/ch30_2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because AB$、$AC$、$BC$是$\\odot O$的切线，$\\therefore OD\\perp AB$，$OF\\perp AC$，$OE\\perp BC$，且$OD=OE=OF$．<br>$\\because AB=3$，$AC=4$，$\\angle BAC=90^{^{\\circ}}$，$\\therefore BC=\\sqrt{AB^{2}+AC^{2}}=\\sqrt{3^{2}+4^{2}}=5$．<br>$\\because S_{\\triangle ABC}=S_{\\triangle ABO}+S_{\\triangle ACO}+S_{\\triangle BOC}$，<br>$\\therefore \\frac{1}{2}AB\\cdot AC=\\frac{1}{2}AB\\cdot OD+\\frac{1}{2}AC\\cdot OF+\\frac{1}{2}BC\\cdot OE$，<br>即$3\\times 4=(3+4+5)OD$，解得$OD=1$，<br>$\\therefore \\odot O$的半径为$1$．"
+    "answer": "（1）$40^{\\circ}$；（2）$1$",
+    "analysis": "本题考查三角形内切圆、切线的性质、四边形内角和及勾股定理．<br>（1）由切线的性质得$\\angle BDO=\\angle BEO=90^{\\circ}$，利用四边形内角和与直角三角形两锐角互余即可求解；<br>（2）先由勾股定理求出$BC$，再利用等面积法列方程即可求得$\\odot O$的半径．",
+    "detail": "解：（1）$\\because AB$、$BC$是$\\odot O$的切线，$\\therefore \\angle BDO=\\angle BEO=90^{\\circ}$．<br>又$\\because \\angle DOE=130^{\\circ}$，在四边形$BDOE$中，$\\angle B=360^{\\circ}-90^{\\circ}-90^{\\circ}-130^{\\circ}=50^{\\circ}$．<br>$\\because \\angle A=90^{\\circ}$，$\\therefore \\angle ACB=90^{\\circ}-\\angle B=40^{\\circ}$．<br>故答案为：$40^{\\circ}$．<br>（2）如图，连接$OF$、$AO$、$BO$、$CO$，<br><img src=\"assets/images/ch30_2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because AB$、$AC$、$BC$是$\\odot O$的切线，$\\therefore OD\\perp AB$，$OF\\perp AC$，$OE\\perp BC$，且$OD=OE=OF$．<br>$\\because AB=3$，$AC=4$，$\\angle BAC=90^{\\circ}$，$\\therefore BC=\\sqrt{AB^{2}+AC^{2}}=\\sqrt{3^{2}+4^{2}}=5$．<br>$\\because S_{\\triangle ABC}=S_{\\triangle ABO}+S_{\\triangle ACO}+S_{\\triangle BOC}$，<br>$\\therefore \\frac{1}{2}AB\\cdot AC=\\frac{1}{2}AB\\cdot OD+\\frac{1}{2}AC\\cdot OF+\\frac{1}{2}BC\\cdot OE$，<br>即$3\\times 4=(3+4+5)OD$，解得$OD=1$，<br>$\\therefore \\odot O$的半径为$1$．"
   },
   {
     "id": "ch30_2_g_q13",
@@ -74522,13 +74506,13 @@ window.QUESTION_BANK = [
     "type": "calc",
     "typeName": "解答题",
     "difficulty": "中等",
-    "knowledge": "半圆（直径）所对的圆周角是直角、三角形内切圆与外接圆综合、含$30^{^{\\circ}}$角的直角三角形、证明某直线是圆的切线、用勾股定理解三角形、弧长公式",
+    "knowledge": "半圆（直径）所对的圆周角是直角、三角形内切圆与外接圆综合、含$30^{\\circ}$角的直角三角形、证明某直线是圆的切线、用勾股定理解三角形、弧长公式",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，$\\triangle ABC$内接于$\\odot O$，$\\angle B=60^{^{\\circ}}$，$CD$是$\\odot O$的直径，点$P$是$CD$延长线上一点，且$AP=AC$，$PD=3$．<br><img src=\"assets/images/ch30_2_g_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$PA$是$\\odot O$的切线；<br>（2）求$\\odot O$的直径；<br>（3）当点$B$在$CD$下方运动时，直接写出$\\triangle ABC$内心的运动路线长是______．",
+    "stem": "如图，$\\triangle ABC$内接于$\\odot O$，$\\angle B=60^{\\circ}$，$CD$是$\\odot O$的直径，点$P$是$CD$延长线上一点，且$AP=AC$，$PD=3$．<br><img src=\"assets/images/ch30_2_g_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$PA$是$\\odot O$的切线；<br>（2）求$\\odot O$的直径；<br>（3）当点$B$在$CD$下方运动时，直接写出$\\triangle ABC$内心的运动路线长是______．",
     "options": [],
     "answer": "（1）见解析；（2）$6$；（3）$\\frac{3}{2}\\pi$",
-    "analysis": "本题考查圆周角定理、切线的判定、含$30^{^{\\circ}}$角的直角三角形、三角形内心及动点轨迹弧长计算．<br>（1）连接$AO$、$AD$，分别求出$\\angle PAD=30^{^{\\circ}}$、$\\angle OAD=60^{^{\\circ}}$，得$\\angle PAO=90^{^{\\circ}}$，从而证得$PA$是$\\odot O$的切线；<br>（2）由（1）知$AD=PD=3$、$\\angle ACD=30^{^{\\circ}}$、$\\angle CAD=90^{^{\\circ}}$，得$CD=2AD=6$；<br>（3）设$\\triangle ABC$的内心为$M$，由$\\angle AMC=120^{^{\\circ}}$确定点$M$在以点$N$为圆心、$NC=3$为半径的圆弧上运动，求出圆心角为$90^{^{\\circ}}$，再由弧长公式求得运动路线长为$\\frac{3}{2}\\pi$．",
-    "detail": "解：（1）证明：如图，连接$AO$、$AD$，<br><img src=\"assets/images/ch30_2_g_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because CD$是$\\odot O$的直径，$\\therefore \\angle CAD=90^{^{\\circ}}$．<br>$\\because \\angle B=60^{^{\\circ}}$，$\\therefore \\angle ADC=\\angle B=60^{^{\\circ}}$．<br>又$\\because AO=DO$，$\\therefore \\triangle AOD$是等边三角形，$\\therefore \\angle OAD=60^{^{\\circ}}$．<br>$\\because \\angle CAD=90^{^{\\circ}}$，$\\angle ADC=60^{^{\\circ}}$，$\\therefore \\angle ACP=30^{^{\\circ}}$．<br>又$\\because AP=AC$，$\\therefore \\angle P=\\angle ACP=30^{^{\\circ}}$，<br>$\\therefore \\angle PAD=\\angle ADC-\\angle P=60^{^{\\circ}}-30^{^{\\circ}}=30^{^{\\circ}}$，<br>$\\therefore \\angle PAO=\\angle PAD+\\angle OAD=30^{^{\\circ}}+60^{^{\\circ}}=90^{^{\\circ}}$，即$AO\\perp PA$．<br>又$\\because OA$是$\\odot O$的半径，$\\therefore PA$是$\\odot O$的切线．<br>（2）由（1）知$\\angle P=\\angle PAD=30^{^{\\circ}}$，$\\therefore AD=PD=3$．<br>在$Rt\\triangle CAD$中，$\\angle ACD=30^{^{\\circ}}$，$\\angle CAD=90^{^{\\circ}}$，$\\therefore CD=2AD=6$，即$\\odot O$的直径为$6$．<br>（3）如图，设$\\triangle ABC$的内心为$M$，连接$AM$、$CM$、$BM$，作$\\triangle AMC$的外接圆$\\odot N$，连接$AN$、$CN$、$ON$．<br><img src=\"assets/images/ch30_2_g_q15_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ABC=60^{^{\\circ}}$，$\\therefore \\angle BAC+\\angle BCA=120^{^{\\circ}}$．<br>$\\because AM$、$CM$分别平分$\\angle BAC$、$\\angle BCA$，$\\therefore \\angle MAC+\\angle MCA=60^{^{\\circ}}$，$\\therefore \\angle AMC=120^{^{\\circ}}$．<br>$\\therefore$点$M$在以$AC$为弦、$AC$所对圆周角为$120^{^{\\circ}}$的$\\odot N$上，且圆心角$\\angle ANC=120^{^{\\circ}}$，<br>$\\therefore \\angle ABC+\\angle ANC=180^{^{\\circ}}$，$\\therefore$点$N$在$\\odot O$上．<br>$\\because AN=CN$，$\\therefore \\angle CON=\\angle ABC=60^{^{\\circ}}$，又$ON=OC$，$\\therefore \\triangle OCN$是等边三角形，$\\therefore CN=OC=3$．<br>当点$B$在$CD$下方从点$D$运动到点$C$时，点$M$在$\\odot N$上运动所对圆心角为$\\angle CNB=90^{^{\\circ}}$（当$B$与$D$重合时$\\angle CND=90^{^{\\circ}}$），<br>$\\therefore \\triangle ABC$内心的运动路线长为$\\frac{90\\pi \\times 3}{180}=\\frac{3}{2}\\pi$．"
+    "analysis": "本题考查圆周角定理、切线的判定、含$30^{\\circ}$角的直角三角形、三角形内心及动点轨迹弧长计算．<br>（1）连接$AO$、$AD$，分别求出$\\angle PAD=30^{\\circ}$、$\\angle OAD=60^{\\circ}$，得$\\angle PAO=90^{\\circ}$，从而证得$PA$是$\\odot O$的切线；<br>（2）由（1）知$AD=PD=3$、$\\angle ACD=30^{\\circ}$、$\\angle CAD=90^{\\circ}$，得$CD=2AD=6$；<br>（3）设$\\triangle ABC$的内心为$M$，由$\\angle AMC=120^{\\circ}$确定点$M$在以点$N$为圆心、$NC=3$为半径的圆弧上运动，求出圆心角为$90^{\\circ}$，再由弧长公式求得运动路线长为$\\frac{3}{2}\\pi$．",
+    "detail": "解：（1）证明：如图，连接$AO$、$AD$，<br><img src=\"assets/images/ch30_2_g_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because CD$是$\\odot O$的直径，$\\therefore \\angle CAD=90^{\\circ}$．<br>$\\because \\angle B=60^{\\circ}$，$\\therefore \\angle ADC=\\angle B=60^{\\circ}$．<br>又$\\because AO=DO$，$\\therefore \\triangle AOD$是等边三角形，$\\therefore \\angle OAD=60^{\\circ}$．<br>$\\because \\angle CAD=90^{\\circ}$，$\\angle ADC=60^{\\circ}$，$\\therefore \\angle ACP=30^{\\circ}$．<br>又$\\because AP=AC$，$\\therefore \\angle P=\\angle ACP=30^{\\circ}$，<br>$\\therefore \\angle PAD=\\angle ADC-\\angle P=60^{\\circ}-30^{\\circ}=30^{\\circ}$，<br>$\\therefore \\angle PAO=\\angle PAD+\\angle OAD=30^{\\circ}+60^{\\circ}=90^{\\circ}$，即$AO\\perp PA$．<br>又$\\because OA$是$\\odot O$的半径，$\\therefore PA$是$\\odot O$的切线．<br>（2）由（1）知$\\angle P=\\angle PAD=30^{\\circ}$，$\\therefore AD=PD=3$．<br>在$Rt\\triangle CAD$中，$\\angle ACD=30^{\\circ}$，$\\angle CAD=90^{\\circ}$，$\\therefore CD=2AD=6$，即$\\odot O$的直径为$6$．<br>（3）如图，设$\\triangle ABC$的内心为$M$，连接$AM$、$CM$、$BM$，作$\\triangle AMC$的外接圆$\\odot N$，连接$AN$、$CN$、$ON$．<br><img src=\"assets/images/ch30_2_g_q15_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ABC=60^{\\circ}$，$\\therefore \\angle BAC+\\angle BCA=120^{\\circ}$．<br>$\\because AM$、$CM$分别平分$\\angle BAC$、$\\angle BCA$，$\\therefore \\angle MAC+\\angle MCA=60^{\\circ}$，$\\therefore \\angle AMC=120^{\\circ}$．<br>$\\therefore$点$M$在以$AC$为弦、$AC$所对圆周角为$120^{\\circ}$的$\\odot N$上，且圆心角$\\angle ANC=120^{\\circ}$，<br>$\\therefore \\angle ABC+\\angle ANC=180^{\\circ}$，$\\therefore$点$N$在$\\odot O$上．<br>$\\because AN=CN$，$\\therefore \\angle CON=\\angle ABC=60^{\\circ}$，又$ON=OC$，$\\therefore \\triangle OCN$是等边三角形，$\\therefore CN=OC=3$．<br>当点$B$在$CD$下方从点$D$运动到点$C$时，点$M$在$\\odot N$上运动所对圆心角为$\\angle CNB=90^{\\circ}$（当$B$与$D$重合时$\\angle CND=90^{\\circ}$），<br>$\\therefore \\triangle ABC$内心的运动路线长为$\\frac{90\\pi \\times 3}{180}=\\frac{3}{2}\\pi$．"
   },
   {
     "id": "ch30_2_t_q1",
@@ -74543,14 +74527,14 @@ window.QUESTION_BANK = [
     "chapter": "30.2 三角形的内切圆",
     "stem": "如图，$\\odot O$是等边$\\triangle ABC$的内切圆，分别切$AB$、$BC$、$AC$于点$E$、$F$、$D$，$P$是$\\overset{\\frown}{DF}$上一点，则$\\angle EPF$的度数是（　　）<br><img src=\"assets/images/ch30_2_t_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $60^{^{\\circ}}$",
-      "B. $65^{^{\\circ}}$",
-      "C. $68^{^{\\circ}}$",
-      "D. $70^{^{\\circ}}$"
+      "A. $60^{\\circ}$",
+      "B. $65^{\\circ}$",
+      "C. $68^{\\circ}$",
+      "D. $70^{\\circ}$"
     ],
     "answer": "A",
-    "analysis": "连接$OE$、$OF$，由切线的性质得$\\angle OEB=\\angle OFB=90^{^{\\circ}}$，由等边三角形性质得$\\angle B=60^{^{\\circ}}$，再由四边形内角和求出$\\angle EOF=120^{^{\\circ}}$，最后由圆周角定理即可得出答案．",
-    "detail": "解：如图所示，连接$OE$、$OF$，<br><img src=\"assets/images/ch30_2_t_q1_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是$\\triangle ABC$的内切圆，$\\therefore OE\\perp AB$，$OF\\perp BC$，$\\therefore \\angle OEB=\\angle OFB=90^{^{\\circ}}$．<br>$\\because \\triangle ABC$是等边三角形，$\\therefore \\angle B=60^{^{\\circ}}$，<br>$\\therefore \\angle EOF=360^{^{\\circ}}-90^{^{\\circ}}-90^{^{\\circ}}-60^{^{\\circ}}=120^{^{\\circ}}$，<br>$\\therefore \\angle EPF=\\frac{1}{2}\\angle EOF=60^{^{\\circ}}$．<br>故选：A．"
+    "analysis": "连接$OE$、$OF$，由切线的性质得$\\angle OEB=\\angle OFB=90^{\\circ}$，由等边三角形性质得$\\angle B=60^{\\circ}$，再由四边形内角和求出$\\angle EOF=120^{\\circ}$，最后由圆周角定理即可得出答案．",
+    "detail": "解：如图所示，连接$OE$、$OF$，<br><img src=\"assets/images/ch30_2_t_q1_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是$\\triangle ABC$的内切圆，$\\therefore OE\\perp AB$，$OF\\perp BC$，$\\therefore \\angle OEB=\\angle OFB=90^{\\circ}$．<br>$\\because \\triangle ABC$是等边三角形，$\\therefore \\angle B=60^{\\circ}$，<br>$\\therefore \\angle EOF=360^{\\circ}-90^{\\circ}-90^{\\circ}-60^{\\circ}=120^{\\circ}$，<br>$\\therefore \\angle EPF=\\frac{1}{2}\\angle EOF=60^{\\circ}$．<br>故选：A．"
   },
   {
     "id": "ch30_2_t_q2",
@@ -74616,7 +74600,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "连接$OB$、$OC$，设$BC$与$\\odot O$相切于点$D$，连接$OD$，解$Rt\\triangle OBD$求得$BD$，即可得出等边三角形的边长．",
-    "detail": "解：如图，连接$OB$、$OC$，设$BC$与$\\odot O$相切于点$D$，连接$OD$，<br><img src=\"assets/images/ch30_2_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\triangle ABC$是等边三角形，$\\therefore \\angle ABC=\\angle ACB=60^{^{\\circ}}$．<br>$\\because \\odot O$是$\\triangle ABC$的内切圆，$\\therefore \\angle OBD=\\angle OCD=30^{^{\\circ}}$，$OD\\perp BC$，<br>$\\therefore OB=OC$，$BD=CD=\\frac{1}{2}BC$．<br>在$Rt\\triangle OBD$中，$tan30^{^{\\circ}}=\\frac{OD}{BD}$，$\\therefore BD=\\frac{OD}{tan30^{^{\\circ}}}=\\sqrt{3}OD=2\\sqrt{3}$，<br>$\\therefore BC=2BD=4\\sqrt{3}$．<br>故选：C．"
+    "detail": "解：如图，连接$OB$、$OC$，设$BC$与$\\odot O$相切于点$D$，连接$OD$，<br><img src=\"assets/images/ch30_2_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\triangle ABC$是等边三角形，$\\therefore \\angle ABC=\\angle ACB=60^{\\circ}$．<br>$\\because \\odot O$是$\\triangle ABC$的内切圆，$\\therefore \\angle OBD=\\angle OCD=30^{\\circ}$，$OD\\perp BC$，<br>$\\therefore OB=OC$，$BD=CD=\\frac{1}{2}BC$．<br>在$Rt\\triangle OBD$中，$tan30^{\\circ}=\\frac{OD}{BD}$，$\\therefore BD=\\frac{OD}{tan30^{\\circ}}=\\sqrt{3}OD=2\\sqrt{3}$，<br>$\\therefore BC=2BD=4\\sqrt{3}$．<br>故选：C．"
   },
   {
     "id": "ch30_2_t_q5",
@@ -74629,7 +74613,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三角形内切圆与外接圆综合、利用垂径定理求值、圆周角定理、等边三角形的判定和性质",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，在$\\triangle ABC$中，$\\angle BAC=60^{^{\\circ}}$，$BC=3$，内心为$I$，连接$AI$并延长交$\\triangle ABC$的外接圆于点$D$，若$\\angle ABD=45^{^{\\circ}}$，则$AI$ =（　　）<br><img src=\"assets/images/ch30_2_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$\\triangle ABC$中，$\\angle BAC=60^{\\circ}$，$BC=3$，内心为$I$，连接$AI$并延长交$\\triangle ABC$的外接圆于点$D$，若$\\angle ABD=45^{\\circ}$，则$AI$ =（　　）<br><img src=\"assets/images/ch30_2_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $\\sqrt{3}-1$",
       "B. $1$",
@@ -74638,7 +74622,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "设$\\triangle ABC$的外接圆圆心为$O$，连接$AO$、$BO$、$DO$、$BI$，根据圆周角定理证得$\\triangle OBD$是等边三角形，再由垂径定理求得$DB=\\sqrt{3}$，结合内心性质证得$DI=DB=\\sqrt{3}$，最后在等腰直角$\\triangle AOD$中求出$AD=\\sqrt{6}$即可得$AI$．",
-    "detail": "解：如图，设$\\triangle ABC$的外接圆圆心为$O$，连接$AO$、$BO$、$DO$、$BI$，设$OD$交$BC$于点$E$．<br><img src=\"assets/images/ch30_2_t_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$在$\\triangle ABC$中，$\\angle BAC=60^{^{\\circ}}$，点$I$为内心，$\\therefore AD$平分$\\angle BAC$，$\\therefore \\angle BAD=\\angle CAD=30^{^{\\circ}}$，<br>$\\therefore \\angle BOD=2\\angle BAD=60^{^{\\circ}}$．又$\\because OB=OD$，$\\therefore \\triangle OBD$是等边三角形，$\\therefore DB=OD=OB=OA$．<br>$\\because \\angle BAD=\\angle CAD=30^{^{\\circ}}$，$\\therefore \\overset{\\frown}{BD}=\\overset{\\frown}{CD}$，$\\therefore OD\\perp BC$，$BE=CE=\\frac{1}{2}BC=\\frac{3}{2}$．<br>$\\because \\angle CBD=\\angle CAD=30^{^{\\circ}}$，$\\therefore DE=BE\\cdot tan30^{^{\\circ}}=\\frac{3}{2}\\times \\frac{\\sqrt{3}}{3}=\\frac{\\sqrt{3}}{2}$，$\\therefore DB=2DE=\\sqrt{3}$．<br>$\\because$点$I$是$\\triangle ABC$的内心，$\\therefore \\angle IBA=\\angle CBI$，<br>又$\\because \\angle DBI=\\angle DBC+\\angle CBI$，$\\angle DIB=\\angle IAB+\\angle IBA$，$\\angle DBC=\\angle IAB=30^{^{\\circ}}$，<br>$\\therefore \\angle DBI=\\angle DIB$，$\\therefore DI=DB=\\sqrt{3}$．<br>$\\because \\angle ABD=45^{^{\\circ}}$，$\\therefore \\angle AOD=2\\angle ABD=90^{^{\\circ}}$．<br>又$\\because OA=OD=DB=\\sqrt{3}$，$\\therefore AD=\\sqrt{2}OA=\\sqrt{6}$，<br>$\\therefore AI=AD-DI=\\sqrt{6}-\\sqrt{3}$．<br>故选：D．"
+    "detail": "解：如图，设$\\triangle ABC$的外接圆圆心为$O$，连接$AO$、$BO$、$DO$、$BI$，设$OD$交$BC$于点$E$．<br><img src=\"assets/images/ch30_2_t_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$在$\\triangle ABC$中，$\\angle BAC=60^{\\circ}$，点$I$为内心，$\\therefore AD$平分$\\angle BAC$，$\\therefore \\angle BAD=\\angle CAD=30^{\\circ}$，<br>$\\therefore \\angle BOD=2\\angle BAD=60^{\\circ}$．又$\\because OB=OD$，$\\therefore \\triangle OBD$是等边三角形，$\\therefore DB=OD=OB=OA$．<br>$\\because \\angle BAD=\\angle CAD=30^{\\circ}$，$\\therefore \\overset{\\frown}{BD}=\\overset{\\frown}{CD}$，$\\therefore OD\\perp BC$，$BE=CE=\\frac{1}{2}BC=\\frac{3}{2}$．<br>$\\because \\angle CBD=\\angle CAD=30^{\\circ}$，$\\therefore DE=BE\\cdot tan30^{\\circ}=\\frac{3}{2}\\times \\frac{\\sqrt{3}}{3}=\\frac{\\sqrt{3}}{2}$，$\\therefore DB=2DE=\\sqrt{3}$．<br>$\\because$点$I$是$\\triangle ABC$的内心，$\\therefore \\angle IBA=\\angle CBI$，<br>又$\\because \\angle DBI=\\angle DBC+\\angle CBI$，$\\angle DIB=\\angle IAB+\\angle IBA$，$\\angle DBC=\\angle IAB=30^{\\circ}$，<br>$\\therefore \\angle DBI=\\angle DIB$，$\\therefore DI=DB=\\sqrt{3}$．<br>$\\because \\angle ABD=45^{\\circ}$，$\\therefore \\angle AOD=2\\angle ABD=90^{\\circ}$．<br>又$\\because OA=OD=DB=\\sqrt{3}$，$\\therefore AD=\\sqrt{2}OA=\\sqrt{6}$，<br>$\\therefore AI=AD-DI=\\sqrt{6}-\\sqrt{3}$．<br>故选：D．"
   },
   {
     "id": "ch30_2_t_q6",
@@ -74651,11 +74635,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "圆周角定理、切线的性质定理、多边形内角和问题、三角形内心有关应用",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图所示，$\\triangle ABC$的内切圆$\\odot O$与$AB$、$BC$、$AC$分别相切于点$D$、$E$、$F$，若$\\angle DEF=55^{^{\\circ}}$，则$\\angle A$的度数是______．<br><img src=\"assets/images/ch30_2_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图所示，$\\triangle ABC$的内切圆$\\odot O$与$AB$、$BC$、$AC$分别相切于点$D$、$E$、$F$，若$\\angle DEF=55^{\\circ}$，则$\\angle A$的度数是______．<br><img src=\"assets/images/ch30_2_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$70^{^{\\circ}}$",
-    "analysis": "连接$OD$、$OF$，先由圆周角定理得到$\\angle DOF=2\\angle DEF=110^{^{\\circ}}$，再由切线的性质得$\\angle ADO=\\angle AFO=90^{^{\\circ}}$，最后由四边形内角和求出$\\angle A$的度数．",
-    "detail": "解：如图，连接$OD$、$OF$，<br><img src=\"assets/images/ch30_2_t_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle DEF=55^{^{\\circ}}$，$\\therefore \\angle DOF=2\\angle DEF=110^{^{\\circ}}$．<br>$\\because \\triangle ABC$的内切圆$\\odot O$与$AB$、$BC$、$AC$分别相切于点$D$、$E$、$F$，<br>$\\therefore OD\\perp AB$，$OF\\perp AC$，$\\therefore \\angle ADO=\\angle AFO=90^{^{\\circ}}$，<br>$\\therefore \\angle A+\\angle DOF=180^{^{\\circ}}$，$\\therefore \\angle A=180^{^{\\circ}}-110^{^{\\circ}}=70^{^{\\circ}}$．<br>故答案为：$70^{^{\\circ}}$．"
+    "answer": "$70^{\\circ}$",
+    "analysis": "连接$OD$、$OF$，先由圆周角定理得到$\\angle DOF=2\\angle DEF=110^{\\circ}$，再由切线的性质得$\\angle ADO=\\angle AFO=90^{\\circ}$，最后由四边形内角和求出$\\angle A$的度数．",
+    "detail": "解：如图，连接$OD$、$OF$，<br><img src=\"assets/images/ch30_2_t_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle DEF=55^{\\circ}$，$\\therefore \\angle DOF=2\\angle DEF=110^{\\circ}$．<br>$\\because \\triangle ABC$的内切圆$\\odot O$与$AB$、$BC$、$AC$分别相切于点$D$、$E$、$F$，<br>$\\therefore OD\\perp AB$，$OF\\perp AC$，$\\therefore \\angle ADO=\\angle AFO=90^{\\circ}$，<br>$\\therefore \\angle A+\\angle DOF=180^{\\circ}$，$\\therefore \\angle A=180^{\\circ}-110^{\\circ}=70^{\\circ}$．<br>故答案为：$70^{\\circ}$．"
   },
   {
     "id": "ch30_2_t_q7",
@@ -74668,11 +74652,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三角形内角和定理的应用、应用切线长定理求解、圆外切四边形模型",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，$\\odot O$是四边形$ABCD$的内切圆，若$\\angle BOC=118^{^{\\circ}}$，则$\\angle AOD$ = ______．<br><img src=\"assets/images/ch30_2_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$\\odot O$是四边形$ABCD$的内切圆，若$\\angle BOC=118^{\\circ}$，则$\\angle AOD$ = ______．<br><img src=\"assets/images/ch30_2_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$62^{^{\\circ}}$",
-    "analysis": "由切线长定理得$\\angle 1=\\frac{1}{2}\\angle ABC$，$\\angle 2=\\frac{1}{2}\\angle BCD$，$\\angle 3=\\frac{1}{2}\\angle BAD$，$\\angle 4=\\frac{1}{2}\\angle ADC$，利用三角形内角和求出$\\angle 1+\\angle 2=62^{^{\\circ}}$，进而由四边形内角和求出$\\angle 3+\\angle 4=118^{^{\\circ}}$，即可求得$\\angle AOD$．",
-    "detail": "解：如图，标注$\\angle 1$、$\\angle 2$、$\\angle 3$、$\\angle 4$，<br><img src=\"assets/images/ch30_2_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是四边形$ABCD$的内切圆，<br>$\\therefore OB$平分$\\angle ABC$，$OC$平分$\\angle BCD$，$OA$平分$\\angle BAD$，$OD$平分$\\angle ADC$，<br>$\\therefore \\angle 1=\\frac{1}{2}\\angle ABC$，$\\angle 2=\\frac{1}{2}\\angle BCD$，$\\angle 3=\\frac{1}{2}\\angle BAD$，$\\angle 4=\\frac{1}{2}\\angle ADC$．<br>$\\because \\angle 1+\\angle 2=180^{^{\\circ}}-\\angle BOC=180^{^{\\circ}}-118^{^{\\circ}}=62^{^{\\circ}}$，<br>$\\therefore \\angle ABC+\\angle BCD=2(\\angle 1+\\angle 2)=2\\times 62^{^{\\circ}}=124^{^{\\circ}}$，<br>$\\therefore \\angle BAD+\\angle ADC=360^{^{\\circ}}-(\\angle ABC+\\angle BCD)=360^{^{\\circ}}-124^{^{\\circ}}=236^{^{\\circ}}$，<br>$\\therefore \\angle 3+\\angle 4=\\frac{1}{2}(\\angle BAD+\\angle ADC)=\\frac{1}{2}\\times 236^{^{\\circ}}=118^{^{\\circ}}$，<br>$\\therefore \\angle AOD=180^{^{\\circ}}-(\\angle 3+\\angle 4)=180^{^{\\circ}}-118^{^{\\circ}}=62^{^{\\circ}}$．<br>故答案为：$62^{^{\\circ}}$．"
+    "answer": "$62^{\\circ}$",
+    "analysis": "由切线长定理得$\\angle 1=\\frac{1}{2}\\angle ABC$，$\\angle 2=\\frac{1}{2}\\angle BCD$，$\\angle 3=\\frac{1}{2}\\angle BAD$，$\\angle 4=\\frac{1}{2}\\angle ADC$，利用三角形内角和求出$\\angle 1+\\angle 2=62^{\\circ}$，进而由四边形内角和求出$\\angle 3+\\angle 4=118^{\\circ}$，即可求得$\\angle AOD$．",
+    "detail": "解：如图，标注$\\angle 1$、$\\angle 2$、$\\angle 3$、$\\angle 4$，<br><img src=\"assets/images/ch30_2_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是四边形$ABCD$的内切圆，<br>$\\therefore OB$平分$\\angle ABC$，$OC$平分$\\angle BCD$，$OA$平分$\\angle BAD$，$OD$平分$\\angle ADC$，<br>$\\therefore \\angle 1=\\frac{1}{2}\\angle ABC$，$\\angle 2=\\frac{1}{2}\\angle BCD$，$\\angle 3=\\frac{1}{2}\\angle BAD$，$\\angle 4=\\frac{1}{2}\\angle ADC$．<br>$\\because \\angle 1+\\angle 2=180^{\\circ}-\\angle BOC=180^{\\circ}-118^{\\circ}=62^{\\circ}$，<br>$\\therefore \\angle ABC+\\angle BCD=2(\\angle 1+\\angle 2)=2\\times 62^{\\circ}=124^{\\circ}$，<br>$\\therefore \\angle BAD+\\angle ADC=360^{\\circ}-(\\angle ABC+\\angle BCD)=360^{\\circ}-124^{\\circ}=236^{\\circ}$，<br>$\\therefore \\angle 3+\\angle 4=\\frac{1}{2}(\\angle BAD+\\angle ADC)=\\frac{1}{2}\\times 236^{\\circ}=118^{\\circ}$，<br>$\\therefore \\angle AOD=180^{\\circ}-(\\angle 3+\\angle 4)=180^{\\circ}-118^{\\circ}=62^{\\circ}$．<br>故答案为：$62^{\\circ}$．"
   },
   {
     "id": "ch30_2_t_q8",
@@ -74685,11 +74669,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用勾股定理解三角形、一般三角形周长、面积与内切圆半径的关系",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，在$\\triangle ABC$中，$\\angle ACB=90^{^{\\circ}}$，$AC=3$，$BC=4$，$CD$是边$AB$上的高，$\\odot E$、$\\odot F$分别是$\\triangle ACD$、$\\triangle BCD$的内切圆，则$\\odot E$与$\\odot F$的面积比为______．<br><img src=\"assets/images/ch30_2_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$\\triangle ABC$中，$\\angle ACB=90^{\\circ}$，$AC=3$，$BC=4$，$CD$是边$AB$上的高，$\\odot E$、$\\odot F$分别是$\\triangle ACD$、$\\triangle BCD$的内切圆，则$\\odot E$与$\\odot F$的面积比为______．<br><img src=\"assets/images/ch30_2_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$9:16$",
     "analysis": "本题考查勾股定理、三角形内切圆半径与面积公式．先由勾股定理与等面积法求出$AB$、$CD$、$AD$、$BD$的长，再利用内切圆半径与面积的关系求出两圆半径，即可计算面积比．",
-    "detail": "解：$\\because \\angle ACB=90^{^{\\circ}}$，$AC=3$，$BC=4$，$CD$是边$AB$上的高，<br>$\\therefore AB=\\sqrt{AC^{2}+BC^{2}}=5$，$CD=\\frac{AC\\cdot BC}{AB}=\\frac{12}{5}$，<br>$\\therefore AD=\\sqrt{AC^{2}-CD^{2}}=\\frac{9}{5}$，$BD=AB-AD=\\frac{16}{5}$．<br>设$\\odot E$与$\\odot F$的半径分别为$x$、$y$，由等面积法得：<br>$\\frac{1}{2}(AC+AD+CD)\\cdot x=\\frac{1}{2}AD\\cdot CD$，$\\frac{1}{2}(BC+BD+CD)\\cdot y=\\frac{1}{2}BD\\cdot CD$，<br>解得$x=\\frac{3}{5}$，$y=\\frac{4}{5}$，<br>$\\therefore \\odot E$与$\\odot F$的面积比为$\\frac{\\pi \\cdot \\left(\\frac{3}{5}\\right)^{2}}{\\pi \\cdot \\left(\\frac{4}{5}\\right)^{2}}=\\frac{9}{16}$，即$9:16$．<br>故答案为：$9:16$．"
+    "detail": "解：$\\because \\angle ACB=90^{\\circ}$，$AC=3$，$BC=4$，$CD$是边$AB$上的高，<br>$\\therefore AB=\\sqrt{AC^{2}+BC^{2}}=5$，$CD=\\frac{AC\\cdot BC}{AB}=\\frac{12}{5}$，<br>$\\therefore AD=\\sqrt{AC^{2}-CD^{2}}=\\frac{9}{5}$，$BD=AB-AD=\\frac{16}{5}$．<br>设$\\odot E$与$\\odot F$的半径分别为$x$、$y$，由等面积法得：<br>$\\frac{1}{2}(AC+AD+CD)\\cdot x=\\frac{1}{2}AD\\cdot CD$，$\\frac{1}{2}(BC+BD+CD)\\cdot y=\\frac{1}{2}BD\\cdot CD$，<br>解得$x=\\frac{3}{5}$，$y=\\frac{4}{5}$，<br>$\\therefore \\odot E$与$\\odot F$的面积比为$\\frac{\\pi \\cdot \\left(\\frac{3}{5}\\right)^{2}}{\\pi \\cdot \\left(\\frac{4}{5}\\right)^{2}}=\\frac{9}{16}$，即$9:16$．<br>故答案为：$9:16$．"
   },
   {
     "id": "ch30_2_t_q9",
@@ -74719,11 +74703,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三角形内切圆的性质、切线长定理、用勾股定理解三角形、一元二次方程的应用",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，在$Rt\\triangle ABC$中，$\\angle C=90^{^{\\circ}}$，$\\odot O$是$\\triangle ABC$的内切圆，分别与$AB$、$BC$、$CA$相切于点$D$、$E$、$F$．若$AD=6$，$BD=4$，则$\\odot O$的半径为______，$\\triangle ABC$的面积为______．<br><img src=\"assets/images/ch30_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$Rt\\triangle ABC$中，$\\angle C=90^{\\circ}$，$\\odot O$是$\\triangle ABC$的内切圆，分别与$AB$、$BC$、$CA$相切于点$D$、$E$、$F$．若$AD=6$，$BD=4$，则$\\odot O$的半径为______，$\\triangle ABC$的面积为______．<br><img src=\"assets/images/ch30_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$2$；$24$",
     "analysis": "本题考查直角三角形的内切圆、切线长定理及勾股定理．设$\\odot O$的半径为$r$，由切线长定理得$AF=AD=6$，$BE=BD=4$，结合$CE=CF=r$在$Rt\\triangle ABC$中由勾股定理列方程求出$r$，即可求得$\\triangle ABC$的面积．",
-    "detail": "解：连接$OE$、$OF$，设$\\odot O$的半径为$r$．<br>$\\because \\odot O$与$BC$、$CA$相切于点$E$、$F$，且$\\angle C=90^{^{\\circ}}$，<br>$\\therefore OE\\perp BC$，$OF\\perp AC$，$OE=OF=r$，$\\therefore$四边形$CEOF$是正方形，$\\therefore CE=CF=r$．<br>由切线长定理得$AF=AD=6$，$BE=BD=4$，$\\therefore AB=AD+BD=10$，$AC=6+r$，$BC=4+r$．<br>在$Rt\\triangle ABC$中，由勾股定理得$AC^{2}+BC^{2}=AB^{2}$，即$(6+r)^{2}+(4+r)^{2}=10^{2}$，<br>整理得$r^{2}+10r-24=0$，解得$r=2$（负值已舍去）．<br>$\\therefore AC=8$，$BC=6$，$S_{\\triangle ABC}=\\frac{1}{2}AC\\cdot BC=\\frac{1}{2}\\times 8\\times 6=24$．<br>故答案为：$2$；$24$．"
+    "detail": "解：连接$OE$、$OF$，设$\\odot O$的半径为$r$．<br>$\\because \\odot O$与$BC$、$CA$相切于点$E$、$F$，且$\\angle C=90^{\\circ}$，<br>$\\therefore OE\\perp BC$，$OF\\perp AC$，$OE=OF=r$，$\\therefore$四边形$CEOF$是正方形，$\\therefore CE=CF=r$．<br>由切线长定理得$AF=AD=6$，$BE=BD=4$，$\\therefore AB=AD+BD=10$，$AC=6+r$，$BC=4+r$．<br>在$Rt\\triangle ABC$中，由勾股定理得$AC^{2}+BC^{2}=AB^{2}$，即$(6+r)^{2}+(4+r)^{2}=10^{2}$，<br>整理得$r^{2}+10r-24=0$，解得$r=2$（负值已舍去）．<br>$\\therefore AC=8$，$BC=6$，$S_{\\triangle ABC}=\\frac{1}{2}AC\\cdot BC=\\frac{1}{2}\\times 8\\times 6=24$．<br>故答案为：$2$；$24$．"
   },
   {
     "id": "ch30_2_t_q11",
@@ -74739,8 +74723,8 @@ window.QUESTION_BANK = [
     "stem": "如图，$\\odot O$是$\\triangle ABC$的外接圆，$BC$为$\\odot O$的直径，点$E$为$\\triangle ABC$的内心，连接$AE$并延长交$\\odot O$于点$D$，连接$BD$并延长至点$F$，使得$BD=DF$，连接$CF$、$BE$．<br><img src=\"assets/images/ch30_2_t_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$DB=DE$；<br>（2）判断直线$CF$与$\\odot O$的位置关系，并说明理由．",
     "options": [],
     "answer": "（1）见解析；（2）直线$CF$与$\\odot O$相切，理由见解析",
-    "analysis": "本题考查三角形的内心、圆周角定理、等腰三角形的判定及切线的判定．<br>（1）由内心性质与圆周角定理结合三角形外角性质证得$\\angle DBE=\\angle DEB$，即可得$DB=DE$；<br>（2）连接$CD$，先证$CD=DB=DF$，再利用等边对等角与三角形内角和证得$\\angle BCF=90^{^{\\circ}}$，即$BC\\perp CF$，从而证得直线$CF$与$\\odot O$相切．",
-    "detail": "解：（1）证明：$\\because$点$E$是$\\triangle ABC$的内心，<br>$\\therefore \\angle BAE=\\angle CAE$，$\\angle EBA=\\angle EBC$．<br>$\\because \\angle BED=\\angle BAE+\\angle EBA$，$\\angle DBE=\\angle EBC+\\angle DBC$，且$\\angle DBC=\\angle EAC$，<br>$\\therefore \\angle DBE=\\angle DEB$，$\\therefore DB=DE$．<br>（2）直线$CF$与$\\odot O$相切．理由如下：如图，连接$CD$．<br><img src=\"assets/images/ch30_2_t_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because DA$平分$\\angle BAC$，$\\therefore \\angle DAB=\\angle DAC$，$\\therefore \\overset{\\frown}{BD}=\\overset{\\frown}{CD}$，$\\therefore BD=CD$．<br>又$\\because BD=DF$，$\\therefore CD=DB=DF$，$\\therefore \\angle DBC=\\angle DCB$，$\\angle F=\\angle DCF$．<br>在$\\triangle BCF$中，$\\angle DBC+\\angle DCB+\\angle DCF+\\angle F=180^{^{\\circ}}$，<br>$\\therefore 2\\angle DCB+2\\angle DCF=180^{^{\\circ}}$，$\\therefore \\angle BCF=\\angle DCB+\\angle DCF=90^{^{\\circ}}$，即$BC\\perp CF$．<br>又$\\because BC$是$\\odot O$的直径，$\\therefore$直线$CF$是$\\odot O$的切线．"
+    "analysis": "本题考查三角形的内心、圆周角定理、等腰三角形的判定及切线的判定．<br>（1）由内心性质与圆周角定理结合三角形外角性质证得$\\angle DBE=\\angle DEB$，即可得$DB=DE$；<br>（2）连接$CD$，先证$CD=DB=DF$，再利用等边对等角与三角形内角和证得$\\angle BCF=90^{\\circ}$，即$BC\\perp CF$，从而证得直线$CF$与$\\odot O$相切．",
+    "detail": "解：（1）证明：$\\because$点$E$是$\\triangle ABC$的内心，<br>$\\therefore \\angle BAE=\\angle CAE$，$\\angle EBA=\\angle EBC$．<br>$\\because \\angle BED=\\angle BAE+\\angle EBA$，$\\angle DBE=\\angle EBC+\\angle DBC$，且$\\angle DBC=\\angle EAC$，<br>$\\therefore \\angle DBE=\\angle DEB$，$\\therefore DB=DE$．<br>（2）直线$CF$与$\\odot O$相切．理由如下：如图，连接$CD$．<br><img src=\"assets/images/ch30_2_t_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because DA$平分$\\angle BAC$，$\\therefore \\angle DAB=\\angle DAC$，$\\therefore \\overset{\\frown}{BD}=\\overset{\\frown}{CD}$，$\\therefore BD=CD$．<br>又$\\because BD=DF$，$\\therefore CD=DB=DF$，$\\therefore \\angle DBC=\\angle DCB$，$\\angle F=\\angle DCF$．<br>在$\\triangle BCF$中，$\\angle DBC+\\angle DCB+\\angle DCF+\\angle F=180^{\\circ}$，<br>$\\therefore 2\\angle DCB+2\\angle DCF=180^{\\circ}$，$\\therefore \\angle BCF=\\angle DCB+\\angle DCF=90^{\\circ}$，即$BC\\perp CF$．<br>又$\\because BC$是$\\odot O$的直径，$\\therefore$直线$CF$是$\\odot O$的切线．"
   },
   {
     "id": "ch30_2_t_q12",
@@ -74753,11 +74737,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "应用切线长定理求解、三角形内心有关应用、一般三角形周长、面积与内切圆半径的关系",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，$\\odot O$为$\\triangle ABC$的内切圆，切点分别为$F$、$G$、$H$，点$D$、$E$分别为$BC$、$AC$上的点，且$DE$为$\\odot O$的切线．<br><img src=\"assets/images/ch30_2_t_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle C=40^{^{\\circ}}$，求$\\angle AOB$的度数；<br>（2）若$AC=8$，$AB=6$，$BC=9$，求$\\triangle CDE$的周长．",
+    "stem": "如图，$\\odot O$为$\\triangle ABC$的内切圆，切点分别为$F$、$G$、$H$，点$D$、$E$分别为$BC$、$AC$上的点，且$DE$为$\\odot O$的切线．<br><img src=\"assets/images/ch30_2_t_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle C=40^{\\circ}$，求$\\angle AOB$的度数；<br>（2）若$AC=8$，$AB=6$，$BC=9$，求$\\triangle CDE$的周长．",
     "options": [],
-    "answer": "（1）$110^{^{\\circ}}$；（2）$11$",
-    "analysis": "本题考查三角形内切圆的性质与切线长定理．<br>（1）由三角形内角和得$\\angle ABC+\\angle BAC=140^{^{\\circ}}$，再由内心性质求得$\\angle OAB+\\angle OBA=70^{^{\\circ}}$，即可求出$\\angle AOB$；<br>（2）设$DE$与$\\odot O$的切点为$I$，利用切线长定理将$\\triangle CDE$的周长转化为$CG+CH=AB+BC+AC-2AB$即可计算．",
-    "detail": "解：（1）$\\because \\angle C=40^{^{\\circ}}$，$\\therefore \\angle ABC+\\angle BAC=180^{^{\\circ}}-40^{^{\\circ}}=140^{^{\\circ}}$．<br>$\\because \\odot O$为$\\triangle ABC$的内切圆，$\\therefore \\angle BAO=\\angle CAO$，$\\angle ABO=\\angle CBO$，<br>$\\therefore \\angle OAB+\\angle OBA=\\frac{1}{2}\\times 140^{^{\\circ}}=70^{^{\\circ}}$，<br>$\\therefore \\angle AOB=180^{^{\\circ}}-70^{^{\\circ}}=110^{^{\\circ}}$．<br>（2）如图，设$DE$与$\\odot O$的切点为$I$．<br><img src=\"assets/images/ch30_2_t_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由切线长定理得$EH=EI$，$DI=DG$，<br>$\\therefore \\triangle CDE$的周长为$CD+CE+DE$<br>= $CD+CE+EI+DI$<br>= $CD+CE+EH+DG$<br>= $CG+CH$．<br>又$\\because AF=AH$，$BF=BG$，$CG=CH$，<br>$\\therefore CG+CH=(AB+BC+AC)-(AH+AF+BF+BG)$<br>= $8+6+9-2AB$<br>= $23-2\\times 6$<br>= $11$．"
+    "answer": "（1）$110^{\\circ}$；（2）$11$",
+    "analysis": "本题考查三角形内切圆的性质与切线长定理．<br>（1）由三角形内角和得$\\angle ABC+\\angle BAC=140^{\\circ}$，再由内心性质求得$\\angle OAB+\\angle OBA=70^{\\circ}$，即可求出$\\angle AOB$；<br>（2）设$DE$与$\\odot O$的切点为$I$，利用切线长定理将$\\triangle CDE$的周长转化为$CG+CH=AB+BC+AC-2AB$即可计算．",
+    "detail": "解：（1）$\\because \\angle C=40^{\\circ}$，$\\therefore \\angle ABC+\\angle BAC=180^{\\circ}-40^{\\circ}=140^{\\circ}$．<br>$\\because \\odot O$为$\\triangle ABC$的内切圆，$\\therefore \\angle BAO=\\angle CAO$，$\\angle ABO=\\angle CBO$，<br>$\\therefore \\angle OAB+\\angle OBA=\\frac{1}{2}\\times 140^{\\circ}=70^{\\circ}$，<br>$\\therefore \\angle AOB=180^{\\circ}-70^{\\circ}=110^{\\circ}$．<br>（2）如图，设$DE$与$\\odot O$的切点为$I$．<br><img src=\"assets/images/ch30_2_t_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由切线长定理得$EH=EI$，$DI=DG$，<br>$\\therefore \\triangle CDE$的周长为$CD+CE+DE$<br>= $CD+CE+EI+DI$<br>= $CD+CE+EH+DG$<br>= $CG+CH$．<br>又$\\because AF=AH$，$BF=BG$，$CG=CH$，<br>$\\therefore CG+CH=(AB+BC+AC)-(AH+AF+BF+BG)$<br>= $8+6+9-2AB$<br>= $23-2\\times 6$<br>= $11$．"
   },
   {
     "id": "ch30_2_t_q13",
@@ -74787,11 +74771,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "已知圆内接四边形求角度、三角形内切圆与外接圆综合、三角形内角和定理、等角对等边、半圆（直径）所对的圆周角是直角、三角形内心有关应用",
     "chapter": "30.2 三角形的内切圆",
-    "stem": "如图，$AB$是$\\odot O$的直径，$\\triangle ABC$内接于$\\odot O$，点$E$是$\\triangle ABC$的内心，$CE$的延长线与$\\odot O$交于点$D$，$F$是$\\overset{\\frown}{BC}$上任意一点，连接$AD$、$BD$、$BF$、$CF$．<br><img src=\"assets/images/ch30_2_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle F=110^{^{\\circ}}$，求$\\angle ABC$的度数；<br>（2）若$\\overset{\\frown}{AC}=\\overset{\\frown}{CF}$，$\\angle BCF=\\alpha $，$\\angle F=\\beta $，请直接写出$\\alpha $与$\\beta $的数量关系；<br>（3）找出图中所有与$DE$相等的线段，并证明．",
+    "stem": "如图，$AB$是$\\odot O$的直径，$\\triangle ABC$内接于$\\odot O$，点$E$是$\\triangle ABC$的内心，$CE$的延长线与$\\odot O$交于点$D$，$F$是$\\overset{\\frown}{BC}$上任意一点，连接$AD$、$BD$、$BF$、$CF$．<br><img src=\"assets/images/ch30_2_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle F=110^{\\circ}$，求$\\angle ABC$的度数；<br>（2）若$\\overset{\\frown}{AC}=\\overset{\\frown}{CF}$，$\\angle BCF=\\alpha $，$\\angle F=\\beta $，请直接写出$\\alpha $与$\\beta $的数量关系；<br>（3）找出图中所有与$DE$相等的线段，并证明．",
     "options": [],
-    "answer": "（1）$20^{^{\\circ}}$；（2）$\\alpha +2\\beta =270^{^{\\circ}}$；（3）$AD=BD=DE$，证明见解析",
-    "analysis": "本题考查圆周角定理、圆内接四边形的性质、三角形的内心及等角对等边．<br>（1）由圆内接四边形对角互补得$\\angle CAB=70^{^{\\circ}}$，结合直径所对圆周角$\\angle ACB=90^{^{\\circ}}$即可求得$\\angle ABC$；<br>（2）同（1）表示出$\\angle ABC=\\beta -90^{^{\\circ}}$，由等弧所对圆周角相等得$\\angle CBF=\\angle ABC$，在$\\triangle BCF$中由内角和定理即可得出$\\alpha $与$\\beta $的数量关系；<br>（3）连接$AE$，利用内心性质、三角形外角与圆周角定理证得$\\angle DAE=\\angle DEA$和$\\angle DAB=\\angle DBA$，从而证得$AD=BD=DE$．",
-    "detail": "解：（1）$\\because \\triangle ABC$内接于$\\odot O$，点$F$在$\\overset{\\frown}{BC}$上，$\\therefore$四边形$ABFC$为圆内接四边形，<br>$\\therefore \\angle CAB=180^{^{\\circ}}-\\angle F=180^{^{\\circ}}-110^{^{\\circ}}=70^{^{\\circ}}$．<br>$\\because AB$是$\\odot O$的直径，$\\therefore \\angle ACB=90^{^{\\circ}}$，$\\therefore \\angle ABC=90^{^{\\circ}}-\\angle CAB=20^{^{\\circ}}$．<br>（2）同（1）可得$\\angle ABC=90^{^{\\circ}}-\\angle CAB=90^{^{\\circ}}-(180^{^{\\circ}}-\\beta )=\\beta -90^{^{\\circ}}$．<br>$\\because \\overset{\\frown}{AC}=\\overset{\\frown}{CF}$，$\\therefore \\angle CBF=\\angle ABC=\\beta -90^{^{\\circ}}$．<br>在$\\triangle BCF$中，$\\angle F+\\angle FCB+\\angle FBC=180^{^{\\circ}}$，$\\therefore \\beta +\\alpha +\\beta -90^{^{\\circ}}=180^{^{\\circ}}$，即$\\alpha +2\\beta =270^{^{\\circ}}$．<br>（3）与$DE$相等的线段为$AD$、$BD$（即$AD=BD=DE$）．证明如下：如图，连接$AE$．<br><img src=\"assets/images/ch30_2_t_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$点$E$是$\\triangle ABC$的内心，$\\therefore AE$平分$\\angle CAB$，$CE$平分$\\angle ACB$，<br>$\\therefore \\angle EAC=\\angle EAB$，$\\angle ACD=\\angle BCD$．<br>$\\because \\angle DAE=\\angle BAD+\\angle BAE$，$\\angle DEA=\\angle ACD+\\angle EAC$，且$\\angle DAB=\\angle DCB=\\angle ACD$，<br>$\\therefore \\angle DAE=\\angle DEA$，$\\therefore AD=DE$．<br>又$\\because \\angle ABD=\\angle ACD=\\angle DAB$，$\\therefore AD=BD$，$\\therefore AD=BD=DE$．"
+    "answer": "（1）$20^{\\circ}$；（2）$\\alpha +2\\beta =270^{\\circ}$；（3）$AD=BD=DE$，证明见解析",
+    "analysis": "本题考查圆周角定理、圆内接四边形的性质、三角形的内心及等角对等边．<br>（1）由圆内接四边形对角互补得$\\angle CAB=70^{\\circ}$，结合直径所对圆周角$\\angle ACB=90^{\\circ}$即可求得$\\angle ABC$；<br>（2）同（1）表示出$\\angle ABC=\\beta -90^{\\circ}$，由等弧所对圆周角相等得$\\angle CBF=\\angle ABC$，在$\\triangle BCF$中由内角和定理即可得出$\\alpha $与$\\beta $的数量关系；<br>（3）连接$AE$，利用内心性质、三角形外角与圆周角定理证得$\\angle DAE=\\angle DEA$和$\\angle DAB=\\angle DBA$，从而证得$AD=BD=DE$．",
+    "detail": "解：（1）$\\because \\triangle ABC$内接于$\\odot O$，点$F$在$\\overset{\\frown}{BC}$上，$\\therefore$四边形$ABFC$为圆内接四边形，<br>$\\therefore \\angle CAB=180^{\\circ}-\\angle F=180^{\\circ}-110^{\\circ}=70^{\\circ}$．<br>$\\because AB$是$\\odot O$的直径，$\\therefore \\angle ACB=90^{\\circ}$，$\\therefore \\angle ABC=90^{\\circ}-\\angle CAB=20^{\\circ}$．<br>（2）同（1）可得$\\angle ABC=90^{\\circ}-\\angle CAB=90^{\\circ}-(180^{\\circ}-\\beta )=\\beta -90^{\\circ}$．<br>$\\because \\overset{\\frown}{AC}=\\overset{\\frown}{CF}$，$\\therefore \\angle CBF=\\angle ABC=\\beta -90^{\\circ}$．<br>在$\\triangle BCF$中，$\\angle F+\\angle FCB+\\angle FBC=180^{\\circ}$，$\\therefore \\beta +\\alpha +\\beta -90^{\\circ}=180^{\\circ}$，即$\\alpha +2\\beta =270^{\\circ}$．<br>（3）与$DE$相等的线段为$AD$、$BD$（即$AD=BD=DE$）．证明如下：如图，连接$AE$．<br><img src=\"assets/images/ch30_2_t_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$点$E$是$\\triangle ABC$的内心，$\\therefore AE$平分$\\angle CAB$，$CE$平分$\\angle ACB$，<br>$\\therefore \\angle EAC=\\angle EAB$，$\\angle ACD=\\angle BCD$．<br>$\\because \\angle DAE=\\angle BAD+\\angle BAE$，$\\angle DEA=\\angle ACD+\\angle EAC$，且$\\angle DAB=\\angle DCB=\\angle ACD$，<br>$\\therefore \\angle DAE=\\angle DEA$，$\\therefore AD=DE$．<br>又$\\because \\angle ABD=\\angle ACD=\\angle DAB$，$\\therefore AD=BD$，$\\therefore AD=BD=DE$．"
   },
   {
     "id": "ch30_2_t_q15",
@@ -74823,7 +74807,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "正十边形的中心角度数是（　　）",
     "options": [
-      "A. $72^{\\circ}$ B. $36^{\\circ}$ C. $30^{\\circ}$ D. $18^{\\circ}$"
+      "A. $72^{\\circ}$",
+      "B. $36^{\\circ}$",
+      "C. $30^{\\circ}$",
+      "D. $18^{\\circ}$"
     ],
     "answer": "B",
     "analysis": "本题主要考查求正多边形的中心角度数，正多边形的中心角度数等于 $360^{\\circ}$ 除以边数．",
@@ -74842,7 +74829,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，这是一枚 2025 年发行的正十二边形纪念币，则该正十二边形的中心角为（　　）<br><img src=\"assets/images/ch30_3_l1_b_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $30^{\\circ}$ B. $40^{\\circ}$ C. $50^{\\circ}$ D. $60^{\\circ}$"
+      "A. $30^{\\circ}$",
+      "B. $40^{\\circ}$",
+      "C. $50^{\\circ}$",
+      "D. $60^{\\circ}$"
     ],
     "answer": "A",
     "analysis": "本题考查正多边形的中心角，直接用 $360^{\\circ}$ 除以边数 $12$ 求解即可．",
@@ -74861,7 +74851,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如果一个正多边形的中心角是 $72^{\\circ}$，那么这个正多边形的边数是（　　）",
     "options": [
-      "A. $8$ B. $7$ C. $6$ D. $5$"
+      "A. $8$",
+      "B. $7$",
+      "C. $6$",
+      "D. $5$"
     ],
     "answer": "D",
     "analysis": "本题考查正多边形的中心角与边数的关系，由边数 $n=360^{\\circ}\\div$ 中心角计算即可．",
@@ -74880,7 +74873,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "一个正多边形的中心角为 $45^{\\circ}$，这个正多边形的边数是（　　）",
     "options": [
-      "A. $6$ B. $7$ C. $8$ D. $9$"
+      "A. $6$",
+      "B. $7$",
+      "C. $8$",
+      "D. $9$"
     ],
     "answer": "C",
     "analysis": "本题主要考查正多边形的性质，根据中心角 $=360^{\\circ}\\div$ 边数列方程求解即可．",
@@ -74899,7 +74895,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "若正六边形的边长为 $2$，则它的外接圆的面积为（　　）",
     "options": [
-      "A. $2\\pi$ B. $4\\pi$ C. $\\sqrt{3}\\pi$ D. $3\\pi$"
+      "A. $2\\pi$",
+      "B. $4\\pi$",
+      "C. $\\sqrt{3}\\pi$",
+      "D. $3\\pi$"
     ],
     "answer": "B",
     "analysis": "利用正六边形的性质可知正六边形的边长等于其外接圆的半径，再结合圆的面积公式计算即可．",
@@ -74918,7 +74917,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "在中国传统文化中，“六”是一个吉祥的数字，六边形因此天然承载了美好的祝愿．如图，正六边形 $ABCDEF$ 内接于 $\\odot O$，若正六边形 $ABCDEF$ 的周长为 $18 cm$，则 $\\odot O$ 的半径为（　　）<br><img src=\"assets/images/ch30_3_l1_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $1.5 cm$ B. $3 cm$ C. $4 cm$ D. $6 cm$"
+      "A. $1.5 cm$",
+      "B. $3 cm$",
+      "C. $4 cm$",
+      "D. $6 cm$"
     ],
     "answer": "B",
     "analysis": "连接 $OA$、$OB$，由周长求出边长 $AB=3 cm$ 及中心角 $\\angle AOB=60^{\\circ}$，证明 $\\triangle AOB$ 为等边三角形即可得出半径．",
@@ -75090,8 +75092,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "正六边形的边长为 $2$，下列有关这个正六边形的结论中错误的是（　　）",
     "options": [
-      "A. 中心角是 $60^{\\circ}$ B. 内角是 $120^{\\circ}$",
-      "C. 边心距为 $1$ D. 半径为 $2$"
+      "A. 中心角是 $60^{\\circ}$",
+      "B. 内角是 $120^{\\circ}$",
+      "C. 边心距为 $1$",
+      "D. 半径为 $2$"
     ],
     "answer": "C",
     "analysis": "根据正多边形中心角、内角、边心距、半径的定义，并结合边长为 $2$ 逐项判断即可．",
@@ -75110,7 +75114,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，$AB$ 是 $\\odot O$ 的内接正 $n$ 边形的一边，点 $C$ 在 $\\odot O$ 上．若 $\\angle ACB=15^{\\circ}$，则 $n$ 的值是（　　）<br><img src=\"assets/images/ch30_3_l1_g_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $10$ B. $12$ C. $14$ D. $15$"
+      "A. $10$",
+      "B. $12$",
+      "C. $14$",
+      "D. $15$"
     ],
     "answer": "B",
     "analysis": "先根据圆周角定理求出圆心角 $\\angle AOB$ 的度数，再根据正 $n$ 边形的中心角公式求出 $n$ 的值即可．",
@@ -75129,7 +75136,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，在正 $n$ 边形中，$\\angle ADB=20^{\\circ}$，则 $n$ 的值是（　　）<br><img src=\"assets/images/ch30_3_l1_g_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $8$ B. $9$ C. $10$ D. $18$"
+      "A. $8$",
+      "B. $9$",
+      "C. $10$",
+      "D. $18$"
     ],
     "answer": "B",
     "analysis": "根据圆周角定理得到正 $n$ 边形的中心角 $\\angle AOB=40^{\\circ}$，再根据中心角公式求出 $n$ 的值即可．",
@@ -75148,7 +75158,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，$AB$ 是 $\\odot O$ 内接正 $n$ 边形的一条边，$\\angle OBA=72^{\\circ}$，这个正 $n$ 边形的内角和是（　　）<br><img src=\"assets/images/ch30_3_l1_g_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $900^{\\circ}$ B. $1080^{\\circ}$ C. $1440^{\\circ}$ D. $1800^{\\circ}$"
+      "A. $900^{\\circ}$",
+      "B. $1080^{\\circ}$",
+      "C. $1440^{\\circ}$",
+      "D. $1800^{\\circ}$"
     ],
     "answer": "C",
     "analysis": "先利用等腰三角形的性质结合三角形内角和定理求出中心角 $\\angle AOB$，进而求出边数 $n$，再利用多边形内角和公式计算即可．",
@@ -75167,7 +75180,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，正五边形 $ABCDE$ 内接于 $\\odot O$，$P$ 为 $\\overset{\\frown}{BC}$ 上的一点（点 $P$ 不与点 $C$ 重合），则 $\\angle CPD$ 的度数为（　　）<br><img src=\"assets/images/ch30_3_l1_g_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $36^{\\circ}$ B. $45^{\\circ}$ C. $60^{\\circ}$ D. $72^{\\circ}$"
+      "A. $36^{\\circ}$",
+      "B. $45^{\\circ}$",
+      "C. $60^{\\circ}$",
+      "D. $72^{\\circ}$"
     ],
     "answer": "A",
     "analysis": "先求得正五边形的中心角 $\\angle COD=72^{\\circ}$，再根据圆周角定理即可求解．",
@@ -75186,7 +75202,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，五边形 $ABCDE$ 是 $\\odot O$ 的内接正五边形，点 $M$、$N$ 分别从点 $B$、$C$ 开始以相同的速度在 $\\odot O$ 上逆时针运动，$AM$ 与 $BN$ 交于点 $P$，则 $\\angle APN$ 的度数是（　　）<br><img src=\"assets/images/ch30_3_l1_g_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $72^{\\circ}$ B. $108^{\\circ}$ C. $120^{\\circ}$ D. 没有确定值"
+      "A. $72^{\\circ}$",
+      "B. $108^{\\circ}$",
+      "C. $120^{\\circ}$",
+      "D. 没有确定值"
     ],
     "answer": "B",
     "analysis": "根据正五边形的性质得出 $\\angle ABC=108^{\\circ}$，由点 $M$、$N$ 运动速度相同得出 $\\overset{\\frown}{BM}=\\overset{\\frown}{CN}$，从而 $\\angle BAM=\\angle CBN$，结合三角形外角性质即可求得 $\\angle APN$．",
@@ -75358,14 +75377,14 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，正六边形$ABCDEF$内接于$\\odot O$，点$P$是$\\overset{\\frown}{CD}$上的任意一点，则$\\angle APB$的大小是（　　）<br><img src=\"assets/images/ch30_3_l1_t_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $30^{^{\\circ}}$",
-      "B. $45^{^{\\circ}}$",
-      "C. $60^{^{\\circ}}$",
-      "D. $75^{^{\\circ}}$"
+      "A. $30^{\\circ}$",
+      "B. $45^{\\circ}$",
+      "C. $60^{\\circ}$",
+      "D. $75^{\\circ}$"
     ],
     "answer": "A",
     "analysis": "连接$OA$、$OB$，根据正六边形的性质求出圆心角$\\angle AOB$的度数，再利用圆周角定理即可求出$\\angle APB$的大小．",
-    "detail": "解：如图，连接$OA$、$OB$，<br><img src=\"assets/images/ch30_3_l1_t_q1_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore \\angle AOB=\\frac{360^{^{\\circ}}}{6}=60^{^{\\circ}}$．<br>$\\because$点$P$是$\\overset{\\frown}{CD}$上的任意一点，$\\angle APB$是$\\overset{\\frown}{AB}$所对的圆周角，<br>$\\therefore \\angle APB=\\frac{1}{2}\\angle AOB=\\frac{1}{2}\\times 60^{^{\\circ}}=30^{^{\\circ}}$．<br>故选：A．"
+    "detail": "解：如图，连接$OA$、$OB$，<br><img src=\"assets/images/ch30_3_l1_t_q1_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore \\angle AOB=\\frac{360^{\\circ}}{6}=60^{\\circ}$．<br>$\\because$点$P$是$\\overset{\\frown}{CD}$上的任意一点，$\\angle APB$是$\\overset{\\frown}{AB}$所对的圆周角，<br>$\\therefore \\angle APB=\\frac{1}{2}\\angle AOB=\\frac{1}{2}\\times 60^{\\circ}=30^{\\circ}$．<br>故选：A．"
   },
   {
     "id": "ch30_3_l1_t_q2",
@@ -75386,8 +75405,8 @@ window.QUESTION_BANK = [
       "D. $3.141$"
     ],
     "answer": "A",
-    "analysis": "连接$OC$、$OD$，由正六边形性质得$\\angle COD=60^{^{\\circ}}$，证得$\\triangle COD$是等边三角形得$OC=CD$，计算正六边形周长与圆的直径之比即可．",
-    "detail": "解：如图，连接$OC$、$OD$，<br><img src=\"assets/images/ch30_3_l1_t_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore \\angle COD=\\frac{360^{^{\\circ}}}{6}=60^{^{\\circ}}$．<br>又$\\because OC=OD$，$\\therefore \\triangle COD$是等边三角形，$\\therefore OC=CD$．<br>$\\therefore$正六边形的周长与圆的直径之比为$\\frac{6CD}{2CD}=3$．<br>故选：A．"
+    "analysis": "连接$OC$、$OD$，由正六边形性质得$\\angle COD=60^{\\circ}$，证得$\\triangle COD$是等边三角形得$OC=CD$，计算正六边形周长与圆的直径之比即可．",
+    "detail": "解：如图，连接$OC$、$OD$，<br><img src=\"assets/images/ch30_3_l1_t_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore \\angle COD=\\frac{360^{\\circ}}{6}=60^{\\circ}$．<br>又$\\because OC=OD$，$\\therefore \\triangle COD$是等边三角形，$\\therefore OC=CD$．<br>$\\therefore$正六边形的周长与圆的直径之比为$\\frac{6CD}{2CD}=3$．<br>故选：A．"
   },
   {
     "id": "ch30_3_l1_t_q3",
@@ -75400,7 +75419,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "已知正多边形的中心角求边数、圆周角定理",
     "chapter": "30.3 正多边形与圆",
-    "stem": "如图，$AB$为弦，若$\\angle ABC=30^{^{\\circ}}$，弦$AC$是圆内接正多边形的一边，则该正多边形为（　　）<br><img src=\"assets/images/ch30_3_l1_t_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$AB$为弦，若$\\angle ABC=30^{\\circ}$，弦$AC$是圆内接正多边形的一边，则该正多边形为（　　）<br><img src=\"assets/images/ch30_3_l1_t_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 正五边形",
       "B. 正六边形",
@@ -75408,8 +75427,8 @@ window.QUESTION_BANK = [
       "D. 正八边形"
     ],
     "answer": "B",
-    "analysis": "连接$OA$、$OC$，由圆周角定理求出弦$AC$所对的圆心角$\\angle AOC=60^{^{\\circ}}$，再用$360^{^{\\circ}}$除以中心角即可求得正多边形的边数．",
-    "detail": "解：如图，连接$OA$、$OC$，<br><img src=\"assets/images/ch30_3_l1_t_q3_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ABC=30^{^{\\circ}}$，$\\therefore \\angle AOC=2\\angle ABC=60^{^{\\circ}}$．<br>$\\because$弦$AC$是圆内接正多边形的一边，$\\therefore$该正多边形的边数为$\\frac{360^{^{\\circ}}}{60^{^{\\circ}}}=6$，即该正多边形为正六边形．<br>故选：B．"
+    "analysis": "连接$OA$、$OC$，由圆周角定理求出弦$AC$所对的圆心角$\\angle AOC=60^{\\circ}$，再用$360^{\\circ}$除以中心角即可求得正多边形的边数．",
+    "detail": "解：如图，连接$OA$、$OC$，<br><img src=\"assets/images/ch30_3_l1_t_q3_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ABC=30^{\\circ}$，$\\therefore \\angle AOC=2\\angle ABC=60^{\\circ}$．<br>$\\because$弦$AC$是圆内接正多边形的一边，$\\therefore$该正多边形的边数为$\\frac{360^{\\circ}}{60^{\\circ}}=6$，即该正多边形为正六边形．<br>故选：B．"
   },
   {
     "id": "ch30_3_l1_t_q4",
@@ -75422,7 +75441,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "已知正多边形的中心角求边数、圆周角定理",
     "chapter": "30.3 正多边形与圆",
-    "stem": "如图，$A$、$B$、$C$、$D$为一个正多边形的顶点，点$O$为该正多边形外接圆的圆心，连接$AD$、$BD$，若$\\angle ADB=20^{^{\\circ}}$，则这个正多边形的边数为（　　）<br><img src=\"assets/images/ch30_3_l1_t_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$A$、$B$、$C$、$D$为一个正多边形的顶点，点$O$为该正多边形外接圆的圆心，连接$AD$、$BD$，若$\\angle ADB=20^{\\circ}$，则这个正多边形的边数为（　　）<br><img src=\"assets/images/ch30_3_l1_t_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $7$",
       "B. $8$",
@@ -75430,8 +75449,8 @@ window.QUESTION_BANK = [
       "D. $10$"
     ],
     "answer": "C",
-    "analysis": "连接$OA$、$OB$，由圆周角定理可得中心角$\\angle BOA=2\\angle ADB=40^{^{\\circ}}$，再用$360^{^{\\circ}}$除以中心角即可求出边数．",
-    "detail": "解：如图，连接$OA$、$OB$，<br><img src=\"assets/images/ch30_3_l1_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ADB=20^{^{\\circ}}$，$\\therefore \\angle BOA=2\\angle ADB=40^{^{\\circ}}$，<br>$\\therefore$这个正多边形的边数为$\\frac{360^{^{\\circ}}}{40^{^{\\circ}}}=9$．<br>故选：C．"
+    "analysis": "连接$OA$、$OB$，由圆周角定理可得中心角$\\angle BOA=2\\angle ADB=40^{\\circ}$，再用$360^{\\circ}$除以中心角即可求出边数．",
+    "detail": "解：如图，连接$OA$、$OB$，<br><img src=\"assets/images/ch30_3_l1_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ADB=20^{\\circ}$，$\\therefore \\angle BOA=2\\angle ADB=40^{\\circ}$，<br>$\\therefore$这个正多边形的边数为$\\frac{360^{\\circ}}{40^{\\circ}}=9$．<br>故选：C．"
   },
   {
     "id": "ch30_3_l1_t_q5",
@@ -75442,9 +75461,9 @@ window.QUESTION_BANK = [
     "type": "choice",
     "typeName": "单选题",
     "difficulty": "中等",
-    "knowledge": "正多边形和圆的综合、含$30^{^{\\circ}}$角的直角三角形、圆周角定理",
+    "knowledge": "正多边形和圆的综合、含$30^{\\circ}$角的直角三角形、圆周角定理",
     "chapter": "30.3 正多边形与圆",
-    "stem": "如图，点$O$为一个正多边形的中心，$OA=1$，若$\\angle ACB=15^{^{\\circ}}$，则这个正多边形的面积为（　　）<br><img src=\"assets/images/ch30_3_l1_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，点$O$为一个正多边形的中心，$OA=1$，若$\\angle ACB=15^{\\circ}$，则这个正多边形的面积为（　　）<br><img src=\"assets/images/ch30_3_l1_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $1$",
       "B. $3$",
@@ -75452,8 +75471,8 @@ window.QUESTION_BANK = [
       "D. $3\\pi$"
     ],
     "answer": "B",
-    "analysis": "过点$A$作$AD\\perp OB$于点$D$，由圆周角定理得$\\angle AOB=30^{^{\\circ}}$，由此确定该正多边形为正十二边形，再由含$30^{^{\\circ}}$角的直角三角形性质求出$AD=\\frac{1}{2}$，计算$12S_{\\triangle AOB}$即可．",
-    "detail": "解：如图所示，过点$A$作$AD\\perp OB$于点$D$，<br><img src=\"assets/images/ch30_3_l1_t_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$点$O$是正多边形的中心，$\\therefore OA=OB=1$．<br>$\\because \\angle ACB=15^{^{\\circ}}$，$\\therefore \\angle AOB=2\\angle ACB=30^{^{\\circ}}$，<br>$\\therefore$该正多边形的边数为$\\frac{360^{^{\\circ}}}{30^{^{\\circ}}}=12$，即正十二边形．<br>在$Rt\\triangle AOD$中，$\\angle AOB=30^{^{\\circ}}$，$\\therefore AD=\\frac{1}{2}OA=\\frac{1}{2}$，<br>$\\therefore S_{\\triangle AOB}=\\frac{1}{2}OB\\cdot AD=\\frac{1}{2}\\times 1\\times \\frac{1}{2}=\\frac{1}{4}$，<br>$\\therefore$该正十二边形的面积为$12S_{\\triangle AOB}=12\\times \\frac{1}{4}=3$．<br>故选：B．"
+    "analysis": "过点$A$作$AD\\perp OB$于点$D$，由圆周角定理得$\\angle AOB=30^{\\circ}$，由此确定该正多边形为正十二边形，再由含$30^{\\circ}$角的直角三角形性质求出$AD=\\frac{1}{2}$，计算$12S_{\\triangle AOB}$即可．",
+    "detail": "解：如图所示，过点$A$作$AD\\perp OB$于点$D$，<br><img src=\"assets/images/ch30_3_l1_t_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$点$O$是正多边形的中心，$\\therefore OA=OB=1$．<br>$\\because \\angle ACB=15^{\\circ}$，$\\therefore \\angle AOB=2\\angle ACB=30^{\\circ}$，<br>$\\therefore$该正多边形的边数为$\\frac{360^{\\circ}}{30^{\\circ}}=12$，即正十二边形．<br>在$Rt\\triangle AOD$中，$\\angle AOB=30^{\\circ}$，$\\therefore AD=\\frac{1}{2}OA=\\frac{1}{2}$，<br>$\\therefore S_{\\triangle AOB}=\\frac{1}{2}OB\\cdot AD=\\frac{1}{2}\\times 1\\times \\frac{1}{2}=\\frac{1}{4}$，<br>$\\therefore$该正十二边形的面积为$12S_{\\triangle AOB}=12\\times \\frac{1}{4}=3$．<br>故选：B．"
   },
   {
     "id": "ch30_3_l1_t_q6",
@@ -75490,9 +75509,9 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，$\\odot O$是正五边形$ABCDE$的外接圆，点$F$是$\\overset{\\frown}{AE}$上一点，连接$BF$、$DF$，则$\\angle BFD$的度数是______．<br><img src=\"assets/images/ch30_3_l1_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$72^{^{\\circ}}$",
+    "answer": "$72^{\\circ}$",
     "analysis": "连接$OB$、$OC$、$OD$，根据正五边形中心角求出$\\angle BOC$与$\\angle COD$，再由圆周角定理即可求出$\\angle BFD$．",
-    "detail": "解：如图，连接$OB$、$OC$、$OD$，<br><img src=\"assets/images/ch30_3_l1_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是正五边形$ABCDE$的外接圆，$\\therefore \\angle BOC=\\angle COD=\\frac{360^{^{\\circ}}}{5}=72^{^{\\circ}}$，<br>$\\therefore \\angle BOD=\\angle BOC+\\angle COD=144^{^{\\circ}}$，<br>$\\therefore \\angle BFD=\\frac{1}{2}\\angle BOD=72^{^{\\circ}}$．<br>故答案为：$72^{^{\\circ}}$．"
+    "detail": "解：如图，连接$OB$、$OC$、$OD$，<br><img src=\"assets/images/ch30_3_l1_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\odot O$是正五边形$ABCDE$的外接圆，$\\therefore \\angle BOC=\\angle COD=\\frac{360^{\\circ}}{5}=72^{\\circ}$，<br>$\\therefore \\angle BOD=\\angle BOC+\\angle COD=144^{\\circ}$，<br>$\\therefore \\angle BFD=\\frac{1}{2}\\angle BOD=72^{\\circ}$．<br>故答案为：$72^{\\circ}$．"
   },
   {
     "id": "ch30_3_l1_t_q8",
@@ -75507,9 +75526,9 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，已知$\\odot O$的内接正五边形$ABCDE$，点$I$是$\\triangle ABC$的内心，则$\\angle AIC-\\angle AOB$ = ______．<br><img src=\"assets/images/ch30_3_l1_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$72^{^{\\circ}}$",
-    "analysis": "本题考查正多边形与圆、多边形内角和及三角形内心性质．先求出正五边形的中心角$\\angle AOB=72^{^{\\circ}}$和内角$\\angle ABC=108^{^{\\circ}}$，再由等腰三角形与内心性质求出$\\angle AIC=144^{^{\\circ}}$，作差即可求解．",
-    "detail": "解：$\\because$五边形$ABCDE$是$\\odot O$的内接正五边形，<br>$\\therefore \\angle AOB=\\frac{360^{^{\\circ}}}{5}=72^{^{\\circ}}$，$\\angle ABC=\\frac{(5-2)\\times 180^{^{\\circ}}}{5}=108^{^{\\circ}}$．<br>又$\\because AB=BC$，$\\therefore \\angle CAB=\\angle ACB=\\frac{180^{^{\\circ}}-\\angle ABC}{2}=36^{^{\\circ}}$．<br>$\\because$点$I$为$\\triangle ABC$的内心，$\\therefore AI$平分$\\angle CAB$，$CI$平分$\\angle ACB$，<br>$\\therefore \\angle CAI=\\angle ACI=18^{^{\\circ}}$，<br>$\\therefore \\angle AIC=180^{^{\\circ}}-\\angle CAI-\\angle ACI=180^{^{\\circ}}-18^{^{\\circ}}-18^{^{\\circ}}=144^{^{\\circ}}$，<br>$\\therefore \\angle AIC-\\angle AOB=144^{^{\\circ}}-72^{^{\\circ}}=72^{^{\\circ}}$．<br>故答案为：$72^{^{\\circ}}$．"
+    "answer": "$72^{\\circ}$",
+    "analysis": "本题考查正多边形与圆、多边形内角和及三角形内心性质．先求出正五边形的中心角$\\angle AOB=72^{\\circ}$和内角$\\angle ABC=108^{\\circ}$，再由等腰三角形与内心性质求出$\\angle AIC=144^{\\circ}$，作差即可求解．",
+    "detail": "解：$\\because$五边形$ABCDE$是$\\odot O$的内接正五边形，<br>$\\therefore \\angle AOB=\\frac{360^{\\circ}}{5}=72^{\\circ}$，$\\angle ABC=\\frac{(5-2)\\times 180^{\\circ}}{5}=108^{\\circ}$．<br>又$\\because AB=BC$，$\\therefore \\angle CAB=\\angle ACB=\\frac{180^{\\circ}-\\angle ABC}{2}=36^{\\circ}$．<br>$\\because$点$I$为$\\triangle ABC$的内心，$\\therefore AI$平分$\\angle CAB$，$CI$平分$\\angle ACB$，<br>$\\therefore \\angle CAI=\\angle ACI=18^{\\circ}$，<br>$\\therefore \\angle AIC=180^{\\circ}-\\angle CAI-\\angle ACI=180^{\\circ}-18^{\\circ}-18^{\\circ}=144^{\\circ}$，<br>$\\therefore \\angle AIC-\\angle AOB=144^{\\circ}-72^{\\circ}=72^{\\circ}$．<br>故答案为：$72^{\\circ}$．"
   },
   {
     "id": "ch30_3_l1_t_q9",
@@ -75520,13 +75539,13 @@ window.QUESTION_BANK = [
     "type": "blank",
     "typeName": "填空题",
     "difficulty": "中等",
-    "knowledge": "正多边形和圆的综合、含$30^{^{\\circ}}$角的直角三角形、用勾股定理解三角形",
+    "knowledge": "正多边形和圆的综合、含$30^{\\circ}$角的直角三角形、用勾股定理解三角形",
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，正三角形$ABC$内接于$\\odot O$，若$\\odot O$的半径为$4$，则$\\triangle ABC$的边长为______，边心距为______．<br><img src=\"assets/images/ch30_3_l1_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$4\\sqrt{3}$；$2$",
-    "analysis": "本题考查正多边形与圆及解直角三角形．连接$OB$、$OC$，过点$O$作$OD\\perp BC$于点$D$，由中心角$\\angle BOC=120^{^{\\circ}}$得$\\angle BOD=60^{^{\\circ}}$，在$Rt\\triangle OBD$中利用含$30^{^{\\circ}}$角直角三角形的性质与勾股定理即可求出边心距与边长．",
-    "detail": "解：连接$OB$、$OC$，过点$O$作$OD\\perp BC$于点$D$．<br>$\\because$正三角形$ABC$内接于$\\odot O$，$\\therefore \\angle BOC=\\frac{360^{^{\\circ}}}{3}=120^{^{\\circ}}$，$OB=OC=4$．<br>$\\because OD\\perp BC$，$\\therefore BD=CD$，$\\angle BOD=\\frac{1}{2}\\angle BOC=60^{^{\\circ}}$，$\\therefore \\angle OBD=30^{^{\\circ}}$．<br>在$Rt\\triangle OBD$中，$OD=\\frac{1}{2}OB=2$，$BD=\\sqrt{OB^{2}-OD^{2}}=\\sqrt{4^{2}-2^{2}}=2\\sqrt{3}$，<br>$\\therefore BC=2BD=4\\sqrt{3}$，即$\\triangle ABC$的边长为$4\\sqrt{3}$，边心距为$2$．<br>故答案为：$4\\sqrt{3}$；$2$．"
+    "analysis": "本题考查正多边形与圆及解直角三角形．连接$OB$、$OC$，过点$O$作$OD\\perp BC$于点$D$，由中心角$\\angle BOC=120^{\\circ}$得$\\angle BOD=60^{\\circ}$，在$Rt\\triangle OBD$中利用含$30^{\\circ}$角直角三角形的性质与勾股定理即可求出边心距与边长．",
+    "detail": "解：连接$OB$、$OC$，过点$O$作$OD\\perp BC$于点$D$．<br>$\\because$正三角形$ABC$内接于$\\odot O$，$\\therefore \\angle BOC=\\frac{360^{\\circ}}{3}=120^{\\circ}$，$OB=OC=4$．<br>$\\because OD\\perp BC$，$\\therefore BD=CD$，$\\angle BOD=\\frac{1}{2}\\angle BOC=60^{\\circ}$，$\\therefore \\angle OBD=30^{\\circ}$．<br>在$Rt\\triangle OBD$中，$OD=\\frac{1}{2}OB=2$，$BD=\\sqrt{OB^{2}-OD^{2}}=\\sqrt{4^{2}-2^{2}}=2\\sqrt{3}$，<br>$\\therefore BC=2BD=4\\sqrt{3}$，即$\\triangle ABC$的边长为$4\\sqrt{3}$，边心距为$2$．<br>故答案为：$4\\sqrt{3}$；$2$．"
   },
   {
     "id": "ch30_3_l1_t_q10",
@@ -75539,11 +75558,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "正多边形和圆的综合、已知正多边形的中心角求边数、圆周角定理",
     "chapter": "30.3 正多边形与圆",
-    "stem": "如图，$A$、$B$、$C$、$D$为一个正多边形的相邻四个顶点，$O$是正多边形的中心，若$\\angle ADB=15^{^{\\circ}}$，则这个正多边形的边数为______．<br><img src=\"assets/images/ch30_3_l1_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$A$、$B$、$C$、$D$为一个正多边形的相邻四个顶点，$O$是正多边形的中心，若$\\angle ADB=15^{\\circ}$，则这个正多边形的边数为______．<br><img src=\"assets/images/ch30_3_l1_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$12$",
-    "analysis": "本题考查正多边形与圆及圆周角定理．设正多边形的外接圆为$\\odot O$，连接$OA$、$OB$，由圆周角定理求得中心角$\\angle AOB=30^{^{\\circ}}$，进而求得边数为$360^{^{\\circ}}\\div 30^{^{\\circ}}=12$．",
-    "detail": "解：如图，设正多边形的外接圆为$\\odot O$，连接$OA$、$OB$，<br><img src=\"assets/images/ch30_3_l1_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ADB=15^{^{\\circ}}$，$\\therefore \\angle AOB=2\\angle ADB=30^{^{\\circ}}$，<br>$\\therefore$这个正多边形的边数为$360^{^{\\circ}}\\div 30^{^{\\circ}}=12$．<br>故答案为：$12$．"
+    "analysis": "本题考查正多边形与圆及圆周角定理．设正多边形的外接圆为$\\odot O$，连接$OA$、$OB$，由圆周角定理求得中心角$\\angle AOB=30^{\\circ}$，进而求得边数为$360^{\\circ}\\div 30^{\\circ}=12$．",
+    "detail": "解：如图，设正多边形的外接圆为$\\odot O$，连接$OA$、$OB$，<br><img src=\"assets/images/ch30_3_l1_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ADB=15^{\\circ}$，$\\therefore \\angle AOB=2\\angle ADB=30^{\\circ}$，<br>$\\therefore$这个正多边形的边数为$360^{\\circ}\\div 30^{\\circ}=12$．<br>故答案为：$12$．"
   },
   {
     "id": "ch30_3_l1_t_q11",
@@ -75560,7 +75579,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\sqrt{3}$",
     "analysis": "连接$OB$，过点$O$作$OH\\perp AB$于点$H$，易得$\\triangle AOB$是等边三角形，再由等边三角形性质与勾股定理求解即可．",
-    "detail": "解：如图，连接$OB$，过点$O$作$OH\\perp AB$于点$H$，<br><img src=\"assets/images/ch30_3_l1_t_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$点$O$是正六边形$ABCDEF$的中心，且正六边形的边长为$2$，<br>$\\therefore \\angle AOB=\\frac{360^{^{\\circ}}}{6}=60^{^{\\circ}}$，$OA=OB$，$\\therefore \\triangle AOB$是等边三角形，$\\therefore OA=OB=AB=2$．<br>$\\because OH\\perp AB$，$\\therefore AH=\\frac{1}{2}AB=1$，<br>$\\therefore OH=\\sqrt{OA^{2}-AH^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$，即该正六边形的边心距为$\\sqrt{3}$．<br>故答案为：$\\sqrt{3}$．"
+    "detail": "解：如图，连接$OB$，过点$O$作$OH\\perp AB$于点$H$，<br><img src=\"assets/images/ch30_3_l1_t_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$点$O$是正六边形$ABCDEF$的中心，且正六边形的边长为$2$，<br>$\\therefore \\angle AOB=\\frac{360^{\\circ}}{6}=60^{\\circ}$，$OA=OB$，$\\therefore \\triangle AOB$是等边三角形，$\\therefore OA=OB=AB=2$．<br>$\\because OH\\perp AB$，$\\therefore AH=\\frac{1}{2}AB=1$，<br>$\\therefore OH=\\sqrt{OA^{2}-AH^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$，即该正六边形的边心距为$\\sqrt{3}$．<br>故答案为：$\\sqrt{3}$．"
   },
   {
     "id": "ch30_3_l1_t_q12",
@@ -75577,7 +75596,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$16\\pi -6\\sqrt{3}$",
     "analysis": "先由正六边形最长对角线为$4cm$得正六边形边长为$2cm$，求出正六边形的面积为$6\\sqrt{3}cm^{2}$，再用$\\odot O$的面积减去正六边形的面积即可．",
-    "detail": "解：如图，设中间正六边形为$MNTQPG$，连接$MQ$、$PN$，过点$O$作$OH\\perp MN$于点$H$，<br><img src=\"assets/images/ch30_3_l1_t_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$MNTQPG$是正六边形，且最长对角线$MQ=PN=4cm$，<br>$\\therefore OM=ON=2cm$，$\\angle MON=\\frac{360^{^{\\circ}}}{6}=60^{^{\\circ}}$，$\\therefore \\triangle MON$是等边三角形，$\\therefore MN=2cm$．<br>$\\because OH\\perp MN$，$\\therefore MH=NH=1cm$，<br>$\\therefore OH=\\sqrt{ON^{2}-NH^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}(cm)$，<br>$\\therefore S_{\\triangle MON}=\\frac{1}{2}MN\\cdot OH=\\frac{1}{2}\\times 2\\times \\sqrt{3}=\\sqrt{3}(cm^{2})$，<br>$\\therefore S_{正六边形MNTQPG}=6S_{\\triangle MON}=6\\sqrt{3}(cm^{2})$．<br>又$\\because \\odot O$的直径为$8cm$，$\\therefore S_{\\odot O}=\\pi \\times 4^{2}=16\\pi (cm^{2})$，<br>$\\therefore S_{阴影}=(16\\pi -6\\sqrt{3})cm^{2}$．<br>故答案为：$16\\pi -6\\sqrt{3}$．"
+    "detail": "解：如图，设中间正六边形为$MNTQPG$，连接$MQ$、$PN$，过点$O$作$OH\\perp MN$于点$H$，<br><img src=\"assets/images/ch30_3_l1_t_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$MNTQPG$是正六边形，且最长对角线$MQ=PN=4cm$，<br>$\\therefore OM=ON=2cm$，$\\angle MON=\\frac{360^{\\circ}}{6}=60^{\\circ}$，$\\therefore \\triangle MON$是等边三角形，$\\therefore MN=2cm$．<br>$\\because OH\\perp MN$，$\\therefore MH=NH=1cm$，<br>$\\therefore OH=\\sqrt{ON^{2}-NH^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}(cm)$，<br>$\\therefore S_{\\triangle MON}=\\frac{1}{2}MN\\cdot OH=\\frac{1}{2}\\times 2\\times \\sqrt{3}=\\sqrt{3}(cm^{2})$，<br>$\\therefore S_{正六边形MNTQPG}=6S_{\\triangle MON}=6\\sqrt{3}(cm^{2})$．<br>又$\\because \\odot O$的直径为$8cm$，$\\therefore S_{\\odot O}=\\pi \\times 4^{2}=16\\pi (cm^{2})$，<br>$\\therefore S_{阴影}=(16\\pi -6\\sqrt{3})cm^{2}$．<br>故答案为：$16\\pi -6\\sqrt{3}$．"
   },
   {
     "id": "ch30_3_l1_t_q13",
@@ -75590,11 +75609,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求正多边形的中心角、全等三角形的判定与性质（ASA）、等腰直角三角形的性质、用勾股定理解三角形",
     "chapter": "30.3 正多边形与圆",
-    "stem": "如图①，在$Rt\\triangle ABC$中，$CA=CB$，$\\angle ACB=90^{^{\\circ}}$，$CD$为$AB$边上的中线，以点$D$为顶点的直角绕点$D$旋转，两边分别与$BC$、$AC$交于点$E$、$F$，连接$EF$．<br><img src=\"assets/images/ch30_3_l1_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$\\triangle CDF\\cong \\triangle BDE$；<br>（2）若$AB=4$，则$\\triangle DEF$面积的最小值为______；<br>（3）拓展应用：如图②，点$O$是半径为$2$的正十二边形的中心，点$A$、$B$在此正十二边形的边上，连接$OA$、$OB$，若$\\angle AOB=90^{^{\\circ}}$，则阴影部分面积为______．",
+    "stem": "如图①，在$Rt\\triangle ABC$中，$CA=CB$，$\\angle ACB=90^{\\circ}$，$CD$为$AB$边上的中线，以点$D$为顶点的直角绕点$D$旋转，两边分别与$BC$、$AC$交于点$E$、$F$，连接$EF$．<br><img src=\"assets/images/ch30_3_l1_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$\\triangle CDF\\cong \\triangle BDE$；<br>（2）若$AB=4$，则$\\triangle DEF$面积的最小值为______；<br>（3）拓展应用：如图②，点$O$是半径为$2$的正十二边形的中心，点$A$、$B$在此正十二边形的边上，连接$OA$、$OB$，若$\\angle AOB=90^{\\circ}$，则阴影部分面积为______．",
     "options": [],
     "answer": "（1）见解析；（2）$1$；（3）$3$",
-    "analysis": "本题考查全等三角形的判定与性质、等腰直角三角形的性质及正十二边形的分割求面积．<br>（1）由等腰直角三角形三线合一得$CD=BD$、$\\angle ACD=\\angle B=45^{^{\\circ}}$、$\\angle FDC=\\angle EDB$，由ASA即可证明全等；<br>（2）由（1）得$S_{\\triangle DEF}=\\frac{1}{2}DF^{2}$，根据垂线段最短知$DF\\perp AC$时面积最小，求解即可；<br>（3）通过割补证明$\\triangle AOC\\cong \\triangle BOD$（ASA），将阴影部分面积转化为$3S_{\\triangle ODE}$即可求解．",
-    "detail": "解：（1）证明：在$Rt\\triangle ABC$中，$\\angle ACB=90^{^{\\circ}}$，$CA=CB$，$\\therefore \\angle A=\\angle B=45^{^{\\circ}}$．<br>$\\because CD$为$AB$边上的中线，$\\therefore CD=\\frac{1}{2}AB=BD$，$\\angle ACD=\\frac{1}{2}\\angle ACB=45^{^{\\circ}}$，$CD\\perp AB$．<br>$\\therefore \\angle ACD=\\angle B$，$\\angle CDB=\\angle EDF=90^{^{\\circ}}$，$\\therefore \\angle FDC=\\angle EDB$，<br>$\\therefore \\triangle CDF\\cong \\triangle BDE$（ASA）．<br>（2）由（1）知$\\triangle CDF\\cong \\triangle BDE$，$\\therefore DF=DE$，$\\therefore S_{\\triangle DEF}=\\frac{1}{2}DF\\cdot DE=\\frac{1}{2}DF^{2}$．<br>由垂线段最短可知，当$DF\\perp AC$时，$DF$最短，$\\triangle DEF$的面积最小，如图所示．<br><img src=\"assets/images/ch30_3_l1_t_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>此时$\\triangle ADF$是等腰直角三角形，$AD=\\frac{1}{2}AB=2$，$AF=DF$，<br>$\\therefore 2DF^{2}=AD^{2}=4$，解得$DF=\\sqrt{2}$，<br>$\\therefore S_{\\triangle DEF}$的最小值为$\\frac{1}{2}\\times (\\sqrt{2})^{2}=1$．<br>（3）如图所示，作辅助线并过点$D$作$DF\\perp OE$于点$F$．<br><img src=\"assets/images/ch30_3_l1_t_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由正十二边形的性质可得$\\angle OCA=\\angle ODB$，$OC=OD=2$，$\\angle COD=90^{^{\\circ}}$．<br>又$\\because \\angle AOB=90^{^{\\circ}}$，$\\therefore \\angle AOB-\\angle BOC=\\angle COD-\\angle BOC$，即$\\angle AOC=\\angle BOD$，<br>$\\therefore \\triangle AOC\\cong \\triangle BOD$（ASA），$\\therefore S_{\\triangle AOC}=S_{\\triangle BOD}$，<br>$\\therefore S_{阴影}=S_{\\triangle OCG}+S_{\\triangle OGH}+S_{\\triangle ODH}=3S_{\\triangle ODE}$．<br>$\\because DF\\perp OE$，$\\angle DOE=\\frac{360^{^{\\circ}}}{12}=30^{^{\\circ}}$，$\\therefore DF=\\frac{1}{2}OD=1$，<br>$\\therefore S_{\\triangle DOE}=\\frac{1}{2}OE\\cdot DF=\\frac{1}{2}\\times 2\\times 1=1$，$\\therefore S_{阴影}=3S_{\\triangle DOE}=3$．"
+    "analysis": "本题考查全等三角形的判定与性质、等腰直角三角形的性质及正十二边形的分割求面积．<br>（1）由等腰直角三角形三线合一得$CD=BD$、$\\angle ACD=\\angle B=45^{\\circ}$、$\\angle FDC=\\angle EDB$，由ASA即可证明全等；<br>（2）由（1）得$S_{\\triangle DEF}=\\frac{1}{2}DF^{2}$，根据垂线段最短知$DF\\perp AC$时面积最小，求解即可；<br>（3）通过割补证明$\\triangle AOC\\cong \\triangle BOD$（ASA），将阴影部分面积转化为$3S_{\\triangle ODE}$即可求解．",
+    "detail": "解：（1）证明：在$Rt\\triangle ABC$中，$\\angle ACB=90^{\\circ}$，$CA=CB$，$\\therefore \\angle A=\\angle B=45^{\\circ}$．<br>$\\because CD$为$AB$边上的中线，$\\therefore CD=\\frac{1}{2}AB=BD$，$\\angle ACD=\\frac{1}{2}\\angle ACB=45^{\\circ}$，$CD\\perp AB$．<br>$\\therefore \\angle ACD=\\angle B$，$\\angle CDB=\\angle EDF=90^{\\circ}$，$\\therefore \\angle FDC=\\angle EDB$，<br>$\\therefore \\triangle CDF\\cong \\triangle BDE$（ASA）．<br>（2）由（1）知$\\triangle CDF\\cong \\triangle BDE$，$\\therefore DF=DE$，$\\therefore S_{\\triangle DEF}=\\frac{1}{2}DF\\cdot DE=\\frac{1}{2}DF^{2}$．<br>由垂线段最短可知，当$DF\\perp AC$时，$DF$最短，$\\triangle DEF$的面积最小，如图所示．<br><img src=\"assets/images/ch30_3_l1_t_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>此时$\\triangle ADF$是等腰直角三角形，$AD=\\frac{1}{2}AB=2$，$AF=DF$，<br>$\\therefore 2DF^{2}=AD^{2}=4$，解得$DF=\\sqrt{2}$，<br>$\\therefore S_{\\triangle DEF}$的最小值为$\\frac{1}{2}\\times (\\sqrt{2})^{2}=1$．<br>（3）如图所示，作辅助线并过点$D$作$DF\\perp OE$于点$F$．<br><img src=\"assets/images/ch30_3_l1_t_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由正十二边形的性质可得$\\angle OCA=\\angle ODB$，$OC=OD=2$，$\\angle COD=90^{\\circ}$．<br>又$\\because \\angle AOB=90^{\\circ}$，$\\therefore \\angle AOB-\\angle BOC=\\angle COD-\\angle BOC$，即$\\angle AOC=\\angle BOD$，<br>$\\therefore \\triangle AOC\\cong \\triangle BOD$（ASA），$\\therefore S_{\\triangle AOC}=S_{\\triangle BOD}$，<br>$\\therefore S_{阴影}=S_{\\triangle OCG}+S_{\\triangle OGH}+S_{\\triangle ODH}=3S_{\\triangle ODE}$．<br>$\\because DF\\perp OE$，$\\angle DOE=\\frac{360^{\\circ}}{12}=30^{\\circ}$，$\\therefore DF=\\frac{1}{2}OD=1$，<br>$\\therefore S_{\\triangle DOE}=\\frac{1}{2}OE\\cdot DF=\\frac{1}{2}\\times 2\\times 1=1$，$\\therefore S_{阴影}=3S_{\\triangle DOE}=3$．"
   },
   {
     "id": "ch30_3_l1_t_q14",
@@ -75609,9 +75628,9 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图1，这是中国古建筑中的正六边形窗户设计图，图2是由其抽象而成的正六边形$ABCDEF$，$\\odot O$是它的外接圆．<br><img src=\"assets/images/ch30_3_l1_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求$\\angle BAF$的度数；<br>（2）连接$OC$、$OD$，作$OG\\perp CD$于点$G$．若劣弧$\\overset{\\frown}{CD}$的长为$\\frac{2}{3}\\pi$，求$OG$的长．",
     "options": [],
-    "answer": "（1）$120^{^{\\circ}}$；（2）$\\sqrt{3}$",
-    "analysis": "本题考查正多边形的内角、中心角、弧长公式、等边三角形的性质及勾股定理．<br>（1）直接代入正多边形内角公式计算即可；<br>（2）先求出中心角$\\angle COD=60^{^{\\circ}}$，由弧长公式求得半径$OD=2$，再结合等边三角形性质与勾股定理求得$OG$的长．",
-    "detail": "解：（1）$\\angle BAF=\\frac{(6-2)\\times 180^{^{\\circ}}}{6}=120^{^{\\circ}}$．<br>（2）$\\because$正六边形$ABCDEF$内接于$\\odot O$，$\\therefore$中心角$\\angle COD=\\frac{360^{^{\\circ}}}{6}=60^{^{\\circ}}$．<br>$\\because$劣弧$\\overset{\\frown}{CD}$的长为$\\frac{2}{3}\\pi$，$\\therefore \\frac{60\\pi \\cdot OD}{180}=\\frac{2}{3}\\pi$，解得$OD=2$．<br>$\\because OC=OD$且$\\angle COD=60^{^{\\circ}}$，$\\therefore \\triangle OCD$是等边三角形，$\\therefore CD=OD=2$．<br>又$\\because OG\\perp CD$，$\\therefore CG=DG=\\frac{1}{2}CD=1$，<br>$\\therefore OG=\\sqrt{OD^{2}-DG^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$．"
+    "answer": "（1）$120^{\\circ}$；（2）$\\sqrt{3}$",
+    "analysis": "本题考查正多边形的内角、中心角、弧长公式、等边三角形的性质及勾股定理．<br>（1）直接代入正多边形内角公式计算即可；<br>（2）先求出中心角$\\angle COD=60^{\\circ}$，由弧长公式求得半径$OD=2$，再结合等边三角形性质与勾股定理求得$OG$的长．",
+    "detail": "解：（1）$\\angle BAF=\\frac{(6-2)\\times 180^{\\circ}}{6}=120^{\\circ}$．<br>（2）$\\because$正六边形$ABCDEF$内接于$\\odot O$，$\\therefore$中心角$\\angle COD=\\frac{360^{\\circ}}{6}=60^{\\circ}$．<br>$\\because$劣弧$\\overset{\\frown}{CD}$的长为$\\frac{2}{3}\\pi$，$\\therefore \\frac{60\\pi \\cdot OD}{180}=\\frac{2}{3}\\pi$，解得$OD=2$．<br>$\\because OC=OD$且$\\angle COD=60^{\\circ}$，$\\therefore \\triangle OCD$是等边三角形，$\\therefore CD=OD=2$．<br>又$\\because OG\\perp CD$，$\\therefore CG=DG=\\frac{1}{2}CD=1$，<br>$\\therefore OG=\\sqrt{OD^{2}-DG^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$．"
   },
   {
     "id": "ch30_3_l1_t_q15",
@@ -75626,9 +75645,9 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆",
     "stem": "如图，正六边形$ABCDEF$内接于$\\odot O$．<br><img src=\"assets/images/ch30_3_l1_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若点$P$是$\\overset{\\frown}{CD}$上的动点，连接$BP$、$FP$，求$\\angle BPF$的度数；<br>（2）已知$\\triangle AEF$的面积为$2\\sqrt{3}$，求阴影部分的面积．",
     "options": [],
-    "answer": "（1）$60^{^{\\circ}}$；（2）$\\frac{4}{3}\\pi$",
+    "answer": "（1）$60^{\\circ}$；（2）$\\frac{4}{3}\\pi$",
     "analysis": "本题考查圆内接正六边形的性质、圆周角定理及不规则图形面积的计算．<br>（1）在$\\overset{\\frown}{CD}$上任取一点$P$，连接$BP$、$AP$、$FP$、$FO$、$AO$，利用圆周角定理即可求出$\\angle BPF$；<br>（2）连接$OE$、$OF$交$AE$于点$G$，先由$S_{\\triangle AEF}=2\\sqrt{3}$求出$\\odot O$的半径$OF=2\\sqrt{2}$，再根据$S_{阴影}=S_{\\triangle AEF}+S_{扇形AOF}-S_{\\triangle AOF}$求解．",
-    "detail": "解：（1）如图所示，在$\\overset{\\frown}{CD}$上取一点$P$，连接$BP$、$AP$、$FP$、$FO$、$AO$，<br><img src=\"assets/images/ch30_3_l1_t_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore AF=AB$，$\\angle AOF=\\frac{360^{^{\\circ}}}{6}=60^{^{\\circ}}$，<br>$\\therefore \\angle APF=\\frac{1}{2}\\angle AOF=30^{^{\\circ}}$．<br>又$\\because \\overset{\\frown}{AF}=\\overset{\\frown}{AB}$，$\\therefore \\angle APB=\\angle APF=30^{^{\\circ}}$，$\\therefore \\angle BPF=\\angle APB+\\angle APF=60^{^{\\circ}}$．<br>（2）如图，连接$OE$、$OF$，设$OF$交$AE$于点$G$．<br><img src=\"assets/images/ch30_3_l1_t_q15_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore AF=EF$，$\\angle AFE=\\frac{(6-2)\\times 180^{^{\\circ}}}{6}=120^{^{\\circ}}$，$OA=OF=OE$，<br>$\\therefore OF$垂直平分$AE$，$\\angle FAE=\\angle FEA=30^{^{\\circ}}$，$\\therefore AE=2AG$，$FG=AG\\cdot tan30^{^{\\circ}}=\\frac{\\sqrt{3}}{3}AG$．<br>$\\because S_{\\triangle AEF}=\\frac{1}{2}AE\\cdot FG=\\frac{1}{2}\\times 2AG\\times \\frac{\\sqrt{3}}{3}AG=2\\sqrt{3}$，$\\therefore AG=\\sqrt{6}$，$FG=\\frac{\\sqrt{3}}{3}\\times \\sqrt{6}=\\sqrt{2}$．<br>由（1）知$\\angle AOF=60^{^{\\circ}}$，$\\therefore \\triangle AOF$是等边三角形，又$OF\\perp AG$，$\\therefore OF=2FG=2\\sqrt{2}$．<br>$\\therefore S_{阴影}=S_{\\triangle AEF}+S_{扇形AOF}-S_{\\triangle AOF}$<br>= $2\\sqrt{3}+\\frac{60\\pi \\times (2\\sqrt{2})^{2}}{360}-\\frac{1}{2}\\times 2\\sqrt{2}\\times \\sqrt{6}$<br>= $\\frac{4}{3}\\pi$．"
+    "detail": "解：（1）如图所示，在$\\overset{\\frown}{CD}$上取一点$P$，连接$BP$、$AP$、$FP$、$FO$、$AO$，<br><img src=\"assets/images/ch30_3_l1_t_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore AF=AB$，$\\angle AOF=\\frac{360^{\\circ}}{6}=60^{\\circ}$，<br>$\\therefore \\angle APF=\\frac{1}{2}\\angle AOF=30^{\\circ}$．<br>又$\\because \\overset{\\frown}{AF}=\\overset{\\frown}{AB}$，$\\therefore \\angle APB=\\angle APF=30^{\\circ}$，$\\therefore \\angle BPF=\\angle APB+\\angle APF=60^{\\circ}$．<br>（2）如图，连接$OE$、$OF$，设$OF$交$AE$于点$G$．<br><img src=\"assets/images/ch30_3_l1_t_q15_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore AF=EF$，$\\angle AFE=\\frac{(6-2)\\times 180^{\\circ}}{6}=120^{\\circ}$，$OA=OF=OE$，<br>$\\therefore OF$垂直平分$AE$，$\\angle FAE=\\angle FEA=30^{\\circ}$，$\\therefore AE=2AG$，$FG=AG\\cdot tan30^{\\circ}=\\frac{\\sqrt{3}}{3}AG$．<br>$\\because S_{\\triangle AEF}=\\frac{1}{2}AE\\cdot FG=\\frac{1}{2}\\times 2AG\\times \\frac{\\sqrt{3}}{3}AG=2\\sqrt{3}$，$\\therefore AG=\\sqrt{6}$，$FG=\\frac{\\sqrt{3}}{3}\\times \\sqrt{6}=\\sqrt{2}$．<br>由（1）知$\\angle AOF=60^{\\circ}$，$\\therefore \\triangle AOF$是等边三角形，又$OF\\perp AG$，$\\therefore OF=2FG=2\\sqrt{2}$．<br>$\\therefore S_{阴影}=S_{\\triangle AEF}+S_{扇形AOF}-S_{\\triangle AOF}$<br>= $2\\sqrt{3}+\\frac{60\\pi \\times (2\\sqrt{2})^{2}}{360}-\\frac{1}{2}\\times 2\\sqrt{2}\\times \\sqrt{6}$<br>= $\\frac{4}{3}\\pi$．"
   },
   {
     "id": "ch30_3_l2_b_q1",
@@ -75641,7 +75660,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "多边形内角和与外角和综合、正多边形的画法",
     "chapter": "30.3 正多边形与圆（第2课时）",
-    "stem": "如图1，作$\\angle BPC$平分线的反向延长线$PA$，现要分别以$\\angle APB$、$\\angle APC$、$\\angle BPC$为内角作正多边形，且边长均为$1$，将作出的三个正多边形填充不同花纹后成为一个图案．例如，若以$\\angle BPC$为内角，可作出一个边长为$1$的正方形，此时$\\angle BPC=90^{^{\\circ}}$，而$\\frac{90^{^{\\circ}}}{2}=45^{^{\\circ}}$是$360^{^{\\circ}}$（多边形外角和）的$\\frac{1}{8}$，这样就恰好可作出两个边长均为$1$的正八边形，填充花纹后得到一个符合要求的图案．如图2所示，图2中的图案外轮廓周长是$14$．在所有符合要求的图案中选一个外轮廓周长最大的定为会标，则会标的外轮廓周长是（　　）<br><img src=\"assets/images/ch30_3_l2_b_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图1，作$\\angle BPC$平分线的反向延长线$PA$，现要分别以$\\angle APB$、$\\angle APC$、$\\angle BPC$为内角作正多边形，且边长均为$1$，将作出的三个正多边形填充不同花纹后成为一个图案．例如，若以$\\angle BPC$为内角，可作出一个边长为$1$的正方形，此时$\\angle BPC=90^{\\circ}$，而$\\frac{90^{\\circ}}{2}=45^{\\circ}$是$360^{\\circ}$（多边形外角和）的$\\frac{1}{8}$，这样就恰好可作出两个边长均为$1$的正八边形，填充花纹后得到一个符合要求的图案．如图2所示，图2中的图案外轮廓周长是$14$．在所有符合要求的图案中选一个外轮廓周长最大的定为会标，则会标的外轮廓周长是（　　）<br><img src=\"assets/images/ch30_3_l2_b_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $14$",
       "B. $16$",
@@ -75649,8 +75668,8 @@ window.QUESTION_BANK = [
       "D. $21$"
     ],
     "answer": "D",
-    "analysis": "设$\\angle BPC=2x$，则中间正多边形的外角为$180^{^{\\circ}}-2x$，边数为$\\frac{360}{180-2x}$；两边正多边形的外角均为$x$，边数各为$\\frac{360}{x}$．列出图案外轮廓周长的表达式，讨论符合条件的最小$x$即可求得最大周长．",
-    "detail": "解：设$\\angle BPC=2x$（单位：度），则以$\\angle BPC$为内角的正多边形的边数为$\\frac{360}{180-2x}=\\frac{180}{90-x}$，<br>以$\\angle APB$（或$\\angle APC$）为内角的正多边形的边数为$\\frac{360}{x}$．<br>$\\therefore$图案外轮廓周长为$\\left(\\frac{180}{90-x}-2\\right)+2\\left(\\frac{360}{x}-2\\right)=\\frac{180}{90-x}+\\frac{720}{x}-6$．<br>由正多边形内角与边数为整数可知，$2x$的值只能为$60^{^{\\circ}}$、$90^{^{\\circ}}$、$120^{^{\\circ}}$、$144^{^{\\circ}}$．<br>当$x$越小时，外轮廓周长越大，故当$x=30$时周长最大，此时图案定为会标，<br>则会标的外轮廓周长为$\\frac{180}{90-30}+\\frac{720}{30}-6=3+24-6=21$．<br>故选：D．"
+    "analysis": "设$\\angle BPC=2x$，则中间正多边形的外角为$180^{\\circ}-2x$，边数为$\\frac{360}{180-2x}$；两边正多边形的外角均为$x$，边数各为$\\frac{360}{x}$．列出图案外轮廓周长的表达式，讨论符合条件的最小$x$即可求得最大周长．",
+    "detail": "解：设$\\angle BPC=2x$（单位：度），则以$\\angle BPC$为内角的正多边形的边数为$\\frac{360}{180-2x}=\\frac{180}{90-x}$，<br>以$\\angle APB$（或$\\angle APC$）为内角的正多边形的边数为$\\frac{360}{x}$．<br>$\\therefore$图案外轮廓周长为$\\left(\\frac{180}{90-x}-2\\right)+2\\left(\\frac{360}{x}-2\\right)=\\frac{180}{90-x}+\\frac{720}{x}-6$．<br>由正多边形内角与边数为整数可知，$2x$的值只能为$60^{\\circ}$、$90^{\\circ}$、$120^{\\circ}$、$144^{\\circ}$．<br>当$x$越小时，外轮廓周长越大，故当$x=30$时周长最大，此时图案定为会标，<br>则会标的外轮廓周长为$\\frac{180}{90-30}+\\frac{720}{30}-6=3+24-6=21$．<br>故选：D．"
   },
   {
     "id": "ch30_3_l2_b_q2",
@@ -75666,8 +75685,8 @@ window.QUESTION_BANK = [
     "stem": "如图，$OA=AB$，若以$AB$为边长作$\\odot O$的内接正多边形，则这个多边形是正______边形．<br><img src=\"assets/images/ch30_3_l2_b_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "六",
-    "analysis": "连接$OB$，由$OA=AB=OB$证得$\\triangle OAB$是等边三角形，得中心角$\\angle AOB=60^{^{\\circ}}$，即可确定正多边形的边数．",
-    "detail": "解：如图，连接$OB$，则$OB=OA$，<br><img src=\"assets/images/ch30_3_l2_b_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because OA=AB$，$\\therefore OA=AB=OB$，$\\therefore \\triangle OAB$是等边三角形，$\\therefore \\angle AOB=60^{^{\\circ}}$．<br>$\\because 360^{^{\\circ}}\\div 60^{^{\\circ}}=6$，$\\therefore$这个多边形是正六边形．<br>故答案为：六．"
+    "analysis": "连接$OB$，由$OA=AB=OB$证得$\\triangle OAB$是等边三角形，得中心角$\\angle AOB=60^{\\circ}$，即可确定正多边形的边数．",
+    "detail": "解：如图，连接$OB$，则$OB=OA$，<br><img src=\"assets/images/ch30_3_l2_b_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because OA=AB$，$\\therefore OA=AB=OB$，$\\therefore \\triangle OAB$是等边三角形，$\\therefore \\angle AOB=60^{\\circ}$．<br>$\\because 360^{\\circ}\\div 60^{\\circ}=6$，$\\therefore$这个多边形是正六边形．<br>故答案为：六．"
   },
   {
     "id": "ch30_3_l2_b_q3",
@@ -75748,11 +75767,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "尺规作图——正多边形、圆的基本概念、等边三角形的判定和性质",
     "chapter": "30.3 正多边形与圆（第2课时）",
-    "stem": "在等边$\\triangle ABC$中，按如下步骤作图：<br><img src=\"assets/images/ch30_3_l2_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①延长$BA$至$M$，延长$BC$至$N$；<br>②以点$A$为圆心、$AB$长为半径作圆，交$BM$于点$D$；<br>③以点$D$为圆心、$AB$长为半径作圆，交$BM$于点$E$；<br>④以点$E$为圆心、$AB$长为半径作圆，交$\\odot D$于点$F$；<br>⑤连接$DF$．<br>（1）求证：$\\angle ADF=120^{^{\\circ}}$；<br>（2）尺规作图完成正六边形$ADFGHC$．（不写作法，保留作图痕迹）",
+    "stem": "在等边$\\triangle ABC$中，按如下步骤作图：<br><img src=\"assets/images/ch30_3_l2_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①延长$BA$至$M$，延长$BC$至$N$；<br>②以点$A$为圆心、$AB$长为半径作圆，交$BM$于点$D$；<br>③以点$D$为圆心、$AB$长为半径作圆，交$BM$于点$E$；<br>④以点$E$为圆心、$AB$长为半径作圆，交$\\odot D$于点$F$；<br>⑤连接$DF$．<br>（1）求证：$\\angle ADF=120^{\\circ}$；<br>（2）尺规作图完成正六边形$ADFGHC$．（不写作法，保留作图痕迹）",
     "options": [],
     "answer": "（1）见解析；（2）作图见解析",
-    "analysis": "本题考查尺规作正六边形及等边三角形的判定与性质．<br>（1）连接$EF$，由作图半径相等得$DE=DF=EF$，证得$\\triangle EDF$为等边三角形，由平角定义即可得$\\angle ADF=120^{^{\\circ}}$；<br>（2）以$C$为圆心、$AB$长为半径画弧交$BN$于点$H$，再分别以$H$、$F$为圆心、$AB$长为半径画弧交于点$G$，连接$FG$、$HG$即可．",
-    "detail": "解：（1）证明：如图，连接$EF$，<br><img src=\"assets/images/ch30_3_l2_b_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由作图可知$DE=DF=EF=AB$，$\\therefore \\triangle EDF$为等边三角形，$\\therefore \\angle EDF=60^{^{\\circ}}$，<br>$\\therefore \\angle ADF=180^{^{\\circ}}-\\angle EDF=120^{^{\\circ}}$．<br>（2）以点$C$为圆心、$AB$长为半径画弧交$BN$于点$H$；分别以点$H$、$F$为圆心、$AB$长为半径画弧，两弧交于点$G$；连接$FG$、$HG$，则正六边形$ADFGHC$即为所求，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q7_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "analysis": "本题考查尺规作正六边形及等边三角形的判定与性质．<br>（1）连接$EF$，由作图半径相等得$DE=DF=EF$，证得$\\triangle EDF$为等边三角形，由平角定义即可得$\\angle ADF=120^{\\circ}$；<br>（2）以$C$为圆心、$AB$长为半径画弧交$BN$于点$H$，再分别以$H$、$F$为圆心、$AB$长为半径画弧交于点$G$，连接$FG$、$HG$即可．",
+    "detail": "解：（1）证明：如图，连接$EF$，<br><img src=\"assets/images/ch30_3_l2_b_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由作图可知$DE=DF=EF=AB$，$\\therefore \\triangle EDF$为等边三角形，$\\therefore \\angle EDF=60^{\\circ}$，<br>$\\therefore \\angle ADF=180^{\\circ}-\\angle EDF=120^{\\circ}$．<br>（2）以点$C$为圆心、$AB$长为半径画弧交$BN$于点$H$；分别以点$H$、$F$为圆心、$AB$长为半径画弧，两弧交于点$G$；连接$FG$、$HG$，则正六边形$ADFGHC$即为所求，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q7_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch30_3_l2_b_q8",
@@ -75768,8 +75787,8 @@ window.QUESTION_BANK = [
     "stem": "如图1，正五边形$ABCDE$内接于$\\odot O$，阅读以下作图过程，并回答下列问题：<br><img src=\"assets/images/ch30_3_l2_b_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>作法（如图2）：<br>1．作直径$AF$；<br>2．以点$F$为圆心、$FO$长为半径作圆弧，与$\\odot O$交于点$M$、$N$；<br>3．连接$AM$、$MN$、$NA$．<br>（1）$\\triangle AMN$是正三角形吗？请说明理由；<br>（2）从点$A$开始，以$DN$的长为边长，在$\\odot O$上依次截取点，再依次连接这些分点，得到正$n$边形，求$n$的值．",
     "options": [],
     "answer": "（1）$\\triangle AMN$是正三角形，理由见解析；（2）$15$",
-    "analysis": "本题考查圆周角定理、正多边形的性质及等边三角形的判定与性质．<br>（1）连接$ON$、$NF$，由$FN=OF=ON$证得$\\angle NFA=60^{^{\\circ}}$，结合圆周角定理得$\\angle NMA=\\angle ANM=60^{^{\\circ}}$，即可证得$\\triangle AMN$是正三角形；<br>（2）连接$OD$，求出$\\angle AOD=144^{^{\\circ}}$与$\\angle AON=120^{^{\\circ}}$，作差得中心角$\\angle NOD=24^{^{\\circ}}$，即可求得$n$的值．",
-    "detail": "解：（1）$\\triangle AMN$是正三角形．理由如下：如图，连接$ON$、$NF$，<br><img src=\"assets/images/ch30_3_l2_b_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由作法得$FN=OF=ON$，$\\therefore \\triangle FON$是等边三角形，$\\therefore \\angle NFA=60^{^{\\circ}}$．<br>由同弧$\\overset{\\frown}{AN}$所对圆周角相等得$\\angle NMA=\\angle NFA=60^{^{\\circ}}$，同理可得$\\angle ANM=60^{^{\\circ}}$，<br>$\\therefore \\angle MAN=60^{^{\\circ}}$，$\\therefore \\triangle AMN$是正三角形．<br>（2）如图，连接$OD$，<br><img src=\"assets/images/ch30_3_l2_b_q8_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle AMN=60^{^{\\circ}}$，$\\therefore \\angle AON=2\\angle AMN=120^{^{\\circ}}$．<br>又$\\because$五边形$ABCDE$是正五边形，$\\therefore \\angle AOD=\\frac{360^{^{\\circ}}}{5}\\times 2=144^{^{\\circ}}$，<br>$\\therefore \\angle NOD=\\angle AOD-\\angle AON=144^{^{\\circ}}-120^{^{\\circ}}=24^{^{\\circ}}$，<br>$\\therefore n=360^{^{\\circ}}\\div 24^{^{\\circ}}=15$．"
+    "analysis": "本题考查圆周角定理、正多边形的性质及等边三角形的判定与性质．<br>（1）连接$ON$、$NF$，由$FN=OF=ON$证得$\\angle NFA=60^{\\circ}$，结合圆周角定理得$\\angle NMA=\\angle ANM=60^{\\circ}$，即可证得$\\triangle AMN$是正三角形；<br>（2）连接$OD$，求出$\\angle AOD=144^{\\circ}$与$\\angle AON=120^{\\circ}$，作差得中心角$\\angle NOD=24^{\\circ}$，即可求得$n$的值．",
+    "detail": "解：（1）$\\triangle AMN$是正三角形．理由如下：如图，连接$ON$、$NF$，<br><img src=\"assets/images/ch30_3_l2_b_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由作法得$FN=OF=ON$，$\\therefore \\triangle FON$是等边三角形，$\\therefore \\angle NFA=60^{\\circ}$．<br>由同弧$\\overset{\\frown}{AN}$所对圆周角相等得$\\angle NMA=\\angle NFA=60^{\\circ}$，同理可得$\\angle ANM=60^{\\circ}$，<br>$\\therefore \\angle MAN=60^{\\circ}$，$\\therefore \\triangle AMN$是正三角形．<br>（2）如图，连接$OD$，<br><img src=\"assets/images/ch30_3_l2_b_q8_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle AMN=60^{\\circ}$，$\\therefore \\angle AON=2\\angle AMN=120^{\\circ}$．<br>又$\\because$五边形$ABCDE$是正五边形，$\\therefore \\angle AOD=\\frac{360^{\\circ}}{5}\\times 2=144^{\\circ}$，<br>$\\therefore \\angle NOD=\\angle AOD-\\angle AON=144^{\\circ}-120^{\\circ}=24^{\\circ}$，<br>$\\therefore n=360^{\\circ}\\div 24^{\\circ}=15$．"
   },
   {
     "id": "ch30_3_l2_b_q9",
@@ -75803,7 +75822,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析；（2）$24\\sqrt{3}m^{2}$",
     "analysis": "本题考查尺规作正六边形、等边三角形的性质及勾股定理．<br>（1）作$\\odot O$的直径$AD$，分别以$A$、$D$为圆心、半径长为半径画弧交$\\odot O$于$B$、$F$及$C$、$E$，顺次连接各点即可；<br>（2）连接$OB$、$OC$，过点$O$作$OG\\perp BC$于点$G$，求出等边$\\triangle OBC$的面积，再乘以$6$即可．",
-    "detail": "解：（1）过点$O$作直径$AD$，分别以点$A$、$D$为圆心、$OA$长为半径画弧，分别交$\\odot O$于点$B$、$F$和点$C$、$E$，顺次连接$A$、$B$、$C$、$D$、$E$、$F$，正六边形$ABCDEF$即为所求，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图，连接$OB$、$OC$，过点$O$作$OG\\perp BC$于点$G$，<br><img src=\"assets/images/ch30_3_l2_b_q10_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore \\angle BOC=\\frac{360^{^{\\circ}}}{6}=60^{^{\\circ}}$，$OB=OC=4m$，<br>$\\therefore \\triangle OBC$是等边三角形，$\\therefore BC=OB=4m$，$BG=\\frac{1}{2}BC=2m$．<br>在$Rt\\triangle OBG$中，由勾股定理得$OG=\\sqrt{OB^{2}-BG^{2}}=\\sqrt{4^{2}-2^{2}}=2\\sqrt{3}(m)$，<br>$\\therefore S_{\\triangle OBC}=\\frac{1}{2}BC\\cdot OG=\\frac{1}{2}\\times 4\\times 2\\sqrt{3}=4\\sqrt{3}(m^{2})$，<br>$\\therefore S_{正六边形ABCDEF}=6S_{\\triangle OBC}=6\\times 4\\sqrt{3}=24\\sqrt{3}(m^{2})$．"
+    "detail": "解：（1）过点$O$作直径$AD$，分别以点$A$、$D$为圆心、$OA$长为半径画弧，分别交$\\odot O$于点$B$、$F$和点$C$、$E$，顺次连接$A$、$B$、$C$、$D$、$E$、$F$，正六边形$ABCDEF$即为所求，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图，连接$OB$、$OC$，过点$O$作$OG\\perp BC$于点$G$，<br><img src=\"assets/images/ch30_3_l2_b_q10_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because$六边形$ABCDEF$是正六边形，$\\therefore \\angle BOC=\\frac{360^{\\circ}}{6}=60^{\\circ}$，$OB=OC=4m$，<br>$\\therefore \\triangle OBC$是等边三角形，$\\therefore BC=OB=4m$，$BG=\\frac{1}{2}BC=2m$．<br>在$Rt\\triangle OBG$中，由勾股定理得$OG=\\sqrt{OB^{2}-BG^{2}}=\\sqrt{4^{2}-2^{2}}=2\\sqrt{3}(m)$，<br>$\\therefore S_{\\triangle OBC}=\\frac{1}{2}BC\\cdot OG=\\frac{1}{2}\\times 4\\times 2\\sqrt{3}=4\\sqrt{3}(m^{2})$，<br>$\\therefore S_{正六边形ABCDEF}=6S_{\\triangle OBC}=6\\times 4\\sqrt{3}=24\\sqrt{3}(m^{2})$．"
   },
   {
     "id": "ch30_3_l2_b_q11",
@@ -75820,7 +75839,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析；（2）$4\\sqrt{2}$",
     "analysis": "本题考查尺规作圆内接正方形、正方形的性质及勾股定理．<br>（1）作直径$AC$，再作$AC$的垂直平分线交$\\odot O$于点$B$、$D$，顺次连接$A$、$B$、$C$、$D$即可；<br>（2）在$Rt\\triangle AOB$中利用勾股定理即可求得正方形边长$AB$．",
-    "detail": "解：（1）过点$O$作直径$AC$，再作线段$AC$的垂直平分线交$\\odot O$于点$B$、$D$，顺次连接$A$、$B$、$C$、$D$，正方形$ABCD$即为所求，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>说明：$\\because BD$是$AC$的垂直平分线，$\\therefore \\angle AOB=\\angle BOC=\\angle COD=\\angle AOD=90^{^{\\circ}}$，$AB=BC=CD=AD$，四边形$ABCD$为菱形；又$\\because AC$为直径，$\\therefore \\angle ABC=90^{^{\\circ}}$，故四边形$ABCD$为正方形．<br>（2）$\\because \\odot O$的半径为$4$，四边形$ABCD$是正方形，$\\therefore AC\\perp BD$，$OA=OB=4$，<br>$\\therefore AB=\\sqrt{OA^{2}+OB^{2}}=\\sqrt{4^{2}+4^{2}}=4\\sqrt{2}$，即正方形$ABCD$的边长为$4\\sqrt{2}$．"
+    "detail": "解：（1）过点$O$作直径$AC$，再作线段$AC$的垂直平分线交$\\odot O$于点$B$、$D$，顺次连接$A$、$B$、$C$、$D$，正方形$ABCD$即为所求，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>说明：$\\because BD$是$AC$的垂直平分线，$\\therefore \\angle AOB=\\angle BOC=\\angle COD=\\angle AOD=90^{\\circ}$，$AB=BC=CD=AD$，四边形$ABCD$为菱形；又$\\because AC$为直径，$\\therefore \\angle ABC=90^{\\circ}$，故四边形$ABCD$为正方形．<br>（2）$\\because \\odot O$的半径为$4$，四边形$ABCD$是正方形，$\\therefore AC\\perp BD$，$OA=OB=4$，<br>$\\therefore AB=\\sqrt{OA^{2}+OB^{2}}=\\sqrt{4^{2}+4^{2}}=4\\sqrt{2}$，即正方形$ABCD$的边长为$4\\sqrt{2}$．"
   },
   {
     "id": "ch30_3_l2_b_q12",
@@ -75837,7 +75856,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析；（2）$3\\sqrt{3}$",
     "analysis": "本题考查尺规作圆内接正三角形、等边三角形的性质及勾股定理．<br>（1）过圆心$O$作直径$AD$，以点$D$为圆心、$DO$长为半径画弧交$\\odot O$于$B$、$C$两点，连接$AB$、$BC$、$CA$即可；<br>（2）设$BC$交$AD$于点$E$，由等边$\\triangle OBD$求得$OE=1$、$BE=\\sqrt{3}$，进而得出底边$BC=2\\sqrt{3}$、高$AE=3$，代入三角形面积公式求解即可．",
-    "detail": "解：（1）过点$O$作直径$AD$，以点$D$为圆心、$DO$长为半径画弧，交$\\odot O$于$B$、$C$两点；顺次连接$A$、$B$、$C$，则$\\triangle ABC$即为$\\odot O$的内接正三角形，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图，连接$OB$，设$BC$交$AD$于点$E$．<br>由作法知$OB=OD=BD=2$，$\\therefore \\triangle OBD$是等边三角形，$\\therefore \\angle BOD=60^{^{\\circ}}$．<br>同理$\\angle COD=60^{^{\\circ}}$，$\\therefore AD\\perp BC$且$BE=CE$．<br>在$Rt\\triangle OBE$中，$\\angle BOE=60^{^{\\circ}}$，$\\therefore OE=\\frac{1}{2}OB=1$，$BE=\\sqrt{OB^{2}-OE^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$，<br>$\\therefore BC=2BE=2\\sqrt{3}$，$AE=OA+OE=2+1=3$，<br>$\\therefore S_{\\triangle ABC}=\\frac{1}{2}BC\\cdot AE=\\frac{1}{2}\\times 2\\sqrt{3}\\times 3=3\\sqrt{3}$．"
+    "detail": "解：（1）过点$O$作直径$AD$，以点$D$为圆心、$DO$长为半径画弧，交$\\odot O$于$B$、$C$两点；顺次连接$A$、$B$、$C$，则$\\triangle ABC$即为$\\odot O$的内接正三角形，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图，连接$OB$，设$BC$交$AD$于点$E$．<br>由作法知$OB=OD=BD=2$，$\\therefore \\triangle OBD$是等边三角形，$\\therefore \\angle BOD=60^{\\circ}$．<br>同理$\\angle COD=60^{\\circ}$，$\\therefore AD\\perp BC$且$BE=CE$．<br>在$Rt\\triangle OBE$中，$\\angle BOE=60^{\\circ}$，$\\therefore OE=\\frac{1}{2}OB=1$，$BE=\\sqrt{OB^{2}-OE^{2}}=\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$，<br>$\\therefore BC=2BE=2\\sqrt{3}$，$AE=OA+OE=2+1=3$，<br>$\\therefore S_{\\triangle ABC}=\\frac{1}{2}BC\\cdot AE=\\frac{1}{2}\\times 2\\sqrt{3}\\times 3=3\\sqrt{3}$．"
   },
   {
     "id": "ch30_3_l2_b_q13",
@@ -75850,11 +75869,11 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "正多边形和圆的综合、圆周角定理、半圆（直径）所对的圆周角是直角、作垂线（尺规作图）、证明四边形是正方形",
     "chapter": "30.3 正多边形与圆（第2课时）",
-    "stem": "按要求作图（不写作法，保留作图痕迹）：<br><img src=\"assets/images/ch30_3_l2_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）仅用无刻度直尺作图：<br>①如图1，直角三角板的直角顶点$A$恰好在圆上，作出一条圆的直径；<br>②如图2，在$2\\times 2$的正方形网格中，四边都与圆相切，$A$、$B$、$C$、$D$是切点，在圆上作出一个$22.5^{^{\\circ}}$的圆周角（标出角度）；<br>（2）用无刻度直尺和圆规作图：如图3，点$A$在圆上，作圆的内接正方形$ABCD$．",
+    "stem": "按要求作图（不写作法，保留作图痕迹）：<br><img src=\"assets/images/ch30_3_l2_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）仅用无刻度直尺作图：<br>①如图1，直角三角板的直角顶点$A$恰好在圆上，作出一条圆的直径；<br>②如图2，在$2\\times 2$的正方形网格中，四边都与圆相切，$A$、$B$、$C$、$D$是切点，在圆上作出一个$22.5^{\\circ}$的圆周角（标出角度）；<br>（2）用无刻度直尺和圆规作图：如图3，点$A$在圆上，作圆的内接正方形$ABCD$．",
     "options": [],
     "answer": "（1）①作图见解析；②作图见解析；（2）作图见解析",
-    "analysis": "本题考查无刻度直尺作图、圆周角定理及圆内接正方形的尺规作法．<br>（1）①根据$90^{^{\\circ}}$的圆周角所对的弦是直径，连接三角板两直角边与圆的交点$B$、$C$即可；②连接网格对角线$EF$交$\\overset{\\frown}{AB}$于点$T$，连接$DT$、$AD$，则$\\angle ADT=22.5^{^{\\circ}}$；<br>（2）作射线$AO$交$\\odot O$于点$C$，作$AC$的垂直平分线交$\\odot O$于点$D$、$B$，顺次连接四个顶点即为内接正方形．",
-    "detail": "解：（1）①如图1，连接三角板两直角边与圆的交点$B$、$C$．$\\because 90^{^{\\circ}}$的圆周角所对的弦是直径，$\\therefore$线段$BC$即为所求直径．<br><img src=\"assets/images/ch30_3_l2_b_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②如图2，连接网格对角线$EF$交$\\overset{\\frown}{AB}$于点$T$，连接$DT$、$AD$，则$\\angle ADT$即为所求．由正方形$EMFN$的性质知$EF$过圆心$O$且$\\angle AOE=45^{^{\\circ}}$，故$\\angle ADT=\\frac{1}{2}\\angle AOT=22.5^{^{\\circ}}$．<br><img src=\"assets/images/ch30_3_l2_b_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图3，作射线$AO$交$\\odot O$于点$C$，作线段$AC$的垂直平分线交$\\odot O$于点$D$、$B$，顺次连接$A$、$B$、$C$、$D$，四边形$ABCD$即为所求正方形．<br><img src=\"assets/images/ch30_3_l2_b_q13_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>理由：由作法知$AC$与$BD$互相平分、相等且互相垂直，故四边形$ABCD$是正方形．"
+    "analysis": "本题考查无刻度直尺作图、圆周角定理及圆内接正方形的尺规作法．<br>（1）①根据$90^{\\circ}$的圆周角所对的弦是直径，连接三角板两直角边与圆的交点$B$、$C$即可；②连接网格对角线$EF$交$\\overset{\\frown}{AB}$于点$T$，连接$DT$、$AD$，则$\\angle ADT=22.5^{\\circ}$；<br>（2）作射线$AO$交$\\odot O$于点$C$，作$AC$的垂直平分线交$\\odot O$于点$D$、$B$，顺次连接四个顶点即为内接正方形．",
+    "detail": "解：（1）①如图1，连接三角板两直角边与圆的交点$B$、$C$．$\\because 90^{\\circ}$的圆周角所对的弦是直径，$\\therefore$线段$BC$即为所求直径．<br><img src=\"assets/images/ch30_3_l2_b_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②如图2，连接网格对角线$EF$交$\\overset{\\frown}{AB}$于点$T$，连接$DT$、$AD$，则$\\angle ADT$即为所求．由正方形$EMFN$的性质知$EF$过圆心$O$且$\\angle AOE=45^{\\circ}$，故$\\angle ADT=\\frac{1}{2}\\angle AOT=22.5^{\\circ}$．<br><img src=\"assets/images/ch30_3_l2_b_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图3，作射线$AO$交$\\odot O$于点$C$，作线段$AC$的垂直平分线交$\\odot O$于点$D$、$B$，顺次连接$A$、$B$、$C$、$D$，四边形$ABCD$即为所求正方形．<br><img src=\"assets/images/ch30_3_l2_b_q13_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>理由：由作法知$AC$与$BD$互相平分、相等且互相垂直，故四边形$ABCD$是正方形．"
   },
   {
     "id": "ch30_3_l2_b_q14",
@@ -75870,8 +75889,8 @@ window.QUESTION_BANK = [
     "stem": "如图，已知$\\odot O$和$\\odot O$上的一点$A$．<br><img src=\"assets/images/ch30_3_l2_b_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）用无刻度直尺和圆规作$\\odot O$的内接正方形$ABCD$和内接正六边形$AEFCGH$（保留作图痕迹，不写作法）；<br>（2）在（1）题的作图中，如果点$E$在$\\overset{\\frown}{AD}$上，求证：$DE$是$\\odot O$内接正十二边形的一边．",
     "options": [],
     "answer": "（1）作图见解析；（2）见解析",
-    "analysis": "本题考查正多边形的尺规作法与中心角计算．<br>（1）先作直径$AC$及其垂直平分线得内接正方形$ABCD$；再以$A$、$C$为圆心、半径长为半径画弧交圆于$E$、$H$及$F$、$G$，顺次连接得内接正六边形$AEFCGH$；<br>（2）连接$OE$、$DE$，利用中心角作差求出$\\angle DOE=30^{^{\\circ}}$，由$360^{^{\\circ}}\\div 30^{^{\\circ}}=12$即可得证．",
-    "detail": "解：（1）过点$A$、$O$作直径$AC$，作$AC$的垂直平分线交$\\odot O$于点$B$、$D$，顺次连接得正方形$ABCD$；再分别以$A$、$C$为圆心、$OA$长为半径画弧交$\\odot O$于点$E$、$H$和点$F$、$G$，顺次连接得正六边形$AEFCGH$，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）证明：连接$OE$、$DE$．<br>$\\because$四边形$ABCD$是$\\odot O$的内接正方形，$\\therefore \\angle AOD=360^{^{\\circ}}\\div 4=90^{^{\\circ}}$．<br>$\\because$六边形$AEFCGH$是$\\odot O$的内接正六边形，$\\therefore \\angle AOE=360^{^{\\circ}}\\div 6=60^{^{\\circ}}$．<br>$\\therefore \\angle DOE=\\angle AOD-\\angle AOE=90^{^{\\circ}}-60^{^{\\circ}}=30^{^{\\circ}}$．<br>$\\because 360^{^{\\circ}}\\div 30^{^{\\circ}}=12$，$\\therefore DE$为$\\odot O$的内接正十二边形的一边．"
+    "analysis": "本题考查正多边形的尺规作法与中心角计算．<br>（1）先作直径$AC$及其垂直平分线得内接正方形$ABCD$；再以$A$、$C$为圆心、半径长为半径画弧交圆于$E$、$H$及$F$、$G$，顺次连接得内接正六边形$AEFCGH$；<br>（2）连接$OE$、$DE$，利用中心角作差求出$\\angle DOE=30^{\\circ}$，由$360^{\\circ}\\div 30^{\\circ}=12$即可得证．",
+    "detail": "解：（1）过点$A$、$O$作直径$AC$，作$AC$的垂直平分线交$\\odot O$于点$B$、$D$，顺次连接得正方形$ABCD$；再分别以$A$、$C$为圆心、$OA$长为半径画弧交$\\odot O$于点$E$、$H$和点$F$、$G$，顺次连接得正六边形$AEFCGH$，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）证明：连接$OE$、$DE$．<br>$\\because$四边形$ABCD$是$\\odot O$的内接正方形，$\\therefore \\angle AOD=360^{\\circ}\\div 4=90^{\\circ}$．<br>$\\because$六边形$AEFCGH$是$\\odot O$的内接正六边形，$\\therefore \\angle AOE=360^{\\circ}\\div 6=60^{\\circ}$．<br>$\\therefore \\angle DOE=\\angle AOD-\\angle AOE=90^{\\circ}-60^{\\circ}=30^{\\circ}$．<br>$\\because 360^{\\circ}\\div 30^{\\circ}=12$，$\\therefore DE$为$\\odot O$的内接正十二边形的一边．"
   },
   {
     "id": "ch30_3_l2_b_q15",
@@ -75888,7 +75907,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析；（2）$\\frac{3\\sqrt{3}}{2}$",
     "analysis": "本题考查尺规作圆内接正六边形、等边三角形的判定与性质及勾股定理．<br>（1）在$\\odot O$上任取一点$A$，以$OA$长为半径将$\\odot O$六等分，顺次连接各分点即得正六边形$ABCDEF$；<br>（2）连接$OA$、$OB$，过点$O$作$OH\\perp AB$于点$H$，证得$\\triangle OAB$为等边三角形，由勾股定理即可求得边心距$OH$．",
-    "detail": "解：（1）在$\\odot O$上任取一点$A$，以$OA$长为半径依次在$\\odot O$上截取点$B$、$C$、$D$、$E$、$F$，顺次连接各分点，则正六边形$ABCDEF$即为所求，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q15_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图，连接$OA$、$OB$，过点$O$作$OH\\perp AB$于点$H$．<br>$\\because$六边形$ABCDEF$是圆内接正六边形，$\\therefore \\angle AOB=\\frac{360^{^{\\circ}}}{6}=60^{^{\\circ}}$，$OA=OB$，<br>$\\therefore \\triangle OAB$是等边三角形，$\\therefore OA=OB=AB=3$．<br>$\\because OH\\perp AB$，$\\therefore BH=\\frac{1}{2}AB=\\frac{3}{2}$，<br>$\\therefore OH=\\sqrt{OB^{2}-BH^{2}}=\\sqrt{3^{2}-\\left(\\frac{3}{2}\\right)^{2}}=\\frac{3\\sqrt{3}}{2}$，即正六边形的边心距为$\\frac{3\\sqrt{3}}{2}$．"
+    "detail": "解：（1）在$\\odot O$上任取一点$A$，以$OA$长为半径依次在$\\odot O$上截取点$B$、$C$、$D$、$E$、$F$，顺次连接各分点，则正六边形$ABCDEF$即为所求，如图所示．<br><img src=\"assets/images/ch30_3_l2_b_q15_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图，连接$OA$、$OB$，过点$O$作$OH\\perp AB$于点$H$．<br>$\\because$六边形$ABCDEF$是圆内接正六边形，$\\therefore \\angle AOB=\\frac{360^{\\circ}}{6}=60^{\\circ}$，$OA=OB$，<br>$\\therefore \\triangle OAB$是等边三角形，$\\therefore OA=OB=AB=3$．<br>$\\because OH\\perp AB$，$\\therefore BH=\\frac{1}{2}AB=\\frac{3}{2}$，<br>$\\therefore OH=\\sqrt{OB^{2}-BH^{2}}=\\sqrt{3^{2}-\\left(\\frac{3}{2}\\right)^{2}}=\\frac{3\\sqrt{3}}{2}$，即正六边形的边心距为$\\frac{3\\sqrt{3}}{2}$．"
   },
   {
     "id": "ch30_3_l2_g_q1",
@@ -75903,7 +75922,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆（第2课时）",
     "stem": "我国魏晋时期的数学家刘徽首创“割圆术”：“割之弥细，所失弥少，割之又割，以至于不可割，则与圆合体，而无所失矣”．也就是说通过作圆内接正多边形割圆，来计算圆周率，正多边形的边数越多所得到的圆周率精确度越高．下图就是从正六边形开始割圆，每次边数成倍增加，依次可得圆内接正十二边形，内接正二十四边形，……边数越多割得越细，正多边形的周长就越接近圆的周长．这样再根据“圆周率等于圆周长与该圆直径的比”来计算圆周率．设圆的半径为 $R$，先计算图1中圆内接正六边形的周长 $l_{6}=6R$，根据正六边形与圆的周长近似相等，可计算出 $\\pi \\approx \\frac{l_{6}}{2R}=3$．接下来根据图2圆的内接正十二边形计算圆周率，下列结果正确的是（　　）<br><img src=\"assets/images/ch30_3_l2_g_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $\\pi \\approx 12sin15^{\\circ}$ B. $\\pi \\approx 12cos15^{\\circ}$ C. $\\pi \\approx 12sin30^{\\circ}$ D. $\\pi \\approx 12cos30^{\\circ}$"
+      "A. $\\pi \\approx 12sin15^{\\circ}$",
+      "B. $\\pi \\approx 12cos15^{\\circ}$",
+      "C. $\\pi \\approx 12sin30^{\\circ}$",
+      "D. $\\pi \\approx 12cos30^{\\circ}$"
     ],
     "answer": "A",
     "analysis": "本题考查了正多边形和圆的综合，熟练掌握圆内接正多边形的相关计算是解题的关键．<br>先求出圆内接正十二边形 $A_{1}A_{2}\\cdots A_{12}$ 的中心角 $\\angle A_{6}OA_{7}=30^{\\circ}$，然后求出 $\\angle A_{6}OH=\\frac{1}{2}\\angle A_{6}OA_{7}=15^{\\circ}$，$A_{6}A_{7}=2A_{6}H$，在 $Rt\\triangle OA_{6}H$ 中，求出 $A_{6}H=Rsin15^{\\circ}$，$A_{6}A_{7}=2A_{6}H=2Rsin15^{\\circ}$，进而求出圆内接正十二边形的周长 $l_{12}=12A_{6}A_{7}=24Rsin15^{\\circ}$，然后根据 $\\pi \\approx \\frac{l_{12}}{2R}$ 即可得出答案．",
@@ -76160,7 +76182,10 @@ window.QUESTION_BANK = [
     "chapter": "30.3 正多边形与圆（第2课时）",
     "stem": "如图，正五边形 $ABCDE$ 内接于 $\\odot O$，阅读以下作图过程：①作直径 $AF$；②以点 $F$ 为圆心，$FO$ 为半径作圆弧，与 $\\odot O$ 交于点 $M$，$N$；③连接 $AM$，$MN$，$AN$．结论Ⅰ：$\\triangle AMN$ 是等边三角形；结论Ⅱ：从点 $A$ 开始，以 $DN$ 长为半径，在 $\\odot O$ 上依次截取点，再依次连接这些分点，得到正十八边形．对于结论Ⅰ和结论Ⅱ，下列判断正确的是（　　）<br><img src=\"assets/images/ch30_3_l2_t_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. Ⅰ和Ⅱ都对 B. Ⅰ和Ⅱ都不对 C. Ⅰ不对Ⅱ对 D. Ⅰ对Ⅱ不对"
+      "A. Ⅰ和Ⅱ都对",
+      "B. Ⅰ和Ⅱ都不对",
+      "C. Ⅰ不对Ⅱ对",
+      "D. Ⅰ对Ⅱ不对"
     ],
     "answer": "D",
     "analysis": "本题主要考查了圆周角定理、正多边形的性质，读懂题意并明确题目中的作图方式是解题的关键．<br>结论Ⅰ：连接 $ON$，$FN$，由作图可知 $\\triangle OFN$ 是等边三角形，根据同弧（等弧）所对的圆周角相等即可得出结论；结论Ⅱ：分别求出 $\\overset{\\frown}{AD}$ 和 $\\overset{\\frown}{AN}$ 所对的圆心角度数，进而求出 $\\angle NOD$ 的度数，即可求得正多边形的边数．",
@@ -76417,7 +76442,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "下列式子中是分式的是（　　）",
     "options": [
-      "A. $\\frac{2}{3}$ B. $\\frac{6}{\\pi }$ C. $\\frac{3}{x+4}$ D. $\\frac{x+3}{5}$"
+      "A. $\\frac{2}{3}$",
+      "B. $\\frac{6}{\\pi }$",
+      "C. $\\frac{3}{x+4}$",
+      "D. $\\frac{x+3}{5}$"
     ],
     "answer": "C",
     "analysis": "本题考查分式的定义，根据分母中含有字母的式子是分式（注意 $\\pi$ 是常数）逐项判断即可．",
@@ -76436,7 +76464,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "某校12月组织 $a$ 名师生到红旗渠风景区开展红色教育活动．租用的旅游车每辆可乘坐 $b$ 人，师生全部上车后还剩一个位置，由此可知租用的旅游车的辆数为（　　）",
     "options": [
-      "A. $\\frac{a+1}{b}$ B. $\\frac{a}{b+1}$ C. $\\frac{a-1}{b}$ D. $\\frac{a}{b-1}$"
+      "A. $\\frac{a+1}{b}$",
+      "B. $\\frac{a}{b+1}$",
+      "C. $\\frac{a-1}{b}$",
+      "D. $\\frac{a}{b-1}$"
     ],
     "answer": "A",
     "analysis": "本题考查列代数式，理解题意是解题的关键，先计算出所有旅游车坐满的人数，即可列代数式．",
@@ -76523,7 +76554,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "使分式 $\\frac{1}{x-1}$ 有意义的 $x$ 的取值范围是（　　）",
     "options": [
-      "A. $x \\gt 1$ B. $x\\ge 1$ C. $x\\neq 1$ D. $x \\lt 1$"
+      "A. $x \\gt 1$",
+      "B. $x\\ge 1$",
+      "C. $x\\neq 1$",
+      "D. $x \\lt 1$"
     ],
     "answer": "C",
     "analysis": "本题考查分式有意义的条件，根据分母不为 $0$ 列出不等式求解即可．",
@@ -76542,7 +76576,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "若分式 $\\frac{x-2021}{x-2022}$ 有意义，则 $x$ 的值应满足（　　）",
     "options": [
-      "A. $x\\neq 2021$ B. $x\\neq 2022$ C. $x=2021$ D. $x=2022$"
+      "A. $x\\neq 2021$",
+      "B. $x\\neq 2022$",
+      "C. $x=2021$",
+      "D. $x=2022$"
     ],
     "answer": "B",
     "analysis": "本题考查分式有意义的条件，使分母 $x-2022\\neq 0$ 即可求解．",
@@ -76561,7 +76598,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.2 分式的求值",
     "stem": "若分式 $\\frac{|x|-3}{2x+6}$ 的值等于 $0$，则 $x$ 的值为（　　）",
     "options": [
-      "A. $3$ B. $-3$ C. $\\pm 3$ D. $0$"
+      "A. $3$",
+      "B. $-3$",
+      "C. $\\pm 3$",
+      "D. $0$"
     ],
     "answer": "A",
     "analysis": "分式值为 $0$ 需同时满足分子为 $0$、分母不为 $0$，据此计算即可得到结果．",
@@ -76682,7 +76722,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "在 $-5x^{-3}$，$\\frac{ab^{2}}{5}$，$-0.7xy+y^{3}$，$\\frac{m+n}{m}$，$\\frac{b-c}{5+a}$ 中，分式有（　　）",
     "options": [
-      "A. $2$ 个 B. $3$ 个 C. $4$ 个 D. $5$ 个"
+      "A. $2$ 个",
+      "B. $3$ 个",
+      "C. $4$ 个",
+      "D. $5$ 个"
     ],
     "answer": "B",
     "analysis": "若 $A$，$B$ 为整式，$B\\neq 0$ 且 $B$ 中含有字母，则 $\\frac{A}{B}$ 是分式，据此逐一判断即可．",
@@ -76701,7 +76744,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "港珠澳大桥是世界上最长的跨海大桥，大桥全长 $55$ 千米，其中包含海底隧道长约 $7$ 千米．一辆汽车在海底隧道行驶的平均速度比其它路段行驶的平均速度慢 $20 km/h$，若设该汽车在海底隧道行驶的平均速度为 $x km/h$，则该汽车完全通过大桥（车长忽略不计）所用的时间为（　　）",
     "options": [
-      "A. $\\frac{55}{x+10}$ 小时 B. $\\frac{55}{x(x+20)}$ 小时 C. $\\frac{55x+140}{x(x+20)}$ 小时 D. $\\frac{62x+140}{x(x+20)}$ 小时"
+      "A. $\\frac{55}{x+10}$ 小时",
+      "B. $\\frac{55}{x(x+20)}$ 小时",
+      "C. $\\frac{55x+140}{x(x+20)}$ 小时",
+      "D. $\\frac{62x+140}{x(x+20)}$ 小时"
     ],
     "answer": "C",
     "analysis": "本题考查按要求构造分式，先由题意得出该汽车在其它路段行驶的平均速度，再由“时间 $=$ 路程 $\\div$ 速度”分段求和即可得出汽车完全通过大桥所用的时间．",
@@ -76788,7 +76834,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "若分式 $-\\frac{1}{|x-1|}$ 有意义，则 $x$ 的取值范围是（　　）",
     "options": [
-      "A. $x\\neq 1$ B. $x\\neq -1$ C. $x \\lt 1$ D. $x \\gt -1$"
+      "A. $x\\neq 1$",
+      "B. $x\\neq -1$",
+      "C. $x \\lt 1$",
+      "D. $x \\gt -1$"
     ],
     "answer": "A",
     "analysis": "本题考查分式有意义的条件，令分母 $|x-1|\\neq 0$ 求解即可．",
@@ -76807,7 +76856,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "若分式 $\\frac{x^{2}-1}{1-x}$ 有意义，则 $x$ 的取值范围是（　　）",
     "options": [
-      "A. $x\\neq -1$ B. $x\\neq 1$ C. $x\\neq \\pm 1$ D. $x=1$"
+      "A. $x\\neq -1$",
+      "B. $x\\neq 1$",
+      "C. $x\\neq \\pm 1$",
+      "D. $x=1$"
     ],
     "answer": "B",
     "analysis": "分式有意义时分母不为 $0$，据此求解即可．",
@@ -76826,8 +76878,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "要使分式 $\\frac{x+1}{(x+3)(x-2)}$ 有意义，$x$ 的取值应满足（　　）",
     "options": [
-      "A. $x\\neq -3$ B. $x\\neq 2$",
-      "C. $x\\neq -3$ 或 $x\\neq 2$ D. $x\\neq -3$ 且 $x\\neq 2$"
+      "A. $x\\neq -3$",
+      "B. $x\\neq 2$",
+      "C. $x\\neq -3$ 或 $x\\neq 2$",
+      "D. $x\\neq -3$ 且 $x\\neq 2$"
     ],
     "answer": "D",
     "analysis": "本题考查分式有意义的条件，使分母 $(x+3)(x-2)\\neq 0$，两个因式必须同时不为 $0$．",
@@ -76948,7 +77002,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "下列各式中：①$\\frac{x+y}{x^{2}+2xy+y^{2}}$；②$\\frac{(a-b)^{2}}{(b-a)^{3}}$；③$\\frac{x+y}{x^{2}+y^{2}}$；④$\\frac{m+n}{5\\pi }$；⑤$\\frac{5x+1}{x^{2}}$，是分式并且属于最简分式的有（　　）",
     "options": [
-      "A. $2$ 个 B. $3$ 个 C. $4$ 个 D. $5$ 个"
+      "A. $2$ 个",
+      "B. $3$ 个",
+      "C. $4$ 个",
+      "D. $5$ 个"
     ],
     "answer": "A",
     "analysis": "本题考查了分式的定义与最简分式的判断，逐一判断每个式子是否为分式且分子分母无公因式即可．",
@@ -76967,7 +77024,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "打字员小丽要打印一份 $12000$ 字的文件，第一天打字 $2$ 小时，打字速度为 $w$ 字/分钟，第二天打字速度比第一天快了 $10$ 字/分钟，两天打印完全部文件，则第二天她打字用的时间是（　　）分钟．",
     "options": [
-      "A. $\\frac{12000-20w}{10+w}$ B. $\\frac{12000-120w}{10+w}$ C. $\\frac{12000-120w}{10-w}$ D. $\\frac{12000-20w}{10-w}$"
+      "A. $\\frac{12000-20w}{10+w}$",
+      "B. $\\frac{12000-120w}{10+w}$",
+      "C. $\\frac{12000-120w}{10-w}$",
+      "D. $\\frac{12000-20w}{10-w}$"
     ],
     "answer": "B",
     "analysis": "本题考查列代数式解决实际问题，注意将 $2$ 小时换算为 $120$ 分钟，先求出剩余字数再除以第二天的打字速度即可．",
@@ -77054,8 +77114,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.1 分式的定义",
     "stem": "若分式 $\\frac{2x}{x^{2}-x}$ 有意义，则 $x$ 应满足的条件为（　　）",
     "options": [
-      "A. $x\\neq 1$ B. $x\\neq 0$",
-      "C. $x\\neq 1$ 或 $x\\neq 0$ D. $x\\neq 1$ 且 $x\\neq 0$"
+      "A. $x\\neq 1$",
+      "B. $x\\neq 0$",
+      "C. $x\\neq 1$ 或 $x\\neq 0$",
+      "D. $x\\neq 1$ 且 $x\\neq 0$"
     ],
     "answer": "D",
     "analysis": "根据分式有意义时分母不为 $0$ 的性质，因式分解后列不等式求解即可．",
@@ -77074,7 +77136,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.2 分式的求值",
     "stem": "根据下列表格中的信息，$y$ 代表的分式可以是（　　）<br><table class=\"my-2 border-collapse border border-slate-300 text-sm text-center\"><tr><td class=\"border border-slate-300 px-2 py-1\">$x$</td><td class=\"border border-slate-300 px-2 py-1\">……</td><td class=\"border border-slate-300 px-2 py-1\">$-2$</td><td class=\"border border-slate-300 px-2 py-1\">$-1$</td><td class=\"border border-slate-300 px-2 py-1\">$0$</td><td class=\"border border-slate-300 px-2 py-1\">$1$</td><td class=\"border border-slate-300 px-2 py-1\">$2$</td><td class=\"border border-slate-300 px-2 py-1\">……</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">$y$</td><td class=\"border border-slate-300 px-2 py-1\">……</td><td class=\"border border-slate-300 px-2 py-1\">无意义</td><td class=\"border border-slate-300 px-2 py-1\">$-2$</td><td class=\"border border-slate-300 px-2 py-1\">*</td><td class=\"border border-slate-300 px-2 py-1\">$0$</td><td class=\"border border-slate-300 px-2 py-1\">*</td><td class=\"border border-slate-300 px-2 py-1\">……</td></tr></table>",
     "options": [
-      "A. $\\frac{x+2}{x-1}$ B. $\\frac{x-1}{x+2}$ C. $\\frac{x-2}{x-1}$ D. $\\frac{x+1}{x+2}$"
+      "A. $\\frac{x+2}{x-1}$",
+      "B. $\\frac{x-1}{x+2}$",
+      "C. $\\frac{x-2}{x-1}$",
+      "D. $\\frac{x+1}{x+2}$"
     ],
     "answer": "B",
     "analysis": "根据分式无意义的条件（分母为 $0$）和分式值为 $0$ 的条件（分子为 $0$ 且分母不为 $0$），结合表格信息逐项验证即可．",
@@ -77093,7 +77158,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.2 分式的求值",
     "stem": "已知 $x=-2$ 时，分式 $\\frac{x-b}{2x+a}$ 无意义，$x=4$ 时，分式的值为零，则 $a+b$ 的值是（　　）",
     "options": [
-      "A. $0$ B. $2$ C. $4$ D. $8$"
+      "A. $0$",
+      "B. $2$",
+      "C. $4$",
+      "D. $8$"
     ],
     "answer": "D",
     "analysis": "分式无意义时分母为 $0$，分式值为 $0$ 时分子为 $0$ 且分母不为 $0$，据此求出 $a$ 和 $b$ 的值，然后求 $a+b$ 即可．",
@@ -77716,18 +77784,13 @@ window.QUESTION_BANK = [
     "origNumber": 14,
     "sectionNumber": 43,
     "grade": "初二",
-    "type": "choice",
-    "typeName": "单选题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "分式的基本性质、约分、分式的判断",
     "chapter": "18.1.3 分式的基本性质",
-    "stem": "我们知道，分式和分数有很多相似点，如类比分数的基本性质，我们得到了分式的基本性质，等等．小学里，我们把分子比分母小的数叫做真分数．类似的，我们把分子的次数小于分母的次数的分式称为真分式，反之，称为假分式．任何一个假分式都可以化成整式与真分式的和的形式．如：$\\frac{x+1}{x-1}=\\frac{x-1+2}{x-1}=\\frac{x-1}{x-1}+\\frac{2}{x-1}=1+\\frac{2}{x-1}$．<br>（1）请写出分式的基本性质：________________________；<br>（2）下列分式中，属于真分式的是（　　）；<br>（3）将假分式$\\frac{m^{2}+3}{m+1}$化成整式和真分式的和的形式．",
-    "options": [
-      "A. $\\frac{x^{2}}{x-1}$",
-      "B. $\\frac{x-1}{x+1}$",
-      "C. $-\\frac{3}{2x-1}$",
-      "D. $\\frac{x^{2}+1}{x^{2}-1}$"
-    ],
+    "stem": "我们知道，分式和分数有很多相似点，如类比分数的基本性质，我们得到了分式的基本性质，等等．小学里，我们把分子比分母小的数叫做真分数．类似的，我们把分子的次数小于分母的次数的分式称为真分式，反之，称为假分式．任何一个假分式都可以化成整式与真分式的和的形式．如：$\\frac{x+1}{x-1}=\\frac{x-1+2}{x-1}=\\frac{x-1}{x-1}+\\frac{2}{x-1}=1+\\frac{2}{x-1}$．<br>（1）请写出分式的基本性质：________________________；<br>（2）下列分式中，属于真分式的是（　　）；<br>A. $\\frac{x^{2}}{x-1}$　　B. $\\frac{x-1}{x+1}$　　C. $-\\frac{3}{2x-1}$　　D. $\\frac{x^{2}+1}{x^{2}-1}$<br>（3）将假分式$\\frac{m^{2}+3}{m+1}$化成整式和真分式的和的形式．",
+    "options": [],
     "answer": "（1）分式的分子和分母都乘（或除以）同一个不等于零的整式，分式的值不变；（2）C；（3）$m-1+\\frac{4}{m+1}$",
     "analysis": "本题考查阅读理解与类比思想，涉及分式的基本性质、真分式与假分式的概念及假分式拆分．<br>（1）类比分数的基本性质写出分式的基本性质即可；<br>（2）由真分式定义（分子次数小于分母次数）逐项判断即可；<br>（3）模仿例题将分子拆分为$(m^{2}-1)+4$，再用平方差公式约分即可．",
     "detail": "解：（1）分式的分子和分母都乘（或除以）同一个不等于零的整式，分式的值不变．<br>（2）A中分子$2$次、分母$1$次，是假分式；B中分子$1$次、分母$1$次，是假分式；C中分子$0$次、分母$1$次，是真分式；D中分子$2$次、分母$2$次，是假分式．故选：C．<br>（3）$\\frac{m^{2}+3}{m+1}=\\frac{m^{2}-1+4}{m+1}=\\frac{m^{2}-1}{m+1}+\\frac{4}{m+1}=\\frac{(m-1)(m+1)}{m+1}+\\frac{4}{m+1}=m-1+\\frac{4}{m+1}$．"
@@ -78025,7 +78088,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "约分 $\\frac{-a^{2}b}{5ab^{2}}$ 的结果是（　　）",
     "options": [
-      "A. $-\\frac{1}{5}$ B. $-\\frac{a}{5b}$ C. $-\\frac{1}{5b}$ D. $-\\frac{1}{5a}$"
+      "A. $-\\frac{1}{5}$",
+      "B. $-\\frac{a}{5b}$",
+      "C. $-\\frac{1}{5b}$",
+      "D. $-\\frac{1}{5a}$"
     ],
     "answer": "B",
     "analysis": "找出分式分子、分母的公因式 $ab$，约去公因式即可．",
@@ -78044,7 +78110,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "化简 $\\frac{x^{2}-9}{x+3}$ 的结果是（　　）",
     "options": [
-      "A. $x+3$ B. $x-3$ C. $\\frac{x-3}{x+3}$ D. $\\frac{x+3}{x-3}$"
+      "A. $x+3$",
+      "B. $x-3$",
+      "C. $\\frac{x-3}{x+3}$",
+      "D. $\\frac{x+3}{x-3}$"
     ],
     "answer": "B",
     "analysis": "本题考查分式化简，利用平方差公式分解分子后约分即可得到结果．",
@@ -78063,7 +78132,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "下列分式中，为最简分式的是（　　）",
     "options": [
-      "A. $\\frac{1}{a+b}$ B. $\\frac{2a}{ab}$ C. $\\frac{a+b}{a^{2}-b^{2}}$ D. $\\frac{2}{4a}$"
+      "A. $\\frac{1}{a+b}$",
+      "B. $\\frac{2a}{ab}$",
+      "C. $\\frac{a+b}{a^{2}-b^{2}}$",
+      "D. $\\frac{2}{4a}$"
     ],
     "answer": "A",
     "analysis": "根据最简分式的定义（分子和分母没有除 $1$ 以外的公因式），对各选项分别判断即可．",
@@ -78167,7 +78239,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "分式 $\\frac{1}{6x^{2}y}$ 和 $\\frac{1}{2xyz}$ 的最简公分母是（　　）",
     "options": [
-      "A. $6x^{2}yz$ B. $6xy$ C. $12x^{2}yz$ D. $12xyz$"
+      "A. $6x^{2}yz$",
+      "B. $6xy$",
+      "C. $12x^{2}yz$",
+      "D. $12xyz$"
     ],
     "answer": "A",
     "analysis": "分别求出系数的最小公倍数与各字母的最高次幂，再将二者相乘得到最简公分母．",
@@ -78186,7 +78261,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "分式 $\\frac{1}{2x^{2}y}$ 与 $\\frac{1}{6xy^{2}}$ 的最简公分母为（　　）",
     "options": [
-      "A. $2xy$ B. $6xy$ C. $12x^{3}y^{3}$ D. $6x^{2}y^{2}$"
+      "A. $2xy$",
+      "B. $6xy$",
+      "C. $12x^{3}y^{3}$",
+      "D. $6x^{2}y^{2}$"
     ],
     "answer": "D",
     "analysis": "分别求出分母系数的最小公倍数与各字母的最高次幂，再相乘即可得到结果．",
@@ -78205,7 +78283,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "在计算 $\\frac{2}{1+2x+x^{2}}+\\frac{1}{2x+2}$ 通分时，分母确定为（　　）",
     "options": [
-      "A. $1+2x+x^{2}$ B. $2(x+1)^{2}$ C. $2x+2$ D. $x+1$"
+      "A. $1+2x+x^{2}$",
+      "B. $2(x+1)^{2}$",
+      "C. $2x+2$",
+      "D. $x+1$"
     ],
     "answer": "B",
     "analysis": "先将两个分母分别因式分解，再取系数最小公倍数与相同因式的最高次幂即可确定最简公分母．",
@@ -78292,7 +78373,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "化简 $\\frac{m^{2}-m}{m-1}$ 的结果是（　　）",
     "options": [
-      "A. $m$ B. $m-1$ C. $m+1$ D. $\\frac{m}{m-1}$"
+      "A. $m$",
+      "B. $m-1$",
+      "C. $m+1$",
+      "D. $\\frac{m}{m-1}$"
     ],
     "answer": "A",
     "analysis": "先对分子提公因式分解，再约分即可得到化简结果．",
@@ -78311,7 +78395,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "分式 $\\frac{2a-2b}{a^{2}-b^{2}}$ 的化简结果是（　　）",
     "options": [
-      "A. $\\frac{2}{a+b}$ B. $\\frac{2}{a-b}$ C. $\\frac{a}{a-b}$ D. $\\frac{b}{a+b}$"
+      "A. $\\frac{2}{a+b}$",
+      "B. $\\frac{2}{a-b}$",
+      "C. $\\frac{a}{a-b}$",
+      "D. $\\frac{b}{a+b}$"
     ],
     "answer": "A",
     "analysis": "先对分子提公因式、分母用平方差公式因式分解，再约去公因式 $(a-b)$ 即可．",
@@ -78330,7 +78417,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "下列分式：$\\frac{x^{2}+2x+1}{x+1}$，$\\frac{a+b}{a^{2}+b^{2}}$，$\\frac{x^{2}-y^{2}}{x+y}$，$\\frac{a^{2}+a}{a^{2}-1}$，其中最简分式有（　　）",
     "options": [
-      "A. $4$ 个 B. $3$ 个 C. $2$ 个 D. $1$ 个"
+      "A. $4$ 个",
+      "B. $3$ 个",
+      "C. $2$ 个",
+      "D. $1$ 个"
     ],
     "answer": "D",
     "analysis": "根据最简分式的定义，分别对各分式的分子分母因式分解并判断是否能约分即可．",
@@ -78434,7 +78524,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "$\\frac{3}{xy}$，$\\frac{y}{2x^{2}}$，$\\frac{1}{6xyz}$ 的最简公分母是（　　）",
     "options": [
-      "A. $xy^{2}z$ B. $6x^{2}yz$ C. $2x^{2}y$ D. $6xyz$"
+      "A. $xy^{2}z$",
+      "B. $6x^{2}yz$",
+      "C. $2x^{2}y$",
+      "D. $6xyz$"
     ],
     "answer": "B",
     "analysis": "先确定各分母系数的最小公倍数，再确定各字母因式的最高次幂，两者的积即为最简公分母．",
@@ -78453,8 +78546,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "分式 $\\frac{2x^{2}y}{(x+y)^{2}}$ 与 $\\frac{x^{2}}{(x+y)(x-y)}$ 的最简公分母是（　　）",
     "options": [
-      "A. $(x+y)^{3}$ B. $(x+y)^{3}(x-y)$",
-      "C. $(x+y)(x-y)^{2}$ D. $(x+y)^{2}(x-y)$"
+      "A. $(x+y)^{3}$",
+      "B. $(x+y)^{3}(x-y)$",
+      "C. $(x+y)(x-y)^{2}$",
+      "D. $(x+y)^{2}(x-y)$"
     ],
     "answer": "D",
     "analysis": "相同因式 $(x+y)$ 取最高次幂 $2$，单独出现的因式 $(x-y)$ 保留，它们的积即为最简公分母．",
@@ -78473,7 +78568,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "若将分式 $\\frac{3x^{2}}{x^{2}-y^{2}}$ 与分式 $\\frac{x}{2(x-y)}$ 通分后，分式 $\\frac{x}{2(x-y)}$ 的分母变为 $2(x+y)(x-y)$，则分式 $\\frac{3x^{2}}{x^{2}-y^{2}}$ 的分子应变为（　　）",
     "options": [
-      "A. $6x(x-y)^{2}$ B. $2(x-y)$ C. $6x^{2}$ D. $6x^{2}(x+y)$"
+      "A. $6x(x-y)^{2}$",
+      "B. $2(x-y)$",
+      "C. $6x^{2}$",
+      "D. $6x^{2}(x+y)$"
     ],
     "answer": "C",
     "analysis": "本题考查通分的基本步骤，先确定最简公分母，再根据分式的基本性质计算分子变化即可．",
@@ -78560,7 +78658,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "化简 $\\frac{4-2x}{2x^{2}-8x+8}$ 的结果是（　　）",
     "options": [
-      "A. $\\frac{1}{x-2}$ B. $\\frac{1}{2-x}$ C. $2$ D. $-2$"
+      "A. $\\frac{1}{x-2}$",
+      "B. $\\frac{1}{2-x}$",
+      "C. $2$",
+      "D. $-2$"
     ],
     "answer": "B",
     "analysis": "先将分子提公因式、分母提公因式后用完全平方公式因式分解，再利用 $(x-2)^{2}=(2-x)^{2}$ 约分即可．",
@@ -78579,7 +78680,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "化简 $\\frac{3(a-2b)+3b}{a^{2}-2ab+b^{2}}$ 的结果等于（　　）",
     "options": [
-      "A. $3$ B. $3a-3b$ C. $\\frac{3}{a-b}$ D. $\\frac{3}{a+b}$"
+      "A. $3$",
+      "B. $3a-3b$",
+      "C. $\\frac{3}{a-b}$",
+      "D. $\\frac{3}{a+b}$"
     ],
     "answer": "C",
     "analysis": "先化简分子并提公因式，分母利用完全平方公式因式分解，最后约去公因式 $(a-b)$ 即可．",
@@ -78598,7 +78702,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.4 约分",
     "stem": "下列代数式 $\\frac{-6xy}{3x}$，$\\frac{y^{2}-x^{2}}{x-y}$，$\\frac{x^{2}+y^{2}}{x+y}$，$\\frac{x^{2}-1}{x^{2}+2x+1}$，$\\frac{6}{x^{2}-9}$ 中，最简分式的个数有（　　）",
     "options": [
-      "A. $1$ 个 B. $2$ 个 C. $3$ 个 D. $4$ 个"
+      "A. $1$ 个",
+      "B. $2$ 个",
+      "C. $3$ 个",
+      "D. $4$ 个"
     ],
     "answer": "B",
     "analysis": "本题考查最简分式的概念：分子与分母没有非零公因式的分式是最简分式，分别因式分解判断即可．",
@@ -78702,7 +78809,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "分式 $\\frac{1}{x^{2}-4}$ 与 $\\frac{1}{2x-4}$ 的最简公分母是（　　）",
     "options": [
-      "A. $(x+2)(x-2)$ B. $2(x+2)(x-2)$ C. $2(x-2)$ D. $x^{2}-4$"
+      "A. $(x+2)(x-2)$",
+      "B. $2(x+2)(x-2)$",
+      "C. $2(x-2)$",
+      "D. $x^{2}-4$"
     ],
     "answer": "B",
     "analysis": "先对两个分式的分母进行因式分解，再取系数的最小公倍数与所有不同因式最高次幂的乘积即可．",
@@ -78721,8 +78831,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "把 $\\frac{1}{x-2}$，$\\frac{1}{(x-2)(x+3)}$，$\\frac{1}{(x+3)^{2}}$ 通分过程中，不正确的是（　　）",
     "options": [
-      "A. 最简公分母是 $(x-2)(x+3)^{2}$ B. $\\frac{1}{x-2}=\\frac{(x+3)^{2}}{(x-2)(x+3)^{2}}$",
-      "C. $\\frac{1}{(x-2)(x+3)}=\\frac{x+3}{(x-2)(x+3)^{2}}$ D. $\\frac{1}{(x+3)^{2}}=\\frac{2x-2}{(x-2)(x+3)^{2}}$"
+      "A. 最简公分母是 $(x-2)(x+3)^{2}$",
+      "B. $\\frac{1}{x-2}=\\frac{(x+3)^{2}}{(x-2)(x+3)^{2}}$",
+      "C. $\\frac{1}{(x-2)(x+3)}=\\frac{x+3}{(x-2)(x+3)^{2}}$",
+      "D. $\\frac{1}{(x+3)^{2}}=\\frac{2x-2}{(x-2)(x+3)^{2}}$"
     ],
     "answer": "D",
     "analysis": "本题考查分式的通分，先确定最简公分母，再根据分式的基本性质逐项验证即可．",
@@ -78741,7 +78853,10 @@ window.QUESTION_BANK = [
     "chapter": "18.1.5 通分",
     "stem": "把分式 $\\frac{2a}{a^{2}-4}$ 与 $\\frac{a}{2a+4}$ 通分后，分式 $\\frac{a}{2a+4}$ 的分母变为 $2(a+2)(a-2)$，则分式 $\\frac{2a}{a^{2}-4}$ 的分子应变为（　　）",
     "options": [
-      "A. $2a(a-2)$ B. $4a$ C. $2a(a+2)$ D. $4a(a-2)$"
+      "A. $2a(a-2)$",
+      "B. $4a$",
+      "C. $2a(a+2)$",
+      "D. $4a(a-2)$"
     ],
     "answer": "B",
     "analysis": "先将两个分母因式分解确定最简公分母 $2(a+2)(a-2)$，再根据分式的基本性质求出分子应乘以的倍数即可．",
@@ -79668,7 +79783,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "计算 $a\\div b\\cdot \\frac{1}{b}$ 的正确结果是（　　）",
     "options": [
-      "A. $a$ B. $b$ C. $\\frac{a}{b^{2}}$ D. $\\frac{1}{a}$"
+      "A. $a$",
+      "B. $b$",
+      "C. $\\frac{a}{b^{2}}$",
+      "D. $\\frac{1}{a}$"
     ],
     "answer": "C",
     "analysis": "本题考查分式乘除混合运算，同级运算应从左到右依次进行，先把除法转化为乘法再计算即可．",
@@ -79687,7 +79805,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "计算 $\\frac{x^{2}}{y}\\div \\left(-\\frac{y}{x}\\right)\\cdot \\frac{y}{x}$ 的结果是（　　）",
     "options": [
-      "A. $-y$ B. $-\\frac{x^{2}}{y}$ C. $\\frac{x}{y}$ D. $\\frac{x^{2}}{y}$"
+      "A. $-y$",
+      "B. $-\\frac{x^{2}}{y}$",
+      "C. $\\frac{x}{y}$",
+      "D. $\\frac{x^{2}}{y}$"
     ],
     "answer": "B",
     "analysis": "分式乘除混合运算按从左到右顺序进行，先将除法转化为乘法，再约分计算即可．",
@@ -79774,7 +79895,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.3 分式的乘方",
     "stem": "计算 $\\left(-\\frac{x^{2}}{y}\\right)^{3}$ 的结果是（　　）",
     "options": [
-      "A. $\\frac{x^{6}}{y^{3}}$ B. $-\\frac{x^{6}}{y^{3}}$ C. $\\frac{x^{6}}{y}$ D. $-\\frac{x^{6}}{y}$"
+      "A. $\\frac{x^{6}}{y^{3}}$",
+      "B. $-\\frac{x^{6}}{y^{3}}$",
+      "C. $\\frac{x^{6}}{y}$",
+      "D. $-\\frac{x^{6}}{y}$"
     ],
     "answer": "B",
     "analysis": "本题考查分式的乘方运算，将分子、分母分别乘方，并注意负数的奇次幂为负．",
@@ -79793,7 +79917,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.3 分式的乘方",
     "stem": "下列各式中，与 $\\left(-\\frac{m+n}{3a^{2}}\\right)^{2}$ 相等的是（　　）",
     "options": [
-      "A. $-\\frac{(m+n)^{2}}{6a^{2}}$ B. $\\frac{(m+n)^{2}}{6a^{2}}$ C. $\\frac{(m+n)^{2}}{9a^{4}}$ D. $\\frac{m^{2}+n^{2}}{9a^{4}}$"
+      "A. $-\\frac{(m+n)^{2}}{6a^{2}}$",
+      "B. $\\frac{(m+n)^{2}}{6a^{2}}$",
+      "C. $\\frac{(m+n)^{2}}{9a^{4}}$",
+      "D. $\\frac{m^{2}+n^{2}}{9a^{4}}$"
     ],
     "answer": "C",
     "analysis": "本题考查分式的乘方运算，将分子、分母分别平方后与选项对照即可．",
@@ -79812,8 +79939,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.3 分式的乘方",
     "stem": "下列式子成立的是（　　）",
     "options": [
-      "A. $\\left(\\frac{b}{a}\\right)^{2}=\\frac{b^{3}}{a}$ B. $\\left(\\frac{-y}{2x^{2}}\\right)^{3}=-\\frac{y^{3}}{2x^{6}}$",
-      "C. $\\left(-\\frac{3xy^{2}}{2z}\\right)^{2}=\\frac{9x^{2}y^{4}}{4z^{2}}$ D. $\\left(\\frac{3b^{3}}{2a}\\right)^{3}=\\frac{27b^{8}}{8a^{3}}$"
+      "A. $\\left(\\frac{b}{a}\\right)^{2}=\\frac{b^{3}}{a}$",
+      "B. $\\left(\\frac{-y}{2x^{2}}\\right)^{3}=-\\frac{y^{3}}{2x^{6}}$",
+      "C. $\\left(-\\frac{3xy^{2}}{2z}\\right)^{2}=\\frac{9x^{2}y^{4}}{4z^{2}}$",
+      "D. $\\left(\\frac{3b^{3}}{2a}\\right)^{3}=\\frac{27b^{8}}{8a^{3}}$"
     ],
     "answer": "C",
     "analysis": "根据分式的乘方运算法则，逐项计算判断即可得出答案．",
@@ -79934,7 +80063,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "计算 $(x+y)\\div \\frac{x+y}{x}\\cdot \\frac{x}{x+y}$，下列结果正确的是（　　）",
     "options": [
-      "A. $x+y$ B. $\\frac{x^{2}}{x+y}$ C. $\\frac{1}{y}$ D. $\\frac{1}{1+y}$"
+      "A. $x+y$",
+      "B. $\\frac{x^{2}}{x+y}$",
+      "C. $\\frac{1}{y}$",
+      "D. $\\frac{1}{1+y}$"
     ],
     "answer": "B",
     "analysis": "本题主要考查了分式的乘除混合运算，先把除法变成乘法，再根据分式乘法法则求解即可．",
@@ -79953,7 +80085,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "化简 $\\frac{16-a^{2}}{a^{2}+4a+4}\\div \\frac{a-4}{2a+4}\\cdot \\frac{a-2}{a+4}$，其结果是（　　）",
     "options": [
-      "A. $-2$ B. $2$ C. $-\\frac{2(a-2)}{a+2}$ D. $\\frac{2}{(a+2)^{2}}$"
+      "A. $-2$",
+      "B. $2$",
+      "C. $-\\frac{2(a-2)}{a+2}$",
+      "D. $\\frac{2}{(a+2)^{2}}$"
     ],
     "answer": "C",
     "analysis": "先将分子分母因式分解，然后将除法转化成乘法，最后约分求解即可．",
@@ -80040,7 +80175,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.3 分式的乘方",
     "stem": "计算 $a^{3}\\cdot \\left(-\\frac{1}{a}\\right)^{2}$ 的结果是（　　）",
     "options": [
-      "A. $a$ B. $a^{5}$ C. $a^{6}$ D. $a^{8}$"
+      "A. $a$",
+      "B. $a^{5}$",
+      "C. $a^{6}$",
+      "D. $a^{8}$"
     ],
     "answer": "A",
     "analysis": "先进行分式的乘方运算，再进行分式的乘法运算即可．",
@@ -80059,7 +80197,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "$\\left(-\\frac{y}{2x^{2}}\\right)\\cdot \\left(-\\frac{2x}{y}\\right)^{3}\\div \\left(-\\frac{1}{xy}\\right)^{2}=$（　　）",
     "options": [
-      "A. $-\\frac{4}{xy^{4}}$ B. $\\frac{4}{xy^{4}}$ C. $3x^{3}$ D. $4x^{3}$"
+      "A. $-\\frac{4}{xy^{4}}$",
+      "B. $\\frac{4}{xy^{4}}$",
+      "C. $3x^{3}$",
+      "D. $4x^{3}$"
     ],
     "answer": "D",
     "analysis": "根据分式的运算法则，先算乘方，再将除法化为乘法约分即可．",
@@ -80078,7 +80219,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "$\\left(\\frac{a+b}{a-b}\\right)^{2}\\div \\left(\\frac{a+b}{a-b}\\right)^{2}\\times \\frac{a+b}{a-b}$ 的结果是（　　）",
     "options": [
-      "A. $\\frac{a-b}{a+b}$ B. $\\frac{a+b}{a-b}$ C. $\\left(\\frac{a+b}{a-b}\\right)^{2}$ D. $1$"
+      "A. $\\frac{a-b}{a+b}$",
+      "B. $\\frac{a+b}{a-b}$",
+      "C. $\\left(\\frac{a+b}{a-b}\\right)^{2}$",
+      "D. $1$"
     ],
     "answer": "B",
     "analysis": "先计算分式的乘方，再把除法转换为乘法，约分后即可得解．",
@@ -80199,7 +80343,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "计算 $x\\div (x-1)\\cdot \\frac{1}{x-1}$ 的结果是（　　）",
     "options": [
-      "A. $x$ B. $\\frac{x}{x-1}$ C. $\\frac{x}{(x-1)^{2}}$ D. $\\frac{x-1}{x}$"
+      "A. $x$",
+      "B. $\\frac{x}{x-1}$",
+      "C. $\\frac{x}{(x-1)^{2}}$",
+      "D. $\\frac{x-1}{x}$"
     ],
     "answer": "C",
     "analysis": "本题考查分式的乘除混合运算，按从左到右的顺序先把除法化为乘法再计算即可．",
@@ -80218,7 +80365,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "计算 $\\frac{81-a^{2}}{a^{2}+6a+9}\\div \\frac{a-9}{2a+6}\\cdot \\frac{a+3}{a+9}$ 的结果为（　　）",
     "options": [
-      "A. $\\frac{1}{2}$ B. $1$ C. $-1$ D. $-2$"
+      "A. $\\frac{1}{2}$",
+      "B. $1$",
+      "C. $-1$",
+      "D. $-2$"
     ],
     "answer": "D",
     "analysis": "先将分式的分子分母分别因式分解，将除法转化成乘法运算，然后约分化简即可．",
@@ -80305,7 +80455,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "$\\left(-\\frac{x^{2}}{y}\\right)^{2}\\cdot \\left(-\\frac{y^{2}}{x}\\right)^{3}\\div \\left(-\\frac{y}{x}\\right)^{4}$ 的结果是（　　）",
     "options": [
-      "A. $\\frac{y^{8}}{x^{3}}$ B. $-\\frac{y^{8}}{x^{3}}$ C. $x^{5}$ D. $-x^{5}$"
+      "A. $\\frac{y^{8}}{x^{3}}$",
+      "B. $-\\frac{y^{8}}{x^{3}}$",
+      "C. $x^{5}$",
+      "D. $-x^{5}$"
     ],
     "answer": "D",
     "analysis": "先计算各分式的乘方，再将除法化为乘法约分即可．",
@@ -80324,8 +80477,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "下列计算不正确的是（　　）",
     "options": [
-      "A. $\\frac{xy}{x^{2}-2xy+y^{2}}\\div \\frac{xy^{2}+x^{2}y}{x^{2}-y^{2}}=\\frac{1}{x-y}$ B. $\\left(\\frac{3x}{-2y}\\right)^{2}\\cdot \\left(\\frac{2y}{-3x}\\right)^{3}=-\\frac{2y}{3x}$",
-      "C. $\\frac{x^{2}+x}{x^{2}+2x+1}\\cdot \\frac{x^{2}-1}{x-1}=x$ D. $\\frac{y}{x^{2}}\\div \\frac{(-y)^{2}}{x^{2}}=\\frac{1}{xy}$"
+      "A. $\\frac{xy}{x^{2}-2xy+y^{2}}\\div \\frac{xy^{2}+x^{2}y}{x^{2}-y^{2}}=\\frac{1}{x-y}$",
+      "B. $\\left(\\frac{3x}{-2y}\\right)^{2}\\cdot \\left(\\frac{2y}{-3x}\\right)^{3}=-\\frac{2y}{3x}$",
+      "C. $\\frac{x^{2}+x}{x^{2}+2x+1}\\cdot \\frac{x^{2}-1}{x-1}=x$",
+      "D. $\\frac{y}{x^{2}}\\div \\frac{(-y)^{2}}{x^{2}}=\\frac{1}{xy}$"
     ],
     "answer": "D",
     "analysis": "根据分式的乘方及乘除混合运算法则逐项化简验证即可．",
@@ -80344,7 +80499,10 @@ window.QUESTION_BANK = [
     "chapter": "18.2.2 分式的乘除混合运算",
     "stem": "计算 $\\left(\\frac{a-b}{a+b}\\right)^{2}\\cdot \\frac{a^{2}-b^{2}}{(a-b)^{3}}\\div \\frac{1}{a+b}$ 的结果是（　　）",
     "options": [
-      "A. $1$ B. $\\frac{a+b}{a-b}$ C. $\\frac{a-b}{a+b}$ D. $\\frac{1}{a-b}$"
+      "A. $1$",
+      "B. $\\frac{a+b}{a-b}$",
+      "C. $\\frac{a-b}{a+b}$",
+      "D. $\\frac{1}{a-b}$"
     ],
     "answer": "A",
     "analysis": "先算分式乘方并对 $a^{2}-b^{2}$ 因式分解，再将除法转化为乘法约分即可．",
@@ -80465,7 +80623,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "计算 $\\frac{a+1}{a+2}-\\frac{1}{a+2}$ 的结果是（　　）",
     "options": [
-      "A. $1$ B. $\\frac{1}{a+2}$ C. $a^{2}$ D. $\\frac{a}{a+2}$"
+      "A. $1$",
+      "B. $\\frac{1}{a+2}$",
+      "C. $a^{2}$",
+      "D. $\\frac{a}{a+2}$"
     ],
     "answer": "D",
     "analysis": "按照同分母分式减法法则（分母不变，分子相减）计算即可．",
@@ -80484,7 +80645,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "计算 $\\frac{6a}{2a+b}+\\frac{3b}{2a+b}$ 的结果是（　　）",
     "options": [
-      "A. $3$ B. $6a+3b$ C. $1$ D. $\\frac{6a-3b}{2a+b}$"
+      "A. $3$",
+      "B. $6a+3b$",
+      "C. $1$",
+      "D. $\\frac{6a-3b}{2a+b}$"
     ],
     "answer": "A",
     "analysis": "本题考查同分母分式的加法运算，先合并分子，再提公因式约分即可．",
@@ -80503,7 +80667,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "化简 $\\frac{x^{2}}{x-1}-\\frac{1}{x-1}$ 的结果是（　　）",
     "options": [
-      "A. $x+1$ B. $x-1$ C. $x$ D. $\\frac{1}{x-1}$"
+      "A. $x+1$",
+      "B. $x-1$",
+      "C. $x$",
+      "D. $\\frac{1}{x-1}$"
     ],
     "answer": "A",
     "analysis": "按同分母分式减法合并分子后，用平方差公式分解分子再约分即可．",
@@ -80590,7 +80757,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "化简 $\\frac{2}{x-2}-\\frac{x}{2-x}$ 的结果是（　　）",
     "options": [
-      "A. $-1$ B. $1$ C. $x$ D. $\\frac{2+x}{x-2}$"
+      "A. $-1$",
+      "B. $1$",
+      "C. $x$",
+      "D. $\\frac{2+x}{x-2}$"
     ],
     "answer": "D",
     "analysis": "利用 $2-x=-(x-2)$ 将原式化为同分母分式，再按加法法则计算即可．",
@@ -80609,7 +80779,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "化简 $\\frac{3a-1}{a-1}+\\frac{2}{1-a}$ 的结果是（　　）",
     "options": [
-      "A. $\\frac{3}{a-1}$ B. $a+1$ C. $\\frac{3a+1}{a-1}$ D. $3$"
+      "A. $\\frac{3}{a-1}$",
+      "B. $a+1$",
+      "C. $\\frac{3a+1}{a-1}$",
+      "D. $3$"
     ],
     "answer": "D",
     "analysis": "利用 $1-a=-(a-1)$ 化为同分母分式，分子相减后提公因式约分即可．",
@@ -80628,7 +80801,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "化简 $\\frac{2x+1}{x^{2}-x}+\\frac{3}{x-x^{2}}$ 的结果是（　　）",
     "options": [
-      "A. $2x-2$ B. $\\frac{2}{x}$ C. $\\frac{2x+4}{x^{2}-x}$ D. $\\frac{-2x+4}{x-x^{2}}$"
+      "A. $2x-2$",
+      "B. $\\frac{2}{x}$",
+      "C. $\\frac{2x+4}{x^{2}-x}$",
+      "D. $\\frac{-2x+4}{x-x^{2}}$"
     ],
     "answer": "B",
     "analysis": "利用 $x-x^{2}=-(x^{2}-x)$ 化为同分母分式，再分子相减并因式分解约分即可．",
@@ -80732,7 +80908,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "计算 $\\frac{2a}{a-1}-\\frac{2}{a-1}$ 的结果是（　　）",
     "options": [
-      "A. $2$ B. $a$ C. $\\frac{a}{a-1}$ D. $\\frac{2}{a^{2}-1}$"
+      "A. $2$",
+      "B. $a$",
+      "C. $\\frac{a}{a-1}$",
+      "D. $\\frac{2}{a^{2}-1}$"
     ],
     "answer": "A",
     "analysis": "利用同分母分式减法法则计算，再提取公因式约分即可．",
@@ -80751,7 +80930,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "化简 $\\frac{1}{x-1}-\\frac{x^{2}}{x-1}$ 的结果是（　　）",
     "options": [
-      "A. $1+x$ B. $1-x$ C. $-1-x$ D. $x-1$"
+      "A. $1+x$",
+      "B. $1-x$",
+      "C. $-1-x$",
+      "D. $x-1$"
     ],
     "answer": "C",
     "analysis": "先按同分母分式减法合并分子，再用平方差公式分解分子并约分即可．",
@@ -80770,7 +80952,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "计算 $\\frac{1}{x-1}-\\frac{2x-x^{2}}{x-1}$ 的结果是（　　）",
     "options": [
-      "A. $x$ B. $x-1$ C. $1-x$ D. $x+1$"
+      "A. $x$",
+      "B. $x-1$",
+      "C. $1-x$",
+      "D. $x+1$"
     ],
     "answer": "B",
     "analysis": "按照同分母分式减法法则计算，整理分子后用完全平方公式因式分解再约分即可．",
@@ -80857,7 +81042,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "化简 $\\frac{x^{2}+4}{x-2}+\\frac{4x}{2-x}$ 的结果是（　　）",
     "options": [
-      "A. $x+2$ B. $x-2$ C. $x-1$ D. $x$"
+      "A. $x+2$",
+      "B. $x-2$",
+      "C. $x-1$",
+      "D. $x$"
     ],
     "answer": "B",
     "analysis": "先利用分式基本性质化为同分母，再合并分子并用完全平方公式因式分解约分即可．",
@@ -80876,7 +81064,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "计算 $\\frac{6}{m^{2}-9}-\\frac{1}{m-3}$ 的结果等于（　　）",
     "options": [
-      "A. $-\\frac{1}{m-3}$ B. $-\\frac{1}{m+3}$ C. $\\frac{1}{m-3}$ D. $\\frac{1}{m+3}$"
+      "A. $-\\frac{1}{m-3}$",
+      "B. $-\\frac{1}{m+3}$",
+      "C. $\\frac{1}{m-3}$",
+      "D. $\\frac{1}{m+3}$"
     ],
     "answer": "B",
     "analysis": "先利用平方差公式分解分母，再通分化简即可得到结果．",
@@ -80895,7 +81086,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "已知 $M=\\frac{y}{x+1}$，$N=\\frac{2y}{2x+1}$，当 $x \\gt 0$，$y \\gt 0$ 时，$M$，$N$ 的大小关系是（　　）",
     "options": [
-      "A. $M \\gt N$ B. $M=N$ C. $M \\lt N$ D. 无法确定"
+      "A. $M \\gt N$",
+      "B. $M=N$",
+      "C. $M \\lt N$",
+      "D. 无法确定"
     ],
     "answer": "C",
     "analysis": "用作差法比较大小，通分计算 $M-N$ 后根据 $x \\gt 0$，$y \\gt 0$ 判断其正负即可．",
@@ -80999,7 +81193,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "计算 $\\frac{a^{2}+b^{2}}{a-b}-\\frac{2ab}{a-b}$ 的结果是（　　）",
     "options": [
-      "A. $a+b$ B. $a-b$ C. $\\frac{a+b}{a-b}$ D. $(a-b)^{2}$"
+      "A. $a+b$",
+      "B. $a-b$",
+      "C. $\\frac{a+b}{a-b}$",
+      "D. $(a-b)^{2}$"
     ],
     "answer": "B",
     "analysis": "本题考查同分母分式减法与完全平方公式，先合并分子，再用完全平方公式因式分解约分即可．",
@@ -81018,7 +81215,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "计算 $\\frac{(x-y)^{2}}{xy}-\\frac{x^{2}+y^{2}}{xy}$ 的结果是（　　）",
     "options": [
-      "A. $\\frac{2(x-y)}{x}$ B. $\\frac{2(y-x)}{x}$ C. $-2$ D. $\\frac{2(y^{2}-xy)}{xy}$"
+      "A. $\\frac{2(x-y)}{x}$",
+      "B. $\\frac{2(y-x)}{x}$",
+      "C. $-2$",
+      "D. $\\frac{2(y^{2}-xy)}{xy}$"
     ],
     "answer": "C",
     "analysis": "本题考查同分母分式的减法，分母不变，分子展开相减后再约分即可．",
@@ -81037,8 +81237,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.1 同分母的分式加减法",
     "stem": "已知 $M=\\frac{x}{x-1}$，$N=\\frac{2}{1-x}$，则下列结论正确的是（　　）",
     "options": [
-      "A. $M+N=-1$ B. $M-N=\\frac{x-2}{x-1}$",
-      "C. $M\\times N=-\\frac{2x}{(x-1)^{2}}$ D. $M\\div N=\\frac{x}{2}$"
+      "A. $M+N=-1$",
+      "B. $M-N=\\frac{x-2}{x-1}$",
+      "C. $M\\times N=-\\frac{2x}{(x-1)^{2}}$",
+      "D. $M\\div N=\\frac{x}{2}$"
     ],
     "answer": "C",
     "analysis": "先将 $N$ 化为 $-\\frac{2}{x-1}$ 与 $M$ 统一分母，再逐项计算判断即可．",
@@ -81125,7 +81327,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "计算 $\\frac{1}{x}-\\frac{1}{x^{2}+x}$ 的结果等于（　　）",
     "options": [
-      "A. $\\frac{1}{x}$ B. $\\frac{1}{x+1}$ C. $\\frac{1}{x^{2}}$ D. $1$"
+      "A. $\\frac{1}{x}$",
+      "B. $\\frac{1}{x+1}$",
+      "C. $\\frac{1}{x^{2}}$",
+      "D. $1$"
     ],
     "answer": "B",
     "analysis": "先对第二个分母提公因式并通分为 $x(x+1)$，再相减约分即可．",
@@ -81144,7 +81349,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "计算 $\\frac{2x}{x^{2}-y^{2}}-\\frac{1}{x-y}$ 的结果是（　　）",
     "options": [
-      "A. $\\frac{2x-1}{x^{2}-y^{2}}$ B. $-2$ C. $\\frac{1}{x-y}$ D. $\\frac{1}{x+y}$"
+      "A. $\\frac{2x-1}{x^{2}-y^{2}}$",
+      "B. $-2$",
+      "C. $\\frac{1}{x-y}$",
+      "D. $\\frac{1}{x+y}$"
     ],
     "answer": "D",
     "analysis": "先利用平方差公式分解分母并通分，再相减约分即可．",
@@ -81163,7 +81371,10 @@ window.QUESTION_BANK = [
     "chapter": "18.3.2 异分母的分式加减法",
     "stem": "已知 $a$ 为正数，且 $0 \\lt a\\le 1$ 或 $a\\ge 4$，比较 $P=\\frac{3a}{a+2}$ 与 $Q=\\frac{a+2}{3}$ 的大小，可通过作差法判断，则 $P$ 与 $Q$ 的大小关系为（　　）",
     "options": [
-      "A. $P \\gt Q$ B. $P \\lt Q$ C. $P\\le Q$ D. $P\\ge Q$"
+      "A. $P \\gt Q$",
+      "B. $P \\lt Q$",
+      "C. $P\\le Q$",
+      "D. $P\\ge Q$"
     ],
     "answer": "C",
     "analysis": "先计算 $P-Q$ 并通分因式分解，再结合 $a$ 的取值范围判断分子与分母的符号即可．",
@@ -82107,7 +82318,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "$2^{-1}$ 的值是（　　）",
     "options": [
-      "A. $-2$ B. $2$ C. $\\frac{1}{2}$ D. $-\\frac{1}{2}$"
+      "A. $-2$",
+      "B. $2$",
+      "C. $\\frac{1}{2}$",
+      "D. $-\\frac{1}{2}$"
     ],
     "answer": "C",
     "analysis": "根据负整数指数幂运算法则 $a^{-n}=\\frac{1}{a^{n}}$（$a\\neq 0$，$n$ 为正整数）计算即可．",
@@ -82126,7 +82340,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "计算 $\\left(\\frac{1}{2}\\right)^{-1}$ 等于（　　）",
     "options": [
-      "A. $\\frac{1}{2}$ B. $2$ C. $-\\frac{1}{2}$ D. $-2$"
+      "A. $\\frac{1}{2}$",
+      "B. $2$",
+      "C. $-\\frac{1}{2}$",
+      "D. $-2$"
     ],
     "answer": "B",
     "analysis": "根据负整数指数幂运算法则 $a^{-p}=\\frac{1}{a^{p}}$（$a\\neq 0$，$p$ 为正整数）求解即可．",
@@ -82145,7 +82362,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "$\\left(-\\frac{1}{2026}\\right)^{-1}$ 的值为（　　）",
     "options": [
-      "A. $2026$ B. $-2026$ C. $-\\frac{1}{2026}$ D. $\\frac{1}{2026}$"
+      "A. $2026$",
+      "B. $-2026$",
+      "C. $-\\frac{1}{2026}$",
+      "D. $\\frac{1}{2026}$"
     ],
     "answer": "B",
     "analysis": "本题考查负整数指数幂，一个非零数的 $-1$ 次幂等于它的倒数．",
@@ -82266,7 +82486,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "计算 $(-a)^{-2}\\cdot a^{4}$ 的结果是（　　）",
     "options": [
-      "A. $a$ B. $-a$ C. $a^{2}$ D. $-a^{2}$"
+      "A. $a$",
+      "B. $-a$",
+      "C. $a^{2}$",
+      "D. $-a^{2}$"
     ],
     "answer": "C",
     "analysis": "先利用负数的偶次幂为正化简 $(-a)^{-2}=a^{-2}$，再利用同底数幂乘法法则计算即可．",
@@ -82285,7 +82508,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "计算 $(-2ab^{-1})^{3}\\cdot ab^{2}$ 的结果是（　　）",
     "options": [
-      "A. $8a^{3}b$ B. $8a^{4}b^{-1}$ C. $-8a^{4}b^{-5}$ D. $-8a^{4}b^{-1}$"
+      "A. $8a^{3}b$",
+      "B. $8a^{4}b^{-1}$",
+      "C. $-8a^{4}b^{-5}$",
+      "D. $-8a^{4}b^{-1}$"
     ],
     "answer": "D",
     "analysis": "先算积的乘方，再按同底数幂乘法法则计算即可．",
@@ -82372,7 +82598,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "$3^{-1}$ 可以表示为（　　）",
     "options": [
-      "A. $3$ B. $-3$ C. $\\frac{1}{3}$ D. $-\\frac{1}{3}$"
+      "A. $3$",
+      "B. $-3$",
+      "C. $\\frac{1}{3}$",
+      "D. $-\\frac{1}{3}$"
     ],
     "answer": "C",
     "analysis": "根据负整数指数幂法则 $a^{-1}=\\frac{1}{a}$（$a\\neq 0$）求解即可．",
@@ -82391,7 +82620,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "计算：$10^{-1}=$（　　）",
     "options": [
-      "A. $-10$ B. $-\\frac{1}{10}$ C. $\\frac{1}{10}$ D. $-1$"
+      "A. $-10$",
+      "B. $-\\frac{1}{10}$",
+      "C. $\\frac{1}{10}$",
+      "D. $-1$"
     ],
     "answer": "C",
     "analysis": "根据负整数指数幂运算法则求解即可．",
@@ -82410,7 +82642,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "如果 $a=(-2026)^{0}$，$b=\\left(\\frac{1}{10}\\right)^{-1}$，$c=\\left(-\\frac{5}{3}\\right)^{2}$，那么它们的大小关系为（　　）",
     "options": [
-      "A. $b \\gt a \\gt c$ B. $b \\gt c \\gt a$ C. $c \\gt b \\gt a$ D. $c \\gt a \\gt b$"
+      "A. $b \\gt a \\gt c$",
+      "B. $b \\gt c \\gt a$",
+      "C. $c \\gt b \\gt a$",
+      "D. $c \\gt a \\gt b$"
     ],
     "answer": "B",
     "analysis": "根据零指数幂、负整数指数幂和平方的运算法则，分别计算出 $a$，$b$，$c$ 的值，再比较大小即可．",
@@ -82531,7 +82766,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "计算 $(a^{2})^{5}\\cdot a^{-5}$ 的结果是（　　）",
     "options": [
-      "A. $a^{2}$ B. $a^{5}$ C. $a^{7}$ D. $a^{15}$"
+      "A. $a^{2}$",
+      "B. $a^{5}$",
+      "C. $a^{7}$",
+      "D. $a^{15}$"
     ],
     "answer": "B",
     "analysis": "先按幂的乘方法则计算，再按同底数幂乘法法则计算即可．",
@@ -82550,7 +82788,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "$-x^{0}y^{2}\\cdot \\left(-\\frac{1}{2}x^{-1}y\\right)^{-1}=$（　　）",
     "options": [
-      "A. $-2xy$ B. $2xy$ C. $-2x^{2}y$ D. $2xy^{2}$"
+      "A. $-2xy$",
+      "B. $2xy$",
+      "C. $-2x^{2}y$",
+      "D. $2xy^{2}$"
     ],
     "answer": "B",
     "analysis": "先根据零指数幂与负整数指数幂法则化简各项，再进行单项式乘法运算．",
@@ -82637,8 +82878,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "$2^{-4}$ 表示的意义是（　　）",
     "options": [
-      "A. $2\\times (-4)$ B. $(-4)\\times (-4)$",
-      "C. $\\frac{1}{2}\\times \\frac{1}{2}\\times \\frac{1}{2}\\times \\frac{1}{2}$ D. $-2\\times (-2)\\times (-2)\\times (-2)$"
+      "A. $2\\times (-4)$",
+      "B. $(-4)\\times (-4)$",
+      "C. $\\frac{1}{2}\\times \\frac{1}{2}\\times \\frac{1}{2}\\times \\frac{1}{2}$",
+      "D. $-2\\times (-2)\\times (-2)\\times (-2)$"
     ],
     "answer": "C",
     "analysis": "根据负整数指数幂的定义 $a^{-p}=\\frac{1}{a^{p}}$（$a\\neq 0$，$p$ 为正整数）将其转化为分数连乘即可．",
@@ -82657,7 +82900,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "已知 $a=(-3)^{0}$，$b=\\left(\\frac{1}{3}\\right)^{-1}$，$c=2^{2}$，则 $a$，$b$，$c$ 的大小关系为（　　）",
     "options": [
-      "A. $b \\lt a \\lt c$ B. $a \\lt b \\lt c$ C. $a \\lt c \\lt b$ D. $b \\lt c \\lt a$"
+      "A. $b \\lt a \\lt c$",
+      "B. $a \\lt b \\lt c$",
+      "C. $a \\lt c \\lt b$",
+      "D. $b \\lt c \\lt a$"
     ],
     "answer": "B",
     "analysis": "先分别计算出 $a$，$b$，$c$ 的值，再比较大小即可．",
@@ -82676,8 +82922,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "将 $\\left(\\frac{1}{5}\\right)^{-2}$，$(-3)^{0}$，$(-4)^{2}$ 这三个数按从小到大的顺序排列，正确的结果是（　　）",
     "options": [
-      "A. $\\left(\\frac{1}{5}\\right)^{-2} \\lt (-3)^{0} \\lt (-4)^{2}$ B. $(-3)^{0} \\lt \\left(\\frac{1}{5}\\right)^{-2} \\lt (-4)^{2}$",
-      "C. $(-4)^{2} \\lt \\left(\\frac{1}{5}\\right)^{-2} \\lt (-3)^{0}$ D. $(-3)^{0} \\lt (-4)^{2} \\lt \\left(\\frac{1}{5}\\right)^{-2}$"
+      "A. $\\left(\\frac{1}{5}\\right)^{-2} \\lt (-3)^{0} \\lt (-4)^{2}$",
+      "B. $(-3)^{0} \\lt \\left(\\frac{1}{5}\\right)^{-2} \\lt (-4)^{2}$",
+      "C. $(-4)^{2} \\lt \\left(\\frac{1}{5}\\right)^{-2} \\lt (-3)^{0}$",
+      "D. $(-3)^{0} \\lt (-4)^{2} \\lt \\left(\\frac{1}{5}\\right)^{-2}$"
     ],
     "answer": "D",
     "analysis": "先根据幂的运算法则化简三个数，再比较大小排序即可．",
@@ -82798,8 +83046,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "下列各式正确的是（　　）",
     "options": [
-      "A. $(x^{-1}y^{2})^{3}=x^{3}y^{6}$ B. $\\left(\\frac{x^{3}}{y^{2}}\\right)^{-2}=\\frac{y^{4}}{x^{5}}$",
-      "C. $\\frac{1}{a-b}=a^{-1}-b^{-1}$ D. $\\left(\\frac{b}{a}\\right)^{-n}=\\left(\\frac{a}{b}\\right)^{n}$（$a\\neq 0$，$b\\neq 0$，$n$ 为正整数）"
+      "A. $(x^{-1}y^{2})^{3}=x^{3}y^{6}$",
+      "B. $\\left(\\frac{x^{3}}{y^{2}}\\right)^{-2}=\\frac{y^{4}}{x^{5}}$",
+      "C. $\\frac{1}{a-b}=a^{-1}-b^{-1}$",
+      "D. $\\left(\\frac{b}{a}\\right)^{-n}=\\left(\\frac{a}{b}\\right)^{n}$（$a\\neq 0$，$b\\neq 0$，$n$ 为正整数）"
     ],
     "answer": "D",
     "analysis": "熟记负整数指数幂运算法则 $a^{-p}=\\frac{1}{a^{p}}$（$a\\neq 0$），逐项计算判断即可．",
@@ -82818,8 +83068,10 @@ window.QUESTION_BANK = [
     "chapter": "18.4 整数指数幂",
     "stem": "下列计算正确的是（　　）",
     "options": [
-      "A. $a^{6}b\\div a^{-2}=\\frac{b}{a^{3}}$ B. $(2a-b)^{2}=4a^{2}-b^{2}$",
-      "C. $(-2ab^{2})^{3}=-6a^{3}b^{6}$ D. $a^{-6}b^{4}\\div (-a^{-5}b^{4})=-\\frac{1}{a}$"
+      "A. $a^{6}b\\div a^{-2}=\\frac{b}{a^{3}}$",
+      "B. $(2a-b)^{2}=4a^{2}-b^{2}$",
+      "C. $(-2ab^{2})^{3}=-6a^{3}b^{6}$",
+      "D. $a^{-6}b^{4}\\div (-a^{-5}b^{4})=-\\frac{1}{a}$"
     ],
     "answer": "D",
     "analysis": "本题考查完全平方公式、积的乘方及整数指数幂的除法运算，逐项判断即可．",
@@ -83686,22 +83938,13 @@ window.QUESTION_BANK = [
     "origNumber": 12,
     "sectionNumber": 42,
     "grade": "初二",
-    "type": "choice",
-    "typeName": "单选题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "较易",
     "knowledge": "用科学记数法表示绝对值大于 1 的数、用科学记数法表示绝对值小于 1 的数",
     "chapter": "18.4 整数指数幂（第2课时）",
-    "stem": "已知正数 $P$ 可以用科学记数法表示为 $a\\times 10^{n}$．<br>（1）下列说法正确的是（ ______ ）<br>（2）若 $P$ 是 $218000000$，则 $a=$ ________，$n=$ ________；<br>（3）若 $P$ 是 $302$ 万，则 $a=$ ________，$n=$ ________；<br>（4）若 $P$ 是 $0.00015$，则 $a=$ ________，$n=$ ________；<br>（5）若 $a=3$，$n=11$，则 $P$ 是（ ______ ）",
-    "options": [
-      "A. $a$ 一定为整数",
-      "B. $n$ 一定为正数",
-      "C. $1 \\lt a \\lt 10$",
-      "D. $n \\lt 0$ 时，$P$ 一定为小数",
-      "A. $30$ 亿",
-      "B. $300$",
-      "C. $3000$ 亿",
-      "D. $30000000000$"
-    ],
+    "stem": "已知正数 $P$ 可以用科学记数法表示为 $a\\times 10^{n}$．<br>（1）下列说法正确的是（ ______ ）<br>A. $a$ 一定为整数　　B. $n$ 一定为正数　　C. $1 \\lt a \\lt 10$　　D. $n \\lt 0$ 时，$P$ 一定为小数<br>（2）若 $P$ 是 $218000000$，则 $a=$ ________，$n=$ ________；<br>（3）若 $P$ 是 $302$ 万，则 $a=$ ________，$n=$ ________；<br>（4）若 $P$ 是 $0.00015$，则 $a=$ ________，$n=$ ________；<br>（5）若 $a=3$，$n=11$，则 $P$ 是（ ______ ）<br>A. $30$ 亿　　B. $300$　　C. $3000$ 亿　　D. $30000000000$",
+    "options": [],
     "answer": "（1）D；（2）$2.18$，$8$；（3）$3.02$，$6$；（4）$1.5$，$-4$；（5）C",
     "analysis": "本题考查科学记数法的概念与表示．正数 $P=a\\times 10^{n}$ 中，$1\\le a \\lt 10$，$n$ 为整数；当 $P\\ge 10$ 时 $n$ 为正整数，当 $0 \\lt P \\lt 1$ 时 $n$ 为负整数．",
     "detail": "解：（1）由 $1\\le a \\lt 10$，$n$ 为整数可知，A、B、C 均错误；当 $n \\lt 0$ 时，$0 \\lt P \\lt 1$，$P$ 一定为小数，故 D 正确．故选：D．<br>（2）$218000000=2.18\\times 10^{8}$，故 $a=2.18$，$n=8$；<br>（3）$302$ 万 $=3020000=3.02\\times 10^{6}$，故 $a=3.02$，$n=6$；<br>（4）$0.00015=1.5\\times 10^{-4}$，故 $a=1.5$，$n=-4$；<br>（5）$P=3\\times 10^{11}=300000000000=3000$ 亿．故选：C．"
@@ -83770,8 +84013,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "下列方程是分式方程的是（　　）",
     "options": [
-      "A. $\\frac{x-1}{5}+\\frac{3}{4}=1$ B. $\\frac{3}{\\pi }+2x=3$",
-      "C. $\\frac{5}{x+1}+\\frac{3}{4x-3}=2$ D. $\\frac{x-7}{3}=\\frac{x+15}{5}$"
+      "A. $\\frac{x-1}{5}+\\frac{3}{4}=1$",
+      "B. $\\frac{3}{\\pi }+2x=3$",
+      "C. $\\frac{5}{x+1}+\\frac{3}{4x-3}=2$",
+      "D. $\\frac{x-7}{3}=\\frac{x+15}{5}$"
     ],
     "answer": "C",
     "analysis": "根据分母中含有未知数的方程是分式方程，逐一判断即可求解．",
@@ -83824,7 +84069,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "分式方程 $\\frac{x-1}{x+2}=0$ 的解是（　　）",
     "options": [
-      "A. $x=-2$ B. $x=2$ C. $x=1$ D. $x=-1$"
+      "A. $x=-2$",
+      "B. $x=2$",
+      "C. $x=1$",
+      "D. $x=-1$"
     ],
     "answer": "C",
     "analysis": "去分母化为整式方程求解，并检验分母不为 $0$ 即可．",
@@ -83843,7 +84091,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "方程 $\\frac{x+1}{x}=2$ 的解是（　　）",
     "options": [
-      "A. $x=4$ B. $x=3$ C. $x=2$ D. $x=1$"
+      "A. $x=4$",
+      "B. $x=3$",
+      "C. $x=2$",
+      "D. $x=1$"
     ],
     "answer": "D",
     "analysis": "先去分母化为整式方程求解，再检验分母不为 $0$ 即可．",
@@ -83862,7 +84113,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "方程 $\\frac{2}{x}=\\frac{3}{x-1}$ 的解是（　　）",
     "options": [
-      "A. $x=3$ B. $x=2$ C. $x=-1$ D. $x=-2$"
+      "A. $x=3$",
+      "B. $x=2$",
+      "C. $x=-1$",
+      "D. $x=-2$"
     ],
     "answer": "D",
     "analysis": "方程两边同乘最简公分母 $x(x-1)$ 化为整式方程求解，再检验即可．",
@@ -83881,7 +84135,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "若关于 $x$ 的分式方程 $\\frac{2}{x-3}+\\frac{x+m}{3-x}=2$ 的解为 $x=2$，则 $m$ 的值是（　　）",
     "options": [
-      "A. $2$ B. $0$ C. $-2$ D. $3$"
+      "A. $2$",
+      "B. $0$",
+      "C. $-2$",
+      "D. $3$"
     ],
     "answer": "A",
     "analysis": "将 $x=2$ 代入原方程，得到关于 $m$ 的一元一次方程求解即可．",
@@ -84036,8 +84293,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "下列方程中不是分式方程的是（　　）",
     "options": [
-      "A. $\\frac{1}{t}+t=3$ B. $\\frac{1}{x+3}+\\frac{x}{x+3}=2$",
-      "C. $\\frac{1}{x+1}+\\frac{1}{x-1}=0$ D. $\\frac{x}{3}+\\frac{3x}{4}=\\frac{10}{7}$"
+      "A. $\\frac{1}{t}+t=3$",
+      "B. $\\frac{1}{x+3}+\\frac{x}{x+3}=2$",
+      "C. $\\frac{1}{x+1}+\\frac{1}{x-1}=0$",
+      "D. $\\frac{x}{3}+\\frac{3x}{4}=\\frac{10}{7}$"
     ],
     "answer": "D",
     "analysis": "依据“分母中含有未知数的方程叫做分式方程”逐一判断选项即可．",
@@ -84112,7 +84371,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "分式方程 $\\frac{6}{x-1}-2=1$ 的解为（　　）",
     "options": [
-      "A. $x=1$ B. $x=2$ C. $x=3$ D. $x=4$"
+      "A. $x=1$",
+      "B. $x=2$",
+      "C. $x=3$",
+      "D. $x=4$"
     ],
     "answer": "C",
     "analysis": "去分母将分式方程化为整式方程求解，再检验即可．",
@@ -84131,7 +84393,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "关于方程 $\\frac{1}{x-2}=\\frac{1-x}{2-x}-3$ 说法正确的是（　　）",
     "options": [
-      "A. $x=-2$ B. $x=2$ C. $x=5$ D. 无解"
+      "A. $x=-2$",
+      "B. $x=2$",
+      "C. $x=5$",
+      "D. 无解"
     ],
     "answer": "D",
     "analysis": "先去分母化为整式方程求解，再通过验根判断是否为增根即可．",
@@ -84150,8 +84415,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "若关于 $x$ 的分式方程 $\\frac{2}{x-3}=2+\\frac{x+m}{x-3}$ 有增根，则 $m$ 的值是（　　）",
     "options": [
-      "A. $m=-1$ B. $m=1$",
-      "C. $m=3$ D. $m=-1$ 或 $m=3$"
+      "A. $m=-1$",
+      "B. $m=1$",
+      "C. $m=3$",
+      "D. $m=-1$ 或 $m=3$"
     ],
     "answer": "A",
     "analysis": "先去分母化为整式方程，再将增根 $x=3$ 代入求出 $m$ 的值即可．",
@@ -84306,7 +84573,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "有下列方程：①$\\frac{x-4}{0.3}-\\frac{x+3}{0.5}=1.6$；②$\\frac{8}{x^{2}-1}+1=\\frac{x+8}{x-1}$；③$1-\\frac{\\frac{1}{x}+1}{3}=x$；④$\\frac{\\frac{x}{2}-1}{2}=x$．其中是关于 $x$ 的分式方程的有（　　）",
     "options": [
-      "A. ① B. ② C. ②③ D. ②④"
+      "A. ①",
+      "B. ②",
+      "C. ②③",
+      "D. ②④"
     ],
     "answer": "C",
     "analysis": "分式方程需满足分母中含有未知数，逐一变形判断即可．",
@@ -84359,7 +84629,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "已知代数式 $\\frac{1}{x-3}$ 比 $\\frac{2}{3-x}$ 的值大 $1$，则 $x=$（　　）",
     "options": [
-      "A. $-5$ B. $-3$ C. $4$ D. $6$"
+      "A. $-5$",
+      "B. $-3$",
+      "C. $4$",
+      "D. $6$"
     ],
     "answer": "D",
     "analysis": "根据题意列出分式方程，化为同分母后求解并检验即可．",
@@ -84378,7 +84651,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "分式方程 $\\frac{x}{x-1}-\\frac{3}{(x-1)(x+2)}=1$ 的解为（　　）",
     "options": [
-      "A. $x=1$ B. $x=-2$ C. $x=3$ D. 无解"
+      "A. $x=1$",
+      "B. $x=-2$",
+      "C. $x=3$",
+      "D. 无解"
     ],
     "answer": "D",
     "analysis": "去分母将分式方程转化为整式方程求解，再检验是否为增根即可．",
@@ -84397,7 +84673,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "小明解分式方程 $\\frac{1}{x+1}=\\frac{2x}{3x+3}-1$ 的过程如下：<br>解：去分母，得 $3=2x-(3x+3)$．①<br>去括号，得 $3=2x-3x+3$．②<br>移项、合并同类项，得 $-x=0$．③<br>系数化为 $1$，得 $x=0$．④<br>以上步骤中，开始出错的一步是（　　）",
     "options": [
-      "A. ① B. ② C. ③ D. ④"
+      "A. ①",
+      "B. ②",
+      "C. ③",
+      "D. ④"
     ],
     "answer": "B",
     "analysis": "依次核对去分母与去括号步骤中的符号变化即可找出首次出错的步骤．",
@@ -84416,7 +84695,10 @@ window.QUESTION_BANK = [
     "chapter": "18.5 分式方程",
     "stem": "已知关于 $x$ 的方程 $\\frac{x}{x-1}-2=\\frac{-3k}{1-x}$ 有增根，则 $k$ 的值是（　　）",
     "options": [
-      "A. $k=1$ B. $k\\neq \\frac{1}{3}$ C. $k=\\frac{1}{3}$ D. $k=3$"
+      "A. $k=1$",
+      "B. $k\\neq \\frac{1}{3}$",
+      "C. $k=\\frac{1}{3}$",
+      "D. $k=3$"
     ],
     "answer": "C",
     "analysis": "先确定增根为 $x=1$，再去分母化为整式方程并代入增根即可求出 $k$ 的值．",
@@ -95016,8 +95298,8 @@ window.QUESTION_BANK = [
     "origNumber": 13,
     "sectionNumber": 28,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "方案选择(一元一次方程的应用)",
     "chapter": "5.3 实际问题与一元一次方程（第4课时）",
@@ -96609,8 +96891,8 @@ window.QUESTION_BANK = [
     "origNumber": 21,
     "sectionNumber": 67,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "三角形的个数问题",
     "chapter": "13.1 三角形的概念",
@@ -99157,7 +99439,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）5<br>（2）$14^{\\circ}$",
     "analysis": "（1）先根据三角形面积公式计算出$BC=8$，然后根据$AE$为边$BC$上的中线得到$CE$的长；<br>（2）先根据三角形内角和求出$\\angle BAC=76^{\\circ}$，再利用角平分线的定义得到$\\angle CAE=38^{\\circ}$，再求出$\\angle CAD$，然后根据$\\angle DAE=\\angle CAE-\\angle CAD$计算即可．",
-    "detail": "（1）解：∵$AD$为边$BC$上的高，$\\triangle ABC$的面积为40，<br>∴$\\frac{1}{2}BC\\cdot AD=40$，<br>∴$BC=\\frac{40\\times 2}{8}=10$，<br>∵$AE$为边$BC$上的中线，<br>∴$CE=\\frac{1}{2}BC=5$；<br>（2）解：∵$\\angle C=66^{\\circ},\\angle B=38^{\\circ}$，<br>∴$\\angle BAC=180^{^{\\circ}}-\\angle C-\\angle B=180^{\\circ}-66^{\\circ}-38^{\\circ}=76^{\\circ}$，<br>∴$AE$为$\\angle BAC$的平分线，<br>∴$\\angle CAE=\\frac{1}{2}\\angle BAC=38^{\\circ}$，<br>∵$\\angle ADC=90^{\\circ},\\angle C=66^{\\circ}$，<br>∴$\\angle CAD=90^{\\circ}-66^{\\circ}=24^{\\circ}$，<br>∴$\\angle DAE=\\angle CAE-\\angle CAD=38^{\\circ}-24^{\\circ}=14^{\\circ}$．"
+    "detail": "（1）解：∵$AD$为边$BC$上的高，$\\triangle ABC$的面积为40，<br>∴$\\frac{1}{2}BC\\cdot AD=40$，<br>∴$BC=\\frac{40\\times 2}{8}=10$，<br>∵$AE$为边$BC$上的中线，<br>∴$CE=\\frac{1}{2}BC=5$；<br>（2）解：∵$\\angle C=66^{\\circ},\\angle B=38^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle C-\\angle B=180^{\\circ}-66^{\\circ}-38^{\\circ}=76^{\\circ}$，<br>∴$AE$为$\\angle BAC$的平分线，<br>∴$\\angle CAE=\\frac{1}{2}\\angle BAC=38^{\\circ}$，<br>∵$\\angle ADC=90^{\\circ},\\angle C=66^{\\circ}$，<br>∴$\\angle CAD=90^{\\circ}-66^{\\circ}=24^{\\circ}$，<br>∴$\\angle DAE=\\angle CAE-\\angle CAD=38^{\\circ}-24^{\\circ}=14^{\\circ}$．"
   },
   {
     "id": "ch13_2_2_t_q16",
@@ -99925,7 +100207,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据邻补角定义求出 $\\angle AED$ 的度数，再根据折叠的性质得出 $\\angle A'ED=\\angle AED$，最后利用角的和差关系求解即可．",
-    "detail": "解：∵点 $A$、$E$、$C$ 在同一直线上，$\\angle DEC=103^{\\circ}$，<br>∴$\\angle AED=180^{\\circ}-\\angle DEC=180^{^{\\circ}}-103^{\\circ}=77^{\\circ}$．<br>由折叠的性质可知，$\\angle A'ED=\\angle AED=77^{\\circ}$． $\\angle DEC=\\angle A'ED+\\angle A'EC$，<br>∴$\\angle A'EC=\\angle DEC-\\angle A'ED=103^{\\circ}-77^{\\circ}=26^{\\circ}$．<br>故选：B．"
+    "detail": "解：∵点 $A$、$E$、$C$ 在同一直线上，$\\angle DEC=103^{\\circ}$，<br>∴$\\angle AED=180^{\\circ}-\\angle DEC=180^{\\circ}-103^{\\circ}=77^{\\circ}$．<br>由折叠的性质可知，$\\angle A'ED=\\angle AED=77^{\\circ}$． $\\angle DEC=\\angle A'ED+\\angle A'EC$，<br>∴$\\angle A'EC=\\angle DEC-\\angle A'ED=103^{\\circ}-77^{\\circ}=26^{\\circ}$．<br>故选：B．"
   },
   {
     "id": "ch13_3_1_l1_g_q9",
@@ -101830,7 +102112,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）50<br>（2）$\\triangle AOC$为“智慧三角形”<br>（3）$\\angle OAC$的度数为$60^{\\circ}$或$65^{\\circ}$或$\\left(\\frac{140}{3}\\right)^{\\circ}$或$\\left(\\frac{10}{3}\\right)^{\\circ}$",
     "analysis": "本题考查了三角形内角和定理和外角性质，角的和差，直角三角形两锐角互余，理解题意并运用分类讨论思想解答是解题的关键．<br>（1）根据直角三角形两锐角互余即可求解；<br>（2）求出$\\angle CAO$的度数，得到$\\angle AOC=2\\angle OAC$，据此即可证明；<br>（3）由$\\angle ABO=50^{\\circ}$可得$\\angle BAC+\\angle BCA=130^{\\circ}$，再分$\\angle ACB=2\\angle BAC$，$\\angle ABC=2\\angle ACB$，$\\angle BAC=2\\angle ABC$，$\\angle BCA=2\\angle BAC$，$\\angle BCA=2\\angle ABC$和$\\angle BAC=2\\angle ACB$六种情况解答即可求解．",
-    "detail": "（1）解：∵$AB\\perp OM$，<br>∴$\\angle OAB=90^{\\circ}$，<br>∵$\\angle MON=40^{\\circ}$，<br>∴$\\angle ABO=90^{\\circ}-\\angle MON=90^{\\circ}-40^{\\circ}=50^{\\circ}$；<br>故答案为：50；<br>（2）证明：∵$\\angle ACB=60^{\\circ}$，$\\angle MON=40^{\\circ}$，<br>∴$\\angle CAO=\\angle ACB-\\angle MON=60^{\\circ}-40^{\\circ}=20^{\\circ}$<br>∴$\\angle AOC=2\\angle CAO$<br>∴$\\triangle AOC$为“智慧三角形”<br>（3）解：分情况讨论：①当$\\angle ACB=2\\angle ABC$时，$\\angle ACB=100^{\\circ}$，$\\angle BAC=30^{\\circ}$，<br>∴$\\angle OAC=90^{\\circ}-30^{\\circ}=60^{\\circ}$；<br>②当$\\angle ABC=2\\angle ACB$时，$\\angle ACB=25^{\\circ}$，$\\angle BAC=105^{\\circ} \\gt 90^{\\circ}$，故舍去；<br>③当$\\angle BAC=2\\angle ABC$时，$\\angle BAC=100^{\\circ} \\gt 90^{\\circ}$，故舍去；<br>④当$\\angle ABC=2\\angle BAC$时，$\\angle BAC=25^{\\circ}$，<br>∴$\\angle OAC=90^{\\circ}-25^{\\circ}=65^{\\circ}$；<br>⑤当$\\angle ACB=2\\angle BAC$时，$\\angle BAC=\\left(\\frac{180-50}{3}\\right)^{\\circ}=\\left(\\frac{130}{3}\\right)^{\\circ}$，$\\angle OAC=\\left(\\frac{140}{3}\\right)^{^{\\circ}}$；<br>⑥当$\\angle BAC=2\\angle ACB$时，$\\angle BAC=\\left(\\frac{260}{3}\\right)^{\\circ}$，<br>∴$\\angle OAC=\\left(\\frac{10}{3}\\right)^{\\circ}$；<br>综上所述，$\\angle OAC$的度数为$60^{\\circ}$或$65^{\\circ}$或$\\left(\\frac{140}{3}\\right)^{\\circ}$或$\\left(\\frac{10}{3}\\right)^{\\circ}$"
+    "detail": "（1）解：∵$AB\\perp OM$，<br>∴$\\angle OAB=90^{\\circ}$，<br>∵$\\angle MON=40^{\\circ}$，<br>∴$\\angle ABO=90^{\\circ}-\\angle MON=90^{\\circ}-40^{\\circ}=50^{\\circ}$；<br>故答案为：50；<br>（2）证明：∵$\\angle ACB=60^{\\circ}$，$\\angle MON=40^{\\circ}$，<br>∴$\\angle CAO=\\angle ACB-\\angle MON=60^{\\circ}-40^{\\circ}=20^{\\circ}$<br>∴$\\angle AOC=2\\angle CAO$<br>∴$\\triangle AOC$为“智慧三角形”<br>（3）解：分情况讨论：①当$\\angle ACB=2\\angle ABC$时，$\\angle ACB=100^{\\circ}$，$\\angle BAC=30^{\\circ}$，<br>∴$\\angle OAC=90^{\\circ}-30^{\\circ}=60^{\\circ}$；<br>②当$\\angle ABC=2\\angle ACB$时，$\\angle ACB=25^{\\circ}$，$\\angle BAC=105^{\\circ} \\gt 90^{\\circ}$，故舍去；<br>③当$\\angle BAC=2\\angle ABC$时，$\\angle BAC=100^{\\circ} \\gt 90^{\\circ}$，故舍去；<br>④当$\\angle ABC=2\\angle BAC$时，$\\angle BAC=25^{\\circ}$，<br>∴$\\angle OAC=90^{\\circ}-25^{\\circ}=65^{\\circ}$；<br>⑤当$\\angle ACB=2\\angle BAC$时，$\\angle BAC=\\left(\\frac{180-50}{3}\\right)^{\\circ}=\\left(\\frac{130}{3}\\right)^{\\circ}$，$\\angle OAC=\\left(\\frac{140}{3}\\right)^{\\circ}$；<br>⑥当$\\angle BAC=2\\angle ACB$时，$\\angle BAC=\\left(\\frac{260}{3}\\right)^{\\circ}$，<br>∴$\\angle OAC=\\left(\\frac{10}{3}\\right)^{\\circ}$；<br>综上所述，$\\angle OAC$的度数为$60^{\\circ}$或$65^{\\circ}$或$\\left(\\frac{140}{3}\\right)^{\\circ}$或$\\left(\\frac{10}{3}\\right)^{\\circ}$"
   },
   {
     "id": "ch13_3_1_l2_t_q17",
@@ -102685,7 +102967,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$108^{\\circ}$",
     "analysis": "本题考查了角平分线的定义、三角形的内角和定理及三角形的外角的性质，先根据三角形的内角和定理计算$\\angle C$的度数，再利用角平分线的定义求出$\\angle CAD$的度数，最后根据三角形的外角等于不相邻的两个内角之和计算$\\angle ADB$的度数即可．注意：在三角形中求角的度数时常常要用到“三角形的内角和是$180^{\\circ}$这一隐含的条件．",
-    "detail": "解：∵在$\\triangle ABC$中，$\\angle BAC=60^{^{\\circ}},\\angle B=42^{^{\\circ}}$，<br>∴$\\angle C=180^{^{\\circ}}-\\angle B-\\angle BAC=180^{^{\\circ}}-42^{^{\\circ}}-60^{^{\\circ}}=78^{^{\\circ}}$，<br>又∵$AD$是$\\triangle ABC$的一条角平分线，<br>∴$\\angle CAD=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 60^{^{\\circ}}=30^{^{\\circ}}$，<br>∵$\\angle ADB$是$\\triangle ADC$的外角，<br>∴$\\angle ADB=\\angle CAD+\\angle C=30^{^{\\circ}}+78^{^{\\circ}}=108^{^{\\circ}}$．故答案为：$108^{\\circ}$．"
+    "detail": "解：∵在$\\triangle ABC$中，$\\angle BAC=60^{\\circ},\\angle B=42^{\\circ}$，<br>∴$\\angle C=180^{\\circ}-\\angle B-\\angle BAC=180^{\\circ}-42^{\\circ}-60^{\\circ}=78^{\\circ}$，<br>又∵$AD$是$\\triangle ABC$的一条角平分线，<br>∴$\\angle CAD=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 60^{\\circ}=30^{\\circ}$，<br>∵$\\angle ADB$是$\\triangle ADC$的外角，<br>∴$\\angle ADB=\\angle CAD+\\angle C=30^{\\circ}+78^{\\circ}=108^{\\circ}$．故答案为：$108^{\\circ}$．"
   },
   {
     "id": "ch13_3_2_g_q16",
@@ -113189,8 +113471,8 @@ window.QUESTION_BANK = [
     "stem": "如图，已知$AB||CD,AD\\perp DC$于点D，$AE\\perp BC$于点E，$\\angle DAC=35^{\\circ},CD=CE$，则$\\angle B$的度数为 ______ ．<br><img src=\"assets/images/ch14_3_l2_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$70^{\\circ}$",
-    "analysis": "本题考查了角平分线的判定、平行线的性质以及三角形外角的性质，根据“到角的两边距离相等的点在角的平分线上”判定出$CA$平分$\\angle DAE$是解题的关键．<br>先根据“到角的两边距离相等的点在角的平分线上”判定出$CA$平分$\\angle DAE$，再根据直角三角形两锐角互余求出$\\angle ACD=55^{^{\\circ}}$，然后得到$\\angle EAC=35^{^{\\circ}}$；根据“两直线平行，内错角相等”求出$\\angle CAB=55^{^{\\circ}}$进而得到$\\angle EAB=20^{^{\\circ}}$，再根据三角形外角的性质求出$\\angle B$的度数即可．",
-    "detail": "解：$\\because AD\\perp DC，AE\\perp BC，CD=CE$，<br>$\\therefore CA$平分$\\angle DAE$，即$\\angle DAC=\\angle EAC$，<br>$\\because \\angle DAC=35^{^{\\circ}}，$<br>$\\therefore \\angle ACD=90^{^{\\circ}}-35^{^{\\circ}}=55^{^{\\circ}}$，$\\angle EAC=35^{^{\\circ}}$<br>$\\because AB//CD$，<br>$\\therefore \\angle CAB=\\angle ACD=55^{^{\\circ}}$，<br>$\\therefore \\angle EAB=55^{^{\\circ}}-35^{^{\\circ}}=20^{^{\\circ}}$，<br>$\\therefore \\angle B=\\angle AEC-\\angle EAB=90^{^{\\circ}}-20^{^{\\circ}}=70^{^{\\circ}}$．<br>故答案为：$70^{^{\\circ}}$"
+    "analysis": "本题考查了角平分线的判定、平行线的性质以及三角形外角的性质，根据“到角的两边距离相等的点在角的平分线上”判定出$CA$平分$\\angle DAE$是解题的关键．<br>先根据“到角的两边距离相等的点在角的平分线上”判定出$CA$平分$\\angle DAE$，再根据直角三角形两锐角互余求出$\\angle ACD=55^{\\circ}$，然后得到$\\angle EAC=35^{\\circ}$；根据“两直线平行，内错角相等”求出$\\angle CAB=55^{\\circ}$进而得到$\\angle EAB=20^{\\circ}$，再根据三角形外角的性质求出$\\angle B$的度数即可．",
+    "detail": "解：$\\because AD\\perp DC，AE\\perp BC，CD=CE$，<br>$\\therefore CA$平分$\\angle DAE$，即$\\angle DAC=\\angle EAC$，<br>$\\because \\angle DAC=35^{\\circ}，$<br>$\\therefore \\angle ACD=90^{\\circ}-35^{\\circ}=55^{\\circ}$，$\\angle EAC=35^{\\circ}$<br>$\\because AB//CD$，<br>$\\therefore \\angle CAB=\\angle ACD=55^{\\circ}$，<br>$\\therefore \\angle EAB=55^{\\circ}-35^{\\circ}=20^{\\circ}$，<br>$\\therefore \\angle B=\\angle AEC-\\angle EAB=90^{\\circ}-20^{\\circ}=70^{\\circ}$．<br>故答案为：$70^{\\circ}$"
   },
   {
     "id": "ch14_3_l2_g_q19",

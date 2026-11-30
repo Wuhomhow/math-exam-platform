@@ -1373,18 +1373,29 @@
         );
       }
 
-      const choices = selected.filter(q => q.type === 'choice');
-      const blanks = selected.filter(q => q.type === 'blank');
-      const judges = selected.filter(q => q.type === 'judge');
-      const calcs = selected.filter(q => q.type === 'calc');
+      const getNormType = (q) => {
+        if (typeof normalizeQuestionType === 'function') return normalizeQuestionType(q);
+        if (!q) return 'calc';
+        if (q.type === 'choice' || q.type === 'blank' || q.type === 'judge' || q.type === 'calc') return q.type;
+        if (q.typeName === '单选题') return 'choice';
+        if (q.typeName === '填空题') return 'blank';
+        if (q.typeName === '判断题') return 'judge';
+        return 'calc';
+      };
+
+      const choices = selected.filter(q => getNormType(q) === 'choice');
+      const blanks = selected.filter(q => getNormType(q) === 'blank');
+      const judges = selected.filter(q => getNormType(q) === 'judge');
+      const calcs = selected.filter(q => getNormType(q) === 'calc');
 
       function renderQuestionListXml(list, isChoice, isCalc, startAt = 1) {
         let out = '';
         let questionIndex = startAt;
         for (const q of list) {
           const num = questionIndex++;
-          const qIsChoice = isChoice !== null ? isChoice : q.type === 'choice';
-          const qIsCalc = isCalc !== null ? isCalc : q.type === 'calc';
+          const qType = getNormType(q);
+          const qIsChoice = isChoice !== null ? isChoice : qType === 'choice';
+          const qIsCalc = isCalc !== null ? isCalc : qType === 'calc';
           out += renderRichContentToWordXml(
             q.stem,
             textWithMathAndImgToRuns(`${num}．`, { sz: 21, bold: true }),
@@ -1452,33 +1463,40 @@
       if (orderMode === 'added') {
         bodyXml += renderQuestionListXml(selected, null, null, 1);
       } else {
+        const cnSectionNums = ['一', '二', '三', '四'];
+        let sectionIdx = 0;
+
         if (choices.length > 0) {
+          const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
           bodyXml += makeParagraph(
-            textWithMathAndImgToRuns('一、单选题', { sz: 22, bold: true, font: '黑体' }),
+            textWithMathAndImgToRuns(`${secNo}、单选题`, { sz: 22, bold: true, font: '黑体' }),
             { before: 180, after: 80 }
           );
           bodyXml += renderQuestionListXml(choices, true, false);
         }
 
         if (blanks.length > 0) {
+          const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
           bodyXml += makeParagraph(
-            textWithMathAndImgToRuns('二、填空题', { sz: 22, bold: true, font: '黑体' }),
+            textWithMathAndImgToRuns(`${secNo}、填空题`, { sz: 22, bold: true, font: '黑体' }),
             { before: 200, after: 80 }
           );
           bodyXml += renderQuestionListXml(blanks, false, false, choices.length + 1);
         }
 
         if (judges.length > 0) {
+          const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
           bodyXml += makeParagraph(
-            textWithMathAndImgToRuns('三、判断题', { sz: 22, bold: true, font: '黑体' }),
+            textWithMathAndImgToRuns(`${secNo}、判断题`, { sz: 22, bold: true, font: '黑体' }),
             { before: 200, after: 80 }
           );
           bodyXml += renderQuestionListXml(judges, false, false, choices.length + blanks.length + 1);
         }
 
         if (calcs.length > 0) {
+          const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
           bodyXml += makeParagraph(
-            textWithMathAndImgToRuns('四、解答题', { sz: 22, bold: true, font: '黑体' }),
+            textWithMathAndImgToRuns(`${secNo}、解答题`, { sz: 22, bold: true, font: '黑体' }),
             { before: 200, after: 80 }
           );
           bodyXml += renderQuestionListXml(calcs, false, true, choices.length + blanks.length + judges.length + 1);

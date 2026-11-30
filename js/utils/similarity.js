@@ -6,20 +6,28 @@
 (function() {
   // 1. 学科大领域划分（防止跨学段不合理串题，同时允许同领域跨章节深度关联）
   function getQuestionDomain(q) {
-    const ch = String(q.chapter || '');
-    if (ch.startsWith('六年级')) {
-      if (ch.includes('圆') || ch.includes('扇形')) return 'g6_circle';
+    const ch = String(q.chapter || '').trim();
+    if (ch.startsWith('六年级') || ch.startsWith('小学六年级')) {
+      if (ch.includes('圆') || (ch.includes('扇形') && !ch.includes('统计图'))) return 'g6_circle';
+      if (ch.includes('负数') || /(?:^|\s)7\.|第七章/.test(ch)) return 'g6_negative';
       if (ch.includes('比') && !ch.includes('比例')) return 'g6_ratio';
       if (ch.includes('百分数')) return 'g6_percent';
       if (ch.includes('位置') || ch.includes('方向')) return 'g6_direction';
       return 'g6_fraction';
     }
-    if (/^(2\.|第二章)/.test(ch)) return 'g7_rational';
-    if (/^(3\.|第三章|4\.|第四章|16\.)/.test(ch)) return 'algebra_poly';
-    if (/^(13\.|14\.|15\.)/.test(ch)) return 'g8_geometry';
-    if (ch.startsWith('25.')) return 'g9_quadratic';
-    if (ch.startsWith('26.')) return 'g9_parabola';
-    if (ch.startsWith('27.')) return 'g9_inverse';
+    if (/^(?:1\.|2\.|第一章|第二章)/.test(ch)) return 'g7_rational';
+    if (/^(?:3\.|4\.|16\.|17\.|第三章|第四章|第十六章|第十七章)/.test(ch)) return 'algebra_poly';
+    if (/^(?:5\.|第五章)/.test(ch)) return 'g7_linear_eq';
+    if (/^(?:13\.|14\.|15\.|第十三章|第十四章|第十五章)/.test(ch)) return 'g8_geometry';
+    if (/^(?:18\.|第十八章)/.test(ch)) return 'g8_fraction_expr';
+    if (/^(?:25\.|第二十五章)/.test(ch)) return 'g9_quadratic';
+    if (/^(?:26\.|第二十六章)/.test(ch)) return 'g9_parabola';
+    if (/^(?:27\.|第二十七章)/.test(ch)) return 'g9_inverse';
+    if (/^(?:28\.|第二十八章)/.test(ch)) return 'g9_rotation';
+    if (/^(?:29\.|30\.|第二十九章|第三十章)/.test(ch)) return 'g9_circle';
+    if (ch.startsWith('初一') || ch.startsWith('七年级')) return 'g7_mixed';
+    if (ch.startsWith('初二') || ch.startsWith('八年级')) return 'g8_mixed';
+    if (ch.startsWith('初三') || ch.startsWith('九年级')) return 'g9_mixed';
     return 'general_math';
   }
 
@@ -140,7 +148,7 @@
 
   function parseKnowledgeSet(q) {
     const raw = String(q.knowledge || '');
-    return new Set(raw.split('、').map(s => s.trim()).filter(Boolean));
+    return new Set(raw.split(/[、；;，,]/).map(s => s.trim()).filter(Boolean));
   }
 
   function buildQuestionProfile(q) {

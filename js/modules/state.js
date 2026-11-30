@@ -1,3 +1,18 @@
+    // Ensure every choice question option carries an A./B./C./D. prefix across all views & exports.
+    (function normalizeMissingOptionLetters() {
+      if (!Array.isArray(window.QUESTION_BANK)) return;
+      const prefixRe = /^\s*(?:<[^>]+>\s*)*[A-H]\s*[.．、:：)）]/;
+      window.QUESTION_BANK.forEach(q => {
+        if (!q || !Array.isArray(q.options) || q.options.length === 0) return;
+        q.options = q.options.map((opt, idx) => {
+          const text = String(opt == null ? '' : opt);
+          if (prefixRe.test(text)) return text;
+          const letter = String.fromCharCode(65 + idx);
+          return `${letter}. ${text.trim()}`;
+        });
+      });
+    })();
+
     // Build a unified grade -> semester -> imported-topic navigation from question data.
     function escapeNavText(value) {
       return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));

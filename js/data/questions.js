@@ -87260,11 +87260,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "计算单项式乘单项式、整式的加减运算",
     "chapter": "16.2.1 单项式乘以单项式",
-    "stem": "形如 $|a & b \\\\ c & d|$ 的式子叫作二阶行列式，它的运算法则为 $|a & b \\\\ c & d|=ad-bc$．例如 $|5 & 1 \\\\ 3 & 2|=5\\times 2-1\\times 3=7$．按照这种运算规定，计算 $|-2xy & xy \\\\ x & x|=$ ________．",
+    "stem": "形如 $\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}$ 的式子叫作二阶行列式，它的运算法则为 $\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}=ad-bc$．例如 $\\begin{vmatrix} 5 & 1 \\\\ 3 & 2 \\end{vmatrix}=5\\times 2-1\\times 3=7$．按照这种运算规定，计算 $\\begin{vmatrix} -2xy & xy \\\\ x & x \\end{vmatrix}=$ ________．",
     "options": [],
     "answer": "$-3x^{2}y$",
     "analysis": "本题考查新定义运算与整式混合运算．按照二阶行列式运算法则展开并合并同类项即可．",
-    "detail": "解：$|-2xy & xy \\\\ x & x|=(-2xy)\\cdot x-xy\\cdot x=-2x^{2}y-x^{2}y=-3x^{2}y$．故答案为：$-3x^{2}y$．"
+    "detail": "解：$\\begin{vmatrix} -2xy & xy \\\\ x & x \\end{vmatrix}=(-2xy)\\cdot x-xy\\cdot x=-2x^{2}y-x^{2}y=-3x^{2}y$．故答案为：$-3x^{2}y$．"
   },
   {
     "id": "ch16_2_1_g_q10",
@@ -91057,11 +91057,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "解一元一次方程（一）——合并同类项与移项、解一元一次方程（二）——去括号、有理数四则混合运算、整式的加减运算",
     "chapter": "5.2 解一元一次方程（第2课时）",
-    "stem": "阅读材料：对于任何有理数，我们规定符号 $|a & c \\\\ b & d|$ 的意义是 $|a & c \\\\ b & d|=ad-bc$．<br>例如：$|1 & 2 \\\\ 3 & 4|=1\\times 4-2\\times 3=-2$，$|-2 & 4 \\\\ 3 & 5|=(-2)\\times 5-4\\times 3=-22$．<br>（1）按照这个规定请你计算 $|5 & -4 \\\\ -2 & -2|$ 的值；<br>（2）按照这个规定请你计算：当 $|x-2|=2$ 时，$|3 & 7x \\\\ 2 & 2x-6|$ 的值．<br>（3）按照这个规定请你计算：当 $|m+3 & -1 \\\\ 6 & -4|=6$ 时，求 $m$ 的值．",
+    "stem": "阅读材料：对于任何有理数，我们规定符号 $\\begin{vmatrix} a & c \\\\ b & d \\end{vmatrix}$ 的意义是 $\\begin{vmatrix} a & c \\\\ b & d \\end{vmatrix}=ad-bc$．<br>例如：$\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix}=1\\times 4-2\\times 3=-2$，$\\begin{vmatrix} -2 & 4 \\\\ 3 & 5 \\end{vmatrix}=(-2)\\times 5-4\\times 3=-22$．<br>（1）按照这个规定请你计算 $\\begin{vmatrix} 5 & -4 \\\\ -2 & -2 \\end{vmatrix}$ 的值；<br>（2）按照这个规定请你计算：当 $|x-2|=2$ 时，$\\begin{vmatrix} 3 & 7x \\\\ 2 & 2x-6 \\end{vmatrix}$ 的值．<br>（3）按照这个规定请你计算：当 $\\begin{vmatrix} m+3 & -1 \\\\ 6 & -4 \\end{vmatrix}=6$ 时，求 $m$ 的值．",
     "options": [],
     "answer": "（1）$-18$；<br>（2）$-50$或$-18$；<br>（3）$m=-3$",
     "analysis": "（1）直接根据新定义的运算法则，代入对应数值计算即可；<br>（2）先根据绝对值的性质求解$x$的所有可能值，再利用新定义法则化简，最后代入$x$的不同取值计算结果；<br>（3）根据新定义法则列出关于$m$的一元一次方程，再通过解方程求出$m$的值．",
-    "detail": "（1）解：$|5 & -4 \\\\ -2 & -2|=5\\times (-2)-(-2)\\times (-4)=-10-8=-18$．<br>（2）解：$\\because |x-2|=2$，<br>$\\therefore x-2=2$或$x-2=-2$，<br>解得$x=4$或$x=0$．<br>$|3 & 7x \\\\ 2 & 2x-6|=3\\times (2x-6)-7x\\times 2=6x-18-14x=-8x-18$．<br>当$x=4$时，$-8x-18=-8\\times 4-18=-32-18=-50$；<br>当$x=0$时，$-8x-18=-8\\times 0-18=-18$．<br>$\\therefore$该行列式的值为$-50$或$-18$．<br>（3）解：∵$|m+3 & -1 \\\\ 6 & -4|=6$，<br>∴$(m+3)\\times (-4)-6\\times (-1)=6$，<br>去括号，得$-4m-12+6=6$，即$-4m-6=6$，<br>移项，得$-4m=12$，<br>系数化为1，得$m=-3$．"
+    "detail": "（1）解：$\\begin{vmatrix} 5 & -4 \\\\ -2 & -2 \\end{vmatrix}=5\\times (-2)-(-2)\\times (-4)=-10-8=-18$．<br>（2）解：$\\because |x-2|=2$，<br>$\\therefore x-2=2$或$x-2=-2$，<br>解得$x=4$或$x=0$．<br>$\\begin{vmatrix} 3 & 7x \\\\ 2 & 2x-6 \\end{vmatrix}=3\\times (2x-6)-7x\\times 2=6x-18-14x=-8x-18$．<br>当$x=4$时，$-8x-18=-8\\times 4-18=-32-18=-50$；<br>当$x=0$时，$-8x-18=-8\\times 0-18=-18$．<br>$\\therefore$该行列式的值为$-50$或$-18$．<br>（3）解：∵$\\begin{vmatrix} m+3 & -1 \\\\ 6 & -4 \\end{vmatrix}=6$，<br>∴$(m+3)\\times (-4)-6\\times (-1)=6$，<br>去括号，得$-4m-12+6=6$，即$-4m-6=6$，<br>移项，得$-4m=12$，<br>系数化为1，得$m=-3$．"
   },
   {
     "id": "ch5_2_l2_t_q1",
@@ -91184,7 +91184,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "解一元一次方程（二）——去括号",
     "chapter": "5.2 解一元一次方程（第2课时）",
-    "stem": "将四个数$a,b,c,d$排列成$|a & b \\\\ c & d|$，并且规定$|a & b \\\\ c & d|=ad-bc$．若$|x-2 & 2-x \\\\ 4 & 3|$的值为6，则$x$的值为（ ______ ）",
+    "stem": "将四个数$a,b,c,d$排列成$\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}$，并且规定$\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}=ad-bc$．若$\\begin{vmatrix} x-2 & 2-x \\\\ 4 & 3 \\end{vmatrix}$的值为6，则$x$的值为（ ______ ）",
     "options": [
       "A. $-4$",
       "B. $\\frac{20}{7}$",
@@ -91193,7 +91193,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查解一元一次方程．根据题目规定的新运算规则列出方程，再求解一元一次方程即可得到x的值．",
-    "detail": "解：∵$|a & b \\\\ c & d|=ad-bc$，且 $|x-2 & 2-x \\\\ 4 & 3|$ 的值为 $6$，<br>∴$3(x-2)-4(2-x)=6$，<br>∴$3x-6-8+4x=6$，<br>∴$7x-14=6$，<br>∴$7x=6+14$，即$7x=20$<br>解得$x=\\frac{20}{7}$，<br>故选：B．"
+    "detail": "解：∵$\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}=ad-bc$，且 $\\begin{vmatrix} x-2 & 2-x \\\\ 4 & 3 \\end{vmatrix}$ 的值为 $6$，<br>∴$3(x-2)-4(2-x)=6$，<br>∴$3x-6-8+4x=6$，<br>∴$7x-14=6$，<br>∴$7x=6+14$，即$7x=20$<br>解得$x=\\frac{20}{7}$，<br>故选：B．"
   },
   {
     "id": "ch5_2_l2_t_q7",

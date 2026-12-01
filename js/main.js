@@ -23,11 +23,11 @@ function updateMobileCatalogBadge() {
   }
 }
 
-function syncUiToState() {
+function syncUiToState(options = {}) {
   const activeChapter = state.chapterFilter || 'all';
 
-  // Auto-align sidebar grade pill if an active chapter/KP belongs to another grade
-  if (!state.sidebarSearch && state.sidebarGrade && state.sidebarGrade !== 'all') {
+  // Auto-align sidebar grade pill only when explicitly requested (e.g. external jump to a chapter/KP)
+  if (options && options.alignSidebarGrade && !state.sidebarSearch && state.sidebarGrade && state.sidebarGrade !== 'all') {
     let targetGrade = null;
     if (activeChapter.startsWith('chapgroup:') && window._bankChapterGroupMap) {
       const grp = window._bankChapterGroupMap.get(activeChapter);

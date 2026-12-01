@@ -369,6 +369,7 @@
           })
           .replace(/\\therefore(?![a-zA-Z])/g, '∴')
           .replace(/\\because(?![a-zA-Z])/g, '∵')
+          .replace(/\|([^|]*?&[^|]*?\\\\[^|]*?)\|/g, (m, inner) => /\\begin\{/.test(inner) ? m : `\\begin{vmatrix} ${inner.trim()} \\end{vmatrix}`)
           .replace(/\\\\(?=[a-zA-Z0-9+\-\\])/g, '\\\\ ')
           .trim();
         if (!cleanTex) return '';

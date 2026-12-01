@@ -700,6 +700,48 @@
     ]
   },
   {
+    "id": "g7_c6",
+    "grade": "初一",
+    "procGrade": "七年级",
+    "semester": "上册",
+    "chapterGroup": "第六章 几何图形初步",
+    "aliases": [
+      "第六章 几何图形初步",
+      "第6章 几何图形初步"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g7_c6_s1",
+        "code": "6.1",
+        "title": "6.1 几何图形",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c6_s2",
+        "code": "6.2",
+        "title": "6.2 直线、射线、线段",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c6_s3",
+        "code": "6.3",
+        "title": "6.3 角",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c6_fallback",
+        "code": "6.综合",
+        "title": "第六章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
     "id": "g9_c25",
     "grade": "初三",
     "procGrade": "九年级",

@@ -219,6 +219,7 @@
         .replace(/\\dot\{([^{}]*)\}/g, '$1&#775;')
         .replace(/\\dot\s+([0-9A-Za-z])/g, '$1&#775;')
         .replace(/\\overset\{\\frown\}\{([^{}]*)\}/g, '<span style="border-top:1px solid currentColor;border-radius:50% 50% 0 0;padding-top:1px;">$1</span>')
+        .replace(/\\overset\{\\rightarrow\}\{([^{}]*)\}/g, '<span style="position:relative;display:inline-block;">$1&#8407;</span>')
         .replace(/\\wideparen\{([^{}]*)\}/g, '<span style="border-top:1px solid currentColor;border-radius:50% 50% 0 0;padding-top:1px;">$1</span>')
         .replace(/\\underbrace\{([^{}]*)\}_\{([^{}]*)\}/g, '$1<sub>($2)</sub>')
         .replace(/\\underbrace\{([^{}]*)\}/g, '$1');

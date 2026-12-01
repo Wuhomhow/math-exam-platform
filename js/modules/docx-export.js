@@ -434,6 +434,7 @@
         .replace(/\\[;:!]/g, ' ')
         .replace(/[\u00a0\u2002-\u200a\u202f\u205f\u3000]/g, ' ')
         .replace(/\\overset\{\\frown\}\{([^{}]*)\}/g, '$1⏜')
+        .replace(/\\overset\{\\rightarrow\}\{([^{}]*)\}/g, '$1\u20d7')
         .replace(/\\wideparen\{([^{}]*)\}/g, '$1⏜')
         .replace(/\\(?:implies|Rightarrow)(?![a-zA-Z])/g, '⇒')
         .replace(/\\(?:iff|Leftrightarrow)(?![a-zA-Z])/g, '⇔')

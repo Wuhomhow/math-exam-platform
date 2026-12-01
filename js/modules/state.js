@@ -174,6 +174,7 @@
         if (ch.startsWith('3.') || ch.includes('第三章')) return '第三章 代数式';
         if (ch.startsWith('4.') || ch.includes('第四章')) return '第四章 整式的加减';
         if (ch.startsWith('5.') || ch.includes('第五章')) return '第五章 一元一次方程';
+        if (ch.startsWith('6.') || ch.includes('第六章')) return '第六章 几何图形初步';
       } else if (grade === '初二') {
         if (ch.startsWith('13.') || ch.includes('第十三')) return '第十三章 三角形';
         if (ch.startsWith('14.') || ch.includes('第十四')) return '第十四章 全等三角形';

@@ -11662,7 +11662,7 @@
   },
   "P31": {
     "procedureId": "P31",
-    "title": "识别分式、判断分式有意义/值为0的条件与运用基本性质约分",
+    "title": "识别分式及判定分式有意义、无意义与值为 0 的条件",
     "exampleTitle": "若分式 $\\frac{x^{2}-1}{(x+1)(x-3)}$ 的值为 $0$，则 $x =$ ______",
     "exampleFormula": "分式值为 $0$ $\\iff$ 分子 $= 0$ 且 分母 $\\neq 0$",
     "totalDuration": 24,
@@ -12902,7 +12902,7 @@
   },
   "P35": {
     "procedureId": "P35",
-    "title": "运用分式乘除与乘方法则化简求值",
+    "title": "运用分式乘除法则及乘除混合顺序化简求值",
     "exampleTitle": "先化简，再求值：$\\frac{a+1}{a-2} \\cdot \\frac{a^{2}-4}{a^{2}+2a+1} \\div \\frac{1}{a^{2}-1}$，其中 $a^{2} + a = 1$",
     "exampleFormula": "除法转乘倒数 $\\to$ 多项式彻底因式分解 $\\to$ 约去公因式 $\\to$ 整体代入",
     "totalDuration": 30,
@@ -13225,7 +13225,7 @@
   },
   "P36": {
     "procedureId": "P36",
-    "title": "运用分式加减与混合运算法则化简求值",
+    "title": "运用分式混合运算顺序化简并代入求值",
     "exampleTitle": "先化简，再求值：$\\left(\\frac{x+3}{x^{2}-x} - \\frac{x}{x^{2}-2x+1}\\right) \\div \\frac{2x-3}{x}$，其中 $x$ 满足 $x^{2} - 2x - 3 = 0$",
     "exampleFormula": "分解分母定公分母 $\\to$ 括号内通分合并 $\\to$ 除法转乘约分 $\\to$ 检验定义域代入",
     "totalDuration": 30,
@@ -39280,6 +39280,828 @@
         "correctFeedback": "联立 $a-b=3$ 与 $a+b=5$，解得 $a=4$，$b=1$。",
         "correctDetail": "两式相加得 $2a=8\\implies a=4$，代入得 $b=1$。",
         "wrongFeedback": "关于原点对称则 $a-b=-(-3)=3$ 且 $a+b=-(-5)=5$，解得 $a=4,b=1$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P145": {
+    "procedureId": "P145",
+    "title": "列分式方程解决行程、工程与采购实际应用问题",
+    "exampleTitle": "甲乙两地相距 $360\\text{ km}$，高铁平均速度是普通列车的 $3$ 倍，坐高铁比坐普通列车少用 $3\\text{ h}$，设高铁速度为 $x\\text{ km/h}$，列方程并求 $x$。",
+    "exampleFormula": "$\\frac{360}{\\frac{x}{3}} - \\frac{360}{x} = 3$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示行程/工程/采购分式方程“设基准量→列差值方程→双检验”流程）",
+    "practiceSectionTitle": "分式方程实际应用跟做练习",
+    "practiceSectionSub": "完成以下两道典型应用题练习，巩固工程问题列方程与采购问题求解双检验",
+    "steps": [
+      {
+        "step": 1,
+        "name": "设高铁速度为 x，表示普通列车速度",
+        "tStart": 0,
+        "tEnd": 7.5,
+        "explanation": "设高铁平均速度为 $x\\text{ km/h}$，由“高铁速度是普通列车的 $3$ 倍”得普通列车速度为 $\\frac{x}{3}\\text{ km/h}$。"
+      },
+      {
+        "step": 2,
+        "name": "按“慢时间 - 快时间 = 3”列分式方程",
+        "tStart": 7.5,
+        "tEnd": 16,
+        "explanation": "普通列车用时 $\\frac{360}{\\frac{x}{3}}\\text{ h}$，高铁用时 $\\frac{360}{x}\\text{ h}$，高铁少用 $3\\text{ h}$，列得 $\\frac{360}{\\frac{x}{3}}-\\frac{360}{x}=3$。"
+      },
+      {
+        "step": 3,
+        "name": "化简求解并执行“双检验”",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "化简得 $\\frac{1080}{x}-\\frac{360}{x}=3\\implies\\frac{720}{x}=3\\implies x=240$；经检验 $x=240$ 不是增根且符合实际意义。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 设高铁速度 $x$，普通列车速度 $\\frac{x}{3}$"
+      },
+      {
+        "time": 8.5,
+        "step": 2,
+        "label": "2.1 慢车时间减快车时间等于 $3\\text{ h}$"
+      },
+      {
+        "time": 17,
+        "step": 3,
+        "label": "3.1 解得 $x=240$ 并做双检验"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p145_row_0",
+        "stepBadge": "三量关系",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p145_r0_1",
+            "math": "路程 $=360\\text{ km}$，速度：$x$ 与 $\\frac{x}{3}$，时间差 $=3\\text{ h}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p145_row_1",
+        "stepBadge": "第 1 步 · 列分式方程",
+        "appearAt": 8,
+        "tokens": [
+          {
+            "id": "p145_r1_1",
+            "math": "$\\frac{360}{\\frac{x}{3}} - \\frac{360}{x} = 3$",
+            "appearAt": 8.5,
+            "dur": 0.55
+          }
+        ]
+      },
+      {
+        "rowId": "p145_row_2",
+        "stepBadge": "第 2 步 · 化简求解",
+        "appearAt": 16.5,
+        "tokens": [
+          {
+            "id": "p145_r2_1",
+            "math": "$\\frac{1080 - 360}{x} = 3 \\implies \\frac{720}{x} = 3 \\implies x = 240$",
+            "appearAt": 17,
+            "dur": 0.55
+          }
+        ]
+      },
+      {
+        "rowId": "p145_row_3",
+        "stepBadge": "双检验结论",
+        "appearAt": 20.5,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p145_r3_conc",
+            "math": "经检验，$x=240$ 是原方程的解且符合题意。",
+            "appearAt": 21,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p145_sp_1",
+        "title": "分式方程应用题三大模型",
+        "showStart": 0.8,
+        "showEnd": 23.5,
+        "tokens": [
+          {
+            "id": "p145_sp1_t1",
+            "math": "行程：$t=\\frac{s}{v}$；工程：$t=\\frac{W}{p}$；采购：$n=\\frac{\\text{总价}}{\\text{单价}}$",
+            "appearAt": 1.5,
+            "dur": 0.45
+          }
+        ],
+        "note": "切记双检验：既要验分母不为 0，又要验正数与实际合理性！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p145_r1_1",
+        "tStart": 8.5,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p145_r3_conc",
+        "tStart": 21,
+        "tEnd": 23.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7.5,
+        "text": "先设基准量：设高铁平均速度为 $x$ 千米每小时，那么普通列车速度就是 $\\frac{x}{3}$。",
+        "focusToken": "p145_r0_1"
+      },
+      {
+        "tStart": 7.5,
+        "tEnd": 16,
+        "text": "再按“慢时间减快时间等于时间差”列方程：普通列车用时减去高铁用时等于 $3$ 小时。",
+        "focusToken": "p145_r1_1"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "化简解得 $x=240$，最后别忘了做双检验：不为增根且符合实际意义！",
+        "focusToken": "p145_r3_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "某村计划种树 $1200$ 棵，实际每天种树棵数是原计划的 $2$ 倍，结果提前 $10$ 天完成。设原计划每天种 $x$ 棵，可列方程为（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $\\frac{1200}{x} - \\frac{1200}{2x} = 10$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $\\frac{1200}{2x} - \\frac{1200}{x} = 10$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $\\frac{1200}{x} + \\frac{1200}{2x} = 10$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "原计划天数 $\\frac{1200}{x}$ 大于实际天数 $\\frac{1200}{2x}$",
+            "按“慢时间 $-$ 快时间 $=$ 提前天数”列得 $\\frac{1200}{x}-\\frac{1200}{2x}=10$"
+          ],
+          "summary": "紧扣“大时间减小时间等于提前天数”就不会写反符号。"
+        },
+        "wrongTitle": "提示：原计划用时比实际用时多 10 天",
+        "wrongFeedback": "原计划用时 $\\frac{1200}{x}$ 减去实际用时 $\\frac{1200}{2x}$ 等于 $10$，故选 A。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "书店分别用 $400$ 元和 $500$ 元两次购进同一种书，进价相同且第二次比第一次多买 $10$ 本。设第一次买 $p$ 本，单价为 $q$ 元，则 $p=$ ______，$q=$ ______．",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 40",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 10",
+        "input2Suffix": "",
+        "expectedX": "40",
+        "expectedMin": "10",
+        "allowOrderSwap": false,
+        "correctFeedback": "由 $\\frac{400}{p}=\\frac{500}{p+10}$ 解得 $p=40$ 本，单价 $q=400\\div 40=10$ 元。",
+        "correctDetail": "交叉相乘得 $400(p+10)=500p\\implies 100p=4000\\implies p=40$，检验符合题意，单价 $10$ 元。",
+        "wrongFeedback": "列方程 $\\frac{400}{p}=\\frac{500}{p+10}$，解得 $p=40$，单价 $q=\\frac{400}{40}=10$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P146": {
+    "procedureId": "P146",
+    "title": "运用分式的基本性质变形、约分与找最简公分母通分",
+    "exampleTitle": "约分：$\\frac{2a^{2}-ab}{4a^{2}-4ab+b^{2}}$",
+    "exampleFormula": "$\\frac{2a^{2}-ab}{4a^{2}-4ab+b^{2}}$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示“先因式分解、再约公因式”的约分标准流程）",
+    "practiceSectionTitle": "分式基本性质与约分通分跟做练习",
+    "practiceSectionSub": "完成以下两道核心练习，巩固因式分解约分与最简公分母确定",
+    "steps": [
+      {
+        "step": 1,
+        "name": "分子分母分别彻底因式分解",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "分子 $2a^{2}-ab$ 提公因式得 $a(2a-b)$；分母 $4a^{2}-4ab+b^{2}$ 用完全平方公式得 $(2a-b)^{2}$。"
+      },
+      {
+        "step": 2,
+        "name": "找准公因式 (2a-b) 并约去",
+        "tStart": 8,
+        "tEnd": 15.5,
+        "explanation": "分子与分母含有公共因式 $(2a-b)$，根据分式基本性质同除以 $(2a-b)$。"
+      },
+      {
+        "step": 3,
+        "name": "复核最简分式写出结果",
+        "tStart": 15.5,
+        "tEnd": 22,
+        "explanation": "约分后得 $\\frac{a}{2a-b}$，分子分母不再含公因式，化简彻底！"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 分子提公因式，分母套完全平方公式"
+      },
+      {
+        "time": 9,
+        "step": 2,
+        "label": "2.1 约去分子分母公因式 $(2a-b)$"
+      },
+      {
+        "time": 16.5,
+        "step": 3,
+        "label": "3.1 写出最简分式 $\\frac{a}{2a-b}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p146_row_0",
+        "stepBadge": "原式",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p146_r0_1",
+            "math": "$\\frac{2a^{2}-ab}{4a^{2}-4ab+b^{2}}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p146_row_1",
+        "stepBadge": "第 1 步 · 因式分解",
+        "appearAt": 2.2,
+        "tokens": [
+          {
+            "id": "p146_r1_1",
+            "math": "$= \\frac{a(2a-b)}{(2a-b)^{2}}$",
+            "appearAt": 2.8,
+            "dur": 0.55
+          }
+        ]
+      },
+      {
+        "rowId": "p146_row_2",
+        "stepBadge": "第 2 步 · 约去公因式",
+        "appearAt": 9,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p146_r2_conc",
+            "math": "$= \\frac{a}{2a-b}$",
+            "appearAt": 9.6,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p146_sp_1",
+        "title": "约分与通分共同铁律",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p146_sp1_t1",
+            "math": "多项式必须先因式分解成乘积形式，再约分或找最简公分母",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "绝不能直接约去加减式中的单独一项！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p146_r1_1",
+        "tStart": 2.8,
+        "tEnd": 8.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p146_r2_conc",
+        "tStart": 9.6,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "看到多项式分式约分，第一步先因式分解：分子提 $a$，分母套完全平方公式变成 $(2a-b)^{2}$。",
+        "focusToken": "p146_r1_1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 15.5,
+        "text": "第二步找公因式：分子分母都含 $(2a-b)$，同时约去一个 $(2a-b)$。",
+        "focusToken": "p146_r2_conc"
+      },
+      {
+        "tStart": 15.5,
+        "tEnd": 22,
+        "text": "最后确认 $\\frac{a}{2a-b}$ 已无公因式，约分完成！",
+        "focusToken": "p146_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "下列分式中，属于最简分式的是（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $\\frac{b^{2}-4}{b-2}$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $\\frac{4}{2m+4}$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $\\frac{a+b}{a^{2}+b^{2}}$",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "A 项可约分得 $b+2$；B 项分子分母有公因数 $2$",
+            "C 项分子分母无公因式，是最简分式"
+          ],
+          "summary": "判断最简分式前一定要把分子分母能分解的都先分解检查。"
+        },
+        "wrongTitle": "提示：检查各选项分子分母是否有公因式或公因数",
+        "wrongFeedback": "A 可约去 $(b-2)$，B 可约去 $2$，只有 C 项 $\\frac{a+b}{a^{2}+b^{2}}$ 是最简分式。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "将分式 $\\frac{3x^{2}+12x}{x^{2}-16}$ 约分后化为 $\\frac{px}{x-q}$，则 $p=$ ______，$q=$ ______．",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 3",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 4",
+        "input2Suffix": "",
+        "expectedX": "3",
+        "expectedMin": "4",
+        "allowOrderSwap": false,
+        "correctFeedback": "$\\frac{3x(x+4)}{(x+4)(x-4)}=\\frac{3x}{x-4}$（$p=3$，$q=4$）。",
+        "correctDetail": "分子提公因式 $3x(x+4)$，分母平方差 $(x+4)(x-4)$，约去 $(x+4)$ 得 $\\frac{3x}{x-4}$。",
+        "wrongFeedback": "先因式分解为 $\\frac{3x(x+4)}{(x+4)(x-4)}$，约去 $(x+4)$ 得 $\\frac{3x}{x-4}$，故 $p=3,q=4$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P147": {
+    "procedureId": "P147",
+    "title": "运用同分母与异分母分式加减法法则计算",
+    "exampleTitle": "计算：$\\frac{1}{x-4} - \\frac{2x}{x^{2}-16}$",
+    "exampleFormula": "$\\frac{1}{x-4} - \\frac{2x}{x^{2}-16}$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示异分母分式加减“分解通分→分子合并→约分最简”三步法）",
+    "practiceSectionTitle": "分式加减法跟做练习",
+    "practiceSectionSub": "完成以下两道典型练习，巩固相反分母化同分母与异分母通分加减约分",
+    "steps": [
+      {
+        "step": 1,
+        "name": "分母因式分解并通分为同分母",
+        "tStart": 0,
+        "tEnd": 8.5,
+        "explanation": "将 $x^{2}-16$ 分解为 $(x+4)(x-4)$，最简公分母为 $(x+4)(x-4)$，第一项分子分母同乘 $(x+4)$ 通分。"
+      },
+      {
+        "step": 2,
+        "name": "分母不变，分子相减合并同类项",
+        "tStart": 8.5,
+        "tEnd": 16.5,
+        "explanation": "保持公分母不变，分子相减得 $(x+4)-2x=4-x$。"
+      },
+      {
+        "step": 3,
+        "name": "分子提负号约分化为最简分式",
+        "tStart": 16.5,
+        "tEnd": 24,
+        "explanation": "把分子 $4-x$ 变形为 $-(x-4)$，与分母约去 $(x-4)$，得最终结果 $-\\frac{1}{x+4}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 分解 $x^{2}-16=(x+4)(x-4)$ 并通分"
+      },
+      {
+        "time": 9.5,
+        "step": 2,
+        "label": "2.1 分母不变，分子得 $(x+4)-2x=4-x$"
+      },
+      {
+        "time": 17.5,
+        "step": 3,
+        "label": "3.1 改写 $4-x=-(x-4)$ 约分得 $-\\frac{1}{x+4}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p147_row_0",
+        "stepBadge": "原式",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p147_r0_1",
+            "math": "$\\frac{1}{x-4} - \\frac{2x}{x^{2}-16}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p147_row_1",
+        "stepBadge": "第 1 步 · 分解通分",
+        "appearAt": 2.2,
+        "tokens": [
+          {
+            "id": "p147_r1_1",
+            "math": "$= \\frac{x+4}{(x+4)(x-4)} - \\frac{2x}{(x+4)(x-4)}$",
+            "appearAt": 2.8,
+            "dur": 0.55
+          }
+        ]
+      },
+      {
+        "rowId": "p147_row_2",
+        "stepBadge": "第 2 步 · 分子合并",
+        "appearAt": 9.2,
+        "tokens": [
+          {
+            "id": "p147_r2_1",
+            "math": "$= \\frac{4-x}{(x+4)(x-4)} = \\frac{-(x-4)}{(x+4)(x-4)}$",
+            "appearAt": 9.8,
+            "dur": 0.55
+          }
+        ]
+      },
+      {
+        "rowId": "p147_row_3",
+        "stepBadge": "第 3 步 · 约分得解",
+        "appearAt": 17.2,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p147_r3_conc",
+            "math": "$= -\\frac{1}{x+4}$",
+            "appearAt": 17.8,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p147_sp_1",
+        "title": "分式加减防错提醒",
+        "showStart": 0.8,
+        "showEnd": 23.5,
+        "tokens": [
+          {
+            "id": "p147_sp1_t1",
+            "math": "通分必须保留分母！算完分子务必检查能否继续约分！",
+            "appearAt": 1.5,
+            "dur": 0.45
+          }
+        ],
+        "note": "遇到 $4-x$ 与 $x-4$ 互为相反数，提一个负号就能约分！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p147_r1_1",
+        "tStart": 2.8,
+        "tEnd": 9,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p147_r3_conc",
+        "tStart": 17.8,
+        "tEnd": 23.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8.5,
+        "text": "先将分母 $x^{2}-16$ 分解成 $(x+4)(x-4)$，把两项通分为同分母分式。",
+        "focusToken": "p147_r1_1"
+      },
+      {
+        "tStart": 8.5,
+        "tEnd": 16.5,
+        "text": "分母不变，分子相减 $(x+4)-2x$ 得 $4-x$，写成 $-(x-4)$ 准备约分。",
+        "focusToken": "p147_r2_1"
+      },
+      {
+        "tStart": 16.5,
+        "tEnd": 24,
+        "text": "约去公因式 $(x-4)$，得到最简结果 $-\\frac{1}{x+4}$！",
+        "focusToken": "p147_r3_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "计算 $\\frac{a}{a-b} + \\frac{b}{b-a}$ 的结果是（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $1$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $-1$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $\\frac{a+b}{a-b}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "先把分母 $b-a$ 提负号化为 $-(a-b)$",
+            "原式 $=\\frac{a}{a-b}-\\frac{b}{a-b}=\\frac{a-b}{a-b}=1$"
+          ],
+          "summary": "分母互为相反数时，改变分式符号与分母符号即立刻化为同分母。"
+        },
+        "wrongTitle": "提示：先将 b-a 改写为 -(a-b)",
+        "wrongFeedback": "原式 $=\\frac{a-b}{a-b}=1$，故选 A。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "计算 $\\frac{2x-1}{x^{2}-x} + \\frac{1}{1-x}$ 化简后得 $\\frac{p}{x}$，其中分子常数 $p=$ ______，若 $x=3$ 则值为 $\\frac{p}{q}$ 中 $q=$ ______．",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 1",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 3",
+        "input2Suffix": "",
+        "expectedX": "1",
+        "expectedMin": "3",
+        "allowOrderSwap": false,
+        "correctFeedback": "原式 $=\\frac{2x-1}{x(x-1)}-\\frac{x}{x(x-1)}=\\frac{x-1}{x(x-1)}=\\frac{1}{x}$（$p=1$），$x=3$ 时得 $\\frac{1}{3}$（$q=3$）。",
+        "correctDetail": "将 $\\frac{1}{1-x}$ 化为 $-\\frac{1}{x-1}=-\\frac{x}{x(x-1)}$，合并分子得 $x-1$，约分得 $\\frac{1}{x}$。",
+        "wrongFeedback": "先化为 $\\frac{2x-1-x}{x(x-1)}=\\frac{x-1}{x(x-1)}=\\frac{1}{x}$，故 $p=1$，$x=3$ 时 $q=3$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P148": {
+    "procedureId": "P148",
+    "title": "运用分式乘方法则及乘方与乘除混合运算化简",
+    "exampleTitle": "计算：$\\frac{2x}{y^{2}} \\cdot \\left(\\frac{2y}{x}\\right)^{3}$",
+    "exampleFormula": "$\\frac{2x}{y^{2}} \\cdot \\left(\\frac{2y}{x}\\right)^{3}$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示“先算分式乘方、再乘除约分”的标准顺序）",
+    "practiceSectionTitle": "分式乘方与乘除混合跟做练习",
+    "practiceSectionSub": "完成以下两道核心练习，巩固奇负偶正符号判定与先乘方再约分",
+    "steps": [
+      {
+        "step": 1,
+        "name": "先算分式乘方（系数与字母同乘方）",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "严格遵循先乘方后乘除：将分子 $2y$ 与分母 $x$ 分别三次方，得 $\\left(\\frac{2y}{x}\\right)^{3}=\\frac{2^{3}y^{3}}{x^{3}}=\\frac{8y^{3}}{x^{3}}$。"
+      },
+      {
+        "step": 2,
+        "name": "分子分母分别相乘合并",
+        "tStart": 8,
+        "tEnd": 15,
+        "explanation": "将 $\\frac{2x}{y^{2}}$ 与 $\\frac{8y^{3}}{x^{3}}$ 相乘，得 $\\frac{16xy^{3}}{x^{3}y^{2}}$。"
+      },
+      {
+        "step": 3,
+        "name": "同底数幂约分写出最简分式",
+        "tStart": 15,
+        "tEnd": 22,
+        "explanation": "分子分母同除以公因式 $xy^{2}$，最终结果为 $\\frac{16y}{x^{2}}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 先算 $\\left(\\frac{2y}{x}\\right)^{3}=\\frac{8y^{3}}{x^{3}}$"
+      },
+      {
+        "time": 9,
+        "step": 2,
+        "label": "2.1 相乘合并得 $\\frac{16xy^{3}}{x^{3}y^{2}}$"
+      },
+      {
+        "time": 16,
+        "step": 3,
+        "label": "3.1 约去 $xy^{2}$ 得 $\\frac{16y}{x^{2}}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p148_row_0",
+        "stepBadge": "原式",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p148_r0_1",
+            "math": "$\\frac{2x}{y^{2}} \\cdot \\left(\\frac{2y}{x}\\right)^{3}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p148_row_1",
+        "stepBadge": "第 1 步 · 先算乘方",
+        "appearAt": 2.2,
+        "tokens": [
+          {
+            "id": "p148_r1_1",
+            "math": "$= \\frac{2x}{y^{2}} \\cdot \\frac{8y^{3}}{x^{3}}$",
+            "appearAt": 2.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p148_row_2",
+        "stepBadge": "第 2 步 · 合并约分",
+        "appearAt": 9.2,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p148_r2_conc",
+            "math": "$= \\frac{16xy^{3}}{x^{3}y^{2}} = \\frac{16y}{x^{2}}$",
+            "appearAt": 9.8,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p148_sp_1",
+        "title": "分式乘方避坑口诀",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p148_sp1_t1",
+            "math": "先乘方后乘除；奇负偶正定符号；数字系数勿漏乘方！",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "如 $\\left(\\frac{2y}{x}\\right)^{3}$ 中 $2^{3}=8$，切忌错写成 $2$ 或 $6$！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p148_r1_1",
+        "tStart": 2.8,
+        "tEnd": 9,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p148_r2_conc",
+        "tStart": 9.8,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步先算乘方：分子 $2y$ 的三次方是 $8y^{3}$，分母是 $x^{3}$，切记系数 $2$ 也要立方。",
+        "focusToken": "p148_r1_1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 15,
+        "text": "第二步分子分母分别相乘，得到 $\\frac{16xy^{3}}{x^{3}y^{2}}$。",
+        "focusToken": "p148_r2_conc"
+      },
+      {
+        "tStart": 15,
+        "tEnd": 22,
+        "text": "第三步约去同底数幂公因式 $xy^{2}$，最终得 $\\frac{16y}{x^{2}}$！",
+        "focusToken": "p148_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "计算 $\\left(-\\frac{x^{2}}{y}\\right)^{3}$ 的结果是（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $-\\frac{x^{6}}{y^{3}}$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $\\frac{x^{6}}{y^{3}}$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $-\\frac{x^{5}}{y^{3}}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "负数的奇次幂为负（负号保留）",
+            "$(x^{2})^{3}=x^{2\\times 3}=x^{6}$，分母为 $y^{3}$"
+          ],
+          "summary": "奇负偶正定符号，幂的乘方底数不变、指数相乘。"
+        },
+        "wrongTitle": "提示：奇次幂保留负号，幂的乘方指数相乘",
+        "wrongFeedback": "指数 $3$ 为奇数得负，$(x^{2})^{3}=x^{6}$，故为 $-\\frac{x^{6}}{y^{3}}$，选 A。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "计算 $3a^{2}b \\cdot \\left(-\\frac{b}{2a}\\right)^{2}$ 化简得 $\\frac{p}{q}b^{3}$（最简分数），则 $p=$ ______，$q=$ ______．",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 3",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 4",
+        "input2Suffix": "",
+        "expectedX": "3",
+        "expectedMin": "4",
+        "allowOrderSwap": false,
+        "correctFeedback": "原式 $=3a^{2}b\\cdot\\frac{b^{2}}{4a^{2}}=\\frac{3}{4}b^{3}$（$p=3$，$q=4$）。",
+        "correctDetail": "偶次幂得正，$(2a)^{2}=4a^{2}$，与 $3a^{2}b$ 相乘约去 $a^{2}$ 得 $\\frac{3}{4}b^{3}$。",
+        "wrongFeedback": "先算 $\\left(-\\frac{b}{2a}\\right)^{2}=\\frac{b^{2}}{4a^{2}}$，再乘 $3a^{2}b$ 约去 $a^{2}$ 得 $\\frac{3}{4}b^{3}$，故 $p=3,q=4$。",
         "specificWrongHints": []
       }
     }

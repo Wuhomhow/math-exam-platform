@@ -399,7 +399,8 @@
         "code": "18.1",
         "title": "18.1 分式及其基本性质",
         "procedureIds": [
-          "P31"
+          "P31",
+          "P146"
         ],
         "fallback": false
       },
@@ -408,7 +409,8 @@
         "code": "18.2",
         "title": "18.2 分式的乘除与乘方",
         "procedureIds": [
-          "P35"
+          "P35",
+          "P148"
         ],
         "fallback": false
       },
@@ -417,6 +419,7 @@
         "code": "18.3",
         "title": "18.3 分式的加减与混合运算",
         "procedureIds": [
+          "P147",
           "P36"
         ],
         "fallback": false
@@ -437,7 +440,8 @@
         "title": "18.5 分式方程",
         "procedureIds": [
           "P111",
-          "P112"
+          "P112",
+          "P145"
         ],
         "fallback": false
       },

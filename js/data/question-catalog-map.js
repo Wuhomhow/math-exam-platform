@@ -8018,6 +8018,42 @@
   "ch15_1_2_l2_t_q15": {
     "sectionId": "g8_c15_s1_2",
     "pedagogyTag": "comprehensive"
+  },
+  "ch28_1_1_a_q13": {
+    "sectionId": "g9_c28_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch28_1_1_a_q14": {
+    "sectionId": "g9_c28_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch28_1_1_a_q15": {
+    "sectionId": "g9_c28_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch28_1_2_a_q5": {
+    "sectionId": "g9_c28_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch28_1_2_a_q7": {
+    "sectionId": "g9_c28_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch28_2_1_a_q11": {
+    "sectionId": "g9_c28_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch28_2_1_b_q7": {
+    "sectionId": "g9_c28_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch28_2_1_a_q7": {
+    "sectionId": "g9_c28_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch28_2_3_a_q3": {
+    "sectionId": "g9_c28_s2",
+    "pedagogyTag": "comprehensive"
   }
 };
   window.QUESTION_CATALOG_MAP = QUESTION_CATALOG_MAP;

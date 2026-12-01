@@ -9863,56 +9863,66 @@
   },
   "P25": {
     "procedureId": "P25",
-    "title": "用公式法（平方差公式与完全平方公式）及先提后套分解因式",
-    "exampleTitle": "因式分解：$2x^{2} - 12x + 18 =$ ______",
-    "exampleFormula": "先提公因式 $2$ $\\to$ 再套完全平方公式 $\\to$ 检查分解彻底",
-    "totalDuration": 24,
-    "scratchpadIdleHint": "",
-    "practiceSectionTitle": "公式法与先提后套因式分解",
-    "practiceSectionSub": "",
+    "title": "运用平方差公式及先提后套分解因式",
+    "exampleTitle": "因式分解：$2(a-1)^{2} - 8 =$ ______",
+    "exampleFormula": "$2(a-1)^{2} - 8$",
+    "totalDuration": 25,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示“一提公因式、二套平方差、三合并复查”三步法则）",
+    "practiceSectionTitle": "平方差公式因式分解跟做练习",
+    "practiceSectionSub": "完成以下两道典型练习，巩固“先提公因式再套平方差”与“连续平方差彻底分解”",
     "steps": [
       {
         "step": 1,
-        "name": "提取各项公因式 2",
+        "name": "先提取各项公因数 2",
         "tStart": 0,
-        "tEnd": 8,
-        "explanation": "观察 $2x^{2} - 12x + 18$，三项系数 $2, -12, 18$ 有最大公约数 $2$，先提取公因式 $2$，得 $2(x^{2} - 6x + 9)$。"
+        "tEnd": 7.5,
+        "explanation": "观察两项系数 $2$ 和 $-8$，先提取公因数 $2$，得 $2[(a-1)^{2}-4]=2[(a-1)^{2}-2^{2}]$，显露出标准平方差结构。"
       },
       {
         "step": 2,
-        "name": "识别括号内为完全平方式",
-        "tStart": 8,
-        "tEnd": 16,
-        "explanation": "括号内 $x^{2} - 6x + 9 = x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$，符合完全平方公式 $a^{2} - 2ab + b^{2}$ 的结构。"
+        "name": "把 (a-1) 看作整体套用平方差公式",
+        "tStart": 7.5,
+        "tEnd": 16.5,
+        "explanation": "以 $a-1$ 为首项底数、$2$ 为尾项底数，套用 $A^{2}-B^{2}=(A+B)(A-B)$，得 $2[(a-1)+2][(a-1)-2]$。"
       },
       {
         "step": 3,
-        "name": "套用完全平方公式彻底分解",
-        "tStart": 16,
-        "tEnd": 24,
-        "explanation": "将括号内套用完全平方公式化为 $(x - 3)^{2}$，检查各因式不能再分解，得出最终结果 $2(x - 3)^{2}$。"
+        "name": "合并括号内同类项并复查彻底性",
+        "tStart": 16.5,
+        "tEnd": 25,
+        "explanation": "化简两个括号得 $2(a+1)(a-3)$，检查各因式均为一次式且无公因数，分解彻底！"
       }
     ],
     "microBeats": [
       {
-        "time": 1,
+        "time": 0.6,
         "step": 1,
-        "label": "1.1 观察三项系数均有公约数 $2$"
+        "label": "1.1 发现公因数 $2$，优先提取"
       },
       {
-        "time": 4.5,
+        "time": 4,
         "step": 1,
-        "label": "1.2 提取公因式 $2$ 得 $2(x^{2} - 6x + 9)$"
+        "label": "1.2 将 $4$ 改写为 $2^{2}$，识别平方差结构"
       },
       {
-        "time": 10.5,
+        "time": 9,
         "step": 2,
-        "label": "2.1 核对 $x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$ 完全平方式结构"
+        "label": "2.1 把 $(a-1)$ 视为整体 $A$，套用 $A^{2}-B^{2}$"
       },
       {
-        "time": 18.5,
+        "time": 13.2,
+        "step": 2,
+        "label": "2.2 展开为 $2[(a-1)+2][(a-1)-2]$"
+      },
+      {
+        "time": 18,
         "step": 3,
-        "label": "3.1 套用完全平方公式得 $2(x - 3)^{2}$"
+        "label": "3.1 合并括号内常数项得 $2(a+1)(a-3)$"
+      },
+      {
+        "time": 22,
+        "step": 3,
+        "label": "3.2 核对各因式无法继续分解，作答完成"
       }
     ],
     "boardRows": [
@@ -9922,8 +9932,8 @@
         "appearAt": 0,
         "tokens": [
           {
-            "id": "p25_r0_orig",
-            "math": "$2x^{2} - 12x + 18$",
+            "id": "p25_r0_1",
+            "math": "$2(a-1)^{2} - 8$",
             "appearAt": 0,
             "dur": 0.01
           }
@@ -9931,40 +9941,46 @@
       },
       {
         "rowId": "p25_row_1",
-        "stepBadge": "第 1 步 · 提公因式",
-        "appearAt": 2.5,
+        "stepBadge": "第 1 步 · 先提公因数",
+        "appearAt": 2.2,
         "tokens": [
           {
-            "id": "p25_r1_ext",
-            "math": "$= 2(x^{2} - 6x + 9)$",
-            "appearAt": 2.6,
+            "id": "p25_r1_1",
+            "math": "$= 2[(a-1)^{2} - 4]$",
+            "appearAt": 2.5,
+            "dur": 0.45
+          },
+          {
+            "id": "p25_r1_2",
+            "math": "$= 2[(a-1)^{2} - 2^{2}]$",
+            "appearAt": 4.8,
             "dur": 0.45
           }
         ]
       },
       {
         "rowId": "p25_row_2",
-        "stepBadge": "第 2 步 · 识别公式结构",
-        "appearAt": 9,
+        "stepBadge": "第 2 步 · 套平方差公式",
+        "appearAt": 8.6,
         "tokens": [
           {
-            "id": "p25_r2_fmt",
-            "math": "$= 2(x^{2} - 2 \\cdot x \\cdot 3 + 3^{2})$",
-            "appearAt": 9.1,
-            "dur": 0.45
+            "id": "p25_r2_1",
+            "math": "$= 2[(a-1) + 2][(a-1) - 2]$",
+            "appearAt": 9.2,
+            "dur": 0.55
           }
         ]
       },
       {
         "rowId": "p25_row_3",
-        "stepBadge": "第 3 步 · 彻底分解",
-        "appearAt": 17,
+        "stepBadge": "第 3 步 · 合并得解",
+        "appearAt": 17.5,
         "isConclusion": true,
         "tokens": [
           {
             "id": "p25_r3_conc",
-            "math": "$= 2(x - 3)^{2}$。",
-            "appearAt": 17.1,
+            "math": "$= 2(a + 1)(a - 3)$",
+            "appearAt": 18,
             "dur": 0.6
           }
         ]
@@ -9973,97 +9989,99 @@
     "scratchpadCards": [
       {
         "id": "p25_sp_1",
-        "title": "核心口诀 · 因式分解“一提、二套、三检查”",
+        "title": "口诀 · 一提二套三查",
         "showStart": 0.8,
-        "showEnd": 23.8,
+        "showEnd": 7.4,
         "tokens": [
           {
             "id": "p25_sp1_t1",
-            "math": "① 一提：有公因式先提公因式 $2$",
-            "appearAt": 2,
-            "dur": 0.4
-          },
-          {
-            "id": "p25_sp1_t2",
-            "math": "② 二套：三项 $x^{2}-6x+9$ 套完全平方公式",
-            "appearAt": 9.2,
-            "dur": 0.4
-          },
-          {
-            "id": "p25_sp1_t3",
-            "math": "③ 三检查：因式 $2$ 与 $(x - 3)$ 均不能再分解",
-            "appearAt": 17.2,
+            "math": "先提公因数 $2$，再把 $4$ 写成 $2^{2}$",
+            "appearAt": 1.5,
             "dur": 0.45
           }
         ],
-        "note": "若直接观察不提公因式，往往无法看出完全平方结构，务必养成“先提后套”的习惯"
+        "note": "任何因式分解题都必须坚持“有公因式先提公因式”"
+      },
+      {
+        "id": "p25_sp_2",
+        "title": "平方差公式整体换元",
+        "showStart": 7.6,
+        "showEnd": 24.5,
+        "tokens": [
+          {
+            "id": "p25_sp2_t1",
+            "math": "令 $A = a-1$，$B = 2$",
+            "appearAt": 8.5,
+            "dur": 0.45
+          },
+          {
+            "id": "p25_sp2_t2",
+            "math": "$A^{2}-B^{2}=(A+B)(A-B)$",
+            "appearAt": 11.2,
+            "dur": 0.45
+          }
+        ],
+        "note": "注意高次式（如 $x^{4}-16$）套一次后还须把 $(x^{2}-4)$ 继续分解为 $(x+2)(x-2)$"
       }
     ],
     "tokenHighlights": [
       {
-        "tokenId": "p25_r1_ext",
-        "tStart": 2.6,
-        "tEnd": 7.8,
-        "color": "teal"
-      },
-      {
-        "tokenId": "p25_r2_fmt",
-        "tStart": 9.1,
-        "tEnd": 15.8,
+        "tokenId": "p25_r1_2",
+        "tStart": 4.8,
+        "tEnd": 7.4,
         "color": "amber"
       },
       {
+        "tokenId": "p25_r2_1",
+        "tStart": 9.2,
+        "tEnd": 16.4,
+        "color": "teal"
+      },
+      {
         "tokenId": "p25_r3_conc",
-        "tStart": 17.1,
-        "tEnd": 23.5,
+        "tStart": 18,
+        "tEnd": 24.5,
         "color": "teal"
       }
     ],
     "svgAnnotations": [
       {
-        "id": "p25_svg_s1",
+        "id": "p25_svg_1",
         "type": "arrow",
-        "fromToken": "p25_r0_orig",
-        "toToken": "p25_r1_ext",
-        "label": "先提公因式 2",
-        "color": "#0071E3",
-        "curveOffset": 26,
-        "tStart": 2.2,
-        "tDrawEnd": 3,
-        "tFadeStart": 7.2,
-        "tEnd": 7.8
-      },
-      {
-        "id": "p25_svg_s3",
-        "type": "arrow",
-        "fromToken": "p25_r2_fmt",
-        "toToken": "p25_r3_conc",
-        "label": "套完全平方公式",
-        "color": "#D97706",
-        "curveOffset": -26,
-        "tStart": 16.6,
-        "tDrawEnd": 17.4,
-        "tFadeStart": 22.8,
-        "tEnd": 23.5
+        "fromToken": "p25_r1_2",
+        "toToken": "p25_r2_1",
+        "label": "套用平方差公式",
+        "color": "#0F766E",
+        "curveOffset": -24,
+        "tStart": 8.8,
+        "tDrawEnd": 9.8,
+        "tFadeStart": 15.8,
+        "tEnd": 16.4
       }
     ],
     "subtitles": [
       {
         "tStart": 0,
-        "tEnd": 8,
-        "text": "第一步“一提”：观察 $2x^{2} - 12x + 18$ 各项都有公因式 $2$，先提取公因式 $2$，得 $2(x^{2} - 6x + 9)$。",
-        "focusToken": "p25_r1_ext"
+        "tEnd": 2.2,
+        "text": "来看平方差公式因式分解例题：分解 $2(a-1)^{2}-8$。",
+        "focusToken": "p25_r0_1"
       },
       {
-        "tStart": 8,
-        "tEnd": 16,
-        "text": "第二步“二套”：括号内 $x^{2} - 6x + 9$ 恰好是 $x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$，符合完全平方公式结构。",
-        "focusToken": "p25_r2_fmt"
+        "tStart": 2.2,
+        "tEnd": 7.5,
+        "text": "第一步有公因数先提公因数：提取 $2$ 后把 $4$ 写成 $2^{2}$，出现标准平方差结构。",
+        "focusToken": "p25_r1_2"
       },
       {
-        "tStart": 16,
-        "tEnd": 24,
-        "text": "第三步写结果并检查：套公式分解为 $2(x - 3)^{2}$，检查各因式已分解彻底，横线上填 $2(x - 3)^{2}$！",
+        "tStart": 7.5,
+        "tEnd": 16.5,
+        "text": "第二步把 $(a-1)$ 看作整体套用平方差公式，写成 $2[(a-1)+2][(a-1)-2]$。",
+        "focusToken": "p25_r2_1"
+      },
+      {
+        "tStart": 16.5,
+        "tEnd": 25,
+        "text": "第三步合并括号内的同类项，得到最终彻底分解结果 $2(a+1)(a-3)$！",
         "focusToken": "p25_r3_conc"
       }
     ],
@@ -10071,52 +10089,54 @@
       "practice1": {
         "title": "练习一",
         "givenLabel": "",
-        "givenFormula": "把多项式 $3x^{2} - 12x + 12$ 彻底分解因式，结果是（　　）",
+        "givenFormula": "下列多项式中，能直接用平方差公式分解因式的是（　　）",
         "extractedLabel": "",
         "extractedFormula": "",
         "questionText": "",
         "options": [
           {
             "key": "A",
-            "text": "A. $3(x - 2)^{2}$",
-            "isCorrect": true
+            "text": "A. $x^{2} + 4$",
+            "isCorrect": false
           },
           {
             "key": "B",
-            "text": "B. $3(x^{2} - 4x + 4)$",
+            "text": "B. $-x^{2} - y^{2}$",
             "isCorrect": false
           },
           {
             "key": "C",
-            "text": "C. $3(x + 2)^{2}$",
-            "isCorrect": false
+            "text": "C. $-a^{2} + 9b^{2}$",
+            "isCorrect": true
           }
         ],
         "correctFeedback": {
-          "title": "回答正确！先提公因式 3，再套完全平方公式：",
+          "title": "回答正确！",
           "calcLines": [
-            "$3x^{2} - 12x + 12 = 3(x^{2} - 4x + 4) = 3(x - 2)^{2}$"
+            "$-a^{2}+9b^{2}=(3b)^{2}-a^{2}=(3b+a)(3b-a)$",
+            "A、B 两项符号相同，不能在实数范围内用平方差公式分解"
           ],
-          "summary": "遵循“一提公因式、二套公式、三检查彻底”。"
+          "summary": "平方差公式要求“两项异号且均可写成平方形式”。"
         },
-        "wrongTitle": "提示：先提公因式 3，再对括号内套完全平方公式",
-        "wrongFeedback": "$3x^{2} - 12x + 12 = 3(x^{2} - 4x + 4) = 3(x - 2)^{2}$。"
+        "wrongTitle": "提示：检查两项是否异号",
+        "wrongFeedback": "$-a^{2}+9b^{2}=9b^{2}-a^{2}=(3b)^{2}-a^{2}$，两项异号且均为平方，可用平方差公式。"
       },
       "practice2": {
         "title": "练习二",
         "givenLabel": "",
-        "givenFormula": "若 $2x^{2} + 8x + 8 = 2(x + p)^{2}$，则 $p =$ ______．",
+        "givenFormula": "将 $x^{4} - 16$ 彻底分解因式为 $(x^{2}+p)(x+q)(x-q)$，则 $p=$ ______，$q=$ ______．",
         "questionText": "",
-        "singleInput": true,
         "input1Prefix": "$p =$",
-        "input1Placeholder": "如 2",
-        "input1Suffix": "",
-        "expectedX": "2",
-        "expectedMin": "",
+        "input1Placeholder": "如 4",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 2",
+        "input2Suffix": "",
+        "expectedX": "4",
+        "expectedMin": "2",
         "allowOrderSwap": false,
-        "correctFeedback": "$p = 2$。",
-        "correctDetail": "先提公因式 $2$ 得 $2(x^{2} + 4x + 4)$，再套完全平方公式得 $2(x + 2)^{2}$，故 $p = 2$。",
-        "wrongFeedback": "先提公因式 $2$ 得 $2(x^{2} + 4x + 4) = 2(x + 2)^{2}$。",
+        "correctFeedback": "$x^{4}-16=(x^{2}+4)(x^{2}-4)=(x^{2}+4)(x+2)(x-2)$（$p=4$，$q=2$）。",
+        "correctDetail": "连续使用两次平方差公式，不要漏把 $x^{2}-4$ 继续拆成 $(x+2)(x-2)$。",
+        "wrongFeedback": "先分解为 $(x^{2}+4)(x^{2}-4)$，再把 $x^{2}-4$ 二次分解为 $(x+2)(x-2)$，故 $p=4,q=2$。",
         "specificWrongHints": []
       }
     }
@@ -14417,7 +14437,7 @@
   },
   "P40": {
     "procedureId": "P40",
-    "title": "有理数的乘除运算与乘法分配律简便计算",
+    "title": "运用乘法交换律、结合律与分配律简算有理数乘法",
     "exampleTitle": "计算：$\\left(\\frac{1}{8} - \\frac{1}{3} + \\frac{1}{6}\\right) \\times 24 =$ ______",
     "exampleFormula": "正向运用乘法分配律逐项相乘 $\\to$ 分别约分 $\\to$ 合并求和",
     "totalDuration": 24,
@@ -37549,6 +37569,1717 @@
         "correctFeedback": "规范写法为 $\\frac{11}{4}x$（$p = 11$，$q = 4$）。",
         "correctDetail": "$2\\frac{3}{4} = \\frac{2 \\times 4 + 3}{4} = \\frac{11}{4}$，故规范书写为 $\\frac{11}{4}x$。",
         "wrongFeedback": "带分数化假分数：分子 $= 2 \\times 4 + 3 = 11$，分母为 $4$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P137": {
+    "procedureId": "P137",
+    "title": "运用完全平方公式及先提后套分解因式",
+    "exampleTitle": "因式分解：$2x^{2} - 12x + 18 =$ ______",
+    "exampleFormula": "先提公因式 $2$ $\\to$ 再套完全平方公式 $\\to$ 检查分解彻底",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "",
+    "practiceSectionTitle": "公式法与先提后套因式分解",
+    "practiceSectionSub": "",
+    "steps": [
+      {
+        "step": 1,
+        "name": "提取各项公因式 2",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "观察 $2x^{2} - 12x + 18$，三项系数 $2, -12, 18$ 有最大公约数 $2$，先提取公因式 $2$，得 $2(x^{2} - 6x + 9)$。"
+      },
+      {
+        "step": 2,
+        "name": "识别括号内为完全平方式",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "括号内 $x^{2} - 6x + 9 = x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$，符合完全平方公式 $a^{2} - 2ab + b^{2}$ 的结构。"
+      },
+      {
+        "step": 3,
+        "name": "套用完全平方公式彻底分解",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "将括号内套用完全平方公式化为 $(x - 3)^{2}$，检查各因式不能再分解，得出最终结果 $2(x - 3)^{2}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 观察三项系数均有公约数 $2$"
+      },
+      {
+        "time": 4.5,
+        "step": 1,
+        "label": "1.2 提取公因式 $2$ 得 $2(x^{2} - 6x + 9)$"
+      },
+      {
+        "time": 10.5,
+        "step": 2,
+        "label": "2.1 核对 $x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$ 完全平方式结构"
+      },
+      {
+        "time": 18.5,
+        "step": 3,
+        "label": "3.1 套用完全平方公式得 $2(x - 3)^{2}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p25_row_0",
+        "stepBadge": "原式",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p25_r0_orig",
+            "math": "$2x^{2} - 12x + 18$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p25_row_1",
+        "stepBadge": "第 1 步 · 提公因式",
+        "appearAt": 2.5,
+        "tokens": [
+          {
+            "id": "p25_r1_ext",
+            "math": "$= 2(x^{2} - 6x + 9)$",
+            "appearAt": 2.6,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p25_row_2",
+        "stepBadge": "第 2 步 · 识别公式结构",
+        "appearAt": 9,
+        "tokens": [
+          {
+            "id": "p25_r2_fmt",
+            "math": "$= 2(x^{2} - 2 \\cdot x \\cdot 3 + 3^{2})$",
+            "appearAt": 9.1,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p25_row_3",
+        "stepBadge": "第 3 步 · 彻底分解",
+        "appearAt": 17,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p25_r3_conc",
+            "math": "$= 2(x - 3)^{2}$。",
+            "appearAt": 17.1,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p25_sp_1",
+        "title": "核心口诀 · 因式分解“一提、二套、三检查”",
+        "showStart": 0.8,
+        "showEnd": 23.8,
+        "tokens": [
+          {
+            "id": "p25_sp1_t1",
+            "math": "① 一提：有公因式先提公因式 $2$",
+            "appearAt": 2,
+            "dur": 0.4
+          },
+          {
+            "id": "p25_sp1_t2",
+            "math": "② 二套：三项 $x^{2}-6x+9$ 套完全平方公式",
+            "appearAt": 9.2,
+            "dur": 0.4
+          },
+          {
+            "id": "p25_sp1_t3",
+            "math": "③ 三检查：因式 $2$ 与 $(x - 3)$ 均不能再分解",
+            "appearAt": 17.2,
+            "dur": 0.45
+          }
+        ],
+        "note": "若直接观察不提公因式，往往无法看出完全平方结构，务必养成“先提后套”的习惯"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p25_r1_ext",
+        "tStart": 2.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p25_r2_fmt",
+        "tStart": 9.1,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p25_r3_conc",
+        "tStart": 17.1,
+        "tEnd": 23.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "p25_svg_s1",
+        "type": "arrow",
+        "fromToken": "p25_r0_orig",
+        "toToken": "p25_r1_ext",
+        "label": "先提公因式 2",
+        "color": "#0071E3",
+        "curveOffset": 26,
+        "tStart": 2.2,
+        "tDrawEnd": 3,
+        "tFadeStart": 7.2,
+        "tEnd": 7.8
+      },
+      {
+        "id": "p25_svg_s3",
+        "type": "arrow",
+        "fromToken": "p25_r2_fmt",
+        "toToken": "p25_r3_conc",
+        "label": "套完全平方公式",
+        "color": "#D97706",
+        "curveOffset": -26,
+        "tStart": 16.6,
+        "tDrawEnd": 17.4,
+        "tFadeStart": 22.8,
+        "tEnd": 23.5
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步“一提”：观察 $2x^{2} - 12x + 18$ 各项都有公因式 $2$，先提取公因式 $2$，得 $2(x^{2} - 6x + 9)$。",
+        "focusToken": "p25_r1_ext"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步“二套”：括号内 $x^{2} - 6x + 9$ 恰好是 $x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$，符合完全平方公式结构。",
+        "focusToken": "p25_r2_fmt"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步写结果并检查：套公式分解为 $2(x - 3)^{2}$，检查各因式已分解彻底，横线上填 $2(x - 3)^{2}$！",
+        "focusToken": "p25_r3_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "把多项式 $3x^{2} - 12x + 12$ 彻底分解因式，结果是（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $3(x - 2)^{2}$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $3(x^{2} - 4x + 4)$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $3(x + 2)^{2}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！先提公因式 3，再套完全平方公式：",
+          "calcLines": [
+            "$3x^{2} - 12x + 12 = 3(x^{2} - 4x + 4) = 3(x - 2)^{2}$"
+          ],
+          "summary": "遵循“一提公因式、二套公式、三检查彻底”。"
+        },
+        "wrongTitle": "提示：先提公因式 3，再对括号内套完全平方公式",
+        "wrongFeedback": "$3x^{2} - 12x + 12 = 3(x^{2} - 4x + 4) = 3(x - 2)^{2}$。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "若 $2x^{2} + 8x + 8 = 2(x + p)^{2}$，则 $p =$ ______．",
+        "questionText": "",
+        "singleInput": true,
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 2",
+        "input1Suffix": "",
+        "expectedX": "2",
+        "expectedMin": "",
+        "allowOrderSwap": false,
+        "correctFeedback": "$p = 2$。",
+        "correctDetail": "先提公因式 $2$ 得 $2(x^{2} + 4x + 4)$，再套完全平方公式得 $2(x + 2)^{2}$，故 $p = 2$。",
+        "wrongFeedback": "先提公因式 $2$ 得 $2(x^{2} + 4x + 4) = 2(x + 2)^{2}$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P138": {
+    "procedureId": "P138",
+    "title": "识别旋转现象并确定旋转中心、旋转方向与旋转角",
+    "exampleTitle": "钟表分针匀速旋转一周需 $60$ 分钟，经过 $20$ 分钟，分针绕表盘中心旋转了多少度？",
+    "exampleFormula": "旋转角 $= \\frac{20}{60} \\times 360^{\\circ}$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示旋转三要素：中心、方向、旋转角）",
+    "practiceSectionTitle": "旋转三要素跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固旋转中心定位与旋转角计算",
+    "geometryDiagram": {
+      "title": "钟表分针旋转三要素示意图（中心 $O$ · 顺时针 · $120^{\\circ}$）",
+      "caption": "分针从 $12$ 点位置绕中心 $O$ 顺时针转至 $4$ 点位置，旋转角 $\\angle AOA'=120^{\\circ}$",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <circle cx=\"180\" cy=\"112\" r=\"78\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n        <text x=\"180\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">12</text>\n        <text x=\"244\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">3</text>\n        <text x=\"235\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">4</text>\n        <text x=\"180\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">6</text>\n        <text x=\"116\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#334155\">9</text>\n        <g data-geo-step=\"1\">\n          <circle cx=\"180\" cy=\"112\" r=\"5\" fill=\"#d97706\"/>\n          <text x=\"163\" y=\"118\" font-size=\"13\" font-weight=\"700\" fill=\"#d97706\">O</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <line x1=\"180\" y1=\"112\" x2=\"180\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n          <circle cx=\"180\" cy=\"58\" r=\"3.5\" fill=\"#2563eb\"/>\n          <text x=\"190\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <line x1=\"180\" y1=\"112\" x2=\"226\" y2=\"139\" stroke=\"#0f766e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n          <circle cx=\"226\" cy=\"139\" r=\"3.5\" fill=\"#0f766e\"/>\n          <text x=\"232\" y=\"138\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">A'</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <path d=\"M 180 78 A 34 34 0 0 1 209 129\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/>\n          <polygon points=\"209,129 201,126 207,120\" fill=\"#e11d48\"/>\n          <text x=\"218\" y=\"88\" font-size=\"13\" font-weight=\"700\" fill=\"#e11d48\">120°</text>\n        </g>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "锁定旋转中心 O",
+        "tStart": 0,
+        "tEnd": 6.5,
+        "explanation": "表盘指针始终绕固定表盘中心 $O$ 转动，故旋转中心为点 $O$。"
+      },
+      {
+        "step": 2,
+        "name": "确定方向与转动占比",
+        "tStart": 6.5,
+        "tEnd": 14,
+        "explanation": "分针按顺时针方向每 $60$ 分钟转满一周 $360^{\\circ}$，经过 $20$ 分钟占一周的 $\\frac{20}{60}=\\frac{1}{3}$。"
+      },
+      {
+        "step": 3,
+        "name": "算出旋转角 120°",
+        "tStart": 14,
+        "tEnd": 22,
+        "explanation": "旋转角 $\\angle AOA'=\\frac{20}{60}\\times 360^{\\circ}=120^{\\circ}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 锁定不动点：表盘中心 $O$"
+      },
+      {
+        "time": 7.5,
+        "step": 2,
+        "label": "2.1 确定顺时针方向与占比 $\\frac{20}{60}$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 算得旋转角 $120^{\\circ}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p138_row_0",
+        "stepBadge": "已知条件",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p138_r0_1",
+            "math": "分针 $60$ 分钟转一周 $360^{\\circ}$，经过 $20$ 分钟",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p138_row_1",
+        "stepBadge": "第 1 步 · 定中心与方向",
+        "appearAt": 1.8,
+        "tokens": [
+          {
+            "id": "p138_r1_1",
+            "math": "旋转中心：表盘中心 $O$；方向：顺时针",
+            "appearAt": 2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p138_row_2",
+        "stepBadge": "第 2 步 · 算每分钟角度",
+        "appearAt": 7.5,
+        "tokens": [
+          {
+            "id": "p138_r2_1",
+            "math": "分针每分钟转 $\\frac{360^{\\circ}}{60}=6^{\\circ}$",
+            "appearAt": 8,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p138_row_3",
+        "stepBadge": "最终结论",
+        "appearAt": 15,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p138_r3_conc",
+            "math": "$\\therefore$ 旋转角 $= 20 \\times 6^{\\circ} = 120^{\\circ}$",
+            "appearAt": 15.4,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p138_sp_1",
+        "title": "旋转三要素口诀",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p138_sp1_t1",
+            "math": "一看中心（不动点），二看方向，三看夹角 $\\angle AOA'$",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "网格中找不到不动点时，作两对对应点连线的垂直平分线，交点即旋转中心"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p138_r3_conc",
+        "tStart": 15.4,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 6.5,
+        "text": "先找旋转中心：分针绕表盘中心 $O$ 匀速转动，$O$ 是不动点。",
+        "focusToken": "p138_r1_1"
+      },
+      {
+        "tStart": 6.5,
+        "tEnd": 14,
+        "text": "分针 $60$ 分钟顺时针转 $360^{\\circ}$，每分钟转 $6^{\\circ}$。",
+        "focusToken": "p138_r2_1"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 22,
+        "text": "因此经过 $20$ 分钟转过的旋转角是 $20\\times 6^{\\circ}=120^{\\circ}$！",
+        "focusToken": "p138_r3_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，将 $\\triangle ABD$ 绕某点旋转到 $\\triangle ACE$，其中点 $B$ 转到点 $C$，点 $D$ 转到点 $E$，则该旋转的旋转中心和旋转角分别是（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 280 150\" class=\"w-full max-w-[280px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"280\" height=\"150\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polygon points=\"140,26 68,118 124,126\" fill=\"#dbeafe\" fill-opacity=\"0.65\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"140,26 176,126 226,104\" fill=\"#ccfbf1\" fill-opacity=\"0.65\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <circle cx=\"140\" cy=\"26\" r=\"4\" fill=\"#d97706\"/>\n          <text x=\"140\" y=\"18\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">A</text>\n          <text x=\"58\" y=\"128\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"122\" y=\"142\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">D</text>\n          <text x=\"174\" y=\"142\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">C</text>\n          <text x=\"232\" y=\"110\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">E</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 点 $A$，$\\angle BAC$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. 点 $A$，$\\angle BAD$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. 点 $B$，$\\angle DAE$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "不动点 $A$ 为旋转中心",
+            "对应点 $B\\to C$ 与中心 $A$ 连线夹角 $\\angle BAC$（或 $\\angle DAE$）即旋转角"
+          ],
+          "summary": "旋转角是对应射线夹角，不要误选三角形内角 $\\angle BAD$。"
+        },
+        "wrongTitle": "提示：旋转角是对应点与旋转中心连线的夹角",
+        "wrongFeedback": "点 $A$ 位置不变为旋转中心；点 $B$ 转到点 $C$，故旋转角为 $\\angle BAC$。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，钟表从 $3:00$ 走到 $3:15$，分针顺时针转过了 $p^{\\circ}$，时针顺时针转过了 $q^{\\circ}$（填小数），则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 240 140\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"140\" rx=\"8\" fill=\"#f8fafc\"/>\n          <circle cx=\"120\" cy=\"72\" r=\"52\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/>\n          <line x1=\"120\" y1=\"72\" x2=\"120\" y2=\"30\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"3 2\"/>\n          <line x1=\"120\" y1=\"72\" x2=\"162\" y2=\"72\" stroke=\"#0f766e\" stroke-width=\"2.5\"/>\n          <path d=\"M 120 46 A 26 26 0 0 1 146 72\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n          <circle cx=\"120\" cy=\"72\" r=\"3.5\" fill=\"#d97706\"/>\n          <text x=\"120\" y=\"28\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">12</text>\n          <text x=\"166\" y=\"76\" font-size=\"10\" fill=\"#334155\">3</text>\n          <text x=\"140\" y=\"54\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">90°</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 90",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 7.5",
+        "input2Suffix": "",
+        "expectedX": "90",
+        "expectedMin": "7.5",
+        "allowOrderSwap": false,
+        "correctFeedback": "分针转 $15\\times 6^{\\circ}=90^{\\circ}$，时针转 $15\\times 0.5^{\\circ}=7.5^{\\circ}$。",
+        "correctDetail": "分针速度 $6^{\\circ}/\\text{分}$，时针速度 $0.5^{\\circ}/\\text{分}$，乘以 $15$ 分钟即得 $90$ 与 $7.5$。",
+        "wrongFeedback": "分针每分钟 $6^{\\circ}$（$15\\times 6=90$），时针每分钟 $0.5^{\\circ}$（$15\\times 0.5=7.5$）。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P139": {
+    "procedureId": "P139",
+    "title": "运用旋转的性质（对应边角相等、旋转角相等）求角、求边与证明",
+    "exampleTitle": "如图，在 $\\triangle ABC$ 中，$\\angle BAC=35^{\\circ}$，将 $\\triangle ABC$ 绕点 $A$ 逆时针旋转 $60^{\\circ}$ 得到 $\\triangle AB'C'$，求 $\\angle CAB'$ 的度数。",
+    "exampleFormula": "$\\angle CAB' = \\angle BAB' - \\angle BAC$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示共顶点旋转倒角与对应边角相等关系）",
+    "practiceSectionTitle": "旋转性质求角与求边跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固旋转角倒角与隐含等腰三角形求解",
+    "geometryDiagram": {
+      "title": "共顶点旋转倒角示意图（$\\angle BAB'=60^{\\circ}$，$angle BAC=35^{\\circ}$）",
+      "caption": "对应边 $AB$ 转到 $AB'$ 夹角即旋转角 $60^{\\circ}$，与 $\\angle BAC=35^{\\circ}$ 作差得 $\\angle CAB'=25^{\\circ}$",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <g data-geo-step=\"1\">\n          <polygon points=\"75,180 250,180 225,85\" fill=\"#dbeafe\" fill-opacity=\"0.65\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <text x=\"62\" y=\"186\" font-size=\"13\" font-weight=\"700\" fill=\"#d97706\">A</text>\n          <text x=\"256\" y=\"186\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"231\" y=\"84\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">C</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <polygon points=\"75,180 163,28 96,18\" fill=\"#ccfbf1\" fill-opacity=\"0.55\" stroke=\"#0f766e\" stroke-width=\"2.5\"/>\n          <text x=\"169\" y=\"34\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">B'</text>\n          <text x=\"82\" y=\"20\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">C'</text>\n          <path d=\"M 135 180 A 60 60 0 0 0 105 128\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2.5\"/>\n          <text x=\"142\" y=\"160\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">35°</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <path d=\"M 118 156 A 48 48 0 0 0 99 138\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"3\"/>\n          <text x=\"108\" y=\"122\" font-size=\"13\" font-weight=\"700\" fill=\"#e11d48\">旋转角 60°</text>\n          <text x=\"148\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">∠CAB'=25°</text>\n        </g>\n        <circle cx=\"75\" cy=\"180\" r=\"4.5\" fill=\"#d97706\"/>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "标出已知原三角形内角",
+        "tStart": 0,
+        "tEnd": 6.5,
+        "explanation": "在原三角形 $\\triangle ABC$ 中，已知 $\\angle BAC=35^{\\circ}$。"
+      },
+      {
+        "step": 2,
+        "name": "确定旋转角 ∠BAB'=60°",
+        "tStart": 6.5,
+        "tEnd": 14,
+        "explanation": "边 $AB$ 绕点 $A$ 逆时针旋转 $60^{\\circ}$ 到达 $AB'$，故旋转角 $\\angle BAB'=60^{\\circ}$。"
+      },
+      {
+        "step": 3,
+        "name": "利用角的和差求 ∠CAB'",
+        "tStart": 14,
+        "tEnd": 22,
+        "explanation": "由图可知 $\\angle CAB'=\\angle BAB'-\\angle BAC=60^{\\circ}-35^{\\circ}=25^{\\circ}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 标出原角 $\\angle BAC=35^{\\circ}$"
+      },
+      {
+        "time": 7.5,
+        "step": 2,
+        "label": "2.1 标出旋转角 $\\angle BAB'=60^{\\circ}$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 作差求得 $\\angle CAB'=25^{\\circ}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p139_row_0",
+        "stepBadge": "已知条件",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p139_r0_1",
+            "math": "$\\angle BAC=35^{\\circ}$，绕点 $A$ 逆时针旋转 $60^{\\circ}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p139_row_1",
+        "stepBadge": "第 1 步 · 找旋转角",
+        "appearAt": 6.8,
+        "tokens": [
+          {
+            "id": "p139_r1_1",
+            "math": "由旋转性质得 $\\angle BAB'=60^{\\circ}$",
+            "appearAt": 7.2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p139_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 14.8,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p139_r2_conc",
+            "math": "$\\therefore \\angle CAB'=\\angle BAB'-\\angle BAC=60^{\\circ}-35^{\\circ}=25^{\\circ}$",
+            "appearAt": 15.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p139_sp_1",
+        "title": "旋转性质核心三条",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p139_sp1_t1",
+            "math": "① 全等（对应边角相等）；② 旋转角相等；③ $OA=OA'$ 出等腰",
+            "appearAt": 1.5,
+            "dur": 0.45
+          }
+        ],
+        "note": "若题目连结了对应点（如 $CE$），立刻用等腰三角形 $\\triangle ACE$ 算底角！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p139_r2_conc",
+        "tStart": 15.2,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 6.5,
+        "text": "先标出原图形已知角：$\\angle BAC=35^{\\circ}$。",
+        "focusToken": "p139_r0_1"
+      },
+      {
+        "tStart": 6.5,
+        "tEnd": 14,
+        "text": "再找旋转角：对应边 $AB$ 转到 $AB'$，所以旋转角 $\\angle BAB'=60^{\\circ}$。",
+        "focusToken": "p139_r1_1"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 22,
+        "text": "两角相减即得 $\\angle CAB'=60^{\\circ}-35^{\\circ}=25^{\\circ}$！",
+        "focusToken": "p139_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，将 $\\triangle ABC$ 绕点 $A$ 顺时针旋转 $56^{\\circ}$ 得到 $\\triangle ADE$，连结 $CE$，则 $\\angle ACE$ 的度数为（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 280 150\" class=\"w-full max-w-[280px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"280\" height=\"150\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polygon points=\"140,22 72,118 148,128\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"140,22 148,128 222,86\" fill=\"#ccfbf1\" fill-opacity=\"0.55\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <line x1=\"148\" y1=\"128\" x2=\"222\" y2=\"86\" stroke=\"#e11d48\" stroke-width=\"2.5\"/>\n          <circle cx=\"140\" cy=\"22\" r=\"3.5\" fill=\"#d97706\"/>\n          <text x=\"140\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">A</text>\n          <text x=\"62\" y=\"126\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"146\" y=\"143\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">C(D)</text>\n          <text x=\"228\" y=\"90\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">E</text>\n          <text x=\"166\" y=\"64\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">56°</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $56^{\\circ}$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $62^{\\circ}$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $68^{\\circ}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "由旋转性质得 $AC=AE$，且旋转角 $\\angle CAE=56^{\\circ}$",
+            "等腰 $\\triangle ACE$ 底角 $\\angle ACE=\\frac{180^{\\circ}-56^{\\circ}}{2}=62^{\\circ}$"
+          ],
+          "summary": "看到对应点连线，立刻调用“$AC=AE$ 构等腰三角形”。"
+        },
+        "wrongTitle": "提示：先判断 △ACE 是等腰三角形",
+        "wrongFeedback": "由旋转得 $AC=AE$、顶角 $\\angle CAE=56^{\\circ}$，故底角 $\\angle ACE=(180^{\\circ}-56^{\\circ})\\div 2=62^{\\circ}$。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，$\\triangle AOB$ 绕点 $O$ 逆时针旋转 $65^{\\circ}$ 得 $\\triangle COD$，若 $\\angle AOB=30^{\\circ}$，则旋转角 $\\angle AOC=p^{\\circ}$，$\\angle BOC=q^{\\circ}$，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 260 140\" class=\"w-full max-w-[260px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"260\" height=\"140\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polygon points=\"55,118 205,118 185,55\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"55,118 122,22 72,18\" fill=\"#ccfbf1\" fill-opacity=\"0.55\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <circle cx=\"55\" cy=\"118\" r=\"3.5\" fill=\"#d97706\"/>\n          <text x=\"44\" y=\"126\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">O</text>\n          <text x=\"210\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"190\" y=\"55\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"128\" y=\"26\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">C</text>\n          <text x=\"60\" y=\"20\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">D</text>\n          <text x=\"112\" y=\"106\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">30°</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 65",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 35",
+        "input2Suffix": "",
+        "expectedX": "65",
+        "expectedMin": "35",
+        "allowOrderSwap": false,
+        "correctFeedback": "旋转角 $\\angle AOC=65^{\\circ}$，$\\angle BOC=65^{\\circ}-30^{\\circ}=35^{\\circ}$。",
+        "correctDetail": "对应边 $OA$ 转到 $OC$ 故 $\\angle AOC=65^{\\circ}$，减去 $\\angle AOB=30^{\\circ}$ 得 $\\angle BOC=35^{\\circ}$。",
+        "wrongFeedback": "旋转角为 $65^{\\circ}$，$\\angle BOC=\\angle AOC-\\angle AOB=65^{\\circ}-30^{\\circ}=35^{\\circ}$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P140": {
+    "procedureId": "P140",
+    "title": "在网格与平面中画旋转图形及判断旋转图案",
+    "exampleTitle": "在方格纸中，将顶点为 $A(2,8)$、$B(2,3)$、$C(4,3)$ 的 $\\triangle ABC$ 绕点 $B$ 顺时针旋转 $90^{\\circ}$，画出 $\\triangle A'BC'$。",
+    "exampleFormula": "$BA(\\uparrow 5)\\to BA'(\\rightarrow 5)$，$BC(\\rightarrow 2)\\to BC'(\\downarrow 2)$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示网格旋转作图“L形直角边互换法”）",
+    "practiceSectionTitle": "网格旋转作图与图案识别跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固旋转方向判断与网格格点定位",
+    "geometryDiagram": {
+      "title": "网格旋转作图示意图（绕点 $B$ 顺时针旋转 $90^{\\circ}$）",
+      "caption": "原直角边 $BA$（向上 $5$ 格）转至向右 $5$ 格得 $A'$；$BC$（向右 $2$ 格）转至向下 $2$ 格得 $C'$",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <g stroke=\"#e2e8f0\" stroke-width=\"1\">\n          <line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"200\"/><line x1=\"90\" y1=\"20\" x2=\"90\" y2=\"200\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"200\"/><line x1=\"150\" y1=\"20\" x2=\"150\" y2=\"200\"/><line x1=\"180\" y1=\"20\" x2=\"180\" y2=\"200\"/><line x1=\"210\" y1=\"20\" x2=\"210\" y2=\"200\"/><line x1=\"240\" y1=\"20\" x2=\"240\" y2=\"200\"/><line x1=\"270\" y1=\"20\" x2=\"270\" y2=\"200\"/><line x1=\"300\" y1=\"20\" x2=\"300\" y2=\"200\"/>\n          <line x1=\"40\" y1=\"30\" x2=\"320\" y2=\"30\"/><line x1=\"40\" y1=\"60\" x2=\"320\" y2=\"60\"/><line x1=\"40\" y1=\"90\" x2=\"320\" y2=\"90\"/><line x1=\"40\" y1=\"120\" x2=\"320\" y2=\"120\"/><line x1=\"40\" y1=\"150\" x2=\"320\" y2=\"150\"/><line x1=\"40\" y1=\"180\" x2=\"320\" y2=\"180\"/>\n        </g>\n        <g data-geo-step=\"1\">\n          <polygon points=\"120,30 120,150 180,150\" fill=\"#dbeafe\" fill-opacity=\"0.65\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <text x=\"108\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"106\" y=\"164\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">B</text>\n          <text x=\"184\" y=\"146\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">C</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <circle cx=\"240\" cy=\"150\" r=\"4\" fill=\"#0f766e\"/>\n          <circle cx=\"120\" cy=\"180\" r=\"4\" fill=\"#0f766e\"/>\n          <path d=\"M 120 110 A 40 40 0 0 1 160 150\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n          <text x=\"148\" y=\"120\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">顺时针90°</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <polygon points=\"120,150 240,150 120,180\" fill=\"#ccfbf1\" fill-opacity=\"0.65\" stroke=\"#0f766e\" stroke-width=\"2.5\"/>\n          <text x=\"245\" y=\"154\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">A'</text>\n          <text x=\"126\" y=\"194\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">C'</text>\n        </g>\n        <circle cx=\"120\" cy=\"150\" r=\"4.5\" fill=\"#d97706\"/>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "锁定关键顶点与旋转中心 B",
+        "tStart": 0,
+        "tEnd": 6.5,
+        "explanation": "标出顶点 $A(2,8)$、$B(2,3)$、$C(4,3)$，点 $B$ 为旋转中心保持不动。"
+      },
+      {
+        "step": 2,
+        "name": "逐点绕 B 顺时针转 90° 定对应点",
+        "tStart": 6.5,
+        "tEnd": 15,
+        "explanation": "向上 $5$ 格的 $BA$ 顺时针转 $90^{\\circ}$ 变为向右 $5$ 格得 $A'(7,3)$；向右 $2$ 格的 $BC$ 变为向下 $2$ 格得 $C'(2,1)$。"
+      },
+      {
+        "step": 3,
+        "name": "顺次连线并核查全等",
+        "tStart": 15,
+        "tEnd": 22,
+        "explanation": "顺次连结 $A'、B、C'$ 得到 $\\triangle A'BC'$，核对两直角边仍为 $5$ 和 $2$，作图完成。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 锁定顶点 $A,B,C$ 与中心 $B$"
+      },
+      {
+        "time": 7.5,
+        "step": 2,
+        "label": "2.1 确定对应点 $A'(7,3)$ 与 $C'(2,1)$"
+      },
+      {
+        "time": 16,
+        "step": 3,
+        "label": "3.1 顺次连结 $\\triangle A'BC'$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p140_row_0",
+        "stepBadge": "已知顶点",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p140_r0_1",
+            "math": "$A(2,8)$，$B(2,3)$，$C(4,3)$，绕 $B$ 顺时针转 $90^{\\circ}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p140_row_1",
+        "stepBadge": "第 1 步 · 转顶点 A",
+        "appearAt": 6.8,
+        "tokens": [
+          {
+            "id": "p140_r1_1",
+            "math": "$BA$ 向上 $5$ 格 $\\to$ 向右 $5$ 格得 $A'(7,3)$",
+            "appearAt": 7.2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p140_row_2",
+        "stepBadge": "第 2 步 · 转顶点 C",
+        "appearAt": 11.2,
+        "tokens": [
+          {
+            "id": "p140_r2_1",
+            "math": "$BC$ 向右 $2$ 格 $\\to$ 向下 $2$ 格得 $C'(2,1)$",
+            "appearAt": 11.6,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p140_row_3",
+        "stepBadge": "最终结论",
+        "appearAt": 15.8,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p140_r3_conc",
+            "math": "顺次连结 $A'(7,3)$、$B(2,3)$、$C'(2,1)$ 即为所求",
+            "appearAt": 16.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p140_sp_1",
+        "title": "网格作图与辨图口诀",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p140_sp1_t1",
+            "math": "作图：水平竖直格数互换；辨图：追踪局部朝向防翻折",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "旋转绝不会把左手变成右手（镜像翻折一定不是旋转）"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p140_r3_conc",
+        "tStart": 16.2,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 6.5,
+        "text": "先锁定关键顶点 $A、B、C$，旋转中心 $B$ 位置不变。",
+        "focusToken": "p140_r0_1"
+      },
+      {
+        "tStart": 6.5,
+        "tEnd": 15,
+        "text": "把每条直角边顺时针转 $90^{\\circ}$：向上 $5$ 格变向右 $5$ 格得 $A'(7,3)$，向右 $2$ 格变向下 $2$ 格得 $C'(2,1)$。",
+        "focusToken": "p140_r2_1"
+      },
+      {
+        "tStart": 15,
+        "tEnd": 22,
+        "text": "顺次连结三点并复核边长，规范旋转图形就画好了！",
+        "focusToken": "p140_r3_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，将字母“L”形图案绕左下角顶点 $O$ 顺时针旋转 $90^{\\circ}$ 后，竖边（原朝上）和底边（原朝右）的新朝向分别是（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"130\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polyline points=\"90,26 90,94 134,94\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <circle cx=\"90\" cy=\"94\" r=\"4.5\" fill=\"#d97706\"/>\n          <text x=\"76\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">O</text>\n          <path d=\"M 90 60 A 34 34 0 0 1 124 94\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n          <text x=\"128\" y=\"64\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">顺时针90°</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 朝右、朝下",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. 朝左、朝上",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. 朝右、朝上",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "顺时针转 $90^{\\circ}$：上 $\\to$ 右，右 $\\to$ 下",
+            "故新图形竖边朝右、底边朝下"
+          ],
+          "summary": "按“上→右→下→左”顺时针口诀追踪方向，绝不会和翻折混淆。"
+        },
+        "wrongTitle": "提示：顺时针方向顺序为“上→右→下→左”",
+        "wrongFeedback": "原朝上顺时针转 $90^{\\circ}$ 变朝右，原朝右顺时针转 $90^{\\circ}$ 变朝下。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，在网格中将点 $A(1,4)$ 绕点 $B(1,1)$ 逆时针旋转 $90^{\\circ}$ 到 $A'(p,q)$，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 240 135\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"104\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <line x1=\"150\" y1=\"104\" x2=\"70\" y2=\"104\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-dasharray=\"4 3\"/>\n          <circle cx=\"150\" cy=\"24\" r=\"4\" fill=\"#2563eb\"/>\n          <circle cx=\"150\" cy=\"104\" r=\"4.5\" fill=\"#d97706\"/>\n          <circle cx=\"70\" cy=\"104\" r=\"4\" fill=\"#0f766e\"/>\n          <text x=\"158\" y=\"28\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A(1,4)</text>\n          <text x=\"158\" y=\"114\" font-size=\"11\" font-weight=\"700\" fill=\"#d97706\">B(1,1)</text>\n          <text x=\"48\" y=\"122\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">A'(p,q)</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 -2",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 1",
+        "input2Suffix": "",
+        "expectedX": "-2",
+        "expectedMin": "1",
+        "allowOrderSwap": false,
+        "correctFeedback": "$A$ 在 $B$ 正上方 $3$ 格，逆时针转 $90^{\\circ}$ 后落在 $B$ 正左方 $3$ 格处，即 $A'(-2,1)$。",
+        "correctDetail": "横坐标 $1-3=-2$，纵坐标保持 $1$，故 $p=-2,q=1$。",
+        "wrongFeedback": "向上 $3$ 格逆时针转 $90^{\\circ}$ 变为向左 $3$ 格，从 $(1,1)$ 向左移 $3$ 格得 $(-2,1)$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P141": {
+    "procedureId": "P141",
+    "title": "求点绕原点或定点旋转 90° 的坐标及周期规律问题",
+    "exampleTitle": "在平面直角坐标系中，将点 $A(3,1)$ 绕原点 $O$ 顺时针旋转 $90^{\\circ}$ 到点 $B$，求点 $B$ 的坐标。",
+    "exampleFormula": "$A(3,1) \\to B(1,-3)$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示绕原点 90° 旋转坐标变换与一线三垂直全等）",
+    "practiceSectionTitle": "旋转 90° 坐标与周期规律跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固旋转坐标公式与周期取余法",
+    "geometryDiagram": {
+      "title": "坐标系中点绕原点顺时针旋转 $90^{\\circ}$ 示意图",
+      "caption": "构造一线三垂直全等 $\\triangle OAM\\cong\\triangle OBN$，得 $A(3,1)\\to B(1,-3)$",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <line x1=\"60\" y1=\"100\" x2=\"310\" y2=\"100\" stroke=\"#64748b\" stroke-width=\"1.8\"/>\n        <line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"205\" stroke=\"#64748b\" stroke-width=\"1.8\"/>\n        <polygon points=\"310,100 302,96 302,104\" fill=\"#64748b\"/>\n        <polygon points=\"160,20 156,28 164,28\" fill=\"#64748b\"/>\n        <text x=\"314\" y=\"104\" font-size=\"12\" fill=\"#475569\">x</text>\n        <text x=\"166\" y=\"28\" font-size=\"12\" fill=\"#475569\">y</text>\n        <text x=\"147\" y=\"114\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">O</text>\n        <g data-geo-step=\"1\">\n          <line x1=\"160\" y1=\"100\" x2=\"250\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <line x1=\"250\" y1=\"70\" x2=\"250\" y2=\"100\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n          <circle cx=\"250\" cy=\"70\" r=\"4\" fill=\"#2563eb\"/>\n          <text x=\"256\" y=\"68\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">A(3,1)</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <line x1=\"160\" y1=\"100\" x2=\"190\" y2=\"190\" stroke=\"#0f766e\" stroke-width=\"2.5\"/>\n          <line x1=\"190\" y1=\"190\" x2=\"160\" y2=\"190\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n          <path d=\"M 192 89 A 34 34 0 0 1 171 132\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n          <text x=\"198\" y=\"122\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">顺时针90°</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <circle cx=\"190\" cy=\"190\" r=\"4.5\" fill=\"#0f766e\"/>\n          <text x=\"198\" y=\"194\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">B(1,-3)</text>\n        </g>\n        <circle cx=\"160\" cy=\"100\" r=\"4\" fill=\"#d97706\"/>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "读取点坐标并判断原象限",
+        "tStart": 0,
+        "tEnd": 6.5,
+        "explanation": "点 $A(3,1)$ 在第一象限，横坐标 $x=3$、纵坐标 $y=1$，旋转中心为原点 $O$。"
+      },
+      {
+        "step": 2,
+        "name": "套用顺时针 90° 坐标法则",
+        "tStart": 6.5,
+        "tEnd": 14.5,
+        "explanation": "绕原点顺时针旋转 $90^{\\circ}$：$(x,y)\\to(y,-x)$，横纵数值互换，得 $(1,-3)$。"
+      },
+      {
+        "step": 3,
+        "name": "用象限符号复核结果",
+        "tStart": 14.5,
+        "tEnd": 22,
+        "explanation": "第一象限点顺时针转 $90^{\\circ}$ 必落入第四象限（横正纵负），故 $B(1,-3)$ 完全正确。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 读取 $A(3,1)$ 在第一象限"
+      },
+      {
+        "time": 7.5,
+        "step": 2,
+        "label": "2.1 套用 $(x,y)\\to(y,-x)$ 得 $(1,-3)$"
+      },
+      {
+        "time": 15.5,
+        "step": 3,
+        "label": "3.1 核对第四象限符号（正，负）"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p141_row_0",
+        "stepBadge": "已知条件",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p141_r0_1",
+            "math": "点 $A(3,1)$ 绕原点 $O$ 顺时针旋转 $90^{\\circ}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p141_row_1",
+        "stepBadge": "第 1 步 · 套公式",
+        "appearAt": 6.8,
+        "tokens": [
+          {
+            "id": "p141_r1_1",
+            "math": "顺时针 $90^{\\circ}$：$(x,y) \\to (y,-x)$",
+            "appearAt": 7.2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p141_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 14.8,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p141_r2_conc",
+            "math": "$\\therefore B(1,-3)$（第四象限，核对无误）",
+            "appearAt": 15.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p141_sp_1",
+        "title": "绕原点旋转 90° 口诀",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p141_sp1_t1",
+            "math": "顺时针 $90^{\\circ}$：$(x,y)\\to(y,-x)$；逆时针 $90^{\\circ}$：$(x,y)\\to(-y,x)$",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "连续旋转 $n$ 次题先定周期 $T=4$，用 $n\\div 4$ 取余数定位！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p141_r2_conc",
+        "tStart": 15.2,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 6.5,
+        "text": "点 $A(3,1)$ 在第一象限，绕原点 $O$ 顺时针旋转 $90^{\\circ}$。",
+        "focusToken": "p141_r0_1"
+      },
+      {
+        "tStart": 6.5,
+        "tEnd": 14.5,
+        "text": "套用绕原点顺时针 $90^{\\circ}$ 坐标法则：$(x,y)$ 变为 $(y,-x)$，直接得出 $(1,-3)$。",
+        "focusToken": "p141_r1_1"
+      },
+      {
+        "tStart": 14.5,
+        "tEnd": 22,
+        "text": "第一象限顺时针转 $90^{\\circ}$ 进第四象限，横正纵负，$(1,-3)$ 验证无误！",
+        "focusToken": "p141_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，将点 $P(-4,2)$ 绕原点 $O$ 顺时针旋转 $90^{\\circ}$ 到点 $Q$，则点 $Q$ 的坐标为（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 240 135\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"25\" y1=\"95\" x2=\"215\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <line x1=\"120\" y1=\"15\" x2=\"120\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <line x1=\"120\" y1=\"95\" x2=\"56\" y2=\"63\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n          <line x1=\"120\" y1=\"95\" x2=\"152\" y2=\"31\" stroke=\"#0f766e\" stroke-width=\"2.2\"/>\n          <circle cx=\"56\" cy=\"63\" r=\"3.5\" fill=\"#2563eb\"/>\n          <circle cx=\"152\" cy=\"31\" r=\"3.5\" fill=\"#0f766e\"/>\n          <text x=\"34\" y=\"56\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">P(-4,2)</text>\n          <text x=\"158\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">Q(?)</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $(2,4)$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $(-2,-4)$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $(4,2)$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "套用顺时针 $90^{\\circ}$ 法则 $(x,y)\\to(y,-x)$",
+            "$P(-4,2)\\to Q(2,-(-4))=(2,4)$（落入第一象限）"
+          ],
+          "summary": "第二象限点顺时针转 $90^{\\circ}$ 落入第一象限，横纵均为正。"
+        },
+        "wrongTitle": "提示：第二象限顺时针转 90° 落入第一象限",
+        "wrongFeedback": "由 $(x,y)\\to(y,-x)$ 得 $x'=2,y'=-(-4)=4$，故 $Q(2,4)$。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，点 $A(1,3)$ 绕原点 $O$ 顺时针每秒旋转 $90^{\\circ}$，旋转 $2026$ 秒后到达点 $A_{2026}(p,q)$，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 240 135\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"25\" y1=\"68\" x2=\"215\" y2=\"68\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <line x1=\"120\" y1=\"12\" x2=\"120\" y2=\"124\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <circle cx=\"136\" cy=\"26\" r=\"3.5\" fill=\"#2563eb\"/>\n          <circle cx=\"104\" cy=\"110\" r=\"3.5\" fill=\"#0f766e\"/>\n          <line x1=\"136\" y1=\"26\" x2=\"104\" y2=\"110\" stroke=\"#e11d48\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n          <text x=\"142\" y=\"28\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A(1,3)</text>\n          <text x=\"34\" y=\"116\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">A₂₀₂₆(p,q)</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 -1",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 -3",
+        "input2Suffix": "",
+        "expectedX": "-1",
+        "expectedMin": "-3",
+        "allowOrderSwap": false,
+        "correctFeedback": "$2026\\div 4=506\\cdots\\cdots 2$，转 $2$ 次（$180^{\\circ}$）得 $(-1,-3)$。",
+        "correctDetail": "第 $1$ 秒 $(3,-1)$，第 $2$ 秒 $(-1,-3)$，余数为 $2$ 故 $p=-1,q=-3$。",
+        "wrongFeedback": "周期为 $4$，$2026\\div 4$ 余 $2$，即绕原点旋转 $180^{\\circ}$ 得 $(-1,-3)$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P142": {
+    "procedureId": "P142",
+    "title": "识别成中心对称并运用中心对称性质求长度、角度与面积",
+    "exampleTitle": "如图，$\\triangle ABC$ 和 $\\triangle DEC$ 关于点 $C$ 成中心对称，若 $AC=2$，$AB=3$，$\\angle BAC=90^{\\circ}$，求 $AE$ 的长。",
+    "exampleFormula": "$AE = \\sqrt{AD^{2} + DE^{2}}$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示中心对称“三点共线平分+全等转化”模型）",
+    "practiceSectionTitle": "中心对称性质求长与求面积跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固中心对称边角转化与割补求面积",
+    "geometryDiagram": {
+      "title": "中心对称转化为直角三角形求长示意图",
+      "caption": "由关于点 $C$ 成中心对称得 $AD=2AC=4$、$DE=AB=3$、$\\angle ADE=90^{\\circ}$，勾股求得 $AE=5$",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <g data-geo-step=\"1\">\n          <polygon points=\"85,115 180,115 85,45\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <polygon points=\"275,115 180,115 275,185\" fill=\"#ccfbf1\" fill-opacity=\"0.6\" stroke=\"#0f766e\" stroke-width=\"2.5\"/>\n          <text x=\"70\" y=\"120\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"72\" y=\"42\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"176\" y=\"106\" font-size=\"13\" font-weight=\"700\" fill=\"#d97706\">C</text>\n          <text x=\"282\" y=\"120\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">D</text>\n          <text x=\"282\" y=\"192\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">E</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <text x=\"128\" y=\"132\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">2</text>\n          <text x=\"225\" y=\"132\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">2</text>\n          <text x=\"68\" y=\"84\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">3</text>\n          <text x=\"284\" y=\"156\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">3</text>\n          <polyline points=\"265,115 265,125 275,125\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\"/>\n        </g>\n        <g data-geo-step=\"3\">\n          <line x1=\"85\" y1=\"115\" x2=\"275\" y2=\"185\" stroke=\"#e11d48\" stroke-width=\"3\"/>\n          <text x=\"166\" y=\"168\" font-size=\"13\" font-weight=\"700\" fill=\"#e11d48\">AE = 5</text>\n        </g>\n        <circle cx=\"180\" cy=\"115\" r=\"4.5\" fill=\"#d97706\"/>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "锁定对称中心 C 与对应点",
+        "tStart": 0,
+        "tEnd": 6.5,
+        "explanation": "$\\triangle ABC$ 与 $\\triangle DEC$ 关于点 $C$ 成中心对称，对应顶点为 $A\\leftrightarrow D$、$B\\leftrightarrow E$。"
+      },
+      {
+        "step": 2,
+        "name": "由中心对称转化边长与直角",
+        "tStart": 6.5,
+        "tEnd": 14.5,
+        "explanation": "点 $A,C,D$ 共线且 $CD=AC=2$，故 $AD=4$；又两三角形全等，得 $DE=AB=3$、$\\angle ADE=\\angle BAC=90^{\\circ}$。"
+      },
+      {
+        "step": 3,
+        "name": "勾股定理算出 AE = 5",
+        "tStart": 14.5,
+        "tEnd": 22,
+        "explanation": "在 $\\text{Rt}\\triangle ADE$ 中，$AE=\\sqrt{AD^{2}+DE^{2}}=\\sqrt{4^{2}+3^{2}}=5$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 明确对称中心 $C$ 与对应关系"
+      },
+      {
+        "time": 7.5,
+        "step": 2,
+        "label": "2.1 转化 $AD=4$，$DE=3$，$\\angle ADE=90^{\\circ}$"
+      },
+      {
+        "time": 15.5,
+        "step": 3,
+        "label": "3.1 勾股定理求得 $AE=5$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p142_row_0",
+        "stepBadge": "已知条件",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p142_r0_1",
+            "math": "关于 $C$ 中心对称，$AC=2$，$AB=3$，$\\angle BAC=90^{\\circ}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p142_row_1",
+        "stepBadge": "第 1 步 · 性质转化",
+        "appearAt": 6.8,
+        "tokens": [
+          {
+            "id": "p142_r1_1",
+            "math": "$CD=AC=2\\implies AD=4$；$DE=AB=3$；$\\angle ADE=90^{\\circ}$",
+            "appearAt": 7.2,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p142_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 14.8,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p142_r2_conc",
+            "math": "$\\therefore AE=\\sqrt{AD^{2}+DE^{2}}=\\sqrt{4^{2}+3^{2}}=5$",
+            "appearAt": 15.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p142_sp_1",
+        "title": "中心对称三大核心结论",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p142_sp1_t1",
+            "math": "① 对应点连线过中心且平分；② 两图全等；③ 对应边平行或共线",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "遇到公共顶点对称，务必注意对应边共线形成二倍长（$AD=2AC$）！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p142_r2_conc",
+        "tStart": 15.2,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 6.5,
+        "text": "先看对称中心点 $C$：点 $A$ 与 $D$ 对应，点 $B$ 与 $E$ 对应。",
+        "focusToken": "p142_r0_1"
+      },
+      {
+        "tStart": 6.5,
+        "tEnd": 14.5,
+        "text": "由中心对称得 $A,C,D$ 共线且 $AD=2AC=4$，对应边 $DE=AB=3$，对应角 $\\angle ADE=90^{\\circ}$。",
+        "focusToken": "p142_r1_1"
+      },
+      {
+        "tStart": 14.5,
+        "tEnd": 22,
+        "text": "在直角三角形 $ADE$ 中用勾股定理，直接算出 $AE=5$！",
+        "focusToken": "p142_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，$\\triangle ABC$ 与 $\\triangle A'B'C'$ 关于点 $O$ 成中心对称，下列结论不一定成立的是（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 260 135\" class=\"w-full max-w-[260px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"260\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polygon points=\"36,30 98,26 52,82\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"224,105 162,109 208,53\" fill=\"#ccfbf1\" fill-opacity=\"0.6\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <line x1=\"36\" y1=\"30\" x2=\"224\" y2=\"105\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\"/>\n          <circle cx=\"130\" cy=\"67.5\" r=\"4\" fill=\"#d97706\"/>\n          <text x=\"128\" y=\"57\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#d97706\">O</text>\n          <text x=\"26\" y=\"30\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"228\" y=\"112\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">A'</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $OA = OA'$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $AB \\parallel A'B'$ 且 $AB = A'B'$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $AA' \\perp BB'$",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "中心对称只保证 $AA'$ 与 $BB'$ 在点 $O$ 处互相平分",
+            "并不要求两条对应点连线互相垂直"
+          ],
+          "summary": "区分中心对称（互相平分）与轴对称（垂直平分）！"
+        },
+        "wrongTitle": "提示：中心对称保证互相平分，不要求垂直",
+        "wrongFeedback": "对应点连线过中心且被中心平分，但 $AA'$ 与 $BB'$ 一般不垂直，故选 C。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，$\\triangle ABC$ 与 $\\triangle DEC$ 关于点 $C$ 成中心对称，$AC=3$，$AB=8$，$\\angle BAC=90^{\\circ}$，则 $AD=p$，$AE=q$，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 260 135\" class=\"w-full max-w-[260px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"260\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polygon points=\"56,68 130,68 56,22\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"204,68 130,68 204,114\" fill=\"#ccfbf1\" fill-opacity=\"0.6\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <line x1=\"56\" y1=\"68\" x2=\"204\" y2=\"114\" stroke=\"#e11d48\" stroke-width=\"2.2\"/>\n          <circle cx=\"130\" cy=\"68\" r=\"3.5\" fill=\"#d97706\"/>\n          <text x=\"44\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"126\" y=\"59\" font-size=\"11\" font-weight=\"700\" fill=\"#d97706\">C</text>\n          <text x=\"208\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">D</text>\n          <text x=\"208\" y=\"120\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">E</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 6",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 10",
+        "input2Suffix": "",
+        "expectedX": "6",
+        "expectedMin": "10",
+        "allowOrderSwap": false,
+        "correctFeedback": "$AD=2AC=6$，$DE=AB=8$，勾股定理得 $AE=\\sqrt{6^{2}+8^{2}}=10$。",
+        "correctDetail": "由中心对称得 $AD=6$、$DE=8$ 且 $\\angle ADE=90^{\\circ}$，故 $AE=10$。",
+        "wrongFeedback": "$AD=2\\times 3=6$，$DE=8$，在 $\\text{Rt}\\triangle ADE$ 中 $AE=\\sqrt{6^{2}+8^{2}}=10$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P143": {
+    "procedureId": "P143",
+    "title": "识别中心对称图形、确定对称中心与网格作中心对称图形",
+    "exampleTitle": "如图，四边形 $ABCD$ 与四边形 $A'B'C'D'$ 成中心对称，如何用直尺准确找出它们的对称中心 $O$？",
+    "exampleFormula": "连结 $AA'$ 与 $DD'$，交点 $O$ 即为对称中心",
+    "totalDuration": 20,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示“双连线求交点”定位对称中心法）",
+    "practiceSectionTitle": "中心对称图形与对称中心跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固中心对称图形辨析与对称中心坐标计算",
+    "geometryDiagram": {
+      "title": "双连线交点法确定对称中心 $O$ 示意图",
+      "caption": "连结对应顶点 $AA'$ 与 $DD'$（或任意两对对应点），唯一交点 $O$ 即对称中心",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <g data-geo-step=\"1\">\n          <polygon points=\"56,42 126,32 138,88 70,96\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <polygon points=\"304,178 234,188 222,132 290,124\" fill=\"#ccfbf1\" fill-opacity=\"0.6\" stroke=\"#0f766e\" stroke-width=\"2.5\"/>\n          <text x=\"44\" y=\"42\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"58\" y=\"108\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">D</text>\n          <text x=\"310\" y=\"186\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">A'</text>\n          <text x=\"296\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">D'</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <line x1=\"56\" y1=\"42\" x2=\"304\" y2=\"178\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n          <line x1=\"70\" y1=\"96\" x2=\"290\" y2=\"124\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n        </g>\n        <g data-geo-step=\"3\">\n          <circle cx=\"180\" cy=\"110\" r=\"5.5\" fill=\"#e11d48\"/>\n          <text x=\"180\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#e11d48\">对称中心 O</text>\n        </g>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "标出两对对应顶点 A↔A'、D↔D'",
+        "tStart": 0,
+        "tEnd": 6.5,
+        "explanation": "观察两个成中心对称的四边形，找准两对对应顶点 $A$ 与 $A'$、$D$ 与 $D'$。"
+      },
+      {
+        "step": 2,
+        "name": "用直尺分别连结 AA' 与 DD'",
+        "tStart": 6.5,
+        "tEnd": 13.5,
+        "explanation": "因为每对对应点的连线都必定经过对称中心，分别连结线段 $AA'$ 和 $DD'$。"
+      },
+      {
+        "step": 3,
+        "name": "两条连线的交点 O 即对称中心",
+        "tStart": 13.5,
+        "tEnd": 20,
+        "explanation": "线段 $AA'$ 与 $DD'$ 的唯一交点 $O$ 就是对称中心，且 $O$ 同时平分 $AA'$ 与 $DD'$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 锁定两对对应点 $A\\leftrightarrow A'$、$D\\leftrightarrow D'$"
+      },
+      {
+        "time": 7.5,
+        "step": 2,
+        "label": "2.1 连结 $AA'$ 与 $DD'$"
+      },
+      {
+        "time": 14.5,
+        "step": 3,
+        "label": "3.1 交点 $O$ 即所求对称中心"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p143_row_0",
+        "stepBadge": "作图目标",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p143_r0_1",
+            "math": "找出四边形 $ABCD$ 与 $A'B'C'D'$ 的对称中心 $O$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p143_row_1",
+        "stepBadge": "第 1 步 · 双连线",
+        "appearAt": 6.8,
+        "tokens": [
+          {
+            "id": "p143_r1_1",
+            "math": "连结对应点 $AA'$ 与 $DD'$",
+            "appearAt": 7.2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p143_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 14,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p143_r2_conc",
+            "math": "$AA'$ 与 $DD'$ 的交点 $O$ 即为对称中心",
+            "appearAt": 14.4,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p143_sp_1",
+        "title": "常见中心对称图形速记",
+        "showStart": 0.8,
+        "showEnd": 19.5,
+        "tokens": [
+          {
+            "id": "p143_sp1_t1",
+            "math": "✓ 线段、平行四边形、矩形、菱形、正方形、圆",
+            "appearAt": 1.4,
+            "dur": 0.45
+          },
+          {
+            "id": "p143_sp1_t2",
+            "math": "✗ 等边三角形、等腰梯形、正五边形（奇数边）",
+            "appearAt": 6,
+            "dur": 0.45
+          }
+        ],
+        "note": "坐标系中找对称中心可直接套中点公式 $\\left(\\frac{x_{1}+x_{2}}{2},\\frac{y_{1}+y_{2}}{2}\\right)$！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p143_r2_conc",
+        "tStart": 14.4,
+        "tEnd": 19.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 6.5,
+        "text": "先在成中心对称的两个图形中找准两对对应顶点，比如 $A$ 与 $A'$、$D$ 与 $D'$。",
+        "focusToken": "p143_r0_1"
+      },
+      {
+        "tStart": 6.5,
+        "tEnd": 13.5,
+        "text": "用直尺分别连结 $AA'$ 和 $DD'$。",
+        "focusToken": "p143_r1_1"
+      },
+      {
+        "tStart": 13.5,
+        "tEnd": 20,
+        "text": "这两条连线的唯一交点 $O$，就是两个图形的对称中心！",
+        "focusToken": "p143_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "在下列四个常见几何图形中，不是中心对称图形的是（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 280 90\" class=\"w-full max-w-[280px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"280\" height=\"90\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polygon points=\"34,70 54,22 74,70\" fill=\"#fee2e2\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n          <polygon points=\"104,68 118,24 162,24 148,68\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <rect x=\"184\" y=\"24\" width=\"38\" height=\"44\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <circle cx=\"252\" cy=\"46\" r=\"20\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 平行四边形",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. 等边三角形",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. 菱形",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "等边三角形旋转 $180^{\\circ}$ 后尖角朝下，不能与自身重合",
+            "平行四边形、菱形、矩形、圆均为中心对称图形"
+          ],
+          "summary": "奇数边正多边形（如正三角形、正五边形）都不是中心对称图形。"
+        },
+        "wrongTitle": "提示：把图形倒转 180° 看是否重合",
+        "wrongFeedback": "等边三角形倒转 $180^{\\circ}$ 后顶点朝下，不是中心对称图形，故选 B。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，若点 $A(1,2)$ 与点 $A'(5,-4)$ 关于点 $E(p,q)$ 成中心对称，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 240 120\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"120\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"48\" y1=\"28\" x2=\"192\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <circle cx=\"48\" cy=\"28\" r=\"4\" fill=\"#2563eb\"/>\n          <circle cx=\"120\" cy=\"62\" r=\"4.5\" fill=\"#e11d48\"/>\n          <circle cx=\"192\" cy=\"96\" r=\"4\" fill=\"#0f766e\"/>\n          <text x=\"36\" y=\"20\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A(1,2)</text>\n          <text x=\"128\" y=\"56\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">E(p,q)</text>\n          <text x=\"164\" y=\"112\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">A'(5,-4)</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 3",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 -1",
+        "input2Suffix": "",
+        "expectedX": "3",
+        "expectedMin": "-1",
+        "allowOrderSwap": false,
+        "correctFeedback": "对称中心 $E$ 即 $AA'$ 中点：$p=\\frac{1+5}{2}=3$，$q=\\frac{2+(-4)}{2}=-1$。",
+        "correctDetail": "套用中点坐标公式得 $E(3,-1)$。",
+        "wrongFeedback": "对称中心是对应点连线中点：$p=(1+5)\\div 2=3$，$q=(2-4)\\div 2=-1$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P144": {
+    "procedureId": "P144",
+    "title": "求关于原点对称的点的坐标、判定对称关系与含参求值",
+    "exampleTitle": "在平面直角坐标系中，求点 $A(1,-2)$ 关于原点对称的点 $B$ 的坐标；并若 $P(m,-5)$ 与 $Q(4,n)$ 关于原点对称，求 $m+n$。",
+    "exampleFormula": "$P(x,y) \\leftrightarrow P'(-x,-y)$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步对照关于原点对称与关于坐标轴对称的符号法则）",
+    "practiceSectionTitle": "关于原点对称坐标与求参跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固“横纵全变相反数”与联立方程求参",
+    "geometryDiagram": {
+      "title": "关于原点对称坐标变换示意图（$A(1,-2)\\leftrightarrow B(-1,2)$）",
+      "caption": "关于原点对称即绕原点旋转 $180^{\\circ}$，横、纵坐标同时变为原来的相反数",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <line x1=\"50\" y1=\"110\" x2=\"310\" y2=\"110\" stroke=\"#64748b\" stroke-width=\"1.8\"/>\n        <line x1=\"180\" y1=\"20\" x2=\"180\" y2=\"200\" stroke=\"#64748b\" stroke-width=\"1.8\"/>\n        <polygon points=\"310,110 302,106 302,114\" fill=\"#64748b\"/>\n        <polygon points=\"180,20 176,28 184,28\" fill=\"#64748b\"/>\n        <text x=\"315\" y=\"114\" font-size=\"12\" fill=\"#475569\">x</text>\n        <text x=\"186\" y=\"28\" font-size=\"12\" fill=\"#475569\">y</text>\n        <g data-geo-step=\"1\">\n          <circle cx=\"220\" cy=\"170\" r=\"4.5\" fill=\"#2563eb\"/>\n          <text x=\"228\" y=\"176\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">A(1,-2)</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <line x1=\"220\" y1=\"170\" x2=\"140\" y2=\"50\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n          <circle cx=\"180\" cy=\"110\" r=\"4.5\" fill=\"#d97706\"/>\n          <text x=\"188\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">O(0,0)</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <circle cx=\"140\" cy=\"50\" r=\"4.5\" fill=\"#0f766e\"/>\n          <text x=\"72\" y=\"48\" font-size=\"12\" font-weight=\"700\" fill=\"#0f766e\">B(-1,2)</text>\n        </g>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "套用关于原点对称法则 (x,y)→(-x,-y)",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "关于原点对称的点，横坐标和纵坐标都互为相反数：点 $A(1,-2)$ 横纵全变号得 $B(-1,2)$。"
+      },
+      {
+        "step": 2,
+        "name": "含参题列“横纵之和均为 0”方程",
+        "tStart": 7,
+        "tEnd": 15,
+        "explanation": "由 $P(m,-5)$ 与 $Q(4,n)$ 关于原点对称，得 $m+4=0$ 且 $-5+n=0$，解得 $m=-4$、$n=5$。"
+      },
+      {
+        "step": 3,
+        "name": "代入目标式求值并回代检验",
+        "tStart": 15,
+        "tEnd": 22,
+        "explanation": "算出 $m+n=-4+5=1$，回代确认 $(-4,-5)$ 与 $(4,5)$ 关于原点对称，无误！"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 横纵全变相反数：$A(1,-2)\\to B(-1,2)$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 列方程 $m+4=0$、$-5+n=0$"
+      },
+      {
+        "time": 16,
+        "step": 3,
+        "label": "3.1 算得 $m+n=1$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p144_row_0",
+        "stepBadge": "核心法则",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p144_r0_1",
+            "math": "关于原点对称：$P(x,y) \\to P'(-x,-y)$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p144_row_1",
+        "stepBadge": "第 1 步 · 直接变号",
+        "appearAt": 2.2,
+        "tokens": [
+          {
+            "id": "p144_r1_1",
+            "math": "$A(1,-2) \\to B(-1,2)$",
+            "appearAt": 2.6,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p144_row_2",
+        "stepBadge": "第 2 步 · 列方程求参",
+        "appearAt": 8,
+        "tokens": [
+          {
+            "id": "p144_r2_1",
+            "math": "$m+4=0,\\ -5+n=0 \\implies m=-4,\\ n=5$",
+            "appearAt": 8.5,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p144_row_3",
+        "stepBadge": "最终结论",
+        "appearAt": 15.5,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p144_r3_conc",
+            "math": "$\\therefore B(-1,2)$；$m+n=-4+5=1$",
+            "appearAt": 16,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p144_sp_1",
+        "title": "三种对称坐标对照表",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p144_sp1_t1",
+            "math": "关于 $x$ 轴：$(x,-y)$；关于 $y$ 轴：$(-x,y)$",
+            "appearAt": 1.4,
+            "dur": 0.45
+          },
+          {
+            "id": "p144_sp1_t2",
+            "math": "关于原点：$(-x,-y)$（横纵全变号）",
+            "appearAt": 4.5,
+            "dur": 0.45
+          }
+        ],
+        "note": "口诀：关于谁对称谁不变，关于原点全改变！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p144_r3_conc",
+        "tStart": 16,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "关于原点对称，横纵坐标全部取相反数：点 $A(1,-2)$ 直接得到对称点 $B(-1,2)$。",
+        "focusToken": "p144_r1_1"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 15,
+        "text": "遇到含参题，按横纵坐标之和都为 $0$ 列方程，求出 $m=-4$、$n=5$。",
+        "focusToken": "p144_r2_1"
+      },
+      {
+        "tStart": 15,
+        "tEnd": 22,
+        "text": "代入算得 $m+n=1$，对照“关于谁谁不变、关于原点全改变”口诀就能百发百中！",
+        "focusToken": "p144_r3_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，已知点 $A(-2,5)$，则与点 $A$ 关于原点对称的点的坐标是（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"130\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"25\" y1=\"65\" x2=\"215\" y2=\"65\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <line x1=\"120\" y1=\"12\" x2=\"120\" y2=\"118\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <line x1=\"94\" y1=\"24\" x2=\"146\" y2=\"106\" stroke=\"#e11d48\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/>\n          <circle cx=\"94\" cy=\"24\" r=\"3.5\" fill=\"#2563eb\"/>\n          <circle cx=\"146\" cy=\"106\" r=\"3.5\" fill=\"#0f766e\"/>\n          <text x=\"36\" y=\"28\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A(-2,5)</text>\n          <text x=\"152\" y=\"110\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">A'(?)</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $(2,5)$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $(-2,-5)$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $(2,-5)$",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "关于原点对称横纵全变相反数：$-2\\to 2$，$5\\to -5$",
+            "故对称点坐标为 $(2,-5)$"
+          ],
+          "summary": "A 是关于 $y$ 轴对称，B 是关于 $x$ 轴对称，C 才是关于原点对称。"
+        },
+        "wrongTitle": "提示：关于原点对称需要横、纵坐标同时变号",
+        "wrongFeedback": "$(-2,5)$ 横纵坐标同时取相反数得 $(2,-5)$，故选 C。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，点 $A(a-b,-5)$ 与点 $B(-3,a+b)$ 关于原点对称，则 $a=p$，$b=q$，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 240 120\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"120\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"25\" y1=\"60\" x2=\"215\" y2=\"60\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <line x1=\"120\" y1=\"10\" x2=\"120\" y2=\"110\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <circle cx=\"152\" cy=\"94\" r=\"3.5\" fill=\"#2563eb\"/>\n          <circle cx=\"88\" cy=\"26\" r=\"3.5\" fill=\"#0f766e\"/>\n          <line x1=\"152\" y1=\"94\" x2=\"88\" y2=\"26\" stroke=\"#d97706\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/>\n          <text x=\"158\" y=\"98\" font-size=\"10.5\" font-weight=\"700\" fill=\"#2563eb\">A(a-b,-5)</text>\n          <text x=\"18\" y=\"28\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f766e\">B(-3,a+b)</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 4",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 1",
+        "input2Suffix": "",
+        "expectedX": "4",
+        "expectedMin": "1",
+        "allowOrderSwap": false,
+        "correctFeedback": "联立 $a-b=3$ 与 $a+b=5$，解得 $a=4$，$b=1$。",
+        "correctDetail": "两式相加得 $2a=8\\implies a=4$，代入得 $b=1$。",
+        "wrongFeedback": "关于原点对称则 $a-b=-(-3)=3$ 且 $a+b=-(-5)=5$，解得 $a=4,b=1$。",
         "specificWrongHints": []
       }
     }

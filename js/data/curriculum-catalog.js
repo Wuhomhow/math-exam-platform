@@ -361,7 +361,8 @@
         "code": "17.2",
         "title": "17.2 用公式法分解因式",
         "procedureIds": [
-          "P25"
+          "P25",
+          "P137"
         ],
         "fallback": false
       },
@@ -960,6 +961,50 @@
         "id": "g9_c27_fallback",
         "code": "27.综合",
         "title": "第二十七章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g9_c28",
+    "grade": "初三",
+    "procGrade": "九年级",
+    "semester": "上册",
+    "chapterGroup": "第二十八章 旋转",
+    "aliases": [
+      "第二十八章 旋转",
+      "第28章 旋转"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g9_c28_s1",
+        "code": "28.1",
+        "title": "28.1 图形的旋转",
+        "procedureIds": [
+          "P138",
+          "P139",
+          "P140",
+          "P141"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g9_c28_s2",
+        "code": "28.2",
+        "title": "28.2 中心对称",
+        "procedureIds": [
+          "P142",
+          "P143",
+          "P144"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g9_c28_fallback",
+        "code": "28.综合",
+        "title": "第二十八章 综合与待细化",
         "procedureIds": [],
         "fallback": true
       }

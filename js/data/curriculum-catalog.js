@@ -755,6 +755,34 @@
     ]
   },
   {
+    "id": "g7_c7",
+    "grade": "初一",
+    "procGrade": "七年级",
+    "semester": "下册",
+    "chapterGroup": "第七章 相交线与平行线",
+    "aliases": [
+      "第七章 相交线与平行线",
+      "第7章 相交线与平行线"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g7_c7_s1",
+        "code": "7.1",
+        "title": "7.1 相交线",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c7_fallback",
+        "code": "7.综合",
+        "title": "第七章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
     "id": "g9_c25",
     "grade": "初三",
     "procGrade": "九年级",

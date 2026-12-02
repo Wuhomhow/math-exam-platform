@@ -8026,6 +8026,1194 @@
   "ch6_3_1_t_q15": {
     "sectionId": "g7_c6_s3",
     "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q1": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q2": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q3": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q4": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q5": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q6": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q7": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q8": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q9": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q10": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q11": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q12": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q13": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q14": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_b_q15": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q1": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q2": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q3": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q4": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q5": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q6": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q7": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q8": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q9": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q10": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q11": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q12": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q13": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q14": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_g_q15": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q1": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q2": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q3": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q4": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q5": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q6": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q7": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q8": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q9": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q10": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q11": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q12": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q13": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q14": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_2_t_q15": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q1": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q2": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q3": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q4": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q5": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q6": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q7": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q8": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q9": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q10": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q11": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q12": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q13": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q14": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_b_q15": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q1": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q2": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q3": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q4": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q5": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q6": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q7": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q8": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q9": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q10": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q11": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q12": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q13": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q14": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_g_q15": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q1": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q2": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q3": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q4": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q5": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q6": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q7": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q8": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q9": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q10": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q11": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q12": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q13": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q14": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch6_3_3_t_q15": {
+    "sectionId": "g7_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_b_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_g_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_1_t_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_b_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_g_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_2_t_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_b_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_g_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q1": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q2": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q3": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q4": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q5": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q6": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q7": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q8": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q9": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q10": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q11": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q12": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q13": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q14": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q15": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q16": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q17": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q18": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q19": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q20": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q21": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q22": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "ch7_1_3_t_q23": {
+    "sectionId": "g7_c7_s1",
+    "pedagogyTag": "comprehensive"
   }
 };
   window.QUESTION_CATALOG_MAP = QUESTION_CATALOG_MAP;

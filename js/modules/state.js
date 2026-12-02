@@ -42,6 +42,9 @@
       if (legacyGrade7) {
         return { grade: '初一', semester: '上册', label: value };
       }
+      if (/^(7|8|9|10|11|12)\./.test(value) || /^第(?:七|八|九|十|十一|十二)章/.test(value)) {
+        return { grade: '初一', semester: '下册', label: value };
+      }
 
       // Keep any future imported topic visible instead of silently dropping it.
       return { grade: '其他年级', semester: '未分类', label: value || '未命名专题' };
@@ -175,6 +178,7 @@
         if (ch.startsWith('4.') || ch.includes('第四章')) return '第四章 整式的加减';
         if (ch.startsWith('5.') || ch.includes('第五章')) return '第五章 一元一次方程';
         if (ch.startsWith('6.') || ch.includes('第六章')) return '第六章 几何图形初步';
+        if (ch.startsWith('7.') || ch.includes('第七章')) return '第七章 相交线与平行线';
       } else if (grade === '初二') {
         if (ch.startsWith('13.') || ch.includes('第十三')) return '第十三章 三角形';
         if (ch.startsWith('14.') || ch.includes('第十四')) return '第十四章 全等三角形';

@@ -16,23 +16,23 @@
 
 | 数据源 | 存储文件 | 公式总数 | 命令种类 | KaTeX 异常 | 备用渲染不足 | Word 转换异常 | 缺失定界符(明确) | 括号/环境错误 | HTML 混排异常 | 字段规范异常 | 疑似未加 `$` (纯文本提示) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1. 数学题库主数据 | `js/data/questions.js` | 128981 | 72 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2. 程序性知识正文 | `js/data/procedural-knowledge.js & question-procedures.js` | 8609 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 3. 程序性知识动态演示数据 | `js/data/procedural-dynamic-demos.js` | 10724 | 55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1. 数学题库主数据 | `js/data/questions.js` | 134369 | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2. 程序性知识正文 | `js/data/procedural-knowledge.js & question-procedures.js` | 8966 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3. 程序性知识动态演示数据 | `js/data/procedural-dynamic-demos.js` | 11300 | 55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4. 数学知识图谱数据 | `js/data/knowledge-nodes.js & knowledge-relations.js & question-knowledge.js` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 5. Word 组卷及导出内容 | `js/modules/docx-export.js (window.QUESTION_BANK 导出字段)` | 128163 | 72 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5. Word 组卷及导出内容 | `js/modules/docx-export.js (window.QUESTION_BANK 导出字段)` | 133551 | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## 三、题库结构与多表同步门禁
 
 | 门禁项 | 状态 | 详情 |
 |---|---|---|
-| 门禁 1: question-knowledge.js 100% 同步与侧边栏可达性 | **PASS** | `covered 6968/6968 questions` |
-| 门禁 2: 程序性知识与动态演示 100% 匹配及先修链双向对称 | **PASS** | `verified 148 procedures & 148 demos` |
-| 门禁 3: question-procedures.js 引用完整、单类精选≤3、防倒挂 | **PASS** | `verified 4237 procedure links` |
-| 门禁 4: curriculum-catalog 与 question-catalog-map 小节防倒挂 | **PASS** | `verified 2542 catalog mappings` |
-| 门禁 5: index.html 总题数角标与题库一致 | **PASS** | `index.html=6968, QUESTION_BANK=6968` |
-| 门禁 6: 配图磁盘原图与 Base64 离线分片 100% 完整 | **PASS** | `verified 5026 referenced images & 5211 Base64 keys` |
-| 门禁 7: 全库完全重复题检测（题干+选项+配图 MD5 联合指纹） | **PASS** | `0 exact duplicates across 6968 questions` |
+| 门禁 1: question-knowledge.js 100% 同步与侧边栏可达性 | **PASS** | `covered 7265/7265 questions` |
+| 门禁 2: 程序性知识与动态演示 100% 匹配及先修链双向对称 | **PASS** | `verified 158 procedures & 158 demos` |
+| 门禁 3: question-procedures.js 引用完整、单类精选≤3、防倒挂 | **PASS** | `verified 4773 procedure links` |
+| 门禁 4: curriculum-catalog 与 question-catalog-map 小节防倒挂 | **PASS** | `verified 2303 catalog mappings` |
+| 门禁 5: index.html 总题数角标与题库一致 | **PASS** | `index.html=7265, QUESTION_BANK=7265` |
+| 门禁 6: 配图磁盘原图与 Base64 离线分片 100% 完整 | **PASS** | `verified 5375 referenced images & 5560 Base64 keys` |
+| 门禁 7: 全库完全重复题检测（题干+选项+配图 MD5 联合指纹） | **PASS** | `0 exact duplicates across 7265 questions` |
 
 ## 四、错误与疑似项明细定位
 

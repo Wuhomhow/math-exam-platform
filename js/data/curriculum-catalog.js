@@ -135,7 +135,8 @@
         "code": "15.3.3–15.3.5",
         "title": "15.3.3–15.3.5 等边三角形与 30° 直角三角形",
         "procedureIds": [
-          "P38"
+          "P38",
+          "P150"
         ],
         "fallback": false
       },
@@ -322,7 +323,8 @@
         "code": "16.3.2",
         "title": "16.3.2 完全平方公式",
         "procedureIds": [
-          "P23"
+          "P23",
+          "P149"
         ],
         "fallback": false
       },
@@ -715,21 +717,29 @@
         "id": "g7_c6_s1",
         "code": "6.1",
         "title": "6.1 几何图形",
-        "procedureIds": [],
+        "procedureIds": [
+          "P151",
+          "P152"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c6_s2",
         "code": "6.2",
         "title": "6.2 直线、射线、线段",
-        "procedureIds": [],
+        "procedureIds": [
+          "P153",
+          "P154"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c6_s3",
         "code": "6.3",
         "title": "6.3 角",
-        "procedureIds": [],
+        "procedureIds": [
+          "P155"
+        ],
         "fallback": false
       },
       {

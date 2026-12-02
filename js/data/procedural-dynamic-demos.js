@@ -13877,7 +13877,7 @@
   },
   "P38": {
     "procedureId": "P38",
-    "title": "运用等边三角形性质判定及含 $30^{\\circ}$ 角直角三角形性质求解",
+    "title": "运用等边三角形的性质与判定求角、求边与证明",
     "exampleTitle": "如图，等边 $\\triangle ABC$ 中，点 $D$ 是 $AC$ 的中点，$DE \\perp BC$ 于点 $E$，若 $CE = 3$，求 $AB$ 的长",
     "exampleFormula": "等边 $\\triangle \\implies \\angle C = 60^{\\circ}$；$\\text{Rt}\\triangle CDE$ 中 $\\angle CDE = 30^{\\circ} \\implies CD = 2CE$",
     "totalDuration": 30,
@@ -40102,6 +40102,1424 @@
         "correctFeedback": "原式 $=3a^{2}b\\cdot\\frac{b^{2}}{4a^{2}}=\\frac{3}{4}b^{3}$（$p=3$，$q=4$）。",
         "correctDetail": "偶次幂得正，$(2a)^{2}=4a^{2}$，与 $3a^{2}b$ 相乘约去 $a^{2}$ 得 $\\frac{3}{4}b^{3}$。",
         "wrongFeedback": "先算 $\\left(-\\frac{b}{2a}\\right)^{2}=\\frac{b^{2}}{4a^{2}}$，再乘 $3a^{2}b$ 约去 $a^{2}$ 得 $\\frac{3}{4}b^{3}$，故 $p=3,q=4$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P149": {
+    "procedureId": "P149",
+    "title": "运用添括号法则分组并整体套用乘法公式展开",
+    "exampleTitle": "计算：$(x - y + z)(x + y - z)$",
+    "exampleFormula": "$(x - y + z)(x + y - z)$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示“同号归组、异号归组”添括号转化为平方差公式的三步法）",
+    "practiceSectionTitle": "添括号法则与整体套用公式跟做练习",
+    "practiceSectionSub": "完成以下两道核心练习，巩固添负号括号变号法则与三项式分组展开",
+    "steps": [
+      {
+        "step": 1,
+        "name": "同号异号分组并添括号",
+        "tStart": 0,
+        "tEnd": 8.5,
+        "explanation": "两括号中 $x$ 符号相同，$-y+z$ 与 $+y-z$ 符号完全相反；对第一括号添负号括号变号，化为 $[x-(y-z)][x+(y-z)]$。"
+      },
+      {
+        "step": 2,
+        "name": "把 (y-z) 看作整体套用平方差公式",
+        "tStart": 8.5,
+        "tEnd": 16,
+        "explanation": "套用平方差公式 $(A-B)(A+B)=A^{2}-B^{2}$，得 $x^{2}-(y-z)^{2}$。"
+      },
+      {
+        "step": 3,
+        "name": "展开完全平方并去括号变号",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "先保留外层括号展开 $(y-z)^{2}=y^{2}-2yz+z^{2}$，再去括号逐项变号得 $x^{2}-y^{2}+2yz-z^{2}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 识别同号项 $x$ 与异号项 $\\mp(y-z)$"
+      },
+      {
+        "time": 4.2,
+        "step": 1,
+        "label": "1.2 添括号改写为 $[x-(y-z)][x+(y-z)]$"
+      },
+      {
+        "time": 9.5,
+        "step": 2,
+        "label": "2.1 整体套用平方差得 $x^{2}-(y-z)^{2}$"
+      },
+      {
+        "time": 17,
+        "step": 3,
+        "label": "3.1 展开并去括号得 $x^{2}-y^{2}+2yz-z^{2}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p149_row_0",
+        "stepBadge": "原式",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p149_r0_1",
+            "math": "$(x - y + z)(x + y - z)$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p149_row_1",
+        "stepBadge": "第 1 步 · 添括号分组",
+        "appearAt": 2.4,
+        "tokens": [
+          {
+            "id": "p149_r1_1",
+            "math": "$= [x - (y - z)][x + (y - z)]$",
+            "appearAt": 3,
+            "dur": 0.55
+          }
+        ]
+      },
+      {
+        "rowId": "p149_row_2",
+        "stepBadge": "第 2 步 · 套平方差",
+        "appearAt": 9.2,
+        "tokens": [
+          {
+            "id": "p149_r2_1",
+            "math": "$= x^{2} - (y - z)^{2}$",
+            "appearAt": 9.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p149_row_3",
+        "stepBadge": "第 3 步 · 展开去括号",
+        "appearAt": 16.5,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p149_r3_conc",
+            "math": "$= x^{2} - (y^{2} - 2yz + z^{2}) = x^{2} - y^{2} + 2yz - z^{2}$",
+            "appearAt": 17,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p149_sp_1",
+        "title": "添括号与分组黄金口诀",
+        "showStart": 0.8,
+        "showEnd": 23.5,
+        "tokens": [
+          {
+            "id": "p149_sp1_t1",
+            "math": "添“$+$”不变号，添“$-$”全变号；同号放一组，异号放一组",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "如 $-y+z=-(y-z)$，去括号展开 $-(y-z)^{2}$ 时切记保留括号防漏变号！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p149_r1_1",
+        "tStart": 3,
+        "tEnd": 9,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p149_r3_conc",
+        "tStart": 17,
+        "tEnd": 23.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8.5,
+        "text": "先看两括号中各项符号：$x$ 同号，$-y+z$ 与 $+y-z$ 互为相反数，添括号写成 $[x-(y-z)][x+(y-z)]$。",
+        "focusToken": "p149_r1_1"
+      },
+      {
+        "tStart": 8.5,
+        "tEnd": 16,
+        "text": "把 $(y-z)$ 看作整体套用平方差公式，立刻化简为 $x^{2}-(y-z)^{2}$。",
+        "focusToken": "p149_r2_1"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "展开 $(y-z)^{2}$ 后连同外层负号逐项变号，最终得到 $x^{2}-y^{2}+2yz-z^{2}$！",
+        "focusToken": "p149_r3_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "对多项式 $a - b + c$ 进行添括号变形，下列结果正确的是（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $a - (b - c)$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $a - (b + c)$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $a + (b - c)$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "括号前添负号，原式中的 $-b$ 变 $+b$，$+c$ 变 $-c$",
+            "故 $a - b + c = a - (b - c)$"
+          ],
+          "summary": "添完括号后心算去括号验算一遍，即可 100% 避免符号错误。"
+        },
+        "wrongTitle": "提示：括号前添负号，括进来的每一项都要变号",
+        "wrongFeedback": "$-b+c=-(b-c)$，故 $a-b+c=a-(b-c)$，选 A。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "若 $(x + y + 3)(x + y - 3) = x^{2} + 2xy + py^{2} + q$，则 $p=$ ______，$q=$ ______．",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 1",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 -9",
+        "input2Suffix": "",
+        "expectedX": "1",
+        "expectedMin": "-9",
+        "allowOrderSwap": false,
+        "correctFeedback": "原式 $=(x+y)^{2}-3^{2}=x^{2}+2xy+y^{2}-9$，故 $p=1$，$q=-9$。",
+        "correctDetail": "把 $(x+y)$ 视为整体套用平方差，再展开 $(x+y)^{2}$ 对比系数得 $p=1,q=-9$。",
+        "wrongFeedback": "先整体套平方差得 $(x+y)^{2}-9=x^{2}+2xy+y^{2}-9$，故 $p=1,q=-9$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P150": {
+    "procedureId": "P150",
+    "title": "运用含 30° 角的直角三角形性质求边长与构造辅助线",
+    "exampleTitle": "在 $\\triangle ABC$ 中，$\\angle ACB=90^{\\circ}$，$\\angle A=30^{\\circ}$，斜边 $AB=10$，求直角边 $BC$ 的长。",
+    "exampleFormula": "$BC = \\frac{1}{2}AB = 5$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示含 30° 角直角三角形半斜边性质及构造等边三角形的几何原理）",
+    "practiceSectionTitle": "含 30° 角直角三角形跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道核心练习，巩固 $30^{\\circ}$ 对边与斜边 $1:2$ 关系及连环转化",
+    "geometryDiagram": {
+      "title": "含 $30^{\\circ}$ 角的直角三角形性质示意图（$\\angle C=90^{\\circ},\\ \\angle A=30^{\\circ}$）",
+      "caption": "在 $\\text{Rt}\\triangle ABC$ 中，$30^{\\circ}$ 角所对的直角边 $BC$ 等于斜边 $AB$ 的一半：$BC=\\frac{1}{2}AB=5$",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <g data-geo-step=\"1\">\n          <polygon points=\"56,176 286,176 286,44\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <polyline points=\"272,176 272,162 286,162\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <text x=\"42\" y=\"182\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"292\" y=\"46\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"292\" y=\"182\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">C</text>\n          <text x=\"98\" y=\"168\" font-size=\"13\" font-weight=\"700\" fill=\"#d97706\">30°</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <line x1=\"56\" y1=\"176\" x2=\"286\" y2=\"44\" stroke=\"#e11d48\" stroke-width=\"3.2\"/>\n          <text x=\"150\" y=\"98\" font-size=\"13\" font-weight=\"700\" fill=\"#e11d48\">斜边 AB = 10</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <line x1=\"286\" y1=\"44\" x2=\"286\" y2=\"176\" stroke=\"#0f766e\" stroke-width=\"3.5\"/>\n          <text x=\"295\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">BC = 5</text>\n        </g>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "锁定直角 ∠C=90° 与锐角 ∠A=30°",
+        "tStart": 0,
+        "tEnd": 6.5,
+        "explanation": "在 $\\triangle ABC$ 中，确认 $\\angle ACB=90^{\\circ}$ 且锐角 $\\angle A=30^{\\circ}$，满足半斜边性质使用条件。"
+      },
+      {
+        "step": 2,
+        "name": "找准 30° 对边 BC 与斜边 AB",
+        "tStart": 6.5,
+        "tEnd": 14,
+        "explanation": "$\\angle A=30^{\\circ}$ 所对的直角边是 $BC$，直角所对的斜边是 $AB=10$，故 $BC=\\frac{1}{2}AB$。"
+      },
+      {
+        "step": 3,
+        "name": "代入斜边长算出 BC = 5",
+        "tStart": 14,
+        "tEnd": 22,
+        "explanation": "代入 $AB=10$，直接算得 $BC=\\frac{1}{2}\\times 10=5$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 确认 $\\angle C=90^{\\circ}$、$\\angle A=30^{\\circ}$"
+      },
+      {
+        "time": 7.5,
+        "step": 2,
+        "label": "2.1 锁定 $30^{\\circ}$ 对边 $BC=\\frac{1}{2}AB$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 算得 $BC=5$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p150_row_0",
+        "stepBadge": "已知条件",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p150_r0_1",
+            "math": "在 $\\text{Rt}\\triangle ABC$ 中，$\\angle ACB=90^{\\circ}$，$\\angle A=30^{\\circ}$，$AB=10$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p150_row_1",
+        "stepBadge": "第 1 步 · 套性质",
+        "appearAt": 6.8,
+        "tokens": [
+          {
+            "id": "p150_r1_1",
+            "math": "由含 $30^{\\circ}$ 角的直角三角形性质得 $BC = \\frac{1}{2}AB$",
+            "appearAt": 7.2,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p150_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 14.8,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p150_r2_conc",
+            "math": "$\\therefore BC = \\frac{1}{2} \\times 10 = 5$",
+            "appearAt": 15.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p150_sp_1",
+        "title": "核心口诀与避坑提醒",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p150_sp1_t1",
+            "math": "在直角三角形中：$30^{\\circ}\\text{ 对边} = \\frac{1}{2}\\times\\text{斜边}$",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "遇到 $60^{\\circ}$ 锐角先互余得 $30^{\\circ}$；遇到顶角 $120^{\\circ}$ 等腰三角形先作高构造直角！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p150_r2_conc",
+        "tStart": 15.2,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 6.5,
+        "text": "先看条件：直角三角形中 $\\angle ACB=90^{\\circ}$，锐角 $\\angle A=30^{\\circ}$。",
+        "focusToken": "p150_r0_1"
+      },
+      {
+        "tStart": 6.5,
+        "tEnd": 14,
+        "text": "找准 $30^{\\circ}$ 角所对的直角边 $BC$ 和斜边 $AB$，有 $BC=\\frac{1}{2}AB$。",
+        "focusToken": "p150_r1_1"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 22,
+        "text": "代入斜边 $AB=10$，直接算出 $BC=5$！",
+        "focusToken": "p150_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，在 $\\text{Rt}\\triangle ABC$ 中，$\\angle C=90^{\\circ}$，$\\angle A=60^{\\circ}$，若 $AC+AB=9\\text{ cm}$，则 $AC$ 的长为（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"130\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polygon points=\"48,105 186,105 186,25\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polyline points=\"176,105 176,95 186,95\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n          <text x=\"36\" y=\"110\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"190\" y=\"28\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"190\" y=\"110\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">C</text>\n          <text x=\"160\" y=\"48\" font-size=\"11\" font-weight=\"700\" fill=\"#d97706\">60°</text>\n          <text x=\"82\" y=\"99\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f766e\">30°</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $3\\text{ cm}$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $4.5\\text{ cm}$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $6\\text{ cm}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "由 $\\angle A=60^{\\circ}$ 得 $\\angle B=30^{\\circ}$，故 $AB=2AC$",
+            "代入 $AC+2AC=9$ 解得 $AC=3\\text{ cm}$"
+          ],
+          "summary": "看到直角三角形中的 $60^{\\circ}$ 角，第一时间互余写出 $30^{\\circ}$ 角！"
+        },
+        "wrongTitle": "提示：先由 ∠A=60° 互余得 ∠B=30°",
+        "wrongFeedback": "$\\angle B=30^{\\circ}$ 所对边为 $AC$，故 $AB=2AC$，由 $AC+2AC=9$ 得 $AC=3\\text{ cm}$，选 A。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，等腰 $\\triangle ABC$ 中，$AB=AC=12$，顶角 $\\angle BAC=120^{\\circ}$，过 $A$ 作高 $AD\\perp BC$，则底角 $\\angle B=p^{\\circ}$，高 $AD=q$，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 260 120\" class=\"w-full max-w-[260px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"260\" height=\"120\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polygon points=\"30,96 230,96 130,36\" fill=\"#dbeafe\" fill-opacity=\"0.5\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <line x1=\"130\" y1=\"36\" x2=\"130\" y2=\"96\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n          <polyline points=\"130,86 140,86 140,96\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"1.5\"/>\n          <text x=\"126\" y=\"28\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A(120°)</text>\n          <text x=\"18\" y=\"102\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"234\" y=\"102\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">C</text>\n          <text x=\"126\" y=\"110\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">D</text>\n          <text x=\"68\" y=\"58\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">12</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 30",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 6",
+        "input2Suffix": "",
+        "expectedX": "30",
+        "expectedMin": "6",
+        "allowOrderSwap": false,
+        "correctFeedback": "底角 $\\angle B=(180^{\\circ}-120^{\\circ})\\div 2=30^{\\circ}$，在 $\\text{Rt}\\triangle ABD$ 中 $AD=\\frac{1}{2}AB=6$。",
+        "correctDetail": "顶角 $120^{\\circ}$ 等腰三角形作底边高，直接构造出含 $30^{\\circ}$ 角的直角三角形，故 $p=30,q=6$。",
+        "wrongFeedback": "底角 $p=(180-120)\\div 2=30$，高 $AD=\\frac{1}{2}\\times 12=6$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P151": {
+    "procedureId": "P151",
+    "title": "辨别立体图形与平面图形及识别几何体的视图与展开图",
+    "exampleTitle": "辨别常见几何图形（平面 vs 立体）并识别正方体展开图“1-4-1”标准结构",
+    "exampleFormula": "平面图形（共面）· 立体图形（柱/锥/球）· 展开图（排“田”“凹”）",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示平面/立体二分法与正方体展开图排错法则）",
+    "practiceSectionTitle": "立体与平面图形及展开图跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固几何体分类与正方体展开图判别",
+    "geometryDiagram": {
+      "title": "常见立体图形分类与正方体“1-4-1”展开图示意图",
+      "caption": "柱体有上下两平行底面，锥体有一底面一顶点；正方体标准展开图无“田”“凹”结构",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <g data-geo-step=\"1\">\n          <rect x=\"34\" y=\"64\" width=\"54\" height=\"54\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"34,64 52,48 106,48 88,64\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"88,64 106,48 106,102 88,118\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <text x=\"68\" y=\"138\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2563eb\">柱体（正方体）</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <ellipse cx=\"164\" cy=\"112\" rx=\"28\" ry=\"10\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <line x1=\"136\" y1=\"112\" x2=\"164\" y2=\"46\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <line x1=\"192\" y1=\"112\" x2=\"164\" y2=\"46\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <text x=\"164\" y=\"138\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f766e\">锥体（圆锥）</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <rect x=\"242\" y=\"42\" width=\"26\" height=\"26\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <rect x=\"216\" y=\"68\" width=\"26\" height=\"26\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <rect x=\"242\" y=\"68\" width=\"26\" height=\"26\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <rect x=\"268\" y=\"68\" width=\"26\" height=\"26\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <rect x=\"294\" y=\"68\" width=\"26\" height=\"26\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <rect x=\"268\" y=\"94\" width=\"26\" height=\"26\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <text x=\"268\" y=\"138\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#d97706\">正方体“1-4-1”展开图</text>\n        </g>\n        <text x=\"180\" y=\"186\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#475569\">判断口诀：平面看共面，立体分柱锥球，正方体展开排“田”“凹”</text>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "辨别平面图形与立体图形",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "三角形、长方形、圆、线段、点都在同一平面内是平面图形；正方体、四棱锥、圆柱是立体图形。"
+      },
+      {
+        "step": 2,
+        "name": "按柱体、锥体、球对立体图形分类",
+        "tStart": 7,
+        "tEnd": 14.5,
+        "explanation": "两底面平行全等的是柱体（棱柱、圆柱），一个底面配一个顶点的是锥体（棱锥、圆锥）。"
+      },
+      {
+        "step": 3,
+        "name": "展开图看特征面并排除“田”“凹”",
+        "tStart": 14.5,
+        "tEnd": 22,
+        "explanation": "正方体展开图最常见“1-4-1”型，凡出现“田”字、“凹”字或一行超 $4$ 格均不能折成正方体。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 区分平面图形与立体图形"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 区分柱体、锥体与球"
+      },
+      {
+        "time": 15.5,
+        "step": 3,
+        "label": "3.1 辨别“1-4-1”展开图并排“田”“凹”"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p151_row_0",
+        "stepBadge": "分类规则",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p151_r0_1",
+            "math": "平面图形：各部分共面；立体图形：柱体 / 锥体 / 球",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p151_row_1",
+        "stepBadge": "第 1 步 · 排立体",
+        "appearAt": 7.2,
+        "tokens": [
+          {
+            "id": "p151_r1_1",
+            "math": "正方体、四棱锥、圆柱 $\\to$ 立体图形",
+            "appearAt": 7.6,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p151_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 15,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p151_r2_conc",
+            "math": "平面图形有 ①三角形、②长方形、④圆、⑦线段、⑧点（共 $5$ 个）",
+            "appearAt": 15.4,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p151_sp_1",
+        "title": "正方体 11 种展开图速记",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p151_sp1_t1",
+            "math": "1-4-1（6种）、2-3-1（3种）、2-2-2（1种）、3-3（1种）",
+            "appearAt": 1.5,
+            "dur": 0.45
+          }
+        ],
+        "note": "凡含“田”“凹”“一线过四”一律直接淘汰！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p151_r2_conc",
+        "tStart": 15.4,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "先看是否共面：三角形、长方形、圆、线段和点都是平面图形。",
+        "focusToken": "p151_r0_1"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14.5,
+        "text": "立体图形分为柱体、锥体和球，正方体、圆柱是柱体，四棱锥、圆锥是锥体。",
+        "focusToken": "p151_r1_1"
+      },
+      {
+        "tStart": 14.5,
+        "tEnd": 22,
+        "text": "识别正方体展开图时，只要排除“田”字、“凹”字和一行超过 $4$ 格即可快速锁定正确答案！",
+        "focusToken": "p151_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，下面由一个扇形和一个圆组成的平面展开图对应的立体图形是（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/>\n          <path d=\"M 110 20 L 62 68 A 68 68 0 0 0 158 68 Z\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <circle cx=\"110\" cy=\"86\" r=\"16\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 圆柱",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. 圆锥",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. 三棱锥",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "圆锥的侧面展开图是扇形，底面是圆"
+          ],
+          "summary": "圆柱侧面是长方形配两圆，圆锥侧面是扇形配一圆。"
+        },
+        "wrongTitle": "提示：扇形侧面配一个圆形底面是圆锥",
+        "wrongFeedback": "扇形加一个圆围成圆锥，故选 B。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图由大小相同的小正方体搭成，从正面看到 $p$ 个小正方形，共有 $q$ 个小正方体，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/>\n          <rect x=\"64\" y=\"54\" width=\"28\" height=\"28\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <rect x=\"64\" y=\"26\" width=\"28\" height=\"28\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <rect x=\"92\" y=\"54\" width=\"28\" height=\"28\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <rect x=\"120\" y=\"54\" width=\"28\" height=\"28\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <text x=\"110\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">单排摆法：左列 2 层，中右各 1 层</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 4",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 4",
+        "input2Suffix": "",
+        "expectedX": "4",
+        "expectedMin": "4",
+        "allowOrderSwap": false,
+        "correctFeedback": "正面看到 $2+1+1=4$ 个小正方形，单排共 $4$ 个小正方体。",
+        "correctDetail": "左列 2 层、中列 1 层、右列 1 层，共 4 块。",
+        "wrongFeedback": "按列相加 $2+1+1=4$，故 $p=4,q=4$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P152": {
+    "procedureId": "P152",
+    "title": "用“点动成线、线动成面、面动成体”解释运动及计算棱柱顶面棱数",
+    "exampleTitle": "一个直棱柱共有 $27$ 条棱，求该棱柱是几棱柱及其顶点数和面数。",
+    "exampleFormula": "直 $n$ 棱柱：$V=2n$，$E=3n$，$F=n+2$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示直 n 棱柱顶点、棱、面公式反推）",
+    "practiceSectionTitle": "点线面体与棱柱计数跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固旋转成体识别与棱柱 $V/E/F$ 计算",
+    "geometryDiagram": {
+      "title": "直 $n$ 棱柱构成与平面旋转成体示意图",
+      "caption": "直 $n$ 棱柱由 $2$ 个底面与 $n$ 个侧面围成（$F=n+2$），上下各有 $n$ 个顶点（$V=2n$），共 $3n$ 条棱",
+      "svgHtml": "<svg viewBox=\"0 0 360 220\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" rx=\"12\" fill=\"#f8fafc\"/>\n        <g data-geo-step=\"1\">\n          <polygon points=\"88,48 134,64 116,96 60,96 42,64\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"88,128 134,144 116,176 60,176 42,144\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n          <line x1=\"42\" y1=\"64\" x2=\"42\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <line x1=\"60\" y1=\"96\" x2=\"60\" y2=\"176\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <line x1=\"116\" y1=\"96\" x2=\"116\" y2=\"176\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <line x1=\"134\" y1=\"64\" x2=\"134\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <text x=\"88\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2563eb\">直 n 棱柱：V=2n, E=3n, F=n+2</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <line x1=\"260\" y1=\"36\" x2=\"260\" y2=\"178\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n          <rect x=\"260\" y=\"64\" width=\"44\" height=\"82\" fill=\"#ccfbf1\" fill-opacity=\"0.7\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n          <path d=\"M 244 52 A 18 7 0 1 1 276 52\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n        </g>\n        <g data-geo-step=\"3\">\n          <text x=\"268\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f766e\">长方形绕边旋转一周 → 圆柱</text>\n        </g>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "列出直 n 棱柱的棱数公式 E = 3n",
+        "tStart": 0,
+        "tEnd": 6.5,
+        "explanation": "直 $n$ 棱柱有上底 $n$ 条棱、下底 $n$ 条棱与 $n$ 条侧棱，总棱数 $E=3n$。"
+      },
+      {
+        "step": 2,
+        "name": "反求底面边数 n = 9（九棱柱）",
+        "tStart": 6.5,
+        "tEnd": 14,
+        "explanation": "由 $3n=27$ 解得 $n=9$，确定该立体图形是直九棱柱。"
+      },
+      {
+        "step": 3,
+        "name": "代入算出顶点数 18 与面数 11",
+        "tStart": 14,
+        "tEnd": 22,
+        "explanation": "顶点数 $V=2n=18$，面数 $F=n+2=11$（同时验证 $V+F-E=18+11-27=2$）。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 写出 $E=3n=27$"
+      },
+      {
+        "time": 7.5,
+        "step": 2,
+        "label": "2.1 解出 $n=9$（九棱柱）"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 算出 $V=18$，$F=11$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p152_row_0",
+        "stepBadge": "已知条件",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p152_r0_1",
+            "math": "直 $n$ 棱柱总棱数 $E = 27$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p152_row_1",
+        "stepBadge": "第 1 步 · 反求 n",
+        "appearAt": 6.8,
+        "tokens": [
+          {
+            "id": "p152_r1_1",
+            "math": "$3n = 27 \\implies n = 9$（九棱柱）",
+            "appearAt": 7.2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p152_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 14.8,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p152_r2_conc",
+            "math": "顶点数 $V=2n=18$，面数 $F=n+2=11$",
+            "appearAt": 15.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p152_sp_1",
+        "title": "点线面体 + 棱柱速记",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p152_sp1_t1",
+            "math": "直 $n$ 棱柱：$V=2n,\\ E=3n,\\ F=n+2$",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "面数切记加 2（上下两个底面）！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p152_r2_conc",
+        "tStart": 15.2,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 6.5,
+        "text": "直 $n$ 棱柱上下底各有 $n$ 条棱，加上 $n$ 条侧棱，总棱数是 $3n$。",
+        "focusToken": "p152_r0_1"
+      },
+      {
+        "tStart": 6.5,
+        "tEnd": 14,
+        "text": "由 $3n=27$ 立刻解得 $n=9$，所以它是一个直九棱柱。",
+        "focusToken": "p152_r1_1"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 22,
+        "text": "代回公式得到顶点数 $2\\times 9=18$，面数 $9+2=11$！",
+        "focusToken": "p152_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，将直角三角形绕它的一条直角边所在虚线旋转一周，得到的立体图形是（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"100\" y1=\"12\" x2=\"100\" y2=\"98\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/>\n          <polygon points=\"100,24 100,84 148,84\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 圆柱",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. 圆锥",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. 三棱锥",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "直角三角形绕直角边旋转一周形成圆锥（面动成体）"
+          ],
+          "summary": "长方形绕边转得圆柱，直角三角形绕直角边转得圆锥。"
+        },
+        "wrongTitle": "提示：斜边旋转扫出圆锥的曲面侧面",
+        "wrongFeedback": "直角三角形绕直角边旋转一周得圆锥，选 B。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，一个直棱柱共有 $6$ 个面，则它是 $p$ 棱柱，共有 $q$ 条棱，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 220 100\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"220\" height=\"100\" rx=\"8\" fill=\"#f8fafc\"/>\n          <rect x=\"78\" y=\"34\" width=\"44\" height=\"44\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"78,34 96,20 140,20 122,34\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n          <polygon points=\"122,34 140,20 140,64 122,78\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 4",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 12",
+        "input2Suffix": "",
+        "expectedX": "4",
+        "expectedMin": "12",
+        "allowOrderSwap": false,
+        "correctFeedback": "由 $p+2=6$ 得四棱柱 $p=4$，总棱数 $q=3\\times 4=12$。",
+        "correctDetail": "面数 $n+2=6\\implies n=4$，棱数 $3n=12$。",
+        "wrongFeedback": "由面数 $p+2=6$ 得 $p=4$，再算棱数 $q=3\\times 4=12$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P153": {
+    "procedureId": "P153",
+    "title": "辨别与规范表示直线、射线、线段及应用“两点确定一条直线”",
+    "exampleTitle": "如图，直线 $AC$ 上有 $A、B、C$ 三个点，图中共有多少条线段？若直线上有 $5$ 个车站，往返车票共需多少种？",
+    "exampleFormula": "线段数 $= \\frac{n(n-1)}{2}$；往返车票 $= n(n-1)$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示固定左端点有序计数线段法与三线区别）",
+    "practiceSectionTitle": "直线、射线、线段跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固三线相交判断与有序计数",
+    "geometryDiagram": {
+      "title": "直线上 $3$ 点有序计数线段示意图（$A、B、C$）",
+      "caption": "固定左端点向右配对：以 $A$ 为左端有 $AB、AC$，以 $B$ 为左端有 $BC$，共 $\\frac{3\\times 2}{2}=3$ 条",
+      "svgHtml": "<svg viewBox=\"0 0 360 200\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"200\" rx=\"12\" fill=\"#f8fafc\"/>\n        <line x1=\"36\" y1=\"110\" x2=\"324\" y2=\"110\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n        <circle cx=\"96\" cy=\"110\" r=\"4.5\" fill=\"#2563eb\"/>\n        <circle cx=\"180\" cy=\"110\" r=\"4.5\" fill=\"#0f766e\"/>\n        <circle cx=\"264\" cy=\"110\" r=\"4.5\" fill=\"#d97706\"/>\n        <text x=\"96\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n        <text x=\"180\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">B</text>\n        <text x=\"264\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#d97706\">C</text>\n        <g data-geo-step=\"1\">\n          <path d=\"M 96 102 Q 138 68 180 102\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n          <text x=\"138\" y=\"76\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2563eb\">AB</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <path d=\"M 96 102 Q 180 34 264 102\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2.2\"/>\n          <text x=\"180\" y=\"48\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#e11d48\">AC</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <path d=\"M 180 102 Q 222 68 264 102\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\"/>\n          <text x=\"222\" y=\"76\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f766e\">BC</text>\n          <text x=\"180\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">共 2 + 1 = 3 条线段</text>\n        </g>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "以点 A 为左端点向右配对",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "固定最左侧点 $A$，向右配对得到线段 $AB$ 与 $AC$（共 $2$ 条）。"
+      },
+      {
+        "step": 2,
+        "name": "以点 B 为左端点向右配对",
+        "tStart": 7,
+        "tEnd": 14,
+        "explanation": "再固定点 $B$，只向右配对（防与 $AB$ 重复）得到线段 $BC$（共 $1$ 条），合计 $2+1=3$ 条。"
+      },
+      {
+        "step": 3,
+        "name": "推广到 n 点线段数与往返车票公式",
+        "tStart": 14,
+        "tEnd": 22,
+        "explanation": "$n$ 个点有 $\\frac{n(n-1)}{2}$ 条线段；$5$ 个车站往返车票区分方向，共 $5\\times 4=20$ 种。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 固定 $A$ 得 $AB, AC$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 固定 $B$ 得 $BC$，共 $3$ 条"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 $5$ 站往返车票 $=5\\times 4=20$ 种"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p153_row_0",
+        "stepBadge": "有序数线段",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p153_r0_1",
+            "math": "以 $A$ 为左端：$AB, AC$；以 $B$ 为左端：$BC$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p153_row_1",
+        "stepBadge": "通用公式",
+        "appearAt": 7.2,
+        "tokens": [
+          {
+            "id": "p153_r1_1",
+            "math": "$n$ 个点 $\\implies$ 线段 $\\frac{n(n-1)}{2}$ 条，射线 $2n$ 条",
+            "appearAt": 7.6,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p153_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 14.8,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p153_r2_conc",
+            "math": "3 点共 $3$ 条线段；5 站往返共 $5\\times 4=20$ 种车票",
+            "appearAt": 15.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p153_sp_1",
+        "title": "三线区分速记",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p153_sp1_t1",
+            "math": "射线端点字母必须写在前（射线 $AB\\neq$ 射线 $BA$）",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "固定木条/种树成行用“两点确定一条直线”！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p153_r2_conc",
+        "tStart": 15.2,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "数线段要有序：先固定左端点 $A$，向右配对得到 $AB$ 和 $AC$。",
+        "focusToken": "p153_r0_1"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14,
+        "text": "再固定点 $B$ 向右配对得 $BC$，共 $3$ 条；一般地 $n$ 个点有 $\\frac{n(n-1)}{2}$ 条线段。",
+        "focusToken": "p153_r1_1"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 22,
+        "text": "往返车票区分起终点方向，所以要乘 $2$，$5$ 个车站共需 $5\\times 4=20$ 种车票！",
+        "focusToken": "p153_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，射线 $AB$ 与直线 $CD$ 的位置如图所示，它们能否相交？（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 240 110\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"40\" y1=\"86\" x2=\"128\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <circle cx=\"40\" cy=\"86\" r=\"3.5\" fill=\"#2563eb\"/>\n          <circle cx=\"104\" cy=\"68.5\" r=\"3.5\" fill=\"#2563eb\"/>\n          <text x=\"30\" y=\"96\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"104\" y=\"84\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <line x1=\"176\" y1=\"18\" x2=\"176\" y2=\"96\" stroke=\"#0f766e\" stroke-width=\"2.5\"/>\n          <text x=\"184\" y=\"30\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">C</text>\n          <text x=\"184\" y=\"92\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">D</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 能相交",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. 不能相交",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. 无法确定",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "射线 $AB$ 以 $A$ 为端点向 $B$ 侧无限延伸，必与右侧直线 $CD$ 相交"
+          ],
+          "summary": "判断能否相交时，把直线两端、射线非端点方向无限延长观察。"
+        },
+        "wrongTitle": "提示：射线 AB 可以向 B 点方向无限延伸",
+        "wrongFeedback": "射线 $AB$ 向右上方无限延伸，必与直线 $CD$ 相交，选 A。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，直线上有 $4$ 个点 $A,B,C,D$，图中共有 $p$ 条线段，$q$ 条射线，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 240 85\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"85\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"20\" y1=\"44\" x2=\"220\" y2=\"44\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n          <circle cx=\"52\" cy=\"44\" r=\"3.5\" fill=\"#2563eb\"/><circle cx=\"98\" cy=\"44\" r=\"3.5\" fill=\"#2563eb\"/><circle cx=\"144\" cy=\"44\" r=\"3.5\" fill=\"#2563eb\"/><circle cx=\"190\" cy=\"44\" r=\"3.5\" fill=\"#2563eb\"/>\n          <text x=\"52\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"98\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n          <text x=\"144\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">C</text>\n          <text x=\"190\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">D</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 6",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 8",
+        "input2Suffix": "",
+        "expectedX": "6",
+        "expectedMin": "8",
+        "allowOrderSwap": false,
+        "correctFeedback": "线段 $\\frac{4\\times 3}{2}=6$ 条，每个点向左右各引 $1$ 条射线共 $2\\times 4=8$ 条。",
+        "correctDetail": "套用 $\\frac{n(n-1)}{2}=6$、$2n=8$。",
+        "wrongFeedback": "$4$ 个点共 $3+2+1=6$ 条线段，$2\\times 4=8$ 条射线。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P154": {
+    "procedureId": "P154",
+    "title": "利用“两点之间线段最短”与线段中点、比例进行线段和差运算",
+    "exampleTitle": "如图，$C,D$ 是线段 $AB$ 上两点，$D$ 是 $AC$ 中点，若 $AB=10\\text{ cm}$，$AC=6\\text{ cm}$，求 $BD$ 的长。",
+    "exampleFormula": "$BD = AB - AD = 10 - 3 = 7\\text{ cm}$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示线段中点标长与整体减局部运算）",
+    "practiceSectionTitle": "线段中点与比例运算跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固双中点模型与比例设份数法",
+    "geometryDiagram": {
+      "title": "线段中点与和差计算示意图（$AB=10,\\ AC=6,\\ D$ 为 $AC$ 中点）",
+      "caption": "由 $D$ 是 $AC$ 中点得 $AD=DC=3\\text{ cm}$，再由整体减局部得 $BD=AB-AD=7\\text{ cm}$",
+      "svgHtml": "<svg viewBox=\"0 0 360 190\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"190\" rx=\"12\" fill=\"#f8fafc\"/>\n        <line x1=\"40\" y1=\"96\" x2=\"320\" y2=\"96\" stroke=\"#334155\" stroke-width=\"3\"/>\n        <circle cx=\"40\" cy=\"96\" r=\"4.5\" fill=\"#2563eb\"/>\n        <circle cx=\"124\" cy=\"96\" r=\"4.5\" fill=\"#d97706\"/>\n        <circle cx=\"208\" cy=\"96\" r=\"4.5\" fill=\"#0f766e\"/>\n        <circle cx=\"320\" cy=\"96\" r=\"4.5\" fill=\"#2563eb\"/>\n        <text x=\"40\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n        <text x=\"124\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#d97706\">D</text>\n        <text x=\"208\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f766e\">C</text>\n        <text x=\"320\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n        <g data-geo-step=\"1\">\n          <path d=\"M 40 86 Q 82 64 124 86\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <path d=\"M 124 86 Q 166 64 208 86\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/>\n          <text x=\"82\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">3 cm</text>\n          <text x=\"166\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\">3 cm</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <path d=\"M 40 132 Q 180 162 320 132\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n          <text x=\"180\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#2563eb\">AB = 10 cm</text>\n        </g>\n        <g data-geo-step=\"3\">\n          <line x1=\"124\" y1=\"96\" x2=\"320\" y2=\"96\" stroke=\"#e11d48\" stroke-width=\"4.5\"/>\n          <text x=\"222\" y=\"42\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#e11d48\">BD = 10 - 3 = 7 cm</text>\n        </g>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "由中点定义算出 AD = DC = 3 cm",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "点 $D$ 是线段 $AC$ 的中点，且 $AC=6\\text{ cm}$，故 $AD=DC=\\frac{1}{2}AC=3\\text{ cm}$。"
+      },
+      {
+        "step": 2,
+        "name": "在图上找准 BD 与 AB、AD 的差关系",
+        "tStart": 7,
+        "tEnd": 14.5,
+        "explanation": "点 $D$ 在线段 $AB$ 上，故所求线段 $BD = AB - AD$。"
+      },
+      {
+        "step": 3,
+        "name": "代入算出 BD = 7 cm",
+        "tStart": 14.5,
+        "tEnd": 22,
+        "explanation": "代入 $AB=10\\text{ cm}$、$AD=3\\text{ cm}$，算得 $BD=10-3=7\\text{ cm}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 由中点得 $AD=\\frac{1}{2}AC=3\\text{ cm}$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 写出 $BD=AB-AD$"
+      },
+      {
+        "time": 15.5,
+        "step": 3,
+        "label": "3.1 算得 $BD=7\\text{ cm}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p154_row_0",
+        "stepBadge": "已知条件",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p154_r0_1",
+            "math": "$AB=10\\text{ cm}$，$AC=6\\text{ cm}$，$D$ 为 $AC$ 中点",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p154_row_1",
+        "stepBadge": "第 1 步 · 中点求半",
+        "appearAt": 2,
+        "tokens": [
+          {
+            "id": "p154_r1_1",
+            "math": "$AD = \\frac{1}{2}AC = \\frac{1}{2}\\times 6 = 3\\text{ cm}$",
+            "appearAt": 2.5,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p154_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 14.8,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p154_r2_conc",
+            "math": "$\\therefore BD = AB - AD = 10 - 3 = 7\\text{ cm}$",
+            "appearAt": 15.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p154_sp_1",
+        "title": "双中点与比例速记",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p154_sp1_t1",
+            "math": "双中点模型：$MN = \\frac{1}{2}AB$（与点 $C$ 位置无关）",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "无图题只给“点在直线上”时，切记分在线段上与延长线上两种情况！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p154_r2_conc",
+        "tStart": 15.2,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "先用中点定义：$D$ 是 $AC$ 中点，所以 $AD=DC=3$ 厘米。",
+        "focusToken": "p154_r1_1"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14.5,
+        "text": "再看整体与部分的关系：线段 $BD$ 等于总长 $AB$ 减去 $AD$。",
+        "focusToken": "p154_r1_1"
+      },
+      {
+        "tStart": 14.5,
+        "tEnd": 22,
+        "text": "代入数值 $10-3=7$ 厘米，线段计算一步到位！",
+        "focusToken": "p154_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，$AB=12\\text{ cm}$，点 $C$ 在线段 $AB$ 上，$M,N$ 分别是 $AC,BC$ 的中点，则 $MN$ 的长为（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 260 85\" class=\"w-full max-w-[260px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"260\" height=\"85\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"24\" y1=\"44\" x2=\"236\" y2=\"44\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n          <line x1=\"68\" y1=\"44\" x2=\"174\" y2=\"44\" stroke=\"#e11d48\" stroke-width=\"4\"/>\n          <circle cx=\"24\" cy=\"44\" r=\"3.5\" fill=\"#2563eb\"/><circle cx=\"68\" cy=\"44\" r=\"3.5\" fill=\"#e11d48\"/><circle cx=\"112\" cy=\"44\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"174\" cy=\"44\" r=\"3.5\" fill=\"#e11d48\"/><circle cx=\"236\" cy=\"44\" r=\"3.5\" fill=\"#2563eb\"/>\n          <text x=\"24\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"68\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">M</text>\n          <text x=\"112\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">C</text>\n          <text x=\"174\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#e11d48\">N</text>\n          <text x=\"236\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $4\\text{ cm}$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $6\\text{ cm}$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $8\\text{ cm}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "双中点模型：$MN=MC+CN=\\frac{1}{2}(AC+CB)=\\frac{1}{2}AB=6\\text{ cm}$"
+          ],
+          "summary": "无论点 $C$ 在线段 $AB$ 上如何移动，$MN$ 恒等于 $\\frac{1}{2}AB$。"
+        },
+        "wrongTitle": "提示：套用双中点结论 MN = 1/2 AB",
+        "wrongFeedback": "$MN=\\frac{1}{2}AC+\\frac{1}{2}BC=\\frac{1}{2}AB=6\\text{ cm}$，选 B。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，$AB=14$，$M$ 为 $AB$ 中点，$N$ 在 $MB$ 上且 $MN:NB=4:3$，则 $MB=p$，$MN=q$，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 260 85\" class=\"w-full max-w-[260px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"260\" height=\"85\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"24\" y1=\"44\" x2=\"236\" y2=\"44\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n          <circle cx=\"24\" cy=\"44\" r=\"3.5\" fill=\"#2563eb\"/><circle cx=\"130\" cy=\"44\" r=\"3.5\" fill=\"#d97706\"/><circle cx=\"190\" cy=\"44\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"236\" cy=\"44\" r=\"3.5\" fill=\"#2563eb\"/>\n          <text x=\"24\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"130\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#d97706\">M</text>\n          <text x=\"190\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">N</text>\n          <text x=\"236\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">B</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 7",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 4",
+        "input2Suffix": "",
+        "expectedX": "7",
+        "expectedMin": "4",
+        "allowOrderSwap": false,
+        "correctFeedback": "$MB=\\frac{1}{2}AB=7$，按 $4:3$ 分成 $7$ 份，每份为 $1$，故 $MN=4$。",
+        "correctDetail": "由 $4k+3k=7$ 得 $k=1$，$MN=4k=4$。",
+        "wrongFeedback": "$MB=14\\div 2=7$，$MN=7\\times\\frac{4}{4+3}=4$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P155": {
+    "procedureId": "P155",
+    "title": "规范表示角、进行度分秒 60 进制换算及读写方位角与钟面角",
+    "exampleTitle": "将 $57.32^{\\circ}$ 用度、分、秒表示，并求 $8:30$ 时钟面时针与分针的夹角。",
+    "exampleFormula": "$57.32^{\\circ} = 57^{\\circ}19'12''$；$8:30 \\implies 75^{\\circ}$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示 60 进制逐级乘 60 换算与钟面夹角公式）",
+    "practiceSectionTitle": "角的概念、度分秒与方位角跟做练习",
+    "practiceSectionSub": "结合配图完成以下两道练习，巩固度分秒大小比较与方位角读写",
+    "geometryDiagram": {
+      "title": "方位角（北偏东 $30^{\\circ}$）与钟面 $8:30$ 夹角示意图",
+      "caption": "方位角以正北或正南为基准；$8:30$ 时时针在 $8$ 与 $9$ 正中，与分针 $6$ 夹 $2.5$ 大格 $=75^{\\circ}$",
+      "svgHtml": "<svg viewBox=\"0 0 360 210\" class=\"w-full max-w-[360px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n        <rect x=\"0\" y=\"0\" width=\"360\" height=\"210\" rx=\"12\" fill=\"#f8fafc\"/>\n        <g data-geo-step=\"1\">\n          <line x1=\"95\" y1=\"30\" x2=\"95\" y2=\"178\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n          <line x1=\"25\" y1=\"104\" x2=\"165\" y2=\"104\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n          <text x=\"95\" y=\"24\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">北(N)</text>\n          <text x=\"169\" y=\"108\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">东(E)</text>\n          <line x1=\"95\" y1=\"104\" x2=\"128\" y2=\"46\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n          <path d=\"M 95 72 A 32 32 0 0 1 111 76\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2\"/>\n          <text x=\"126\" y=\"42\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2563eb\">北偏东30°</text>\n        </g>\n        <g data-geo-step=\"2\">\n          <circle cx=\"272\" cy=\"104\" r=\"64\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n          <text x=\"272\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">12</text>\n          <text x=\"272\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">6</text>\n          <text x=\"220\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">9</text>\n          <line x1=\"272\" y1=\"104\" x2=\"272\" y2=\"152\" stroke=\"#0f766e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"272\" y1=\"104\" x2=\"236\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n          <circle cx=\"272\" cy=\"104\" r=\"3.5\" fill=\"#d97706\"/>\n        </g>\n        <g data-geo-step=\"3\">\n          <path d=\"M 272 128 A 24 24 0 0 1 249 111\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2.4\"/>\n          <text x=\"272\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#e11d48\">8:30 夹角 = 75°</text>\n        </g>\n      </svg>"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "将小数度 0.32° 乘 60 化为分",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "保留整数 $57^{\\circ}$，把小数部分 $0.32^{\\circ}\\times 60=19.2'$，得整数分 $19'$。"
+      },
+      {
+        "step": 2,
+        "name": "将剩余小数分 0.2' 乘 60 化为秒",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "把剩余的 $0.2'\\times 60=12''$，组合得出 $57.32^{\\circ}=57^{\\circ}19'12''$。"
+      },
+      {
+        "step": 3,
+        "name": "套用钟面夹角公式算 8:30 夹角",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "代入 $|30H-5.5M|=|30\\times 8-5.5\\times 30|=|240-165|=75^{\\circ}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 $0.32^{\\circ}\\times 60 = 19.2'$"
+      },
+      {
+        "time": 9,
+        "step": 2,
+        "label": "2.1 $0.2'\\times 60 = 12'' \\implies 57^{\\circ}19'12''$"
+      },
+      {
+        "time": 17,
+        "step": 3,
+        "label": "3.1 $8:30$ 夹角 $=|240-165|=75^{\\circ}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p155_row_0",
+        "stepBadge": "换算目标",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p155_r0_1",
+            "math": "将 $57.32^{\\circ}$ 化为度分秒；求 $8:30$ 钟面夹角",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p155_row_1",
+        "stepBadge": "第 1 步 · 度化分秒",
+        "appearAt": 2.2,
+        "tokens": [
+          {
+            "id": "p155_r1_1",
+            "math": "$0.32^{\\circ}=19.2'=19'12'' \\implies 57^{\\circ}19'12''$",
+            "appearAt": 2.8,
+            "dur": 0.55
+          }
+        ]
+      },
+      {
+        "rowId": "p155_row_2",
+        "stepBadge": "第 2 步 · 钟面夹角",
+        "appearAt": 16.5,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p155_r2_conc",
+            "math": "$|30\\times 8 - 5.5\\times 30| = 75^{\\circ}$",
+            "appearAt": 17,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p155_sp_1",
+        "title": "60 进制与方位角口诀",
+        "showStart": 0.8,
+        "showEnd": 23.5,
+        "tokens": [
+          {
+            "id": "p155_sp1_t1",
+            "math": "$1^{\\circ}=60'$，$1'=60''$（大化小 $\\times 60$，小化大 $\\div 60$）",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "切记 $38^{\\circ}18'=38.3^{\\circ}\\neq 38.18^{\\circ}$！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p155_r1_1",
+        "tStart": 2.8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p155_r2_conc",
+        "tStart": 17,
+        "tEnd": 23.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "度分秒是 60 进制：保留 $57^{\\circ}$，把 $0.32$ 乘以 $60$ 得 $19.2$ 分。",
+        "focusToken": "p155_r1_1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "再把剩余的 $0.2$ 分乘以 $60$ 得 $12$ 秒，所以是 $57^{\\circ}19'12''$。",
+        "focusToken": "p155_r1_1"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "算 $8:30$ 钟面夹角套用 $|30\\times 8-5.5\\times 30|$，直接得出 $75^{\\circ}$！",
+        "focusToken": "p155_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图，若 $\\angle A = 38^{\\circ}18'$，$\\angle B = 38.18^{\\circ}$，则 $\\angle A$ 与 $\\angle B$ 的大小关系是（　　）",
+        "diagramSvg": "<svg viewBox=\"0 0 240 100\" class=\"w-full max-w-[240px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"240\" height=\"100\" rx=\"8\" fill=\"#f8fafc\"/>\n          <polyline points=\"92,26 42,76 112,76\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n          <text x=\"68\" y=\"68\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">38°18'</text>\n          <polyline points=\"196,28 148,76 218,76\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.2\"/>\n          <text x=\"172\" y=\"68\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">38.18°</text>\n        </svg>",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $\\angle A \\gt \\angle B$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $\\angle A = \\angle B$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $\\angle A \\lt \\angle B$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "$18'=18\\div 60=0.3^{\\circ}$，故 $\\angle A=38.3^{\\circ}\\gt 38.18^{\\circ}$"
+          ],
+          "summary": "比较角度前务必统一单位（全化为度或全化为度分秒）。"
+        },
+        "wrongTitle": "提示：先把 18' 除以 60 化为小数度",
+        "wrongFeedback": "$38^{\\circ}18'=38.3^{\\circ}\\gt 38.18^{\\circ}$，故 $\\angle A\\gt\\angle B$，选 A。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "如图，射线 $OA$ 表示北偏东 $30^{\\circ}$，若把 $55^{\\circ}24'$ 化成小数度为 $p^{\\circ}$，图中 $\\angle AOE=q^{\\circ}$，则 $p=$ ______，$q=$ ______．",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/>\n          <line x1=\"80\" y1=\"16\" x2=\"80\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <line x1=\"30\" y1=\"84\" x2=\"180\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n          <line x1=\"80\" y1=\"84\" x2=\"112\" y2=\"28\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n          <text x=\"80\" y=\"13\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">N</text>\n          <text x=\"184\" y=\"88\" font-size=\"10.5\" fill=\"#334155\">E</text>\n          <text x=\"116\" y=\"30\" font-size=\"10.5\" font-weight=\"700\" fill=\"#2563eb\">A</text>\n          <text x=\"88\" y=\"48\" font-size=\"10.5\" font-weight=\"700\" fill=\"#e11d48\">30°</text>\n          <text x=\"112\" y=\"76\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f766e\">q°</text>\n        </svg>",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 55.4",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 60",
+        "input2Suffix": "",
+        "expectedX": "55.4",
+        "expectedMin": "60",
+        "allowOrderSwap": false,
+        "correctFeedback": "$24'=24\\div 60=0.4^{\\circ}$ 得 $55.4^{\\circ}$；$\\angle AOE=90^{\\circ}-30^{\\circ}=60^{\\circ}$。",
+        "correctDetail": "度分秒化度除以 60 得 $55.4$，正北与正东互余得 $60^{\\circ}$。",
+        "wrongFeedback": "$55^{\\circ}24'=55+\\frac{24}{60}=55.4^{\\circ}$，$\\angle AOE=90^{\\circ}-30^{\\circ}=60^{\\circ}$。",
         "specificWrongHints": []
       }
     }

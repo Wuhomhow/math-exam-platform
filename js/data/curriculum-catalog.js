@@ -354,7 +354,9 @@
         "code": "17.1",
         "title": "17.1 用提公因式法分解因式",
         "procedureIds": [
-          "P24"
+          "P156",
+          "P24",
+          "P157"
         ],
         "fallback": false
       },
@@ -364,7 +366,8 @@
         "title": "17.2 用公式法分解因式",
         "procedureIds": [
           "P25",
-          "P137"
+          "P137",
+          "P158"
         ],
         "fallback": false
       },

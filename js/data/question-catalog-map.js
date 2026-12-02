@@ -3935,10 +3935,6 @@
     "sectionId": "g9_c29_s1_2",
     "pedagogyTag": "comprehensive"
   },
-  "ch29_2_1_b_q6": {
-    "sectionId": "g9_c29_s2_1",
-    "pedagogyTag": "comprehensive"
-  },
   "ch29_2_1_b_q7": {
     "sectionId": "g9_c29_s2_1",
     "pedagogyTag": "comprehensive"
@@ -3995,19 +3991,11 @@
     "sectionId": "g9_c29_s2_2",
     "pedagogyTag": "comprehensive"
   },
-  "ch29_2_2_t_q1": {
-    "sectionId": "g9_c29_s2_2",
-    "pedagogyTag": "comprehensive"
-  },
   "ch29_2_2_t_q3": {
     "sectionId": "g9_c29_s2_2",
     "pedagogyTag": "comprehensive"
   },
   "ch29_2_2_t_q4": {
-    "sectionId": "g9_c29_s2_2",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch29_2_2_t_q8": {
     "sectionId": "g9_c29_s2_2",
     "pedagogyTag": "comprehensive"
   },
@@ -4196,14 +4184,6 @@
     "pedagogyTag": "comprehensive"
   },
   "ch29_3_l1_t_q15": {
-    "sectionId": "g9_c29_s3",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch29_3_l2_b_q6": {
-    "sectionId": "g9_c29_s3",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch29_3_l2_b_q15": {
     "sectionId": "g9_c29_s3",
     "pedagogyTag": "comprehensive"
   },
@@ -7555,26 +7535,6 @@
     "sectionId": "g8_c17_s1",
     "pedagogyTag": "comprehensive"
   },
-  "ch17_1_l2_b_q10": {
-    "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch17_1_l2_b_q11": {
-    "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch17_1_l2_b_q12": {
-    "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch17_1_l2_b_q13": {
-    "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch17_1_l2_b_q14": {
-    "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
-  },
   "ch17_1_l2_b_q15": {
     "sectionId": "g8_c17_s1",
     "pedagogyTag": "comprehensive"
@@ -7584,14 +7544,6 @@
     "pedagogyTag": "comprehensive"
   },
   "ch17_1_l2_g_q4": {
-    "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch17_1_l2_g_q10": {
-    "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
-  },
-  "ch17_1_l2_g_q11": {
     "sectionId": "g8_c17_s1",
     "pedagogyTag": "comprehensive"
   },

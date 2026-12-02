@@ -9561,7 +9561,7 @@
   },
   "P24": {
     "procedureId": "P24",
-    "title": "用提公因式法分解因式（含提取多项式整体公因式）",
+    "title": "确定单项式公因式并用提公因式法分解因式",
     "exampleTitle": "把多项式 $m^{2}(a - 2) + m(2 - a)$ 分解因式",
     "exampleFormula": "$m^{2}(a - 2) + m(2 - a) \\implies m(a - 2)(m - 1)$",
     "totalDuration": 30,
@@ -9863,7 +9863,7 @@
   },
   "P25": {
     "procedureId": "P25",
-    "title": "运用平方差公式及先提后套分解因式",
+    "title": "运用平方差公式分解因式（含整体换元与连续二次分解）",
     "exampleTitle": "因式分解：$2(a-1)^{2} - 8 =$ ______",
     "exampleFormula": "$2(a-1)^{2} - 8$",
     "totalDuration": 25,
@@ -18262,7 +18262,8 @@
           "summary": "弦长大于 $0$ 且小于或等于直径（可以取等号）。"
         },
         "wrongTitle": "提示：直径是最长的弦，$d = 2r = 12$ 且可以取等号",
-        "wrongFeedback": "半径为 $6$ 则直径为 $12$，弦长满足 $0 \\lt a \\le 12$。"
+        "wrongFeedback": "半径为 $6$ 则直径为 $12$，弦长满足 $0 \\lt a \\le 12$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"72\" y1=\"56\" x2=\"148\" y2=\"56\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/> <line x1=\"82\" y1=\"30\" x2=\"140\" y2=\"32\" stroke=\"#dc2626\" stroke-width=\"2.2\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"106\" y=\"70\" font-size=\"11\" fill=\"#1e293b\">O</text> <text x=\"122\" y=\"52\" font-size=\"10\" fill=\"#2563eb\">r=6</text> <text x=\"72\" y=\"28\" font-size=\"11\" fill=\"#dc2626\">A</text> <text x=\"143\" y=\"30\" font-size=\"11\" fill=\"#dc2626\">B</text> <text x=\"104\" y=\"25\" font-size=\"10\" fill=\"#dc2626\">弦 a</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -18279,7 +18280,8 @@
         "correctFeedback": "最长弦长为 $8$。",
         "correctDetail": "圆中最长的弦是直径，长度为 $2r = 2 \\times 4 = 8$。",
         "wrongFeedback": "圆中最长的弦是直径，等于半径的 $2$ 倍。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"72\" y1=\"56\" x2=\"148\" y2=\"56\" stroke=\"#dc2626\" stroke-width=\"2.4\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"106\" y=\"70\" font-size=\"11\" fill=\"#1e293b\">O</text> <text x=\"86\" y=\"51\" font-size=\"10\" fill=\"#dc2626\">r=4</text> <text x=\"122\" y=\"51\" font-size=\"10\" fill=\"#dc2626\">r=4</text> <text x=\"60\" y=\"60\" font-size=\"11\" fill=\"#dc2626\">A</text> <text x=\"152\" y=\"60\" font-size=\"11\" fill=\"#dc2626\">B</text> </svg>"
       }
     }
   },
@@ -18573,7 +18575,8 @@
           "summary": "未指明点 $P$ 位置时，必须分圆内、圆外两类讨论。"
         },
         "wrongTitle": "提示：分点 $P$ 在圆内（直径 $=$ 和）与圆外（直径 $=$ 差）两种情况",
-        "wrongFeedback": "圆内时 $r = \\frac{9 + 3}{2} = 6$，圆外时 $r = \\frac{9 - 3}{2} = 3$。"
+        "wrongFeedback": "圆内时 $r = \\frac{9 + 3}{2} = 6$，圆外时 $r = \\frac{9 - 3}{2} = 3$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"96\" cy=\"56\" r=\"32\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"64\" y1=\"56\" x2=\"174\" y2=\"56\" stroke=\"#475569\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/> <circle cx=\"96\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <circle cx=\"154\" cy=\"56\" r=\"3\" fill=\"#dc2626\"/> <circle cx=\"116\" cy=\"56\" r=\"3\" fill=\"#16a34a\"/> <text x=\"92\" y=\"70\" font-size=\"11\" fill=\"#1e293b\">O</text> <text x=\"150\" y=\"48\" font-size=\"11\" fill=\"#dc2626\">P(外)</text> <text x=\"111\" y=\"48\" font-size=\"10\" fill=\"#16a34a\">P(内)</text> <text x=\"58\" y=\"99\" font-size=\"10\" fill=\"#475569\">最小=3，最大=9（圆外/圆内双解）</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -18591,7 +18594,8 @@
         "correctFeedback": "$\\odot O$ 的半径为 $5$ 或 $3$。",
         "correctDetail": "点 $P$ 在圆内时 $r = \\frac{8 + 2}{2} = 5$；点 $P$ 在圆外时 $r = \\frac{8 - 2}{2} = 3$。",
         "wrongFeedback": "分别计算 $\\frac{8 + 2}{2} = 5$ 与 $\\frac{8 - 2}{2} = 3$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"92\" cy=\"56\" r=\"32\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"60\" y1=\"56\" x2=\"168\" y2=\"56\" stroke=\"#475569\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/> <circle cx=\"92\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <circle cx=\"148\" cy=\"56\" r=\"3\" fill=\"#dc2626\"/> <circle cx=\"112\" cy=\"56\" r=\"3\" fill=\"#16a34a\"/> <text x=\"88\" y=\"70\" font-size=\"11\" fill=\"#1e293b\">O</text> <text x=\"143\" y=\"48\" font-size=\"10\" fill=\"#dc2626\">P(外)</text> <text x=\"106\" y=\"48\" font-size=\"10\" fill=\"#16a34a\">P(内)</text> <text x=\"64\" y=\"99\" font-size=\"10\" fill=\"#475569\">d_min=2，d_max=8</text> </svg>"
       }
     }
   },
@@ -25647,7 +25651,8 @@
           "summary": "掌握确定圆的条件、尺规/网格定位外心以及求三角形外接圆半径的标准流程。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "三点共线时不能确定圆，直线 $AB$ 为 $y=2$，故 $a=2$。"
+        "wrongFeedback": "三点共线时不能确定圆，直线 $AB$ 为 $y=2$，故 $a=2$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <line x1=\"28\" y1=\"86\" x2=\"195\" y2=\"86\" stroke=\"#94a3b8\" stroke-width=\"1.3\"/> <line x1=\"42\" y1=\"96\" x2=\"42\" y2=\"16\" stroke=\"#94a3b8\" stroke-width=\"1.3\"/> <line x1=\"42\" y1=\"50\" x2=\"188\" y2=\"50\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/> <circle cx=\"68\" cy=\"50\" r=\"3.2\" fill=\"#2563eb\"/> <circle cx=\"114\" cy=\"50\" r=\"3.2\" fill=\"#2563eb\"/> <circle cx=\"160\" cy=\"50\" r=\"3.2\" fill=\"#dc2626\"/> <text x=\"55\" y=\"40\" font-size=\"10\" fill=\"#2563eb\">A(1,2)</text> <text x=\"101\" y=\"40\" font-size=\"10\" fill=\"#2563eb\">B(3,2)</text> <text x=\"147\" y=\"40\" font-size=\"10\" fill=\"#dc2626\">C(5,a)</text> <text x=\"176\" y=\"65\" font-size=\"10\" fill=\"#dc2626\">三点共线</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -25664,7 +25669,8 @@
         "correctFeedback": "正确答案为 6。",
         "correctDetail": "底边高 $3$，设半径 $r$，则 $(r-3)^2+4^2=r^2 \\implies r=\\frac{25}{6}$。",
         "wrongFeedback": "底边高 $3$，设半径 $r$，则 $(r-3)^2+4^2=r^2 \\implies r=\\frac{25}{6}$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"58\" r=\"40\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.8\"/> <polygon points=\"110,18 72,46 148,46\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#1e293b\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"18\" x2=\"110\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/> <line x1=\"110\" y1=\"58\" x2=\"148\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"1.6\"/> <circle cx=\"110\" cy=\"58\" r=\"2.5\" fill=\"#dc2626\"/> <text x=\"80\" y=\"30\" font-size=\"10\" fill=\"#1e293b\">5</text> <text x=\"132\" y=\"30\" font-size=\"10\" fill=\"#1e293b\">5</text> <text x=\"122\" y=\"43\" font-size=\"10\" fill=\"#1e293b\">4</text> <text x=\"130\" y=\"62\" font-size=\"10\" fill=\"#dc2626\">R</text> <text x=\"106\" y=\"71\" font-size=\"10\" fill=\"#dc2626\">O</text> </svg>"
       }
     }
   },
@@ -25894,7 +25900,8 @@
           "summary": "规范写出常见量词结论的否定形式，掌握反证法三步流程与假命题反例构造。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "“至少有一个 $\\ge 90^\\circ$”的否定是“每一个都 $\\lt 90^\\circ$”。"
+        "wrongFeedback": "“至少有一个 $\\ge 90^\\circ$”的否定是“每一个都 $\\lt 90^\\circ$”。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <polygon points=\"56,26 156,22 172,82 46,84\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <text x=\"45\" y=\"24\" font-size=\"10\" fill=\"#1e293b\">A</text> <text x=\"159\" y=\"22\" font-size=\"10\" fill=\"#1e293b\">B</text> <text x=\"176\" y=\"86\" font-size=\"10\" fill=\"#1e293b\">C</text> <text x=\"35\" y=\"88\" font-size=\"10\" fill=\"#1e293b\">D</text> <text x=\"64\" y=\"54\" font-size=\"10\" fill=\"#dc2626\">反设：四个内角均 &lt; 90°</text> <text x=\"72\" y=\"70\" font-size=\"10\" fill=\"#475569\">⇒ 内角和 &lt; 360° (矛盾)</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -25911,7 +25918,8 @@
         "correctFeedback": "正确答案为 -1。",
         "correctDetail": "$m=-1$ 满足 $|-1|=1\\gt 0$，但 $m\\lt 0$。",
         "wrongFeedback": "$m=-1$ 满足 $|-1|=1\\gt 0$，但 $m\\lt 0$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <line x1=\"28\" y1=\"58\" x2=\"192\" y2=\"58\" stroke=\"#475569\" stroke-width=\"1.8\"/> <polygon points=\"192,58 185,54 185,62\" fill=\"#475569\"/> <line x1=\"110\" y1=\"52\" x2=\"110\" y2=\"64\" stroke=\"#1e293b\" stroke-width=\"1.6\"/> <circle cx=\"76\" cy=\"58\" r=\"4\" fill=\"#dc2626\"/> <text x=\"107\" y=\"77\" font-size=\"11\" fill=\"#1e293b\">0</text> <text x=\"62\" y=\"77\" font-size=\"11\" fill=\"#dc2626\">m=-1</text> <text x=\"48\" y=\"38\" font-size=\"10\" fill=\"#dc2626\">|m|=1 &gt; 0，但 m &lt; 0</text> </svg>"
       }
     }
   },
@@ -26141,7 +26149,8 @@
           "summary": "熟练掌握垂径定理“连半径、作垂线、构直角、用勾股”的万能几何模型及平行双弦分类。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "两弦心距分别为 $3\\text{cm}$ 和 $4\\text{cm}$，同侧 $4-3=1$，异侧 $4+3=7$。"
+        "wrongFeedback": "两弦心距分别为 $3\\text{cm}$ 和 $4\\text{cm}$，同侧 $4-3=1$，异侧 $4+3=7$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"55\" r=\"40\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"78\" y1=\"31\" x2=\"142\" y2=\"31\" stroke=\"#dc2626\" stroke-width=\"2\"/> <line x1=\"86\" y1=\"87\" x2=\"134\" y2=\"87\" stroke=\"#16a34a\" stroke-width=\"2\"/> <line x1=\"110\" y1=\"31\" x2=\"110\" y2=\"87\" stroke=\"#475569\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/> <circle cx=\"110\" cy=\"55\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"146\" y=\"34\" font-size=\"10\" fill=\"#dc2626\">AB=8</text> <text x=\"138\" y=\"90\" font-size=\"10\" fill=\"#16a34a\">CD=6</text> <text x=\"114\" y=\"46\" font-size=\"9\" fill=\"#475569\">d1=3</text> <text x=\"114\" y=\"74\" font-size=\"9\" fill=\"#475569\">d2=4</text> <text x=\"20\" y=\"20\" font-size=\"9\" fill=\"#475569\">同侧/异侧</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -26158,7 +26167,8 @@
         "correctFeedback": "正确答案为 8。",
         "correctDetail": "半弦 $=\\sqrt{5^2-3^2}=4$，故 $AB=8$。",
         "wrongFeedback": "半弦 $=\\sqrt{5^2-3^2}=4$，故 $AB=8$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"55\" r=\"40\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"78\" y1=\"79\" x2=\"142\" y2=\"79\" stroke=\"#1e293b\" stroke-width=\"2\"/> <line x1=\"110\" y1=\"55\" x2=\"110\" y2=\"79\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"55\" x2=\"142\" y2=\"79\" stroke=\"#2563eb\" stroke-width=\"1.8\"/> <rect x=\"110\" y=\"73\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.2\"/> <circle cx=\"110\" cy=\"55\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"106\" y=\"48\" font-size=\"10\" fill=\"#1e293b\">O</text> <text x=\"100\" y=\"70\" font-size=\"10\" fill=\"#dc2626\">3</text> <text x=\"128\" y=\"64\" font-size=\"10\" fill=\"#2563eb\">5</text> <text x=\"68\" y=\"83\" font-size=\"10\" fill=\"#1e293b\">A</text> <text x=\"145\" y=\"83\" font-size=\"10\" fill=\"#1e293b\">B</text> </svg>"
       }
     }
   },
@@ -26388,7 +26398,8 @@
           "summary": "掌握实际圆弧工程问题向垂径定理直角三角形模型的抽象与方程求解。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "$r^2=(r-1)^2+5^2 \\implies r=13$，故直径为 $26$ 寸。"
+        "wrongFeedback": "$r^2=(r-1)^2+5^2 \\implies r=13$，故直径为 $26$ 寸。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"76\" y1=\"36\" x2=\"144\" y2=\"36\" stroke=\"#1e293b\" stroke-width=\"2\"/> <line x1=\"110\" y1=\"18\" x2=\"110\" y2=\"56\" stroke=\"#dc2626\" stroke-width=\"1.6\"/> <line x1=\"110\" y1=\"56\" x2=\"144\" y2=\"36\" stroke=\"#2563eb\" stroke-width=\"1.6\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"114\" y=\"29\" font-size=\"9\" fill=\"#dc2626\">深1</text> <text x=\"124\" y=\"33\" font-size=\"9\" fill=\"#1e293b\">半弦5</text> <text x=\"128\" y=\"54\" font-size=\"10\" fill=\"#2563eb\">R</text> <text x=\"90\" y=\"49\" font-size=\"9\" fill=\"#475569\">R-1</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -26405,7 +26416,8 @@
         "correctFeedback": "正确答案为 5。",
         "correctDetail": "$r^2=(r-1)^2+3^2 \\implies 2r=10 \\implies r=5$。",
         "wrongFeedback": "$r^2=(r-1)^2+3^2 \\implies 2r=10 \\implies r=5$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"52\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"56\" y1=\"74\" x2=\"164\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"2\"/> <line x1=\"110\" y1=\"52\" x2=\"110\" y2=\"90\" stroke=\"#dc2626\" stroke-width=\"1.6\"/> <line x1=\"110\" y1=\"52\" x2=\"141\" y2=\"74\" stroke=\"#2563eb\" stroke-width=\"1.6\"/> <circle cx=\"110\" cy=\"52\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"114\" y=\"86\" font-size=\"9\" fill=\"#dc2626\">深1m</text> <text x=\"122\" y=\"71\" font-size=\"9\" fill=\"#0284c7\">3m</text> <text x=\"128\" y=\"61\" font-size=\"10\" fill=\"#2563eb\">R</text> <text x=\"86\" y=\"67\" font-size=\"9\" fill=\"#475569\">R-1</text> </svg>"
       }
     }
   },
@@ -26635,7 +26647,8 @@
           "summary": "掌握同圆或等圆中弧、弦、圆心角互化定理及公共弧加减证明套路。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "$OA=OB=AB=3$，$\\triangle OAB$ 为等边三角形，故 $\\angle AOB=60^\\circ$。"
+        "wrongFeedback": "$OA=OB=AB=3$，$\\triangle OAB$ 为等边三角形，故 $\\angle AOB=60^\\circ$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <polygon points=\"110,56 91,89 129,89\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"106\" y=\"49\" font-size=\"10\" fill=\"#1e293b\">O</text> <text x=\"91\" y=\"74\" font-size=\"10\" fill=\"#dc2626\">3</text> <text x=\"122\" y=\"74\" font-size=\"10\" fill=\"#dc2626\">3</text> <text x=\"106\" y=\"101\" font-size=\"10\" fill=\"#dc2626\">AB=3</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -26652,7 +26665,8 @@
         "correctFeedback": "正确答案为 35。",
         "correctDetail": "$\\angle AOE=180^\\circ-75^\\circ=105^\\circ$，三等分得 $35^\\circ$。",
         "wrongFeedback": "$\\angle AOE=180^\\circ-75^\\circ=105^\\circ$，三等分得 $35^\\circ$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"72\" y1=\"56\" x2=\"148\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"56\" x2=\"79\" y2=\"34\" stroke=\"#2563eb\" stroke-width=\"1.6\"/> <line x1=\"110\" y1=\"56\" x2=\"97\" y2=\"20\" stroke=\"#2563eb\" stroke-width=\"1.6\"/> <line x1=\"110\" y1=\"56\" x2=\"120\" y2=\"19\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"62\" y=\"59\" font-size=\"10\" fill=\"#1e293b\">A</text> <text x=\"151\" y=\"59\" font-size=\"10\" fill=\"#1e293b\">B</text> <text x=\"70\" y=\"33\" font-size=\"10\" fill=\"#2563eb\">C</text> <text x=\"93\" y=\"16\" font-size=\"10\" fill=\"#2563eb\">D</text> <text x=\"121\" y=\"16\" font-size=\"10\" fill=\"#dc2626\">E</text> <text x=\"120\" y=\"47\" font-size=\"9\" fill=\"#dc2626\">75°</text> </svg>"
       }
     }
   },
@@ -26882,7 +26896,8 @@
           "summary": "掌握圆周角定理及其推论，熟练实现圆内角度的跨位置转化。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "$C$ 在劣弧上，所对优弧度数为 $270^\\circ$，故 $\\angle ACB=135^\\circ$。"
+        "wrongFeedback": "$C$ 在劣弧上，所对优弧度数为 $270^\\circ$，故 $\\angle ACB=135^\\circ$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"110\" y1=\"56\" x2=\"78\" y2=\"36\" stroke=\"#2563eb\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"56\" x2=\"142\" y2=\"36\" stroke=\"#2563eb\" stroke-width=\"1.8\"/> <line x1=\"78\" y1=\"36\" x2=\"110\" y2=\"18\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <line x1=\"142\" y1=\"36\" x2=\"110\" y2=\"18\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"106\" y=\"70\" font-size=\"10\" fill=\"#1e293b\">O</text> <text x=\"101\" y=\"46\" font-size=\"9\" fill=\"#2563eb\">90°</text> <text x=\"68\" y=\"37\" font-size=\"10\" fill=\"#1e293b\">A</text> <text x=\"145\" y=\"37\" font-size=\"10\" fill=\"#1e293b\">B</text> <text x=\"106\" y=\"14\" font-size=\"10\" fill=\"#dc2626\">C(劣弧)</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -26899,7 +26914,8 @@
         "correctFeedback": "正确答案为 80。",
         "correctDetail": "同弧圆心角等于圆周角的 $2$ 倍，得 $80^\\circ$。",
         "wrongFeedback": "同弧圆心角等于圆周角的 $2$ 倍，得 $80^\\circ$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <line x1=\"110\" y1=\"56\" x2=\"80\" y2=\"79\" stroke=\"#2563eb\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"56\" x2=\"140\" y2=\"79\" stroke=\"#2563eb\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"18\" x2=\"80\" y2=\"79\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"18\" x2=\"140\" y2=\"79\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"106\" y=\"14\" font-size=\"10\" fill=\"#dc2626\">C(40°)</text> <text x=\"101\" y=\"72\" font-size=\"9\" fill=\"#2563eb\">∠AOB=?</text> <text x=\"70\" y=\"84\" font-size=\"10\" fill=\"#1e293b\">A</text> <text x=\"142\" y=\"84\" font-size=\"10\" fill=\"#1e293b\">B</text> </svg>"
       }
     }
   },
@@ -27129,7 +27145,8 @@
           "summary": "形成“见直径构直角、见直角找直径”的条件反射式几何解题策略。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "直径所对 $\\angle C=90^\\circ$，故 $\\angle B=90^\\circ-54^\\circ=36^\\circ$。"
+        "wrongFeedback": "直径所对 $\\angle C=90^\\circ$，故 $\\angle B=90^\\circ-54^\\circ=36^\\circ$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <polygon points=\"72,56 148,56 96,21\" fill=\"#dbeafe\" fill-opacity=\"0.45\" stroke=\"#1e293b\" stroke-width=\"1.8\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"61\" y=\"59\" font-size=\"10\" fill=\"#1e293b\">A</text> <text x=\"151\" y=\"59\" font-size=\"10\" fill=\"#1e293b\">B</text> <text x=\"92\" y=\"16\" font-size=\"10\" fill=\"#dc2626\">C(90°)</text> <text x=\"80\" y=\"52\" font-size=\"9\" fill=\"#2563eb\">54°</text> <text x=\"128\" y=\"52\" font-size=\"9\" fill=\"#dc2626\">?</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -27146,7 +27163,8 @@
         "correctFeedback": "正确答案为 50。",
         "correctDetail": "四点共圆，$\\angle BDC=\\angle BAC=40^\\circ$，故 $\\angle CBD=90^\\circ-40^\\circ=50^\\circ$。",
         "wrongFeedback": "四点共圆，$\\angle BDC=\\angle BAC=40^\\circ$，故 $\\angle CBD=90^\\circ-40^\\circ=50^\\circ$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#94a3b8\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/> <polygon points=\"72,56 100,20 148,56 122,92\" fill=\"#dbeafe\" fill-opacity=\"0.35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/> <line x1=\"72\" y1=\"56\" x2=\"148\" y2=\"56\" stroke=\"#2563eb\" stroke-width=\"1.6\"/> <line x1=\"100\" y1=\"20\" x2=\"122\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/> <text x=\"61\" y=\"59\" font-size=\"10\" fill=\"#1e293b\">B</text> <text x=\"97\" y=\"16\" font-size=\"10\" fill=\"#1e293b\">A(90°)</text> <text x=\"151\" y=\"59\" font-size=\"10\" fill=\"#1e293b\">D</text> <text x=\"120\" y=\"103\" font-size=\"10\" fill=\"#1e293b\">C(90°)</text> </svg>"
       }
     }
   },
@@ -27376,7 +27394,8 @@
           "summary": "掌握圆内接四边形对角互补、外角等于内对角及辅助补构圆内接四边形的倒角通法。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "$\\angle B=180^\\circ-122^\\circ=58^\\circ$，故 $\\angle AOC=2\\angle B=116^\\circ$。"
+        "wrongFeedback": "$\\angle B=180^\\circ-122^\\circ=58^\\circ$，故 $\\angle AOC=2\\angle B=116^\\circ$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <circle cx=\"110\" cy=\"56\" r=\"38\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <polygon points=\"78,36 142,36 138,82 82,82\" fill=\"#dbeafe\" fill-opacity=\"0.35\" stroke=\"#1e293b\" stroke-width=\"1.6\"/> <line x1=\"110\" y1=\"56\" x2=\"78\" y2=\"36\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"56\" x2=\"138\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"1.8\"/> <circle cx=\"110\" cy=\"56\" r=\"2.5\" fill=\"#dc2626\"/> <text x=\"68\" y=\"36\" font-size=\"10\" fill=\"#1e293b\">A</text> <text x=\"145\" y=\"36\" font-size=\"10\" fill=\"#1e293b\">B</text> <text x=\"141\" y=\"88\" font-size=\"10\" fill=\"#1e293b\">C</text> <text x=\"62\" y=\"92\" font-size=\"9\" fill=\"#2563eb\">D(122°)</text> <text x=\"113\" y=\"54\" font-size=\"9\" fill=\"#dc2626\">O</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -27393,7 +27412,8 @@
         "correctFeedback": "正确答案为 110。",
         "correctDetail": "$\\angle ACB=90^\\circ \\implies \\angle B=70^\\circ$，对角互补得 $\\angle D=110^\\circ$。",
         "wrongFeedback": "$\\angle ACB=90^\\circ \\implies \\angle B=70^\\circ$，对角互补得 $\\angle D=110^\\circ$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <path d=\"M 62 76 A 48 48 0 0 1 158 76 Z\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/> <polygon points=\"62,76 158,76 142,40 94,31\" fill=\"#dbeafe\" fill-opacity=\"0.4\" stroke=\"#1e293b\" stroke-width=\"1.6\"/> <line x1=\"62\" y1=\"76\" x2=\"142\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"1.5\"/> <text x=\"52\" y=\"80\" font-size=\"10\" fill=\"#1e293b\">A</text> <text x=\"161\" y=\"80\" font-size=\"10\" fill=\"#1e293b\">B</text> <text x=\"145\" y=\"38\" font-size=\"10\" fill=\"#1e293b\">C</text> <text x=\"86\" y=\"26\" font-size=\"10\" fill=\"#dc2626\">D(?)</text> <text x=\"80\" y=\"72\" font-size=\"9\" fill=\"#dc2626\">20°</text> </svg>"
       }
     }
   },
@@ -27623,7 +27643,8 @@
           "summary": "熟练运用弧长公式知二求一，并能准确拆解图形旋转与无滑动翻滚的弧长路径。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "$\\frac{120\\pi R}{180}=12\\pi \\implies R=18\\text{cm}$。"
+        "wrongFeedback": "$\\frac{120\\pi R}{180}=12\\pi \\implies R=18\\text{cm}$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <path d=\"M 110 82 L 66 56 A 50 50 0 0 1 154 56 Z\" fill=\"#eff6ff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/> <path d=\"M 66 56 A 50 50 0 0 1 154 56\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.6\"/> <circle cx=\"110\" cy=\"82\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"98\" y=\"68\" font-size=\"10\" fill=\"#2563eb\">120°</text> <text x=\"92\" y=\"25\" font-size=\"10\" fill=\"#dc2626\">l = 12π</text> <text x=\"72\" y=\"77\" font-size=\"10\" fill=\"#1e293b\">R=?</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -27640,7 +27661,8 @@
         "correctFeedback": "正确答案为 2。",
         "correctDetail": "$l = \\frac{60\\pi \\times 6}{180} = 2\\pi$，故 $k=2$。",
         "wrongFeedback": "$l = \\frac{60\\pi \\times 6}{180} = 2\\pi$，故 $k=2$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <path d=\"M 110 86 L 82 38 A 56 56 0 0 1 138 38 Z\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.6\"/> <path d=\"M 82 38 A 56 56 0 0 1 138 38\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.6\"/> <circle cx=\"110\" cy=\"86\" r=\"2.5\" fill=\"#1e293b\"/> <text x=\"102\" y=\"68\" font-size=\"10\" fill=\"#2563eb\">60°</text> <text x=\"78\" y=\"68\" font-size=\"10\" fill=\"#1e293b\">R=6</text> <text x=\"98\" y=\"24\" font-size=\"10\" fill=\"#dc2626\">l = kπ</text> </svg>"
       }
     }
   },
@@ -27870,7 +27892,8 @@
           "summary": "掌握扇形双公式及不规则阴影面积的“和差法”与“旋转等积割补法”。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "由 $S=\\frac{1}{2}lR$ 得 $300\\pi=\\frac{1}{2}\\times 10\\pi\\cdot R \\implies R=60$。"
+        "wrongFeedback": "由 $S=\\frac{1}{2}lR$ 得 $300\\pi=\\frac{1}{2}\\times 10\\pi\\cdot R \\implies R=60$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <path d=\"M 110 86 L 68 44 A 60 60 0 0 1 152 44 Z\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/> <path d=\"M 68 44 A 60 60 0 0 1 152 44\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/> <text x=\"95\" y=\"23\" font-size=\"10\" fill=\"#dc2626\">l = 10π</text> <text x=\"88\" y=\"60\" font-size=\"10\" fill=\"#1e293b\">S = 300π</text> <text x=\"64\" y=\"72\" font-size=\"10\" fill=\"#2563eb\">R=?</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -27887,7 +27910,8 @@
         "correctFeedback": "正确答案为 252。",
         "correctDetail": "$\\frac{120}{360}\\pi(30^2-12^2)=\\frac{1}{3}\\pi(756)=252\\pi$。",
         "wrongFeedback": "$\\frac{120}{360}\\pi(30^2-12^2)=\\frac{1}{3}\\pi(756)=252\\pi$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <path d=\"M 110 88 L 62 56 A 58 58 0 0 1 158 56 Z\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"1.8\"/> <path d=\"M 110 88 L 88 73 A 26 26 0 0 1 132 73 Z\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/> <text x=\"98\" y=\"84\" font-size=\"9\" fill=\"#475569\">120°</text> <text x=\"148\" y=\"80\" font-size=\"9\" fill=\"#d97706\">R=30</text> <text x=\"128\" y=\"86\" font-size=\"9\" fill=\"#64748b\">r=12</text> </svg>"
       }
     }
   },
@@ -28098,7 +28122,8 @@
           "summary": "打通圆锥立体量 $(r,h,l)$ 与展开扇形量 $(n,l)$ 的互换，掌握面积计算与侧面最短路径通法。"
         },
         "wrongTitle": "提示：请结合本节核心操作再核对一次",
-        "wrongFeedback": "母线 $l=5$，$S_{\\text{全}}=\\pi\\cdot 3\\cdot 5 + \\pi\\cdot 3^2=24\\pi$。"
+        "wrongFeedback": "母线 $l=5$，$S_{\\text{全}}=\\pi\\cdot 3\\cdot 5 + \\pi\\cdot 3^2=24\\pi$。",
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <polygon points=\"110,16 74,80 146,80\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.8\"/> <ellipse cx=\"110\" cy=\"80\" rx=\"36\" ry=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/> <line x1=\"110\" y1=\"16\" x2=\"110\" y2=\"80\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/> <line x1=\"110\" y1=\"80\" x2=\"146\" y2=\"80\" stroke=\"#16a34a\" stroke-width=\"1.6\"/> <text x=\"94\" y=\"54\" font-size=\"10\" fill=\"#dc2626\">h=4</text> <text x=\"122\" y=\"77\" font-size=\"10\" fill=\"#16a34a\">r=3</text> <text x=\"134\" y=\"48\" font-size=\"10\" fill=\"#2563eb\">l=5</text> </svg>"
       },
       "practice2": {
         "title": "练习二",
@@ -28115,7 +28140,8 @@
         "correctFeedback": "正确答案为 120。",
         "correctDetail": "$n = \\frac{360 \\times 2}{6} = 120^\\circ$。",
         "wrongFeedback": "$n = \\frac{360 \\times 2}{6} = 120^\\circ$。",
-        "specificWrongHints": []
+        "specificWrongHints": [],
+        "diagramSvg": "<svg viewBox=\"0 0 220 110\" class=\"w-full max-w-[220px] mx-auto block\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"220\" height=\"110\" rx=\"8\" fill=\"#f8fafc\"/> <polygon points=\"62,22 36,80 88,80\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.6\"/> <ellipse cx=\"62\" cy=\"80\" rx=\"26\" ry=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.6\"/> <text x=\"54\" y=\"98\" font-size=\"9\" fill=\"#1e293b\">r=2, l=6</text> <path d=\"M 156 80 L 122 46 A 48 48 0 0 1 190 46 Z\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/> <text x=\"148\" y=\"64\" font-size=\"10\" fill=\"#dc2626\">n=?</text> <text x=\"102\" y=\"58\" font-size=\"12\" fill=\"#64748b\">→</text> </svg>"
       }
     }
   },
@@ -37575,108 +37601,90 @@
   },
   "P137": {
     "procedureId": "P137",
-    "title": "运用完全平方公式及先提后套分解因式",
-    "exampleTitle": "因式分解：$2x^{2} - 12x + 18 =$ ______",
-    "exampleFormula": "先提公因式 $2$ $\\to$ 再套完全平方公式 $\\to$ 检查分解彻底",
-    "totalDuration": 24,
-    "scratchpadIdleHint": "",
-    "practiceSectionTitle": "公式法与先提后套因式分解",
-    "practiceSectionSub": "",
+    "title": "运用完全平方公式分解因式（含完全平方式识别与求参）",
+    "exampleTitle": "因式分解：$9x^{2} - 12x + 4$；并若 $x^{2} + mx + 81$ 是完全平方式，求常数 $m$。",
+    "exampleFormula": "$9x^{2} - 12x + 4 = (3x - 2)^{2}$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示“首平方、尾平方、中间 ±2ab”校验与双解求参）",
+    "practiceSectionTitle": "完全平方公式分解因式跟做练习",
+    "practiceSectionSub": "完成以下两道核心练习，巩固直接套用完全平方公式与中间项双解求参",
     "steps": [
       {
         "step": 1,
-        "name": "提取各项公因式 2",
+        "name": "找准首尾平方项底数 a=3x, b=2",
         "tStart": 0,
-        "tEnd": 8,
-        "explanation": "观察 $2x^{2} - 12x + 18$，三项系数 $2, -12, 18$ 有最大公约数 $2$，先提取公因式 $2$，得 $2(x^{2} - 6x + 9)$。"
+        "tEnd": 7,
+        "explanation": "将 $9x^{2}$ 改写为 $(3x)^{2}$，$4$ 改写为 $2^{2}$，锁定首尾底数 $a=3x$、$b=2$。"
       },
       {
         "step": 2,
-        "name": "识别括号内为完全平方式",
-        "tStart": 8,
-        "tEnd": 16,
-        "explanation": "括号内 $x^{2} - 6x + 9 = x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$，符合完全平方公式 $a^{2} - 2ab + b^{2}$ 的结构。"
+        "name": "验证中间项恰好等于 -2ab 并套公式",
+        "tStart": 7,
+        "tEnd": 14.5,
+        "explanation": "核算 $-2\\cdot 3x\\cdot 2=-12x$ 与原式中间项完全吻合，故 $9x^{2}-12x+4=(3x-2)^{2}$。"
       },
       {
         "step": 3,
-        "name": "套用完全平方公式彻底分解",
-        "tStart": 16,
-        "tEnd": 24,
-        "explanation": "将括号内套用完全平方公式化为 $(x - 3)^{2}$，检查各因式不能再分解，得出最终结果 $2(x - 3)^{2}$。"
+        "name": "完全平方式求中间项参数勿漏正负双解",
+        "tStart": 14.5,
+        "tEnd": 22,
+        "explanation": "对 $x^{2}+mx+81=x^{2}+mx+9^{2}$，中间项可为 $+2\\cdot x\\cdot 9$ 或 $-2\\cdot x\\cdot 9$，故 $m=\\pm 18$。"
       }
     ],
     "microBeats": [
       {
-        "time": 1,
+        "time": 0.6,
         "step": 1,
-        "label": "1.1 观察三项系数均有公约数 $2$"
+        "label": "1.1 改写首尾为 $(3x)^{2}$ 与 $2^{2}$"
       },
       {
-        "time": 4.5,
-        "step": 1,
-        "label": "1.2 提取公因式 $2$ 得 $2(x^{2} - 6x + 9)$"
-      },
-      {
-        "time": 10.5,
+        "time": 8,
         "step": 2,
-        "label": "2.1 核对 $x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$ 完全平方式结构"
+        "label": "2.1 核对中间项 $-12x=-2(3x)(2)$ 套公式"
       },
       {
-        "time": 18.5,
+        "time": 15.5,
         "step": 3,
-        "label": "3.1 套用完全平方公式得 $2(x - 3)^{2}$"
+        "label": "3.1 中间项求参 $m=\\pm 18$（防漏负解）"
       }
     ],
     "boardRows": [
       {
-        "rowId": "p25_row_0",
+        "rowId": "p137_row_0",
         "stepBadge": "原式",
         "appearAt": 0,
         "tokens": [
           {
-            "id": "p25_r0_orig",
-            "math": "$2x^{2} - 12x + 18$",
+            "id": "p137_r0_1",
+            "math": "$9x^{2} - 12x + 4$",
             "appearAt": 0,
             "dur": 0.01
           }
         ]
       },
       {
-        "rowId": "p25_row_1",
-        "stepBadge": "第 1 步 · 提公因式",
-        "appearAt": 2.5,
+        "rowId": "p137_row_1",
+        "stepBadge": "第 1 步 · 验结构",
+        "appearAt": 2.2,
         "tokens": [
           {
-            "id": "p25_r1_ext",
-            "math": "$= 2(x^{2} - 6x + 9)$",
-            "appearAt": 2.6,
-            "dur": 0.45
+            "id": "p137_r1_1",
+            "math": "$= (3x)^{2} - 2\\cdot(3x)\\cdot 2 + 2^{2} = (3x - 2)^{2}$",
+            "appearAt": 2.8,
+            "dur": 0.55
           }
         ]
       },
       {
-        "rowId": "p25_row_2",
-        "stepBadge": "第 2 步 · 识别公式结构",
-        "appearAt": 9,
-        "tokens": [
-          {
-            "id": "p25_r2_fmt",
-            "math": "$= 2(x^{2} - 2 \\cdot x \\cdot 3 + 3^{2})$",
-            "appearAt": 9.1,
-            "dur": 0.45
-          }
-        ]
-      },
-      {
-        "rowId": "p25_row_3",
-        "stepBadge": "第 3 步 · 彻底分解",
-        "appearAt": 17,
+        "rowId": "p137_row_2",
+        "stepBadge": "第 2 步 · 含参双解",
+        "appearAt": 15,
         "isConclusion": true,
         "tokens": [
           {
-            "id": "p25_r3_conc",
-            "math": "$= 2(x - 3)^{2}$。",
-            "appearAt": 17.1,
+            "id": "p137_r2_conc",
+            "math": "$x^{2}+mx+9^{2}$ 为完全平方式 $\\implies m = \\pm 18$",
+            "appearAt": 15.4,
             "dur": 0.6
           }
         ]
@@ -37684,151 +37692,108 @@
     ],
     "scratchpadCards": [
       {
-        "id": "p25_sp_1",
-        "title": "核心口诀 · 因式分解“一提、二套、三检查”",
+        "id": "p137_sp_1",
+        "title": "完全平方式判定口诀",
         "showStart": 0.8,
-        "showEnd": 23.8,
+        "showEnd": 21.5,
         "tokens": [
           {
-            "id": "p25_sp1_t1",
-            "math": "① 一提：有公因式先提公因式 $2$",
-            "appearAt": 2,
-            "dur": 0.4
-          },
-          {
-            "id": "p25_sp1_t2",
-            "math": "② 二套：三项 $x^{2}-6x+9$ 套完全平方公式",
-            "appearAt": 9.2,
-            "dur": 0.4
-          },
-          {
-            "id": "p25_sp1_t3",
-            "math": "③ 三检查：因式 $2$ 与 $(x - 3)$ 均不能再分解",
-            "appearAt": 17.2,
+            "id": "p137_sp1_t1",
+            "math": "首平方、尾平方（同正），积的 2 倍放中央（可正可负）",
+            "appearAt": 1.4,
             "dur": 0.45
           }
         ],
-        "note": "若直接观察不提公因式，往往无法看出完全平方结构，务必养成“先提后套”的习惯"
+        "note": "求中间项系数参数时必定有正、负两个解！"
       }
     ],
     "tokenHighlights": [
       {
-        "tokenId": "p25_r1_ext",
-        "tStart": 2.6,
-        "tEnd": 7.8,
-        "color": "teal"
-      },
-      {
-        "tokenId": "p25_r2_fmt",
-        "tStart": 9.1,
-        "tEnd": 15.8,
+        "tokenId": "p137_r1_1",
+        "tStart": 2.8,
+        "tEnd": 14.5,
         "color": "amber"
       },
       {
-        "tokenId": "p25_r3_conc",
-        "tStart": 17.1,
-        "tEnd": 23.5,
+        "tokenId": "p137_r2_conc",
+        "tStart": 15.4,
+        "tEnd": 21.5,
         "color": "teal"
       }
     ],
-    "svgAnnotations": [
-      {
-        "id": "p25_svg_s1",
-        "type": "arrow",
-        "fromToken": "p25_r0_orig",
-        "toToken": "p25_r1_ext",
-        "label": "先提公因式 2",
-        "color": "#0071E3",
-        "curveOffset": 26,
-        "tStart": 2.2,
-        "tDrawEnd": 3,
-        "tFadeStart": 7.2,
-        "tEnd": 7.8
-      },
-      {
-        "id": "p25_svg_s3",
-        "type": "arrow",
-        "fromToken": "p25_r2_fmt",
-        "toToken": "p25_r3_conc",
-        "label": "套完全平方公式",
-        "color": "#D97706",
-        "curveOffset": -26,
-        "tStart": 16.6,
-        "tDrawEnd": 17.4,
-        "tFadeStart": 22.8,
-        "tEnd": 23.5
-      }
-    ],
+    "svgAnnotations": [],
     "subtitles": [
       {
         "tStart": 0,
-        "tEnd": 8,
-        "text": "第一步“一提”：观察 $2x^{2} - 12x + 18$ 各项都有公因式 $2$，先提取公因式 $2$，得 $2(x^{2} - 6x + 9)$。",
-        "focusToken": "p25_r1_ext"
+        "tEnd": 7,
+        "text": "先把 $9x^{2}$ 写成 $(3x)^{2}$，$4$ 写成 $2^{2}$，锁定首尾底数。",
+        "focusToken": "p137_r1_1"
       },
       {
-        "tStart": 8,
-        "tEnd": 16,
-        "text": "第二步“二套”：括号内 $x^{2} - 6x + 9$ 恰好是 $x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$，符合完全平方公式结构。",
-        "focusToken": "p25_r2_fmt"
+        "tStart": 7,
+        "tEnd": 14.5,
+        "text": "核对中间项 $-12x$ 正好等于 $-2\\times 3x\\times 2$，直接写成 $(3x-2)^{2}$。",
+        "focusToken": "p137_r1_1"
       },
       {
-        "tStart": 16,
-        "tEnd": 24,
-        "text": "第三步写结果并检查：套公式分解为 $2(x - 3)^{2}$，检查各因式已分解彻底，横线上填 $2(x - 3)^{2}$！",
-        "focusToken": "p25_r3_conc"
+        "tStart": 14.5,
+        "tEnd": 22,
+        "text": "求中间项参数 $m$ 时，千万别漏掉正负双解，$m=\\pm 18$！",
+        "focusToken": "p137_r2_conc"
       }
     ],
     "practices": {
       "practice1": {
         "title": "练习一",
         "givenLabel": "",
-        "givenFormula": "把多项式 $3x^{2} - 12x + 12$ 彻底分解因式，结果是（　　）",
+        "givenFormula": "下列多项式中，能直接用完全平方公式分解因式的是（　　）",
         "extractedLabel": "",
         "extractedFormula": "",
         "questionText": "",
         "options": [
           {
             "key": "A",
-            "text": "A. $3(x - 2)^{2}$",
+            "text": "A. $x^{2} - 4x + 4$",
             "isCorrect": true
           },
           {
             "key": "B",
-            "text": "B. $3(x^{2} - 4x + 4)$",
+            "text": "B. $x^{2} + 2x + 4$",
             "isCorrect": false
           },
           {
             "key": "C",
-            "text": "C. $3(x + 2)^{2}$",
+            "text": "C. $x^{2} - 4x - 4$",
             "isCorrect": false
           }
         ],
         "correctFeedback": {
-          "title": "回答正确！先提公因式 3，再套完全平方公式：",
+          "title": "回答正确！",
           "calcLines": [
-            "$3x^{2} - 12x + 12 = 3(x^{2} - 4x + 4) = 3(x - 2)^{2}$"
+            "$x^{2}-4x+4=(x-2)^{2}$",
+            "B 项中间项应为 $4x$；C 项尾项 $-4$ 为负不能写成平方"
           ],
-          "summary": "遵循“一提公因式、二套公式、三检查彻底”。"
+          "summary": "首尾平方项必须同号，且中间项恰为两底数积的 2 倍。"
         },
-        "wrongTitle": "提示：先提公因式 3，再对括号内套完全平方公式",
-        "wrongFeedback": "$3x^{2} - 12x + 12 = 3(x^{2} - 4x + 4) = 3(x - 2)^{2}$。"
+        "wrongTitle": "提示：检查首尾是否同正、中间是否为 ±2ab",
+        "wrongFeedback": "只有 $x^{2}-4x+4=(x-2)^{2}$ 满足首尾同正且中间为 $-2\\cdot x\\cdot 2$，选 A。"
       },
       "practice2": {
         "title": "练习二",
         "givenLabel": "",
-        "givenFormula": "若 $2x^{2} + 8x + 8 = 2(x + p)^{2}$，则 $p =$ ______．",
+        "givenFormula": "若多项式 $9x^{2} + 12x + p$ 是完全平方式，分解为 $(3x+q)^{2}$，则 $p=$ ______，$q=$ ______．",
         "questionText": "",
-        "singleInput": true,
         "input1Prefix": "$p =$",
-        "input1Placeholder": "如 2",
-        "input1Suffix": "",
-        "expectedX": "2",
-        "expectedMin": "",
+        "input1Placeholder": "如 4",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 2",
+        "input2Suffix": "",
+        "expectedX": "4",
+        "expectedMin": "2",
         "allowOrderSwap": false,
-        "correctFeedback": "$p = 2$。",
-        "correctDetail": "先提公因式 $2$ 得 $2(x^{2} + 4x + 4)$，再套完全平方公式得 $2(x + 2)^{2}$，故 $p = 2$。",
-        "wrongFeedback": "先提公因式 $2$ 得 $2(x^{2} + 4x + 4) = 2(x + 2)^{2}$。",
+        "correctFeedback": "$12x=2\\cdot(3x)\\cdot 2$，故 $q=2$，$p=2^{2}=4$。",
+        "correctDetail": "由 $2\\cdot 3x\\cdot q=12x$ 得 $q=2$，常数项 $p=q^{2}=4$。",
+        "wrongFeedback": "由 $2\\times 3\\times q=12$ 得 $q=2$，尾项 $p=2^{2}=4$。",
         "specificWrongHints": []
       }
     }
@@ -41520,6 +41485,658 @@
         "correctFeedback": "$24'=24\\div 60=0.4^{\\circ}$ 得 $55.4^{\\circ}$；$\\angle AOE=90^{\\circ}-30^{\\circ}=60^{\\circ}$。",
         "correctDetail": "度分秒化度除以 60 得 $55.4$，正北与正东互余得 $60^{\\circ}$。",
         "wrongFeedback": "$55^{\\circ}24'=55+\\frac{24}{60}=55.4^{\\circ}$，$\\angle AOE=90^{\\circ}-30^{\\circ}=60^{\\circ}$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P158": {
+    "procedureId": "P158",
+    "title": "综合运用“先提公因式、再套公式”彻底分解因式与化简求值",
+    "exampleTitle": "因式分解：$2x^{2} - 12x + 18 =$ ______",
+    "exampleFormula": "先提公因式 $2$ $\\to$ 再套完全平方公式 $\\to$ 检查分解彻底",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "",
+    "practiceSectionTitle": "公式法与先提后套因式分解",
+    "practiceSectionSub": "",
+    "steps": [
+      {
+        "step": 1,
+        "name": "提取各项公因式 2",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "观察 $2x^{2} - 12x + 18$，三项系数 $2, -12, 18$ 有最大公约数 $2$，先提取公因式 $2$，得 $2(x^{2} - 6x + 9)$。"
+      },
+      {
+        "step": 2,
+        "name": "识别括号内为完全平方式",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "括号内 $x^{2} - 6x + 9 = x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$，符合完全平方公式 $a^{2} - 2ab + b^{2}$ 的结构。"
+      },
+      {
+        "step": 3,
+        "name": "套用完全平方公式彻底分解",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "将括号内套用完全平方公式化为 $(x - 3)^{2}$，检查各因式不能再分解，得出最终结果 $2(x - 3)^{2}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 观察三项系数均有公约数 $2$"
+      },
+      {
+        "time": 4.5,
+        "step": 1,
+        "label": "1.2 提取公因式 $2$ 得 $2(x^{2} - 6x + 9)$"
+      },
+      {
+        "time": 10.5,
+        "step": 2,
+        "label": "2.1 核对 $x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$ 完全平方式结构"
+      },
+      {
+        "time": 18.5,
+        "step": 3,
+        "label": "3.1 套用完全平方公式得 $2(x - 3)^{2}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p25_row_0",
+        "stepBadge": "原式",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p25_r0_orig",
+            "math": "$2x^{2} - 12x + 18$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p25_row_1",
+        "stepBadge": "第 1 步 · 提公因式",
+        "appearAt": 2.5,
+        "tokens": [
+          {
+            "id": "p25_r1_ext",
+            "math": "$= 2(x^{2} - 6x + 9)$",
+            "appearAt": 2.6,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p25_row_2",
+        "stepBadge": "第 2 步 · 识别公式结构",
+        "appearAt": 9,
+        "tokens": [
+          {
+            "id": "p25_r2_fmt",
+            "math": "$= 2(x^{2} - 2 \\cdot x \\cdot 3 + 3^{2})$",
+            "appearAt": 9.1,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p25_row_3",
+        "stepBadge": "第 3 步 · 彻底分解",
+        "appearAt": 17,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p25_r3_conc",
+            "math": "$= 2(x - 3)^{2}$。",
+            "appearAt": 17.1,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p25_sp_1",
+        "title": "核心口诀 · 因式分解“一提、二套、三检查”",
+        "showStart": 0.8,
+        "showEnd": 23.8,
+        "tokens": [
+          {
+            "id": "p25_sp1_t1",
+            "math": "① 一提：有公因式先提公因式 $2$",
+            "appearAt": 2,
+            "dur": 0.4
+          },
+          {
+            "id": "p25_sp1_t2",
+            "math": "② 二套：三项 $x^{2}-6x+9$ 套完全平方公式",
+            "appearAt": 9.2,
+            "dur": 0.4
+          },
+          {
+            "id": "p25_sp1_t3",
+            "math": "③ 三检查：因式 $2$ 与 $(x - 3)$ 均不能再分解",
+            "appearAt": 17.2,
+            "dur": 0.45
+          }
+        ],
+        "note": "若直接观察不提公因式，往往无法看出完全平方结构，务必养成“先提后套”的习惯"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p25_r1_ext",
+        "tStart": 2.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p25_r2_fmt",
+        "tStart": 9.1,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p25_r3_conc",
+        "tStart": 17.1,
+        "tEnd": 23.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "p25_svg_s1",
+        "type": "arrow",
+        "fromToken": "p25_r0_orig",
+        "toToken": "p25_r1_ext",
+        "label": "先提公因式 2",
+        "color": "#0071E3",
+        "curveOffset": 26,
+        "tStart": 2.2,
+        "tDrawEnd": 3,
+        "tFadeStart": 7.2,
+        "tEnd": 7.8
+      },
+      {
+        "id": "p25_svg_s3",
+        "type": "arrow",
+        "fromToken": "p25_r2_fmt",
+        "toToken": "p25_r3_conc",
+        "label": "套完全平方公式",
+        "color": "#D97706",
+        "curveOffset": -26,
+        "tStart": 16.6,
+        "tDrawEnd": 17.4,
+        "tFadeStart": 22.8,
+        "tEnd": 23.5
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步“一提”：观察 $2x^{2} - 12x + 18$ 各项都有公因式 $2$，先提取公因式 $2$，得 $2(x^{2} - 6x + 9)$。",
+        "focusToken": "p25_r1_ext"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步“二套”：括号内 $x^{2} - 6x + 9$ 恰好是 $x^{2} - 2 \\cdot x \\cdot 3 + 3^{2}$，符合完全平方公式结构。",
+        "focusToken": "p25_r2_fmt"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步写结果并检查：套公式分解为 $2(x - 3)^{2}$，检查各因式已分解彻底，横线上填 $2(x - 3)^{2}$！",
+        "focusToken": "p25_r3_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "把多项式 $3x^{2} - 12x + 12$ 彻底分解因式，结果是（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $3(x - 2)^{2}$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $3(x^{2} - 4x + 4)$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $3(x + 2)^{2}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！先提公因式 3，再套完全平方公式：",
+          "calcLines": [
+            "$3x^{2} - 12x + 12 = 3(x^{2} - 4x + 4) = 3(x - 2)^{2}$"
+          ],
+          "summary": "遵循“一提公因式、二套公式、三检查彻底”。"
+        },
+        "wrongTitle": "提示：先提公因式 3，再对括号内套完全平方公式",
+        "wrongFeedback": "$3x^{2} - 12x + 12 = 3(x^{2} - 4x + 4) = 3(x - 2)^{2}$。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "若 $2x^{2} + 8x + 8 = 2(x + p)^{2}$，则 $p =$ ______．",
+        "questionText": "",
+        "singleInput": true,
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 2",
+        "input1Suffix": "",
+        "expectedX": "2",
+        "expectedMin": "",
+        "allowOrderSwap": false,
+        "correctFeedback": "$p = 2$。",
+        "correctDetail": "先提公因式 $2$ 得 $2(x^{2} + 4x + 4)$，再套完全平方公式得 $2(x + 2)^{2}$，故 $p = 2$。",
+        "wrongFeedback": "先提公因式 $2$ 得 $2(x^{2} + 4x + 4) = 2(x + 2)^{2}$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P156": {
+    "procedureId": "P156",
+    "title": "辨别因式分解与整式乘法（含展开比系数求参）",
+    "exampleTitle": "辨别哪些变形是因式分解；并若 $x^{2}+mx-12=(x-3)(x+4)$，求常数 $m$。",
+    "exampleFormula": "多项式 $\\to$ 几个整式的积（因式分解）",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示因式分解三项判定标准与展开比系数求参）",
+    "practiceSectionTitle": "因式分解概念与互逆求参跟做练习",
+    "practiceSectionSub": "完成以下两道核心练习，巩固因式分解定义辨析与展开比系数求参",
+    "steps": [
+      {
+        "step": 1,
+        "name": "查方向：左为多项式、右为整式乘积",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "因式分解是把一个多项式化成几个整式的积；右边仍有加减号或从积变和（整式乘法）都不是因式分解。"
+      },
+      {
+        "step": 2,
+        "name": "反向展开右边因式乘积",
+        "tStart": 7,
+        "tEnd": 14.5,
+        "explanation": "把 $(x-3)(x+4)$ 按多项式乘法展开，得 $x^{2}+4x-3x-12=x^{2}+x-12$。"
+      },
+      {
+        "step": 3,
+        "name": "对照同类项系数求出 m = 1",
+        "tStart": 14.5,
+        "tEnd": 22,
+        "explanation": "将 $x^{2}+mx-12$ 与 $x^{2}+x-12$ 逐项对比，得一次项系数 $m=1$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 核对“左多右积、全为整式”"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 展开 $(x-3)(x+4)=x^{2}+x-12$"
+      },
+      {
+        "time": 15.5,
+        "step": 3,
+        "label": "3.1 对比系数得 $m=1$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p156_row_0",
+        "stepBadge": "概念红线",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p156_r0_1",
+            "math": "左：多项式 $\\rightarrow$ 右：几个整式的积",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p156_row_1",
+        "stepBadge": "第 1 步 · 展开右边",
+        "appearAt": 7.2,
+        "tokens": [
+          {
+            "id": "p156_r1_1",
+            "math": "$(x-3)(x+4) = x^{2} + x - 12$",
+            "appearAt": 7.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p156_row_2",
+        "stepBadge": "最终结论",
+        "appearAt": 15,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p156_r2_conc",
+            "math": "对比 $x^{2}+mx-12=x^{2}+x-12 \\implies m=1$",
+            "appearAt": 15.4,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p156_sp_1",
+        "title": "三大伪因式分解陷阱",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p156_sp1_t1",
+            "math": "① 右边留加减 ② 含分式 $\\frac{1}{x}$ ③ 左边是单项式",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "因式分解与整式乘法互为逆变形！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p156_r2_conc",
+        "tStart": 15.4,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "判断因式分解记住一条红线：左边必须是多项式，右边必须是几个整式的乘积。",
+        "focusToken": "p156_r0_1"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14.5,
+        "text": "遇到已知分解结果求参数，反向展开右边：$(x-3)(x+4)=x^{2}+x-12$。",
+        "focusToken": "p156_r1_1"
+      },
+      {
+        "tStart": 14.5,
+        "tEnd": 22,
+        "text": "与左边 $x^{2}+mx-12$ 逐项对照系数，立刻得出 $m=1$！",
+        "focusToken": "p156_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "下列从左到右的变形中，属于因式分解的是（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $(x+3)(x-3)=x^{2}-9$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $x^{2}+2x+1=x(x+2)+1$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $x^{2}-7x+6=(x-1)(x-6)$",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "A 是整式乘法；B 右边最外层仍是加法",
+            "C 把多项式化为了两个整式的乘积"
+          ],
+          "summary": "认准“左多右积、全为整式”即可秒杀辨析题。"
+        },
+        "wrongTitle": "提示：检查右边是否为纯整式乘积",
+        "wrongFeedback": "C 把多项式化为 $(x-1)(x-6)$ 两个整式的积，是因式分解，选 C。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "若多项式 $x^{2}+px+q$ 因式分解的结果为 $(x-3)(x+2)$，则 $p=$ ______，$q=$ ______．",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 -1",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 -6",
+        "input2Suffix": "",
+        "expectedX": "-1",
+        "expectedMin": "-6",
+        "allowOrderSwap": false,
+        "correctFeedback": "展开 $(x-3)(x+2)=x^{2}-x-6$，对比系数得 $p=-1$，$q=-6$。",
+        "correctDetail": "一次项系数 $-3+2=-1$，常数项 $(-3)\\times 2=-6$。",
+        "wrongFeedback": "展开 $(x-3)(x+2)=x^{2}-x-6$，故 $p=-1,q=-6$。",
+        "specificWrongHints": []
+      }
+    }
+  },
+  "P157": {
+    "procedureId": "P157",
+    "title": "提取多项式整体公因式（含相反因式符号转化）分解因式",
+    "exampleTitle": "因式分解：$2(a - 2) + 6x(2 - a)$",
+    "exampleFormula": "$2(a - 2) + 6x(2 - a) = 2(a - 2)(1 - 3x)$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "旁白草稿演算区（在此同步展示相反因式变号与整体提公因式防漏 1 流程）",
+    "practiceSectionTitle": "提取多项式整体公因式跟做练习",
+    "practiceSectionSub": "完成以下两道核心练习，巩固相反因式符号转化与提取后补留 1",
+    "steps": [
+      {
+        "step": 1,
+        "name": "将相反因式 (2-a) 转化为 -(a-2)",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "观察到 $(2-a)$ 与 $(a-2)$ 互为相反数，奇次幂提负号得 $+6x(2-a)=-6x(a-2)$。"
+      },
+      {
+        "step": 2,
+        "name": "连同公因数 2 整体提取 2(a-2)",
+        "tStart": 7,
+        "tEnd": 14.5,
+        "explanation": "第一项 $2(a-2)$ 恰好等于公因式本身，提出后括号内必须补留“$1$”；第二项留 $-3x$。"
+      },
+      {
+        "step": 3,
+        "name": "写出最简结果 2(a-2)(1-3x)",
+        "tStart": 14.5,
+        "tEnd": 22,
+        "explanation": "核对两因式无残余公因数，最终结果为 $2(a-2)(1-3x)$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.6,
+        "step": 1,
+        "label": "1.1 变号统一：$+6x(2-a)=-6x(a-2)$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 整体提取 $2(a-2)$，第一项补留 $1$"
+      },
+      {
+        "time": 15.5,
+        "step": 3,
+        "label": "3.1 核对结果 $2(a-2)(1-3x)$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p157_row_0",
+        "stepBadge": "原式",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p157_r0_1",
+            "math": "$2(a - 2) + 6x(2 - a)$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p157_row_1",
+        "stepBadge": "第 1 步 · 统一符号",
+        "appearAt": 2.2,
+        "tokens": [
+          {
+            "id": "p157_r1_1",
+            "math": "$= 2(a - 2) - 6x(a - 2)$",
+            "appearAt": 2.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p157_row_2",
+        "stepBadge": "第 2 步 · 整体提取",
+        "appearAt": 9,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p157_r2_conc",
+            "math": "$= 2(a - 2)(1 - 3x)$",
+            "appearAt": 9.6,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p157_sp_1",
+        "title": "相反因式奇偶次幂口诀",
+        "showStart": 0.8,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p157_sp1_t1",
+            "math": "奇次幂提负号：$(b-a)=-(a-b)$；偶次幂不变号：$(b-a)^{2}=(a-b)^{2}$",
+            "appearAt": 1.4,
+            "dur": 0.45
+          }
+        ],
+        "note": "整项被提走时，括号内千万记得留“1”！"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p157_r1_1",
+        "tStart": 2.8,
+        "tEnd": 8.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p157_r2_conc",
+        "tStart": 9.6,
+        "tEnd": 21.5,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "先看括号里的 $(a-2)$ 和 $(2-a)$ 互为相反数，提出负号统一为 $2(a-2)-6x(a-2)$。",
+        "focusToken": "p157_r1_1"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14.5,
+        "text": "连同公因数 $2$ 一起整体提取 $2(a-2)$，第一项完全提走要留 $1$，第二项剩 $-3x$。",
+        "focusToken": "p157_r2_conc"
+      },
+      {
+        "tStart": 14.5,
+        "tEnd": 22,
+        "text": "得到最终结果 $2(a-2)(1-3x)$！",
+        "focusToken": "p157_r2_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "把 $5(a-b) - m(b-a)$ 提公因式 $(a-b)$ 后，另一个因式是（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $5 + m$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $5 - m$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $m - 5$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！",
+          "calcLines": [
+            "$-m(b-a)=+m(a-b)$",
+            "故原式 $=(a-b)(5+m)$"
+          ],
+          "summary": "奇次幂互换位置前面变号，负负得正变成 $+m$。"
+        },
+        "wrongTitle": "提示：-m(b-a) 变号后得 +m(a-b)",
+        "wrongFeedback": "$5(a-b)-m(b-a)=5(a-b)+m(a-b)=(a-b)(5+m)$，选 A。"
+      },
+      "practice2": {
+        "title": "练习二",
+        "givenLabel": "",
+        "givenFormula": "因式分解 $2(a-1)^{2} - a + 1 = (a-1)(pa + q)$，则 $p=$ ______，$q=$ ______．",
+        "questionText": "",
+        "input1Prefix": "$p =$",
+        "input1Placeholder": "如 2",
+        "input2Prefix": "，$q =$",
+        "input2Placeholder": "如 -3",
+        "input2Suffix": "",
+        "expectedX": "2",
+        "expectedMin": "-3",
+        "allowOrderSwap": false,
+        "correctFeedback": "添括号得 $2(a-1)^{2}-(a-1)=(a-1)[2(a-1)-1]=(a-1)(2a-3)$，故 $p=2,q=-3$。",
+        "correctDetail": "合并 $2a-2-1=2a-3$，得 $p=2,q=-3$。",
+        "wrongFeedback": "先化为 $2(a-1)^{2}-(a-1)=(a-1)(2a-2-1)=(a-1)(2a-3)$，故 $p=2,q=-3$。",
         "specificWrongHints": []
       }
     }

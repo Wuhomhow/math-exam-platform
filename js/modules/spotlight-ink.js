@@ -1,8 +1,14 @@
 // ==========================================================================
-// 题典网 · 课堂投屏数位板手写与数学作图引擎 (Spotlight Ink Engine)
-// 纯原生 Pointer Events + Canvas 2D 矢量笔画栈（零外部依赖，支持 file:// 离线）
-// 支持：200Hz+ getCoalescedEvents 高频采样、数位板压感笔锋、笔尾橡皮擦识别、
-// 二次贝塞尔平滑、实/虚线辅助线、箭头、圆、矩形、直角坐标系、激光笔、整笔擦除与撤销重做
+// 题典网 · 课堂投屏 OneNote 级数位板无限画布引擎 (Spotlight Ink Engine v2)
+// 纯原生 Pointer Events + Canvas 2D 矢量引擎（零外部依赖，支持 file:// 离线）
+// 核心能力：
+// 1. World-Camera 无限画布（25%~300% 无级缩放、平移、适应全览、动态无限网格/点阵/横线底纹）
+// 2. 数位板 200Hz+ getCoalescedEvents 高频采样、压感笔锋、笔尾橡皮擦识别
+// 3. 套索圈选（移动、8向缩放、自由旋转、Alt 拖拽克隆、批量改色、删除）
+// 4. 插入/收拢垂直空白空间（Insert/Remove Space）
+// 5. 笔尖停顿 350ms “一笔成型”（自动规整为直线/三角形/矩形/四边形/圆）
+// 6. 双模矢量橡皮擦（整笔擦除 + 局部矢量切分擦除）
+// 7. 题目几何配图贴入画布、任意位置文本/公式批注、网格交点吸附与完整板书导出
 // ==========================================================================
 (function () {
   const COLOR_PALETTE = {
@@ -53,18 +59,70 @@
     { id: 'thick', label: '粗', width: 6.4 }
   ];
 
+  const ERASER_SIZES = [
+    { id: 'sm', label: '小', radius: 10 },
+    { id: 'md', label: '中', radius: 20 },
+    { id: 'lg', label: '大', radius: 34 }
+  ];
+
   const SHAPE_TOOLS = ['line', 'dashed', 'arrow', 'rect', 'circle', 'axes'];
-  const MAX_HISTORY = 60;
+  const GRID_STEP = 28;
+  const MAX_HISTORY = 70;
+  const MIN_ZOOM = 0.25;
+  const MAX_ZOOM = 3.0;
 
   let _strokeIdSeq = 1;
   function nextStrokeId() {
-    return `st_${_strokeIdSeq++}`;
+    return `el_${_strokeIdSeq++}`;
+  }
+
+  // Image cache for pinned question diagrams on canvas
+  const _imgCache = new Map();
+  function getLoadedImage(src, onLoadCb) {
+    if (!src) return null;
+    const cached = _imgCache.get(src);
+    if (cached) {
+      if (cached.complete && cached.naturalWidth > 0) return cached;
+      if (onLoadCb) cached.addEventListener('load', onLoadCb, { once: true });
+      return null;
+    }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    if (onLoadCb) img.addEventListener('load', onLoadCb, { once: true });
+    img.src = src;
+    _imgCache.set(src, img);
+    return img.complete && img.naturalWidth > 0 ? img : null;
   }
 
   function resolveColor(colorKey, theme, isHighlighter) {
     const t = theme === 'dark' ? 'dark' : 'light';
     const map = isHighlighter ? HIGHLIGHTER_PALETTE[t] : COLOR_PALETTE[t];
     return map[colorKey] || (colorKey && colorKey.startsWith('#') ? colorKey : map.primary);
+  }
+
+  // Convert lightweight inline LaTeX ($...$) to crisp Unicode math for canvas rendering
+  function formatInlineMathForCanvas(raw) {
+    if (!raw) return '';
+    return String(raw).replace(/\$([^$]+)\$/g, (_, expr) => {
+      let s = expr;
+      const reps = [
+        [/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)'],
+        [/\\sqrt\{([^}]+)\}/g, '√($1)'],
+        [/\\triangle/g, '△'], [/\\Delta/g, 'Δ'], [/\\angle/g, '∠'],
+        [/\\perp/g, '⊥'], [/\\parallel/g, '∥'], [/\\cong/g, '≌'], [/\\sim/g, '∽'],
+        [/\\because/g, '∵'], [/\\therefore/g, '∴'], [/\\pi/g, 'π'],
+        [/\\alpha/g, 'α'], [/\\beta/g, 'β'], [/\\gamma/g, 'γ'], [/\\theta/g, 'θ'],
+        [/\\le/g, '≤'], [/\\ge/g, '≥'], [/\\neq/g, '≠'], [/\\approx/g, '≈'],
+        [/\\pm/g, '±'], [/\\times/g, '×'], [/\\div/g, '÷'], [/\\cdot/g, '·'],
+        [/\\infty/g, '∞'], [/\\circ/g, '°'], [/\\degree/g, '°'],
+        [/\^2\b/g, '²'], [/\^3\b/g, '³'], [/\^0\b/g, '⁰'], [/\^1\b/g, '¹'],
+        [/\^\{2\}/g, '²'], [/\^\{3\}/g, '³'], [/\^\{-1\}/g, '⁻¹'],
+        [/_0\b/g, '₀'], [/_1\b/g, '₁'], [/_2\b/g, '₂'], [/_3\b/g, '₃'],
+        [/\\left|\\right/g, ''], [/\\text\{([^}]+)\}/g, '$1']
+      ];
+      for (const [re, to] of reps) s = s.replace(re, to);
+      return s.replace(/[{}]/g, '').trim();
+    });
   }
 
   function distToSegment(px, py, x1, y1, x2, y2) {
@@ -91,24 +149,365 @@
     };
   }
 
-  function cloneStrokes(strokes) {
-    return strokes.map(s => {
-      if (s.points) {
-        return Object.assign({}, s, { points: s.points.map(pt => ({ x: pt.x, y: pt.y, p: pt.p })) });
+  function pointInPolygon(px, py, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x, yi = poly[i].y;
+      const xj = poly[j].x, yj = poly[j].y;
+      const intersect = ((yi > py) !== (yj > py)) &&
+        (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function rdpSimplify(points, epsilon) {
+    if (points.length <= 2) return points.slice();
+    let maxDist = 0;
+    let index = 0;
+    const first = points[0];
+    const last = points[points.length - 1];
+    for (let i = 1; i < points.length - 1; i++) {
+      const d = distToSegment(points[i].x, points[i].y, first.x, first.y, last.x, last.y);
+      if (d > maxDist) {
+        maxDist = d;
+        index = i;
       }
-      return Object.assign({}, s);
-    });
+    }
+    if (maxDist > epsilon) {
+      const left = rdpSimplify(points.slice(0, index + 1), epsilon);
+      const right = rdpSimplify(points.slice(index), epsilon);
+      return left.slice(0, -1).concat(right);
+    }
+    return [first, last];
+  }
+
+  // Hold-to-Shape recognition (Ink-to-Shape on 350ms stylus pause)
+  function recognizeInkShape(stroke, unitScale) {
+    const pts = (stroke.points || []).map(p => ({ x: p.x * unitScale, y: p.y * unitScale }));
+    if (pts.length < 6) return null;
+
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    let totalLen = 0;
+    for (let i = 0; i < pts.length; i++) {
+      if (pts[i].x < minX) minX = pts[i].x;
+      if (pts[i].y < minY) minY = pts[i].y;
+      if (pts[i].x > maxX) maxX = pts[i].x;
+      if (pts[i].y > maxY) maxY = pts[i].y;
+      if (i > 0) totalLen += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    }
+    const bw = maxX - minX;
+    const bh = maxY - minY;
+    const diag = Math.hypot(bw, bh);
+    if (diag < 28) return null;
+
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    const endDist = Math.hypot(last.x - first.x, last.y - first.y);
+
+    // 1. Straight line check
+    if (endDist > 26 && totalLen / endDist < 1.18) {
+      let maxDev = 0;
+      for (const p of pts) {
+        const d = distToSegment(p.x, p.y, first.x, first.y, last.x, last.y);
+        if (d > maxDev) maxDev = d;
+      }
+      if (maxDev < Math.max(12, endDist * 0.095)) {
+        // Gentle horizontal/vertical snap within 6 degrees
+        let x2 = last.x, y2 = last.y;
+        const deg = Math.abs((Math.atan2(y2 - first.y, x2 - first.x) * 180) / Math.PI);
+        if (deg < 6 || Math.abs(deg - 180) < 6) y2 = first.y;
+        else if (Math.abs(deg - 90) < 6) x2 = first.x;
+        return {
+          label: '直线',
+          element: {
+            id: stroke.id,
+            kind: 'line',
+            colorKey: stroke.colorKey,
+            width: stroke.width,
+            x1: first.x / unitScale,
+            y1: first.y / unitScale,
+            x2: x2 / unitScale,
+            y2: y2 / unitScale
+          }
+        };
+      }
+    }
+
+    // 2. Closed loop -> Circle / Triangle / Rectangle / Quadrilateral
+    if (endDist < Math.max(38, diag * 0.36) && totalLen > diag * 1.8) {
+      // Centroid & circularity test
+      let cx = 0, cy = 0;
+      for (const p of pts) { cx += p.x; cy += p.y; }
+      cx /= pts.length;
+      cy /= pts.length;
+
+      let rSum = 0;
+      const radii = pts.map(p => {
+        const r = Math.hypot(p.x - cx, p.y - cy);
+        rSum += r;
+        return r;
+      });
+      const rMean = rSum / pts.length;
+      let variance = 0;
+      for (const r of radii) variance += (r - rMean) * (r - rMean);
+      const cv = Math.sqrt(variance / pts.length) / Math.max(1, rMean);
+      const aspect = Math.min(bw, bh) / Math.max(1, Math.max(bw, bh));
+
+      if (cv < 0.165 && aspect > 0.72) {
+        return {
+          label: '圆',
+          element: {
+            id: stroke.id,
+            kind: 'circle',
+            colorKey: stroke.colorKey,
+            width: stroke.width,
+            x1: cx / unitScale,
+            y1: cy / unitScale,
+            x2: (cx + rMean) / unitScale,
+            y2: cy / unitScale
+          }
+        };
+      }
+
+      // Polygon corner simplification (RDP)
+      const simplified = rdpSimplify(pts, Math.max(11, diag * 0.088));
+      const verts = simplified.slice();
+      if (verts.length >= 2 && Math.hypot(verts[0].x - verts[verts.length - 1].x, verts[0].y - verts[verts.length - 1].y) < Math.max(24, diag * 0.2)) {
+        verts.pop();
+      }
+
+      if (verts.length === 3) {
+        return {
+          label: '三角形',
+          element: {
+            id: stroke.id,
+            kind: 'polygon',
+            colorKey: stroke.colorKey,
+            width: stroke.width,
+            points: verts.map(v => ({ x: v.x / unitScale, y: v.y / unitScale }))
+          }
+        };
+      }
+
+      if (verts.length === 4) {
+        // Check if axis-aligned rectangle
+        let rightAngles = 0;
+        for (let i = 0; i < 4; i++) {
+          const prev = verts[(i + 3) % 4];
+          const cur = verts[i];
+          const next = verts[(i + 1) % 4];
+          const v1x = prev.x - cur.x, v1y = prev.y - cur.y;
+          const v2x = next.x - cur.x, v2y = next.y - cur.y;
+          const dot = v1x * v2x + v1y * v2y;
+          const denom = Math.max(1, Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y));
+          if (Math.abs(dot / denom) < 0.28) rightAngles++;
+        }
+        if (rightAngles >= 3) {
+          return {
+            label: '矩形',
+            element: {
+              id: stroke.id,
+              kind: 'rect',
+              colorKey: stroke.colorKey,
+              width: stroke.width,
+              x1: minX / unitScale,
+              y1: minY / unitScale,
+              x2: maxX / unitScale,
+              y2: maxY / unitScale
+            }
+          };
+        }
+        return {
+          label: '四边形',
+          element: {
+            id: stroke.id,
+            kind: 'polygon',
+            colorKey: stroke.colorKey,
+            width: stroke.width,
+            points: verts.map(v => ({ x: v.x / unitScale, y: v.y / unitScale }))
+          }
+        };
+      }
+    }
+
+    return null;
+  }
+
+  function cloneElement(el) {
+    if (el.points) {
+      return Object.assign({}, el, {
+        points: el.points.map(pt => (pt.p !== undefined ? { x: pt.x, y: pt.y, p: pt.p } : { x: pt.x, y: pt.y }))
+      });
+    }
+    return Object.assign({}, el);
+  }
+
+  function cloneStrokes(strokes) {
+    return strokes.map(cloneElement);
+  }
+
+  // Compute world-space bounding box of any canvas element
+  function getElementBounds(el) {
+    if (!el) return null;
+    if (el.kind === 'pen' || el.kind === 'highlighter' || el.kind === 'polygon') {
+      const pts = el.points || [];
+      if (!pts.length) return null;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const p of pts) {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      }
+      return { minX, minY, maxX, maxY };
+    }
+    if (el.kind === 'circle') {
+      const r = Math.hypot(el.x2 - el.x1, el.y2 - el.y1);
+      return { minX: el.x1 - r, minY: el.y1 - r, maxX: el.x1 + r, maxY: el.y1 + r };
+    }
+    if (el.kind === 'image' || el.kind === 'text') {
+      const cx = el.x + el.w * 0.5;
+      const cy = el.y + el.h * 0.5;
+      const rot = el.rotation || 0;
+      if (!rot) {
+        return { minX: el.x, minY: el.y, maxX: el.x + el.w, maxY: el.y + el.h };
+      }
+      const cos = Math.cos(rot), sin = Math.sin(rot);
+      const hw = el.w * 0.5, hh = el.h * 0.5;
+      const corners = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const [dx, dy] of corners) {
+        const rx = cx + dx * cos - dy * sin;
+        const ry = cy + dx * sin + dy * cos;
+        if (rx < minX) minX = rx;
+        if (ry < minY) minY = ry;
+        if (rx > maxX) maxX = rx;
+        if (ry > maxY) maxY = ry;
+      }
+      return { minX, minY, maxX, maxY };
+    }
+    // line, dashed, arrow, rect, axes
+    return {
+      minX: Math.min(el.x1, el.x2),
+      minY: Math.min(el.y1, el.y2),
+      maxX: Math.max(el.x1, el.x2),
+      maxY: Math.max(el.y1, el.y2)
+    };
+  }
+
+  function getSelectionBounds(elements) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    let found = false;
+    for (const el of elements) {
+      const b = getElementBounds(el);
+      if (!b) continue;
+      found = true;
+      if (b.minX < minX) minX = b.minX;
+      if (b.minY < minY) minY = b.minY;
+      if (b.maxX > maxX) maxX = b.maxX;
+      if (b.maxY > maxY) maxY = b.maxY;
+    }
+    return found ? { minX, minY, maxX, maxY } : null;
+  }
+
+  function translateElement(el, dx, dy) {
+    if (el.points) {
+      for (const p of el.points) {
+        p.x += dx;
+        p.y += dy;
+      }
+    } else if (el.kind === 'image' || el.kind === 'text') {
+      el.x += dx;
+      el.y += dy;
+    } else {
+      el.x1 += dx; el.y1 += dy;
+      el.x2 += dx; el.y2 += dy;
+    }
+  }
+
+  function scaleElement(el, ox, oy, sx, sy) {
+    if (el.points) {
+      for (const p of el.points) {
+        p.x = ox + (p.x - ox) * sx;
+        p.y = oy + (p.y - oy) * sy;
+      }
+    } else if (el.kind === 'image' || el.kind === 'text') {
+      const cx = el.x + el.w * 0.5;
+      const cy = el.y + el.h * 0.5;
+      const ncx = ox + (cx - ox) * sx;
+      const ncy = oy + (cy - oy) * sy;
+      el.w = Math.max(24, el.w * Math.abs(sx));
+      el.h = Math.max(20, el.h * Math.abs(sy));
+      el.x = ncx - el.w * 0.5;
+      el.y = ncy - el.h * 0.5;
+      if (el.kind === 'text' && el.fontSize) {
+        el.fontSize = Math.max(12, Math.min(72, el.fontSize * Math.abs(sy)));
+      }
+    } else {
+      el.x1 = ox + (el.x1 - ox) * sx;
+      el.y1 = oy + (el.y1 - oy) * sy;
+      el.x2 = ox + (el.x2 - ox) * sx;
+      el.y2 = oy + (el.y2 - oy) * sy;
+    }
+  }
+
+  function rotatePoint(x, y, cx, cy, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const dx = x - cx;
+    const dy = y - cy;
+    return {
+      x: cx + dx * cos - dy * sin,
+      y: cy + dx * sin + dy * cos
+    };
+  }
+
+  function rotateElement(el, cx, cy, angle) {
+    if (el.kind === 'rect') {
+      // Convert rect to polygon so rotation is lossless!
+      const l = Math.min(el.x1, el.x2), r = Math.max(el.x1, el.x2);
+      const t = Math.min(el.y1, el.y2), b = Math.max(el.y1, el.y2);
+      el.kind = 'polygon';
+      el.points = [
+        rotatePoint(l, t, cx, cy, angle),
+        rotatePoint(r, t, cx, cy, angle),
+        rotatePoint(r, b, cx, cy, angle),
+        rotatePoint(l, b, cx, cy, angle)
+      ];
+      delete el.x1; delete el.y1; delete el.x2; delete el.y2;
+      return;
+    }
+    if (el.points) {
+      for (const p of el.points) {
+        const rp = rotatePoint(p.x, p.y, cx, cy, angle);
+        p.x = rp.x;
+        p.y = rp.y;
+      }
+    } else if (el.kind === 'image' || el.kind === 'text') {
+      const ecx = el.x + el.w * 0.5;
+      const ecy = el.y + el.h * 0.5;
+      const rp = rotatePoint(ecx, ecy, cx, cy, angle);
+      el.x = rp.x - el.w * 0.5;
+      el.y = rp.y - el.h * 0.5;
+      el.rotation = (el.rotation || 0) + angle;
+    } else {
+      const p1 = rotatePoint(el.x1, el.y1, cx, cy, angle);
+      const p2 = rotatePoint(el.x2, el.y2, cx, cy, angle);
+      el.x1 = p1.x; el.y1 = p1.y;
+      el.x2 = p2.x; el.y2 = p2.y;
+    }
   }
 
   // 会话级内存板书状态存储（不写入 localStorage）
-  // key: questionId -> { stem: BoardData, scratchPages: BoardData[], activeScratchPage: 0, pattern: 'blank' }
   const sessionStore = new Map();
 
   function createEmptyBoardData() {
     return {
       strokes: [],
       undoStack: [],
-      redoStack: []
+      redoStack: [],
+      camera: { panX: 0, panY: 0, zoom: 1 }
     };
   }
 
@@ -131,9 +530,138 @@
     return rec.scratchPages.some(pg => pg.strokes.length > 0);
   }
 
-  // Draw a single vector stroke on ctx given logical canvas width `w`
-  function drawStrokeOnCtx(ctx, stroke, w, theme, isPreview) {
-    if (!stroke || w <= 0) return;
+  // Draw dynamic infinite background pattern on canvas in world coordinates
+  function drawInfinitePattern(ctx, cssW, cssH, camera, pattern, theme) {
+    const isDark = theme === 'dark';
+    ctx.save();
+    ctx.fillStyle = isDark ? '#16191F' : '#FFFFFF';
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    if (pattern === 'blank') {
+      ctx.restore();
+      return;
+    }
+
+    const { panX, panY, zoom } = camera;
+    const minWX = -panX / zoom;
+    const minWY = -panY / zoom;
+    const maxWX = (cssW - panX) / zoom;
+    const maxWY = (cssH - panY) / zoom;
+
+    // Adaptive step so zoomed-out grid never turns into solid mud
+    let step = pattern === 'ruled' ? 36 : (pattern === 'dot' ? 24 : GRID_STEP);
+    if (step * zoom < 10) step *= 2;
+    if (step * zoom < 10) step *= 2;
+
+    const startX = Math.floor(minWX / step) * step;
+    const startY = Math.floor(minWY / step) * step;
+
+    if (pattern === 'grid') {
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.068)' : 'rgba(0, 113, 227, 0.095)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let wx = startX; wx <= maxWX; wx += step) {
+        const sx = Math.round(wx * zoom + panX) + 0.5;
+        ctx.moveTo(sx, 0);
+        ctx.lineTo(sx, cssH);
+      }
+      for (let wy = startY; wy <= maxWY; wy += step) {
+        const sy = Math.round(wy * zoom + panY) + 0.5;
+        ctx.moveTo(0, sy);
+        ctx.lineTo(cssW, sy);
+      }
+      ctx.stroke();
+    } else if (pattern === 'dot') {
+      ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.24)' : 'rgba(29, 29, 31, 0.22)';
+      const r = Math.max(1, Math.min(2.2, 1.3 * zoom));
+      for (let wx = startX; wx <= maxWX; wx += step) {
+        const sx = wx * zoom + panX;
+        for (let wy = startY; wy <= maxWY; wy += step) {
+          const sy = wy * zoom + panY;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    } else if (pattern === 'ruled') {
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.085)' : 'rgba(0, 113, 227, 0.13)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let wy = startY; wy <= maxWY; wy += step) {
+        const sy = Math.round(wy * zoom + panY) + 0.5;
+        ctx.moveTo(0, sy);
+        ctx.lineTo(cssW, sy);
+      }
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // Draw a single vector element on ctx given `unitScale` (cssWidth for anchored, 1 for infinite)
+  function drawStrokeOnCtx(ctx, stroke, unitScale, theme, isPreview, onImgLoaded) {
+    if (!stroke || unitScale <= 0) return;
+
+    // Pinned Image Element
+    if (stroke.kind === 'image') {
+      const img = getLoadedImage(stroke.src, onImgLoaded);
+      const x = stroke.x * unitScale;
+      const y = stroke.y * unitScale;
+      const w = stroke.w * unitScale;
+      const h = stroke.h * unitScale;
+      ctx.save();
+      const cx = x + w * 0.5;
+      const cy = y + h * 0.5;
+      if (stroke.rotation) {
+        ctx.translate(cx, cy);
+        ctx.rotate(stroke.rotation);
+        ctx.translate(-cx, -cy);
+      }
+      // White backing on dark blackboard so black geometry lines stay crisp
+      ctx.fillStyle = theme === 'dark' ? 'rgba(255, 255, 255, 0.96)' : '#FFFFFF';
+      ctx.strokeStyle = theme === 'dark' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x - 6, y - 6, w + 12, h + 12, 8) : ctx.rect(x - 6, y - 6, w + 12, h + 12);
+      ctx.fill();
+      ctx.stroke();
+      if (img) {
+        ctx.drawImage(img, x, y, w, h);
+      }
+      ctx.restore();
+      return;
+    }
+
+    // Text / Formula Element
+    if (stroke.kind === 'text') {
+      const x = stroke.x * unitScale;
+      const y = stroke.y * unitScale;
+      const w = stroke.w * unitScale;
+      const h = stroke.h * unitScale;
+      const fontSize = (stroke.fontSize || 20) * (unitScale === 1 ? 1 : 1);
+      const color = resolveColor(stroke.colorKey, theme, false);
+      const formatted = formatInlineMathForCanvas(stroke.text || '');
+      const lines = formatted.split('\n');
+
+      ctx.save();
+      const cx = x + w * 0.5;
+      const cy = y + h * 0.5;
+      if (stroke.rotation) {
+        ctx.translate(cx, cy);
+        ctx.rotate(stroke.rotation);
+        ctx.translate(-cx, -cy);
+      }
+      ctx.fillStyle = color;
+      ctx.font = `500 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif`;
+      ctx.textBaseline = 'top';
+      const lineH = fontSize * 1.42;
+      for (let i = 0; i < lines.length; i++) {
+        ctx.fillText(lines[i], x + 4, y + 4 + i * lineH);
+      }
+      ctx.restore();
+      return;
+    }
+
     const isHl = stroke.kind === 'highlighter';
     const color = resolveColor(stroke.colorKey, theme, isHl);
     const baseW = stroke.width || 3.5;
@@ -150,18 +678,18 @@
       const pts = stroke.points || [];
       if (pts.length === 1) {
         ctx.beginPath();
-        ctx.arc(pts[0].x * w, pts[0].y * w, (baseW * 4.4) / 2, 0, Math.PI * 2);
+        ctx.arc(pts[0].x * unitScale, pts[0].y * unitScale, (baseW * 4.4) / 2, 0, Math.PI * 2);
         ctx.fill();
       } else if (pts.length >= 2) {
         ctx.beginPath();
-        ctx.moveTo(pts[0].x * w, pts[0].y * w);
+        ctx.moveTo(pts[0].x * unitScale, pts[0].y * unitScale);
         for (let i = 1; i < pts.length - 1; i++) {
-          const xc = ((pts[i].x + pts[i + 1].x) * 0.5) * w;
-          const yc = ((pts[i].y + pts[i + 1].y) * 0.5) * w;
-          ctx.quadraticCurveTo(pts[i].x * w, pts[i].y * w, xc, yc);
+          const xc = ((pts[i].x + pts[i + 1].x) * 0.5) * unitScale;
+          const yc = ((pts[i].y + pts[i + 1].y) * 0.5) * unitScale;
+          ctx.quadraticCurveTo(pts[i].x * unitScale, pts[i].y * unitScale, xc, yc);
         }
         const last = pts[pts.length - 1];
-        ctx.lineTo(last.x * w, last.y * w);
+        ctx.lineTo(last.x * unitScale, last.y * unitScale);
         ctx.stroke();
       }
       ctx.restore();
@@ -177,7 +705,7 @@
       if (pts.length === 1) {
         const r = Math.max(0.8, (baseW * (pts[0].p || 0.65)) * 0.65);
         ctx.beginPath();
-        ctx.arc(pts[0].x * w, pts[0].y * w, r, 0, Math.PI * 2);
+        ctx.arc(pts[0].x * unitScale, pts[0].y * unitScale, r, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
         return;
@@ -186,31 +714,29 @@
       if (!stroke.usePressure) {
         ctx.lineWidth = baseW;
         ctx.beginPath();
-        ctx.moveTo(pts[0].x * w, pts[0].y * w);
+        ctx.moveTo(pts[0].x * unitScale, pts[0].y * unitScale);
         for (let i = 1; i < pts.length - 1; i++) {
-          const xc = ((pts[i].x + pts[i + 1].x) * 0.5) * w;
-          const yc = ((pts[i].y + pts[i + 1].y) * 0.5) * w;
-          ctx.quadraticCurveTo(pts[i].x * w, pts[i].y * w, xc, yc);
+          const xc = ((pts[i].x + pts[i + 1].x) * 0.5) * unitScale;
+          const yc = ((pts[i].y + pts[i + 1].y) * 0.5) * unitScale;
+          ctx.quadraticCurveTo(pts[i].x * unitScale, pts[i].y * unitScale, xc, yc);
         }
         const last = pts[pts.length - 1];
-        ctx.lineTo(last.x * w, last.y * w);
+        ctx.lineTo(last.x * unitScale, last.y * unitScale);
         ctx.stroke();
       } else {
-        // Variable-width quadratic Bézier segments for natural tablet ink feel
-        let prevMidX = pts[0].x * w;
-        let prevMidY = pts[0].y * w;
+        let prevMidX = pts[0].x * unitScale;
+        let prevMidY = pts[0].y * unitScale;
         for (let i = 1; i < pts.length; i++) {
           const p0 = pts[i - 1];
           const p1 = pts[i];
-          const x0 = p0.x * w;
-          const y0 = p0.y * w;
-          const x1 = p1.x * w;
-          const y1 = p1.y * w;
+          const x0 = p0.x * unitScale;
+          const y0 = p0.y * unitScale;
+          const x1 = p1.x * unitScale;
+          const y1 = p1.y * unitScale;
           const midX = i === pts.length - 1 ? x1 : (x0 + x1) * 0.5;
           const midY = i === pts.length - 1 ? y1 : (y0 + y1) * 0.5;
           const pressure = ((p0.p || 0.5) + (p1.p || 0.5)) * 0.5;
-          const lw = Math.max(1.0, baseW * (0.42 + pressure * 1.12));
-          ctx.lineWidth = lw;
+          ctx.lineWidth = Math.max(1.0, baseW * (0.42 + pressure * 1.12));
           ctx.beginPath();
           ctx.moveTo(prevMidX, prevMidY);
           ctx.quadraticCurveTo(x0, y0, midX, midY);
@@ -223,11 +749,27 @@
       return;
     }
 
+    if (stroke.kind === 'polygon') {
+      const pts = stroke.points || [];
+      if (pts.length >= 2) {
+        ctx.lineWidth = baseW;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x * unitScale, pts[0].y * unitScale);
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineTo(pts[i].x * unitScale, pts[i].y * unitScale);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
+
     // Geometric shapes
-    const x1 = stroke.x1 * w;
-    const y1 = stroke.y1 * w;
-    const x2 = stroke.x2 * w;
-    const y2 = stroke.y2 * w;
+    const x1 = stroke.x1 * unitScale;
+    const y1 = stroke.y1 * unitScale;
+    const x2 = stroke.x2 * unitScale;
+    const y2 = stroke.y2 * unitScale;
     ctx.lineWidth = baseW;
 
     if (stroke.kind === 'line') {
@@ -262,7 +804,6 @@
       ctx.beginPath();
       ctx.arc(x1, y1, r, 0, Math.PI * 2);
       ctx.stroke();
-      // Draw subtle center mark while previewing or as tiny dot
       if (isPreview) {
         ctx.save();
         ctx.lineWidth = 1.5;
@@ -289,7 +830,6 @@
         const cy = (top + bottom) * 0.5;
         const head = Math.max(9, baseW * 3.0);
 
-        // X axis
         ctx.beginPath();
         ctx.moveTo(left, cy);
         ctx.lineTo(right, cy);
@@ -298,7 +838,6 @@
         ctx.lineTo(right - head, cy + head * 0.55);
         ctx.stroke();
 
-        // Y axis
         ctx.beginPath();
         ctx.moveTo(cx, bottom);
         ctx.lineTo(cx, top);
@@ -307,30 +846,24 @@
         ctx.lineTo(cx + head * 0.55, top + head);
         ctx.stroke();
 
-        // Ticks
         const step = Math.max(24, Math.min(44, Math.round(Math.min(boxW, boxH) / 7)));
         ctx.save();
         ctx.lineWidth = Math.max(1.2, baseW * 0.55);
         ctx.beginPath();
         for (let tx = cx + step; tx < right - head - 4; tx += step) {
-          ctx.moveTo(tx, cy - 4);
-          ctx.lineTo(tx, cy + 4);
+          ctx.moveTo(tx, cy - 4); ctx.lineTo(tx, cy + 4);
         }
         for (let tx = cx - step; tx > left + 4; tx -= step) {
-          ctx.moveTo(tx, cy - 4);
-          ctx.lineTo(tx, cy + 4);
+          ctx.moveTo(tx, cy - 4); ctx.lineTo(tx, cy + 4);
         }
         for (let ty = cy - step; ty > top + head + 4; ty -= step) {
-          ctx.moveTo(cx - 4, ty);
-          ctx.lineTo(cx + 4, ty);
+          ctx.moveTo(cx - 4, ty); ctx.lineTo(cx + 4, ty);
         }
         for (let ty = cy + step; ty < bottom - 4; ty += step) {
-          ctx.moveTo(cx - 4, ty);
-          ctx.lineTo(cx + 4, ty);
+          ctx.moveTo(cx - 4, ty); ctx.lineTo(cx + 4, ty);
         }
         ctx.stroke();
 
-        // Labels x, y, O
         ctx.font = `italic 600 ${Math.max(13, Math.round(baseW * 4.4))}px Georgia, serif`;
         ctx.textBaseline = 'middle';
         ctx.fillText('x', right - 10, cy + 16);
@@ -343,37 +876,50 @@
     ctx.restore();
   }
 
-  function hitTestStroke(stroke, px, py, w, radius) {
-    if (!stroke || w <= 0) return false;
+  function hitTestStroke(stroke, px, py, unitScale, radius) {
+    if (!stroke || unitScale <= 0) return false;
     const tol = Math.max(radius, (stroke.width || 3.5) * (stroke.kind === 'highlighter' ? 2.5 : 1.4));
+
+    if (stroke.kind === 'image' || stroke.kind === 'text') {
+      const b = getElementBounds(stroke);
+      if (!b) return false;
+      return px >= b.minX * unitScale - tol && px <= b.maxX * unitScale + tol &&
+             py >= b.minY * unitScale - tol && py <= b.maxY * unitScale + tol;
+    }
 
     if (stroke.kind === 'pen' || stroke.kind === 'highlighter') {
       const pts = stroke.points || [];
       if (pts.length === 0) return false;
       if (pts.length === 1) {
-        return Math.hypot(px - pts[0].x * w, py - pts[0].y * w) <= tol;
+        return Math.hypot(px - pts[0].x * unitScale, py - pts[0].y * unitScale) <= tol;
       }
       for (let i = 1; i < pts.length; i++) {
-        if (distToSegment(px, py, pts[i - 1].x * w, pts[i - 1].y * w, pts[i].x * w, pts[i].y * w) <= tol) {
+        if (distToSegment(px, py, pts[i - 1].x * unitScale, pts[i - 1].y * unitScale, pts[i].x * unitScale, pts[i].y * unitScale) <= tol) {
           return true;
         }
       }
       return false;
     }
 
-    const x1 = stroke.x1 * w;
-    const y1 = stroke.y1 * w;
-    const x2 = stroke.x2 * w;
-    const y2 = stroke.y2 * w;
+    if (stroke.kind === 'polygon') {
+      const pts = stroke.points || [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % pts.length];
+        if (distToSegment(px, py, a.x * unitScale, a.y * unitScale, b.x * unitScale, b.y * unitScale) <= tol) return true;
+      }
+      return false;
+    }
+
+    const x1 = stroke.x1 * unitScale, y1 = stroke.y1 * unitScale;
+    const x2 = stroke.x2 * unitScale, y2 = stroke.y2 * unitScale;
 
     if (stroke.kind === 'line' || stroke.kind === 'dashed' || stroke.kind === 'arrow') {
       return distToSegment(px, py, x1, y1, x2, y2) <= tol;
     }
     if (stroke.kind === 'rect') {
-      const l = Math.min(x1, x2);
-      const r = Math.max(x1, x2);
-      const t = Math.min(y1, y2);
-      const b = Math.max(y1, y2);
+      const l = Math.min(x1, x2), r = Math.max(x1, x2);
+      const t = Math.min(y1, y2), b = Math.max(y1, y2);
       return (
         distToSegment(px, py, l, t, r, t) <= tol ||
         distToSegment(px, py, r, t, r, b) <= tol ||
@@ -387,32 +933,136 @@
       return Math.abs(distC - radiusC) <= tol || distC <= tol;
     }
     if (stroke.kind === 'axes') {
-      const l = Math.min(x1, x2);
-      const r = Math.max(x1, x2);
-      const t = Math.min(y1, y2);
-      const b = Math.max(y1, y2);
-      const cx = (l + r) * 0.5;
-      const cy = (t + b) * 0.5;
+      const l = Math.min(x1, x2), r = Math.max(x1, x2);
+      const t = Math.min(y1, y2), b = Math.max(y1, y2);
+      const cx = (l + r) * 0.5, cy = (t + b) * 0.5;
       return distToSegment(px, py, l, cy, r, cy) <= tol || distToSegment(px, py, cx, t, cx, b) <= tol;
     }
     return false;
   }
 
-  // InkSurface manages one interactive drawing surface (static canvas + active/laser overlay)
+  // Partial vector eraser: splits pen/highlighter/line/dashed strokes at eraser circle
+  function splitStrokeByEraser(stroke, px, py, unitScale, radius) {
+    if (!stroke) return { changed: false, results: [stroke] };
+    if (stroke.kind === 'pen' || stroke.kind === 'highlighter') {
+      const pts = stroke.points || [];
+      if (pts.length === 0) return { changed: false, results: [] };
+      const r = Math.max(radius, (stroke.width || 3.5) * 0.8);
+      const segments = [];
+      let cur = [];
+      let hitAny = false;
+      for (let i = 0; i < pts.length; i++) {
+        const d = Math.hypot(pts[i].x * unitScale - px, pts[i].y * unitScale - py);
+        if (d <= r) {
+          hitAny = true;
+          if (cur.length >= 2) segments.push(cur);
+          cur = [];
+        } else {
+          cur.push(pts[i]);
+        }
+      }
+      if (!hitAny) return { changed: false, results: [stroke] };
+      if (cur.length >= 2) segments.push(cur);
+      const out = segments.map(seg => Object.assign({}, stroke, { id: nextStrokeId(), points: seg }));
+      return { changed: true, results: out };
+    }
+
+    if (stroke.kind === 'line' || stroke.kind === 'dashed') {
+      const x1 = stroke.x1 * unitScale, y1 = stroke.y1 * unitScale;
+      const x2 = stroke.x2 * unitScale, y2 = stroke.y2 * unitScale;
+      if (distToSegment(px, py, x1, y1, x2, y2) > radius) {
+        return { changed: false, results: [stroke] };
+      }
+      // Parametric ray-circle intersection to clip line cleanly into 0, 1, or 2 pieces
+      const dx = x2 - x1, dy = y2 - y1;
+      const fx = x1 - px, fy = y1 - py;
+      const a = dx * dx + dy * dy;
+      if (a < 1) return { changed: true, results: [] };
+      const b = 2 * (fx * dx + fy * dy);
+      const c = fx * fx + fy * fy - radius * radius;
+      let disc = b * b - 4 * a * c;
+      if (disc < 0) return { changed: false, results: [stroke] };
+      disc = Math.sqrt(disc);
+      const t1 = Math.max(0, Math.min(1, (-b - disc) / (2 * a)));
+      const t2 = Math.max(0, Math.min(1, (-b + disc) / (2 * a)));
+      const out = [];
+      if (t1 > 0.03) {
+        out.push(Object.assign({}, stroke, {
+          id: nextStrokeId(),
+          x2: (x1 + dx * t1) / unitScale,
+          y2: (y1 + dy * t1) / unitScale
+        }));
+      }
+      if (t2 < 0.97) {
+        out.push(Object.assign({}, stroke, {
+          id: nextStrokeId(),
+          x1: (x1 + dx * t2) / unitScale,
+          y1: (y1 + dy * t2) / unitScale
+        }));
+      }
+      return { changed: true, results: out };
+    }
+
+    // Other shapes/images/text: delete whole item on direct hit
+    if (hitTestStroke(stroke, px, py, unitScale, radius)) {
+      return { changed: true, results: [] };
+    }
+    return { changed: false, results: [stroke] };
+  }
+
+  function isElementInsideLasso(el, lassoPoly, unitScale) {
+    if (!el || lassoPoly.length < 3) return false;
+    if (el.points && el.points.length > 0) {
+      let insideCount = 0;
+      const step = Math.max(1, Math.floor(el.points.length / 24));
+      let sampled = 0;
+      for (let i = 0; i < el.points.length; i += step) {
+        sampled++;
+        if (pointInPolygon(el.points[i].x * unitScale, el.points[i].y * unitScale, lassoPoly)) {
+          insideCount++;
+        }
+      }
+      return insideCount > 0 && insideCount >= sampled * 0.4;
+    }
+    const b = getElementBounds(el);
+    if (!b) return false;
+    const cx = ((b.minX + b.maxX) * 0.5) * unitScale;
+    const cy = ((b.minY + b.maxY) * 0.5) * unitScale;
+    return pointInPolygon(cx, cy, lassoPoly) ||
+           pointInPolygon(b.minX * unitScale, b.minY * unitScale, lassoPoly) ||
+           pointInPolygon(b.maxX * unitScale, b.maxY * unitScale, lassoPoly);
+  }
+
+  // ========================================================================
+  // InkSurface: supports both 'anchored' (stem card) and 'infinite' (OneNote scratchpad)
+  // ========================================================================
   class InkSurface {
     constructor(hostEl, options = {}) {
       this.hostEl = hostEl;
+      this.mode = options.mode === 'infinite' ? 'infinite' : 'anchored';
       this.boardData = options.boardData || createEmptyBoardData();
+      if (!this.boardData.camera) this.boardData.camera = { panX: 0, panY: 0, zoom: 1 };
+
       this.getConfig = options.getConfig || (() => ({
         tool: 'cursor',
         colorKey: 'red',
         width: 3.8,
         pressureEnabled: true,
-        theme: 'light'
+        theme: 'light',
+        pattern: 'grid',
+        eraserMode: 'stroke',
+        eraserSizeIdx: 1,
+        holdToShape: true,
+        snapToGrid: false,
+        spacePanning: false
       }));
       this.autoPenOnStylus = Boolean(options.autoPenOnStylus);
       this.onAutoActivatePen = options.onAutoActivatePen || null;
       this.onMutated = options.onMutated || null;
+      this.onCameraChange = options.onCameraChange || null;
+      this.onSelectionChange = options.onSelectionChange || null;
+      this.onRequestTextInput = options.onRequestTextInput || null;
+      this.onShapeSnapped = options.onShapeSnapped || null;
 
       this.cssWidth = 0;
       this.cssHeight = 0;
@@ -429,15 +1079,36 @@
       this.staticCtx = this.staticCanvas.getContext('2d');
       this.activeCtx = this.activeCanvas.getContext('2d');
 
+      // Drawing state
       this.isDrawing = false;
       this.activePointerId = null;
       this.currentStroke = null;
       this.tempEraser = false;
       this.eraseDirty = false;
       this.eraseSnapshot = null;
+      this.eraserCursor = null;
       this.lastPressure = 0.5;
 
-      // Laser pointer trail & live hover dot
+      // Hold-to-Shape state
+      this.holdTimer = null;
+      this.holdAnchorScreen = null;
+      this.snappedShape = null;
+
+      // Panning state (Hand tool / Space+drag / Middle button)
+      this.isPanning = false;
+      this.panStart = null;
+      this.panOrigCam = null;
+
+      // Lasso selection & transform state
+      this.selectedIds = new Set();
+      this.lassoPath = [];
+      this.isLassoDrawing = false;
+      this.transformOp = null; // { type: 'move'|'scale'|'rotate', handle, startWorld, origBounds, origElements, isClone }
+
+      // Insert vertical space state
+      this.spaceInsertOp = null; // { splitWorldY, deltaWorldY, origElements }
+
+      // Laser pointer trail & hover dot
       this.laserPoints = [];
       this.laserHoverPoint = null;
       this.laserRaf = null;
@@ -447,6 +1118,7 @@
       this._onPointerMove = this.handlePointerMove.bind(this);
       this._onPointerUp = this.handlePointerUp.bind(this);
       this._onPointerLeave = this.handlePointerLeave.bind(this);
+      this._onWheel = this.handleWheel.bind(this);
       this._onContextMenu = (e) => {
         const cfg = this.getConfig();
         if (cfg.tool !== 'cursor') e.preventDefault();
@@ -458,12 +1130,13 @@
       this.activeCanvas.addEventListener('pointercancel', this._onPointerUp);
       this.activeCanvas.addEventListener('pointerleave', this._onPointerLeave);
       this.activeCanvas.addEventListener('contextmenu', this._onContextMenu);
+      if (this.mode === 'infinite') {
+        this.activeCanvas.addEventListener('wheel', this._onWheel, { passive: false });
+      }
 
       this._resizeObserver = null;
       if (typeof ResizeObserver !== 'undefined') {
-        this._resizeObserver = new ResizeObserver(() => {
-          this.syncSize();
-        });
+        this._resizeObserver = new ResizeObserver(() => this.syncSize());
         this._resizeObserver.observe(this.hostEl);
       }
 
@@ -471,20 +1144,61 @@
       this.syncPointerInteraction();
     }
 
+    getUnitScale() {
+      return this.mode === 'infinite' ? 1 : Math.max(1, this.cssWidth);
+    }
+
+    getCamera() {
+      if (this.mode !== 'infinite') return { panX: 0, panY: 0, zoom: 1 };
+      if (!this.boardData.camera) this.boardData.camera = { panX: 0, panY: 0, zoom: 1 };
+      return this.boardData.camera;
+    }
+
+    screenToWorld(sx, sy) {
+      if (this.mode === 'infinite') {
+        const cam = this.getCamera();
+        return { x: (sx - cam.panX) / cam.zoom, y: (sy - cam.panY) / cam.zoom };
+      }
+      const w = this.getUnitScale();
+      return { x: sx / w, y: sy / w };
+    }
+
+    worldToScreen(wx, wy) {
+      if (this.mode === 'infinite') {
+        const cam = this.getCamera();
+        return { x: wx * cam.zoom + cam.panX, y: wy * cam.zoom + cam.panY };
+      }
+      const w = this.getUnitScale();
+      return { x: wx * w, y: wy * w };
+    }
+
+    applyGridSnap(worldPt) {
+      const cfg = this.getConfig();
+      if (this.mode !== 'infinite' || !cfg.snapToGrid) return worldPt;
+      if (cfg.pattern !== 'grid' && cfg.pattern !== 'dot') return worldPt;
+      const step = cfg.pattern === 'dot' ? 24 : GRID_STEP;
+      return {
+        x: Math.round(worldPt.x / step) * step,
+        y: Math.round(worldPt.y / step) * step
+      };
+    }
+
     setBoardData(boardData) {
       this.boardData = boardData || createEmptyBoardData();
+      if (!this.boardData.camera) this.boardData.camera = { panX: 0, panY: 0, zoom: 1 };
+      this.clearSelection();
       this.cancelActiveStroke();
       this.redrawStatic();
+      if (this.onCameraChange) this.onCameraChange(this.getCamera());
     }
 
     syncPointerInteraction() {
       const cfg = this.getConfig();
-      const interactive = cfg.tool !== 'cursor' || this.autoPenOnStylus;
+      const interactive = cfg.tool !== 'cursor' || cfg.spacePanning || this.autoPenOnStylus;
       this.activeCanvas.style.pointerEvents = interactive ? 'auto' : 'none';
-      this.activeCanvas.style.touchAction = cfg.tool !== 'cursor' ? 'none' : (this.autoPenOnStylus ? 'none' : 'auto');
-      this.activeCanvas.dataset.tool = cfg.tool;
+      this.activeCanvas.style.touchAction = (cfg.tool !== 'cursor' || cfg.spacePanning || this.mode === 'infinite') ? 'none' : 'auto';
+      this.activeCanvas.dataset.tool = cfg.spacePanning ? 'hand' : cfg.tool;
 
-      // 切换离激光笔时立即清除残留红点与拖尾
       if (cfg.tool !== 'laser' && (this.laserHoverPoint || this.laserPoints.length > 0 || this.laserActive)) {
         this.laserHoverPoint = null;
         this.laserPoints = [];
@@ -493,7 +1207,14 @@
           cancelAnimationFrame(this.laserRaf);
           this.laserRaf = null;
         }
-        this.clearActiveLayer();
+        this.redrawActiveOverlay();
+      }
+      if (cfg.tool !== 'lasso' && this.selectedIds.size > 0) {
+        this.clearSelection();
+      }
+      if (cfg.tool !== 'eraser' && this.eraserCursor) {
+        this.eraserCursor = null;
+        this.redrawActiveOverlay();
       }
     }
 
@@ -516,17 +1237,223 @@
       });
 
       this.redrawStatic();
+      this.redrawActiveOverlay();
+    }
+
+    // Camera Controls (Infinite Mode)
+    zoomAt(newZoom, anchorSX, anchorSY) {
+      if (this.mode !== 'infinite') return;
+      const cam = this.getCamera();
+      const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newZoom));
+      if (Math.abs(clamped - cam.zoom) < 0.001) return;
+      const sx = anchorSX != null ? anchorSX : this.cssWidth * 0.5;
+      const sy = anchorSY != null ? anchorSY : this.cssHeight * 0.5;
+      const wx = (sx - cam.panX) / cam.zoom;
+      const wy = (sy - cam.panY) / cam.zoom;
+      cam.zoom = clamped;
+      cam.panX = sx - wx * clamped;
+      cam.panY = sy - wy * clamped;
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (this.onCameraChange) this.onCameraChange(cam);
+    }
+
+    resetCamera() {
+      if (this.mode !== 'infinite') return;
+      const cam = this.getCamera();
+      cam.panX = 0;
+      cam.panY = 0;
+      cam.zoom = 1;
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (this.onCameraChange) this.onCameraChange(cam);
+    }
+
+    zoomToFitAll() {
+      if (this.mode !== 'infinite') return;
+      const cam = this.getCamera();
+      const bounds = getSelectionBounds(this.boardData.strokes);
+      if (!bounds) {
+        this.resetCamera();
+        return;
+      }
+      const pad = 48;
+      const bw = Math.max(80, bounds.maxX - bounds.minX);
+      const bh = Math.max(80, bounds.maxY - bounds.minY);
+      const z = Math.max(MIN_ZOOM, Math.min(1.35, Math.min((this.cssWidth - pad * 2) / bw, (this.cssHeight - pad * 2) / bh)));
+      cam.zoom = z;
+      cam.panX = (this.cssWidth - bw * z) * 0.5 - bounds.minX * z;
+      cam.panY = (this.cssHeight - bh * z) * 0.5 - bounds.minY * z;
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (this.onCameraChange) this.onCameraChange(cam);
+    }
+
+    // Pin an image onto the center of the current view
+    addPinnedImage(src, naturalW, naturalH) {
+      this.syncSize();
+      const centerW = this.screenToWorld(this.cssWidth * 0.5, this.cssHeight * 0.42);
+      const unitScale = this.getUnitScale();
+      const targetScreenW = Math.min(this.cssWidth * 0.62, Math.max(200, naturalW || 320));
+      const ratio = (naturalH && naturalW) ? (naturalH / naturalW) : 0.7;
+      const cam = this.getCamera();
+      const worldW = (targetScreenW / cam.zoom) / unitScale;
+      const worldH = worldW * ratio;
+
+      this.pushUndoSnapshot(this.boardData.strokes);
+      const el = {
+        id: nextStrokeId(),
+        kind: 'image',
+        src,
+        x: centerW.x - worldW * 0.5,
+        y: centerW.y - worldH * 0.5,
+        w: worldW,
+        h: worldH,
+        rotation: 0
+      };
+      this.boardData.strokes.push(el);
+      this.selectedIds = new Set([el.id]);
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (this.onMutated) this.onMutated();
+      if (this.onSelectionChange) this.notifySelectionChange();
+      return el;
+    }
+
+    // Add a text / formula block at given world coordinates
+    addTextElement(worldX, worldY, text, colorKey, fontSize) {
+      const clean = String(text || '').trim();
+      if (!clean) return null;
+      const unitScale = this.getUnitScale();
+      const formatted = formatInlineMathForCanvas(clean);
+      const lines = formatted.split('\n');
+      const fs = fontSize || 20;
+      const ctx = this.staticCtx;
+      let maxLineW = 80;
+      if (ctx) {
+        ctx.save();
+        ctx.font = `500 ${fs}px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif`;
+        for (const ln of lines) {
+          maxLineW = Math.max(maxLineW, ctx.measureText(ln).width + 16);
+        }
+        ctx.restore();
+      }
+      const boxH = Math.max(28, lines.length * fs * 1.42 + 10);
+
+      this.pushUndoSnapshot(this.boardData.strokes);
+      const el = {
+        id: nextStrokeId(),
+        kind: 'text',
+        text: clean,
+        colorKey: colorKey || 'primary',
+        fontSize: fs,
+        x: worldX,
+        y: worldY,
+        w: maxLineW / unitScale,
+        h: boxH / unitScale,
+        rotation: 0
+      };
+      this.boardData.strokes.push(el);
+      this.redrawStatic();
+      if (this.onMutated) this.onMutated();
+      return el;
+    }
+
+    // Selection actions (Lasso)
+    getSelectedElements() {
+      if (this.selectedIds.size === 0) return [];
+      return this.boardData.strokes.filter(s => this.selectedIds.has(s.id));
+    }
+
+    clearSelection() {
+      if (this.selectedIds.size === 0) return;
+      this.selectedIds.clear();
+      this.redrawActiveOverlay();
+      this.notifySelectionChange();
+    }
+
+    recolorSelection(colorKey) {
+      const sel = this.getSelectedElements();
+      if (!sel.length) return;
+      this.pushUndoSnapshot(this.boardData.strokes);
+      for (const el of sel) {
+        if (el.kind !== 'image') el.colorKey = colorKey;
+      }
+      this.redrawStatic();
+      if (this.onMutated) this.onMutated();
+    }
+
+    duplicateSelection() {
+      const sel = this.getSelectedElements();
+      if (!sel.length) return;
+      this.pushUndoSnapshot(this.boardData.strokes);
+      const offset = 28 / (this.getUnitScale() * this.getCamera().zoom);
+      const newIds = new Set();
+      for (const el of sel) {
+        const copy = cloneElement(el);
+        copy.id = nextStrokeId();
+        translateElement(copy, offset, offset);
+        this.boardData.strokes.push(copy);
+        newIds.add(copy.id);
+      }
+      this.selectedIds = newIds;
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (this.onMutated) this.onMutated();
+      this.notifySelectionChange();
+    }
+
+    deleteSelection() {
+      if (this.selectedIds.size === 0) return;
+      this.pushUndoSnapshot(this.boardData.strokes);
+      this.boardData.strokes = this.boardData.strokes.filter(s => !this.selectedIds.has(s.id));
+      this.selectedIds.clear();
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (this.onMutated) this.onMutated();
+      this.notifySelectionChange();
+    }
+
+    notifySelectionChange() {
+      if (!this.onSelectionChange) return;
+      const sel = this.getSelectedElements();
+      if (!sel.length) {
+        this.onSelectionChange(null);
+        return;
+      }
+      const b = getSelectionBounds(sel);
+      if (!b) {
+        this.onSelectionChange(null);
+        return;
+      }
+      const tl = this.worldToScreen(b.minX, b.minY);
+      const br = this.worldToScreen(b.maxX, b.maxY);
+      this.onSelectionChange({
+        count: sel.length,
+        screenRect: { left: tl.x, top: tl.y, right: br.x, bottom: br.y }
+      });
     }
 
     redrawStatic() {
       const ctx = this.staticCtx;
       if (!ctx || this.cssWidth <= 0) return;
+      const cfg = this.getConfig();
+      const theme = cfg.theme || 'light';
+      const unitScale = this.getUnitScale();
+
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       ctx.clearRect(0, 0, this.cssWidth, this.cssHeight);
-      const theme = this.getConfig().theme || 'light';
+
+      if (this.mode === 'infinite') {
+        const cam = this.getCamera();
+        drawInfinitePattern(ctx, this.cssWidth, this.cssHeight, cam, cfg.pattern || 'grid', theme);
+        ctx.setTransform(this.dpr * cam.zoom, 0, 0, this.dpr * cam.zoom, this.dpr * cam.panX, this.dpr * cam.panY);
+      }
+
+      const onImgLoad = () => this.redrawStatic();
       for (const s of this.boardData.strokes) {
-        drawStrokeOnCtx(ctx, s, this.cssWidth, theme, false);
+        drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
       }
       ctx.restore();
     }
@@ -540,14 +1467,168 @@
       ctx.restore();
     }
 
-    redrawActivePreview() {
+    redrawActiveOverlay() {
       this.clearActiveLayer();
-      if (!this.currentStroke || this.cssWidth <= 0) return;
       const ctx = this.activeCtx;
+      if (!ctx || this.cssWidth <= 0) return;
+
+      const cfg = this.getConfig();
+      const theme = cfg.theme || 'light';
+      const cam = this.getCamera();
+      const unitScale = this.getUnitScale();
+
+      // 1. Current in-progress stroke / shape
+      if (this.currentStroke) {
+        ctx.save();
+        if (this.mode === 'infinite') {
+          ctx.setTransform(this.dpr * cam.zoom, 0, 0, this.dpr * cam.zoom, this.dpr * cam.panX, this.dpr * cam.panY);
+        } else {
+          ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        }
+        drawStrokeOnCtx(ctx, this.currentStroke, unitScale, theme, true);
+        ctx.restore();
+      }
+
+      // 2. Lasso freehand ants path
+      if (this.isLassoDrawing && this.lassoPath.length >= 2) {
+        ctx.save();
+        ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        ctx.strokeStyle = theme === 'dark' ? '#64D2FF' : '#0071E3';
+        ctx.fillStyle = theme === 'dark' ? 'rgba(100, 210, 255, 0.12)' : 'rgba(0, 113, 227, 0.08)';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(this.lassoPath[0].x, this.lassoPath[0].y);
+        for (let i = 1; i < this.lassoPath.length; i++) {
+          ctx.lineTo(this.lassoPath[i].x, this.lassoPath[i].y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Selection Bounding Box + 8 Scale Handles + Top Rotate Handle
+      if (this.selectedIds.size > 0) {
+        const sel = this.getSelectedElements();
+        const b = getSelectionBounds(sel);
+        if (b) {
+          const tl = this.worldToScreen(b.minX, b.minY);
+          const br = this.worldToScreen(b.maxX, b.maxY);
+          const pad = 8;
+          const x = tl.x - pad, y = tl.y - pad;
+          const w = Math.max(16, (br.x - tl.x) + pad * 2);
+          const h = Math.max(16, (br.y - tl.y) + pad * 2);
+          const accent = theme === 'dark' ? '#64D2FF' : '#0071E3';
+
+          ctx.save();
+          ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 4]);
+          ctx.strokeRect(x, y, w, h);
+          ctx.setLineDash([]);
+
+          // Rotate handle stem + circle
+          const rx = x + w * 0.5;
+          const ry = y - 26;
+          ctx.beginPath();
+          ctx.moveTo(rx, y);
+          ctx.lineTo(rx, ry);
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(rx, ry, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // 8 scale handles
+          const handles = [
+            [x, y], [x + w * 0.5, y], [x + w, y],
+            [x + w, y + h * 0.5], [x + w, y + h],
+            [x + w * 0.5, y + h], [x, y + h], [x, y + h * 0.5]
+          ];
+          for (const [hx, hy] of handles) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(hx - 4.5, hy - 4.5, 9, 9);
+            ctx.strokeRect(hx - 4.5, hy - 4.5, 9, 9);
+          }
+          ctx.restore();
+        }
+      }
+
+      // 4. Insert / Remove Vertical Space preview band
+      if (this.spaceInsertOp) {
+        const y0 = this.worldToScreen(0, this.spaceInsertOp.splitWorldY).y;
+        const y1 = this.worldToScreen(0, this.spaceInsertOp.splitWorldY + this.spaceInsertOp.deltaWorldY).y;
+        const accent = theme === 'dark' ? '#64D2FF' : '#0071E3';
+        ctx.save();
+        ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        ctx.fillStyle = this.spaceInsertOp.deltaWorldY >= 0
+          ? (theme === 'dark' ? 'rgba(100, 210, 255, 0.12)' : 'rgba(0, 113, 227, 0.09)')
+          : 'rgba(225, 29, 72, 0.10)';
+        ctx.fillRect(0, Math.min(y0, y1), this.cssWidth, Math.abs(y1 - y0));
+
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.moveTo(0, y1);
+        ctx.lineTo(this.cssWidth, y1);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Partial Eraser cursor circle preview
+      if (this.eraserCursor && cfg.tool === 'eraser' && cfg.eraserMode === 'partial') {
+        const er = (ERASER_SIZES[cfg.eraserSizeIdx] || ERASER_SIZES[1]).radius;
+        ctx.save();
+        ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        ctx.strokeStyle = theme === 'dark' ? 'rgba(255,255,255,0.75)' : 'rgba(29,29,31,0.65)';
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.12)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(this.eraserCursor.x, this.eraserCursor.y, er, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // Export full board (including off-screen infinite canvas bounds) as high-res PNG dataURL
+    exportFullBoardDataUrl() {
+      const cfg = this.getConfig();
+      const theme = cfg.theme || 'light';
+      if (this.mode !== 'infinite') {
+        return this.staticCanvas.toDataURL('image/png');
+      }
+      const bounds = getSelectionBounds(this.boardData.strokes);
+      if (!bounds) {
+        return this.staticCanvas.toDataURL('image/png');
+      }
+      const pad = 44;
+      const minX = Math.min(0, bounds.minX - pad);
+      const minY = Math.min(0, bounds.minY - pad);
+      const maxX = Math.max(this.cssWidth, bounds.maxX + pad);
+      const maxY = Math.max(this.cssHeight, bounds.maxY + pad);
+      const fullW = Math.min(3600, Math.max(200, Math.round(maxX - minX)));
+      const fullH = Math.min(4800, Math.max(200, Math.round(maxY - minY)));
+      const scale = Math.min(2, 2400 / Math.max(fullW, fullH, 1));
+
+      const off = document.createElement('canvas');
+      off.width = Math.round(fullW * scale);
+      off.height = Math.round(fullH * scale);
+      const ctx = off.getContext('2d');
       ctx.save();
-      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      drawStrokeOnCtx(ctx, this.currentStroke, this.cssWidth, this.getConfig().theme || 'light', true);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      drawInfinitePattern(ctx, fullW, fullH, { panX: -minX, panY: -minY, zoom: 1 }, cfg.pattern || 'grid', theme);
+      ctx.translate(-minX, -minY);
+      for (const s of this.boardData.strokes) {
+        drawStrokeOnCtx(ctx, s, 1, theme, false);
+      }
       ctx.restore();
+      return off.toDataURL('image/png');
     }
 
     pushUndoSnapshot(prevStrokes) {
@@ -562,6 +1643,7 @@
       if (!this.boardData.undoStack.length) return false;
       this.boardData.redoStack.push(cloneStrokes(this.boardData.strokes));
       this.boardData.strokes = this.boardData.undoStack.pop();
+      this.clearSelection();
       this.redrawStatic();
       if (this.onMutated) this.onMutated();
       return true;
@@ -571,6 +1653,7 @@
       if (!this.boardData.redoStack.length) return false;
       this.boardData.undoStack.push(cloneStrokes(this.boardData.strokes));
       this.boardData.strokes = this.boardData.redoStack.pop();
+      this.clearSelection();
       this.redrawStatic();
       if (this.onMutated) this.onMutated();
       return true;
@@ -580,38 +1663,113 @@
       if (!this.boardData.strokes.length) return false;
       this.pushUndoSnapshot(this.boardData.strokes);
       this.boardData.strokes = [];
+      this.clearSelection();
       this.redrawStatic();
       if (this.onMutated) this.onMutated();
       return true;
     }
 
+    clearHoldTimer() {
+      if (this.holdTimer) {
+        clearTimeout(this.holdTimer);
+        this.holdTimer = null;
+      }
+    }
+
     cancelActiveStroke() {
+      this.clearHoldTimer();
       this.isDrawing = false;
+      this.isPanning = false;
+      this.isLassoDrawing = false;
+      this.transformOp = null;
+      this.spaceInsertOp = null;
       this.activePointerId = null;
       this.currentStroke = null;
+      this.snappedShape = null;
       this.tempEraser = false;
       this.eraseDirty = false;
       this.eraseSnapshot = null;
-      this.clearActiveLayer();
+      this.redrawActiveOverlay();
     }
 
     getLocalCoords(e) {
       const rect = this.activeCanvas.getBoundingClientRect();
-      return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top
-      };
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    // Hit-test selection bounding box handles in screen coords
+    hitTestSelectionHandle(sx, sy) {
+      if (this.selectedIds.size === 0) return null;
+      const sel = this.getSelectedElements();
+      const b = getSelectionBounds(sel);
+      if (!b) return null;
+      const tl = this.worldToScreen(b.minX, b.minY);
+      const br = this.worldToScreen(b.maxX, b.maxY);
+      const pad = 8;
+      const x = tl.x - pad, y = tl.y - pad;
+      const w = Math.max(16, (br.x - tl.x) + pad * 2);
+      const h = Math.max(16, (br.y - tl.y) + pad * 2);
+
+      // Rotate handle
+      if (Math.hypot(sx - (x + w * 0.5), sy - (y - 26)) <= 13) {
+        return { type: 'rotate', bounds: b };
+      }
+
+      const handleList = [
+        { id: 'nw', x: x, y: y }, { id: 'n', x: x + w * 0.5, y: y }, { id: 'ne', x: x + w, y: y },
+        { id: 'e', x: x + w, y: y + h * 0.5 }, { id: 'se', x: x + w, y: y + h },
+        { id: 's', x: x + w * 0.5, y: y + h }, { id: 'sw', x: x, y: y + h }, { id: 'w', x: x, y: y + h * 0.5 }
+      ];
+      for (const hd of handleList) {
+        if (Math.hypot(sx - hd.x, sy - hd.y) <= 11) {
+          return { type: 'scale', handle: hd.id, bounds: b };
+        }
+      }
+
+      if (sx >= x && sx <= x + w && sy >= y && sy <= y + h) {
+        return { type: 'move', bounds: b };
+      }
+      return null;
+    }
+
+    handleWheel(e) {
+      if (this.mode !== 'infinite') return;
+      e.preventDefault();
+      const pt = this.getLocalCoords(e);
+      if (e.ctrlKey || e.metaKey) {
+        const factor = e.deltaY < 0 ? 1.1 : 0.91;
+        this.zoomAt(this.getCamera().zoom * factor, pt.x, pt.y);
+      } else {
+        const cam = this.getCamera();
+        cam.panX -= e.deltaX;
+        cam.panY -= e.deltaY;
+        this.redrawStatic();
+        this.redrawActiveOverlay();
+        if (this.onCameraChange) this.onCameraChange(cam);
+      }
     }
 
     handlePointerDown(e) {
       const cfg = this.getConfig();
 
-      // 右侧演算板在指针模式下，检测到数位板压感笔落笔时自动切回书写笔，提笔即写
+      // Middle mouse button or Space-hold or Hand tool -> Pan infinite canvas
+      if (this.mode === 'infinite' && (e.button === 1 || cfg.spacePanning || cfg.tool === 'hand')) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.syncSize();
+        this.isPanning = true;
+        this.activePointerId = e.pointerId;
+        this.panStart = this.getLocalCoords(e);
+        const cam = this.getCamera();
+        this.panOrigCam = { panX: cam.panX, panY: cam.panY };
+        try { this.activeCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        return;
+      }
+
+      // Auto-activate pen on right scratchpad when stylus touches in cursor mode
       if (cfg.tool === 'cursor') {
         if (this.autoPenOnStylus && (e.pointerType === 'pen' || e.button === 0)) {
-          if (typeof this.onAutoActivatePen === 'function') {
-            this.onAutoActivatePen();
-          }
+          if (typeof this.onAutoActivatePen === 'function') this.onAutoActivatePen();
         } else {
           return;
         }
@@ -620,24 +1778,29 @@
       const activeCfg = this.getConfig();
       if (activeCfg.tool === 'cursor') return;
 
-      // Detect tablet pen tail eraser (button === 5 or buttons bit 32)
       const isPenEraser = e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0);
       if (!isPenEraser && e.button !== 0 && e.pointerType === 'mouse') return;
 
       e.preventDefault();
       e.stopPropagation();
-
       this.syncSize();
-      const w = Math.max(1, this.cssWidth);
+
       const pt = this.getLocalCoords(e);
-
-      this.activePointerId = e.pointerId;
-      try {
-        this.activeCanvas.setPointerCapture(e.pointerId);
-      } catch (_) {}
-
+      const wPt = this.screenToWorld(pt.x, pt.y);
       const effectiveTool = isPenEraser ? 'eraser' : activeCfg.tool;
 
+      // Text / Formula tool: open floating editor at click position
+      if (effectiveTool === 'text') {
+        if (typeof this.onRequestTextInput === 'function') {
+          this.onRequestTextInput(this, pt.x, pt.y, wPt.x, wPt.y);
+        }
+        return;
+      }
+
+      this.activePointerId = e.pointerId;
+      try { this.activeCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+      // Laser pointer
       if (effectiveTool === 'laser') {
         this.laserActive = true;
         this.laserHoverPoint = { x: pt.x, y: pt.y };
@@ -645,34 +1808,94 @@
         return;
       }
 
+      // Insert / Remove Vertical Space
+      if (effectiveTool === 'space') {
+        this.spaceInsertOp = {
+          splitWorldY: wPt.y,
+          deltaWorldY: 0,
+          origElements: cloneStrokes(this.boardData.strokes)
+        };
+        this.redrawActiveOverlay();
+        return;
+      }
+
+      // Lasso Select & Transform
+      if (effectiveTool === 'lasso') {
+        const hitHandle = this.hitTestSelectionHandle(pt.x, pt.y);
+        if (hitHandle) {
+          let origSnapshot = cloneStrokes(this.boardData.strokes);
+          let workingIds = new Set(this.selectedIds);
+          let isClone = false;
+
+          // Alt/Option + drag move -> clone selected elements!
+          if (hitHandle.type === 'move' && e.altKey) {
+            isClone = true;
+            const clonedIds = new Set();
+            const selEls = this.getSelectedElements();
+            for (const el of selEls) {
+              const copy = cloneElement(el);
+              copy.id = nextStrokeId();
+              this.boardData.strokes.push(copy);
+              clonedIds.add(copy.id);
+            }
+            workingIds = clonedIds;
+            this.selectedIds = clonedIds;
+          }
+
+          this.transformOp = {
+            type: hitHandle.type,
+            handle: hitHandle.handle,
+            startWorld: wPt,
+            origBounds: hitHandle.bounds,
+            undoSnapshot: origSnapshot,
+            origSelected: cloneStrokes(this.boardData.strokes.filter(s => workingIds.has(s.id))),
+            isClone
+          };
+          return;
+        }
+
+        // Click directly on a single element to select it immediately, or drag to lasso
+        this.clearSelection();
+        this.isLassoDrawing = true;
+        this.lassoPath = [pt];
+        this.redrawActiveOverlay();
+        return;
+      }
+
+      // Eraser (stroke or partial)
       if (effectiveTool === 'eraser') {
         this.isDrawing = true;
         this.tempEraser = true;
         this.eraseDirty = false;
         this.eraseSnapshot = cloneStrokes(this.boardData.strokes);
-        this.eraseAt(pt.x, pt.y);
+        this.eraserCursor = pt;
+        this.eraseAtWorld(wPt.x, wPt.y);
+        this.redrawActiveOverlay();
         return;
       }
 
+      // Drawing tools (Pen / Highlighter / Shapes)
       this.isDrawing = true;
       this.tempEraser = false;
+      this.snappedShape = null;
+      this.clearHoldTimer();
 
-      // Shift + pen draws straight line!
       const isShiftLine = effectiveTool === 'pen' && e.shiftKey;
       const strokeKind = isShiftLine ? 'line' : effectiveTool;
 
       if (SHAPE_TOOLS.includes(strokeKind)) {
+        const snappedStart = this.applyGridSnap(wPt);
         this.currentStroke = {
           id: nextStrokeId(),
           kind: strokeKind,
           colorKey: activeCfg.colorKey,
           width: activeCfg.width,
-          x1: pt.x / w,
-          y1: pt.y / w,
-          x2: pt.x / w,
-          y2: pt.y / w
+          x1: snappedStart.x,
+          y1: snappedStart.y,
+          x2: snappedStart.x,
+          y2: snappedStart.y
         };
-        this.redrawActivePreview();
+        this.redrawActiveOverlay();
         return;
       }
 
@@ -685,14 +1908,48 @@
         colorKey: activeCfg.colorKey,
         width: activeCfg.width,
         usePressure: Boolean(activeCfg.pressureEnabled && e.pointerType === 'pen' && strokeKind === 'pen'),
-        points: [{ x: pt.x / w, y: pt.y / w, p: this.lastPressure }]
+        points: [{ x: wPt.x, y: wPt.y, p: this.lastPressure }]
       };
-      this.redrawActivePreview();
+      this.holdAnchorScreen = pt;
+      this.redrawActiveOverlay();
+    }
+
+    scheduleHoldToShape(screenPt) {
+      const cfg = this.getConfig();
+      if (!cfg.holdToShape || !this.currentStroke || this.currentStroke.kind !== 'pen') return;
+      this.clearHoldTimer();
+      this.holdAnchorScreen = screenPt;
+      this.holdTimer = setTimeout(() => {
+        if (!this.isDrawing || !this.currentStroke || this.currentStroke.kind !== 'pen') return;
+        const result = recognizeInkShape(this.currentStroke, this.getUnitScale());
+        if (result && result.element) {
+          this.snappedShape = result;
+          this.currentStroke = result.element;
+          this.redrawActiveOverlay();
+          if (typeof this.onShapeSnapped === 'function') {
+            this.onShapeSnapped(result.label);
+          }
+        }
+      }, 360);
     }
 
     handlePointerMove(e) {
       const cfg = this.getConfig();
 
+      // Panning active
+      if (this.isPanning && e.pointerId === this.activePointerId) {
+        e.preventDefault();
+        const pt = this.getLocalCoords(e);
+        const cam = this.getCamera();
+        cam.panX = this.panOrigCam.panX + (pt.x - this.panStart.x);
+        cam.panY = this.panOrigCam.panY + (pt.y - this.panStart.y);
+        this.redrawStatic();
+        this.redrawActiveOverlay();
+        if (this.onCameraChange) this.onCameraChange(cam);
+        return;
+      }
+
+      // Laser pointer (hover dot + drag trail)
       if (cfg.tool === 'laser') {
         this.syncSize();
         const events = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
@@ -707,8 +1964,94 @@
             this.addLaserPoint(pt.x, pt.y, false);
           }
         } else {
-          // 悬停移动时即时渲染明亮激光红点，不留拖尾也不隐藏光标导致“失踪”
           this.scheduleLaserRender();
+        }
+        return;
+      }
+
+      // Partial eraser hover cursor preview
+      if (cfg.tool === 'eraser' && cfg.eraserMode === 'partial' && !this.isDrawing) {
+        this.eraserCursor = this.getLocalCoords(e);
+        this.redrawActiveOverlay();
+      }
+
+      // Insert Vertical Space drag
+      if (this.spaceInsertOp && e.pointerId === this.activePointerId) {
+        e.preventDefault();
+        const pt = this.getLocalCoords(e);
+        const wPt = this.screenToWorld(pt.x, pt.y);
+        const deltaY = wPt.y - this.spaceInsertOp.splitWorldY;
+        this.spaceInsertOp.deltaWorldY = deltaY;
+
+        // Live preview shifted elements
+        const shifted = cloneStrokes(this.spaceInsertOp.origElements);
+        for (const el of shifted) {
+          const b = getElementBounds(el);
+          if (b && b.minY >= this.spaceInsertOp.splitWorldY - 2) {
+            translateElement(el, 0, deltaY);
+          }
+        }
+        this.boardData.strokes = shifted;
+        this.redrawStatic();
+        this.redrawActiveOverlay();
+        return;
+      }
+
+      // Lasso Transform (Move / Scale / Rotate)
+      if (this.transformOp && e.pointerId === this.activePointerId) {
+        e.preventDefault();
+        const pt = this.getLocalCoords(e);
+        const wPt = this.screenToWorld(pt.x, pt.y);
+        const op = this.transformOp;
+        const ob = op.origBounds;
+        const ocx = (ob.minX + ob.maxX) * 0.5;
+        const ocy = (ob.minY + ob.maxY) * 0.5;
+
+        const mapById = new Map(op.origSelected.map(s => [s.id, cloneElement(s)]));
+        for (let i = 0; i < this.boardData.strokes.length; i++) {
+          const cur = this.boardData.strokes[i];
+          if (!mapById.has(cur.id)) continue;
+          const fresh = mapById.get(cur.id);
+
+          if (op.type === 'move') {
+            translateElement(fresh, wPt.x - op.startWorld.x, wPt.y - op.startWorld.y);
+          } else if (op.type === 'rotate') {
+            const a0 = Math.atan2(op.startWorld.y - ocy, op.startWorld.x - ocx);
+            const a1 = Math.atan2(wPt.y - ocy, wPt.x - ocx);
+            let da = a1 - a0;
+            if (e.shiftKey) da = Math.round(da / (Math.PI / 12)) * (Math.PI / 12);
+            rotateElement(fresh, ocx, ocy, da);
+          } else if (op.type === 'scale') {
+            const bw = Math.max(0.01, ob.maxX - ob.minX);
+            const bh = Math.max(0.01, ob.maxY - ob.minY);
+            let ox = ocx, oy = ocy, sx = 1, sy = 1;
+            const hd = op.handle;
+            if (hd.includes('e')) { ox = ob.minX; sx = Math.max(0.15, (wPt.x - ob.minX) / bw); }
+            if (hd.includes('w')) { ox = ob.maxX; sx = Math.max(0.15, (ob.maxX - wPt.x) / bw); }
+            if (hd.includes('s')) { oy = ob.minY; sy = Math.max(0.15, (wPt.y - ob.minY) / bh); }
+            if (hd.includes('n')) { oy = ob.maxY; sy = Math.max(0.15, (ob.maxY - wPt.y) / bh); }
+            if (hd.length === 2 && !e.shiftKey) {
+              const uni = Math.max(sx, sy);
+              sx = uni; sy = uni;
+            }
+            scaleElement(fresh, ox, oy, sx, sy);
+          }
+          this.boardData.strokes[i] = fresh;
+        }
+        this.redrawStatic();
+        this.redrawActiveOverlay();
+        this.notifySelectionChange();
+        return;
+      }
+
+      // Lasso Path Drawing
+      if (this.isLassoDrawing && e.pointerId === this.activePointerId) {
+        e.preventDefault();
+        const pt = this.getLocalCoords(e);
+        const last = this.lassoPath[this.lassoPath.length - 1];
+        if (!last || Math.hypot(pt.x - last.x, pt.y - last.y) >= 3) {
+          this.lassoPath.push(pt);
+          this.redrawActiveOverlay();
         }
         return;
       }
@@ -716,48 +2059,55 @@
       if (!this.isDrawing || e.pointerId !== this.activePointerId) return;
       e.preventDefault();
 
-      const w = Math.max(1, this.cssWidth);
       const events = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
 
       if (this.tempEraser) {
         for (const ce of events) {
           const pt = this.getLocalCoords(ce);
-          this.eraseAt(pt.x, pt.y);
+          this.eraserCursor = pt;
+          const wPt = this.screenToWorld(pt.x, pt.y);
+          this.eraseAtWorld(wPt.x, wPt.y);
         }
+        this.redrawActiveOverlay();
         return;
       }
 
       if (!this.currentStroke) return;
 
+      // Once snapped by Hold-to-Shape, keep snapped shape cleanly until pointerup
+      if (this.snappedShape) return;
+
       if (SHAPE_TOOLS.includes(this.currentStroke.kind)) {
         const pt = this.getLocalCoords(e);
-        let nx = pt.x;
-        let ny = pt.y;
-        const x1 = this.currentStroke.x1 * w;
-        const y1 = this.currentStroke.y1 * w;
+        let wPt = this.applyGridSnap(this.screenToWorld(pt.x, pt.y));
+        const x1 = this.currentStroke.x1;
+        const y1 = this.currentStroke.y1;
         if (e.shiftKey) {
           if (this.currentStroke.kind === 'rect') {
-            const side = Math.max(Math.abs(nx - x1), Math.abs(ny - y1));
-            nx = x1 + (nx >= x1 ? side : -side);
-            ny = y1 + (ny >= y1 ? side : -side);
+            const side = Math.max(Math.abs(wPt.x - x1), Math.abs(wPt.y - y1));
+            wPt = { x: x1 + (wPt.x >= x1 ? side : -side), y: y1 + (wPt.y >= y1 ? side : -side) };
           } else if (this.currentStroke.kind !== 'circle' && this.currentStroke.kind !== 'axes') {
-            const snapped = snapEndpoint(x1, y1, nx, ny, 15);
-            nx = snapped.x;
-            ny = snapped.y;
+            wPt = snapEndpoint(x1, y1, wPt.x, wPt.y, 15);
           }
         }
-        this.currentStroke.x2 = nx / w;
-        this.currentStroke.y2 = ny / w;
-        this.redrawActivePreview();
+        this.currentStroke.x2 = wPt.x;
+        this.currentStroke.y2 = wPt.y;
+        this.redrawActiveOverlay();
         return;
       }
 
       const pts = this.currentStroke.points;
+      const unitScale = this.getUnitScale();
+      const zoom = this.getCamera().zoom;
+      let lastScreenPt = this.holdAnchorScreen;
+
       for (const ce of events) {
         const pt = this.getLocalCoords(ce);
+        lastScreenPt = pt;
+        const wPt = this.screenToWorld(pt.x, pt.y);
         const last = pts[pts.length - 1];
-        const dist = Math.hypot(pt.x - last.x * w, pt.y - last.y * w);
-        if (dist < 0.9) continue;
+        const screenDist = Math.hypot((wPt.x - last.x) * unitScale * zoom, (wPt.y - last.y) * unitScale * zoom);
+        if (screenDist < 0.9) continue;
 
         let p = 0.55;
         if (ce.pointerType === 'pen') {
@@ -765,27 +2115,97 @@
           p = this.lastPressure * 0.62 + Math.max(0.14, Math.min(1, rawP)) * 0.38;
           this.lastPressure = p;
         }
-        pts.push({ x: pt.x / w, y: pt.y / w, p });
+        pts.push({ x: wPt.x, y: wPt.y, p });
       }
-      this.redrawActivePreview();
+
+      if (lastScreenPt && (!this.holdAnchorScreen || Math.hypot(lastScreenPt.x - this.holdAnchorScreen.x, lastScreenPt.y - this.holdAnchorScreen.y) > 4.5)) {
+        this.scheduleHoldToShape(lastScreenPt);
+      }
+      this.redrawActiveOverlay();
     }
 
     handlePointerUp(e) {
+      this.clearHoldTimer();
+
+      if (this.isPanning) {
+        this.isPanning = false;
+        try { if (this.activePointerId !== null) this.activeCanvas.releasePointerCapture(this.activePointerId); } catch (_) {}
+        this.activePointerId = null;
+        return;
+      }
+
       if (this.laserActive) {
         this.laserActive = false;
-        try {
-          if (this.activePointerId !== null) this.activeCanvas.releasePointerCapture(this.activePointerId);
-        } catch (_) {}
+        try { if (this.activePointerId !== null) this.activeCanvas.releasePointerCapture(this.activePointerId); } catch (_) {}
         this.activePointerId = null;
+        return;
+      }
+
+      if (this.spaceInsertOp && e.pointerId === this.activePointerId) {
+        const op = this.spaceInsertOp;
+        this.spaceInsertOp = null;
+        try { this.activeCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        this.activePointerId = null;
+        if (Math.abs(op.deltaWorldY) > 0.005) {
+          this.pushUndoSnapshot(op.origElements);
+          if (this.onMutated) this.onMutated();
+        }
+        this.redrawActiveOverlay();
+        return;
+      }
+
+      if (this.transformOp && e.pointerId === this.activePointerId) {
+        const op = this.transformOp;
+        this.transformOp = null;
+        try { this.activeCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        this.activePointerId = null;
+        this.pushUndoSnapshot(op.undoSnapshot);
+        if (this.onMutated) this.onMutated();
+        this.notifySelectionChange();
+        return;
+      }
+
+      if (this.isLassoDrawing && e.pointerId === this.activePointerId) {
+        this.isLassoDrawing = false;
+        try { this.activeCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        this.activePointerId = null;
+
+        const path = this.lassoPath;
+        this.lassoPath = [];
+        const unitScale = this.getUnitScale();
+
+        if (path.length >= 4) {
+          // Convert screen polygon to world-scaled coordinates matching hitTest
+          const worldPoly = path.map(p => {
+            const w = this.screenToWorld(p.x, p.y);
+            return { x: w.x * unitScale, y: w.y * unitScale };
+          });
+          const picked = new Set();
+          for (const el of this.boardData.strokes) {
+            if (isElementInsideLasso(el, worldPoly, unitScale)) {
+              picked.add(el.id);
+            }
+          }
+          this.selectedIds = picked;
+        } else if (path.length >= 1) {
+          // Single tap in lasso mode selects topmost element under click!
+          const w = this.screenToWorld(path[0].x, path[0].y);
+          const tol = 14 / this.getCamera().zoom;
+          for (let i = this.boardData.strokes.length - 1; i >= 0; i--) {
+            if (hitTestStroke(this.boardData.strokes[i], w.x * unitScale, w.y * unitScale, unitScale, tol)) {
+              this.selectedIds = new Set([this.boardData.strokes[i].id]);
+              break;
+            }
+          }
+        }
+        this.redrawActiveOverlay();
+        this.notifySelectionChange();
         return;
       }
 
       if (!this.isDrawing || e.pointerId !== this.activePointerId) return;
       e.preventDefault();
-
-      try {
-        this.activeCanvas.releasePointerCapture(e.pointerId);
-      } catch (_) {}
+      try { this.activeCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
 
       if (this.tempEraser) {
         if (this.eraseDirty && this.eraseSnapshot) {
@@ -797,6 +2217,7 @@
         this.tempEraser = false;
         this.eraseDirty = false;
         this.eraseSnapshot = null;
+        this.redrawActiveOverlay();
         return;
       }
 
@@ -804,12 +2225,12 @@
       this.isDrawing = false;
       this.activePointerId = null;
       this.currentStroke = null;
-      this.clearActiveLayer();
+      this.snappedShape = null;
+      this.redrawActiveOverlay();
 
       if (committed) {
-        // Ignore zero-length accidental shape clicks
         if (SHAPE_TOOLS.includes(committed.kind)) {
-          const dist = Math.hypot((committed.x2 - committed.x1) * this.cssWidth, (committed.y2 - committed.y1) * this.cssWidth);
+          const dist = Math.hypot(committed.x2 - committed.x1, committed.y2 - committed.y1) * this.getUnitScale() * this.getCamera().zoom;
           if (dist < 4) return;
         }
         this.pushUndoSnapshot(this.boardData.strokes);
@@ -824,13 +2245,41 @@
         this.laserHoverPoint = null;
         this.scheduleLaserRender();
       }
+      if (this.eraserCursor) {
+        this.eraserCursor = null;
+        this.redrawActiveOverlay();
+      }
     }
 
-    eraseAt(px, py) {
-      const w = Math.max(1, this.cssWidth);
+    eraseAtWorld(wx, wy) {
+      const cfg = this.getConfig();
+      const unitScale = this.getUnitScale();
+      const zoom = this.getCamera().zoom;
+      const px = wx * unitScale;
+      const py = wy * unitScale;
+
+      if (cfg.eraserMode === 'partial') {
+        const erScreen = (ERASER_SIZES[cfg.eraserSizeIdx] || ERASER_SIZES[1]).radius;
+        const erWorld = erScreen / zoom;
+        const nextList = [];
+        let changedAny = false;
+        for (const s of this.boardData.strokes) {
+          const res = splitStrokeByEraser(s, px, py, unitScale, erWorld);
+          if (res.changed) changedAny = true;
+          for (const piece of res.results) nextList.push(piece);
+        }
+        if (changedAny) {
+          this.boardData.strokes = nextList;
+          this.eraseDirty = true;
+          this.redrawStatic();
+        }
+        return;
+      }
+
       const before = this.boardData.strokes.length;
       if (before === 0) return;
-      const kept = this.boardData.strokes.filter(s => !hitTestStroke(s, px, py, w, 13));
+      const tol = 13 / zoom;
+      const kept = this.boardData.strokes.filter(s => !hitTestStroke(s, px, py, unitScale, tol));
       if (kept.length !== before) {
         this.boardData.strokes = kept;
         this.eraseDirty = true;
@@ -871,7 +2320,6 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      // Draw fading laser trail (skip connecting across separate drags via p1.isStart)
       for (let i = 1; i < this.laserPoints.length; i++) {
         const p0 = this.laserPoints[i - 1];
         const p1 = this.laserPoints[i];
@@ -885,17 +2333,14 @@
         ctx.stroke();
       }
 
-      // Draw bright glowing laser dot at live hover point (or fading trail head)
       const head = this.laserHoverPoint || (this.laserPoints.length > 0 ? this.laserPoints[this.laserPoints.length - 1] : null);
       if (head) {
         const headAlpha = this.laserHoverPoint ? 1 : Math.max(0, 1 - (now - head.t) / TTL);
-        // Outer soft glow halo
         ctx.fillStyle = `rgba(255, 45, 85, ${(headAlpha * 0.28).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(head.x, head.y, 13, 0, Math.PI * 2);
         ctx.fill();
 
-        // Vivid red laser core
         ctx.fillStyle = `rgba(255, 36, 76, ${Math.min(1, headAlpha * 1.35).toFixed(3)})`;
         ctx.shadowColor = 'rgba(255, 45, 85, 0.95)';
         ctx.shadowBlur = 12;
@@ -903,7 +2348,6 @@
         ctx.arc(head.x, head.y, 6, 0, Math.PI * 2);
         ctx.fill();
 
-        // Bright white center pinpoint
         ctx.fillStyle = `rgba(255, 255, 255, ${headAlpha.toFixed(3)})`;
         ctx.shadowBlur = 0;
         ctx.beginPath();
@@ -912,13 +2356,13 @@
       }
       ctx.restore();
 
-      // Keep animating only while there are fading trail points
       if (this.laserPoints.length > 0) {
         this.laserRaf = requestAnimationFrame(() => this.renderLaserFrame());
       }
     }
 
     destroy() {
+      this.clearHoldTimer();
       if (this.laserRaf) cancelAnimationFrame(this.laserRaf);
       if (this._resizeObserver) this._resizeObserver.disconnect();
       this.activeCanvas.removeEventListener('pointerdown', this._onPointerDown);
@@ -927,6 +2371,9 @@
       this.activeCanvas.removeEventListener('pointercancel', this._onPointerUp);
       this.activeCanvas.removeEventListener('pointerleave', this._onPointerLeave);
       this.activeCanvas.removeEventListener('contextmenu', this._onContextMenu);
+      if (this.mode === 'infinite') {
+        this.activeCanvas.removeEventListener('wheel', this._onWheel);
+      }
       this.staticCanvas.remove();
       this.activeCanvas.remove();
     }
@@ -935,11 +2382,16 @@
   window.SpotlightInk = {
     COLOR_META,
     WIDTH_PRESETS,
+    ERASER_SIZES,
     SHAPE_TOOLS,
     InkSurface,
     createEmptyBoardData,
     ensureQuestionInkRecord,
     hasAnyInkForQuestion,
-    resolveColor
+    resolveColor,
+    recognizeInkShape,
+    splitStrokeByEraser,
+    pointInPolygon,
+    formatInlineMathForCanvas
   };
 })();

@@ -1092,8 +1092,118 @@
     .spotlight-ink-active[data-tool="laser"] {
       cursor: none;
     }
+    .spotlight-ink-active[data-tool="hand"] {
+      cursor: grab;
+    }
+    .spotlight-ink-active[data-tool="hand"]:active {
+      cursor: grabbing;
+    }
+    .spotlight-ink-active[data-tool="lasso"] {
+      cursor: crosshair;
+    }
+    .spotlight-ink-active[data-tool="space"] {
+      cursor: ns-resize;
+    }
+    .spotlight-ink-active[data-tool="text"] {
+      cursor: text;
+    }
 
-    /* 画笔工具坞按钮样式 */
+    /* 画笔工具坞：统一 Apple 线性 SVG 图标 + 单颗聚合样式圆钮 + iOS 开关 */
+    .sp-svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+    .sp-svg-sm {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+    .sp-ink-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .sp-ink-icon-btn.has-caret {
+      width: auto;
+      padding: 0 7px 0 8px;
+    }
+    .sp-ink-icon-btn:disabled {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .spotlight-theme-light .sp-ink-icon-btn:hover {
+      background-color: rgba(0, 0, 0, 0.06);
+      color: #1D1D1F;
+    }
+    .spotlight-theme-light .sp-ink-icon-btn.is-active {
+      background-color: #E8F2FF;
+      color: #0071E3;
+    }
+    .spotlight-theme-light .sp-ink-icon-btn.is-laser-btn.is-active {
+      background-color: rgba(225, 29, 72, 0.12);
+      color: #E11D48;
+    }
+    .spotlight-theme-light .sp-ink-icon-btn.is-danger-btn:hover {
+      background-color: rgba(225, 29, 72, 0.10);
+      color: #E11D48;
+    }
+    .spotlight-theme-dark .sp-ink-icon-btn:hover {
+      background-color: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+    }
+    .spotlight-theme-dark .sp-ink-icon-btn.is-active {
+      background-color: rgba(10, 132, 255, 0.28);
+      color: #64D2FF;
+    }
+    .spotlight-theme-dark .sp-ink-icon-btn.is-laser-btn.is-active {
+      background-color: rgba(255, 92, 119, 0.22);
+      color: #FF5C77;
+    }
+    .spotlight-theme-dark .sp-ink-icon-btn.is-danger-btn:hover {
+      background-color: rgba(255, 92, 119, 0.18);
+      color: #FF5C77;
+    }
+
+    /* 单颗动态笔触样式圆钮（方式 A） */
+    .sp-style-swatch-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(128, 128, 140, 0.28);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .sp-style-swatch-btn:hover {
+      border-color: rgba(0, 113, 227, 0.55);
+      transform: scale(1.05);
+    }
+    .sp-style-swatch-btn.is-open {
+      border-color: #0071E3;
+      background-color: rgba(0, 113, 227, 0.10);
+    }
+    .spotlight-theme-dark .sp-style-swatch-btn.is-open {
+      border-color: #64D2FF;
+      background-color: rgba(100, 210, 255, 0.15);
+    }
+
     .sp-ink-btn {
       display: inline-flex;
       align-items: center;
@@ -1131,50 +1241,83 @@
     }
     .sp-ink-sep {
       width: 1px;
-      height: 18px;
-      background-color: rgba(128, 128, 140, 0.25);
-      margin: 0 2px;
+      height: 16px;
+      background-color: rgba(128, 128, 140, 0.22);
+      margin: 0 4px;
     }
     .sp-color-dot {
-      width: 18px;
-      height: 18px;
+      width: 24px;
+      height: 24px;
       border-radius: 9999px;
       border: 2px solid transparent;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
       box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
     }
     .sp-color-dot:hover {
-      transform: scale(1.15);
+      transform: scale(1.12);
     }
     .sp-color-dot.is-active {
-      transform: scale(1.18);
+      transform: scale(1.1);
       box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0071E3;
     }
     .spotlight-theme-dark .sp-color-dot.is-active {
-      box-shadow: 0 0 0 2px #1C1F26, 0 0 0 4px #64D2FF;
+      box-shadow: 0 0 0 2px #222630, 0 0 0 4px #64D2FF;
     }
-    .sp-width-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
+    .sp-width-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .spotlight-theme-light .sp-width-btn:hover {
-      background-color: rgba(0, 0, 0, 0.06);
+    .spotlight-theme-light .sp-width-pill {
+      background-color: #F5F5F7;
+      color: #424245;
     }
-    .spotlight-theme-light .sp-width-btn.is-active {
+    .spotlight-theme-light .sp-width-pill.is-active {
       background-color: #E8F2FF;
       color: #0071E3;
     }
-    .spotlight-theme-dark .sp-width-btn:hover {
-      background-color: rgba(255, 255, 255, 0.10);
+    .spotlight-theme-dark .sp-width-pill {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #D1D1D6;
     }
-    .spotlight-theme-dark .sp-width-btn.is-active {
+    .spotlight-theme-dark .sp-width-pill.is-active {
       background-color: rgba(10, 132, 255, 0.28);
       color: #64D2FF;
+    }
+
+    /* 精致 iOS 风格开关 */
+    .sp-ios-switch {
+      width: 34px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: rgba(128, 128, 140, 0.3);
+      position: relative;
+      transition: background-color 0.18s ease;
+      flex-shrink: 0;
+    }
+    .sp-ios-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
+    }
+    .sp-switch-row.is-on .sp-ios-switch {
+      background-color: #0071E3;
+    }
+    .sp-switch-row.is-on .sp-ios-switch::after {
+      transform: translateX(14px);
     }
 
     /* 演算板底纹：纯色 / 数学方格 / 点阵 / 横线 */

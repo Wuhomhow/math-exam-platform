@@ -1,8 +1,8 @@
 // ==========================================================================
-// 题典网 · 课堂投屏讲题模式 (Classroom Spotlight Mode v2)
-// 支持：数位板压感手写/几何尺规/激光笔/整笔擦除、单栏/左题右板分屏（解答题自动分屏）、
-// 多页方格演算板、几何配图舞台内放大作图、题号速跳矩阵、四阶渐进揭晓、当堂变式训练、
-// 浏览器真全屏与带手写笔迹高清板书截图
+// 题典网 · 课堂投屏讲题模式 (Classroom Spotlight Mode v3 · OneNote 无限演算板)
+// 支持：无限平移缩放画布、套索圈选(移动/缩放/旋转/Alt克隆/改色)、插入/收拢空白空间、
+// 笔尖停顿一笔成型、整笔/局部双模矢量橡皮擦、左题配图一键贴入演算板、任意位置公式文本、
+// 网格交点吸附、多页 P1/P2 共存、题号速跳、四阶揭晓、当堂变式与完整板书截图
 // ==========================================================================
 (function () {
   const THEME_STORAGE_KEY = 'mathQuestionBank:spotlightTheme:v1';
@@ -14,13 +14,37 @@
     { stemPx: 29, optPx: 24, ansPx: 21, label: '140%' }
   ];
 
+  const SVG_ICONS = {
+    cursor: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.8L9.5 19.5 5 3z"/></svg>',
+    hand: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M18 11V6a1.5 1.5 0 0 0-3 0v4M15 10V4.5a1.5 1.5 0 0 0-3 0V10M12 10V5.5a1.5 1.5 0 0 0-3 0V12l-1.9-1.9a1.5 1.5 0 0 0-2.1 2.1l4.7 5.6A5 5 0 0 0 13.5 20H15a5 5 0 0 0 5-5v-4a1.5 1.5 0 0 0-2 0z"/></svg>',
+    pen: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M16.86 3.49a2.1 2.1 0 0 1 2.97 2.97L7.5 18.8 3 20l1.2-4.5L16.86 3.49z"/><path d="M14.5 5.85l3.65 3.65"/></svg>',
+    highlighter: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M15.5 3.5l5 5-8.5 8.5-5-5 8.5-8.5z"/><path d="M7 12l-3.5 5.5 3 3L12 17"/><path d="M4 21h16" opacity="0.45"/></svg>',
+    lasso: '<svg class="sp-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="8" ry="6" stroke-dasharray="3.2 2.6"/><path d="M12 17c0 2-1.2 3.5-3 3.5a2 2 0 1 1 2-2"/></svg>',
+    space: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M4 12h16" stroke-dasharray="3 2.5"/><path d="M12 3v5m0-5l-2.5 2.5M12 3l2.5 2.5M12 21v-5m0 5l-2.5-2.5M12 21l2.5-2.5"/></svg>',
+    text: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg>',
+    line: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M5 19L19 5"/></svg>',
+    dashed: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M4 18L20 6" stroke-dasharray="3.5 3"/></svg>',
+    arrow: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M5 19L19 5M12 5h7v7"/></svg>',
+    rect: '<svg class="sp-svg" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg>',
+    circle: '<svg class="sp-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></svg>',
+    axes: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M12 20V4m0 0l-2.2 2.2M12 4l2.2 2.2M4 12h16m0 0l-2.2-2.2M20 12l-2.2 2.2"/></svg>',
+    laser: '<svg class="sp-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6.2 6.2l2.1 2.1M15.7 15.7l2.1 2.1M17.8 6.2l-2.1 2.1M8.3 15.7l-2.1 2.1"/></svg>',
+    eraser: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M16.2 4.8l4 4a1.5 1.5 0 0 1 0 2.1L11.6 19.5H7.2l-3.4-3.4a1.5 1.5 0 0 1 0-2.1l10.3-9.2a1.5 1.5 0 0 1 2.1 0z"/><path d="M9.5 9.2l6.2 6.2M11.6 19.5h8.4"/></svg>',
+    undo: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    redo: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>',
+    clear: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg>',
+    paper: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
+    pinImg: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-4.5-4.5L7 20"/></svg>',
+    chevron: '<svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+
   const SHAPE_LIST = [
-    { id: 'line', label: '实线', icon: '╱', title: '几何实线辅助线（按住 Shift 15° 吸附）' },
-    { id: 'dashed', label: '虚线', icon: '┄', title: '几何虚线辅助线（规范辅助线）' },
-    { id: 'arrow', label: '箭头', icon: '↗', title: '单向箭头 / 射线' },
-    { id: 'rect', label: '矩形', icon: '▭', title: '矩形（按住 Shift 画正方形）' },
-    { id: 'circle', label: '圆', icon: '◯', title: '圆（圆心拖出半径）' },
-    { id: 'axes', label: '坐标系', icon: '✛', title: '平面直角坐标系快贴' }
+    { id: 'line', label: '实线', title: '几何实线辅助线（按住 Shift 15° 吸附）' },
+    { id: 'dashed', label: '虚线', title: '几何虚线辅助线（规范辅助线）' },
+    { id: 'arrow', label: '箭头', title: '单向箭头 / 射线' },
+    { id: 'rect', label: '矩形', title: '矩形（按住 Shift 画正方形）' },
+    { id: 'circle', label: '圆', title: '圆（圆心拖出半径）' },
+    { id: 'axes', label: '坐标系', title: '平面直角坐标系快贴' }
   ];
 
   const BOARD_PATTERNS = [
@@ -36,28 +60,38 @@
     scaleIdx: 1,
     playlistIds: [],
     currentIndex: 0,
-    revealLevel: 0, // 0: hidden, 1: answer, 2: analysis, 3: full detail
+    revealLevel: 0,
     pickedOptionIdx: -1,
     // Layout & stage
-    layoutOverride: null, // null (auto by question type) | 'single' | 'split'
-    splitLeftPct: 45,
+    layoutOverride: null, // null (auto: 解答题 split, 选填 single) | 'single' | 'split'
+    splitLeftPct: 44,
     extraDraftPx: 0,
-    imageZoom: 1, // 1 | 1.5 | 2
-    scratchPattern: 'grid', // 'blank' | 'grid' | 'dot' | 'ruled'
-    // Ink tool state (default: cursor mode per preference)
-    inkTool: 'cursor', // 'cursor' | 'pen' | 'highlighter' | 'line' | 'dashed' | 'arrow' | 'rect' | 'circle' | 'axes' | 'laser' | 'eraser'
+    imageZoom: 1,
+    scratchPattern: 'grid',
+    // Ink & OneNote tool state (default: cursor)
+    inkTool: 'cursor', // 'cursor'|'hand'|'pen'|'highlighter'|'lasso'|'space'|'text'|shapes|'laser'|'eraser'
     lastShapeTool: 'dashed',
     inkColorKey: 'red',
-    inkWidthIdx: 1, // 0: thin, 1: medium, 2: thick
+    inkWidthIdx: 1,
     pressureEnabled: true,
+    holdToShape: true,
+    snapToGrid: false,
+    eraserMode: 'stroke', // 'stroke' | 'partial'
+    eraserSizeIdx: 1,
+    spacePanning: false,
+    spaceUsedForPan: false,
     // Popovers
     navOpen: false,
     shapeMenuOpen: false,
+    eraserMenuOpen: false,
+    styleMenuOpen: false,
+    paperMenuOpen: false,
     variantOpen: false,
     // Active surfaces
     stemSurface: null,
     scratchSurface: null,
-    lastActiveSurface: 'stem'
+    lastActiveSurface: 'stem',
+    activeSelectionSurface: null
   };
 
   try {
@@ -112,11 +146,19 @@
       colorKey: spState.inkColorKey,
       width: widthObj.width,
       pressureEnabled: spState.pressureEnabled,
+      holdToShape: spState.holdToShape,
+      snapToGrid: spState.snapToGrid,
+      eraserMode: spState.eraserMode,
+      eraserSizeIdx: spState.eraserSizeIdx,
+      pattern: spState.scratchPattern,
+      spacePanning: spState.spacePanning,
       theme: spState.theme
     };
   }
 
   function destroySurfaces() {
+    hideTextInputPopover();
+    hideLassoActionBar();
     if (spState.stemSurface) {
       spState.stemSurface.destroy();
       spState.stemSurface = null;
@@ -125,6 +167,7 @@
       spState.scratchSurface.destroy();
       spState.scratchSurface = null;
     }
+    spState.activeSelectionSurface = null;
   }
 
   function ensureModalElement() {
@@ -160,9 +203,11 @@
     spState.layoutOverride = null;
     spState.extraDraftPx = 0;
     spState.imageZoom = 1;
-    spState.inkTool = 'cursor'; // 默认指针模式
+    spState.inkTool = 'cursor';
+    spState.spacePanning = false;
     spState.navOpen = false;
     spState.shapeMenuOpen = false;
+    spState.eraserMenuOpen = false;
     spState.variantOpen = false;
     spState.isOpen = true;
 
@@ -179,8 +224,10 @@
     }
     destroySurfaces();
     spState.isOpen = false;
+    spState.spacePanning = false;
     spState.navOpen = false;
     spState.shapeMenuOpen = false;
+    spState.eraserMenuOpen = false;
     spState.variantOpen = false;
     const modal = document.getElementById('classroomSpotlightModal');
     if (modal) {
@@ -195,12 +242,13 @@
     spState.currentIndex = targetIdx;
     spState.revealLevel = 0;
     spState.pickedOptionIdx = -1;
-    spState.layoutOverride = null; // 切题恢复自动版式（选填单栏 / 解答左题右板）
+    spState.layoutOverride = null;
     spState.extraDraftPx = 0;
     spState.imageZoom = 1;
     spState.navOpen = false;
     spState.variantOpen = false;
     spState.shapeMenuOpen = false;
+    spState.eraserMenuOpen = false;
     renderSpotlight();
   }
 
@@ -257,22 +305,29 @@
   function toggleFullscreen() {
     const modal = ensureModalElement();
     if (!document.fullscreenElement) {
-      if (modal.requestFullscreen) {
-        modal.requestFullscreen().catch(() => {});
-      }
+      if (modal.requestFullscreen) modal.requestFullscreen().catch(() => {});
     } else if (document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
   }
 
+  function closeAllFloatingMenus() {
+    spState.shapeMenuOpen = false;
+    spState.eraserMenuOpen = false;
+    spState.styleMenuOpen = false;
+    spState.paperMenuOpen = false;
+  }
+
   function setInkTool(tool) {
+    hideTextInputPopover();
     spState.inkTool = tool;
     if (window.SpotlightInk && window.SpotlightInk.SHAPE_TOOLS.includes(tool)) {
       spState.lastShapeTool = tool;
     }
-    if (tool !== 'shapes_menu') {
-      spState.shapeMenuOpen = false;
-    }
+    if (tool !== 'shape-trigger') spState.shapeMenuOpen = false;
+    if (tool !== 'eraser') spState.eraserMenuOpen = false;
+    spState.styleMenuOpen = false;
+    spState.paperMenuOpen = false;
     if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
     if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
     syncInkToolbarUi();
@@ -280,7 +335,12 @@
 
   function setInkColor(colorKey) {
     spState.inkColorKey = colorKey;
-    if (spState.inkTool === 'cursor' || spState.inkTool === 'eraser' || spState.inkTool === 'laser') {
+    if (spState.activeSelectionSurface && spState.activeSelectionSurface.selectedIds.size > 0) {
+      spState.activeSelectionSurface.recolorSelection(colorKey);
+      syncInkToolbarUi();
+      return;
+    }
+    if (['cursor', 'hand', 'eraser', 'laser', 'space'].includes(spState.inkTool)) {
       spState.inkTool = 'pen';
       if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
       if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
@@ -299,6 +359,147 @@
     if (typeof showToast === 'function') {
       showToast(spState.pressureEnabled ? '已开启数位板压感笔锋' : '已切换为匀速签字笔模式', 'info');
     }
+  }
+
+  function toggleHoldToShape() {
+    spState.holdToShape = !spState.holdToShape;
+    syncInkToolbarUi();
+    if (typeof showToast === 'function') {
+      showToast(spState.holdToShape ? '已开启“一笔成型”：画完图形停顿 0.35s 自动规整' : '已关闭一笔成型', 'info');
+    }
+  }
+
+  function toggleSnapToGrid() {
+    spState.snapToGrid = !spState.snapToGrid;
+    syncInkToolbarUi();
+    if (typeof showToast === 'function') {
+      showToast(spState.snapToGrid ? '已开启网格交点吸附（方格/点阵下画图形自动对齐）' : '已关闭网格吸附', 'info');
+    }
+  }
+
+  function pinQuestionImageToScratchpad(q) {
+    if (!q || !q.image) return;
+    if (getEffectiveLayout(q) !== 'split') {
+      spState.layoutOverride = 'split';
+      renderSpotlight();
+    }
+    if (!spState.scratchSurface) return;
+    const img = new Image();
+    img.onload = () => {
+      spState.scratchSurface.addPinnedImage(q.image, img.naturalWidth, img.naturalHeight);
+      setInkTool('lasso');
+      if (typeof showToast === 'function') {
+        showToast('已将题目配图贴入演算板！可拖拽缩放/旋转，或再贴一份分别画不同小问辅助线', 'success');
+      }
+    };
+    img.onerror = () => {
+      spState.scratchSurface.addPinnedImage(q.image, 320, 220);
+      setInkTool('lasso');
+    };
+    img.src = q.image;
+  }
+
+  // Floating Lasso Action Bar
+  function hideLassoActionBar() {
+    const old = document.getElementById('spLassoActionBar');
+    if (old) old.remove();
+  }
+
+  function updateLassoActionBar(surface, selInfo) {
+    hideLassoActionBar();
+    if (!selInfo || !selInfo.count || !surface) {
+      if (spState.activeSelectionSurface === surface) spState.activeSelectionSurface = null;
+      return;
+    }
+    spState.activeSelectionSurface = surface;
+    const isDark = spState.theme === 'dark';
+    const colors = window.SpotlightInk ? window.SpotlightInk.COLOR_META : [];
+
+    const bar = document.createElement('div');
+    bar.id = 'spLassoActionBar';
+    bar.setAttribute('data-html2canvas-ignore', 'true');
+    bar.className = `absolute z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shadow-xl border text-xs ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}`;
+
+    const left = Math.max(8, Math.min(surface.cssWidth - 260, selInfo.screenRect.left));
+    const top = Math.max(8, selInfo.screenRect.top - 48);
+    bar.style.left = `${left}px`;
+    bar.style.top = `${top}px`;
+
+    bar.innerHTML = `
+      <span class="text-[11px] opacity-65 px-1">已选 ${selInfo.count} 项</span>
+      <div class="flex items-center gap-1">
+        ${colors.map(c => `
+          <button type="button" class="sp-lasso-color w-4 h-4 rounded-full border border-black/15 transition hover:scale-110" data-color="${c.key}" style="background:${isDark ? c.darkHex : c.lightHex};" title="批量改色"></button>
+        `).join('')}
+      </div>
+      <span class="sp-ink-sep"></span>
+      <button type="button" id="spLassoDupBtn" class="px-2 py-0.5 rounded-md font-semibold hover:bg-black/10 transition" title="复制一份（也可按住 Alt 拖拽）">复制</button>
+      <button type="button" id="spLassoDelBtn" class="px-2 py-0.5 rounded-md font-semibold text-rose-500 hover:bg-rose-500/10 transition" title="删除选中 (Delete)">删除</button>
+    `;
+
+    surface.hostEl.appendChild(bar);
+    bar.addEventListener('pointerdown', (e) => e.stopPropagation());
+    bar.querySelectorAll('.sp-lasso-color').forEach(btn => {
+      btn.addEventListener('click', () => surface.recolorSelection(btn.getAttribute('data-color')));
+    });
+    bar.querySelector('#spLassoDupBtn')?.addEventListener('click', () => surface.duplicateSelection());
+    bar.querySelector('#spLassoDelBtn')?.addEventListener('click', () => surface.deleteSelection());
+  }
+
+  // Floating Type-Anywhere Text / Math Input Popover
+  function hideTextInputPopover() {
+    const old = document.getElementById('spTextInputPopover');
+    if (old) old.remove();
+  }
+
+  function showTextInputPopover(surface, sx, sy, wx, wy) {
+    hideTextInputPopover();
+    const isDark = spState.theme === 'dark';
+    const box = document.createElement('div');
+    box.id = 'spTextInputPopover';
+    box.setAttribute('data-html2canvas-ignore', 'true');
+    box.className = `absolute z-40 p-2 rounded-xl shadow-2xl border flex flex-col gap-1.5 w-[260px] ${isDark ? 'bg-[#222630] border-white/20 text-white' : 'bg-white border-black/15 text-[#1D1D1F]'}`;
+
+    const left = Math.max(8, Math.min(surface.cssWidth - 270, sx));
+    const top = Math.max(8, Math.min(surface.cssHeight - 120, sy));
+    box.style.left = `${left}px`;
+    box.style.top = `${top}px`;
+
+    box.innerHTML = `
+      <textarea id="spTextInputArea" rows="2" placeholder="输入文字或公式，如：$\\\\triangle ABC \\\\cong \\\\triangle DEF$（Enter 确认，Shift+Enter 换行）" class="w-full text-xs rounded-lg p-2 border outline-none resize-none ${isDark ? 'bg-black/25 border-white/15 text-white placeholder-zinc-400' : 'bg-[#F8F8FA] border-black/10 text-[#1D1D1F] placeholder-slate-400'}"></textarea>
+      <div class="flex items-center justify-between text-[11px]">
+        <span class="opacity-60">支持 $...$ 数学符号</span>
+        <div class="flex items-center gap-1">
+          <button type="button" id="spTextCancelBtn" class="px-2 py-0.5 rounded-md opacity-70 hover:opacity-100">取消</button>
+          <button type="button" id="spTextCommitBtn" class="px-2.5 py-0.5 rounded-md font-semibold bg-[#0071E3] text-white">贴到画布</button>
+        </div>
+      </div>
+    `;
+
+    surface.hostEl.appendChild(box);
+    box.addEventListener('pointerdown', (e) => e.stopPropagation());
+    const ta = box.querySelector('#spTextInputArea');
+    const commit = () => {
+      const val = ta ? ta.value.trim() : '';
+      hideTextInputPopover();
+      if (val) {
+        const fs = [16, 20, 26][spState.inkWidthIdx] || 20;
+        surface.addTextElement(wx, wy, val, spState.inkColorKey, fs);
+      }
+    };
+    box.querySelector('#spTextCancelBtn')?.addEventListener('click', hideTextInputPopover);
+    box.querySelector('#spTextCommitBtn')?.addEventListener('click', commit);
+    ta?.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        hideTextInputPopover();
+      } else if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        commit();
+      }
+    });
+    setTimeout(() => ta?.focus(), 10);
   }
 
   function getActiveSurfaceForHistory(action) {
@@ -322,16 +523,12 @@
 
   function performUndo() {
     const s = getActiveSurfaceForHistory('undo');
-    if (s && s.undo()) {
-      syncInkToolbarUi();
-    }
+    if (s && s.undo()) syncInkToolbarUi();
   }
 
   function performRedo() {
     const s = getActiveSurfaceForHistory('redo');
-    if (s && s.redo()) {
-      syncInkToolbarUi();
-    }
+    if (s && s.redo()) syncInkToolbarUi();
   }
 
   function performClear(targetName) {
@@ -348,7 +545,20 @@
     }
   }
 
-  // Lightweight UI update for ink toolbar (no full DOM re-render, zero ink flicker)
+  function syncZoomLabel(cam) {
+    const lbl = document.getElementById('spScratchZoomLabel');
+    if (lbl && cam) {
+      lbl.textContent = `${Math.round((cam.zoom || 1) * 100)}%`;
+    }
+  }
+
+  function getCurrentColorHex() {
+    if (window.SpotlightInk && typeof window.SpotlightInk.resolveColor === 'function') {
+      return window.SpotlightInk.resolveColor(spState.inkColorKey, spState.theme, false);
+    }
+    return '#E11D48';
+  }
+
   function syncInkToolbarUi() {
     const modal = document.getElementById('classroomSpotlightModal');
     if (!modal) return;
@@ -360,10 +570,10 @@
       btn.classList.toggle('is-active', active);
     });
 
-    const shapeLabelEl = modal.querySelector('#spShapeTriggerLabel');
-    if (shapeLabelEl) {
-      const curShape = SHAPE_LIST.find(s => s.id === (isShapeActive ? spState.inkTool : spState.lastShapeTool)) || SHAPE_LIST[1];
-      shapeLabelEl.textContent = `${curShape.icon} ${curShape.label}`;
+    const shapeIconEl = modal.querySelector('#spShapeTriggerIcon');
+    if (shapeIconEl) {
+      const curShapeId = isShapeActive ? spState.inkTool : spState.lastShapeTool;
+      shapeIconEl.innerHTML = SVG_ICONS[curShapeId] || SVG_ICONS.dashed;
     }
 
     const shapeMenu = modal.querySelector('#spShapePopover');
@@ -374,6 +584,43 @@
       });
     }
 
+    const eraserMenu = modal.querySelector('#spEraserPopover');
+    if (eraserMenu) {
+      eraserMenu.classList.toggle('hidden', !spState.eraserMenuOpen);
+      eraserMenu.querySelectorAll('[data-eraser-mode]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-eraser-mode') === spState.eraserMode);
+      });
+      eraserMenu.querySelectorAll('[data-eraser-size]').forEach(btn => {
+        btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-eraser-size'), 10) === spState.eraserSizeIdx);
+      });
+    }
+
+    // Style swatch trigger dot (方式 A: color + size preview in one single button)
+    const styleTrigger = modal.querySelector('#spStyleTriggerBtn');
+    const styleDot = modal.querySelector('#spStylePreviewDot');
+    if (styleTrigger) styleTrigger.classList.toggle('is-open', spState.styleMenuOpen);
+    if (styleDot) {
+      const dotPx = [8, 11, 14][spState.inkWidthIdx] || 11;
+      styleDot.style.width = `${dotPx}px`;
+      styleDot.style.height = `${dotPx}px`;
+      styleDot.style.backgroundColor = getCurrentColorHex();
+    }
+
+    const styleMenu = modal.querySelector('#spStylePopover');
+    if (styleMenu) {
+      styleMenu.classList.toggle('hidden', !spState.styleMenuOpen);
+    }
+
+    const paperMenu = modal.querySelector('#spPaperPopover');
+    if (paperMenu) {
+      paperMenu.classList.toggle('hidden', !spState.paperMenuOpen);
+    }
+    const paperLabel = modal.querySelector('#spPaperTriggerLabel');
+    if (paperLabel) {
+      const curPat = BOARD_PATTERNS.find(p => p.id === spState.scratchPattern) || BOARD_PATTERNS[1];
+      paperLabel.textContent = curPat.label;
+    }
+
     modal.querySelectorAll('[data-ink-color]').forEach(btn => {
       btn.classList.toggle('is-active', btn.getAttribute('data-ink-color') === spState.inkColorKey);
     });
@@ -382,10 +629,9 @@
       btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-ink-width'), 10) === spState.inkWidthIdx);
     });
 
-    const pressBtn = modal.querySelector('#spTogglePressure');
-    if (pressBtn) {
-      pressBtn.classList.toggle('is-active', spState.pressureEnabled);
-    }
+    modal.querySelector('#spTogglePressure')?.classList.toggle('is-on', spState.pressureEnabled);
+    modal.querySelector('#spToggleHoldShape')?.classList.toggle('is-on', spState.holdToShape);
+    modal.querySelector('#spToggleGridSnap')?.classList.toggle('is-on', spState.snapToGrid);
 
     const canUndo = Boolean(
       (spState.stemSurface && spState.stemSurface.boardData.undoStack.length > 0) ||
@@ -407,7 +653,6 @@
     if (redoBtn) redoBtn.disabled = !canRedo;
     if (clearBtn) clearBtn.disabled = !canClear;
 
-    // Update modal class for cursor/drawing state
     modal.classList.toggle('is-drawing-mode', spState.inkTool !== 'cursor');
   }
 
@@ -422,17 +667,18 @@
       : modal.querySelector('#spStemStageCard');
     if (!targetEl) return;
 
-    // Mirror static ink canvases into temporary <img> overlays so all 3 screenshot engines composite vector strokes crisply
     const mirrors = [];
     const surfaces = [spState.stemSurface, spState.scratchSurface].filter(Boolean);
     try {
       for (const surf of surfaces) {
-        if (!surf.boardData || surf.boardData.strokes.length === 0) continue;
-        const dataUrl = surf.staticCanvas.toDataURL('image/png');
+        if (!surf.boardData || (surf.mode === 'anchored' && surf.boardData.strokes.length === 0)) continue;
+        const dataUrl = surf.mode === 'infinite'
+          ? surf.exportFullBoardDataUrl()
+          : surf.staticCanvas.toDataURL('image/png');
         const img = document.createElement('img');
         img.src = dataUrl;
         img.className = 'spotlight-ink-export-mirror';
-        img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:25;object-fit:fill;background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;max-height:none!important;';
+        img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:25;object-fit:contain;background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;max-height:none!important;';
         surf.hostEl.appendChild(img);
         surf.staticCanvas.setAttribute('data-html2canvas-ignore', 'true');
         surf.activeCanvas.setAttribute('data-html2canvas-ignore', 'true');
@@ -443,7 +689,7 @@
       const bgColor = spState.theme === 'dark' ? '#111317' : '#F5F5F7';
       await window.captureElementScreenshot(targetEl, btnEl, {
         label: `投屏第 ${pos} 题板书`,
-        modeLabel: layout === 'split' ? '（含演算板）' : '',
+        modeLabel: layout === 'split' ? '（含完整演算板）' : '',
         fileName: `课堂板书_第${pos}题.png`,
         backgroundColor: bgColor
       });
@@ -477,7 +723,7 @@
     }).join('');
 
     return `
-      <div id="spNavPopover" class="spotlight-popover absolute left-4 sm:left-8 top-[58px] z-40 w-[min(92vw,420px)] rounded-2xl p-4 shadow-2xl border ${isDark ? 'bg-[#1F232B] border-white/15 text-white' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+      <div id="spNavPopover" class="spotlight-popover absolute left-4 sm:left-8 top-[56px] z-40 w-[min(92vw,420px)] rounded-2xl p-4 shadow-2xl border ${isDark ? 'bg-[#1F232B] border-white/15 text-white' : 'bg-white border-black/10 text-[#1D1D1F]'}">
         <div class="flex items-center justify-between mb-3">
           <div class="text-xs font-bold flex items-center gap-2">
             <span>题目速跳矩阵（共 ${spState.playlistIds.length} 题）</span>
@@ -540,79 +786,122 @@
   function renderInkToolbarHtml(isDark) {
     const colors = window.SpotlightInk ? window.SpotlightInk.COLOR_META : [];
     const widths = window.SpotlightInk ? window.SpotlightInk.WIDTH_PRESETS : [];
+    const erSizes = window.SpotlightInk ? window.SpotlightInk.ERASER_SIZES : [];
     const isShapeActive = window.SpotlightInk && window.SpotlightInk.SHAPE_TOOLS.includes(spState.inkTool);
-    const activeShape = SHAPE_LIST.find(s => s.id === (isShapeActive ? spState.inkTool : spState.lastShapeTool)) || SHAPE_LIST[1];
+    const curShapeId = isShapeActive ? spState.inkTool : spState.lastShapeTool;
+    const curColorHex = getCurrentColorHex();
+    const dotPx = [8, 11, 14][spState.inkWidthIdx] || 11;
+    const popoverCls = isDark
+      ? 'bg-[#222630] border-white/15 text-zinc-100'
+      : 'bg-white border-black/10 text-[#1D1D1F]';
 
     return `
-      <div id="spInkToolbar" class="spotlight-ink-bar flex items-center flex-wrap justify-center gap-1.5 px-2.5 py-1.5 rounded-2xl border ${isDark ? 'bg-[#1C1F26]/95 border-white/12 text-zinc-200' : 'bg-white/95 border-black/10 text-[#1D1D1F]'} shadow-lg">
-        <!-- 工具切换：指针 / 书写笔 / 荧光笔 / 几何尺规 / 激光笔 / 橡皮擦 -->
-        <button type="button" class="sp-ink-btn ${spState.inkTool === 'cursor' ? 'is-active' : ''}" data-ink-tool="cursor" title="指针/滚动模式 (V)：可点击选项与滚屏">
-          <span>↖</span><span class="hidden lg:inline">指针</span>
-        </button>
-        <button type="button" class="sp-ink-btn ${spState.inkTool === 'pen' ? 'is-active' : ''}" data-ink-tool="pen" title="数位板书写笔 (P)：按住 Shift 可直接拉直线">
-          <span>✎</span><span class="hidden lg:inline">书写</span>
-        </button>
-        <button type="button" class="sp-ink-btn ${spState.inkTool === 'highlighter' ? 'is-active' : ''}" data-ink-tool="highlighter" title="荧光马克笔 (H)：半透明标出题干关键条件">
-          <span>🖍</span><span class="hidden lg:inline">荧光</span>
-        </button>
+      <div id="spInkToolbar" class="spotlight-ink-bar flex items-center justify-center gap-0.5 px-2 py-1 rounded-full border ${isDark ? 'bg-[#1C1F26]/95 border-white/12 text-zinc-300' : 'bg-white/95 border-black/10 text-[#424245]'} shadow-md">
+        <!-- 1. 浏览与整理 -->
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'cursor' ? 'is-active' : ''}" data-ink-tool="cursor" title="指针模式 (V)：点击选项与滚动题干">${SVG_ICONS.cursor}</button>
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'hand' ? 'is-active' : ''}" data-ink-tool="hand" title="平移画布 (G)：也可按住 Space 拖动或中键拖动">${SVG_ICONS.hand}</button>
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'lasso' ? 'is-active' : ''}" data-ink-tool="lasso" title="套索圈选 (O)：移动/缩放/旋转/改色，Alt 拖拽克隆">${SVG_ICONS.lasso}</button>
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'space' ? 'is-active' : ''}" data-ink-tool="space" title="插入/收拢空白空间 (I)：在两行板书间上下拉动">${SVG_ICONS.space}</button>
 
-        <!-- 几何图形尺规下拉 -->
+        <span class="sp-ink-sep"></span>
+
+        <!-- 2. 书写与数学作图 -->
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'pen' ? 'is-active' : ''}" data-ink-tool="pen" title="数位板书写笔 (P)：再次点击调色与粗细，按住 Shift 拉直线">${SVG_ICONS.pen}</button>
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'highlighter' ? 'is-active' : ''}" data-ink-tool="highlighter" title="荧光马克笔 (H)：半透明标出关键条件">${SVG_ICONS.highlighter}</button>
+
+        <!-- 几何图形尺规 -->
         <div class="relative">
-          <button type="button" class="sp-ink-btn ${isShapeActive ? 'is-active' : ''}" data-ink-tool="shape-trigger" id="spShapeTriggerBtn" title="数学几何作图工具 (L)：实线/虚线/箭头/矩形/圆/坐标系">
-            <span id="spShapeTriggerLabel">${activeShape.icon} ${activeShape.label}</span>
-            <span class="text-[10px] opacity-65">▾</span>
+          <button type="button" class="sp-ink-icon-btn has-caret ${isShapeActive ? 'is-active' : ''}" data-ink-tool="shape-trigger" id="spShapeTriggerBtn" title="几何作图工具 (L)：实线/虚线/箭头/矩形/圆/坐标系">
+            <span id="spShapeTriggerIcon" class="inline-flex">${SVG_ICONS[curShapeId] || SVG_ICONS.dashed}</span>
+            ${SVG_ICONS.chevron}
           </button>
-          <div id="spShapePopover" class="${spState.shapeMenuOpen ? '' : 'hidden'} absolute bottom-full left-1/2 -translate-x-1/2 mb-2 p-2 rounded-xl border shadow-xl grid grid-cols-3 gap-1.5 w-[216px] z-50 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+          <div id="spShapePopover" class="${spState.shapeMenuOpen ? '' : 'hidden'} absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 p-2 rounded-2xl border shadow-2xl grid grid-cols-3 gap-1.5 w-[216px] z-50 ${popoverCls}">
             ${SHAPE_LIST.map(sh => `
-              <button type="button" class="sp-shape-opt px-2 py-1.5 rounded-lg text-xs font-medium flex flex-col items-center gap-0.5 transition ${spState.inkTool === sh.id ? 'is-active' : ''}" data-shape-id="${sh.id}" title="${escapeHtml(sh.title)}">
-                <span class="text-sm leading-none">${sh.icon}</span>
+              <button type="button" class="sp-shape-opt px-2 py-2 rounded-xl text-xs font-medium flex flex-col items-center gap-1 transition ${spState.inkTool === sh.id ? 'is-active' : ''}" data-shape-id="${sh.id}" title="${escapeHtml(sh.title)}">
+                ${SVG_ICONS[sh.id]}
                 <span class="text-[11px]">${sh.label}</span>
               </button>
             `).join('')}
           </div>
         </div>
 
-        <button type="button" class="sp-ink-btn ${spState.inkTool === 'laser' ? 'is-active' : ''}" data-ink-tool="laser" title="激光指示笔 (K)：划过留短暂红光并自动淡出">
-          <span>🔴</span><span class="hidden lg:inline">激光</span>
-        </button>
-        <button type="button" class="sp-ink-btn ${spState.inkTool === 'eraser' ? 'is-active' : ''}" data-ink-tool="eraser" title="整笔橡皮擦 (E)：轻划即擦除整条笔画（也支持数位板笔尾橡皮）">
-          <span>⌫</span><span class="hidden lg:inline">橡皮</span>
-        </button>
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'text' ? 'is-active' : ''}" data-ink-tool="text" title="任意位置文本/公式 (T)：支持 $...$ 数学符号">${SVG_ICONS.text}</button>
+        <button type="button" class="sp-ink-icon-btn is-laser-btn ${spState.inkTool === 'laser' ? 'is-active' : ''}" data-ink-tool="laser" title="激光指示笔 (K)：悬停显示红点，拖动留渐隐拖尾">${SVG_ICONS.laser}</button>
 
-        <span class="sp-ink-sep"></span>
-
-        <!-- 五色课堂高对比度墨水盘 -->
-        <div class="flex items-center gap-1.5 px-1">
-          ${colors.map(c => {
-            const hex = isDark ? c.darkHex : c.lightHex;
-            return `
-              <button type="button" class="sp-color-dot ${spState.inkColorKey === c.key ? 'is-active' : ''}" data-ink-color="${c.key}" title="${escapeHtml(c.label)}" style="background-color:${hex};"></button>
-            `;
-          }).join('')}
-        </div>
-
-        <span class="sp-ink-sep"></span>
-
-        <!-- 笔触粗细与压感开关 -->
-        <div class="flex items-center gap-1">
-          ${widths.map((w, idx) => `
-            <button type="button" class="sp-width-btn ${spState.inkWidthIdx === idx ? 'is-active' : ''}" data-ink-width="${idx}" title="笔触：${w.label}">
-              <span class="rounded-full bg-current block" style="width:${4 + idx * 3}px;height:${4 + idx * 3}px;"></span>
-            </button>
-          `).join('')}
-          <button type="button" id="spTogglePressure" class="sp-ink-btn ${spState.pressureEnabled ? 'is-active' : ''} text-[11px]" title="开关数位板压感笔锋（开启后随下笔力度自动粗细变化）">
-            压感
+        <!-- 双模橡皮擦 -->
+        <div class="relative">
+          <button type="button" class="sp-ink-icon-btn has-caret ${spState.inkTool === 'eraser' ? 'is-active' : ''}" data-ink-tool="eraser" id="spEraserTriggerBtn" title="双模橡皮擦 (E)：再次点击切换整笔擦 / 局部擦">
+            ${SVG_ICONS.eraser}
+            ${SVG_ICONS.chevron}
           </button>
+          <div id="spEraserPopover" class="${spState.eraserMenuOpen ? '' : 'hidden'} absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 p-2.5 rounded-2xl border shadow-2xl w-[210px] z-50 space-y-2.5 ${popoverCls}">
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" class="sp-shape-opt px-2 py-1.5 rounded-xl text-xs font-semibold ${spState.eraserMode === 'stroke' ? 'is-active' : ''}" data-eraser-mode="stroke">整笔擦除</button>
+              <button type="button" class="sp-shape-opt px-2 py-1.5 rounded-xl text-xs font-semibold ${spState.eraserMode === 'partial' ? 'is-active' : ''}" data-eraser-mode="partial">局部擦除</button>
+            </div>
+            <div class="flex items-center justify-between text-[11px] pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+              <span class="opacity-70">局部大小</span>
+              <div class="flex items-center gap-1">
+                ${erSizes.map((sz, i) => `
+                  <button type="button" class="sp-shape-opt px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${spState.eraserSizeIdx === i ? 'is-active' : ''}" data-eraser-size="${i}">${sz.label}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
         </div>
 
         <span class="sp-ink-sep"></span>
 
-        <!-- 撤销 / 重做 / 清空 -->
-        <div class="flex items-center gap-1">
-          <button type="button" id="spInkUndo" class="sp-ink-btn" title="撤销上一笔 (Ctrl/Cmd + Z)">↶</button>
-          <button type="button" id="spInkRedo" class="sp-ink-btn" title="重做 (Ctrl/Cmd + Shift + Z)">↷</button>
-          <button type="button" id="spInkClear" class="sp-ink-btn text-rose-500" title="清空当前板书（可按 Ctrl+Z 撤回）">🗑</button>
+        <!-- 3. 方式 A：单颗动态笔触样式圆钮（聚合颜色、粗细、压感、一笔成型） -->
+        <div class="relative">
+          <button type="button" id="spStyleTriggerBtn" class="sp-style-swatch-btn ${spState.styleMenuOpen ? 'is-open' : ''}" title="笔触样式：颜色 (1~5) / 粗细 / 压感 / 一笔成型">
+            <span id="spStylePreviewDot" class="rounded-full transition-all block" style="width:${dotPx}px;height:${dotPx}px;background-color:${curColorHex};"></span>
+          </button>
+          <div id="spStylePopover" class="${spState.styleMenuOpen ? '' : 'hidden'} absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 p-3.5 rounded-2xl border shadow-2xl w-[240px] z-50 space-y-3 ${popoverCls}">
+            <!-- 5 色盘 -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] opacity-60 font-medium">墨水颜色（快捷键 1–5）</div>
+              <div class="flex items-center justify-between px-1 py-0.5">
+                ${colors.map(c => {
+                  const hex = isDark ? c.darkHex : c.lightHex;
+                  return `<button type="button" class="sp-color-dot ${spState.inkColorKey === c.key ? 'is-active' : ''}" data-ink-color="${c.key}" title="${escapeHtml(c.label)}" style="background-color:${hex};"></button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 3 档粗细 -->
+            <div class="space-y-1.5 pt-2.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+              <div class="text-[11px] opacity-60 font-medium">笔触粗细</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${widths.map((w, idx) => `
+                  <button type="button" class="sp-width-pill ${spState.inkWidthIdx === idx ? 'is-active' : ''}" data-ink-width="${idx}">
+                    <span class="rounded-full bg-current block" style="width:${4 + idx * 3}px;height:${4 + idx * 3}px;"></span>
+                    <span>${w.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- iOS 开关：压感与一笔成型 -->
+            <div class="space-y-2 pt-2.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'} text-xs">
+              <button type="button" id="spTogglePressure" class="sp-switch-row w-full flex items-center justify-between ${spState.pressureEnabled ? 'is-on' : ''}">
+                <span>数位板压感笔锋</span>
+                <span class="sp-ios-switch"></span>
+              </button>
+              <button type="button" id="spToggleHoldShape" class="sp-switch-row w-full flex items-center justify-between ${spState.holdToShape ? 'is-on' : ''}">
+                <span>停顿一笔成型</span>
+                <span class="sp-ios-switch"></span>
+              </button>
+            </div>
+          </div>
         </div>
+
+        <span class="sp-ink-sep"></span>
+
+        <!-- 4. 历史操作 -->
+        <button type="button" id="spInkUndo" class="sp-ink-icon-btn" title="撤销 (Ctrl/Cmd + Z)">${SVG_ICONS.undo}</button>
+        <button type="button" id="spInkRedo" class="sp-ink-icon-btn" title="重做 (Ctrl/Cmd + Shift + Z)">${SVG_ICONS.redo}</button>
+        <button type="button" id="spInkClear" class="sp-ink-icon-btn is-danger-btn" title="清空当前板书（可 Ctrl+Z 撤回）">${SVG_ICONS.clear}</button>
       </div>
     `;
   }
@@ -642,12 +931,11 @@
     const kpText = typeof getDisplayKnowledgeName === 'function' ? getDisplayKnowledgeName(q) : (q.knowledge || '');
     const chapText = typeof getChapterDisplayLabel === 'function' ? getChapterDisplayLabel(q.chapter) : (q.chapter || '');
 
-    // Ink record for current question (session-only memory)
     const inkRec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(q.id) : null;
     const scratchPages = inkRec ? inkRec.scratchPages : [];
     const activeScratchIdx = inkRec ? Math.min(inkRec.activeScratchPage, Math.max(0, scratchPages.length - 1)) : 0;
+    const activeScratchZoom = scratchPages[activeScratchIdx]?.camera?.zoom || 1;
 
-    // Associated procedural dynamic demo
     const procRecords = (window.ProceduralKnowledgeService && typeof window.ProceduralKnowledgeService.getProceduresForQuestion === 'function')
       ? window.ProceduralKnowledgeService.getProceduresForQuestion(q.id)
       : [];
@@ -655,16 +943,17 @@
       ? procRecords[0].procedure
       : null;
 
-    // Geometry image with in-stage zoom controls (1x / 1.5x / 2x)
     const imgMaxW = Math.round(420 * spState.imageZoom);
     const imgMaxH = Math.round(280 * spState.imageZoom);
     const imgHtml = q.image ? `
       <div class="my-4 flex flex-col items-start gap-1.5">
-        <div class="spotlight-img-toolbar inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}" data-html2canvas-ignore="true">
-          <span class="opacity-75">配图尺寸:</span>
+        <div class="spotlight-img-toolbar inline-flex items-center flex-wrap gap-1 text-[11px] px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}" data-html2canvas-ignore="true">
+          <span class="opacity-75">配图:</span>
           ${[1, 1.5, 2].map(z => `
             <button type="button" class="sp-img-zoom-btn px-1.5 py-0.5 rounded-full font-semibold transition ${spState.imageZoom === z ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : 'hover:bg-black/10'}" data-img-zoom="${z}">${z}×</button>
           `).join('')}
+          <span class="opacity-30">|</span>
+          <button type="button" class="sp-pin-img-btn px-2 py-0.5 rounded-full font-semibold transition ${isDark ? 'text-[#64D2FF] hover:bg-white/10' : 'text-[#0071E3] hover:bg-[#E8F2FF]'}" title="将此几何配图复制到右侧无限演算板上自由缩放作图">📋 贴入演算板</button>
         </div>
         <div class="relative inline-block">
           <img src="${escapeHtml(q.image)}" alt="题目配图" style="max-width:min(100%, ${imgMaxW}px); max-height:${imgMaxH}px;">
@@ -719,9 +1008,9 @@
     const seq = getRevealSequence(q);
     const nextRevealLevel = seq[(seq.indexOf(spState.revealLevel) + 1) % seq.length];
     const revealBtnLabel =
-      nextRevealLevel === 1 ? '显示参考答案 (Space)' :
-      nextRevealLevel === 2 ? '展开思路分析 (Space)' :
-      nextRevealLevel === 3 ? '展开规范详解 (Space)' : '收起答案解析';
+      nextRevealLevel === 1 ? '显示答案 (Space)' :
+      nextRevealLevel === 2 ? '展开思路 (Space)' :
+      nextRevealLevel === 3 ? '展开详解 (Space)' : '收起解析';
 
     const stemCardContentHtml = `
       <div class="relative z-10">
@@ -738,46 +1027,70 @@
 
     const stageMainHtml = isSplit ? `
       <div id="spSplitStageWrap" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden px-3 sm:px-5 py-3 gap-0">
-        <!-- Left: Question Pane (Scrollable + Anchored Stem Ink) -->
-        <div id="spSplitLeftPane" class="overflow-y-auto pr-0 lg:pr-2 min-h-[38%] lg:min-h-0 flex flex-col" style="flex: 0 0 ${spState.splitLeftPct}%;">
+        <!-- Left: Question Pane -->
+        <div id="spSplitLeftPane" class="overflow-y-auto pr-0 lg:pr-2 min-h-[36%] lg:min-h-0 flex flex-col" style="flex: 0 0 ${spState.splitLeftPct}%;">
           <div id="spStemStageCard" class="spotlight-stage-card relative w-full rounded-[20px] p-5 sm:p-7 transition-all flex-1">
             ${stemCardContentHtml}
           </div>
         </div>
 
-        <!-- Draggable Splitter (Desktop) -->
+        <!-- Draggable Splitter -->
         <div id="spSplitResizer" class="hidden lg:flex items-center justify-center w-3 cursor-col-resize shrink-0 group select-none" title="拖拽调节左右分屏比例" data-html2canvas-ignore="true">
           <div class="w-1 h-12 rounded-full transition ${isDark ? 'bg-white/15 group-hover:bg-[#64D2FF]' : 'bg-black/10 group-hover:bg-[#0071E3]'}"></div>
         </div>
 
-        <!-- Right: Dedicated Scratchpad Blackboard/Whiteboard -->
-        <div id="spSplitRightPane" class="flex-1 min-h-[45%] lg:min-h-0 mt-2 lg:mt-0 flex flex-col rounded-[20px] overflow-hidden border ${isDark ? 'bg-[#16191F] border-white/12' : 'bg-white border-black/10'} shadow-lg">
-          <!-- Scratchpad Header -->
+        <!-- Right: OneNote-Class Infinite Multi-Page Scratchpad -->
+        <div id="spSplitRightPane" class="flex-1 min-h-[48%] lg:min-h-0 mt-2 lg:mt-0 flex flex-col rounded-[20px] overflow-hidden border ${isDark ? 'bg-[#16191F] border-white/12' : 'bg-white border-black/10'} shadow-lg">
           <div class="px-3.5 py-2 border-b flex items-center justify-between gap-2 text-xs shrink-0 ${isDark ? 'bg-white/[0.04] border-white/10 text-zinc-300' : 'bg-[#F8F8FA] border-black/5 text-[#6E6E73]'}" data-html2canvas-ignore="true">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-semibold ${isDark ? 'text-white' : 'text-[#1D1D1F]'}">演算板</span>
-              <div class="inline-flex items-center gap-1 ml-1">
+              <div class="inline-flex items-center gap-1 ml-0.5">
                 ${scratchPages.map((_, pIdx) => `
                   <button type="button" class="sp-scratch-page-btn px-2 py-0.5 rounded-md font-semibold transition ${pIdx === activeScratchIdx ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-300' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]')}" data-scratch-page="${pIdx}">P${pIdx + 1}</button>
                 `).join('')}
-                <button type="button" id="spAddScratchPage" class="px-2 py-0.5 rounded-md font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="新建一页空白演算板">+ 加页</button>
+                <button type="button" id="spAddScratchPage" class="px-2 py-0.5 rounded-md font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="新建一页独立无限画布（如写解法二）">+</button>
               </div>
+              ${q.image ? `
+                <button type="button" class="sp-pin-img-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="把左侧题目配图复制贴入当前演算板">${SVG_ICONS.pinImg}<span>贴入原图</span></button>
+              ` : ''}
             </div>
 
             <div class="flex items-center gap-1.5">
-              <div class="inline-flex rounded-lg p-0.5 ${isDark ? 'bg-white/10' : 'bg-black/[0.06]'}">
-                ${BOARD_PATTERNS.map(bp => `
-                  <button type="button" class="sp-pattern-btn px-2 py-0.5 rounded-md text-[11px] font-medium transition ${spState.scratchPattern === bp.id ? (isDark ? 'bg-[#2C303A] text-white shadow-sm' : 'bg-white text-[#1D1D1F] shadow-sm') : 'opacity-70 hover:opacity-100'}" data-pattern="${bp.id}">${bp.label}</button>
-                `).join('')}
+              <!-- Consolidated Paper & Grid Snap Menu -->
+              <div class="relative">
+                <button type="button" id="spPaperTriggerBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-200' : 'bg-black/[0.05] hover:bg-black/10 text-[#1D1D1F]'}" title="纸张底纹与网格吸附设置">
+                  ${SVG_ICONS.paper}
+                  <span id="spPaperTriggerLabel">${(BOARD_PATTERNS.find(p => p.id === spState.scratchPattern) || BOARD_PATTERNS[1]).label}</span>
+                  ${SVG_ICONS.chevron}
+                </button>
+                <div id="spPaperPopover" class="${spState.paperMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-3 rounded-2xl border shadow-2xl w-[210px] z-50 space-y-2.5 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+                  <div class="text-[11px] opacity-60 font-medium">演算板底纹</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    ${BOARD_PATTERNS.map(bp => `
+                      <button type="button" class="sp-pattern-btn sp-shape-opt px-2.5 py-1.5 rounded-xl text-xs font-medium transition ${spState.scratchPattern === bp.id ? 'is-active' : ''}" data-pattern="${bp.id}">${bp.label}</button>
+                    `).join('')}
+                  </div>
+                  <div class="pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+                    <button type="button" id="spToggleGridSnap" class="sp-switch-row w-full flex items-center justify-between text-xs ${spState.snapToGrid ? 'is-on' : ''}">
+                      <span>网格交点吸附</span>
+                      <span class="sp-ios-switch"></span>
+                    </button>
+                  </div>
+                </div>
               </div>
-              <button type="button" id="spClearScratchBtn" class="px-2 py-0.5 rounded-md text-[11px] font-medium text-rose-500 hover:bg-rose-500/10 transition" title="清空当前演算页（可 Ctrl+Z 撤回）">清本页</button>
+
+              <button type="button" id="spClearScratchBtn" class="px-2 py-1 rounded-lg text-[11px] font-medium text-rose-500 hover:bg-rose-500/10 transition" title="清空当前演算页（可 Ctrl+Z 撤回）">清本页</button>
             </div>
           </div>
 
-          <!-- Scratchpad Canvas Area -->
-          <div id="spScratchCanvasHost" class="spotlight-scratchpad-host pattern-${spState.scratchPattern} relative flex-1 min-h-0 select-none">
-            <div class="pointer-events-none select-none absolute bottom-3 right-4 text-[11px] opacity-35 font-medium" data-html2canvas-ignore="true">
-              数位板提笔即写 · 按住 Shift 拉直线 · 第 ${activeScratchIdx + 1}/${scratchPages.length} 页
+          <!-- Infinite Canvas Host + Floating Bottom-Right Zoom Capsule -->
+          <div id="spScratchCanvasHost" class="spotlight-scratchpad-host relative flex-1 min-h-0 overflow-hidden select-none">
+            <div id="spScratchZoomCapsule" class="absolute bottom-3 right-3 z-30 inline-flex items-center rounded-full px-1.5 py-1 border shadow-md text-[11px] backdrop-blur-md ${isDark ? 'bg-[#1C1F26]/85 border-white/12 text-zinc-200' : 'bg-white/85 border-black/10 text-[#1D1D1F]'}" data-html2canvas-ignore="true">
+              <button type="button" id="spZoomOutBtn" class="w-6 h-5 rounded-full font-bold hover:bg-black/10 transition" title="缩小画布">−</button>
+              <button type="button" id="spScratchZoomLabel" class="px-1.5 font-mono font-semibold hover:text-[#0071E3] transition" title="点击复位 100%">${Math.round(activeScratchZoom * 100)}%</button>
+              <button type="button" id="spZoomInBtn" class="w-6 h-5 rounded-full font-bold hover:bg-black/10 transition" title="放大画布">+</button>
+              <span class="w-px h-3 mx-1 ${isDark ? 'bg-white/15' : 'bg-black/10'}"></span>
+              <button type="button" id="spZoomFitBtn" class="px-1.5 font-semibold hover:text-[#0071E3] transition" title="适应全部板书（全览）">全览</button>
             </div>
           </div>
         </div>
@@ -792,7 +1105,7 @@
             + 扩充下方演算草稿空间
           </button>
           <button type="button" id="spSwitchToSplitHint" class="px-3.5 py-1 rounded-full text-xs font-medium transition ${isDark ? 'bg-[#0A84FF]/20 hover:bg-[#0A84FF]/30 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}">
-            ◫ 打开右侧大演算板 (S)
+            ◫ 打开右侧无限演算板 (S)
           </button>
         </div>
       </div>
@@ -811,35 +1124,29 @@
         </div>
 
         <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
-          <!-- Layout Switch: Single vs Split Blackboard -->
           <button type="button" id="spToggleLayoutBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition ${isSplit ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="切换单栏居中 / 左题右板分屏 (S)">
             ${isSplit ? '◫ 左题右板' : '▭ 单栏居中'}
           </button>
 
-          <!-- Whiteboard / Blackboard Switch -->
           <div class="inline-flex rounded-full p-0.5 ${isDark ? 'bg-white/10' : 'bg-black/[0.06]'} text-xs">
             <button type="button" id="spThemeLight" class="px-2.5 py-1 rounded-full font-medium transition ${!isDark ? 'bg-white text-[#1D1D1F] shadow-sm' : 'text-zinc-300 hover:text-white'}">☀️ 白板</button>
             <button type="button" id="spThemeDark" class="px-2.5 py-1 rounded-full font-medium transition ${isDark ? 'bg-[#2C303A] text-white shadow-sm' : 'text-[#6E6E73] hover:text-[#1D1D1F]'}">🌙 黑板</button>
           </div>
 
-          <!-- Font Size Controls -->
           <div class="inline-flex items-center rounded-full px-1 py-0.5 ${isDark ? 'bg-white/10 text-zinc-200' : 'bg-black/[0.06] text-[#1D1D1F]'} text-xs">
             <button type="button" id="spFontDec" class="px-2 py-0.5 rounded-full hover:bg-black/10 disabled:opacity-30 font-semibold" ${spState.scaleIdx <= 0 ? 'disabled' : ''} title="缩小字号 (-)">A-</button>
             <span class="px-1 text-[11px] opacity-75 select-none">${scale.label}</span>
             <button type="button" id="spFontInc" class="px-2 py-0.5 rounded-full hover:bg-black/10 disabled:opacity-30 font-semibold" ${spState.scaleIdx >= FONT_SCALES.length - 1 ? 'disabled' : ''} title="放大字号 (+)">A+</button>
           </div>
 
-          <!-- Board Screenshot with Ink -->
-          <button type="button" id="spBoardScreenshotBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将当前题目与手写板书合成为高清图片并复制">
+          <button type="button" id="spBoardScreenshotBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将题目与完整手写板书合成为高清图片并复制">
             <span class="screenshot-btn-text">📷 板书截图</span>
           </button>
 
-          <!-- Fullscreen Toggle -->
           <button type="button" id="spFullscreenBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="浏览器原生全屏 (F)">
             ${isFs ? '退出全屏' : '⛶ 全屏'}
           </button>
 
-          <!-- Add/Remove Basket -->
           <button type="button" id="spToggleBasket" class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-xs font-semibold transition ${isInBasket ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}">
             ${isInBasket ? '✓ 已入篮' : '+ 入篮'}
           </button>
@@ -856,33 +1163,31 @@
       <!-- Center Presentation Stage -->
       ${stageMainHtml}
 
-      <!-- Bottom Floating Dock (Navigation + Ink Toolbar + Teaching Actions) -->
-      <footer class="spotlight-dock border-t px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shrink-0 z-30">
+      <!-- Bottom Floating Dock -->
+      <footer class="spotlight-dock border-t px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30">
         <div class="flex items-center gap-1.5">
-          <button type="button" id="spPrevBtn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.currentIndex <= 0 ? 'disabled' : ''}>
+          <button type="button" id="spPrevBtn" class="px-3 py-1.5 rounded-full text-xs font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.currentIndex <= 0 ? 'disabled' : ''}>
             &larr; 上一题
           </button>
-          <button type="button" id="spNextBtn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.currentIndex >= total - 1 ? 'disabled' : ''}>
+          <button type="button" id="spNextBtn" class="px-3 py-1.5 rounded-full text-xs font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.currentIndex >= total - 1 ? 'disabled' : ''}>
             下一题 &rarr;
           </button>
         </div>
 
-        <!-- Center: Pen & Geometry Toolbar -->
         ${renderInkToolbarHtml(isDark)}
 
-        <!-- Right: Reveal + Variants + Dynamic Demo -->
-        <div class="flex items-center flex-wrap justify-end gap-2">
-          <button type="button" id="spRevealBtn" class="btn-primary px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition">
+        <div class="flex items-center flex-wrap justify-end gap-1.5">
+          <button type="button" id="spRevealBtn" class="btn-primary px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">
             ${revealBtnLabel}
           </button>
 
-          <button type="button" id="spVariantBtn" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${spState.variantOpen ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="当堂抽取同考点相似变式题插入讲解">
-            ✦ 变式训练
+          <button type="button" id="spVariantBtn" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition ${spState.variantOpen ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="当堂抽取同考点相似变式题插入讲解">
+            ✦ 变式
           </button>
 
           ${primaryProc ? `
-            <button type="button" id="spOpenProcDemo" class="px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1 ${isDark ? 'bg-[#0A84FF]/20 text-[#64D2FF] border border-[#0A84FF]/40 hover:bg-[#0A84FF]/30' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF] hover:bg-[#E8F2FF]'}" data-proc-id="${escapeHtml(primaryProc.id)}" title="跳转动态演算白板演示">
-              <span>⚡ 动态演示</span>
+            <button type="button" id="spOpenProcDemo" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1 ${isDark ? 'bg-[#0A84FF]/20 text-[#64D2FF] border border-[#0A84FF]/40 hover:bg-[#0A84FF]/30' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF] hover:bg-[#E8F2FF]'}" data-proc-id="${escapeHtml(primaryProc.id)}" title="跳转动态演算白板演示">
+              <span>⚡ 演示</span>
             </button>
           ` : ''}
         </div>
@@ -891,16 +1196,24 @@
 
     // Mount Ink Surfaces
     if (window.SpotlightInk && inkRec) {
+      const onSnapToast = (label) => {
+        if (typeof showToast === 'function') showToast(`✦ 一笔成型：已规整为${label}`, 'info');
+      };
+
       const stemCardEl = modal.querySelector('#spStemStageCard');
       if (stemCardEl) {
         spState.stemSurface = new window.SpotlightInk.InkSurface(stemCardEl, {
+          mode: 'anchored',
           boardData: inkRec.stem,
           getConfig: getInkConfig,
           autoPenOnStylus: false,
           onMutated: () => {
             spState.lastActiveSurface = 'stem';
             syncInkToolbarUi();
-          }
+          },
+          onSelectionChange: (info) => updateLassoActionBar(spState.stemSurface, info),
+          onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
+          onShapeSnapped: onSnapToast
         });
       }
 
@@ -909,16 +1222,25 @@
         if (scratchHostEl) {
           spState.lastActiveSurface = 'scratch';
           spState.scratchSurface = new window.SpotlightInk.InkSurface(scratchHostEl, {
+            mode: 'infinite',
             boardData: inkRec.scratchPages[activeScratchIdx],
             getConfig: getInkConfig,
             autoPenOnStylus: true,
-            onAutoActivatePen: () => {
-              setInkTool('pen');
-            },
+            onAutoActivatePen: () => setInkTool('pen'),
             onMutated: () => {
               spState.lastActiveSurface = 'scratch';
               syncInkToolbarUi();
-            }
+            },
+            onCameraChange: (cam) => {
+              if (spState.spacePanning) spState.spaceUsedForPan = true;
+              syncZoomLabel(cam);
+              if (spState.scratchSurface && spState.scratchSurface.selectedIds.size > 0) {
+                spState.scratchSurface.notifySelectionChange();
+              }
+            },
+            onSelectionChange: (info) => updateLassoActionBar(spState.scratchSurface, info),
+            onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
+            onShapeSnapped: onSnapToast
           });
         }
       } else {
@@ -931,7 +1253,6 @@
 
     if (typeof renderMath === 'function') {
       renderMath();
-      // KaTeX layout can shift card height slightly; resync canvas sizes after math renders
       requestAnimationFrame(() => {
         if (spState.stemSurface) spState.stemSurface.syncSize();
         if (spState.scratchSurface) spState.scratchSurface.syncSize();
@@ -974,11 +1295,20 @@
       }
     });
 
+    // Pin question diagram to infinite scratchpad
+    modal.querySelectorAll('.sp-pin-img-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pinQuestionImageToScratchpad(q);
+      });
+    });
+
     // Navigator Popover
     modal.querySelector('#spOpenNavBtn')?.addEventListener('click', () => {
       spState.navOpen = !spState.navOpen;
       spState.variantOpen = false;
       spState.shapeMenuOpen = false;
+      spState.eraserMenuOpen = false;
       renderSpotlight();
     });
     modal.querySelector('#spCloseNavPopover')?.addEventListener('click', () => {
@@ -992,11 +1322,12 @@
       });
     });
 
-    // Variant Training Drawer
+    // Variant Drawer
     modal.querySelector('#spVariantBtn')?.addEventListener('click', () => {
       spState.variantOpen = !spState.variantOpen;
       spState.navOpen = false;
       spState.shapeMenuOpen = false;
+      spState.eraserMenuOpen = false;
       renderSpotlight();
     });
     modal.querySelector('#spCloseVariantDrawer')?.addEventListener('click', () => {
@@ -1045,7 +1376,7 @@
       });
     });
 
-    // Scratchpad multi-page & pattern controls
+    // Scratchpad multi-page, pattern, snap & zoom controls
     modal.querySelectorAll('.sp-scratch-page-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const pIdx = parseInt(btn.getAttribute('data-scratch-page'), 10);
@@ -1061,18 +1392,45 @@
       inkRec.activeScratchPage = inkRec.scratchPages.length - 1;
       renderSpotlight();
     });
+    modal.querySelector('#spPaperTriggerBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !spState.paperMenuOpen;
+      closeAllFloatingMenus();
+      spState.paperMenuOpen = next;
+      syncInkToolbarUi();
+    });
+    modal.querySelector('#spPaperPopover')?.addEventListener('click', (e) => e.stopPropagation());
     modal.querySelectorAll('.sp-pattern-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const pat = btn.getAttribute('data-pattern');
-        if (pat) {
-          spState.scratchPattern = pat;
-          renderSpotlight();
-        }
+        if (!pat) return;
+        spState.scratchPattern = pat;
+        modal.querySelectorAll('.sp-pattern-btn').forEach(b => {
+          b.classList.toggle('is-active', b.getAttribute('data-pattern') === pat);
+        });
+        if (spState.scratchSurface) spState.scratchSurface.redrawStatic();
+        syncInkToolbarUi();
       });
     });
-    modal.querySelector('#spClearScratchBtn')?.addEventListener('click', () => {
-      performClear('scratch');
+    modal.querySelector('#spToggleGridSnap')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSnapToGrid();
     });
+    modal.querySelector('#spScratchZoomCapsule')?.addEventListener('pointerdown', (e) => e.stopPropagation());
+    modal.querySelector('#spZoomOutBtn')?.addEventListener('click', () => {
+      if (spState.scratchSurface) spState.scratchSurface.zoomAt(spState.scratchSurface.getCamera().zoom * 0.84);
+    });
+    modal.querySelector('#spZoomInBtn')?.addEventListener('click', () => {
+      if (spState.scratchSurface) spState.scratchSurface.zoomAt(spState.scratchSurface.getCamera().zoom * 1.18);
+    });
+    modal.querySelector('#spScratchZoomLabel')?.addEventListener('click', () => {
+      if (spState.scratchSurface) spState.scratchSurface.resetCamera();
+    });
+    modal.querySelector('#spZoomFitBtn')?.addEventListener('click', () => {
+      if (spState.scratchSurface) spState.scratchSurface.zoomToFitAll();
+    });
+    modal.querySelector('#spClearScratchBtn')?.addEventListener('click', () => performClear('scratch'));
 
     // Resizable split divider
     const resizer = modal.querySelector('#spSplitResizer');
@@ -1098,11 +1456,18 @@
       });
     }
 
-    // Ink Toolbar controls (lightweight, no full re-render!)
+    // Ink Toolbar controls (lightweight, zero re-render)
     modal.querySelectorAll('[data-ink-tool]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const t = btn.getAttribute('data-ink-tool');
+        if (t === 'pen' && spState.inkTool === 'pen') {
+          const next = !spState.styleMenuOpen;
+          closeAllFloatingMenus();
+          spState.styleMenuOpen = next;
+          syncInkToolbarUi();
+          return;
+        }
         if (t === 'shape-trigger') {
           const isShape = window.SpotlightInk && window.SpotlightInk.SHAPE_TOOLS.includes(spState.inkTool);
           if (!isShape) {
@@ -1110,14 +1475,36 @@
             spState.shapeMenuOpen = true;
             syncInkToolbarUi();
           } else {
-            spState.shapeMenuOpen = !spState.shapeMenuOpen;
+            const next = !spState.shapeMenuOpen;
+            closeAllFloatingMenus();
+            spState.shapeMenuOpen = next;
             syncInkToolbarUi();
+          }
+          return;
+        }
+        if (t === 'eraser') {
+          if (spState.inkTool === 'eraser') {
+            const next = !spState.eraserMenuOpen;
+            closeAllFloatingMenus();
+            spState.eraserMenuOpen = next;
+            syncInkToolbarUi();
+          } else {
+            setInkTool('eraser');
           }
           return;
         }
         setInkTool(t);
       });
     });
+
+    modal.querySelector('#spStyleTriggerBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !spState.styleMenuOpen;
+      closeAllFloatingMenus();
+      spState.styleMenuOpen = next;
+      syncInkToolbarUi();
+    });
+    modal.querySelector('#spStylePopover')?.addEventListener('click', (e) => e.stopPropagation());
 
     modal.querySelectorAll('[data-shape-id]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -1127,25 +1514,63 @@
       });
     });
 
+    modal.querySelectorAll('[data-eraser-mode]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        spState.eraserMode = btn.getAttribute('data-eraser-mode') || 'stroke';
+        spState.eraserMenuOpen = false;
+        setInkTool('eraser');
+      });
+    });
+
+    modal.querySelectorAll('[data-eraser-size]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        spState.eraserSizeIdx = parseInt(btn.getAttribute('data-eraser-size'), 10) || 0;
+        spState.eraserMode = 'partial';
+        setInkTool('eraser');
+      });
+    });
+
     modal.querySelectorAll('[data-ink-color]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         setInkColor(btn.getAttribute('data-ink-color'));
       });
     });
 
     modal.querySelectorAll('[data-ink-width]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         setInkWidthIdx(parseInt(btn.getAttribute('data-ink-width'), 10));
       });
     });
 
-    modal.querySelector('#spTogglePressure')?.addEventListener('click', togglePressure);
+    modal.querySelector('#spTogglePressure')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePressure();
+    });
+    modal.querySelector('#spToggleHoldShape')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleHoldToShape();
+    });
     modal.querySelector('#spInkUndo')?.addEventListener('click', performUndo);
     modal.querySelector('#spInkRedo')?.addEventListener('click', performRedo);
     modal.querySelector('#spInkClear')?.addEventListener('click', () => performClear());
+
+    // Clicking anywhere outside floating popovers closes them cleanly (bind once on persistent modal)
+    if (!modal.dataset.popoverDismissBound) {
+      modal.dataset.popoverDismissBound = '1';
+      modal.addEventListener('click', () => {
+        if (spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
+          closeAllFloatingMenus();
+          syncInkToolbarUi();
+        }
+      });
+    }
   }
 
-  // Global keyboard shortcuts while Spotlight is active
+  // Global keyboard shortcuts (with Space tap=reveal vs Space hold+drag=pan!)
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('fullscreenchange', () => {
       if (spState.isOpen) {
@@ -1158,16 +1583,41 @@
       }
     });
 
+    document.addEventListener('keyup', (e) => {
+      if (!spState.isOpen) return;
+      if (e.key === ' ' && spState.spacePanning) {
+        const wasPan = spState.spaceUsedForPan;
+        spState.spacePanning = false;
+        spState.spaceUsedForPan = false;
+        if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+        if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
+        if (!wasPan) {
+          cycleReveal();
+        }
+      }
+    });
+
     document.addEventListener('keydown', (e) => {
       if (!spState.isOpen) return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
-      // Yield Esc to image lightbox if lightbox is currently open above Spotlight
       const lb = document.getElementById('imageLightboxModal');
       if (lb && !lb.classList.contains('hidden')) return;
 
-      // Undo / Redo (Ctrl/Cmd + Z / Shift+Z / Y)
+      // Space: hold to pan infinite canvas, short tap (handled on keyup) to reveal answer
+      if (e.key === ' ') {
+        e.preventDefault();
+        if (!e.repeat && !spState.spacePanning) {
+          spState.spacePanning = true;
+          spState.spaceUsedForPan = false;
+          if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+          if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
+        }
+        return;
+      }
+
+      // Undo / Redo
       if ((e.ctrlKey || e.metaKey) && !e.altKey) {
         const keyLower = e.key.toLowerCase();
         if (keyLower === 'z' && !e.shiftKey) {
@@ -1183,12 +1633,27 @@
         return;
       }
 
+      // Delete selected lasso items
+      if ((e.key === 'Delete' || e.key === 'Backspace') && spState.activeSelectionSurface && spState.activeSelectionSurface.selectedIds.size > 0) {
+        e.preventDefault();
+        spState.activeSelectionSurface.deleteSelection();
+        return;
+      }
+
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (spState.navOpen || spState.variantOpen || spState.shapeMenuOpen) {
+        if (document.getElementById('spTextInputPopover')) {
+          hideTextInputPopover();
+          return;
+        }
+        if (spState.activeSelectionSurface && spState.activeSelectionSurface.selectedIds.size > 0) {
+          spState.activeSelectionSurface.clearSelection();
+          return;
+        }
+        if (spState.navOpen || spState.variantOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
           spState.navOpen = false;
           spState.variantOpen = false;
-          spState.shapeMenuOpen = false;
+          closeAllFloatingMenus();
           renderSpotlight();
           return;
         }
@@ -1199,9 +1664,6 @@
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         stepQuestion(1);
-      } else if (e.key === ' ') {
-        e.preventDefault();
-        cycleReveal();
       } else if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
         toggleTheme();
@@ -1218,12 +1680,24 @@
       } else if (e.key === 'v' || e.key === 'V') {
         e.preventDefault();
         setInkTool('cursor');
+      } else if (e.key === 'g' || e.key === 'G') {
+        e.preventDefault();
+        setInkTool('hand');
       } else if (e.key === 'p' || e.key === 'P') {
         e.preventDefault();
         setInkTool('pen');
       } else if (e.key === 'h' || e.key === 'H') {
         e.preventDefault();
         setInkTool('highlighter');
+      } else if (e.key === 'o' || e.key === 'O') {
+        e.preventDefault();
+        setInkTool('lasso');
+      } else if (e.key === 'i' || e.key === 'I') {
+        e.preventDefault();
+        setInkTool('space');
+      } else if (e.key === 't' || e.key === 'T') {
+        e.preventDefault();
+        setInkTool('text');
       } else if (e.key === 'l' || e.key === 'L') {
         e.preventDefault();
         setInkTool(spState.lastShapeTool || 'dashed');

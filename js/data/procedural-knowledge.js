@@ -16812,7 +16812,8 @@
       "P154"
     ],
     "subsequentProcedureIds": [
-      "P138"
+      "P138",
+      "P159"
     ],
     "relatedProcedureIds": [
       "P154",
@@ -17165,6 +17166,530 @@
       }
     ],
     "graphNodeId": "cnm_154",
+    "status": "published"
+  },
+  {
+    "id": "P159",
+    "name": "利用角平分线与角的和差关系进行角度计算",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第六章 几何图形初步",
+    "chapter": "6.3.2 角的比较与运算",
+    "description": "根据图形中各角的位置关系，运用角的和差倍分、度分秒 60 进制加减运算及角平分线定义（平分后两角相等且各等于大角的一半）逐步求出目标角的度数。",
+    "purpose": "建立“看图找和差 → 用平分线转化 → 60 进制精准计算”的几何角度运算标准流程。",
+    "applicability": [
+      "利用一副三角板（$30^\\circ,45^\\circ,60^\\circ,90^\\circ$）拼摆求组合角的度数。",
+      "进行度、分、秒的加减与倍分运算（满 $60$ 进 $1$，不够减向高位借 $1$ 当 $60$）。",
+      "已知角平分线与部分角的度数，求其余角或双角平分线夹角。"
+    ],
+    "conditions": [
+      "图形中存在共顶点的相邻角、平角（$180^\\circ$）、直角（$90^\\circ$）或角平分线",
+      "前置依赖角的概念与度分秒换算（P155）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "看图定关系：找出平角、直角与角的和差关系",
+        "description": "观察图形中各射线的位置，先标出隐含的平角（$180^\\circ$）或直角（$90^\\circ$），写出目标角与已知角的和差等式。",
+        "formula": "$\\angle BOC = 180^\\circ - \\angle AOC$",
+        "example": "点 $O$ 在直线 $AB$ 上且 $\\angle AOC=38^\\circ$，先得 $\\angle BOC=180^\\circ - 38^\\circ = 142^\\circ$。"
+      },
+      {
+        "step": 2,
+        "title": "用平分线：将已知角或目标角转化为二倍/一半关系",
+        "description": "若射线 $OD$ 平分 $\\angle BOC$，则 $\\angle BOD = \\angle COD = \\frac{1}{2}\\angle BOC$，用该关系桥接已知与未知。",
+        "formula": "$\\angle COD = \\frac{1}{2}\\angle BOC$",
+        "example": "由 $OD$ 平分 $\\angle BOC$，得 $\\angle COD = \\frac{1}{2}\\times 142^\\circ = 71^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "精确算结果：按 60 进制完成度分秒运算并作答",
+        "description": "代入数值计算；涉及度分秒时同单位相加减，满 $60$ 进 $1$、不够减借 $1^\\circ=60'$。",
+        "formula": "$\\angle AOD = \\angle AOC + \\angle COD$",
+        "example": "若求 $\\angle AOD$，则 $\\angle AOD = 38^\\circ + 71^\\circ = 109^\\circ$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "识图列和差",
+        "detail": "找出平角、直角与相邻角的和差关系。"
+      },
+      {
+        "step": 2,
+        "action": "用角平分线转化",
+        "detail": "利用角平分线把大角化半或小角加倍。"
+      },
+      {
+        "step": 3,
+        "action": "60 进制计算检验",
+        "detail": "完成角度或度分秒运算并核对图形合理性。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P155",
+        "name": "规范表示角、进行度分秒 60 进制换算及读写方位角与钟面角",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P155"
+    ],
+    "subsequentProcedureIds": [
+      "P160",
+      "P161"
+    ],
+    "relatedProcedureIds": [
+      "P155",
+      "P160",
+      "P161"
+    ],
+    "pitfalls": [
+      "度分秒相减借位时误按 100 进制借位，必须牢记 $1^\\circ=60'$、$1'=60''$。",
+      "忽略题目中“点 $O$ 在直线 $AB$ 上”所隐含的平角 $180^\\circ$ 条件。"
+    ],
+    "exampleQuestionId": "ch6_3_2_b_q10",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（由平角求邻角）",
+        "detail": "点 $O$ 在直线 $AB$ 上，得 $\\angle BOC=180^\\circ-38^\\circ=142^\\circ$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（用角平分线求半角）",
+        "detail": "$OD$ 平分 $\\angle BOC$，得 $\\angle COD=\\frac{1}{2}\\times 142^\\circ=71^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（核对目标角）",
+        "detail": "求出 $\\angle AOD=38^\\circ+71^\\circ=109^\\circ$ 或直接得出 $\\angle BOD=71^\\circ$。"
+      }
+    ],
+    "graphNodeId": "cnm_058",
+    "status": "published"
+  },
+  {
+    "id": "P160",
+    "name": "求一个角的余角与补角及应用“同角（等角）的余角/补角相等”",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第六章 几何图形初步",
+    "chapter": "6.3.3 余角和补角",
+    "description": "利用互余（两角和为 $90^\\circ$）与互补（两角和为 $180^\\circ$）的定义直接求余角与补角，结合设未知数列方程求解倍分关系，并运用“同角或等角的余角（补角）相等”进行角度等量推导。",
+    "purpose": "熟练掌握 $90^\\circ-\\alpha$ 与 $180^\\circ-\\alpha$ 的转换规律及同角余补角相等的推理范式。",
+    "applicability": [
+      "已知角的度数（含度分秒），直接求其余角 $90^\\circ-\\alpha$ 或补角 $180^\\circ-\\alpha$。",
+      "已知一个角的补角求它的余角，或根据余角与补角的和差倍分关系设未知数列方程。",
+      "在两个直角重叠或公共角图形中，运用“同角（等角）的余角/补角相等”判定两角相等。"
+    ],
+    "conditions": [
+      "题目涉及互余、互补定义或重叠直角/平角等量推理",
+      "前置依赖角的比较与运算（P159）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定关系：明确互余和为 $90^\\circ$、互补和为 $180^\\circ$",
+        "description": "设所求角为 $\\alpha$（或 $x$），其余角表示为 $90^\\circ-\\alpha$，补角表示为 $180^\\circ-\\alpha$（注意同一角的补角比余角大 $90^\\circ$）。",
+        "formula": "余角 $=90^\\circ-\\alpha$，补角 $=180^\\circ-\\alpha$",
+        "example": "已知 $\\angle A$ 的补角为 $150^\\circ$，先由互补定义得 $\\angle A=180^\\circ-150^\\circ=30^\\circ$。"
+      },
+      {
+        "step": 2,
+        "title": "列式计算：直接相减（60 进制借位）或设元列方程",
+        "description": "度分秒计算将 $90^\\circ$ 改写为 $89^\\circ 60'$、$180^\\circ$ 改写为 $179^\\circ 60'$；涉及倍分差关系则设角为 $x$ 列一元一次方程。",
+        "formula": "$90^\\circ - 30^\\circ = 60^\\circ$",
+        "example": "再求 $\\angle A=30^\\circ$ 的余角：$90^\\circ-30^\\circ=60^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "用性质推导：识别公共角，套用同角（等角）余补角相等",
+        "description": "若 $\\angle 1+\\angle 2=90^\\circ$ 且 $\\angle 3+\\angle 2=90^\\circ$，直接由“同角的余角相等”得出 $\\angle 1=\\angle 3$。",
+        "formula": "$\\angle 1+\\angle 2=90^\\circ,\\ \\angle 3+\\angle 2=90^\\circ \\Rightarrow \\angle 1=\\angle 3$",
+        "example": "两直角三角板重叠，由同角的余角相等直接得 $\\angle AOC=\\angle DOB$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "写余补表达式",
+        "detail": "用 $90^\\circ-\\alpha$ 表示余角，$180^\\circ-\\alpha$ 表示补角。"
+      },
+      {
+        "step": 2,
+        "action": "借位计算或列方程",
+        "detail": "用 $89^\\circ 60'$、$179^\\circ 60'$ 精确相减或列方程求解。"
+      },
+      {
+        "step": 3,
+        "action": "找公共角推相等",
+        "detail": "利用同角（等角）的余角/补角相等完成推理。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P159",
+        "name": "利用角平分线与角的和差关系进行角度计算",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P159"
+    ],
+    "subsequentProcedureIds": [
+      "P161",
+      "P162"
+    ],
+    "relatedProcedureIds": [
+      "P159",
+      "P161",
+      "P162"
+    ],
+    "pitfalls": [
+      "混淆余角（$90^\\circ$）与补角（$180^\\circ$），或把钝角误认为存在余角。",
+      "计算 $90^\\circ - 70^\\circ 25'$ 时忘记把 $90^\\circ$ 借位写成 $89^\\circ 60'$，误算成 $20^\\circ 25'$。"
+    ],
+    "exampleQuestionId": "ch6_3_3_b_q2",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（由补角求原角）",
+        "detail": "原角 $=180^\\circ-150^\\circ=30^\\circ$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（再求该角余角）",
+        "detail": "余角 $=90^\\circ-30^\\circ=60^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（快检性质）",
+        "detail": "同一角的补角比余角大 $90^\\circ$，$150^\\circ-90^\\circ=60^\\circ$，校验一致。"
+      }
+    ],
+    "graphNodeId": "cnm_059",
+    "status": "published"
+  },
+  {
+    "id": "P161",
+    "name": "识别对顶角与邻补角并利用其性质列式求角度",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.1.1 两条直线相交",
+    "description": "在两条或多条相交直线构成的图形中，准确辨识对顶角（有公共顶点、两边互为反向延长线）与邻补角（有公共边、另一边互为反向延长线），并利用“对顶角相等”与“邻补角互补（和为 $180^\\circ$）”列式求未知角。",
+    "purpose": "掌握相交线最核心的两个角度性质，实现已知一角速求其余三角及结合角平分线的多步角度求解。",
+    "applicability": [
+      "辨别图形中哪些角是对顶角或邻补角，并统计邻补角对数。",
+      "已知两条相交直线所成的一个角（或两对顶角之和），利用对顶角相等与邻补角互补求其余各角。",
+      "结合角平分线或直角条件，利用邻补角互补列算式或方程求角度。"
+    ],
+    "conditions": [
+      "图形中存在两条或多条直线相交于一点",
+      "前置依赖角的和差与角平分线（P159）、余角和补角（P160）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "辨位置：找准相交直线形成的对顶角与邻补角",
+        "description": "锁定同一交点处的两条直线：相对且两边互为反向延长线的是对顶角；相邻且共一条直线的两角是邻补角。",
+        "formula": "$\\angle 1=\\angle 2$（对顶角），$\\angle 1+\\angle 3=180^\\circ$（邻补角）",
+        "example": "两直线相交，已知 $\\angle 1+\\angle 2=86^\\circ$，先识别 $\\angle 1$ 与 $\\angle 2$ 为对顶角。"
+      },
+      {
+        "step": 2,
+        "title": "用相等：由“对顶角相等”求出单个基准角",
+        "description": "根据对顶角相等，将和式或等量关系转化为单个角的度数。",
+        "formula": "$\\angle 1=\\angle 2=\\frac{1}{2}\\times 86^\\circ=43^\\circ$",
+        "example": "由 $\\angle 1=\\angle 2$ 且 $\\angle 1+\\angle 2=86^\\circ$，得 $\\angle 1=43^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "用互补：由“邻补角互补”算出目标角",
+        "description": "利用相邻两角之和等于 $180^\\circ$（或结合角平分线拆半），求出目标角度数。",
+        "formula": "$\\angle 3=180^\\circ-\\angle 1=137^\\circ$",
+        "example": "$\\angle 3$ 与 $\\angle 1$ 互为邻补角，故 $\\angle 3=180^\\circ-43^\\circ=137^\\circ$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "识别对顶角与邻补角",
+        "detail": "依据反向延长线特征区分对顶角与邻补角。"
+      },
+      {
+        "step": 2,
+        "action": "利用对顶角相等求基准角",
+        "detail": "先将对顶角关系转化为具体度数或未知数。"
+      },
+      {
+        "step": 3,
+        "action": "利用邻补角互补算目标角",
+        "detail": "用 $180^\\circ$ 减去已知邻补角得出最终角度。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P159",
+        "name": "利用角平分线与角的和差关系进行角度计算",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P160",
+        "name": "求一个角的余角与补角及应用“同角（等角）的余角/补角相等”",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P159",
+      "P160"
+    ],
+    "subsequentProcedureIds": [
+      "P162",
+      "P163"
+    ],
+    "relatedProcedureIds": [
+      "P159",
+      "P160",
+      "P162",
+      "P163"
+    ],
+    "pitfalls": [
+      "误把“度数相等的角”都当成对顶角，忽略两边必须互为反向延长线的位置要求。",
+      "误把“和为 $180^\\circ$ 的任意两角”当成邻补角，忽略必须有一条公共边。"
+    ],
+    "exampleQuestionId": "ch7_1_1_b_q9",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（识别对顶角）",
+        "detail": "两直线交于点 $O$，$\\angle 1$ 与 $\\angle 2$ 互为对顶角。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（由对顶角相等求 $\\angle 1$）",
+        "detail": "$\\angle 1=\\angle 2=\\frac{1}{2}\\times 86^\\circ=43^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（由邻补角互补求 $\\angle 3$）",
+        "detail": "$\\angle 3=180^\\circ-\\angle 1=137^\\circ$。"
+      }
+    ],
+    "graphNodeId": "cnm_063",
+    "status": "published"
+  },
+  {
+    "id": "P162",
+    "name": "利用垂直定义求角及应用“垂线段最短”判定点到直线的距离",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.1.2 两条直线垂直",
+    "description": "依据垂直定义将“$\\perp$”迅速转化为 $90^\\circ$ 直角，结合平角、余角与对顶角求角度；并运用“连接直线外一点与直线上各点的所有线段中，垂线段最短”判断最短路径及准确识别点到直线的距离（垂线段的长度）。",
+    "purpose": "打通垂直的“数量化（$90^\\circ$ 求角）”与“最值化（垂线段最短与距离识别）”两大基础技能。",
+    "applicability": [
+      "已知 $OA\\perp OB$ 或 $OE\\perp AB$ 等垂直条件，转化为 $90^\\circ$ 结合平角、对顶角求未知角。",
+      "判断点到直线的最短路径（依据“垂线段最短”）或确定垂线段长度的取值范围。",
+      "在直角三角形或相交垂线图中识别点到某条直线的距离，或用等面积法求斜边上的高。"
+    ],
+    "conditions": [
+      "题目出现垂直符号 $\\perp$、直角标志或最短路径/点到直线距离问题",
+      "前置依赖余角和补角（P160）、对顶角与邻补角（P161）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "译垂直：把 $AB\\perp CD$ 转化为 $90^\\circ$ 直角条件",
+        "description": "看到垂直条件立即标出 $90^\\circ$ 直角符号（如 $\\angle AOE=\\angle BOE=90^\\circ$），明确垂足位置。",
+        "formula": "$OE\\perp AB \\Rightarrow \\angle AOE=\\angle BOE=90^\\circ$",
+        "example": "直线 $AB,CD$ 交于点 $O$，$OE\\perp AB$，立即得 $\\angle BOE=90^\\circ$。"
+      },
+      {
+        "step": 2,
+        "title": "算角度：结合对顶角、邻补角或平角求出目标角",
+        "description": "用 $90^\\circ$ 减去已知锐角，或由平角 $180^\\circ$ 减去 $90^\\circ$ 与已知角之和算出目标角。",
+        "formula": "$\\angle EOD=90^\\circ-\\angle DOB$",
+        "example": "已知 $\\angle DOB=43^\\circ$，得 $\\angle EOD=90^\\circ-43^\\circ=47^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "定距离：锁定垂线段，用“垂线段最短”判最值与距离",
+        "description": "点到直线的距离是该点到直线的**垂线段的长度**（不是线段本身）；任意斜线段长均大于垂线段长。",
+        "formula": "$CP\\perp AB \\Rightarrow CP \\lt AC,\\ CP \\lt BC$",
+        "example": "$CP\\perp AB$ 且 $AC=7,BC=10$，由垂线段最短知 $CP \\lt 7$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "垂直转 $90^\\circ$",
+        "detail": "标出垂足与 $90^\\circ$ 直角关系。"
+      },
+      {
+        "step": 2,
+        "action": "结合平角/余角求角",
+        "detail": "利用 $90^\\circ$ 与 $180^\\circ$ 关系列式求目标角。"
+      },
+      {
+        "step": 3,
+        "action": "用垂线段最短判距离",
+        "detail": "识别垂线段长度即点到直线的距离，判定最短路径。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P160",
+        "name": "求一个角的余角与补角及应用“同角（等角）的余角/补角相等”",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P161",
+        "name": "识别对顶角与邻补角并利用其性质列式求角度",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P160",
+      "P161"
+    ],
+    "subsequentProcedureIds": [
+      "P163"
+    ],
+    "relatedProcedureIds": [
+      "P160",
+      "P161",
+      "P163"
+    ],
+    "pitfalls": [
+      "混淆“两点之间线段最短”与“垂线段最短”：点到点用前者，点到直线用后者。",
+      "将“点到直线的距离”误说成“垂线段”，必须强调是“垂线段的长度”。"
+    ],
+    "exampleQuestionId": "ch7_1_2_b_q5",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（垂直转 $90^\\circ$）",
+        "detail": "由 $OE\\perp AB$ 得 $\\angle BOE=90^\\circ$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（余角求目标角）",
+        "detail": "由 $\\angle DOB=43^\\circ$ 得 $\\angle DOE=90^\\circ-43^\\circ=47^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（复核垂线段与距离）",
+        "detail": "明确垂直角度计算与垂线段最短两类场景的判别要点。"
+      }
+    ],
+    "graphNodeId": "cnm_064",
+    "status": "published"
+  },
+  {
+    "id": "P163",
+    "name": "在“三线八角”中准确识别同位角、内错角与同旁内角",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.1.3 两条直线被第三条直线所截",
+    "description": "在两条直线被第三条直线所截形成的“三线八角”及复杂网格/三角形组合图中，通过“先找截线（公共边所在直线）、再定两被截线、最后看字母模型（F / Z / U）”三步法精准识别同位角、内错角与同旁内角。",
+    "purpose": "为后续学习平行线的判定与性质打牢核心识图基本功，做到复杂图形不漏判、不错判。",
+    "applicability": [
+      "判断给定图形中的 $\\angle 1$ 与 $\\angle 2$ 是否为同位角、内错角或同旁内角。",
+      "指出一对角是由哪两条直线被哪一条截线所截而成的哪种角。",
+      "在复杂多线相交图中按截线分类统计同位角、内错角或同旁内角的对数。"
+    ],
+    "conditions": [
+      "图形中存在两条直线被第三条直线所截（含三角形边延长或四线相交图）",
+      "前置依赖两条直线相交（P161）与垂直（P162）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "找截线：锁定两个角共线的一条边作为截线",
+        "description": "描出 $\\angle 1$ 和 $\\angle 2$ 的四条边，其中落在同一条直线上的两条边所在直线即为“截线”（无共线边则一定不是三线八角）。",
+        "formula": "公共边所在直线 $\\rightarrow$ 截线 $l$",
+        "example": "描出 $\\angle 1$ 与 $\\angle 2$ 的两边，找到共同贴着的那条直线作为截线。"
+      },
+      {
+        "step": 2,
+        "title": "定被截线：其余两条边所在直线即为两被截直线",
+        "description": "除去截线后，两个角剩下的两条边分别确定被截直线 $a$ 和 $b$，由此划出“两线之间（内部）”与“截线同侧/两侧”。",
+        "formula": "剩余两边 $\\rightarrow$ 被截直线 $a,\\ b$",
+        "example": "由 $\\angle 1$ 与 $\\angle 3$ 的非公共边确定被截直线 $AB$ 与 $AC$。"
+      },
+      {
+        "step": 3,
+        "title": "套模型：用 F（同位）、Z（内错）、U（同旁内）定角类",
+        "description": "截线同侧且被截线同旁呈 **F** 形为同位角；两线之间且截线两侧呈 **Z** 形为内错角；两线之间且截线同侧呈 **U** 形为同旁内角。",
+        "formula": "F 形 $\\leftrightarrow$ 同位角；Z 形 $\\leftrightarrow$ 内错角；U 形 $\\leftrightarrow$ 同旁内角",
+        "example": "两角位于两被截线之间且分居截线两侧呈 Z 形，判定为内错角。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "描边找截线",
+        "detail": "找出两角共线的边，锁定唯一截线。"
+      },
+      {
+        "step": 2,
+        "action": "划定两被截线",
+        "detail": "由其余两边确定两条被截直线及内外区域。"
+      },
+      {
+        "step": 3,
+        "action": "F/Z/U 模型定类",
+        "detail": "按 F（同位）、Z（内错）、U（同旁内）精准判定。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P161",
+        "name": "识别对顶角与邻补角并利用其性质列式求角度",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P162",
+        "name": "利用垂直定义求角及应用“垂线段最短”判定点到直线的距离",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P161",
+      "P162"
+    ],
+    "subsequentProcedureIds": [],
+    "relatedProcedureIds": [
+      "P161",
+      "P162"
+    ],
+    "pitfalls": [
+      "未先找公共截线就凭视觉猜测，导致把“四线不成三线八角”的两角误判为内错角或同位角。",
+      "复杂图形中统计同旁内角对数时未按截线分类枚举，容易遗漏。"
+    ],
+    "exampleQuestionId": "ch7_1_3_b_q1",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（描边找截线）",
+        "detail": "逐项描出 $\\angle 1$ 与 $\\angle 2$ 的四条边，确认是否存在公共截线。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（划定内部区域）",
+        "detail": "确认两角是否均位于两被截直线之间。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（Z 形模型锁定内错角）",
+        "detail": "仅选项 A 中两角在截线两侧、两线之间呈 Z 形，故选 A。"
+      }
+    ],
+    "graphNodeId": "cnm_066",
     "status": "published"
   }
 ];

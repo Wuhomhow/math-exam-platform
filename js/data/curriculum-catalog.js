@@ -741,7 +741,9 @@
         "code": "6.3",
         "title": "6.3 角",
         "procedureIds": [
-          "P155"
+          "P155",
+          "P159",
+          "P160"
         ],
         "fallback": false
       },
@@ -770,7 +772,11 @@
         "id": "g7_c7_s1",
         "code": "7.1",
         "title": "7.1 相交线",
-        "procedureIds": [],
+        "procedureIds": [
+          "P161",
+          "P162",
+          "P163"
+        ],
         "fallback": false
       },
       {

@@ -18,7 +18,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P01_G1_ax2_eq_p",
-    "operationSummary": "移项得x²=25；两边开平方得x=±5选C。",
+    "operationSummary": "移项得$x^{2}=25$；两边开平方得$x=\\pm 5$选C。",
     "status": "published"
   },
   {
@@ -29,7 +29,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P01_G1_ax2_eq_p",
-    "operationSummary": "移项并系数化1得x²=1/4；开平方得x₁=-1/2、x₂=1/2选C。",
+    "operationSummary": "移项并系数化1得$x^{2}=1/4$；开平方得$x_{1}=-1/2$、$x_{2}=1/2$选C。",
     "status": "published"
   },
   {
@@ -40,7 +40,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P01_G1_ax2_eq_p",
-    "operationSummary": "移项并除以4得x²=8；开平方化简得x₁=2√2、x₂=-2√2。",
+    "operationSummary": "移项并除以4得$x^{2}=8$；开平方化简得$x_{1}=2\\sqrt{2}$、$x_{2}=-2\\sqrt{2}$。",
     "status": "published"
   },
   {
@@ -62,7 +62,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P01_G2_monic_sq_eq_p",
-    "operationSummary": "移项得(x+1)²=9并开方得x+1=±3；解得x₁=2、x₂=-4。",
+    "operationSummary": "移项得$(x+1)^{2}=9$并开方得$x+1=\\pm 3$；解得$x_{1}=2$、$x_{2}=-4$。",
     "status": "published"
   },
   {
@@ -73,7 +73,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P01_G2_monic_sq_eq_p",
-    "operationSummary": "移项得(2-x)²=9并开方得2-x=±3；解得x₁=-1、x₂=5。",
+    "operationSummary": "移项得$(2-x)^{2}=9$并开方得$2-x=\\pm 3$；解得$x_{1}=-1$、$x_{2}=5$。",
     "status": "published"
   },
   {
@@ -84,7 +84,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P01_G3_nonmonic_sq_eq_p",
-    "operationSummary": "移项得(2x+1)²=4并开方得2x+1=±2；解得x₁=1/2、x₂=-3/2。",
+    "operationSummary": "移项得$(2x+1)^{2}=4$并开方得$2x+1=\\pm 2$；解得$x_{1}=1/2$、$x_{2}=-3/2$。",
     "status": "published"
   },
   {
@@ -95,7 +95,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P01_G3_nonmonic_sq_eq_p",
-    "operationSummary": "开平方得3x-2=8或3x-2=-8；分别解得x₁=10/3、x₂=-2。",
+    "operationSummary": "开平方得$3x-2=8$或$3x-2=-8$；分别解得$x_{1}=10/3$、$x_{2}=-2$。",
     "status": "published"
   },
   {
@@ -106,7 +106,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P01_G3_nonmonic_sq_eq_p",
-    "operationSummary": "开平方得2y-3=±4；解得y₁=7/2、y₂=-1/2。",
+    "operationSummary": "开平方得$2y-3=\\pm 4$；解得$y_{1}=7/2$、$y_{2}=-1/2$。",
     "status": "published"
   },
   {
@@ -117,7 +117,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P01_G4_coeff_sq_eq_p",
-    "operationSummary": "两边除以2得(x-2)²=4，开方得x-2=±2；解得x₁=4、x₂=0。",
+    "operationSummary": "两边除以2得$(x-2)^{2}=4$，开方得$x-2=\\pm 2$；解得$x_{1}=4$、$x_{2}=0$。",
     "status": "published"
   },
   {
@@ -128,7 +128,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P01_G4_coeff_sq_eq_p",
-    "operationSummary": "两边乘3得(x+3)²=3，开方得x+3=±√3；解得x₁=-3+√3、x₂=-3-√3。",
+    "operationSummary": "两边乘3得$(x+3)^{2}=3$，开方得$x+3=\\pm \\sqrt{3}$；解得$x_{1}=-3+\\sqrt{3}$、$x_{2}=-3-\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -139,7 +139,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P01_G4_coeff_sq_eq_p",
-    "operationSummary": "移项并乘4得(2x+3)²=16，开方得2x+3=±4；解得x₁=1/2、x₂=-7/2。",
+    "operationSummary": "移项并乘4得$(2x+3)^{2}=16$，开方得$2x+3=\\pm 4$；解得$x_{1}=1/2$、$x_{2}=-7/2$。",
     "status": "published"
   },
   {
@@ -150,7 +150,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P01_G5_equal_squares",
-    "operationSummary": "开平方得2x+3=3x+2或2x+3=-3x-2；解得x₁=1、x₂=-1。",
+    "operationSummary": "开平方得$2x+3=3x+2$或$2x+3=-3x-2$；解得$x_{1}=1$、$x_{2}=-1$。",
     "status": "published"
   },
   {
@@ -161,7 +161,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P01_G5_equal_squares",
-    "operationSummary": "开平方得3x+2=5-2x或3x+2=2x-5；解得x₁=3/5、x₂=-7。",
+    "operationSummary": "开平方得$3x+2=5-2x$或$3x+2=2x-5$；解得$x_{1}=3/5$、$x_{2}=-7$。",
     "status": "published"
   },
   {
@@ -172,7 +172,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P01_G5_equal_squares",
-    "operationSummary": "开平方得3x-1=±2(2x+3)，化两个一次方程；解得x₁=-5/7、x₂=-7。",
+    "operationSummary": "开平方得$3x-1=\\pm 2(2x+3)$，化两个一次方程；解得$x_{1}=-5/7$、$x_{2}=-7$。",
     "status": "published"
   },
   {
@@ -183,7 +183,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P01_G1_ax2_eq_p",
-    "operationSummary": "移项得 3x² = 27，两边同除以 3 得 x² = 9，直接开平方得 x = ±3。",
+    "operationSummary": "移项得 $3x^{2} = 27$，两边同除以 3 得 $x^{2} = 9$，直接开平方得 $x = \\pm 3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -195,7 +195,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P01_G1_ax2_eq_p",
-    "operationSummary": "第(1)问：2x² - 32 = 0 移项并除以 2 得 x² = 16，直接开平方得 x = ±4。",
+    "operationSummary": "第(1)问：$2x^{2} - 32 = 0$ 移项并除以 2 得 $x^{2} = 16$，直接开平方得 $x = \\pm 4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -207,7 +207,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P01_G1_ax2_eq_p",
-    "operationSummary": "第(2)问：81x² - 1 = 0 移项并除以 81 得 x² = 1/81，直接开平方得 x = ±1/9。",
+    "operationSummary": "第(2)问：$81x^{2} - 1 = 0$ 移项并除以 81 得 $x^{2} = 1/81$，直接开平方得 $x = \\pm 1/9$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -219,7 +219,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P01_G2_monic_sq_eq_p",
-    "operationSummary": "由 (x + 1)² = 9 直接开平方并移项得 x = -1 ± 3，解得 x₁ = -4, x₂ = 2。",
+    "operationSummary": "由 $(x + 1)^{2} = 9$ 直接开平方并移项得 $x = -1 \\pm 3$，解得 $x_{1} = -4, x_{2} = 2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -231,7 +231,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P01_G2_monic_sq_eq_p",
-    "operationSummary": "移项得 (x - 1)² = 49，开平方得 x - 1 = ±7，分情况解得 x = 8 或 x = -6。",
+    "operationSummary": "移项得 $(x - 1)^{2} = 49$，开平方得 $x - 1 = \\pm 7$，分情况解得 $x = 8$ 或 $x = -6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -243,7 +243,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P01_G2_monic_sq_eq_p",
-    "operationSummary": "第(1)问（基础完全平方式直接开方）：对 (x - 1)² = 49 直接开平方得 x - 1 = ±7，解得 x₁ = 8, x₂ = -6。",
+    "operationSummary": "第(1)问（基础完全平方式直接开方）：对 $(x - 1)^{2} = 49$ 直接开平方得 $x - 1 = \\pm 7$，解得 $x_{1} = 8, x_{2} = -6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -255,7 +255,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P01_G2_monic_sq_eq_p",
-    "operationSummary": "第(3)问：(x + 1)² - 4 = 0 移项得 (x + 1)² = 4，开平方得 x + 1 = ±2，解得 x₁ = 1, x₂ = -3。",
+    "operationSummary": "第(3)问：$(x + 1)^{2} - 4 = 0$ 移项得 $(x + 1)^{2} = 4$，开平方得 $x + 1 = \\pm 2$，解得 $x_{1} = 1, x_{2} = -3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -267,7 +267,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P01_G3_nonmonic_sq_eq_p",
-    "operationSummary": "第(2)问：(3x + 2)² = 25 直接开平方得 3x + 2 = ±5，解得 x₁ = 1, x₂ = -7/3。",
+    "operationSummary": "第(2)问：$(3x + 2)^{2} = 25$ 直接开平方得 $3x + 2 = \\pm 5$，解得 $x_{1} = 1, x_{2} = -7/3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -279,7 +279,7 @@
     "order": 24,
     "role": "primary",
     "subType": "P01_G4_coeff_sq_eq_p",
-    "operationSummary": "第(1)问：3(x + 1)² = 1/3 两边除以 3 得 (x + 1)² = 1/9，开平方得 x + 1 = ±1/3，解得 x₁ = -2/3, x₂ = -4/3。",
+    "operationSummary": "第(1)问：$3(x + 1)^{2} = 1/3$ 两边除以 3 得 $(x + 1)^{2} = 1/9$，开平方得 $x + 1 = \\pm 1/3$，解得 $x_{1} = -2/3, x_{2} = -4/3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -291,7 +291,7 @@
     "order": 25,
     "role": "primary",
     "subType": "P01_G5_equal_squares",
-    "operationSummary": "对 (x - 2)² = (2x - 1)² 两边开平方得 x - 2 = ±(2x - 1)，转化为两个一次方程解得 x₁ = -1, x₂ = 1。",
+    "operationSummary": "对 $(x - 2)^{2} = (2x - 1)^{2}$ 两边开平方得 $x - 2 = \\pm (2x - 1)$，转化为两个一次方程解得 $x_{1} = -1, x_{2} = 1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -303,7 +303,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P02_G1_配方变形",
-    "operationSummary": "移项得x²+6x=7，两边同加9；整理得(x+3)²=16，选A。",
+    "operationSummary": "移项得$x^{2}+6x=7$，两边同加9；整理得$(x+3)^{2}=16$，选A。",
     "status": "published"
   },
   {
@@ -314,7 +314,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P02_G1_配方变形",
-    "operationSummary": "移项得x²+10x=24，两边同加25；整理得(x+5)²=49，选C。",
+    "operationSummary": "移项得$x^{2}+10x=24$，两边同加25；整理得$(x+5)^{2}=49$，选C。",
     "status": "published"
   },
   {
@@ -325,7 +325,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P02_G2_配方定参",
-    "operationSummary": "移项得x²-6x=5，两边加9得(x-3)²=14；对照(x+a)²=b得b=14。",
+    "operationSummary": "移项得$x^{2}-6x=5$，两边加9得$(x-3)^{2}=14$；对照$(x+a)^{2}=b$得$b=14$。",
     "status": "published"
   },
   {
@@ -336,7 +336,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P02_G2_配方定参",
-    "operationSummary": "移项得x²-8x=5，两边加16得(x-4)²=21；对照(x+a)²=b得a=-4，b=21。",
+    "operationSummary": "移项得$x^{2}-8x=5$，两边加16得$(x-4)^{2}=21$；对照$(x+a)^{2}=b$得$a=-4$，$b=21$。",
     "status": "published"
   },
   {
@@ -347,7 +347,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P02_G2_配方定参",
-    "operationSummary": "将x²-4x+3=0移项并两边加4得(x-2)²=1；对照得a=-2，b=1，选A。",
+    "operationSummary": "将$x^{2}-4x+3=0$移项并两边加4得$(x-2)^{2}=1$；对照得$a=-2$，$b=1$，选A。",
     "status": "published"
   },
   {
@@ -358,7 +358,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P02_G3_配方求解",
-    "operationSummary": "移项并两边加4配成(x+2)²=6；开平方得x₁=-2+√6，x₂=-2-√6。",
+    "operationSummary": "移项并两边加4配成$(x+2)^{2}=6$；开平方得$x_{1}=-2+\\sqrt{6}$，$x_{2}=-2-\\sqrt{6}$。",
     "status": "published"
   },
   {
@@ -369,7 +369,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P02_G3_配方求解",
-    "operationSummary": "展开移项得t²+2t=15，两边加1得(t+1)²=16；开平方得t₁=3，t₂=-5。",
+    "operationSummary": "展开移项得$t^{2}+2t=15$，两边加1得$(t+1)^{2}=16$；开平方得$t_{1}=3$，$t_{2}=-5$。",
     "status": "published"
   },
   {
@@ -380,7 +380,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P03_G1_单变量配方最值",
-    "operationSummary": "拆项配方得a²-4a+7=(a-2)²+3；由平方非负得原式≥3，不可能为2.8，选D。",
+    "operationSummary": "拆项配方得$a^{2}-4a+7=(a-2)^{2}+3$；由平方非负得原式≥3，不可能为2.8，选D。",
     "status": "published"
   },
   {
@@ -391,7 +391,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P03_G1_单变量配方最值",
-    "operationSummary": "提公因式8并添减9/16配成8(x-3/4)²+1/2；由平方非负得x=3/4时取最小值1/2。",
+    "operationSummary": "提公因式8并添减$9/16$配成$8(x-3/4)^{2}+1/2$；由平方非负得$x=3/4$时取最小值$1/2$。",
     "status": "published"
   },
   {
@@ -402,7 +402,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P03_G2_消元配方最值",
-    "operationSummary": "由m=n+3代入展开得n²+4n+3=(n+2)²-1；由平方非负得原式≥-1，可能值为-1，选D。",
+    "operationSummary": "由$m=n+3$代入展开得$n^{2}+4n+3=(n+2)^{2}-1$；由平方非负得原式≥$-1$，可能值为$-1$，选D。",
     "status": "published"
   },
   {
@@ -413,7 +413,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P03_G2_消元配方最值",
-    "operationSummary": "由a=20-2b代入得-2b²+20b=-2(b-5)²+50；由-2(b-5)²≤0得b=5时最大值为50。",
+    "operationSummary": "由$a=20-2b$代入得$-2b^{2}+20b=-2(b-5)^{2}+50$；由$-2(b-5)^{2}\\le 0$得$b=5$时最大值为50。",
     "status": "published"
   },
   {
@@ -424,7 +424,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P03_G3_双变量分组配方",
-    "operationSummary": "拆15=1+2+12分组配成(2x-1)²+2(y-1)²+12；由两平方均非负得最小值为12。",
+    "operationSummary": "拆$15=1+2+12$分组配成$(2x-1)^{2}+2(y-1)^{2}+12$；由两平方均非负得最小值为12。",
     "status": "published"
   },
   {
@@ -435,7 +435,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P11-G1",
-    "operationSummary": "逐项对照标准形式，排除正比例、分母二项式与二次函数；将 y=3/(2x) 化为 y=(3/2)/x 且 k≠0，选 D。",
+    "operationSummary": "逐项对照标准形式，排除正比例、分母二项式与二次函数；将 $y=3/(2x)$ 化为 $y=(3/2)/x$ 且 $k\\neq 0$，选 D。",
     "status": "published"
   },
   {
@@ -446,7 +446,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P11-G1",
-    "operationSummary": "对照 y=k/x(k≠0) 定义排除分母含加项、一次及正比例函数；确认 y=2/x 符合定义，选 B。",
+    "operationSummary": "对照 $y=k/x(k\\neq 0)$ 定义排除分母含加项、一次及正比例函数；确认 $y=2/x$ 符合定义，选 B。",
     "status": "published"
   },
   {
@@ -457,7 +457,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P11-G2",
-    "operationSummary": "按 y=k/x(k≠0) 逐一排查 ①~④，排除一次式与 x² 分母；确认 ② y=π/x、③ y=1/x 符合，填 ②③。",
+    "operationSummary": "按 $y=k/x(k\\neq 0)$ 逐一排查 ①~④，排除一次式与 $x^{2}$ 分母；确认 ② $y=\\pi /x$、③ $y=1/x$ 符合，填 ②③。",
     "status": "published"
   },
   {
@@ -501,7 +501,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P11-G3",
-    "operationSummary": "将各式对照 y=k/x(k≠0)，排除次数非 -1、正比例、分母二项式及加减常数项；判定 (2)(4) 是反比例函数，(1)(3)(5)(6) 不是。",
+    "operationSummary": "将各式对照 $y=k/x(k\\neq 0)$，排除次数非 $-1$、正比例、分母二项式及加减常数项；判定 (2)(4) 是反比例函数，(1)(3)(5)(6) 不是。",
     "status": "published"
   },
   {
@@ -523,7 +523,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P11-G5",
-    "operationSummary": "由定义列 3-m²=-1 且 m-2≠0，得 m=±2 且 m≠2；舍去增根 m=2，得 m=-2，选 C。",
+    "operationSummary": "由定义列 $3-m^{2}=-1$ 且 $m-2\\neq 0$，得 $m=\\pm 2$ 且 $m\\neq 2$；舍去增根 $m=2$，得 $m=-2$，选 C。",
     "status": "published"
   },
   {
@@ -534,7 +534,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P11-G5",
-    "operationSummary": "由定义列 |2m|-3=-1 且 m+1≠0，得 m=±1 且 m≠-1；舍去增根 m=-1，得 m=1。",
+    "operationSummary": "由定义列 $|2m|-3=-1$ 且 $m+1\\neq 0$，得 $m=\\pm 1$ 且 $m\\neq -1$；舍去增根 $m=-1$，得 $m=1$。",
     "status": "published"
   },
   {
@@ -545,7 +545,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P11-G5",
-    "operationSummary": "由定义列 m²-3=-1 且 (m+√3)(m-√2)≠0；解得 m=±√2 并舍去 √2，得 m=-√2，选 B。",
+    "operationSummary": "由定义列 $m^{2}-3=-1$ 且 $(m+\\sqrt{3})(m-\\sqrt{2})\\neq 0$；解得 $m=\\pm \\sqrt{2}$ 并舍去 $\\sqrt{2}$，得 $m=-\\sqrt{2}$，选 B。",
     "status": "published"
   },
   {
@@ -556,7 +556,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P11-G5",
-    "operationSummary": "由 y=(k-2)xᵏ²⁻⁵ 是反比例函数，令指数 k²-5=-1 得 k=±2，结合系数 k-2≠0 排除 k=2，定解为 k=-2。",
+    "operationSummary": "由 $y=(k-2)x$ᵏ²⁻⁵ 是反比例函数，令指数 $k^{2}-5=-1$ 得 $k=\\pm 2$，结合系数 $k-2\\neq 0$ 排除 $k=2$，定解为 $k=-2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -645,7 +645,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P12-G3",
-    "operationSummary": "逐项计算四选项横纵坐标乘积与 k=2 比对；仅 1×2=2 符合，选 A。",
+    "operationSummary": "逐项计算四选项横纵坐标乘积与 $k=2$ 比对；仅 $1\\times 2=2$ 符合，选 A。",
     "status": "published"
   },
   {
@@ -656,7 +656,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P12-G3",
-    "operationSummary": "将 x=1 代入 y=-6/x 得 y=-6；因 -6≠6，判定点 (1,6) 不在图象上。",
+    "operationSummary": "将 $x=1$ 代入 $y=-6/x$ 得 $y=-6$；因 $-6\\neq 6$，判定点 (1,6) 不在图象上。",
     "status": "published"
   },
   {
@@ -667,7 +667,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P12-G4",
-    "operationSummary": "将点 A(1,3) 代入 y=k/x 得 k=1×3=3；选 A。",
+    "operationSummary": "将点 A(1,3) 代入 $y=k/x$ 得 $k=1\\times 3=3$；选 A。",
     "status": "published"
   },
   {
@@ -689,7 +689,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P12-G4",
-    "operationSummary": "设 y=k/x(k≠0)，代入 (-2,3) 得 k=-6；回代写出解析式 y=-6/x。",
+    "operationSummary": "设 $y=k/x(k\\neq 0)$，代入 $(-2,3)$ 得 $k=-6$；回代写出解析式 $y=-6/x$。",
     "status": "published"
   },
   {
@@ -700,7 +700,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P12-G5",
-    "operationSummary": "将 A(1,2) 代入得 k=2；由 -1×m=2 解得 m=-2。",
+    "operationSummary": "将 A(1,2) 代入得 $k=2$；由 $-1\\times m=2$ 解得 $m=-2$。",
     "status": "published"
   },
   {
@@ -767,7 +767,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P12-G1",
-    "operationSummary": "第(2)问：将 x=-10 代入 y=-5/(3x)，算得函数值 y = -5/[3×(-10)] = 1/6。",
+    "operationSummary": "第(2)问：将 $x=-10$ 代入 $y=-5/(3x)$，算得函数值 $y = -5/[3\\times (-10)] = 1/6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -791,7 +791,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P12-G4",
-    "operationSummary": "第(1)问：将点 (2,-3) 代入 y=k/x 算得 k = 2×(-3) = -6，写出表达式 y=-6/x。",
+    "operationSummary": "第(1)问：将点 $(2,-3)$ 代入 $y=k/x$ 算得 $k = 2\\times (-3) = -6$，写出表达式 $y=-6/x$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -803,7 +803,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P12-G4",
-    "operationSummary": "将点 P(1,-√2) 代入 y=k/x 求得 k=-√2，写出解析式。",
+    "operationSummary": "将点 $P(1,-\\sqrt{2})$ 代入 $y=k/x$ 求得 $k=-\\sqrt{2}$，写出解析式。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -930,7 +930,7 @@
     "order": 6,
     "role": "primary",
     "subType": "G3_含偶次方判象限",
-    "operationSummary": "判定分子k²+1>0；得图象位于第一、三象限。",
+    "operationSummary": "判定分子$k^{2}+1>0$；得图象位于第一、三象限。",
     "status": "published"
   },
   {
@@ -941,7 +941,7 @@
     "order": 7,
     "role": "primary",
     "subType": "G3_含偶次方判象限",
-    "operationSummary": "由k²>=0得k²+1>0；得图象位于第一、三象限。",
+    "operationSummary": "由$k^{2}>=0$得$k^{2}+1>0$；得图象位于第一、三象限。",
     "status": "published"
   },
   {
@@ -1276,7 +1276,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P14_abstract_x_order",
-    "operationSummary": "判k=-(m²+1)<0定二四象限递增；由x1<0<x2<x3得y2<y3<y1。",
+    "operationSummary": "判$k=-(m^{2}+1)\\lt 0$定二四象限递增；由$x1\\lt 0\\lt x2\\lt x3$得$y2\\lt y3\\lt y1$。",
     "status": "published"
   },
   {
@@ -1331,7 +1331,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P14_same_quad",
-    "operationSummary": "第(2)问：当 a=1 时比例系数 2a+6=8>0，第三象限内 y 随 x 增大而减小，由 -4<-1<0 得出 y₁ > y₂。",
+    "operationSummary": "第(2)问：当 $a=1$ 时比例系数 $2a+6=8>0$，第三象限内 y 随 x 增大而减小，由 $-4\\lt -1\\lt 0$ 得出 $y_{1} > y_{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1443,7 +1443,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P15_sym_algebraic_eval",
-    "operationSummary": "由A、B关于原点对称得x1=-x2、y1=-y2，且x1y1=√3；代入化简得2x1y2-5x2y1=3x1y1=3√3（选B）。",
+    "operationSummary": "由A、B关于原点对称得$x1=-x2$、$y1=-y2$，且$x1y1=\\sqrt{3}$；代入化简得$2x1y2-5x2y1=3x1y1=3\\sqrt{3}$（选B）。",
     "status": "published"
   },
   {
@@ -1465,7 +1465,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P16_G1_化一般式算判别式",
-    "operationSummary": "移项化为x²-3x+1=0，得a=1,b=-3,c=1；算得Δ=(-3)²-4×1×1=5，选D。",
+    "operationSummary": "移项化为$x^{2}-3x+1=0$，得$a=1,b=-3,c=1$；算得Δ=$(-3)^{2}-4\\times 1\\times 1=5$，选D。",
     "status": "published"
   },
   {
@@ -1498,7 +1498,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P16_G2_整数系数判根",
-    "operationSummary": "逐项算Δ，B项x²-4x+8=0的Δ=(-4)²-32<0；判定B项没有实数根，选B。",
+    "operationSummary": "逐项算Δ，B项$x^{2}-4x+8=0$的Δ=$(-4)^{2}-32\\lt 0$；判定B项没有实数根，选B。",
     "status": "published"
   },
   {
@@ -1520,7 +1520,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P16_G3_分数无理系数判根",
-    "operationSummary": "移项化为4x²-4√5x+5=0，算得Δ=0；判定有两个相等的实数根。",
+    "operationSummary": "移项化为$4x^{2}-4\\sqrt{5x}+5=0$，算得Δ=0；判定有两个相等的实数根。",
     "status": "published"
   },
   {
@@ -1531,7 +1531,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P16_G3_分数无理系数判根",
-    "operationSummary": "移项化为3x²-√3x+2=0，算得Δ=-21<0；判定没有实数根。",
+    "operationSummary": "移项化为$3x^{2}-\\sqrt{3x}+2=0$，算得Δ=$-21\\lt 0$；判定没有实数根。",
     "status": "published"
   },
   {
@@ -1542,7 +1542,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P16_G4_含参判别式恒有实根",
-    "operationSummary": "算得Δ=m²+4，由m²≥0知Δ≥4>0；判定有两个不相等实数根，选A。",
+    "operationSummary": "算得Δ=$m^{2}+4$，由$m^{2}\\ge 0$知Δ≥$4>0$；判定有两个不相等实数根，选A。",
     "status": "published"
   },
   {
@@ -1553,7 +1553,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P16_G4_含参判别式恒有实根",
-    "operationSummary": "逐项算Δ，D项x²+mx-3=0的Δ=m²+12>0恒成立；判定D一定有两不等实根，选D。",
+    "operationSummary": "逐项算Δ，D项$x^{2}+mx-3=0$的Δ=$m^{2}+12>0$恒成立；判定D一定有两不等实根，选D。",
     "status": "published"
   },
   {
@@ -1564,7 +1564,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P16_G4_含参判别式恒有实根",
-    "operationSummary": "算得Δ=(k+4)²-4(k+3)=(k+2)²；由(k+2)²≥0恒成立证得方程总有实根。",
+    "operationSummary": "算得Δ=$(k+4)^{2}-4(k+3)=(k+2)^{2}$；由$(k+2)^{2}\\ge 0$恒成立证得方程总有实根。",
     "status": "published"
   },
   {
@@ -1575,7 +1575,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P16_G5_首一含参求范围",
-    "operationSummary": "由两不等实根列Δ=2²-4×1×(-m)=4+4m>0；解得m>-1，选A。",
+    "operationSummary": "由两不等实根列Δ=$2^{2}-4\\times 1\\times (-m)=4+4m>0$；解得$m>-1$，选A。",
     "status": "published"
   },
   {
@@ -1597,7 +1597,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P16_G5_首一含参求范围",
-    "operationSummary": "由两不等实根列Δ=(2m)²-4(m²-m-1)=4m+4>0；解得m>-1。",
+    "operationSummary": "由两不等实根列Δ=$(2m)^{2}-4(m^{2}-m-1)=4m+4>0$；解得$m>-1$。",
     "status": "published"
   },
   {
@@ -1608,7 +1608,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P16_G6_二次项含参判等根",
-    "operationSummary": "由两相等实根列Δ=2²-4a=0；解得a=1，选C。",
+    "operationSummary": "由两相等实根列Δ=$2^{2}-4a=0$；解得$a=1$，选C。",
     "status": "published"
   },
   {
@@ -1619,7 +1619,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P16_G6_二次项含参判等根",
-    "operationSummary": "列m-2≠0且Δ=4-4(m-2)=0；解得m=3，检验符合m≠2。",
+    "operationSummary": "列$m-2\\neq 0$且Δ=$4-4(m-2)=0$；解得$m=3$，检验符合$m\\neq 2$。",
     "status": "published"
   },
   {
@@ -1630,7 +1630,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P16_G6_二次项含参判等根",
-    "operationSummary": "由两相等实根算得Δ=4(2m+1)²-4m(4m-1)=20m+4=0；解得m=-1/5。",
+    "operationSummary": "由两相等实根算得Δ=$4(2m+1)^{2}-4m(4m-1)=20m+4=0$；解得$m=-1/5$。",
     "status": "published"
   },
   {
@@ -1641,7 +1641,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P16_G7_二次项含参求范围",
-    "operationSummary": "列k≠0且Δ=(-6)²-12k=36-12k>0；解得k<3且k≠0。",
+    "operationSummary": "列$k\\neq 0$且Δ=$(-6)^{2}-12k=36-12k>0$；解得$k\\lt 3$且$k\\neq 0$。",
     "status": "published"
   },
   {
@@ -1652,7 +1652,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P16_G7_二次项含参求范围",
-    "operationSummary": "列a+1≠0且Δ=4+4(a+1)>0，得a>-2且a≠-1；确定最小整数值a=0。",
+    "operationSummary": "列$a+1\\neq 0$且Δ=$4+4(a+1)>0$，得$a>-2$且$a\\neq -1$；确定最小整数值$a=0$。",
     "status": "published"
   },
   {
@@ -1663,7 +1663,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P16_G7_二次项含参求范围",
-    "operationSummary": "由两不等实根列Δ=20m+4>0且m≠0；解得m>-1/5且m≠0。",
+    "operationSummary": "由两不等实根列Δ=$20m+4>0$且$m\\neq 0$；解得$m>-1/5$且$m\\neq 0$。",
     "status": "published"
   },
   {
@@ -1674,7 +1674,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P16_G8_方程有实根分类讨论",
-    "operationSummary": "分a=1时-2x+1=0有解，与a≠1且Δ=4-4(a-1)≥0；综合得a≤2。",
+    "operationSummary": "分$a=1$时$-2x+1=0$有解，与$a\\neq 1$且Δ=$4-4(a-1)\\ge 0$；综合得$a\\le 2$。",
     "status": "published"
   },
   {
@@ -1685,7 +1685,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P16_G8_方程有实根分类讨论",
-    "operationSummary": "分m=2时一次方程有解，与m≠2且Δ=12-4m≥0；综合得m≤3，选B。",
+    "operationSummary": "分$m=2$时一次方程有解，与$m\\neq 2$且Δ=$12-4m\\ge 0$；综合得$m\\le 3$，选B。",
     "status": "published"
   },
   {
@@ -1696,7 +1696,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P16_G2_整数系数判根",
-    "operationSummary": "将 2x²+5=7x 移项化为 2x²-7x+5=0，算得 Δ=(-7)²-4×2×5=9>0，判定有两个不相等的实数根。",
+    "operationSummary": "将 $2x^{2}+5=7x$ 移项化为 $2x^{2}-7x+5=0$，算得 Δ=$(-7)^{2}-4\\times 2\\times 5=9>0$，判定有两个不相等的实数根。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1708,7 +1708,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P16_G2_整数系数判根",
-    "operationSummary": "提取 x²+3x+1=0 的系数算得 Δ=3²-4×1×1=5>0，判定方程有实数根。",
+    "operationSummary": "提取 $x^{2}+3x+1=0$ 的系数算得 Δ=$3^{2}-4\\times 1\\times 1=5>0$，判定方程有实数根。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1732,7 +1732,7 @@
     "order": 25,
     "role": "primary",
     "subType": "P16_G2_整数系数判根",
-    "operationSummary": "第(1)问：在 -x²-3x+1=0 中算得 Δ=(-3)²-4×(-1)×1=13>0，判定有两个不相等的实数根。",
+    "operationSummary": "第(1)问：在 $-x^{2}-3x+1=0$ 中算得 Δ=$(-3)^{2}-4\\times (-1)\\times 1=13>0$，判定有两个不相等的实数根。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1744,7 +1744,7 @@
     "order": 26,
     "role": "primary",
     "subType": "P16_G4_含参判别式恒有实根",
-    "operationSummary": "计算 Δ=(2m)²-4(2m-1)=4m²-8m+4=4(m-1)²，由平方非负性 4(m-1)²≥0 证明方程总有两个实数根。",
+    "operationSummary": "计算 Δ=$(2m)^{2}-4(2m-1)=4m^{2}-8m+4=4(m-1)^{2}$，由平方非负性 $4(m-1)^{2}\\ge 0$ 证明方程总有两个实数根。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1756,7 +1756,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P16_G5_首一含参求范围",
-    "operationSummary": "由 x²-2x-m=0 有两个不相等实数根列 Δ=(-2)²-4×1×(-m)=4+4m>0，解得 m>-1。",
+    "operationSummary": "由 $x^{2}-2x-m=0$ 有两个不相等实数根列 Δ=$(-2)^{2}-4\\times 1\\times (-m)=4+4m>0$，解得 $m>-1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1768,7 +1768,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P16_G5_首一含参求范围",
-    "operationSummary": "由 x²-3x+m=0 有两个不相等实数根列 Δ=(-3)²-4m>0 得 m<9/4，从选项中选出符合条件的 m=-3。",
+    "operationSummary": "由 $x^{2}-3x+m=0$ 有两个不相等实数根列 Δ=$(-3)^{2}-4m>0$ 得 $m\\lt 9/4$，从选项中选出符合条件的 $m=-3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1780,7 +1780,7 @@
     "order": 29,
     "role": "primary",
     "subType": "P16_G7_二次项含参求范围",
-    "operationSummary": "由一元二次方程 (a-1)x²+2x+1=0 有实数根，列 Δ=4-4(a-1)≥0 且 a-1≠0 得 a≤2 且 a≠1，取 a=2。",
+    "operationSummary": "由一元二次方程 $(a-1)x^{2}+2x+1=0$ 有实数根，列 Δ=$4-4(a-1)\\ge 0$ 且 $a-1\\neq 0$ 得 $a\\le 2$ 且 $a\\neq 1$，取 $a=2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1792,7 +1792,7 @@
     "order": 30,
     "role": "primary",
     "subType": "P16_G7_二次项含参求范围",
-    "operationSummary": "先将 mx²+1=2x 移项化为 mx²-2x+1=0，由有两个不相等实根列 Δ=(-2)²-4m>0 且 m≠0，得 m<1 且 m≠0。",
+    "operationSummary": "先将 $mx^{2}+1=2x$ 移项化为 $mx^{2}-2x+1=0$，由有两个不相等实根列 Δ=$(-2)^{2}-4m>0$ 且 $m\\neq 0$，得 $m\\lt 1$ 且 $m\\neq 0$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1804,7 +1804,7 @@
     "order": 31,
     "role": "primary",
     "subType": "P16_G7_二次项含参求范围",
-    "operationSummary": "由 kx²-4x-1=0 有两个不相等实根列 Δ=(-4)²-4k(-1)=16+4k>0 且 k≠0，解得 k>-4 且 k≠0。",
+    "operationSummary": "由 $kx^{2}-4x-1=0$ 有两个不相等实根列 Δ=$(-4)^{2}-4k(-1)=16+4k>0$ 且 $k\\neq 0$，解得 $k>-4$ 且 $k\\neq 0$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1816,7 +1816,7 @@
     "order": 32,
     "role": "primary",
     "subType": "P16_G7_二次项含参求范围",
-    "operationSummary": "第(3)问：由无实数根列 Δ=20m+4<0（此时 m≠0 自动满足），解得 m<-1/5。",
+    "operationSummary": "第(3)问：由无实数根列 Δ=$20m+4\\lt 0$（此时 $m\\neq 0$ 自动满足），解得 $m\\lt -1/5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1828,7 +1828,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P17_G1_一般式提系数",
-    "operationSummary": "移项化为2x²-3x-4=0；提取a=2,b=-3,c=-4，选B。",
+    "operationSummary": "移项化为$2x^{2}-3x-4=0$；提取$a=2,b=-3,c=-4$，选B。",
     "status": "published"
   },
   {
@@ -1839,7 +1839,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P17_G1_一般式提系数",
-    "operationSummary": "移项化为-4x²-5x+3=0或4x²+5x-3=0；确定a,b,c为-4,-5,3，选B。",
+    "operationSummary": "移项化为$-4x^{2}-5x+3=0$或$4x^{2}+5x-3=0$；确定a,b,c为$-4,-5,3$，选B。",
     "status": "published"
   },
   {
@@ -1850,7 +1850,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P17_G2_公式结构识记",
-    "operationSummary": "在b²-4ac≥0条件下写出求根公式x=(-b±√(b²-4ac))/(2a)。",
+    "operationSummary": "在$b^{2}-4ac\\ge 0$条件下写出求根公式$x=(-b\\pm \\sqrt{b^{2}-4ac})/(2a)$。",
     "status": "published"
   },
   {
@@ -1861,7 +1861,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P17_G3_公式逆推方程",
-    "operationSummary": "对照求根公式读出a=2,b=3,c=-1；还原方程2x²+3x-1=0，选B。",
+    "operationSummary": "对照求根公式读出$a=2,b=3,c=-1$；还原方程$2x^{2}+3x-1=0$，选B。",
     "status": "published"
   },
   {
@@ -1872,7 +1872,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P17_G3_公式逆推方程",
-    "operationSummary": "由-b=1、2a=6及根号内结构读出a=3,b=-1,c=-5；还原方程3x²-x-5=0，选B。",
+    "operationSummary": "由$-b=1$、$2a=6$及根号内结构读出$a=3,b=-1,c=-5$；还原方程$3x^{2}-x-5=0$，选B。",
     "status": "published"
   },
   {
@@ -1883,7 +1883,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P17_G3_公式逆推方程",
-    "operationSummary": "将根号内+4×3×1改写为-4×3×(-1)读出a=3,b=9,c=-1；还原方程3x²+9x-1=0。",
+    "operationSummary": "将根号内+$4\\times 3\\times 1$改写为$-4\\times 3\\times (-1)$读出$a=3,b=9,c=-1$；还原方程$3x^{2}+9x-1=0$。",
     "status": "published"
   },
   {
@@ -1894,7 +1894,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P17_G4_完整公式法求解",
-    "operationSummary": "按3x²-11x+10=0填b=-11、Δ=(-11)²-4×3×10=1>0；代入公式得(11±1)/6，解得x₁=2,x₂=5/3。",
+    "operationSummary": "按$3x^{2}-11x+10=0$填$b=-11$、Δ=$(-11)^{2}-4\\times 3\\times 10=1>0$；代入公式得$(11\\pm 1)/6$，解得$x_{1}=2,x_{2}=5/3$。",
     "status": "published"
   },
   {
@@ -1905,7 +1905,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P17_G4_完整公式法求解",
-    "operationSummary": "移项化为4x²-12x-3=0，算得Δ=192>0；代入公式化简约分得x=(3±2√3)/2，选D。",
+    "operationSummary": "移项化为$4x^{2}-12x-3=0$，算得Δ=$192>0$；代入公式化简约分得$x=(3\\pm 2\\sqrt{3})/2$，选D。",
     "status": "published"
   },
   {
@@ -1916,7 +1916,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P17_G4_完整公式法求解",
-    "operationSummary": "整理为3x²+2x-4=0，算得Δ=52>0；代入公式化简得x=(-1±√13)/3。",
+    "operationSummary": "整理为$3x^{2}+2x-4=0$，算得Δ=$52>0$；代入公式化简得$x=(-1\\pm \\sqrt{13})/3$。",
     "status": "published"
   },
   {
@@ -1938,7 +1938,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P17_G5_错解诊断与修正",
-    "operationSummary": "化为3x²-5x-2=0，算得Δ=49>0；代入公式x=(5±7)/6，解得x₁=2,x₂=-1/3。",
+    "operationSummary": "化为$3x^{2}-5x-2=0$，算得Δ=$49>0$；代入公式$x=(5\\pm 7)/6$，解得$x_{1}=2,x_{2}=-1/3$。",
     "status": "published"
   },
   {
@@ -1949,7 +1949,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P17_G3_公式逆推方程",
-    "operationSummary": "对照求根公式从分母 2×3、分子 -2 及根号内 -4×3×(-1) 读出 a=3, b=2, c=-1，还原方程 3x²+2x-1=0。",
+    "operationSummary": "对照求根公式从分母 $2\\times 3$、分子 $-2$ 及根号内 $-4\\times 3\\times (-1)$ 读出 $a=3, b=2, c=-1$，还原方程 $3x^{2}+2x-1=0$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1961,7 +1961,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P17_G3_公式逆推方程",
-    "operationSummary": "对照求根公式读出 a=5, b=3, c=-2，还原对应的一元二次方程为 5x²+3x-2=0。",
+    "operationSummary": "对照求根公式读出 $a=5, b=3, c=-2$，还原对应的一元二次方程为 $5x^{2}+3x-2=0$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1985,7 +1985,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P17_G4_完整公式法求解",
-    "operationSummary": "在 x²+4x+2=0 中确定 a=1, b=4, c=2，算得 Δ=4²-4×1×2=8>0，代入求根公式化简得 x=-2±√2。",
+    "operationSummary": "在 $x^{2}+4x+2=0$ 中确定 $a=1, b=4, c=2$，算得 Δ=$4^{2}-4\\times 1\\times 2=8>0$，代入求根公式化简得 $x=-2\\pm \\sqrt{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -1997,7 +1997,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P17_G4_完整公式法求解",
-    "operationSummary": "第(2)问：移项合并化为 x²+4x-8=0，算得 Δ=16-4×1×(-8)=48>0，代入求根公式化简得 x=-2±2√3。",
+    "operationSummary": "第(2)问：移项合并化为 $x^{2}+4x-8=0$，算得 Δ=$16-4\\times 1\\times (-8)=48>0$，代入求根公式化简得 $x=-2\\pm 2\\sqrt{3}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2152,7 +2152,7 @@
     "order": 14,
     "role": "primary",
     "subType": "G6_展开整理后提x",
-    "operationSummary": "展开移项得x²-x=0并提x；解得x1=0,x2=1。",
+    "operationSummary": "展开移项得$x^{2}-x=0$并提x；解得$x1=0,x2=1$。",
     "status": "published"
   },
   {
@@ -2163,7 +2163,7 @@
     "order": 15,
     "role": "primary",
     "subType": "G6_展开整理后提x",
-    "operationSummary": "化一般式2x²-x=0并提x；解得x1=0,x2=1/2。",
+    "operationSummary": "化一般式$2x^{2}-x=0$并提x；解得$x1=0,x2=1/2$。",
     "status": "published"
   },
   {
@@ -2306,7 +2306,7 @@
     "order": 28,
     "role": "primary",
     "subType": "G11_完全平方公式",
-    "operationSummary": "用完全平方公式化为(x+1)²=0；解得x1=x2=-1选A。",
+    "operationSummary": "用完全平方公式化为$(x+1)^{2}=0$；解得$x1=x2=-1$选A。",
     "status": "published"
   },
   {
@@ -2317,7 +2317,7 @@
     "order": 29,
     "role": "primary",
     "subType": "G11_完全平方公式",
-    "operationSummary": "用完全平方公式化为(x-3)²=0；得x-3=0解得x1=x2=3。",
+    "operationSummary": "用完全平方公式化为$(x-3)^{2}=0$；得$x-3=0$解得$x1=x2=3$。",
     "status": "published"
   },
   {
@@ -2328,7 +2328,7 @@
     "order": 30,
     "role": "primary",
     "subType": "G11_完全平方公式",
-    "operationSummary": "先提2再套公式得2(x-2)²=0；解得x1=x2=2。",
+    "operationSummary": "先提2再套公式得$2(x-2)^{2}=0$；解得$x1=x2=2$。",
     "status": "published"
   },
   {
@@ -2405,7 +2405,7 @@
     "order": 37,
     "role": "primary",
     "subType": "G14_先移项再十字相乘",
-    "operationSummary": "移项得x²-x-56=0并十字相乘；得(x-8)(x+7)=0解得8或-7选D。",
+    "operationSummary": "移项得$x^{2}-x-56=0$并十字相乘；得$(x-8)(x+7)=0$解得8或$-7$选D。",
     "status": "published"
   },
   {
@@ -2416,7 +2416,7 @@
     "order": 38,
     "role": "primary",
     "subType": "G7_同号整体公因式",
-    "operationSummary": "将 2x(x-1)=3(x-1) 移项得 2x(x-1)-3(x-1)=0，提取 (x-1) 得 (x-1)(2x-3)=0，解得 x₁=1, x₂=3/2。",
+    "operationSummary": "将 $2x(x-1)=3(x-1)$ 移项得 $2x(x-1)-3(x-1)=0$，提取 $(x-1)$ 得 $(x-1)(2x-3)=0$，解得 $x_{1}=1, x_{2}=3/2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2428,7 +2428,7 @@
     "order": 39,
     "role": "primary",
     "subType": "G7_同号整体公因式",
-    "operationSummary": "将 x(x+2)=2+x 移项得 x(x+2)-(x+2)=0，提取 (x+2) 得 (x+2)(x-1)=0，解得 x₁=-2, x₂=1。",
+    "operationSummary": "将 $x(x+2)=2+x$ 移项得 $x(x+2)-(x+2)=0$，提取 $(x+2)$ 得 $(x+2)(x-1)=0$，解得 $x_{1}=-2, x_{2}=1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2440,7 +2440,7 @@
     "order": 40,
     "role": "primary",
     "subType": "G7_同号整体公因式",
-    "operationSummary": "将 x-1=(x-1)(2x+3) 移项提取 (x-1) 得 (x-1)(1-2x-3)=0 即 (x-1)(-2x-2)=0，解得 x₁=1, x₂=-1。",
+    "operationSummary": "将 $x-1=(x-1)(2x+3)$ 移项提取 $(x-1)$ 得 $(x-1)(1-2x-3)=0$ 即 $(x-1)(-2x-2)=0$，解得 $x_{1}=1, x_{2}=-1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2452,7 +2452,7 @@
     "order": 41,
     "role": "primary",
     "subType": "G10_错解辨析",
-    "operationSummary": "指出两边不能同除以可能为 0 的 (x-4)，并移项提取 (x-4) 得 (x-4)(x-1)=0，正确解出 x₁=1, x₂=4。",
+    "operationSummary": "指出两边不能同除以可能为 0 的 $(x-4)$，并移项提取 $(x-4)$ 得 $(x-4)(x-1)=0$，正确解出 $x_{1}=1, x_{2}=4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2464,7 +2464,7 @@
     "order": 42,
     "role": "primary",
     "subType": "G10_错解辨析",
-    "operationSummary": "第(1)问：判定小明（两边同除以 x-1 漏根）与小强（提取 x-1 后去括号未变号）解法均错误（×，×）。",
+    "operationSummary": "第(1)问：判定小明（两边同除以 $x-1$ 漏根）与小强（提取 $x-1$ 后去括号未变号）解法均错误（×，×）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2476,7 +2476,7 @@
     "order": 43,
     "role": "primary",
     "subType": "G3_缺常数项直接提公因式",
-    "operationSummary": "第(1)问：对 x²-6x=0 提取公因式 x 得 x(x-6)=0，解得 x₁=0, x₂=6。",
+    "operationSummary": "第(1)问：对 $x^{2}-6x=0$ 提取公因式 x 得 $x(x-6)=0$，解得 $x_{1}=0, x_{2}=6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2488,7 +2488,7 @@
     "order": 44,
     "role": "primary",
     "subType": "G4_移项提单x公因式",
-    "operationSummary": "第(1)问：将 x²=3x 移项得 x²-3x=0，提取 x 得 x(x-3)=0，解得 x₁=0, x₂=3。",
+    "operationSummary": "第(1)问：将 $x^{2}=3x$ 移项得 $x^{2}-3x=0$，提取 x 得 $x(x-3)=0$，解得 $x_{1}=0, x_{2}=3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2500,7 +2500,7 @@
     "order": 45,
     "role": "primary",
     "subType": "G13_十字相乘_c负异号",
-    "operationSummary": "第(2)问：用十字相乘法将 x²-4x-5=0 分解为 (x-5)(x+1)=0，解得 x₁=-1, x₂=5。",
+    "operationSummary": "第(2)问：用十字相乘法将 $x^{2}-4x-5=0$ 分解为 $(x-5)(x+1)=0$，解得 $x_{1}=-1, x_{2}=5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2512,7 +2512,7 @@
     "order": 46,
     "role": "primary",
     "subType": "G4_移项提单x公因式",
-    "operationSummary": "第(1)问：将 x²=6x 移项提取公因式 x 得 x(x-6)=0，解得 x₁=0, x₂=6。",
+    "operationSummary": "第(1)问：将 $x^{2}=6x$ 移项提取公因式 x 得 $x(x-6)=0$，解得 $x_{1}=0, x_{2}=6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2524,7 +2524,7 @@
     "order": 47,
     "role": "primary",
     "subType": "G3_缺常数项直接提公因式",
-    "operationSummary": "第(1)问：对 x²-4x=0 提取公因式 x 得 x(x-4)=0，解得 x₁=0, x₂=4。",
+    "operationSummary": "第(1)问：对 $x^{2}-4x=0$ 提取公因式 x 得 $x(x-4)=0$，解得 $x_{1}=0, x_{2}=4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2536,7 +2536,7 @@
     "order": 48,
     "role": "primary",
     "subType": "G12_十字相乘_c正同号",
-    "operationSummary": "第(1)问：用十字相乘法将 x²+12x+27=0 分解为 (x+3)(x+9)=0，解得 x₁=-3, x₂=-9。",
+    "operationSummary": "第(1)问：用十字相乘法将 $x^{2}+12x+27=0$ 分解为 $(x+3)(x+9)=0$，解得 $x_{1}=-3, x_{2}=-9$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2548,7 +2548,7 @@
     "order": 49,
     "role": "primary",
     "subType": "G13_十字相乘_c负异号",
-    "operationSummary": "第(1)问：用十字相乘法将 x²+2x-3=0 分解为 (x+3)(x-1)=0，解得 x₁=-3, x₂=1。",
+    "operationSummary": "第(1)问：用十字相乘法将 $x^{2}+2x-3=0$ 分解为 $(x+3)(x-1)=0$，解得 $x_{1}=-3, x_{2}=1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2560,7 +2560,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P19_G1_identify_direct",
-    "operationSummary": "核对整式、一元、最高2次排除ABC；确认x²-2x+1=0选D。",
+    "operationSummary": "核对整式、一元、最高2次排除ABC；确认$x^{2}-2x+1=0$选D。",
     "status": "published"
   },
   {
@@ -2571,7 +2571,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P19_G1_identify_direct",
-    "operationSummary": "排除二元方程AC与分式方程B；确认x²-4x-4=0选D。",
+    "operationSummary": "排除二元方程AC与分式方程B；确认$x^{2}-4x-4=0$选D。",
     "status": "published"
   },
   {
@@ -2582,7 +2582,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P19_G1_identify_direct",
-    "operationSummary": "排除二元②与分式③；确认①3x²+x=20与④x²=0符合定义。",
+    "operationSummary": "排除二元②与分式③；确认①$3x^{2}+x=20$与④$x^{2}=0$符合定义。",
     "status": "published"
   },
   {
@@ -2593,7 +2593,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P19_G2_identify_expand_trap",
-    "operationSummary": "排除二元A、分式C及展开消去x²的D；确认x²=4选B。",
+    "operationSummary": "排除二元A、分式C及展开消去$x^{2}$的D；确认$x^{2}=4$选B。",
     "status": "published"
   },
   {
@@ -2604,7 +2604,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P19_G2_identify_expand_trap",
-    "operationSummary": "排除分式(2)、二元(3)、三次(4)及消去6x²的(5)；展开(6)得x²-5x-11=0，定(1)和(6)。",
+    "operationSummary": "排除分式(2)、二元(3)、三次(4)及消去$6x^{2}$的(5)；展开(6)得$x^{2}-5x-11=0$，定(1)和(6)。",
     "status": "published"
   },
   {
@@ -2615,7 +2615,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P19_G3_identify_param_trap",
-    "operationSummary": "排除未限a≠0的A、分式C及根式D；展开B得2x²-56x+241=0选B。",
+    "operationSummary": "排除未限$a\\neq 0$的A、分式C及根式D；展开B得$2x^{2}-56x+241=0$选B。",
     "status": "published"
   },
   {
@@ -2626,7 +2626,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P19_G3_identify_param_trap",
-    "operationSummary": "排除分式A、消去2x²的B及未限a≠0的D；确认√2x²-1=0选C。",
+    "operationSummary": "排除分式A、消去$2x^{2}$的B及未限$a\\neq 0$的D；确认$\\sqrt{2x}^{2}-1=0$选C。",
     "status": "published"
   },
   {
@@ -2637,7 +2637,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P19_G3_identify_param_trap",
-    "operationSummary": "排除分式②、二元③、消去x²的④及m可为0的⑤；确认①与二次项系数恒正的⑥。",
+    "operationSummary": "排除分式②、二元③、消去$x^{2}$的④及m可为0的⑤；确认①与二次项系数恒正的⑥。",
     "status": "published"
   },
   {
@@ -2648,7 +2648,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P19_G4_general_form_shift_only",
-    "operationSummary": "移项化一般式3x²-4x-2=0；读一次项系数-4选A。",
+    "operationSummary": "移项化一般式$3x^{2}-4x-2=0$；读一次项系数$-4$选A。",
     "status": "published"
   },
   {
@@ -2659,7 +2659,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P19_G4_general_form_shift_only",
-    "operationSummary": "移项化一般式4x²+x-5=0；提取a=4、b=1、c=-5选C。",
+    "operationSummary": "移项化一般式$4x^{2}+x-5=0$；提取$a=4$、$b=1$、$c=-5$选C。",
     "status": "published"
   },
   {
@@ -2670,7 +2670,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P19_G4_general_form_shift_only",
-    "operationSummary": "移项整理为一般式3x²-5x+8=0；写出三项系数3、-5、8。",
+    "operationSummary": "移项整理为一般式$3x^{2}-5x+8=0$；写出三项系数3、$-5$、8。",
     "status": "published"
   },
   {
@@ -2681,7 +2681,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P19_G5_general_form_expand",
-    "operationSummary": "去括号移项合并得-x²-2x+2=0；同乘-1化标准一般式x²+2x-2=0。",
+    "operationSummary": "去括号移项合并得$-x^{2}-2x+2=0$；同乘$-1$化标准一般式$x^{2}+2x-2=0$。",
     "status": "published"
   },
   {
@@ -2692,7 +2692,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P19_G5_general_form_expand",
-    "operationSummary": "展开移项合并得x²-12x-25=0；对照x²-mx+n=0得m=12、n=-25选A。",
+    "operationSummary": "展开移项合并得$x^{2}-12x-25=0$；对照$x^{2}-mx+n=0$得$m=12$、$n=-25$选A。",
     "status": "published"
   },
   {
@@ -2703,7 +2703,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P19_G5_general_form_expand",
-    "operationSummary": "完全平方展开移项合并并变号得4x²-3x-9=0；读出一次项系数-3。",
+    "operationSummary": "完全平方展开移项合并并变号得$4x^{2}-3x-9=0$；读出一次项系数$-3$。",
     "status": "published"
   },
   {
@@ -2714,7 +2714,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P19_G6_param_coeff_only",
-    "operationSummary": "由一元二次方程定义令二次项系数k-2≠0；解得k≠2选D。",
+    "operationSummary": "由一元二次方程定义令二次项系数$k-2\\neq 0$；解得$k\\neq 2$选D。",
     "status": "published"
   },
   {
@@ -2725,7 +2725,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P19_G7_param_square_exp",
-    "operationSummary": "令指数m²-2=2解得m=±2；验系数m-2≠0舍去2，得m=-2选B。",
+    "operationSummary": "令指数$m^{2}-2=2$解得$m=\\pm 2$；验系数$m-2\\neq 0$舍去2，得$m=-2$选B。",
     "status": "published"
   },
   {
@@ -2736,7 +2736,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P19_G7_param_square_exp",
-    "operationSummary": "令指数m²-7=2解得m=±3；验系数m-3≠0舍去3，得m=-3。",
+    "operationSummary": "令指数$m^{2}-7=2$解得$m=\\pm 3$；验系数$m-3\\neq 0$舍去3，得$m=-3$。",
     "status": "published"
   },
   {
@@ -2747,7 +2747,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P19_G8_param_abs_exp",
-    "operationSummary": "令指数|a|-1=2解得a=±3；验系数a-3≠0舍去3，得a=-3。",
+    "operationSummary": "令指数$|a|-1=2$解得$a=\\pm 3$；验系数$a-3\\neq 0$舍去3，得$a=-3$。",
     "status": "published"
   },
   {
@@ -2758,7 +2758,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P19_G8_param_abs_exp",
-    "operationSummary": "令指数|m-1|=2且m-3≠0；解得m=-1。",
+    "operationSummary": "令指数$|m-1|=2$且$m-3\\neq 0$；解得$m=-1$。",
     "status": "published"
   },
   {
@@ -2780,7 +2780,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P19_G3_identify_param_trap",
-    "operationSummary": "在 6 个方程中排除未限定 a≠0 的②、分式方程③、二元方程⑤及 x² 抵消的⑥，统计出①x²-2x-1=0 和④-x²=0 共 2 个一元二次方程。",
+    "operationSummary": "在 6 个方程中排除未限定 $a\\neq 0$ 的②、分式方程③、二元方程⑤及 $x^{2}$ 抵消的⑥，统计出①$x^{2}-2x-1=0$ 和④$-x^{2}=0$ 共 2 个一元二次方程。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2792,7 +2792,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P19_G4_general_form_shift_only",
-    "operationSummary": "将 2x²-5=6x 移项化为常数项为 -5 的一般形式 2x²-6x-5=0，读取一次项系数为 -6。",
+    "operationSummary": "将 $2x^{2}-5=6x$ 移项化为常数项为 $-5$ 的一般形式 $2x^{2}-6x-5=0$，读取一次项系数为 $-6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2804,7 +2804,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P19_G4_general_form_shift_only",
-    "operationSummary": "第(1)问：将 3x²=5x-1 移项化为 3x²-5x+1=0，写出二次项系数 3、一次项系数 -5、常数项 1。",
+    "operationSummary": "第(1)问：将 $3x^{2}=5x-1$ 移项化为 $3x^{2}-5x+1=0$，写出二次项系数 3、一次项系数 $-5$、常数项 1。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2816,7 +2816,7 @@
     "order": 24,
     "role": "primary",
     "subType": "P19_G5_general_form_expand",
-    "operationSummary": "第(2)问：将 2x(x-1)=3(x+5)+3 去括号移项化为 2x²-5x-18=0，指出二次项系数 2、一次项系数 -5、常数项 -18。",
+    "operationSummary": "第(2)问：将 $2x(x-1)=3(x+5)+3$ 去括号移项化为 $2x^{2}-5x-18=0$，指出二次项系数 2、一次项系数 $-5$、常数项 $-18$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2828,7 +2828,7 @@
     "order": 25,
     "role": "primary",
     "subType": "P19_G5_general_form_expand",
-    "operationSummary": "第(2)问：将 (x-3)²=x+3 展开移项化为 x²-7x+6=0，写出二次项系数 1、一次项系数 -7、常数项 6。",
+    "operationSummary": "第(2)问：将 $(x-3)^{2}=x+3$ 展开移项化为 $x^{2}-7x+6=0$，写出二次项系数 1、一次项系数 $-7$、常数项 6。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2840,7 +2840,7 @@
     "order": 26,
     "role": "primary",
     "subType": "P19_G5_general_form_expand",
-    "operationSummary": "第(3)问：将 (2x-1)(x+5)=6x 展开移项化为 2x²+3x-5=0，写出二次项系数 2、一次项系数 3、常数项 -5。",
+    "operationSummary": "第(3)问：将 $(2x-1)(x+5)=6x$ 展开移项化为 $2x^{2}+3x-5=0$，写出二次项系数 2、一次项系数 3、常数项 $-5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2852,7 +2852,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P19_G8_param_abs_exp",
-    "operationSummary": "在一元二次方程中令 x 的最高次项指数 |m|+1=2 得 m=±1，结合 m+1≠0 舍去 -1，得 m=1。",
+    "operationSummary": "在一元二次方程中令 x 的最高次项指数 $|m|+1=2$ 得 $m=\\pm 1$，结合 $m+1\\neq 0$ 舍去 $-1$，得 $m=1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2864,7 +2864,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P19_G8_param_abs_exp",
-    "operationSummary": "在一元二次方程中令 x 的最高次项指数 |m|-3=2 得 m=±5，结合 m+5≠0 舍去 -5，求得 m=5。",
+    "operationSummary": "在一元二次方程中令 x 的最高次项指数 $|m|-3=2$ 得 $m=\\pm 5$，结合 $m+5\\neq 0$ 舍去 $-5$，求得 $m=5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -2876,7 +2876,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P20_G1_coeff_to_root",
-    "operationSummary": "把x=3代入ax²+bx+c得9a+3b+c=0；由根的定义定一根为x=3选A。",
+    "operationSummary": "把$x=3$代入$ax^{2}+bx+c$得$9a+3b+c=0$；由根的定义定一根为$x=3$选A。",
     "status": "published"
   },
   {
@@ -2887,7 +2887,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P20_G1_coeff_to_root",
-    "operationSummary": "把x=-2代入ax²+bx+c得4a-2b+c=0；由根的定义定必有根x=-2选C。",
+    "operationSummary": "把$x=-2$代入$ax^{2}+bx+c$得$4a-2b+c=0$；由根的定义定必有根$x=-2$选C。",
     "status": "published"
   },
   {
@@ -2898,7 +2898,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P20_G1_coeff_to_root",
-    "operationSummary": "由9a+3b+c=0与9a-3b+c=0逆推x=±3使方程成立；定两根x₁=3、x₂=-3选D。",
+    "operationSummary": "由$9a+3b+c=0$与$9a-3b+c=0$逆推$x=\\pm 3$使方程成立；定两根$x_{1}=3$、$x_{2}=-3$选D。",
     "status": "published"
   },
   {
@@ -2942,7 +2942,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P20_G3_sub_root_check_a_nonzero",
-    "operationSummary": "把x=1代入得a-2-2+1=0，解得a=3；验二次项系数a-2≠0，确认a=3。",
+    "operationSummary": "把$x=1$代入得$a-2-2+1=0$，解得$a=3$；验二次项系数$a-2\\neq 0$，确认$a=3$。",
     "status": "published"
   },
   {
@@ -2953,7 +2953,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P20_G3_sub_root_check_a_nonzero",
-    "operationSummary": "把x=0代入得k²-4=0，解得k=±2；验k+2≠0舍去-2，得k=2选B。",
+    "operationSummary": "把$x=0$代入得$k^{2}-4=0$，解得$k=\\pm 2$；验$k+2\\neq 0$舍去$-2$，得$k=2$选B。",
     "status": "published"
   },
   {
@@ -2964,7 +2964,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P20_G3_sub_root_check_a_nonzero",
-    "operationSummary": "把x=0代入得m²-1=0，解得m=±1；验m+1≠0舍去-1，得m=1。",
+    "operationSummary": "把$x=0$代入得$m^{2}-1=0$，解得$m=\\pm 1$；验$m+1\\neq 0$舍去$-1$，得$m=1$。",
     "status": "published"
   },
   {
@@ -2975,7 +2975,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P20_G4_overall_degree_reduction",
-    "operationSummary": "把x=2代入并整理得整体m²-8m=-4；原式化为m²-8m-1，整体代入得-5。",
+    "operationSummary": "把$x=2$代入并整理得整体$m^{2}-8m=-4$；原式化为$m^{2}-8m-1$，整体代入得$-5$。",
     "status": "published"
   },
   {
@@ -2986,7 +2986,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P20_G4_overall_degree_reduction",
-    "operationSummary": "把x=m代入移项得整体m²-3m=2；提公因数化为2(m²-3m)-2023，代入得-2019。",
+    "operationSummary": "把$x=m$代入移项得整体$m^{2}-3m=2$；提公因数化为$2(m^{2}-3m)-2023$，代入得$-2019$。",
     "status": "published"
   },
   {
@@ -2997,7 +2997,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P20_G4_overall_degree_reduction",
-    "operationSummary": "分别代入m、n得m²+2026m=2027与n²+2026n=2027；整体代入乘积式得(2027-2026)(2027+1)=2028。",
+    "operationSummary": "分别代入m、n得$m^{2}+2026m=2027$与$n^{2}+2026n=2027$；整体代入乘积式得$(2027-2026)(2027+1)=2028$。",
     "status": "published"
   },
   {
@@ -3008,7 +3008,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P20_G1_coeff_to_root",
-    "operationSummary": "将 4a+2b+c=0 改写为 a·2²+b·2+c=0，对照方程 ax²+bx+c=0 直接判定必有一个根为 2。",
+    "operationSummary": "将 $4a+2b+c=0$ 改写为 $a\\cdot 2^{2}+b\\cdot 2+c=0$，对照方程 $ax^{2}+bx+c=0$ 直接判定必有一个根为 2。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3075,7 +3075,7 @@
     "order": 6,
     "role": "primary",
     "subType": "SG_rearrange_direct_sum_prod",
-    "operationSummary": "移项化一般式x²+2x-2026=0；由韦达定理写出m+n=-2。",
+    "operationSummary": "移项化一般式$x^{2}+2x-2026=0$；由韦达定理写出$m+n=-2$。",
     "status": "published"
   },
   {
@@ -3086,7 +3086,7 @@
     "order": 7,
     "role": "primary",
     "subType": "SG_rearrange_direct_sum_prod",
-    "operationSummary": "移项化一般式x²+x-4=0；由韦达定理写出x1·x2=-4。",
+    "operationSummary": "移项化一般式$x^{2}+x-4=0$；由韦达定理写出$x1\\cdot x2=-4$。",
     "status": "published"
   },
   {
@@ -3097,7 +3097,7 @@
     "order": 8,
     "role": "primary",
     "subType": "SG_rearrange_direct_sum_prod",
-    "operationSummary": "移项化一般式x²-x-3=0；提取a=1、c=-3，算得x1x2=-3。",
+    "operationSummary": "移项化一般式$x^{2}-x-3=0$；提取$a=1$、$c=-3$，算得$x1x2=-3$。",
     "status": "published"
   },
   {
@@ -3119,7 +3119,7 @@
     "order": 10,
     "role": "primary",
     "subType": "SG_one_root_or_two_roots_coeff",
-    "operationSummary": "由两根和积得-m=-2+4、n=-2×4，解得m=-2、n=-8；相加算得m+n=-10。",
+    "operationSummary": "由两根和积得$-m=-2+4$、$n=-2\\times 4$，解得$m=-2$、$n=-8$；相加算得$m+n=-10$。",
     "status": "published"
   },
   {
@@ -3251,7 +3251,7 @@
     "order": 22,
     "role": "primary",
     "subType": "SG_quadratic_symmetric_eval",
-    "operationSummary": "得x1+x2=9/2、x1x2=3/2，配方化为(x1+x2)²-3x1x2；整体代入算得63/4。",
+    "operationSummary": "得$x1+x2=9/2$、$x1x2=3/2$，配方化为$(x1+x2)^{2}-3x1x2$；整体代入算得$63/4$。",
     "status": "published"
   },
   {
@@ -3262,7 +3262,7 @@
     "order": 23,
     "role": "primary",
     "subType": "SG_quadratic_symmetric_eval",
-    "operationSummary": "得x1+x2=-3、x1x2=-3/2，变形为(x1+x2)²-4x1x2；整体代入算得15。",
+    "operationSummary": "得$x1+x2=-3$、$x1x2=-3/2$，变形为$(x1+x2)^{2}-4x1x2$；整体代入算得15。",
     "status": "published"
   },
   {
@@ -3273,7 +3273,7 @@
     "order": 24,
     "role": "primary",
     "subType": "SG_quadratic_symmetric_eval",
-    "operationSummary": "通分并配方化为[(x1+x2)²-2x1x2]/(x1x2)；代入x1+x2=-3、x1x2=-3/2算得-8。",
+    "operationSummary": "通分并配方化为$[(x1+x2)^{2}-2x1x2]/(x1x2)$；代入$x1+x2=-3$、$x1x2=-3/2$算得$-8$。",
     "status": "published"
   },
   {
@@ -3284,7 +3284,7 @@
     "order": 25,
     "role": "primary",
     "subType": "SG_isomorphic_roots",
-    "operationSummary": "将同构两等式的不等实数x1、x2视为x²+3x+5k=0的两根；由韦达定理直接得x1+x2=-3。",
+    "operationSummary": "将同构两等式的不等实数x1、x2视为$x^{2}+3x+5k=0$的两根；由韦达定理直接得$x1+x2=-3$。",
     "status": "published"
   },
   {
@@ -3295,7 +3295,7 @@
     "order": 26,
     "role": "primary",
     "subType": "SG_isomorphic_roots",
-    "operationSummary": "将m、n视为x²-5x-1=0两不等实根，得m+n=5、mn=-1；通分代入1/m+1/n=(m+n)/(mn)得-5。",
+    "operationSummary": "将m、n视为$x^{2}-5x-1=0$两不等实根，得$m+n=5$、$mn=-1$；通分代入$1/m+1/n=(m+n)/(mn)$得$-5$。",
     "status": "published"
   },
   {
@@ -3372,7 +3372,7 @@
     "order": 33,
     "role": "primary",
     "subType": "SG_vieta_param_reciprocal",
-    "operationSummary": "得x1+x2=2m、x1x2=m²-m，通分得2m/(m²-m)=1；解得m=0或3，检验舍增根0得m=3。",
+    "operationSummary": "得$x1+x2=2m$、$x1x2=m^{2}-m$，通分得$2m/(m^{2}-m)=1$；解得$m=0$或3，检验舍增根0得$m=3$。",
     "status": "published"
   },
   {
@@ -3383,7 +3383,7 @@
     "order": 34,
     "role": "primary",
     "subType": "SG_vieta_param_reciprocal",
-    "operationSummary": "由k≤1/8且k≠0写出两根和积，通分得(2k+1)/(k+3)=-1；解得k=-4/3并检验符合题意。",
+    "operationSummary": "由$k\\le 1/8$且$k\\neq 0$写出两根和积，通分得$(2k+1)/(k+3)=-1$；解得$k=-4/3$并检验符合题意。",
     "status": "published"
   },
   {
@@ -3394,7 +3394,7 @@
     "order": 35,
     "role": "primary",
     "subType": "SG_vieta_param_quad",
-    "operationSummary": "得x1+x2=2m-1、x1x2=m²，代入化为m²+2m-3=0；解得m=-3或1，依m≤1/4舍1得-3。",
+    "operationSummary": "得$x1+x2=2m-1$、$x1x2=m^{2}$，代入化为$m^{2}+2m-3=0$；解得$m=-3$或1，依$m\\le 1/4$舍1得$-3$。",
     "status": "published"
   },
   {
@@ -3405,7 +3405,7 @@
     "order": 36,
     "role": "primary",
     "subType": "SG_vieta_param_quad",
-    "operationSummary": "得x1+x2=2k+1、x1x2=k²/2-2，代入整理得k²-2k=0；因式分解解得k=0或k=2。",
+    "operationSummary": "得$x1+x2=2k+1$、$x1x2=k^{2}/2-2$，代入整理得$k^{2}-2k=0$；因式分解解得$k=0$或$k=2$。",
     "status": "published"
   },
   {
@@ -3416,7 +3416,7 @@
     "order": 37,
     "role": "primary",
     "subType": "SG_vieta_param_quad",
-    "operationSummary": "得x1+x2=2m+1、x1x2=m²+1，代入化为m²-2m-3=0解得3或-1；由Δ≥0得m≥3/4，舍-1得m=3。",
+    "operationSummary": "得$x1+x2=2m+1$、$x1x2=m^{2}+1$，代入化为$m^{2}-2m-3=0$解得3或$-1$；由Δ≥0得$m\\ge 3/4$，舍$-1$得$m=3$。",
     "status": "published"
   },
   {
@@ -3427,7 +3427,7 @@
     "order": 38,
     "role": "primary",
     "subType": "SG_direct_sum_prod_a1",
-    "operationSummary": "在 x²+2x-1=0 中提取 a=1, b=2，由韦达定理得 x₁+x₂ = -2/1 = -2。",
+    "operationSummary": "在 $x^{2}+2x-1=0$ 中提取 $a=1, b=2$，由韦达定理得 $x_{1}+x_{2} = -2/1 = -2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3439,7 +3439,7 @@
     "order": 39,
     "role": "primary",
     "subType": "SG_direct_sum_prod_a1",
-    "operationSummary": "第(1)问：在 x²-6x-15=0 中由韦达定理直接写出 x₁+x₂=6, x₁·x₂=-15。",
+    "operationSummary": "第(1)问：在 $x^{2}-6x-15=0$ 中由韦达定理直接写出 $x_{1}+x_{2}=6, x_{1}\\cdot x_{2}=-15$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3451,7 +3451,7 @@
     "order": 40,
     "role": "primary",
     "subType": "SG_linear_comb_eval",
-    "operationSummary": "由 x²-3x+1=0 得 x₁+x₂=3, x₁x₂=1，整体代入 x₁+x₂-x₁x₂ 算得 3-1=2。",
+    "operationSummary": "由 $x^{2}-3x+1=0$ 得 $x_{1}+x_{2}=3, x_{1}x_{2}=1$，整体代入 $x_{1}+x_{2}-x_{1}x_{2}$ 算得 $3-1=2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3463,7 +3463,7 @@
     "order": 41,
     "role": "primary",
     "subType": "SG_linear_comb_eval",
-    "operationSummary": "由 x²-2x-4=0 得 α+β=2, αβ=-4，整体代入 αβ+2(α+β)+1 算得 -4+2×2+1=1。",
+    "operationSummary": "由 $x^{2}-2x-4=0$ 得 α+β=2, αβ=$-4$，整体代入 αβ+2(α+β)+1 算得 $-4+2\\times 2+1=1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3475,7 +3475,7 @@
     "order": 42,
     "role": "primary",
     "subType": "SG_linear_comb_eval",
-    "operationSummary": "第(2)问：由 x²+x-6=0 得 x₁+x₂=-1, x₁x₂=-6，代入 x₁+x₂-2x₁x₂ 算得 -1-2×(-6)=11。",
+    "operationSummary": "第(2)问：由 $x^{2}+x-6=0$ 得 $x_{1}+x_{2}=-1, x_{1}x_{2}=-6$，代入 $x_{1}+x_{2}-2x_{1}x_{2}$ 算得 $-1-2\\times (-6)=11$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3487,7 +3487,7 @@
     "order": 43,
     "role": "primary",
     "subType": "SG_linear_comb_eval",
-    "operationSummary": "第(2)问：当 m=1 时由韦达定理得 x₁+x₂=m+4=5, x₁x₂=2m-1=1，代入 x₁+x₂+3x₁x₂ 算得 8。",
+    "operationSummary": "第(2)问：当 $m=1$ 时由韦达定理得 $x_{1}+x_{2}=m+4=5, x_{1}x_{2}=2m-1=1$，代入 $x_{1}+x_{2}+3x_{1}x_{2}$ 算得 8。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3499,7 +3499,7 @@
     "order": 44,
     "role": "primary",
     "subType": "SG_reciprocal_sum_eval",
-    "operationSummary": "由 x²-4x-1=0 得 a+b=4, ab=-1，将 1/a+1/b 通分为 (a+b)/(ab) 代入算得 -4。",
+    "operationSummary": "由 $x^{2}-4x-1=0$ 得 $a+b=4, ab=-1$，将 $1/a+1/b$ 通分为 $(a+b)/(ab)$ 代入算得 $-4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3511,7 +3511,7 @@
     "order": 45,
     "role": "primary",
     "subType": "SG_reciprocal_sum_eval",
-    "operationSummary": "由 x²-5x-6=0 得 a+b=5, ab=-6，通分 1/a+1/b=(a+b)/(ab) 代入算得 -5/6。",
+    "operationSummary": "由 $x^{2}-5x-6=0$ 得 $a+b=5, ab=-6$，通分 $1/a+1/b=(a+b)/(ab)$ 代入算得 $-5/6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3523,7 +3523,7 @@
     "order": 46,
     "role": "primary",
     "subType": "SG_reciprocal_sum_eval",
-    "operationSummary": "第(2)问：由 3x²-18x+15=0 得 x₁+x₂=6, x₁x₂=5，通分求得 1/x₁+1/x₂=(x₁+x₂)/(x₁x₂)=6/5。",
+    "operationSummary": "第(2)问：由 $3x^{2}-18x+15=0$ 得 $x_{1}+x_{2}=6, x_{1}x_{2}=5$，通分求得 $1/x_{1}+1/x_{2}=(x_{1}+x_{2})/(x_{1}x_{2})=6/5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3535,7 +3535,7 @@
     "order": 47,
     "role": "primary",
     "subType": "SG_reciprocal_sum_eval",
-    "operationSummary": "第(2)问：由 2x²-4x+1=0 得 x₁+x₂=2, x₁x₂=1/2，通分求得 1/x₁+1/x₂=(x₁+x₂)/(x₁x₂)=4。",
+    "operationSummary": "第(2)问：由 $2x^{2}-4x+1=0$ 得 $x_{1}+x_{2}=2, x_{1}x_{2}=1/2$，通分求得 $1/x_{1}+1/x_{2}=(x_{1}+x_{2})/(x_{1}x_{2})=4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3547,7 +3547,7 @@
     "order": 48,
     "role": "primary",
     "subType": "SG_product_expand_eval",
-    "operationSummary": "第(1)问：由 2x²-9x+3=0 得 x₁+x₂=9/2, x₁x₂=3/2，展开 (x₁+1)(x₂+1)=x₁x₂+(x₁+x₂)+1 代入算得 7。",
+    "operationSummary": "第(1)问：由 $2x^{2}-9x+3=0$ 得 $x_{1}+x_{2}=9/2, x_{1}x_{2}=3/2$，展开 $(x_{1}+1)(x_{2}+1)=x_{1}x_{2}+(x_{1}+x_{2})+1$ 代入算得 7。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3731,7 +3731,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P22_opposite_expr_solve",
-    "operationSummary": "由两代数式互为相反数列出 (2x²+3x-6) + (-2x²+2x+1) = 0，合并消去二次项得 5x - 5 = 0，解得 x = 1。",
+    "operationSummary": "由两代数式互为相反数列出 $(2x^{2}+3x-6) + (-2x^{2}+2x+1) = 0$，合并消去二次项得 $5x - 5 = 0$，解得 $x = 1$。",
     "status": "published"
   },
   {
@@ -3742,7 +3742,7 @@
     "order": 25,
     "role": "primary",
     "subType": "P22_opposite_expr_solve",
-    "operationSummary": "由两式互为相反数列出 (3m - 1) + (-2m + 3) = 0，移项合并解得 m = -2，再代入 m² - 2m + 1 算得 9。",
+    "operationSummary": "由两式互为相反数列出 $(3m - 1) + (-2m + 3) = 0$，移项合并解得 $m = -2$，再代入 $m^{2} - 2m + 1$ 算得 9。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3754,7 +3754,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P22_same_solution_param",
-    "operationSummary": "设被污染常数为 a，将已知解 x = 9 代入得 2×(9 - 3) - a = 9 + 1，移项解得 a = 2。",
+    "operationSummary": "设被污染常数为 a，将已知解 $x = 9$ 代入得 $2\\times (9 - 3) - a = 9 + 1$，移项解得 $a = 2$。",
     "status": "published"
   },
   {
@@ -3789,7 +3789,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P27_monomial_mul_monomial",
-    "operationSummary": "将系数 5 与 -2/5 相乘、同底数幂 x·x³ 与 y³·y² 指数相加，算得 -2x⁴y⁵。",
+    "operationSummary": "将系数 5 与 $-2/5$ 相乘、同底数幂 $x\\cdot x^{3}$ 与 $y^{3}\\cdot y^{2}$ 指数相加，算得 $-2x^{4}y^{5}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3801,7 +3801,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P27_monomial_mul_monomial",
-    "operationSummary": "同号单项式相乘得正，系数 1×3/2=3/2，同底数幂 a²·a=a³，算得 (3/2)a³。",
+    "operationSummary": "同号单项式相乘得正，系数 $1\\times 3/2=3/2$，同底数幂 $a^{2}\\cdot a=a^{3}$，算得 $(3/2)a^{3}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3813,7 +3813,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P27_monomial_mul_monomial",
-    "operationSummary": "三个单项式连乘：系数 2×(-1/4)×(-2)=1，同底数幂指数相加并保留单独字母 b，得 a²bc⁶。",
+    "operationSummary": "三个单项式连乘：系数 $2\\times (-1/4)\\times (-2)=1$，同底数幂指数相加并保留单独字母 b，得 $a^{2}bc^{6}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3825,7 +3825,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P27_monomial_mul_monomial",
-    "operationSummary": "逐项核对系数相乘与同底数幂指数相加规则，识别出 2x³·3x²=6x⁵ 计算正确。",
+    "operationSummary": "逐项核对系数相乘与同底数幂指数相加规则，识别出 $2x^{3}\\cdot 3x^{2}=6x^{5}$ 计算正确。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3837,7 +3837,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P27_power_then_monomial_mul",
-    "operationSummary": "先算奇次幂 (-a²)³=-a⁶，再与 (-2a²b²)·b 相乘，系数 (-2)×(-1)=2、指数相加得 2a⁸b³。",
+    "operationSummary": "先算奇次幂 $(-a^{2})^{3}=-a^{6}$，再与 $(-2a^{2}b^{2})\\cdot b$ 相乘，系数 $(-2)\\times (-1)=2$、指数相加得 $2a^{8}b^{3}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3849,7 +3849,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P27_power_then_monomial_mul",
-    "operationSummary": "先算积的乘方 (-6x)²=36x²，再与 (1/3)xy² 相乘得 12x³y²。",
+    "operationSummary": "先算积的乘方 $(-6x)^{2}=36x^{2}$，再与 $(1/3)xy^{2}$ 相乘得 $12x^{3}y^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3861,7 +3861,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P27_power_then_monomial_mul",
-    "operationSummary": "先算积的乘方与单项式乘法得 -8a⁶b³+12a⁶b³，合并同类项得 4a⁶b³。",
+    "operationSummary": "先算积的乘方与单项式乘法得 $-8a^{6}b^{3}+12a^{6}b^{3}$，合并同类项得 $4a^{6}b^{3}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3873,7 +3873,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P27_monomial_mul_find_param",
-    "operationSummary": "先算积的乘方与单项式乘法得 (1/2)x²ᵐ⁺³y²ⁿ⁺⁶，对比右边 (1/2)x⁷y⁸ 列 2m+3=7, 2n+6=8 解得 m=2, n=1。",
+    "operationSummary": "先算积的乘方与单项式乘法得 $(1/2)x^{2}$ᵐ⁺³$y^{2}$ⁿ⁺⁶，对比右边 $(1/2)x^{7}y^{8}$ 列 $2m+3=7, 2n+6=8$ 解得 $m=2, n=1$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3885,7 +3885,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P27_monomial_mul_overall_eval",
-    "operationSummary": "单项式相乘得 -6a²b⁶=-6(ab³)²，将 ab³=-3 整体代入算得 -6×(-3)²=-54。",
+    "operationSummary": "单项式相乘得 $-6a^{2}b^{6}=-6(ab^{3})^{2}$，将 $ab^{3}=-3$ 整体代入算得 $-6\\times (-3)^{2}=-54$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3897,7 +3897,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P27_monomial_mul_overall_eval",
-    "operationSummary": "单项式乘法化简为 (9/4)x⁷y⁵-4x³y³，利用 xy=0.4×(-2.5)=-1 逆用积的乘方代入求得 23/10。",
+    "operationSummary": "单项式乘法化简为 $(9/4)x^{7}y^{5}-4x^{3}y^{3}$，利用 $xy=0.4\\times (-2.5)=-1$ 逆用积的乘方代入求得 $23/10$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -3909,7 +3909,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P27_monomial_mul_polynomial",
-    "operationSummary": "用 -3x 乘遍括号内三项（注意负负得正），展开得 -6x³+15x²+3x。",
+    "operationSummary": "用 $-3x$ 乘遍括号内三项（注意负负得正），展开得 $-6x^{3}+15x^{2}+3x$。",
     "status": "published"
   },
   {
@@ -3920,7 +3920,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P27_monomial_mul_polynomial",
-    "operationSummary": "用 -4x² 分别乘括号内两项，算得 -2x³y-8x²y³。",
+    "operationSummary": "用 $-4x^{2}$ 分别乘括号内两项，算得 $-2x^{3}y-8x^{2}y^{3}$。",
     "status": "published"
   },
   {
@@ -3931,7 +3931,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P27_monomial_mul_polynomial",
-    "operationSummary": "按乘法分配律用 -3x 乘括号内末项 -1，补全展开式末项 (-3x)×(-1)=3x。",
+    "operationSummary": "按乘法分配律用 $-3x$ 乘括号内末项 $-1$，补全展开式末项 $(-3x)\\times (-1)=3x$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3955,7 +3955,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P27_monomial_mul_polynomial",
-    "operationSummary": "先将单项式 (1/3)x 与 9xy 相乘得 3x²y，再乘遍三项式得 4x⁴y-6x³y²+3x²y³。",
+    "operationSummary": "先将单项式 $(1/3)x$ 与 9xy 相乘得 $3x^{2}y$，再乘遍三项式得 $4x^{4}y-6x^{3}y^{2}+3x^{2}y^{3}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3967,7 +3967,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P27_monomial_poly_simplify",
-    "operationSummary": "先用分配律展开 2m(m+3)=2m²+6m，再与 -6m 合并同类项得 2m²。",
+    "operationSummary": "先用分配律展开 $2m(m+3)=2m^{2}+6m$，再与 $-6m$ 合并同类项得 $2m^{2}$。",
     "status": "published"
   },
   {
@@ -3978,7 +3978,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P27_monomial_poly_simplify",
-    "operationSummary": "展开得 3a³+3a²b-6a³b+5a²+6a³b-3a²b，合并消去含 b 项得 3a³+5a²，判定只与 a 有关。",
+    "operationSummary": "展开得 $3a^{3}+3a^{2}b-6a^{3}b+5a^{2}+6a^{3}b-3a^{2}b$，合并消去含 b 项得 $3a^{3}+5a^{2}$，判定只与 a 有关。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -3991,7 +3991,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P27_monomial_poly_simplify",
-    "operationSummary": "第(1)问：先算积的乘方 (2x)²=4x²，再乘遍三项式得 8x⁴-(5/2)x³-(9/4)x²。",
+    "operationSummary": "第(1)问：先算积的乘方 $(2x)^{2}=4x^{2}$，再乘遍三项式得 $8x^{4}-(5/2)x^{3}-(9/4)x^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -4004,7 +4004,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P27_monomial_poly_simplify",
-    "operationSummary": "第(2)问：分别按单项式乘多项式展开得 2a³b+3a³b-3a，合并同类项得 5a³b-3a。",
+    "operationSummary": "第(2)问：分别按单项式乘多项式展开得 $2a^{3}b+3a^{3}b-3a$，合并同类项得 $5a^{3}b-3a$。",
     "status": "published"
   },
   {
@@ -4016,7 +4016,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P27_monomial_poly_simplify",
-    "operationSummary": "第(3)问：先算积的乘方 (-2ab²)²=4a²b⁴，再乘遍三项式得 12a⁴b⁵-8a³b⁵-16a²b⁵。",
+    "operationSummary": "第(3)问：先算积的乘方 $(-2ab^{2})^{2}=4a^{2}b^{4}$，再乘遍三项式得 $12a^{4}b^{5}-8a^{3}b^{5}-16a^{2}b^{5}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -4029,7 +4029,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P27_monomial_poly_simplify",
-    "operationSummary": "第(4)问：分别展开两项单项式乘多项式并去括号变号，合并同类项得 a³b²+a²b³。",
+    "operationSummary": "第(4)问：分别展开两项单项式乘多项式并去括号变号，合并同类项得 $a^{3}b^{2}+a^{2}b^{3}$。",
     "status": "published"
   },
   {
@@ -4040,7 +4040,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P27_polynomial_mul_polynomial",
-    "operationSummary": "按多项式乘多项式法则展开 (x+2y)(-2x+3y)=-2x²+3xy-4xy+6y²，合并同类项得 -2x²-xy+6y²。",
+    "operationSummary": "按多项式乘多项式法则展开 $(x+2y)(-2x+3y)=-2x^{2}+3xy-4xy+6y^{2}$，合并同类项得 $-2x^{2}-xy+6y^{2}$。",
     "status": "published"
   },
   {
@@ -4051,7 +4051,7 @@
     "order": 26,
     "role": "primary",
     "subType": "P27_polynomial_mul_polynomial",
-    "operationSummary": "逐项展开合并四个选项，由 (2x-y)(x-2y)=2x²-4xy-xy+2y²=2x²-5xy+2y² 选出正确因式。",
+    "operationSummary": "逐项展开合并四个选项，由 $(2x-y)(x-2y)=2x^{2}-4xy-xy+2y^{2}=2x^{2}-5xy+2y^{2}$ 选出正确因式。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -4063,7 +4063,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P27_polynomial_mul_polynomial",
-    "operationSummary": "逐项核对多项式乘多项式展开合并结果，识别出 (2x-1)(x-2)=2x²-5x+2 正确。",
+    "operationSummary": "逐项核对多项式乘多项式展开合并结果，识别出 $(2x-1)(x-2)=2x^{2}-5x+2$ 正确。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -4075,7 +4075,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P27_polynomial_mul_polynomial",
-    "operationSummary": "分别展开 (a+3b)(a-b)=a²+2ab-3b² 与 -b(2a-b)=-2ab+b²，合并同类项消去 2ab 得 a²-2b²。",
+    "operationSummary": "分别展开 $(a+3b)(a-b)=a^{2}+2ab-3b^{2}$ 与 $-b(2a-b)=-2ab+b^{2}$，合并同类项消去 2ab 得 $a^{2}-2b^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -4088,7 +4088,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P27_polynomial_mul_polynomial",
-    "operationSummary": "第(1)问：展开 x(x²+x-1)-(2x²-1)(x-4)=x³+x²-x-(2x³-8x²-x+4)，去括号合并得 -x³+9x²-4。",
+    "operationSummary": "第(1)问：展开 $x(x^{2}+x-1)-(2x^{2}-1)(x-4)=x^{3}+x^{2}-x-(2x^{3}-8x^{2}-x+4)$，去括号合并得 $-x^{3}+9x^{2}-4$。",
     "status": "published"
   },
   {
@@ -4100,7 +4100,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P27_polynomial_mul_polynomial",
-    "operationSummary": "第(2)问：将二项式与三项式逐项相乘展开，中间四项同类项正负抵消，合并得 125x³-(1/8)y³。",
+    "operationSummary": "第(2)问：将二项式与三项式逐项相乘展开，中间四项同类项正负抵消，合并得 $125x^{3}-(1/8)y^{3}$。",
     "status": "published"
   },
   {
@@ -4147,7 +4147,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P29_linear_eq_find_param",
-    "operationSummary": "由 3mx²ⁿ⁺¹-3=0 是关于 x 的一元一次方程，列一次项系数 3m≠0（m≠0）且指数 2n+1=1（n=0）。",
+    "operationSummary": "由 $3mx^{2}$ⁿ⁺¹$-3=0$ 是关于 x 的一元一次方程，列一次项系数 $3m\\neq 0$（$m\\neq 0$）且指数 $2n+1=1$（$n=0$）。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4159,7 +4159,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P29_linear_eq_find_param",
-    "operationSummary": "由一元一次方程定义列指数 |m|=1 且系数 m+1≠0，解得 m=1，代入算得 m-1=0。",
+    "operationSummary": "由一元一次方程定义列指数 $|m|=1$ 且系数 $m+1\\neq 0$，解得 $m=1$，代入算得 $m-1=0$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4183,7 +4183,7 @@
     "order": 25,
     "role": "primary",
     "subType": "P29_linear_eq_find_param",
-    "operationSummary": "先合并同类项化为 (a²-4)x²+(2-a)x-3=0，令二次项系数 a²-4=0 且一次项系数 2-a≠0，解得 a=-2。",
+    "operationSummary": "先合并同类项化为 $(a^{2}-4)x^{2}+(2-a)x-3=0$，令二次项系数 $a^{2}-4=0$ 且一次项系数 $2-a\\neq 0$，解得 $a=-2$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4424,7 +4424,7 @@
     "order": 40,
     "role": "primary",
     "subType": "P29_equality_property_check",
-    "operationSummary": "逐项检验等式变形：指出 a²=2a 中 a 可能为 0 不能直接同除以 a（而 a²+1≥1≠0 可同除），选出错误的 B。",
+    "operationSummary": "逐项检验等式变形：指出 $a^{2}=2a$ 中 a 可能为 0 不能直接同除以 a（而 $a^{2}+1\\ge 1\\neq 0$ 可同除），选出错误的 B。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -4712,7 +4712,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P30_same_base_mul_basic",
-    "operationSummary": "逐项核对同底数幂乘法（底数不变指数相加），选出结果为 2³ᵃ 的算式。",
+    "operationSummary": "逐项核对同底数幂乘法（底数不变指数相加），选出结果为 $2^{3}$ᵃ 的算式。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4724,7 +4724,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P30_same_base_mul_basic",
-    "operationSummary": "将 2⁴+2⁴=2×2⁴=2⁵ 与 3⁵+3⁵+3⁵=3×3⁵=3⁶ 化为同底数幂得 a=5, b=6，算得 a+b=11。",
+    "operationSummary": "将 $2^{4}+2^{4}=2\\times 2^{4}=2^{5}$ 与 $3^{5}+3^{5}+3^{5}=3\\times 3^{5}=3^{6}$ 化为同底数幂得 $a=5, b=6$，算得 $a+b=11$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4736,7 +4736,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P30_same_base_mul_param",
-    "operationSummary": "由同底数幂乘法得 a³ⁿ⁺¹=a⁷，对比指数 3n+1=7 解得 n=2。",
+    "operationSummary": "由同底数幂乘法得 $a^{3}$ⁿ⁺¹=$a^{7}$，对比指数 $3n+1=7$ 解得 $n=2$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4748,7 +4748,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P30_same_base_mul_param",
-    "operationSummary": "将 16 化为 2⁴，由 2ˣ·2ˣ·2⁴=2²ˣ⁺⁴=2¹² 列 2x+4=12 解得 x=4。",
+    "operationSummary": "将 16 化为 $2^{4}$，由 2ˣ·2ˣ·$2^{4}=2^{2}$ˣ⁺⁴=$2^{12}$ 列 $2x+4=12$ 解得 $x=4$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4760,7 +4760,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P30_same_base_mul_param",
-    "operationSummary": "将 625 化为 5⁴，由 5³ᵐ⁺¹=5⁴ 解得 m=1，再算 (-1)²⁰²³=-1。",
+    "operationSummary": "将 625 化为 $5^{4}$，由 $5^{3}$ᵐ⁺¹=$5^{4}$ 解得 $m=1$，再算 $(-1)^{2023}=-1$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4772,7 +4772,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P30_same_base_mul_param",
-    "operationSummary": "将 100 化为 10²，由 10ᵃ⁺²ᵇ=10² 得 a+2b=2，整体代入得 a+2b+3=5。",
+    "operationSummary": "将 100 化为 $10^{2}$，由 10ᵃ⁺²ᵇ=$10^{2}$ 得 $a+2b=2$，整体代入得 $a+2b+3=5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -4784,7 +4784,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P30_same_base_mul_param",
-    "operationSummary": "将 243 化为 3⁵ 得 x+3=5 即 x=2，代入算得 3²/8=9/8。",
+    "operationSummary": "将 243 化为 $3^{5}$ 得 $x+3=5$ 即 $x=2$，代入算得 $3^{2}/8=9/8$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -4796,7 +4796,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P30_sign_unify_same_base",
-    "operationSummary": "由偶次幂 (-3)²ⁿ=3²ⁿ、奇次幂 (-3)²ⁿ⁺¹=-3²ⁿ⁺¹ 统一底数，合并得 -3²ⁿ⁺¹+3²ⁿ⁺¹=0。",
+    "operationSummary": "由偶次幂 $(-3)^{2}$ⁿ=$3^{2}$ⁿ、奇次幂 $(-3)^{2}$ⁿ⁺¹=$-3^{2}$ⁿ⁺¹ 统一底数，合并得 $-3^{2}$ⁿ⁺¹+$3^{2}$ⁿ⁺¹=0。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4808,7 +4808,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P30_reverse_power_eval",
-    "operationSummary": "逆用同底数幂乘法 5ᵐ⁺ⁿ⁺³=5ᵐ·5ⁿ·5³，代入 5ᵐ=x, 5ⁿ=y 得 125xy。",
+    "operationSummary": "逆用同底数幂乘法 5ᵐ⁺ⁿ⁺³=5ᵐ·5ⁿ·$5^{3}$，代入 5ᵐ=x, 5ⁿ=y 得 125xy。",
     "status": "published"
   },
   {
@@ -4819,7 +4819,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P30_reverse_power_eval",
-    "operationSummary": "由 2ᵃ·2ᶜ=8×6=48=2×24=2¹·2ᵇ 得 2ᵃ⁺ᶜ=2ᵇ⁺¹，推出 a+c=b+1。",
+    "operationSummary": "由 2ᵃ·2ᶜ=$8\\times 6=48=2\\times 24=2^{1}\\cdot 2$ᵇ 得 2ᵃ⁺ᶜ=2ᵇ⁺¹，推出 $a+c=b+1$。",
     "status": "published"
   },
   {
@@ -4831,7 +4831,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P30_sign_unify_same_base",
-    "operationSummary": "第(1)问：将 (b+a) 视为 (a+b)，由同底数幂乘法得 (a+b)⁵。",
+    "operationSummary": "第(1)问：将 $(b+a)$ 视为 $(a+b)$，由同底数幂乘法得 $(a+b)^{5}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4844,7 +4844,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P30_sign_unify_same_base",
-    "operationSummary": "第(2)问：利用偶次幂 (a-b)²=(b-a)² 统一底数，算得 (b-a)⁵。",
+    "operationSummary": "第(2)问：利用偶次幂 $(a-b)^{2}=(b-a)^{2}$ 统一底数，算得 $(b-a)^{5}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4857,7 +4857,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P30_sign_unify_same_base",
-    "operationSummary": "第(3)问：先定 (-t)²=t²，再算 -t·t²-t³=-t³-t³=-2t³。",
+    "operationSummary": "第(3)问：先定 $(-t)^{2}=t^{2}$，再算 $-t\\cdot t^{2}-t^{3}=-t^{3}-t^{3}=-2t^{3}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4870,7 +4870,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P30_sign_unify_same_base",
-    "operationSummary": "第(4)问：定偶次幂 (-a)²=a²，分别按同底数幂乘法得 aᵐ⁺³+aᵐ⁺³=2aᵐ⁺³。",
+    "operationSummary": "第(4)问：定偶次幂 $(-a)^{2}=a^{2}$，分别按同底数幂乘法得 aᵐ⁺³+aᵐ⁺³=2aᵐ⁺³。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4882,7 +4882,7 @@
     "order": 26,
     "role": "primary",
     "subType": "P30_power_and_product_power",
-    "operationSummary": "先合并括号内同类项得 (3a²)³，再用积的乘方与幂的乘方算得 27a⁶。",
+    "operationSummary": "先合并括号内同类项得 $(3a^{2})^{3}$，再用积的乘方与幂的乘方算得 $27a^{6}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4894,7 +4894,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P30_power_and_product_power",
-    "operationSummary": "逐项运用积的乘方与幂的乘方法则计算，选出结果为 9a⁶ 的算式。",
+    "operationSummary": "逐项运用积的乘方与幂的乘方法则计算，选出结果为 $9a^{6}$ 的算式。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4918,7 +4918,7 @@
     "order": 29,
     "role": "primary",
     "subType": "P30_sign_unify_same_base",
-    "operationSummary": "先算 (-x)²=x²、(-x)³=-x³，再与 (-x²) 相乘定号为正、指数相加得 x⁷。",
+    "operationSummary": "先算 $(-x)^{2}=x^{2}$、$(-x)^{3}=-x^{3}$，再与 $(-x^{2})$ 相乘定号为正、指数相加得 $x^{7}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4930,7 +4930,7 @@
     "order": 30,
     "role": "primary",
     "subType": "P30_power_param_solve",
-    "operationSummary": "由 (a²)³=a⁶ 与 aᵐ·a=aᵐ⁺¹ 相等，列 m+1=6 解得 m=5。",
+    "operationSummary": "由 $(a^{2})^{3}=a^{6}$ 与 aᵐ·$a=a$ᵐ⁺¹ 相等，列 $m+1=6$ 解得 $m=5$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4942,7 +4942,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P30_G1_化同底数幂整体代入求值",
-    "operationSummary": "将 8ᵐ·4ⁿ 化为同底数幂 (2³)ᵐ·(2²)ⁿ=2³ᵐ⁺²ⁿ，代入 3m+2n=5 得 2⁵=32。",
+    "operationSummary": "将 8ᵐ·4ⁿ 化为同底数幂 $(2^{3})$ᵐ·$(2^{2})$ⁿ=$2^{3}$ᵐ⁺²ⁿ，代入 $3m+2n=5$ 得 $2^{5}=32$。",
     "status": "published"
   },
   {
@@ -4953,7 +4953,7 @@
     "order": 31,
     "role": "primary",
     "subType": "P30_power_param_solve",
-    "operationSummary": "由 (2³)ᵃ=2³ᵃ=2ᵃ⁺⁴ 列 3a=a+4 解得 a=2，再算 (2-3)²⁰²⁵=-1。",
+    "operationSummary": "由 $(2^{3})$ᵃ=$2^{3}$ᵃ=2ᵃ⁺⁴ 列 $3a=a+4$ 解得 $a=2$，再算 $(2-3)^{2025}=-1$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -4966,7 +4966,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P30_G2_化同底数幂对比指数解方程",
-    "operationSummary": "第(1)问：将 4ʸ 化为 2²ʸ，由 2ˣ⁺²ʸ=2⁸ 直接得出 x+2y=8。",
+    "operationSummary": "第(1)问：将 4ʸ 化为 $2^{2}$ʸ，由 2ˣ⁺²ʸ=$2^{8}$ 直接得出 $x+2y=8$。",
     "status": "published"
   },
   {
@@ -4978,7 +4978,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P30_G1_化同底数幂整体代入求值",
-    "operationSummary": "第(2)问：将 4ˣ·32ʸ 化为 2²ˣ⁺⁵ʸ，代入 2x+5y=3 算得 2³=8。",
+    "operationSummary": "第(2)问：将 4ˣ·32ʸ 化为 $2^{2}$ˣ⁺⁵ʸ，代入 $2x+5y=3$ 算得 $2^{3}=8$。",
     "status": "published"
   },
   {
@@ -4990,7 +4990,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P30_unify_base_eval",
-    "operationSummary": "第(3)问：由 2ᵃ=16=2⁴ 得 a=4，再由 4ᵇ=16=4² 得 b=2，算得 a+2b=8。",
+    "operationSummary": "第(3)问：由 2ᵃ=$16=2^{4}$ 得 $a=4$，再由 4ᵇ=$16=4^{2}$ 得 $b=2$，算得 $a+2b=8$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5003,7 +5003,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P30_power_mixed_simplify",
-    "operationSummary": "第(1)问：分别算得 x⁶+x⁶-2x⁶，合并同类项得 0。",
+    "operationSummary": "第(1)问：分别算得 $x^{6}+x^{6}-2x^{6}$，合并同类项得 0。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5016,7 +5016,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P30_power_mixed_simplify",
-    "operationSummary": "第(2)问：分别算得 x¹²-3(x⁶)²=x¹²-3x¹²=-2x¹²。",
+    "operationSummary": "第(2)问：分别算得 $x^{12}-3(x^{6})^{2}=x^{12}-3x^{12}=-2x^{12}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5029,7 +5029,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P30_power_mixed_simplify",
-    "operationSummary": "第(3)问：算积的乘方与幂的乘方得 4a²ⁿb⁶ⁿ+a²ⁿb⁶ⁿ=5a²ⁿb⁶ⁿ。",
+    "operationSummary": "第(3)问：算积的乘方与幂的乘方得 $4a^{2}$ⁿ$b^{6}$ⁿ+$a^{2}$ⁿ$b^{6}$ⁿ=$5a^{2}$ⁿ$b^{6}$ⁿ。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5042,7 +5042,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P30_power_mixed_simplify",
-    "operationSummary": "第(4)问：逐项定号算乘方得 9x⁶-(-x⁶)+4x²-(-x³)=10x⁶+x³+4x²。",
+    "operationSummary": "第(4)问：逐项定号算乘方得 $9x^{6}-(-x^{6})+4x^{2}-(-x^{3})=10x^{6}+x^{3}+4x^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5055,7 +5055,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P30_G2_化同底数幂对比指数解方程",
-    "operationSummary": "第(1)问：将 27ˣ 化为 (3³)ˣ=3³ˣ=3⁹，解得 x=3。",
+    "operationSummary": "第(1)问：将 27ˣ 化为 $(3^{3})$ˣ=$3^{3}$ˣ=$3^{9}$，解得 $x=3$。",
     "status": "published"
   },
   {
@@ -5067,7 +5067,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P30_G2_化同底数幂对比指数解方程",
-    "operationSummary": "第(2)问：将 2×8ˣ×16ˣ 化为 2¹⁺³ˣ⁺⁴ˣ=2²²，解得 x=3。",
+    "operationSummary": "第(2)问：将 $2\\times 8$ˣ×16ˣ 化为 2¹⁺³ˣ⁺⁴ˣ=$2^{22}$，解得 $x=3$。",
     "status": "published"
   },
   {
@@ -5079,7 +5079,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P30_power_mixed_simplify",
-    "operationSummary": "第(1)问：先算 (-2a²)³=-8a⁶ 与 3a³·a³=3a⁶，合并同类项得 -5a⁶。",
+    "operationSummary": "第(1)问：先算 $(-2a^{2})^{3}=-8a^{6}$ 与 $3a^{3}\\cdot a^{3}=3a^{6}$，合并同类项得 $-5a^{6}$。",
     "status": "published"
   },
   {
@@ -5091,7 +5091,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P30_reverse_power_eval",
-    "operationSummary": "第(2)问：逆用幂的法则将 a²ᵐ⁺ⁿ 拆为 (aᵐ)²·aⁿ，代入 2²×3 算得 12。",
+    "operationSummary": "第(2)问：逆用幂的法则将 $a^{2}$ᵐ⁺ⁿ 拆为 (aᵐ)²·aⁿ，代入 $2^{2}\\times 3$ 算得 12。",
     "status": "published"
   },
   {
@@ -5102,7 +5102,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "区分 -1⁶=-(1⁶)，先算 1⁶=1 再取相反数得 -1。",
+    "operationSummary": "区分 $-1^{6}=-(1^{6})$，先算 $1^{6}=1$ 再取相反数得 $-1$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5114,7 +5114,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P32_power_basic",
-    "operationSummary": "分别计算 (3+3+3)²=9²=81 与 3×3×3=27，得出 81 是 27 的 3 倍。",
+    "operationSummary": "分别计算 $(3+3+3)^{2}=9^{2}=81$ 与 $3\\times 3\\times 3=27$，得出 81 是 27 的 3 倍。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5138,7 +5138,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P32_power_basic",
-    "operationSummary": "按乘方定义辨识 (k³)⁴ 表示 4 个 k³ 相乘。",
+    "operationSummary": "按乘方定义辨识 $(k^{3})^{4}$ 表示 4 个 $k^{3}$ 相乘。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5162,7 +5162,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "先化简内层 -(-2)=2，再算 2²=4，最后添外层负号得 -4。",
+    "operationSummary": "先化简内层 $-(-2)=2$，再算 $2^{2}=4$，最后添外层负号得 $-4$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5175,7 +5175,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P32_power_basic",
-    "operationSummary": "第(1)问：识别 4⁴ 的底数是 4、指数是 4。",
+    "operationSummary": "第(1)问：识别 $4^{4}$ 的底数是 4、指数是 4。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5188,7 +5188,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_power_basic",
-    "operationSummary": "第(2)问：识别 (-3/4)³ 的底数是 -3/4、指数是 3。",
+    "operationSummary": "第(2)问：识别 $(-3/4)^{3}$ 的底数是 $-3/4$、指数是 3。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5201,7 +5201,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(3)问：区分 -6² 不带括号，底数是 6、指数是 2。",
+    "operationSummary": "第(3)问：区分 $-6^{2}$ 不带括号，底数是 6、指数是 2。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5214,7 +5214,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(1)问：(-5)³=-125（负数的奇次幂为负）。",
+    "operationSummary": "第(1)问：$(-5)^{3}=-125$（负数的奇次幂为负）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5227,7 +5227,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(2)问：-5³=-(5³)=-125。",
+    "operationSummary": "第(2)问：$-5^{3}=-(5^{3})=-125$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5240,7 +5240,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(3)问：(-3/4)²=9/16（负数的偶次幂为正）。",
+    "operationSummary": "第(3)问：$(-3/4)^{2}=9/16$（负数的偶次幂为正）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5253,7 +5253,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(4)问：-3²/4=-9/4（仅分子 3 平方）。",
+    "operationSummary": "第(4)问：$-3^{2}/4=-9/4$（仅分子 3 平方）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5266,7 +5266,7 @@
     "partOrder": 5,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(5)问：-1.5²=-(1.5²)=-2.25。",
+    "operationSummary": "第(5)问：$-1.5^{2}=-(1.5^{2})=-2.25$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5279,7 +5279,7 @@
     "partOrder": 6,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(6)问：-(-1/2)⁵=-(-1/32)=1/32。",
+    "operationSummary": "第(6)问：$-(-1/2)^{5}=-(-1/32)=1/32$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5292,7 +5292,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(1)问：(-3/2)²=9/4。",
+    "operationSummary": "第(1)问：$(-3/2)^{2}=9/4$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5305,7 +5305,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(2)问：-(-3/2)³=-(-27/8)=27/8。",
+    "operationSummary": "第(2)问：$-(-3/2)^{3}=-(-27/8)=27/8$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5318,7 +5318,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(3)问：先将带分数化为假分数 (-3/2)³=-27/8。",
+    "operationSummary": "第(3)问：先将带分数化为假分数 $(-3/2)^{3}=-27/8$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5331,7 +5331,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(4)问：-1.5⁴=-(3/2)⁴=-81/16。",
+    "operationSummary": "第(4)问：$-1.5^{4}=-(3/2)^{4}=-81/16$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5344,7 +5344,7 @@
     "partOrder": 5,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(5)问：-3³/2=-27/2。",
+    "operationSummary": "第(5)问：$-3^{3}/2=-27/2$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5357,7 +5357,7 @@
     "partOrder": 6,
     "role": "primary",
     "subType": "P32_power_sign_distinguish",
-    "operationSummary": "第(6)问：(-0.25)⁴=(-1/4)⁴=1/256。",
+    "operationSummary": "第(6)问：$(-0.25)^{4}=(-1/4)^{4}=1/256$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -5414,7 +5414,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "先算乘方得 -9×(1/9)-(-8)÷(1/4)，再算乘除得 -1+32=31。",
+    "operationSummary": "先算乘方得 $-9\\times (1/9)-(-8)\\div (1/4)$，再算乘除得 $-1+32=31$。",
     "status": "published"
   },
   {
@@ -5426,7 +5426,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(1)问：先算 -1⁵=-1, (-2)²=4 及括号内分数，再算乘除加减得 -11/6。",
+    "operationSummary": "第(1)问：先算 $-1^{5}=-1, (-2)^{2}=4$ 及括号内分数，再算乘除加减得 $-11/6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5439,7 +5439,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(2)问：先算 -2²=-4 与 |5-8|=3，再从左到右算 24÷(-3)×(1/3)=-8/3，合并得 -11/3。",
+    "operationSummary": "第(2)问：先算 $-2^{2}=-4$ 与 $|5-8|=3$，再从左到右算 $24\\div (-3)\\times (1/3)=-8/3$，合并得 $-11/3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5452,7 +5452,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(3)问：先算 (-4)²=16 与中括号 2-16=-14，再算 -4-(-14)=10。",
+    "operationSummary": "第(3)问：先算 $(-4)^{2}=16$ 与中括号 $2-16=-14$，再算 $-4-(-14)=10$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5569,7 +5569,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(4)问：先算 -1²⁰²⁰=-1 及括号内乘方，再算乘除加减得 -2。",
+    "operationSummary": "第(4)问：先算 $-1^{2020}=-1$ 及括号内乘方，再算乘除加减得 $-2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5634,7 +5634,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(1)问：先算 (-2)²=4 与 (-3)³=-27，再算乘除 12+(-3)=9。",
+    "operationSummary": "第(1)问：先算 $(-2)^{2}=4$ 与 $(-3)^{3}=-27$，再算乘除 $12+(-3)=9$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5647,7 +5647,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(2)问：先算 -6²=-36、(-3/2)²=9/4 与 -1/3²=-1/9，再算乘除加减得 -108。",
+    "operationSummary": "第(2)问：先算 $-6^{2}=-36$、$(-3/2)^{2}=9/4$ 与 $-1/3^{2}=-1/9$，再算乘除加减得 $-108$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5699,7 +5699,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(2)问：先去小括号算中括号内得 5/8，再算 (3/4)÷(5/8)=6/5。",
+    "operationSummary": "第(2)问：先去小括号算中括号内得 $5/8$，再算 $(3/4)\\div (5/8)=6/5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5725,7 +5725,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(2)问：先算 -2²=-4 及中括号内 12+6=18，再算 -4+18÷(-3)=-10。",
+    "operationSummary": "第(2)问：先算 $-2^{2}=-4$ 及中括号内 $12+6=18$，再算 $-4+18\\div (-3)=-10$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5751,7 +5751,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(2)问：先算 (-1)¹⁰⁰=1、(-2)⁴=16、|-4|=4，再算 5+4=9。",
+    "operationSummary": "第(2)问：先算 $(-1)^{100}=1$、$(-2)^{4}=16$、$|-4|=4$，再算 $5+4=9$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5763,7 +5763,7 @@
     "order": 54,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "先算 -2⁴=-16 与 |-5|=5，再算 -16×3+(-3)-5=-56。",
+    "operationSummary": "先算 $-2^{4}=-16$ 与 $|-5|=5$，再算 $-16\\times 3+(-3)-5=-56$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5775,7 +5775,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "先算 -1²⁰²⁵=-1、(-3)²=9、|-1|=1，再从左到右算 (3/2)÷9×(-4)=-2/3，抵消 -1 与 +1 得 -2/3。",
+    "operationSummary": "先算 $-1^{2025}=-1$、$(-3)^{2}=9$、$|-1|=1$，再从左到右算 $(3/2)\\div 9\\times (-4)=-2/3$，抵消 $-1$ 与 +1 得 $-2/3$。",
     "status": "published"
   },
   {
@@ -5800,7 +5800,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(2)问：先算 -1²=-1 与 (-2)²=4，用分配律展开后合并得 3/2。",
+    "operationSummary": "第(2)问：先算 $-1^{2}=-1$ 与 $(-2)^{2}=4$，用分配律展开后合并得 $3/2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5812,7 +5812,7 @@
     "order": 57,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "先算 3²=9 与 (-2)³=-8，再算 9+3+(-1)=11。",
+    "operationSummary": "先算 $3^{2}=9$ 与 $(-2)^{3}=-8$，再算 $9+3+(-1)=11$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5851,7 +5851,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(3)问：先算 -1²=-1、|-5/4|=5/4、(-1/2)²=1/4，抵消 -1+1 后算 -(5/4)×4=-5。",
+    "operationSummary": "第(3)问：先算 $-1^{2}=-1$、$|-5/4|=5/4$、$(-1/2)^{2}=1/4$，抵消 $-1+1$ 后算 $-(5/4)\\times 4=-5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5864,7 +5864,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P32_mixed_order_calc",
-    "operationSummary": "第(1)问：先算乘法 (-7/8)×15×(-8/7)=15，再算 -3+5-7+15=10。",
+    "operationSummary": "第(1)问：先算乘法 $(-7/8)\\times 15\\times (-8/7)=15$，再算 $-3+5-7+15=10$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5912,7 +5912,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P54_abs_meaning",
-    "operationSummary": "由到原点距离等于 2 得 ±2，结合负有理数条件定解为 -2。",
+    "operationSummary": "由到原点距离等于 2 得 $\\pm 2$，结合负有理数条件定解为 $-2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -5924,7 +5924,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P54_abs_meaning",
-    "operationSummary": "先化简 |-(+5)|=5，再由 |m|=5 写出正负两个解 m=±5。",
+    "operationSummary": "先化简 $|-(+5)|=5$，再由 $|m|=5$ 写出正负两个解 $m=\\pm 5$。",
     "status": "published"
   },
   {
@@ -5935,7 +5935,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P54_abs_meaning",
-    "operationSummary": "依据绝对值非负性 |m|≥0 辨析关于有理数 m 绝对值的结论。",
+    "operationSummary": "依据绝对值非负性 $|m|\\ge 0$ 辨析关于有理数 m 绝对值的结论。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -6006,7 +6006,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P54_abs_meaning",
-    "operationSummary": "由到原点距离为 5 得 a=±5，故其相反数也为 ±5。",
+    "operationSummary": "由到原点距离为 5 得 $a=\\pm 5$，故其相反数也为 $\\pm 5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -6029,7 +6029,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P55_abs_property",
-    "operationSummary": "依据 |a|=a (a≥0)，判定绝对值等于它本身的数是正数和 0（非负数）。",
+    "operationSummary": "依据 $|a|=a (a\\ge 0)$，判定绝对值等于它本身的数是正数和 0（非负数）。",
     "status": "published"
   },
   {
@@ -6040,7 +6040,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P55_abs_property",
-    "operationSummary": "依据 |a|=-a (a≤0)，写出 0 或任意负数（如 -1）。",
+    "operationSummary": "依据 $|a|=-a (a\\le 0)$，写出 0 或任意负数（如 $-1$）。",
     "status": "published"
   },
   {
@@ -6073,7 +6073,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P56_abs_nonnegative",
-    "operationSummary": "利用 |x-2|≥0 且 |-2|=2，得出 |x-2|+2≥2，最小值为 2。",
+    "operationSummary": "利用 $|x-2|\\ge 0$ 且 $|-2|=2$，得出 $|x-2|+2\\ge 2$，最小值为 2。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7321,7 +7321,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P42_corresponding_angle",
-    "operationSummary": "先由三角形内角和算出第三个内角，再根据全等三角形对应边所对的角相等直接确定 ∠α 的度数。",
+    "operationSummary": "先由三角形内角和算出第三个内角，再根据全等三角形对应边所对的角相等直接确定 $\\angle$α 的度数。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7333,7 +7333,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P42_corresponding_side_diff",
-    "operationSummary": "由 △ABC≌△DEC 得 DC=AC=3、CE=BC，结合 B,C,D 共线算得 CE=BC=BD-DC=10-3=7。",
+    "operationSummary": "由 $\\triangle ABC\\cong \\triangle DEC$ 得 $DC=AC=3$、$CE=BC$，结合 B,C,D 共线算得 $CE=BC=BD-DC=10-3=7$。",
     "status": "published"
   },
   {
@@ -7344,7 +7344,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P42_corresponding_match_check",
-    "operationSummary": "按 △ABC≌△CDA 顶点顺序核对对应边相等、对应角相等及内错角导平行，甄别唯一错误结论。",
+    "operationSummary": "按 $\\triangle ABC\\cong \\triangle CDA$ 顶点顺序核对对应边相等、对应角相等及内错角导平行，甄别唯一错误结论。",
     "status": "published"
   },
   {
@@ -7366,7 +7366,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P42_corresponding_angle_sum",
-    "operationSummary": "由 △ABC≌△DEF 得 ∠D=∠A=60°、∠C=∠F=50°，再用内角和 180° 算出 ∠B=70°。",
+    "operationSummary": "由 $\\triangle ABC\\cong \\triangle DEF$ 得 $\\angle D=\\angle A=60^\\circ$、$\\angle C=\\angle F=50^\\circ$，再用内角和 $180^\\circ$ 算出 $\\angle B=70^\\circ$。",
     "status": "published"
   },
   {
@@ -7377,7 +7377,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P42_corresponding_angle_sum",
-    "operationSummary": "由 △ADC≌△AEB 得 ∠B=∠C=20°，在 △AEB 中由内角和算出 ∠AEB=180°-40°-20°=120°。",
+    "operationSummary": "由 $\\triangle ADC\\cong \\triangle AEB$ 得 $\\angle B=\\angle C=20^\\circ$，在 $\\triangle AEB$ 中由内角和算出 $\\angle AEB=180^\\circ-40^\\circ-20^\\circ=120^\\circ$。",
     "status": "published"
   },
   {
@@ -7388,7 +7388,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P42_corresponding_angle_collinear",
-    "operationSummary": "由 △ABD≌△EBC 得 ∠ABD=∠EBC 且 A,B,C 共线，故均为 90°，再由 ∠D=∠C=20° 得 ∠A=70°。",
+    "operationSummary": "由 $\\triangle ABD\\cong \\triangle EBC$ 得 $\\angle ABD=\\angle EBC$ 且 A,B,C 共线，故均为 $90^\\circ$，再由 $\\angle D=\\angle C=20^\\circ$ 得 $\\angle A=70^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7400,7 +7400,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P42_corresponding_angle_overlap",
-    "operationSummary": "由 △ABC≌△A'BC' 得 ∠ABC=∠A'BC'，减去公共角得 ∠CBC'=∠ABA'=55°，再由直角互余得 ∠BCD=35°。",
+    "operationSummary": "由 $\\triangle ABC\\cong \\triangle A'BC'$ 得 $\\angle ABC=\\angle A'BC'$，减去公共角得 $\\angle CBC'=\\angle ABA'=55^\\circ$，再由直角互余得 $\\angle BCD=35^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7412,7 +7412,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P42_corresponding_angle_sum",
-    "operationSummary": "由 △ABC≌△DBE 得对应角相等，结合 ∠CAB=∠ABC 与 ∠C=36° 逐步算出底角与目标角 ∠1。",
+    "operationSummary": "由 $\\triangle ABC\\cong \\triangle DBE$ 得对应角相等，结合 $\\angle CAB=\\angle ABC$ 与 $\\angle C=36^\\circ$ 逐步算出底角与目标角 $\\angle 1$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7425,7 +7425,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P42_corresponding_side_sum",
-    "operationSummary": "第(1)问：由 △BAD≌△ACE 得 BD=AE、AD=CE，结合 A,D,E 共线得 BD=AE=AD+DE=DE+CE。",
+    "operationSummary": "第(1)问：由 $\\triangle BAD\\cong \\triangle ACE$ 得 $BD=AE$、$AD=CE$，结合 A,D,E 共线得 $BD=AE=AD+DE=DE+CE$。",
     "status": "published"
   },
   {
@@ -7437,7 +7437,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P42_corresponding_angle_parallel",
-    "operationSummary": "第(2)问：由 △BAD≌△ACE 得 ∠ADB=∠E，当 ∠ADB=90° 时邻补角 ∠BDE=90°=∠E，由内错角相等得 BD∥CE。",
+    "operationSummary": "第(2)问：由 $\\triangle BAD\\cong \\triangle ACE$ 得 $\\angle ADB=\\angle E$，当 $\\angle ADB=90^\\circ$ 时邻补角 $\\angle BDE=90^\\circ=\\angle E$，由内错角相等得 $BD\\parallel CE$。",
     "status": "published"
   },
   {
@@ -7448,7 +7448,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P43_condition_selection",
-    "operationSummary": "由 AF=DC 同加 FC 得 AC=DF，结合 BC=EF 锁定两边夹角 ∠ACB=∠DFE（或由 BC∥EF 导出），排除非夹角 SSA。",
+    "operationSummary": "由 $AF=DC$ 同加 FC 得 $AC=DF$，结合 $BC=EF$ 锁定两边夹角 $\\angle ACB=\\angle DFE$（或由 $BC\\parallel EF$ 导出），排除非夹角 SSA。",
     "status": "published"
   },
   {
@@ -7471,7 +7471,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P43_sas_prove",
-    "operationSummary": "由 BD∥AC 得内错角 ∠ACB=∠CBD，结合已知 BD=AC 与公共边 BC=CB，选定 SAS 判定全等。",
+    "operationSummary": "由 $BD\\parallel AC$ 得内错角 $\\angle ACB=\\angle CBD$，结合已知 $BD=AC$ 与公共边 $BC=CB$，选定 SAS 判定全等。",
     "status": "published"
   },
   {
@@ -7482,7 +7482,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P43_sas_prove",
-    "operationSummary": "由 CE=DE、∠CEO=∠DEO=90° 及公共边 OE=OE，用 SAS 证 △COE≌△DOE 得 ∠AOE=∠BOE=1/2∠AOB。",
+    "operationSummary": "由 $CE=DE$、$\\angle CEO=\\angle DEO=90^\\circ$ 及公共边 $OE=OE$，用 SAS 证 $\\triangle COE\\cong \\triangle DOE$ 得 $\\angle AOE=\\angle BOE=1/2\\angle AOB$。",
     "status": "published"
   },
   {
@@ -7493,7 +7493,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P43_sas_angle",
-    "operationSummary": "由角平分线得 ∠ABD=∠EBD，结合 BA=BE、公共边 BD=BD 用 SAS 证 △ABD≌△EBD 得 ∠BED=75°，邻补角求 ∠CED=105°。",
+    "operationSummary": "由角平分线得 $\\angle ABD=\\angle EBD$，结合 $BA=BE$、公共边 $BD=BD$ 用 SAS 证 $\\triangle ABD\\cong \\triangle EBD$ 得 $\\angle BED=75^\\circ$，邻补角求 $\\angle CED=105^\\circ$。",
     "status": "published"
   },
   {
@@ -7504,7 +7504,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P43_sas_angle",
-    "operationSummary": "由 BD 平分 ∠ABC、BE=BC 及公共边 BD，用 SAS 证 △EBD≌△CBD 得 ∠EDB=∠CDB，结合平角求 ∠ADB。",
+    "operationSummary": "由 BD 平分 $\\angle ABC$、$BE=BC$ 及公共边 BD，用 SAS 证 $\\triangle EBD\\cong \\triangle CBD$ 得 $\\angle EDB=\\angle CDB$，结合平角求 $\\angle ADB$。",
     "status": "published"
   },
   {
@@ -7515,7 +7515,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P43_sas_hand_in_hand",
-    "operationSummary": "由两个直角同加公共角得 ∠BAD=∠CAE，结合 AB=AC、AD=AE 用 SAS 证 △ABD≌△ACE 导出对应边长度。",
+    "operationSummary": "由两个直角同加公共角得 $\\angle BAD=\\angle CAE$，结合 $AB=AC$、$AD=AE$ 用 SAS 证 $\\triangle ABD\\cong \\triangle ACE$ 导出对应边长度。",
     "status": "published"
   },
   {
@@ -7526,7 +7526,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P43_sas_hand_in_hand",
-    "operationSummary": "由 ∠BAD=∠CAE=50° 同减公共角得 ∠BAC=∠DAE，结合 AB=AD、AC=AE 用 SAS 证全等并求 ∠BCD=50°。",
+    "operationSummary": "由 $\\angle BAD=\\angle CAE=50^\\circ$ 同减公共角得 $\\angle BAC=\\angle DAE$，结合 $AB=AD$、$AC=AE$ 用 SAS 证全等并求 $\\angle BCD=50^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7538,7 +7538,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P43_sas_perp",
-    "operationSummary": "由中点 BD=CD、对顶角 ∠BDF=∠CDE 与 DF=DE，用 SAS 证 △BDF≌△CDE 得 ∠FBD=∠C，结合 ∠A=90° 证 BF⊥AB。",
+    "operationSummary": "由中点 $BD=CD$、对顶角 $\\angle BDF=\\angle CDE$ 与 $DF=DE$，用 SAS 证 $\\triangle BDF\\cong \\triangle CDE$ 得 $\\angle FBD=\\angle C$，结合 $\\angle A=90^\\circ$ 证 $BF\\perp AB$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7551,7 +7551,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P43_sas_prove",
-    "operationSummary": "第(1)问：由 AD∥BC 得 ∠ADE=∠CBF，由 BE=DF 同加 EF 得 DE=BF，结合 AD=CB 用 SAS 证 △ADE≌△CBF。",
+    "operationSummary": "第(1)问：由 $AD\\parallel BC$ 得 $\\angle ADE=\\angle CBF$，由 $BE=DF$ 同加 EF 得 $DE=BF$，结合 $AD=CB$ 用 SAS 证 $\\triangle ADE\\cong \\triangle CBF$。",
     "status": "published"
   },
   {
@@ -7563,7 +7563,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P43_sas_angle",
-    "operationSummary": "第(2)问：由内角和得 ∠CFB=50°，由全等得 ∠AED=50°，再由邻补角求得 ∠AEB=130°。",
+    "operationSummary": "第(2)问：由内角和得 $\\angle CFB=50^\\circ$，由全等得 $\\angle AED=50^\\circ$，再由邻补角求得 $\\angle AEB=130^\\circ$。",
     "status": "published"
   },
   {
@@ -7574,7 +7574,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P43_asa_prove",
-    "operationSummary": "由反射角相等、AB=CB 及两直角相等，用 ASA 证 △ABE≌△CBF，直接得出高度 AE=CF=1.5 米。",
+    "operationSummary": "由反射角相等、$AB=CB$ 及两直角相等，用 ASA 证 $\\triangle ABE\\cong \\triangle CBF$，直接得出高度 $AE=CF=1.5$ 米。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7586,7 +7586,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P43_asa_side",
-    "operationSummary": "由 AB∥CF 得内错角相等，结合中点 DE=FE 与对顶角相等，用 ASA 证 △ADE≌△CFE 得 AD=CF=6，算得 BD=7。",
+    "operationSummary": "由 $AB\\parallel CF$ 得内错角相等，结合中点 $DE=FE$ 与对顶角相等，用 ASA 证 $\\triangle ADE\\cong \\triangle CFE$ 得 $AD=CF=6$，算得 $BD=7$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7598,7 +7598,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P43_asa_side",
-    "operationSummary": "由中点 BD=CD、BE∥CF 内错角相等与对顶角相等，用 ASA 证 △BDE≌△CDF 得 DE=DF=(AE-AF)/2=4。",
+    "operationSummary": "由中点 $BD=CD$、$BE\\parallel CF$ 内错角相等与对顶角相等，用 ASA 证 $\\triangle BDE\\cong \\triangle CDF$ 得 $DE=DF=(AE-AF)/2=4$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7610,7 +7610,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P43_asa_side",
-    "operationSummary": "由一线三等角 60° 导出 ∠A=∠DCE，结合 ∠B=∠E=60° 与 AB=CE 用 ASA 证 △ABC≌△CED 确定与 BC 相等的线段。",
+    "operationSummary": "由一线三等角 $60^\\circ$ 导出 $\\angle A=\\angle DCE$，结合 $\\angle B=\\angle E=60^\\circ$ 与 $AB=CE$ 用 ASA 证 $\\triangle ABC\\cong \\triangle CED$ 确定与 BC 相等的线段。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -7622,7 +7622,7 @@
     "order": 24,
     "role": "primary",
     "subType": "P43_asa_side",
-    "operationSummary": "由 EF∥BC 得同位角相等与 EF=BD=20=BC，结合直角用 ASA 证 △AEF≌△EBC 得 AF=BE=15，算出楼高 AD=30 m。",
+    "operationSummary": "由 $EF\\parallel BC$ 得同位角相等与 $EF=BD=20=BC$，结合直角用 ASA 证 $\\triangle AEF\\cong \\triangle EBC$ 得 $AF=BE=15$，算出楼高 $AD=30 m$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -7635,7 +7635,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P43_asa_prove",
-    "operationSummary": "第(1)问：由 CB⊥AD、AE⊥DC 及同角余角相等得 ∠A=∠C，结合 ∠ABF=∠CBD=90° 与 AB=BC 用 ASA 证 △ABF≌△CBD。",
+    "operationSummary": "第(1)问：由 $CB\\perp AD$、$AE\\perp DC$ 及同角余角相等得 $\\angle A=\\angle C$，结合 $\\angle ABF=\\angle CBD=90^\\circ$ 与 $AB=BC$ 用 ASA 证 $\\triangle ABF\\cong \\triangle CBD$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7660,7 +7660,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P43_aas_side",
-    "operationSummary": "由 ∠1=∠2=∠3 导得 ∠BCA=∠DCE 与 ∠B=∠D，结合 AC=EC 用 AAS 证 △ABC≌△EDC 得出 DE=AB。",
+    "operationSummary": "由 $\\angle 1=\\angle 2=\\angle 3$ 导得 $\\angle BCA=\\angle DCE$ 与 $\\angle B=\\angle D$，结合 $AC=EC$ 用 AAS 证 $\\triangle ABC\\cong \\triangle EDC$ 得出 $DE=AB$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7672,7 +7672,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P43_aas_side",
-    "operationSummary": "由垂直互余导得 ∠B=∠D，结合两直角与 AB=CD 用 AAS 证 △ABF≌△CDE，得 AF=CE=8、DE=BF=4，算得 AD 长。",
+    "operationSummary": "由垂直互余导得 $\\angle B=\\angle D$，结合两直角与 $AB=CD$ 用 AAS 证 $\\triangle ABF\\cong \\triangle CDE$，得 $AF=CE=8$、$DE=BF=4$，算得 AD 长。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7684,7 +7684,7 @@
     "order": 29,
     "role": "primary",
     "subType": "P43_aas_k_model",
-    "operationSummary": "由 ∠ACB=90° 与 AE⊥CD、BF⊥CD 导得同角余角相等，结合 CA=CB 用 AAS 证 △ACE≌△CBF 并检验各结论。",
+    "operationSummary": "由 $\\angle ACB=90^\\circ$ 与 $AE\\perp CD$、$BF\\perp CD$ 导得同角余角相等，结合 $CA=CB$ 用 AAS 证 $\\triangle ACE\\cong \\triangle CBF$ 并检验各结论。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7696,7 +7696,7 @@
     "order": 30,
     "role": "primary",
     "subType": "P43_aas_side",
-    "operationSummary": "由垂线平行导得内错角相等，结合直角与 CD=AB 用 AAS 证 △CDE≌△ABD 得 DB=DE=2 m。",
+    "operationSummary": "由垂线平行导得内错角相等，结合直角与 $CD=AB$ 用 AAS 证 $\\triangle CDE\\cong \\triangle ABD$ 得 $DB=DE=2 m$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7708,7 +7708,7 @@
     "order": 31,
     "role": "primary",
     "subType": "P43_sss_count",
-    "operationSummary": "结合公共边 AD、AE、ED 与已知三组等边，依次用 SSS 判定 △ABE≌△ACE、△ABD≌△ACD、△EBD≌△ECD 共 3 对。",
+    "operationSummary": "结合公共边 AD、AE、ED 与已知三组等边，依次用 SSS 判定 $\\triangle ABE\\cong \\triangle ACE$、$\\triangle ABD\\cong \\triangle ACD$、$\\triangle EBD\\cong \\triangle ECD$ 共 3 对。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7720,7 +7720,7 @@
     "order": 32,
     "role": "primary",
     "subType": "P43_sss_check",
-    "operationSummary": "由 AD=CF 同加 DC 得 AC=DF，结合 AB=DE、BC=EF 用 SSS 证 △ABC≌△DEF，核对对应角相等与平行结论。",
+    "operationSummary": "由 $AD=CF$ 同加 DC 得 $AC=DF$，结合 $AB=DE$、$BC=EF$ 用 SSS 证 $\\triangle ABC\\cong \\triangle DEF$，核对对应角相等与平行结论。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7732,7 +7732,7 @@
     "order": 33,
     "role": "primary",
     "subType": "P43_sss_angle",
-    "operationSummary": "由中点 BD=CD、AB=AC 及公共边 AD 用 SSS 证 △ABD≌△ACD，得 ∠B=∠C=70° 与 ∠ADB=90°，求出 ∠BAD=20°。",
+    "operationSummary": "由中点 $BD=CD$、$AB=AC$ 及公共边 AD 用 SSS 证 $\\triangle ABD\\cong \\triangle ACD$，得 $\\angle B=\\angle C=70^\\circ$ 与 $\\angle ADB=90^\\circ$，求出 $\\angle BAD=20^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7744,7 +7744,7 @@
     "order": 34,
     "role": "primary",
     "subType": "P43_sss_check",
-    "operationSummary": "由 AB=AC、BD=CD 及公共边 AD 用 SSS 证 △ABD≌△ACD，依次导出底角相等、顶角平分及底边垂直 4 个正确结论。",
+    "operationSummary": "由 $AB=AC$、$BD=CD$ 及公共边 AD 用 SSS 证 $\\triangle ABD\\cong \\triangle ACD$，依次导出底角相等、顶角平分及底边垂直 4 个正确结论。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7756,7 +7756,7 @@
     "order": 35,
     "role": "primary",
     "subType": "P43_sss_angle",
-    "operationSummary": "由 BE=DF 同加 EF 得 BF=DE，结合 AD=BC、AE=CF 用 SSS 证 △ADE≌△CBF，由对应角与内角和求出 ∠BCF。",
+    "operationSummary": "由 $BE=DF$ 同加 EF 得 $BF=DE$，结合 $AD=BC$、$AE=CF$ 用 SSS 证 $\\triangle ADE\\cong \\triangle CBF$，由对应角与内角和求出 $\\angle BCF$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -7768,7 +7768,7 @@
     "order": 36,
     "role": "primary",
     "subType": "P43_sss_angle",
-    "operationSummary": "由 AC=BD、AB=ED、BC=BE 直接用 SSS 证 △ABC≌△DEB 得 ∠DBE=∠ACB=50°，在 △BCF 中算得 ∠BFC=80°。",
+    "operationSummary": "由 $AC=BD$、$AB=ED$、$BC=BE$ 直接用 SSS 证 $\\triangle ABC\\cong \\triangle DEB$ 得 $\\angle DBE=\\angle ACB=50^\\circ$，在 $\\triangle BCF$ 中算得 $\\angle BFC=80^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7780,7 +7780,7 @@
     "order": 37,
     "role": "primary",
     "subType": "P43_sss_prove",
-    "operationSummary": "由 BE=CF 同加 EF 得 BF=CE，结合 AB=DC、AF=DE 用 SSS 证 △ABF≌△DCE，由对应角相等得 ∠OEF=∠OFE。",
+    "operationSummary": "由 $BE=CF$ 同加 EF 得 $BF=CE$，结合 $AB=DC$、$AF=DE$ 用 SSS 证 $\\triangle ABF\\cong \\triangle DCE$，由对应角相等得 $\\angle OEF=\\angle OFE$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7793,7 +7793,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P43_sss_prove",
-    "operationSummary": "第(1)问：由 BE=CF 同加 EC 得 BC=EF，结合 AB=DE、AC=DF 用 SSS 证 △ABC≌△DEF，得出 ∠A=∠D。",
+    "operationSummary": "第(1)问：由 $BE=CF$ 同加 EC 得 $BC=EF$，结合 $AB=DE$、$AC=DF$ 用 SSS 证 $\\triangle ABC\\cong \\triangle DEF$，得出 $\\angle A=\\angle D$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7806,7 +7806,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P43_sss_angle",
-    "operationSummary": "第(2)问：由内角和得 ∠ACB=70°，由全等得 ∠DFE=70°，结合角平分线得 ∠CFG=35°，再由外角性质算出 ∠CGF=35°。",
+    "operationSummary": "第(2)问：由内角和得 $\\angle ACB=70^\\circ$，由全等得 $\\angle DFE=70^\\circ$，结合角平分线得 $\\angle CFG=35^\\circ$，再由外角性质算出 $\\angle CGF=35^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7842,7 +7842,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P44_property_area",
-    "operationSummary": "过点 D 作 DE⊥AB 于 E，由角平分线性质得 DE=CD=3，代入面积公式算得 S_△ABD=1/2×10×3=15。",
+    "operationSummary": "过点 D 作 $DE\\perp AB$ 于 E，由角平分线性质得 $DE=CD=3$，代入面积公式算得 $S_\\triangle ABD=1/2\\times 10\\times 3=15$。",
     "status": "published"
   },
   {
@@ -7853,7 +7853,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P44_property_area_ratio",
-    "operationSummary": "由 BE 平分 ∠ABC 且 EC⊥BC、ED⊥AB 得 EC=ED，等高三角形面积比等于底边比 BC:AB=6:10=3:5。",
+    "operationSummary": "由 BE 平分 $\\angle ABC$ 且 $EC\\perp BC$、$ED\\perp AB$ 得 $EC=ED$，等高三角形面积比等于底边比 BC:$AB=6$:$10=3$:5。",
     "status": "published"
   },
   {
@@ -7864,7 +7864,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P44_property_area_ratio",
-    "operationSummary": "由 BD 平分 ∠ABC 得 D 到 AB、BC 距离相等，故 S_△ABD:S_△DBC=AB:BC=2:3，算得 S_△DBC=3/5×3/2=9/10。",
+    "operationSummary": "由 BD 平分 $\\angle ABC$ 得 D 到 AB、BC 距离相等，故 $S_\\triangle ABD$:$S_\\triangle DBC=AB$:$BC=2$:3，算得 $S_\\triangle DBC=3/5\\times 3/2=9/10$。",
     "status": "published"
   },
   {
@@ -7886,7 +7886,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P44_property_area_height",
-    "operationSummary": "过 D 作 DF⊥BC 得 DF=DE，由 S_△ABC=1/2(AB+BC)·DE=15·DE=33 解得 DE=2.2 cm。",
+    "operationSummary": "过 D 作 $DF\\perp BC$ 得 $DF=DE$，由 $S_\\triangle ABC=1/2(AB+BC)\\cdot DE=15\\cdot DE=33$ 解得 $DE=2.2 cm$。",
     "status": "published"
   },
   {
@@ -7897,7 +7897,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P44_incenter_perimeter",
-    "operationSummary": "由内心 O 到三边距离均为 4 及 S_△ABC=1/2×周长×4=36，反求得出 △ABC 的周长为 18。",
+    "operationSummary": "由内心 O 到三边距离均为 4 及 $S_\\triangle ABC=1/2\\times$周长×$4=36$，反求得出 $\\triangle ABC$ 的周长为 18。",
     "status": "published"
   },
   {
@@ -7908,7 +7908,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P44_converse_angle",
-    "operationSummary": "由 OM⊥AB、ON⊥BC 且 OM=ON 判定 OB 平分 ∠ABC，结合 ∠ABC=90°-58°=32° 算出 ∠OBC=16°。",
+    "operationSummary": "由 $OM\\perp AB$、$ON\\perp BC$ 且 $OM=ON$ 判定 OB 平分 $\\angle ABC$，结合 $\\angle ABC=90^\\circ-58^\\circ=32^\\circ$ 算出 $\\angle OBC=16^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7920,7 +7920,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P44_converse_angle",
-    "operationSummary": "由 PA⊥ON、PB⊥OM 且 PA=PB 判定 OP 平分 ∠MON 得 ∠AOP=25°，再由外角性质得 ∠PCA=25°+30°=55°。",
+    "operationSummary": "由 $PA\\perp ON$、$PB\\perp OM$ 且 $PA=PB$ 判定 OP 平分 $\\angle MON$ 得 $\\angle AOP=25^\\circ$，再由外角性质得 $\\angle PCA=25^\\circ+30^\\circ=55^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7932,7 +7932,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P44_converse_angle",
-    "operationSummary": "由 DB⊥AE、DC⊥AF 且 DB=DC 判定 AD 平分 ∠BAC 得 ∠CAD=20°，由外角性质得 ∠DGF=130°+20°=150°。",
+    "operationSummary": "由 $DB\\perp AE$、$DC\\perp AF$ 且 $DB=DC$ 判定 AD 平分 $\\angle BAC$ 得 $\\angle CAD=20^\\circ$，由外角性质得 $\\angle DGF=130^\\circ+20^\\circ=150^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7944,7 +7944,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P44_converse_area_ratio",
-    "operationSummary": "由 S_△ABD:S_△ACD=5:4 且 AB:AC=10:8=5:4 推出点 D 到 AB、AC 距离相等，判定 AD 平分 ∠BAC 得 ∠BAD=25°。",
+    "operationSummary": "由 $S_\\triangle ABD$:$S_\\triangle ACD=5$:4 且 AB:$AC=10$:$8=5$:4 推出点 D 到 AB、AC 距离相等，判定 AD 平分 $\\angle BAC$ 得 $\\angle BAD=25^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7968,7 +7968,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P44_converse_excenter",
-    "operationSummary": "由两外角平分线交点 D 到三边距离相等，由判定定理得 AD 平分 ∠EAF，从而 ∠EAF=2×38°=76°。",
+    "operationSummary": "由两外角平分线交点 D 到三边距离相等，由判定定理得 AD 平分 $\\angle EAF$，从而 $\\angle EAF=2\\times 38^\\circ=76^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7980,7 +7980,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P44_converse_area_ratio",
-    "operationSummary": "由面积比等于对应底边比推出点 D 到 AB、AC 距离相等，判定 AD 平分 ∠BAC，结合内角和算出目标角 95°。",
+    "operationSummary": "由面积比等于对应底边比推出点 D 到 AB、AC 距离相等，判定 AD 平分 $\\angle BAC$，结合内角和算出目标角 $95^\\circ$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -7992,7 +7992,7 @@
     "order": 24,
     "role": "primary",
     "subType": "P44_construction_property",
-    "operationSummary": "第(1)问：用尺规作图作出 ∠AOB 的平分线 OM。",
+    "operationSummary": "第(1)问：用尺规作图作出 $\\angle AOB$ 的平分线 OM。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -8016,7 +8016,7 @@
     "order": 26,
     "role": "primary",
     "subType": "P44_construction_and_area",
-    "operationSummary": "第(1)问：用尺规作图作出 ∠BAC 的平分线 AD。",
+    "operationSummary": "第(1)问：用尺规作图作出 $\\angle BAC$ 的平分线 AD。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -8028,7 +8028,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P44_construction_and_area",
-    "operationSummary": "第(2)问：由角平分线到两边距离相等得面积比等于 AB:AC=8:6，算得 S△ABC=21。",
+    "operationSummary": "第(2)问：由角平分线到两边距离相等得面积比等于 AB:$AC=8$:6，算得 $S\\triangle ABC=21$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -8040,7 +8040,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "按“a的平方的1/3倍”与“b的平方”求差，列出代数式 (1/3)a² - b²。",
+    "operationSummary": "按“a的平方的$1/3$倍”与“b的平方”求差，列出代数式 $(1/3)a^{2} - b^{2}$。",
     "status": "published"
   },
   {
@@ -8051,7 +8051,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "先表示 a、b 的平方和 a²+b² 与积的2倍 2ab，再求差得 a²+b²-2ab。",
+    "operationSummary": "先表示 a、b 的平方和 $a^{2}+b^{2}$ 与积的2倍 2ab，再求差得 $a^{2}+b^{2}-2ab$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -8114,7 +8114,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "第(3)问：a与b两数差的平方写为 (a-b)²，加上它们积的2倍得 (a-b)² + 2ab。",
+    "operationSummary": "第(3)问：a与b两数差的平方写为 $(a-b)^{2}$，加上它们积的2倍得 $(a-b)^{2} + 2ab$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -8246,7 +8246,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P05_real_word_problem",
-    "operationSummary": "由“总价=单价×数量”列出 2×a，按代数式书写规范省略乘号写为 2a。",
+    "operationSummary": "由“总价=单价×数量”列出 $2\\times a$，按代数式书写规范省略乘号写为 2a。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -8342,7 +8342,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "先表示平方和 x²+y²，再乘以 1/3 并整体加括号写为 (1/3)(x²+y²)。",
+    "operationSummary": "先表示平方和 $x^{2}+y^{2}$，再乘以 $1/3$ 并整体加括号写为 $(1/3)(x^{2}+y^{2})$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -8459,7 +8459,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P06_G2_归纳通项式并求指定项",
-    "operationSummary": "第(2)问：由 4=3×1+1、7=3×2+1、10=3×3+1 归纳出剪 a 次分成段数 b = 3a + 1。",
+    "operationSummary": "第(2)问：由 $4=3\\times 1+1$、$7=3\\times 2+1$、$10=3\\times 3+1$ 归纳出剪 a 次分成段数 $b = 3a + 1$。",
     "status": "published"
   },
   {
@@ -8863,7 +8863,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P46_identify_proportion",
-    "operationSummary": "根据杠杆原理“阻力×阻力臂 = 动力×动力臂”得 lF = 1100×0.5 = 550，变形为 F = 550/l 并判定反比例关系。",
+    "operationSummary": "根据杠杆原理“阻力×阻力臂 = 动力×动力臂”得 $lF = 1100\\times 0.5 = 550$，变形为 $F = 550/l$ 并判定反比例关系。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9241,7 +9241,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P07_G1_已知对应值求定值k与未知量",
-    "operationSummary": "由 x, y 成反比例得乘积恒定 xy = 4×6 = 24，代入 x=3 算得 y = 8。",
+    "operationSummary": "由 x, y 成反比例得乘积恒定 $xy = 4\\times 6 = 24$，代入 $x=3$ 算得 $y = 8$。",
     "status": "published"
   },
   {
@@ -9298,7 +9298,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P07_G2_由反比例数据表求定值k补全未知项",
-    "operationSummary": "由反比例关系得 80×40=100×△，解出 △=32。",
+    "operationSummary": "由反比例关系得 $80\\times 40=100\\times \\triangle$，解出 $\\triangle =32$。",
     "status": "published"
   },
   {
@@ -9309,7 +9309,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P07_G2_由反比例数据表求定值k补全未知项",
-    "operationSummary": "利用表中 x,y 反比例乘积定值列等式，解出“△”的值。",
+    "operationSummary": "利用表中 x,y 反比例乘积定值列等式，解出“$\\triangle$”的值。",
     "status": "published"
   },
   {
@@ -9320,7 +9320,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P07_proportion_calc",
-    "operationSummary": "由体积=横截面积×长度=4×39=156 定值，代入新长度或新粗细求对应量。",
+    "operationSummary": "由体积=横截面积×长度=$4\\times 39=156$ 定值，代入新长度或新粗细求对应量。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9332,7 +9332,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P07_proportion_calc",
-    "operationSummary": "由 a,b 成反比例得 4×9 = 3(x+7)，解得 x=5。",
+    "operationSummary": "由 a,b 成反比例得 $4\\times 9 = 3(x+7)$，解得 $x=5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9344,7 +9344,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P07_proportion_calc",
-    "operationSummary": "第(1)问：由甲 15×8=120 页定值，算得乙需 6 天、丙需 4 天并补全反比例表格。",
+    "operationSummary": "第(1)问：由甲 $15\\times 8=120$ 页定值，算得乙需 6 天、丙需 4 天并补全反比例表格。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9356,7 +9356,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P07_proportion_calc",
-    "operationSummary": "第(1)问：由教室总面积 640000 cm²（定值），依次除以各地砖面积填出 1600, 400, 256, 100 块。",
+    "operationSummary": "第(1)问：由教室总面积 $640000 cm^{2}$（定值），依次除以各地砖面积填出 1600, 400, 256, 100 块。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9380,7 +9380,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P08_direct_substitution",
-    "operationSummary": "直接将 x=1, y=2 代入 4x - 3y + 1，计算 4×1 - 3×2 + 1 得 -1。",
+    "operationSummary": "直接将 $x=1, y=2$ 代入 $4x - 3y + 1$，计算 $4\\times 1 - 3\\times 2 + 1$ 得 $-1$。",
     "status": "published"
   },
   {
@@ -9392,7 +9392,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P08_direct_substitution",
-    "operationSummary": "第(1)问：将 a=6, b=-2 加括号代入 2a² - b，算得 2×6² - (-2) = 74。",
+    "operationSummary": "第(1)问：将 $a=6, b=-2$ 加括号代入 $2a^{2} - b$，算得 $2\\times 6^{2} - (-2) = 74$。",
     "status": "published"
   },
   {
@@ -9404,7 +9404,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P08_direct_substitution",
-    "operationSummary": "第(2)问：将 a=6, b=-2 加括号代入 a² + b² + 2ab，算得 36 + 4 - 24 = 16。",
+    "operationSummary": "第(2)问：将 $a=6, b=-2$ 加括号代入 $a^{2} + b^{2} + 2ab$，算得 $36 + 4 - 24 = 16$。",
     "status": "published"
   },
   {
@@ -9416,7 +9416,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P08_direct_substitution",
-    "operationSummary": "第(2)问：分别将 x=2 与 x=-2 代入 -x³+x，算得整式的值分别为 -6 与 6。",
+    "operationSummary": "第(2)问：分别将 $x=2$ 与 $x=-2$ 代入 $-x^{3}+x$，算得整式的值分别为 $-6$ 与 6。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -9428,7 +9428,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P08_formula_substitute",
-    "operationSummary": "将体重 m=64、身高 h=1.6 代入体质指数公式 BMI = m/h² 算得 25，对照标准表判定为偏胖。",
+    "operationSummary": "将体重 $m=64$、身高 $h=1.6$ 代入体质指数公式 $BMI = m/h^{2}$ 算得 25，对照标准表判定为偏胖。",
     "status": "published"
   },
   {
@@ -9439,7 +9439,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P08_direct_substitution",
-    "operationSummary": "将 x=1 直接代入 3x-2，恢复乘号算得 3×1-2=1。",
+    "operationSummary": "将 $x=1$ 直接代入 $3x-2$，恢复乘号算得 $3\\times 1-2=1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9451,7 +9451,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P08_direct_substitution",
-    "operationSummary": "将 x=2 直接代入 2x-3，算得 2×2-3=1。",
+    "operationSummary": "将 $x=2$ 直接代入 $2x-3$，算得 $2\\times 2-3=1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9463,7 +9463,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P08_direct_substitution",
-    "operationSummary": "将 a=-2, b=3 加括号代入 a²-b，算得 (-2)²-3=1。",
+    "operationSummary": "将 $a=-2, b=3$ 加括号代入 $a^{2}-b$，算得 $(-2)^{2}-3=1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9475,7 +9475,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P08_direct_substitution",
-    "operationSummary": "将 x=-2,-1,0,1,2 依次加括号代入 -2x+1 与 x²-1 计算填表。",
+    "operationSummary": "将 $x=-2,-1,0,1,2$ 依次加括号代入 $-2x+1$ 与 $x^{2}-1$ 计算填表。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -9487,7 +9487,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P08_formula_substitute",
-    "operationSummary": "将 a=2,b=4,h=3 代入梯形面积公式 S=(a+b)h/2，算得 9 cm²。",
+    "operationSummary": "将 $a=2,b=4,h=3$ 代入梯形面积公式 $S=(a+b)h/2$，算得 $9 cm^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -9535,7 +9535,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P08_formula_substitute",
-    "operationSummary": "将 r=3 代入球体积公式 V=(4/3)πr³，算得 36π。",
+    "operationSummary": "将 $r=3$ 代入球体积公式 $V=(4/3)\\pi r^{3}$，算得 $36\\pi$。",
     "status": "published"
   },
   {
@@ -9546,7 +9546,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P08_formula_substitute",
-    "operationSummary": "将身高体重数值代入 BMI 公式 w/h² 计算并对照标准判定结果。",
+    "operationSummary": "将身高体重数值代入 BMI 公式 $w/h^{2}$ 计算并对照标准判定结果。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9618,7 +9618,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P09_polynomial_overall_substitute",
-    "operationSummary": "第(1)问：由 x²-x-1=0 移项提炼整体 x²-x=1，整体代入 x²-x+2023 算得 2024。",
+    "operationSummary": "第(1)问：由 $x^{2}-x-1=0$ 移项提炼整体 $x^{2}-x=1$，整体代入 $x^{2}-x+2023$ 算得 2024。",
     "status": "published"
   },
   {
@@ -9642,7 +9642,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P09_split_overall_substitute",
-    "operationSummary": "第(3)问：将 a²+2b²+6ab 拆项配组为 (a²+2ab) + 2(b²+2ab)，将已知两个整体 20 与 15 代入算得 50。",
+    "operationSummary": "第(3)问：将 $a^{2}+2b^{2}+6ab$ 拆项配组为 $(a^{2}+2ab) + 2(b^{2}+2ab)$，将已知两个整体 20 与 15 代入算得 50。",
     "status": "published"
   },
   {
@@ -9653,7 +9653,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P09_polynomial_overall_substitute",
-    "operationSummary": "由 a²-3a-1=0 得核心整体 a²-3a=1，将目标式变形为 2(a²-3a)-4 整体代入求值。",
+    "operationSummary": "由 $a^{2}-3a-1=0$ 得核心整体 $a^{2}-3a=1$，将目标式变形为 $2(a^{2}-3a)-4$ 整体代入求值。",
     "status": "published"
   },
   {
@@ -9675,7 +9675,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P09_factor_overall_substitute",
-    "operationSummary": "将 3a²-6a+2 提取公因数变形为 3(a²-2a)+2，整体代入 a²-2a=1 得 5。",
+    "operationSummary": "将 $3a^{2}-6a+2$ 提取公因数变形为 $3(a^{2}-2a)+2$，整体代入 $a^{2}-2a=1$ 得 5。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -9699,7 +9699,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P09_polynomial_overall_substitute",
-    "operationSummary": "由 x²-3x-10=0 得 x²-3x=10，变形 2(x²-3x)+5 整体代入得 25。",
+    "operationSummary": "由 $x^{2}-3x-10=0$ 得 $x^{2}-3x=10$，变形 $2(x^{2}-3x)+5$ 整体代入得 25。",
     "status": "published"
   },
   {
@@ -10217,7 +10217,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P49_like_terms_id_and_param",
-    "operationSummary": "由两单项式的和为 x²y 判定二者均为 x²y 的同类项，列 2m=2, n=2 解得 m=1, n=2，故 m+n=3。",
+    "operationSummary": "由两单项式的和为 $x^{2}y$ 判定二者均为 $x^{2}y$ 的同类项，列 $2m=2, n=2$ 解得 $m=1, n=2$，故 $m+n=3$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -10229,7 +10229,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P49_like_terms_id_and_param",
-    "operationSummary": "由同类项定义列 2m=6, 3-n=1 解出 m=3, n=2，从而确定 xᵐyⁿ=x³y² 并选出其同类项 -2x³y²。",
+    "operationSummary": "由同类项定义列 $2m=6, 3-n=1$ 解出 $m=3, n=2$，从而确定 xᵐyⁿ=$x^{3}y^{2}$ 并选出其同类项 $-2x^{3}y^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -10519,7 +10519,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P28_remove_brackets_and_combine",
-    "operationSummary": "第(2)问：去括号变号得 8xy-x²+y²-x²+y²-8xy，合并同类项得 -2x²+2y²。",
+    "operationSummary": "第(2)问：去括号变号得 $8xy-x^{2}+y^{2}-x^{2}+y^{2}-8xy$，合并同类项得 $-2x^{2}+2y^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -10532,7 +10532,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P28_G1_去括号辨析与多层括号化简",
-    "operationSummary": "第(3)问：将 -4 乘遍后一括号各项得 (1/3)x²-1+3x-4x+4x²-2，合并同类项得 (13/3)x²-x-3。",
+    "operationSummary": "第(3)问：将 $-4$ 乘遍后一括号各项得 $(1/3)x^{2}-1+3x-4x+4x^{2}-2$，合并同类项得 $(13/3)x^{2}-x-3$。",
     "status": "published"
   },
   {
@@ -10544,7 +10544,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P28_G1_去括号辨析与多层括号化简",
-    "operationSummary": "第(4)问：由内向外依次去掉小括号与中括号得 3x²-3x-3+2x²，合并同类项得 5x²-3x-3。",
+    "operationSummary": "第(4)问：由内向外依次去掉小括号与中括号得 $3x^{2}-3x-3+2x^{2}$，合并同类项得 $5x^{2}-3x-3$。",
     "status": "published"
   },
   {
@@ -10685,7 +10685,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P28_G2_整式加减求未知多项式与M加减N",
-    "operationSummary": "由 B=(x²-7xy+y²)-(3x²-y²) 加括号作差，去括号合并同类项求得 B=-2x²-7xy+2y²。",
+    "operationSummary": "由 $B=(x^{2}-7xy+y^{2})-(3x^{2}-y^{2})$ 加括号作差，去括号合并同类项求得 $B=-2x^{2}-7xy+2y^{2}$。",
     "status": "published"
   },
   {
@@ -10719,7 +10719,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P50_G1_与某字母取值无关求参数",
-    "operationSummary": "第(1)问：合并同类项得 (m-1)x²+(3+n)xy-2y²-2y+6，由值与 x 无关令 m-1=0、3+n=0 解得 m=1, n=-3，算得 (m+n)³=-8。",
+    "operationSummary": "第(1)问：合并同类项得 $(m-1)x^{2}+(3+n)xy-2y^{2}-2y+6$，由值与 x 无关令 $m-1=0$、$3+n=0$ 解得 $m=1, n=-3$，算得 $(m+n)^{3}=-8$。",
     "status": "published"
   },
   {
@@ -10731,7 +10731,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P50_G2_不含某次项求参数",
-    "operationSummary": "第(2)问：合并同类项得 (6m-1)x²+(4n+2)xy+2x+y+4，由不含二次项令 6m-1=0、4n+2=0 解得 m=1/6, n=-1/2，算得 m-n=2/3。",
+    "operationSummary": "第(2)问：合并同类项得 $(6m-1)x^{2}+(4n+2)xy+2x+y+4$，由不含二次项令 $6m-1=0$、$4n+2=0$ 解得 $m=1/6, n=-1/2$，算得 $m-n=2/3$。",
     "status": "published"
   },
   {
@@ -10742,7 +10742,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P50_independent_or_missing_term_param",
-    "operationSummary": "计算 A-B=(1-b)x²+(a+3)x-7y+3+b，由与 x 无关令 1-b=0, a+3=0 得 a=-3, b=1，再化简目标整式为 a²+2ab-5b² 代入算得 -2。",
+    "operationSummary": "计算 $A-B=(1-b)x^{2}+(a+3)x-7y+3+b$，由与 x 无关令 $1-b=0, a+3=0$ 得 $a=-3, b=1$，再化简目标整式为 $a^{2}+2ab-5b^{2}$ 代入算得 $-2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -10937,7 +10937,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P45_G2_几何周长面积整式加减化简与求值",
-    "operationSummary": "第(2)问：代入 a=8, b=4 得面积 188 m²，乘单价 50 元算得总费用 9400 元。",
+    "operationSummary": "第(2)问：代入 $a=8, b=4$ 得面积 $188 m^{2}$，乘单价 50 元算得总费用 9400 元。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -11107,7 +11107,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P52_G5_chord_range",
-    "operationSummary": "由半径 r=5 求得直径（最长弦）为 10，结合弦长大于 0 且可取等号写出范围 0 < a ≤ 10。",
+    "operationSummary": "由半径 $r=5$ 求得直径（最长弦）为 10，结合弦长大于 0 且可取等号写出范围 $0 \\lt a \\le 10$。",
     "status": "published"
   },
   {
@@ -11118,7 +11118,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P52_G5_chord_range",
-    "operationSummary": "由半径 r=3 确定弦长取值范围 0 < AB ≤ 6，对照选项排除大于 6 的不可能值 7。",
+    "operationSummary": "由半径 $r=3$ 确定弦长取值范围 $0 \\lt AB \\le 6$，对照选项排除大于 6 的不可能值 7。",
     "status": "published"
   },
   {
@@ -11129,7 +11129,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P52_G5_chord_range",
-    "operationSummary": "由半径 6 cm 得直径 12 cm，确定弦长范围 0 < AB ≤ 12，识别边界值 12 cm 可取等号。",
+    "operationSummary": "由半径 6 cm 得直径 12 cm，确定弦长范围 $0 \\lt AB \\le 12$，识别边界值 12 cm 可取等号。",
     "status": "published"
   },
   {
@@ -11176,7 +11176,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P52_G5_chord_range",
-    "operationSummary": "由直径是最长的弦知 AP≤4，排除不可能值。",
+    "operationSummary": "由直径是最长的弦知 $AP\\le 4$，排除不可能值。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -11287,7 +11287,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P53_G4_pythagoras_dr",
-    "operationSummary": "勾股求 AB=5；由有且仅有一点在圆内得 3<r≤5（覆盖边界取等）。",
+    "operationSummary": "勾股求 $AB=5$；由有且仅有一点在圆内得 $3\\lt r\\le 5$（覆盖边界取等）。",
     "status": "published"
   },
   {
@@ -11443,7 +11443,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P58-G2",
-    "operationSummary": "由矩形面积 xy=60 得 y=60/x；结合墙长 0<y≤15 解得 x≥4，写 y=60/x(x≥4)。",
+    "operationSummary": "由矩形面积 $xy=60$ 得 $y=60/x$；结合墙长 $0\\lt y\\le 15$ 解得 $x\\ge 4$，写 $y=60/x(x\\ge 4)$。",
     "status": "published"
   },
   {
@@ -11465,7 +11465,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P58-G3",
-    "operationSummary": "逐组计算表中五组 y×x 乘积均等于 100；得出 y=100/x，选 B。",
+    "operationSummary": "逐组计算表中五组 $y\\times x$ 乘积均等于 100；得出 $y=100/x$，选 B。",
     "status": "published"
   },
   {
@@ -11498,7 +11498,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P58-G4",
-    "operationSummary": "设 P=k/S(k≠0)，代入 S=40, P=1500 得 k=60000；写出解析式 P=60000/S(S>0)。",
+    "operationSummary": "设 $P=k/S(k\\neq 0)$，代入 $S=40, P=1500$ 得 $k=60000$；写出解析式 $P=60000/S(S>0)$。",
     "status": "published"
   },
   {
@@ -11509,7 +11509,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P58-G4",
-    "operationSummary": "由杠杆平衡得 Fl=1200×0.5=600；写出函数关系式 F=600/l(l>0)。",
+    "operationSummary": "由杠杆平衡得 $Fl=1200\\times 0.5=600$；写出函数关系式 $F=600/l(l>0)$。",
     "status": "published"
   },
   {
@@ -11634,7 +11634,7 @@
     "order": 3,
     "role": "primary",
     "subType": "SG_text_direct_sub",
-    "operationSummary": "由ρ=1.5、h=16得h=24/ρ；代入h=20解得ρ=1.2g/cm³。",
+    "operationSummary": "由ρ=1.5、$h=16$得$h=24/$ρ；代入$h=20$解得ρ=$1.2g/cm^{3}$。",
     "status": "published"
   },
   {
@@ -11755,7 +11755,7 @@
     "order": 14,
     "role": "primary",
     "subType": "SG_ratio_scaling",
-    "operationSummary": "差两个八度使频率增为4倍；由频率与弦长成反比得弦长为80×1/4=20cm。",
+    "operationSummary": "差两个八度使频率增为4倍；由频率与弦长成反比得弦长为$80\\times 1/4=20cm$。",
     "status": "published"
   },
   {
@@ -11810,7 +11810,7 @@
     "order": 19,
     "role": "primary",
     "subType": "SG_onesided_range",
-    "operationSummary": "由v=40、Q=1200得Q=48000/v；由Q≤1000解得v≥48km/h。",
+    "operationSummary": "由$v=40$、$Q=1200$得$Q=48000/v$；由$Q\\le 1000$解得$v\\ge 48km/h$。",
     "status": "published"
   },
   {
@@ -11854,7 +11854,7 @@
     "order": 23,
     "role": "primary",
     "subType": "SG_twosided_range",
-    "operationSummary": "将v=120、80代入v=36/t得临界时间0.3、0.45；还原实际结论得时间范围0.3≤t≤0.45h。",
+    "operationSummary": "将$v=120$、80代入$v=36/t$得临界时间0.3、0.45；还原实际结论得时间范围$0.3\\le t\\le 0.45h$。",
     "status": "published"
   },
   {
@@ -11876,7 +11876,7 @@
     "order": 25,
     "role": "primary",
     "subType": "SG_feasibility_decision",
-    "operationSummary": "由P=780/S及最大压强10⁴Pa得最小面积0.078m²；换算最大底面0.1m²>0.078m²，判定可放置。",
+    "operationSummary": "由$P=780/S$及最大压强$10^{4}Pa$得最小面积$0.078m^{2}$；换算最大底面$0.1m^{2}>0.078m^{2}$，判定可放置。",
     "status": "published"
   },
   {
@@ -11887,7 +11887,7 @@
     "order": 26,
     "role": "primary",
     "subType": "SG_circuit_option_judge",
-    "operationSummary": "由Q(2,6)得I=12/R，逐项代入排除A、B、C；由2≤I≤8算临界值6、1.5得1.5≤R≤6Ω，选D。",
+    "operationSummary": "由Q(2,6)得$I=12/R$，逐项代入排除A、B、C；由$2\\le I\\le 8$算临界值6、1.5得$1.5\\le R\\le 6$Ω，选D。",
     "status": "published"
   },
   {
@@ -12088,7 +12088,7 @@
     "order": 43,
     "role": "primary",
     "subType": "SG_onesided_range",
-    "operationSummary": "由 F≤300 解得动力臂至少为 2m。",
+    "operationSummary": "由 $F\\le 300$ 解得动力臂至少为 2m。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12100,7 +12100,7 @@
     "order": 44,
     "role": "primary",
     "subType": "SG_onesided_range",
-    "operationSummary": "由 x≥9 及单调递减求得 Q 点距水面最多 8/3 m。",
+    "operationSummary": "由 $x\\ge 9$ 及单调递减求得 Q 点距水面最多 $8/3 m$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12112,7 +12112,7 @@
     "order": 45,
     "role": "primary",
     "subType": "SG_onesided_range",
-    "operationSummary": "由 y≥70 与 x>0 求得 0<x≤0.2。",
+    "operationSummary": "由 $y\\ge 70$ 与 $x>0$ 求得 $0\\lt x\\le 0.2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12124,7 +12124,7 @@
     "order": 46,
     "role": "primary",
     "subType": "SG_onesided_range",
-    "operationSummary": "由 f≥80 解得车速控制范围 0<v≤50km/h。",
+    "operationSummary": "由 $f\\ge 80$ 解得车速控制范围 $0\\lt v\\le 50km/h$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12136,7 +12136,7 @@
     "order": 47,
     "role": "primary",
     "subType": "SG_onesided_range",
-    "operationSummary": "建立 F=60/v，由 F≥40 求得拖拉机最大速度 1.5m/s。",
+    "operationSummary": "建立 $F=60/v$，由 $F\\ge 40$ 求得拖拉机最大速度 $1.5m/s$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12148,7 +12148,7 @@
     "order": 48,
     "role": "primary",
     "subType": "SG_twosided_range",
-    "operationSummary": "由 25≤S≤50 及单调递减求得 1200≤P≤2400。",
+    "operationSummary": "由 $25\\le S\\le 50$ 及单调递减求得 $1200\\le P\\le 2400$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12160,7 +12160,7 @@
     "order": 49,
     "role": "primary",
     "subType": "SG_twosided_range",
-    "operationSummary": "由 5≤h≤20 求得可测密度范围 0.7≤ρ≤2.8。",
+    "operationSummary": "由 $5\\le h\\le 20$ 求得可测密度范围 $0.7\\le$ρ≤2.8。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12184,7 +12184,7 @@
     "order": 51,
     "role": "primary",
     "subType": "SG_twosided_range",
-    "operationSummary": "由 25≤S≤50 求得压强范围 1200≤P≤2400。",
+    "operationSummary": "由 $25\\le S\\le 50$ 求得压强范围 $1200\\le P\\le 2400$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12218,7 +12218,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P59_k_range_graph",
-    "operationSummary": "算边界点坐标积2×2=4与(-3)×(-3)=9；得4<k<9选k=6。",
+    "operationSummary": "算边界点坐标积$2\\times 2=4$与$(-3)\\times (-3)=9$；得$4\\lt k\\lt 9$选$k=6$。",
     "status": "published"
   },
   {
@@ -12251,7 +12251,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P59_x_to_y_range",
-    "operationSummary": "代端点x=-3,-1入y=6/x得-2,-6；由单调递减得-6≤y≤-2。",
+    "operationSummary": "代端点$x=-3,-1$入$y=6/x$得$-2,-6$；由单调递减得$-6\\le y\\le -2$。",
     "status": "published"
   },
   {
@@ -12284,7 +12284,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P59_y_to_x_range",
-    "operationSummary": "第(2)问：由 y≥2 在第一象限递减且 x>0，算得 0<x≤6。",
+    "operationSummary": "第(2)问：由 $y\\ge 2$ 在第一象限递减且 $x>0$，算得 $0\\lt x\\le 6$。",
     "status": "published"
   },
   {
@@ -12295,7 +12295,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P59_y_to_x_range",
-    "operationSummary": "第(3)问：分第三象限 -2<y<0 与第一象限 0<y≤2 两支求解，得 x<-6 或 x≥6。",
+    "operationSummary": "第(3)问：分第三象限 $-2\\lt y\\lt 0$ 与第一象限 $0\\lt y\\le 2$ 两支求解，得 $x\\lt -6$ 或 $x\\ge 6$。",
     "status": "published"
   },
   {
@@ -12306,7 +12306,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P60_abs_graph_id",
-    "operationSummary": "区分标准双曲线与含绝对值y=±2/|x|象限对称性；完成解析式与图象匹配。",
+    "operationSummary": "区分标准双曲线与含绝对值$y=\\pm 2/|x|$象限对称性；完成解析式与图象匹配。",
     "status": "published"
   },
   {
@@ -12317,7 +12317,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P60_abs_domain",
-    "operationSummary": "由分母|x|≠0确定自变量范围x≠0。",
+    "operationSummary": "由分母$|x|\\neq 0$确定自变量范围$x\\neq 0$。",
     "status": "published"
   },
   {
@@ -12416,7 +12416,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P62_coord_param_eq",
-    "operationSummary": "由平行四边形纵坐标同设A(k/3,3)；列(-1-k/3)×3=3解得k=-6。",
+    "operationSummary": "由平行四边形纵坐标同设$A(k/3,3)$；列$(-1-k/3)\\times 3=3$解得$k=-6$。",
     "status": "published"
   },
   {
@@ -12460,7 +12460,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P62_geom_coord_k",
-    "operationSummary": "作BE⊥y轴勾股求AB=5；由菱形平行等长定C(8,5)得k=40。",
+    "operationSummary": "作$BE\\perp y$轴勾股求$AB=5$；由菱形平行等长定C(8,5)得$k=40$。",
     "status": "published"
   },
   {
@@ -12471,7 +12471,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P62_geom_coord_k",
-    "operationSummary": "设P(k/2,2)作MN⊥x轴由旋转60°得MN=1,QN=√3；列ON·MN=k解得k=2√3。",
+    "operationSummary": "设$P(k/2,2)$作$MN\\perp x$轴由旋转$60^\\circ$得$MN=1,QN=\\sqrt{3}$；列$ON\\cdot MN=k$解得$k=2\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -12493,7 +12493,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P62_dual_curve_area",
-    "operationSummary": "连OA拆平行四边形得S△AOB=5/2；由3/2-k/2=5/2解得k=-2。",
+    "operationSummary": "连OA拆平行四边形得$S\\triangle AOB=5/2$；由$3/2-k/2=5/2$解得$k=-2$。",
     "status": "published"
   },
   {
@@ -12515,7 +12515,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P62_area_transform_k",
-    "operationSummary": "作AC⊥x轴证△ADC≌△BDO得S△OAC=1；由ab/2=1得k=2。",
+    "operationSummary": "作$AC\\perp x$轴证$\\triangle ADC\\cong \\triangle BDO$得$S\\triangle OAC=1$；由$ab/2=1$得$k=2$。",
     "status": "published"
   },
   {
@@ -12526,7 +12526,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P62_area_transform_k",
-    "operationSummary": "作AE⊥CD证△AED≌△BOC转矩形ABOE；由面积6且第一象限得k=6。",
+    "operationSummary": "作$AE\\perp CD$证$\\triangle AED\\cong \\triangle BOC$转矩形ABOE；由面积6且第一象限得$k=6$。",
     "status": "published"
   },
   {
@@ -12537,7 +12537,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P62_area_transform_k",
-    "operationSummary": "作DE⊥x轴构矩形BDEO面积为k；由S△BCD=S菱/2=k/2得S菱=6。",
+    "operationSummary": "作$DE\\perp x$轴构矩形BDEO面积为k；由$S\\triangle BCD=S$菱/$2=k/2$得S菱=6。",
     "status": "published"
   },
   {
@@ -12548,7 +12548,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P62_area_transform_k",
-    "operationSummary": "由中点得 AB=-2a，列面积方程 1/2×(-2a)×(k/a)=4 解得 k=-4。",
+    "operationSummary": "由中点得 $AB=-2a$，列面积方程 $1/2\\times (-2a)\\times (k/a)=4$ 解得 $k=-4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12560,7 +12560,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P61_k_to_tri_area",
-    "operationSummary": "由P在y=1/x上得xy=1；套用S△OAP=xy/2=1/2。",
+    "operationSummary": "由P在$y=1/x$上得$xy=1$；套用$S\\triangle OAP=xy/2=1/2$。",
     "status": "published"
   },
   {
@@ -12571,7 +12571,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P61_k_to_tri_area",
-    "operationSummary": "由A在y=1/x上得xy=1；算S△AOB=AB·OB/2=1/2。",
+    "operationSummary": "由A在$y=1/x$上得$xy=1$；算$S\\triangle AOB=AB\\cdot OB/2=1/2$。",
     "status": "published"
   },
   {
@@ -12582,7 +12582,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P61_k_to_tri_area",
-    "operationSummary": "由P在y=4/x上得xy=4；算S△OPQ=xy/2=2。",
+    "operationSummary": "由P在$y=4/x$上得$xy=4$；算$S\\triangle OPQ=xy/2=2$。",
     "status": "published"
   },
   {
@@ -12593,7 +12593,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P61_tri_area_to_k",
-    "operationSummary": "由S△AOB=|k|/2=3得|k|=6；第一象限取正得k=6。",
+    "operationSummary": "由$S\\triangle AOB=|k|/2=3$得$|k|=6$；第一象限取正得$k=6$。",
     "status": "published"
   },
   {
@@ -12604,7 +12604,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P61_tri_area_to_k",
-    "operationSummary": "由S△AOB=|k|/2=3/2得|k|=3；第二象限取负得k=-3。",
+    "operationSummary": "由$S\\triangle AOB=|k|/2=3/2$得$|k|=3$；第二象限取负得$k=-3$。",
     "status": "published"
   },
   {
@@ -12615,7 +12615,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P61_tri_area_to_k",
-    "operationSummary": "由k>0且S△OAB=k/2=19/12；直接解得k=19/6。",
+    "operationSummary": "由$k>0$且$S\\triangle OAB=k/2=19/12$；直接解得$k=19/6$。",
     "status": "published"
   },
   {
@@ -12659,7 +12659,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P61_equiv_area_to_k",
-    "operationSummary": "设B(m,(a-1)/m)由BD⊥y轴列S△BCD=(a-1)/2=5；解得a=11。",
+    "operationSummary": "设$B(m,(a-1)/m)$由$BD\\perp y$轴列$S\\triangle BCD=(a-1)/2=5$；解得$a=11$。",
     "status": "published"
   },
   {
@@ -12670,7 +12670,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P61_equiv_area_to_k",
-    "operationSummary": "由中点C倍半换算得S△AOB=4；由AB·OB/2=4求得k=8。",
+    "operationSummary": "由中点C倍半换算得$S\\triangle AOB=4$；由$AB\\cdot OB/2=4$求得$k=8$。",
     "status": "published"
   },
   {
@@ -12692,7 +12692,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P61_k_to_tri_area",
-    "operationSummary": "由矩形 ACOB 面积为 8 得 S△ABC=4。",
+    "operationSummary": "由矩形 ACOB 面积为 8 得 $S\\triangle ABC=4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -12704,7 +12704,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P61_tri_area_to_k",
-    "operationSummary": "由 S△OBP=|k|/2=2 且图象在第一象限得 k=4。",
+    "operationSummary": "由 $S\\triangle OBP=|k|/2=2$ 且图象在第一象限得 $k=4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13030,7 +13030,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P63_shared_coord_param",
-    "operationSummary": "由双曲线得A(a/4,4)、B(-6,-a/6)，代入y=kx+1消k得a²+6a-432=0；解得a=18或-24，由图象在一三象限知a>0，故a=18。",
+    "operationSummary": "由双曲线得$A(a/4,4)$、$B(-6,-a/6)$，代入$y=kx+1$消k得$a^{2}+6a-432=0$；解得$a=18$或$-24$，由图象在一三象限知$a>0$，故$a=18$。",
     "status": "published"
   },
   {
@@ -13123,7 +13123,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P65_area_cut_paste",
-    "operationSummary": "令y=0得直线y=x+1与x轴交点C(-1,0)，即OC=1；以OC为底割补得S△AOB=1/2×1×(2+3)=5/2。",
+    "operationSummary": "令$y=0$得直线$y=x+1$与x轴交点$C(-1,0)$，即$OC=1$；以OC为底割补得$S\\triangle AOB=1/2\\times 1\\times (2+3)=5/2$。",
     "status": "published"
   },
   {
@@ -13134,7 +13134,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P65_area_cut_paste",
-    "operationSummary": "令y=0得直线y=x+1与x轴截距OC=1；以OC为底割补得S△AOB=1/2×1×2+1/2×1×1=3/2。",
+    "operationSummary": "令$y=0$得直线$y=x+1$与x轴截距$OC=1$；以OC为底割补得$S\\triangle AOB=1/2\\times 1\\times 2+1/2\\times 1\\times 1=3/2$。",
     "status": "published"
   },
   {
@@ -13145,7 +13145,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P65_area_cut_paste",
-    "operationSummary": "由对称得C(3,-2)，求直线AC为y=-2x+4及x轴交点M(2,0)；以OM为底割补得S△AOC=1/2×2×(6+2)=8。",
+    "operationSummary": "由对称得$C(3,-2)$，求直线AC为$y=-2x+4$及x轴交点M(2,0)；以OM为底割补得$S\\triangle AOC=1/2\\times 2\\times (6+2)=8$。",
     "status": "published"
   },
   {
@@ -13156,7 +13156,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P65_area_reverse_pt",
-    "operationSummary": "设M(0,yM)，以OM为底割补得S△ACM=1/2|yM|(3+3)=3|yM|=12；解得yM=±4，故M(0,4)或(0,-4)。",
+    "operationSummary": "设M(0,yM)，以OM为底割补得$S\\triangle ACM=1/2|yM|(3+3)=3|yM|=12$；解得$yM=\\pm 4$，故M(0,4)或$(0,-4)$。",
     "status": "published"
   },
   {
@@ -13167,7 +13167,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P65_area_reverse_pt",
-    "operationSummary": "求直线y轴截距OC=1，由S△AOC=1/2OC·AH=1得AH=2即xA=2；代直线得A(2,2)，进而求得反比例解析式y=4/x。",
+    "operationSummary": "求直线y轴截距$OC=1$，由$S\\triangle AOC=1/2OC\\cdot AH=1$得$AH=2$即$xA=2$；代直线得A(2,2)，进而求得反比例解析式$y=4/x$。",
     "status": "published"
   },
   {
@@ -13178,7 +13178,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P65_area_reverse_pt",
-    "operationSummary": "求y轴截距C(0,3)得S△AOB=7.5，由面积比1:2得S△AOP=2.5，减去S△AOC=1.5得S△COP=1；由1/2×3×xP=1得xP=2/3，代直线得P(2/3,7/3)。",
+    "operationSummary": "求y轴截距C(0,3)得$S\\triangle AOB=7.5$，由面积比1:2得$S\\triangle AOP=2.5$，减去$S\\triangle AOC=1.5$得$S\\triangle COP=1$；由$1/2\\times 3\\times xP=1$得$xP=2/3$，代直线得$P(2/3,7/3)$。",
     "status": "published"
   },
   {
@@ -13189,7 +13189,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P65_similar_ratio_param",
-    "operationSummary": "作A、B到x轴垂线构△BCE∽△ACD，由AB=2BC得相似比1/3，用b表示B坐标；由xB·yB=k=2-b解得b=8(舍b=2)，得y=-6/x。",
+    "operationSummary": "作A、B到x轴垂线构$\\triangle BCE$∽$\\triangle ACD$，由$AB=2BC$得相似比$1/3$，用b表示B坐标；由$xB\\cdot yB=k=2-b$解得$b=8$(舍b=2)，得$y=-6/x$。",
     "status": "published"
   },
   {
@@ -13211,7 +13211,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P67_G1_identify_concept",
-    "operationSummary": "化简③得-5x²+3x、④消去x²得1，排除分式②和常数④；判别①③为二次函数，选B。",
+    "operationSummary": "化简③得$-5x^{2}+3x$、④消去$x^{2}$得1，排除分式②和常数④；判别①③为二次函数，选B。",
     "status": "published"
   },
   {
@@ -13255,7 +13255,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P67_G2_param_quadratic_exp",
-    "operationSummary": "由定义列m²-2=2且m≠0，解得m=±2；检验m=±2均满足m≠0，选B。",
+    "operationSummary": "由定义列$m^{2}-2=2$且$m\\neq 0$，解得$m=\\pm 2$；检验$m=\\pm 2$均满足$m\\neq 0$，选B。",
     "status": "published"
   },
   {
@@ -13266,7 +13266,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P67_G2_param_quadratic_exp",
-    "operationSummary": "由定义列m²-m=2且m-2≠0；解得候选值2或-1，舍去2定解m=-1，选B。",
+    "operationSummary": "由定义列$m^{2}-m=2$且$m-2\\neq 0$；解得候选值2或$-1$，舍去2定解$m=-1$，选B。",
     "status": "published"
   },
   {
@@ -13277,7 +13277,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P67_G2_param_quadratic_exp",
-    "operationSummary": "列k²-3k+2=2且k-3≠0，解得k=0或3；由k≠3舍去3，得k=0。",
+    "operationSummary": "列$k^{2}-3k+2=2$且$k-3\\neq 0$，解得$k=0$或3；由$k\\neq 3$舍去3，得$k=0$。",
     "status": "published"
   },
   {
@@ -13288,7 +13288,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P67_G3_param_abs_exp",
-    "operationSummary": "列|m|-1=2且m-3≠0，解得m=±3；由m≠3舍去3，得m=-3。",
+    "operationSummary": "列$|m|-1=2$且$m-3\\neq 0$，解得$m=\\pm 3$；由$m\\neq 3$舍去3，得$m=-3$。",
     "status": "published"
   },
   {
@@ -13299,7 +13299,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P67_G3_param_abs_exp",
-    "operationSummary": "依定义列|k|-1=2且k-3≠0；解得k=-3。",
+    "operationSummary": "依定义列$|k|-1=2$且$k-3\\neq 0$；解得$k=-3$。",
     "status": "published"
   },
   {
@@ -13310,7 +13310,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P67_G1_identify_concept",
-    "operationSummary": "化简①消去 x²，辨识②③④为二次函数。",
+    "operationSummary": "化简①消去 $x^{2}$，辨识②③④为二次函数。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13334,7 +13334,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P67_G2_def_param_solve",
-    "operationSummary": "第(4)问：由开口向下的抛物线列 m²+m=2 且 m<0，解得 m=-2。",
+    "operationSummary": "第(4)问：由开口向下的抛物线列 $m^{2}+m=2$ 且 $m\\lt 0$，解得 $m=-2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13346,7 +13346,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P68_G1_width_compare",
-    "operationSummary": "计算三个系数绝对值|1/3|<|3/2|<|-2|；按|a|越小开口越大判y=1/3x²开口最大，选A。",
+    "operationSummary": "计算三个系数绝对值$|1/3|\\lt |3/2|\\lt |-2|$；按|a|越小开口越大判$y=1/3x^{2}$开口最大，选A。",
     "status": "published"
   },
   {
@@ -13390,7 +13390,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P68_G2_sign_monotonicity",
-    "operationSummary": "先由定义m²+1=2得m=±1；再由x<0递增判开口向下m<0，定解m=-1，选C。",
+    "operationSummary": "先由定义$m^{2}+1=2$得$m=\\pm 1$；再由$x\\lt 0$递增判开口向下$m\\lt 0$，定解$m=-1$，选C。",
     "status": "published"
   },
   {
@@ -13401,7 +13401,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P68_G2_sign_monotonicity",
-    "operationSummary": "由有最低点取开口向上的m=2（y=4x²）；判对称轴左侧x<0时y随x增大而减小。",
+    "operationSummary": "由有最低点取开口向上的$m=2$（$y=4x^{2}$）；判对称轴左侧$x\\lt 0$时y随x增大而减小。",
     "status": "published"
   },
   {
@@ -13412,7 +13412,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P68_G3_basic_props",
-    "operationSummary": "对比y=2x²与y=-2x²的开口、最值与对称轴；确认共同性质是对称轴均为y轴，选D。",
+    "operationSummary": "对比$y=2x^{2}$与$y=-2x^{2}$的开口、最值与对称轴；确认共同性质是对称轴均为y轴，选D。",
     "status": "published"
   },
   {
@@ -13423,7 +13423,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P68_G4_prop_param_ineq",
-    "operationSummary": "由两抛物线开口向下得1-m<0且m-2<0，解得1<m<2；由x>0时y₂>y₁得m-2>1-m即m>3/2，综上3/2<m<2。",
+    "operationSummary": "由两抛物线开口向下得$1-m\\lt 0$且$m-2\\lt 0$，解得$1\\lt m\\lt 2$；由$x>0$时$y_{2}>y_{1}$得$m-2>1-m$即$m>3/2$，综上$3/2\\lt m\\lt 2$。",
     "status": "published"
   },
   {
@@ -13481,7 +13481,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P70_G1_reverse_path",
-    "operationSummary": "对比y=-x²与y=-(x-2)²+1，锁定a=-1不变；按左加右减、上加下减反推右移2、上移1，选B。",
+    "operationSummary": "对比$y=-x^{2}$与$y=-(x-2)^{2}+1$，锁定$a=-1$不变；按左加右减、上加下减反推右移2、上移1，选B。",
     "status": "published"
   },
   {
@@ -13492,7 +13492,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P70_G1_reverse_path",
-    "operationSummary": "对比y=-1/2x²与y=-1/2(x-2)²，保持a=-1/2不变；按左加右减判为向右平移2个单位长度。",
+    "operationSummary": "对比$y=-1/2x^{2}$与$y=-1/2(x-2)^{2}$，保持$a=-1/2$不变；按左加右减判为向右平移2个单位长度。",
     "status": "published"
   },
   {
@@ -13503,7 +13503,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P70_G2_forward_formula",
-    "operationSummary": "将y=-x²右移1个单位得y=-(x-1)²；再上移2个单位得y=-(x-1)²+2，选B。",
+    "operationSummary": "将$y=-x^{2}$右移1个单位得$y=-(x-1)^{2}$；再上移2个单位得$y=-(x-1)^{2}+2$，选B。",
     "status": "published"
   },
   {
@@ -13514,7 +13514,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P74_G1_general_form",
-    "operationSummary": "取表三点(0,3),(2,-1),(4,3)代入一般式列方程组；解得a=1,b=-4,c=3，得y=x²-4x+3。",
+    "operationSummary": "取表三点$(0,3),(2,-1),(4,3)$代入一般式列方程组；解得$a=1,b=-4,c=3$，得$y=x^{2}-4x+3$。",
     "status": "published"
   },
   {
@@ -13525,7 +13525,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P74_G1_general_form",
-    "operationSummary": "代入(-5,0),(0,5/2),(1,6)到一般式列方程组；解得a=1/2,b=3,c=5/2，得y=1/2x²+3x+5/2。",
+    "operationSummary": "代入$(-5,0),(0,5/2),(1,6)$到一般式列方程组；解得$a=1/2,b=3,c=5/2$，得$y=1/2x^{2}+3x+5/2$。",
     "status": "published"
   },
   {
@@ -13536,7 +13536,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P74_G1_general_form",
-    "operationSummary": "代入A(-1,0),B(2,-3)到y=x²+bx+c列方程组；解得b=-2,c=-3，得y=x²-2x-3。",
+    "operationSummary": "代入$A(-1,0),B(2,-3)$到$y=x^{2}+bx+c$列方程组；解得$b=-2,c=-3$，得$y=x^{2}-2x-3$。",
     "status": "published"
   },
   {
@@ -13547,7 +13547,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P74_G2_vertex_form",
-    "operationSummary": "由x=4有最高点得h=4，代入(1,-3)解得a=-1/3；回代得y=-1/3(x-4)²。",
+    "operationSummary": "由$x=4$有最高点得$h=4$，代入$(1,-3)$解得$a=-1/3$；回代得$y=-1/3(x-4)^{2}$。",
     "status": "published"
   },
   {
@@ -13558,7 +13558,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P74_G2_vertex_form",
-    "operationSummary": "设顶点式y=a(x-3)²-1，代入(0,-4)解得a=-1/3；回代得y=-1/3(x-3)²-1。",
+    "operationSummary": "设顶点式$y=a(x-3)^{2}-1$，代入$(0,-4)$解得$a=-1/3$；回代得$y=-1/3(x-3)^{2}-1$。",
     "status": "published"
   },
   {
@@ -13569,7 +13569,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P74_G2_vertex_form",
-    "operationSummary": "由顶点(3,-2)设y=a(x-3)²-2，代入P(0,7)得a=1；展开得y=x²-6x+7。",
+    "operationSummary": "由顶点$(3,-2)$设$y=a(x-3)^{2}-2$，代入P(0,7)得$a=1$；展开得$y=x^{2}-6x+7$。",
     "status": "published"
   },
   {
@@ -13580,7 +13580,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P74_G3_intercept_form",
-    "operationSummary": "设交点式y=a(x+1)(x-2)，代入(1,2)解得a=-1；展开为一般式y=-x²+x+2。",
+    "operationSummary": "设交点式$y=a(x+1)(x-2)$，代入(1,2)解得$a=-1$；展开为一般式$y=-x^{2}+x+2$。",
     "status": "published"
   },
   {
@@ -13603,7 +13603,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P74_G1_general_form",
-    "operationSummary": "代入 (1,0),(0,3) 求得 y=-x²-2x+3。",
+    "operationSummary": "代入 (1,0),(0,3) 求得 $y=-x^{2}-2x+3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13615,7 +13615,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P74_G1_general_form",
-    "operationSummary": "代 A(2,3),B(-1,6) 求得 y=-x²+7。",
+    "operationSummary": "代 $A(2,3),B(-1,6)$ 求得 $y=-x^{2}+7$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13627,7 +13627,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P74_G1_general_form",
-    "operationSummary": "由表格三点待定系数求 y=x²-4x+3。",
+    "operationSummary": "由表格三点待定系数求 $y=x^{2}-4x+3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13639,7 +13639,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P74_G1_general_form",
-    "operationSummary": "由对称性得 B(3,0) 并求解析式 y=-x²+2x+3。",
+    "operationSummary": "由对称性得 B(3,0) 并求解析式 $y=-x^{2}+2x+3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13662,7 +13662,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P73_G1_interval_extremum",
-    "operationSummary": "配方得(x+2)²+1，开口向上且x=-2在[-3,0]内；x=-2取最小1，x=0更远取最大5，得1≤y≤5。",
+    "operationSummary": "配方得$(x+2)^{2}+1$，开口向上且$x=-2$在$[-3,0]$内；$x=-2$取最小1，$x=0$更远取最大5，得$1\\le y\\le 5$。",
     "status": "published"
   },
   {
@@ -13673,7 +13673,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P73_G1_interval_extremum",
-    "operationSummary": "开口向上且对称轴x=-1在(-3,0)内；算x=-3,-1,0对应值0,-4,-3，得-4≤y<0。",
+    "operationSummary": "开口向上且对称轴$x=-1$在$(-3,0)$内；算$x=-3,-1,0$对应值$0,-4,-3$，得$-4\\le y\\lt 0$。",
     "status": "published"
   },
   {
@@ -13695,7 +13695,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P73_G1_interval_extremum",
-    "operationSummary": "配方得 (x+1)²，在 -2<m<2 上求得值域 0≤n<9。",
+    "operationSummary": "配方得 $(x+1)^{2}$，在 $-2\\lt m\\lt 2$ 上求得值域 $0\\le n\\lt 9$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13707,7 +13707,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P69_G1_read_vertex_axis",
-    "operationSummary": "对照顶点式y=-(x-1)²+2提取h=1,k=2；直接读出顶点坐标(1,2)，选B。",
+    "operationSummary": "对照顶点式$y=-(x-1)^{2}+2$提取$h=1,k=2$；直接读出顶点坐标(1,2)，选B。",
     "status": "published"
   },
   {
@@ -13718,7 +13718,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P69_G1_read_vertex_axis",
-    "operationSummary": "对照y=-2(x+3)²+5提取a=-2,h=-3,k=5；读出对称轴直线x=-3。",
+    "operationSummary": "对照$y=-2(x+3)^{2}+5$提取$a=-2,h=-3,k=5$；读出对称轴直线$x=-3$。",
     "status": "published"
   },
   {
@@ -13729,7 +13729,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P69_G1_read_vertex_axis",
-    "operationSummary": "提取y=-1/2(x-2)²的a=-1/2<0,h=2,k=0；读出开口向下、对称轴x=2、顶点(2,0)。",
+    "operationSummary": "提取$y=-1/2(x-2)^{2}$的$a=-1/2\\lt 0,h=2,k=0$；读出开口向下、对称轴$x=2$、顶点(2,0)。",
     "status": "published"
   },
   {
@@ -13740,7 +13740,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P69_G2_compare_y_by_dist",
-    "operationSummary": "确定y=x²+k开口向上、对称轴为y轴，A、B到轴距离为2和3；离对称轴越近y越小，得y₁<y₂，选B。",
+    "operationSummary": "确定$y=x^{2}+k$开口向上、对称轴为y轴，A、B到轴距离为2和3；离对称轴越近y越小，得$y_{1}\\lt y_{2}$，选B。",
     "status": "published"
   },
   {
@@ -13751,7 +13751,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P69_G2_compare_y_by_dist",
-    "operationSummary": "将(1,y₃)对称到(-1,y₃)，按x<0时y随x增大而减小；由-1<-1/2<-1/5得y₃>y₁>y₂，选D。",
+    "operationSummary": "将$(1,y_{3})$对称到$(-1,y_{3})$，按$x\\lt 0$时y随x增大而减小；由$-1\\lt -1/2\\lt -1/5$得$y_{3}>y_{1}>y_{2}$，选D。",
     "status": "published"
   },
   {
@@ -13762,7 +13762,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P69_G2_compare_y_by_dist",
-    "operationSummary": "将(-1,y₁)对称到(1,y₁)，由a=-2<0得x>0时递减；由1<2<3得y₁>y₂>y₃，选D。",
+    "operationSummary": "将$(-1,y_{1})$对称到$(1,y_{1})$，由$a=-2\\lt 0$得$x>0$时递减；由$1\\lt 2\\lt 3$得$y_{1}>y_{2}>y_{3}$，选D。",
     "status": "published"
   },
   {
@@ -13773,7 +13773,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P69_G3_monotonicity_judge",
-    "operationSummary": "由y=x²+1中a=1>0且对称轴为y轴，判x>0时递增；由x₁>x₂>0得y₁>y₂。",
+    "operationSummary": "由$y=x^{2}+1$中$a=1>0$且对称轴为y轴，判$x>0$时递增；由$x_{1}>x_{2}>0$得$y_{1}>y_{2}$。",
     "status": "published"
   },
   {
@@ -13784,7 +13784,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P69_G3_monotonicity_judge",
-    "operationSummary": "提取y=-2(x-2)²+1的a=-2<0、顶点(2,1)、对称轴x=2，验证A、B、C正确；判x<2时递增故D错，选D。",
+    "operationSummary": "提取$y=-2(x-2)^{2}+1$的$a=-2\\lt 0$、顶点(2,1)、对称轴$x=2$，验证A、B、C正确；判$x\\lt 2$时递增故D错，选D。",
     "status": "published"
   },
   {
@@ -13795,7 +13795,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P69_G3_monotonicity_judge",
-    "operationSummary": "由(1)得y=-1/3(x-4)²对称轴x=4且a=-1/3<0；判x>4时y随x增大而减小。",
+    "operationSummary": "由(1)得$y=-1/3(x-4)^{2}$对称轴$x=4$且$a=-1/3\\lt 0$；判$x>4$时y随x增大而减小。",
     "status": "published"
   },
   {
@@ -13806,7 +13806,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P69_G4_open_quadrant_compare",
-    "operationSummary": "由y=(a+3)x²-5对称轴为y轴且不过第一象限判开口向下；列a+3<0解得a<-3。",
+    "operationSummary": "由$y=(a+3)x^{2}-5$对称轴为y轴且不过第一象限判开口向下；列$a+3\\lt 0$解得$a\\lt -3$。",
     "status": "published"
   },
   {
@@ -13817,7 +13817,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P69_G4_open_quadrant_compare",
-    "operationSummary": "分别读取y=x²与y₁=3x²-1/2的开口、对称轴与顶点；写出相同点(开口向上、对称轴y轴)与不同点(顶点与开口大小)。",
+    "operationSummary": "分别读取$y=x^{2}$与$y_{1}=3x^{2}-1/2$的开口、对称轴与顶点；写出相同点(开口向上、对称轴y轴)与不同点(顶点与开口大小)。",
     "status": "published"
   },
   {
@@ -13864,7 +13864,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P69_G1_read_vertex_axis",
-    "operationSummary": "从 y=(x-3)²-5 直接读出顶点坐标 (3,-5)。",
+    "operationSummary": "从 $y=(x-3)^{2}-5$ 直接读出顶点坐标 $(3,-5)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -13943,7 +13943,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P76_graph_ineq_line",
-    "operationSummary": "联立解得交点横坐标-1与2；取抛物线在直线下方得x≤-1或x≥2。",
+    "operationSummary": "联立解得交点横坐标$-1$与2；取抛物线在直线下方得$x\\le -1$或$x\\ge 2$。",
     "status": "published"
   },
   {
@@ -13954,7 +13954,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P76_graph_ineq_transform",
-    "operationSummary": "移项化为ax²+bx+c≥mx+n；由交点1,3取上方含端点1≤x≤3。",
+    "operationSummary": "移项化为$ax^{2}+bx+c\\ge mx+n$；由交点1,3取上方含端点$1\\le x\\le 3$。",
     "status": "published"
   },
   {
@@ -13965,7 +13965,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P76_graph_ineq_transform",
-    "operationSummary": "移项化为ax²+bx+c>mx+n；看图取上方区间x<-1或x>4。",
+    "operationSummary": "移项化为$ax^{2}+bx+c>mx+n$；看图取上方区间$x\\lt -1$或$x>4$。",
     "status": "published"
   },
   {
@@ -13987,7 +13987,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P76_graph_approx_root",
-    "operationSummary": "由图定两根在(-2,-1)与(5,6)间；试值异号估得x₁≈-1.2,x₂≈5.2。",
+    "operationSummary": "由图定两根在$(-2,-1)$与(5,6)间；试值异号估得$x_{1}$≈$-1.2,x_{2}$≈5.2。",
     "status": "published"
   },
   {
@@ -13998,7 +13998,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P76_graph_approx_root",
-    "operationSummary": "转化为抛物线与直线y=2的交点横坐标；由图直接估得x₁≈-3.4,x₂≈1.4。",
+    "operationSummary": "转化为抛物线与直线$y=2$的交点横坐标；由图直接估得$x_{1}$≈$-3.4,x_{2}$≈1.4。",
     "status": "published"
   },
   {
@@ -14045,7 +14045,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P71_G1_complete_square",
-    "operationSummary": "配方化y=x²-6x+4为(x-3)²-5，选A。",
+    "operationSummary": "配方化$y=x^{2}-6x+4$为$(x-3)^{2}-5$，选A。",
     "status": "published"
   },
   {
@@ -14056,7 +14056,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P71_G1_complete_square",
-    "operationSummary": "配方化y=x²-4x-6为顶点式y=(x-2)²-10。",
+    "operationSummary": "配方化$y=x^{2}-4x-6$为顶点式$y=(x-2)^{2}-10$。",
     "status": "published"
   },
   {
@@ -14067,7 +14067,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P71_G1_complete_square",
-    "operationSummary": "配方得y=(x+1)²-4；直接读出顶点坐标(-1,-4)。",
+    "operationSummary": "配方得$y=(x+1)^{2}-4$；直接读出顶点坐标$(-1,-4)$。",
     "status": "published"
   },
   {
@@ -14100,7 +14100,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P71_G3_y_intercept",
-    "operationSummary": "令x=0代入y=x²-2x+1得y=1，交点(0,1)。",
+    "operationSummary": "令$x=0$代入$y=x^{2}-2x+1$得$y=1$，交点(0,1)。",
     "status": "published"
   },
   {
@@ -14133,7 +14133,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P75_x_intercept_solve",
-    "operationSummary": "令y=0得x²+2x-3=0；因式分解得x₁=1,x₂=-3，另一交点为(-3,0)。",
+    "operationSummary": "令$y=0$得$x^{2}+2x-3=0$；因式分解得$x_{1}=1,x_{2}=-3$，另一交点为$(-3,0)$。",
     "status": "published"
   },
   {
@@ -14144,7 +14144,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P75_x_intercept_solve",
-    "operationSummary": "令y=0并消去a>0得x²+4x-5=0；解得x=-5或1，取左侧交点M(-5,0)。",
+    "operationSummary": "令$y=0$并消去$a>0$得$x^{2}+4x-5=0$；解得$x=-5$或1，取左侧交点$M(-5,0)$。",
     "status": "published"
   },
   {
@@ -14155,7 +14155,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P75_x_intercept_solve",
-    "operationSummary": "由对称轴x=k=1得y=x²-2x-8；令y=0解得交点(4,0)和(-2,0)。",
+    "operationSummary": "由对称轴$x=k=1$得$y=x^{2}-2x-8$；令$y=0$解得交点(4,0)和$(-2,0)$。",
     "status": "published"
   },
   {
@@ -14166,7 +14166,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P75_x_intercept_dist",
-    "operationSummary": "令y=0解-x²+2x+3=0得x₁=-1,x₂=3；算间距AB=3-(-1)=4。",
+    "operationSummary": "令$y=0$解$-x^{2}+2x+3=0$得$x_{1}=-1,x_{2}=3$；算间距$AB=3-(-1)=4$。",
     "status": "published"
   },
   {
@@ -14177,7 +14177,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P75_x_intercept_dist",
-    "operationSummary": "令y=0解x²-x-6=0得x=3或-2；算间距AB=3-(-2)=5。",
+    "operationSummary": "令$y=0$解$x^{2}-x-6=0$得$x=3$或$-2$；算间距$AB=3-(-2)=5$。",
     "status": "published"
   },
   {
@@ -14199,7 +14199,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P75_symmetry_intercept",
-    "operationSummary": "由图读对称轴x=2及交点横坐标3；由(x₁+3)/2=2得两根x₁=1,x₂=3。",
+    "operationSummary": "由图读对称轴$x=2$及交点横坐标3；由$(x_{1}+3)/2=2$得两根$x_{1}=1,x_{2}=3$。",
     "status": "published"
   },
   {
@@ -14210,7 +14210,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P75_delta_param",
-    "operationSummary": "分a+2=0一次函数得a=-2；a+2≠0时令Δ=0解得a=-3。",
+    "operationSummary": "分$a+2=0$一次函数得$a=-2$；$a+2\\neq 0$时令Δ=0解得$a=-3$。",
     "status": "published"
   },
   {
@@ -14221,7 +14221,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P75_delta_always_intersect",
-    "operationSummary": "算Δ=4k²+16k+16=4(k+2)²≥0；证得抛物线与x轴恒有交点。",
+    "operationSummary": "算Δ=$4k^{2}+16k+16=4(k+2)^{2}\\ge 0$；证得抛物线与x轴恒有交点。",
     "status": "published"
   },
   {
@@ -14232,7 +14232,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P75_delta_always_intersect",
-    "operationSummary": "令y=0算Δ=(m-2)²+4>0；证得抛物线与x轴恒有两交点。",
+    "operationSummary": "令$y=0$算Δ=$(m-2)^{2}+4>0$；证得抛物线与x轴恒有两交点。",
     "status": "published"
   },
   {
@@ -14254,7 +14254,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P77_vertical_area",
-    "operationSummary": "定D(1,-4),C(0,-3)及BC∥x轴算得S△BCD=1；设P列铅垂高面积方程解得P₁,P₂坐标。",
+    "operationSummary": "定$D(1,-4),C(0,-3)$及$BC\\parallel x$轴算得$S\\triangle BCD=1$；设P列铅垂高面积方程解得$P_{1},P_{2}$坐标。",
     "status": "published"
   },
   {
@@ -14276,7 +14276,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P77_symmetry_extremum",
-    "operationSummary": "求直线AC为y=3x+3，由三点共线定|PA-PC|最大；代x=1得P(1,6)，算最大值AC=√10。",
+    "operationSummary": "求直线AC为$y=3x+3$，由三点共线定$|PA-PC|$最大；代$x=1$得P(1,6)，算最大值$AC=\\sqrt{10}$。",
     "status": "published"
   },
   {
@@ -14287,7 +14287,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P77_isosceles_exist",
-    "operationSummary": "设P(t,-t²+2t+3)，由PC=PD列方程8t²-12t-15=0；解得t并按0<t<3取舍得P坐标。",
+    "operationSummary": "设$P(t,-t^{2}+2t+3)$，由$PC=PD$列方程$8t^{2}-12t-15=0$；解得t并按$0\\lt t\\lt 3$取舍得P坐标。",
     "status": "published"
   },
   {
@@ -14298,7 +14298,7 @@
     "order": 1,
     "role": "primary",
     "subType": "投掷类抛物线求解析式与落点判定",
-    "operationSummary": "由顶点(0,3.5)设y=ax²+3.5，代篮圈(1.5,3.05)求得a=-1/5；代x=-2.5等关键点逐项核对选项得A正确。",
+    "operationSummary": "由顶点(0,3.5)设$y=ax^{2}+3.5$，代篮圈(1.5,3.05)求得$a=-1/5$；代$x=-2.5$等关键点逐项核对选项得A正确。",
     "status": "published"
   },
   {
@@ -14309,7 +14309,7 @@
     "order": 2,
     "role": "primary",
     "subType": "投掷类抛物线求解析式与落点判定",
-    "operationSummary": "由顶点(5,4)设顶点式，代(0,2)求得y=-2/25(x-5)²+4；令y=0得正根x=5+5√2>10，判定能得满分。",
+    "operationSummary": "由顶点(5,4)设顶点式，代(0,2)求得$y=-2/25(x-5)^{2}+4$；令$y=0$得正根$x=5+5\\sqrt{2}>10$，判定能得满分。",
     "status": "published"
   },
   {
@@ -14320,7 +14320,7 @@
     "order": 3,
     "role": "primary",
     "subType": "投掷类抛物线求解析式与落点判定",
-    "operationSummary": "由顶点(6,5)与(0,2)求得y=-1/12(x-6)²+5；令y=11/12得x=13，结合筐长1得12<m<13。",
+    "operationSummary": "由顶点(6,5)与(0,2)求得$y=-1/12(x-6)^{2}+5$；令$y=11/12$得$x=13$，结合筐长1得$12\\lt m\\lt 13$。",
     "status": "published"
   },
   {
@@ -14331,7 +14331,7 @@
     "order": 4,
     "role": "primary",
     "subType": "容器与池塘截面建系求宽深",
-    "operationSummary": "以杯底O为原点设y=ax²，代B(5,4)得y=4/25x²；代水深y=2解得x=±5√2/2，得水面宽5√2。",
+    "operationSummary": "以杯底O为原点设$y=ax^{2}$，代B(5,4)得$y=4/25x^{2}$；代水深$y=2$解得$x=\\pm 5\\sqrt{2}/2$，得水面宽$5\\sqrt{2}$。",
     "status": "published"
   },
   {
@@ -14342,7 +14342,7 @@
     "order": 5,
     "role": "primary",
     "subType": "容器与池塘截面建系求宽深",
-    "operationSummary": "设y=ax²-5，代(15,0)求得y=1/45x²-5；分别代x=12与x=6算水深3.2m与0.8m，核对各结论。",
+    "operationSummary": "设$y=ax^{2}-5$，代(15,0)求得$y=1/45x^{2}-5$；分别代$x=12$与$x=6$算水深3.2m与0.8m，核对各结论。",
     "status": "published"
   },
   {
@@ -14353,7 +14353,7 @@
     "order": 6,
     "role": "primary",
     "subType": "容器与池塘截面建系求宽深",
-    "operationSummary": "以碗底为原点设y=ax²，代(14,9.8)得y=1/20x²；代y=9.8-4.8=5解得x=±10，得汤面宽20cm。",
+    "operationSummary": "以碗底为原点设$y=ax^{2}$，代(14,9.8)得$y=1/20x^{2}$；代$y=9.8-4.8=5$解得$x=\\pm 10$，得汤面宽20cm。",
     "status": "published"
   },
   {
@@ -14364,7 +14364,7 @@
     "order": 7,
     "role": "primary",
     "subType": "拱桥拱门建系求解析式与高宽",
-    "operationSummary": "以底边中点建系，由(±5,0)设交点式并代(4,3)得a=-1/3；代x=0算得拱门高度为25/3m。",
+    "operationSummary": "以底边中点建系，由$(\\pm 5,0)$设交点式并代(4,3)得$a=-1/3$；代$x=0$算得拱门高度为$25/3m$。",
     "status": "published"
   },
   {
@@ -14375,7 +14375,7 @@
     "order": 8,
     "role": "primary",
     "subType": "拱桥拱门建系求解析式与高宽",
-    "operationSummary": "以拱顶为原点设y=ax²，代(2,-2)得y=-1/2x²；分别代x=2.5算下降1.125m、代y=-4算宽增4√2-4。",
+    "operationSummary": "以拱顶为原点设$y=ax^{2}$，代$(2,-2)$得$y=-1/2x^{2}$；分别代$x=2.5$算下降1.125m、代$y=-4$算宽增$4\\sqrt{2}-4$。",
     "status": "published"
   },
   {
@@ -14397,7 +14397,7 @@
     "order": 10,
     "role": "primary",
     "subType": "拱门隧道建系求解析式",
-    "operationSummary": "以地面中点为原点得顶点(0,4)和立柱点(3,1)；设y=ax²+4代入(3,1)求得y=-1/3x²+4。",
+    "operationSummary": "以地面中点为原点得顶点(0,4)和立柱点(3,1)；设$y=ax^{2}+4$代入(3,1)求得$y=-1/3x^{2}+4$。",
     "status": "published"
   },
   {
@@ -14408,7 +14408,7 @@
     "order": 11,
     "role": "primary",
     "subType": "拱门隧道建系求解析式",
-    "operationSummary": "以O为原点得顶点(8,8)且过(0,0)，设y=a(x-8)²+8；代入(0,0)求得a=-1/8，化为y=-1/8x²+2x。",
+    "operationSummary": "以O为原点得顶点(8,8)且过(0,0)，设$y=a(x-8)^{2}+8$；代入(0,0)求得$a=-1/8$，化为$y=-1/8x^{2}+2x$。",
     "status": "published"
   },
   {
@@ -14419,7 +14419,7 @@
     "order": 12,
     "role": "primary",
     "subType": "拱门隧道建系求解析式",
-    "operationSummary": "以路面中点为原点得顶点(0,9)和端点(15,0)；设y=ax²+9代入(15,0)求得y=-0.04x²+9(-15≤x≤15)。",
+    "operationSummary": "以路面中点为原点得顶点(0,9)和端点(15,0)；设$y=ax^{2}+9$代入(15,0)求得$y=-0.04x^{2}+9(-15\\le x\\le 15)$。",
     "status": "published"
   },
   {
@@ -14463,7 +14463,7 @@
     "order": 16,
     "role": "primary",
     "subType": "喷泉与绳索建系求解析式",
-    "operationSummary": "由建系得顶点(3,2)且过(0,1)，设y=a(x-3)²+2；代入(0,1)得a=-1/9，化为y=-1/9x²+2/3x+1。",
+    "operationSummary": "由建系得顶点(3,2)且过(0,1)，设$y=a(x-3)^{2}+2$；代入(0,1)得$a=-1/9$，化为$y=-1/9x^{2}+2/3x+1$。",
     "status": "published"
   },
   {
@@ -14474,7 +14474,7 @@
     "order": 17,
     "role": "primary",
     "subType": "喷泉与绳索建系求解析式",
-    "operationSummary": "由顶点(1,3)与(0,2.25)求得y=-0.75(x-1)²+3(x≥0)；令y=0取正根得最大水平距离3m。",
+    "operationSummary": "由顶点(1,3)与(0,2.25)求得$y=-0.75(x-1)^{2}+3(x\\ge 0)$；令$y=0$取正根得最大水平距离3m。",
     "status": "published"
   },
   {
@@ -14485,7 +14485,7 @@
     "order": 18,
     "role": "primary",
     "subType": "喷泉与绳索建系求解析式",
-    "operationSummary": "由表中对称点(10,10),(20,10)定顶点(15,11.25)；设顶点式代入(10,10)求得y=-0.05(x-15)²+11.25。",
+    "operationSummary": "由表中对称点(10,10),(20,10)定顶点(15,11.25)；设顶点式代入(10,10)求得$y=-0.05(x-15)^{2}+11.25$。",
     "status": "published"
   },
   {
@@ -14540,7 +14540,7 @@
     "order": 23,
     "role": "primary",
     "subType": "已知抛物线求跨度或最值",
-    "operationSummary": "将(0,1.25)与(5,0)代入y=-0.25x²+bx+c求解析式；配方求顶点纵坐标得最大高度2.25m。",
+    "operationSummary": "将(0,1.25)与(5,0)代入$y=-0.25x^{2}+bx+c$求解析式；配方求顶点纵坐标得最大高度2.25m。",
     "status": "published"
   },
   {
@@ -14562,7 +14562,7 @@
     "order": 25,
     "role": "primary",
     "subType": "拱门隧道建系求解析式",
-    "operationSummary": "以 A 为原点写出顶点 (6,4) 并求 y=-1/9x²+4/3x。",
+    "operationSummary": "以 A 为原点写出顶点 (6,4) 并求 $y=-1/9x^{2}+4/3x$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -14598,7 +14598,7 @@
     "order": 28,
     "role": "primary",
     "subType": "拱门隧道建系求解析式",
-    "operationSummary": "建系求菜罩抛物线 y=-2/45x²+40。",
+    "operationSummary": "建系求菜罩抛物线 $y=-2/45x^{2}+40$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -14610,7 +14610,7 @@
     "order": 1,
     "role": "primary",
     "subType": "矩形面积最值",
-    "operationSummary": "设BE=x得DG=2x，列面积y=(8-x)(8+2x)=-2x²+8x+64；配方得y=-2(x-2)²+72，由-2<0得x=2时面积最大。",
+    "operationSummary": "设$BE=x$得$DG=2x$，列面积$y=(8-x)(8+2x)=-2x^{2}+8x+64$；配方得$y=-2(x-2)^{2}+72$，由$-2\\lt 0$得$x=2$时面积最大。",
     "status": "published"
   },
   {
@@ -14621,7 +14621,7 @@
     "order": 2,
     "role": "primary",
     "subType": "矩形面积最值",
-    "operationSummary": "设AB=x，由4根横档得AD=36-2x，列面积S=x(36-2x)；配方得S=-2(x-9)²+162，核对0<x<18得x=9时最大面积162。",
+    "operationSummary": "设$AB=x$，由4根横档得$AD=36-2x$，列面积$S=x(36-2x)$；配方得$S=-2(x-9)^{2}+162$，核对$0\\lt x\\lt 18$得$x=9$时最大面积162。",
     "status": "published"
   },
   {
@@ -14643,7 +14643,7 @@
     "order": 4,
     "role": "primary",
     "subType": "矩形小路菜地面积建模与最值",
-    "operationSummary": "设菜地宽为x，由长宽比3:2得长为1.5x；用总面积减菜地面积得小路面积S=24-1.5x²。",
+    "operationSummary": "设菜地宽为x，由长宽比3:2得长为1.5x；用总面积减菜地面积得小路面积$S=24-1.5x^{2}$。",
     "status": "published"
   },
   {
@@ -14654,7 +14654,7 @@
     "order": 5,
     "role": "primary",
     "subType": "矩形小路菜地面积建模与最值",
-    "operationSummary": "由劳作覆盖限制列不等式组定1≤x<3，结合y=2(x-3.5)²-0.5；开口向上且对称轴x=3.5在区间右侧，取x=1得最大面积12。",
+    "operationSummary": "由劳作覆盖限制列不等式组定$1\\le x\\lt 3$，结合$y=2(x-3.5)^{2}-0.5$；开口向上且对称轴$x=3.5$在区间右侧，取$x=1$得最大面积12。",
     "status": "published"
   },
   {
@@ -14665,7 +14665,7 @@
     "order": 6,
     "role": "primary",
     "subType": "动点线段代数式表示",
-    "operationSummary": "由路程=速度×时间得AP=t、BQ=2t；由线段差得CQ=BC-BQ=12-2t。",
+    "operationSummary": "由路程=速度×时间得$AP=t$、$BQ=2t$；由线段差得$CQ=BC-BQ=12-2t$。",
     "status": "published"
   },
   {
@@ -14687,7 +14687,7 @@
     "order": 8,
     "role": "primary",
     "subType": "动点直角三角形面积最值",
-    "operationSummary": "设时间t，表示BP=12-2t、BQ=4t，列面积S=-4t²+24t；配方得S=-4(t-3)²+36，核对0<t<6得t=3时面积最大。",
+    "operationSummary": "设时间t，表示$BP=12-2t$、$BQ=4t$，列面积$S=-4t^{2}+24t$；配方得$S=-4(t-3)^{2}+36$，核对$0\\lt t\\lt 6$得$t=3$时面积最大。",
     "status": "published"
   },
   {
@@ -14698,7 +14698,7 @@
     "order": 9,
     "role": "primary",
     "subType": "动点直角三角形面积最值",
-    "operationSummary": "列△PBQ面积S=t(5-t)=-t²+5t，结合停止条件定0<t≤2；对称轴t=2.5在区间右侧，由增减性得t=2时最大面积6。",
+    "operationSummary": "列$\\triangle PBQ$面积$S=t(5-t)=-t^{2}+5t$，结合停止条件定$0\\lt t\\le 2$；对称轴$t=2.5$在区间右侧，由增减性得$t=2$时最大面积6。",
     "status": "published"
   },
   {
@@ -14709,7 +14709,7 @@
     "order": 1,
     "role": "primary",
     "subType": "列销售利润二次函数解析式",
-    "operationSummary": "降价x元后单盒利润为20-x-10，日销量为500+10x；按单件利润×销量得y=(20-x-10)(500+10x)。",
+    "operationSummary": "降价x元后单盒利润为$20-x-10$，日销量为$500+10x$；按单件利润×销量得$y=(20-x-10)(500+10x)$。",
     "status": "published"
   },
   {
@@ -14731,7 +14731,7 @@
     "order": 3,
     "role": "primary",
     "subType": "列销售利润二次函数解析式",
-    "operationSummary": "涨价x元后单本利润为x+8，日销量为40-2x；相乘整理得y=-2x²+24x+320，由销量非负定0≤x≤20。",
+    "operationSummary": "涨价x元后单本利润为$x+8$，日销量为$40-2x$；相乘整理得$y=-2x^{2}+24x+320$，由销量非负定$0\\le x\\le 20$。",
     "status": "published"
   },
   {
@@ -14742,7 +14742,7 @@
     "order": 4,
     "role": "primary",
     "subType": "配方直接求最大利润与定价",
-    "operationSummary": "列总利润w=(a-100)(200-a)=-a²+300a-20000；配方得w=-(a-150)²+2500，得定价150元时利润最大。",
+    "operationSummary": "列总利润$w=(a-100)(200-a)=-a^{2}+300a-20000$；配方得$w=-(a-150)^{2}+2500$，得定价150元时利润最大。",
     "status": "published"
   },
   {
@@ -14753,7 +14753,7 @@
     "order": 5,
     "role": "primary",
     "subType": "涨价与整数最优利润求解",
-    "operationSummary": "设提高x个2元，列y=(10+2x)(100-10x)=-20(x-2.5)²+1125；因x为整数取x=2或3，结合投资少选x=3即提高6元。",
+    "operationSummary": "设提高x个2元，列$y=(10+2x)(100-10x)=-20(x-2.5)^{2}+1125$；因x为整数取$x=2$或3，结合投资少选$x=3$即提高6元。",
     "status": "published"
   },
   {
@@ -14764,7 +14764,7 @@
     "order": 6,
     "role": "primary",
     "subType": "涨价与整数最优利润求解",
-    "operationSummary": "列利润y=(x-40)(50-(x-180)/10)=-0.1x²+72x-2720；配方得y=-0.1(x-360)²+10240，得x=360时最大利润10240。",
+    "operationSummary": "列利润$y=(x-40)(50-(x-180)/10)=-0.1x^{2}+72x-2720$；配方得$y=-0.1(x-360)^{2}+10240$，得$x=360$时最大利润10240。",
     "status": "published"
   },
   {
@@ -14775,7 +14775,7 @@
     "order": 7,
     "role": "primary",
     "subType": "涨价与整数最优利润求解",
-    "operationSummary": "将(1)式配方得y=-2(x-6)²+392，核对0≤6≤20；得x=6时最大利润392元，还原售价为18+6=24元。",
+    "operationSummary": "将(1)式配方得$y=-2(x-6)^{2}+392$，核对$0\\le 6\\le 20$；得$x=6$时最大利润392元，还原售价为$18+6=24$元。",
     "status": "published"
   },
   {
@@ -14786,7 +14786,7 @@
     "order": 8,
     "role": "primary",
     "subType": "降价调价配方求最大利润与定价",
-    "operationSummary": "将利润式配方得y=-20(x-2.5)²+6125，核对0≤2.5≤20；x=2.5时利润最大，还原定价为60-2.5=57.5元。",
+    "operationSummary": "将利润式配方得$y=-20(x-2.5)^{2}+6125$，核对$0\\le 2.5\\le 20$；$x=2.5$时利润最大，还原定价为$60-2.5=57.5$元。",
     "status": "published"
   },
   {
@@ -14797,7 +14797,7 @@
     "order": 9,
     "role": "primary",
     "subType": "降价调价配方求最大利润与定价",
-    "operationSummary": "设降价x元，列w=(10-x)(60+10x)=-10(x-2)²+640；得x=2时最大利润640元，还原售价为40-2=38元。",
+    "operationSummary": "设降价x元，列$w=(10-x)(60+10x)=-10(x-2)^{2}+640$；得$x=2$时最大利润640元，还原售价为$40-2=38$元。",
     "status": "published"
   },
   {
@@ -14808,7 +14808,7 @@
     "order": 10,
     "role": "primary",
     "subType": "限价约束下利润最值求解",
-    "operationSummary": "列W=(50-x)(300+10x)=-10(x-10)²+16000，由单盒利润定20≤x≤40；对称轴x=10在区间左侧且开口向下，取x=20得最大利润15000。",
+    "operationSummary": "列$W=(50-x)(300+10x)=-10(x-10)^{2}+16000$，由单盒利润定$20\\le x\\le 40$；对称轴$x=10$在区间左侧且开口向下，取$x=20$得最大利润15000。",
     "status": "published"
   },
   {
@@ -14819,7 +14819,7 @@
     "order": 11,
     "role": "primary",
     "subType": "限价约束下利润最值求解",
-    "operationSummary": "列w=(x-20)[40-2(x-30)]=-2x²+140x-2000，由限价定30≤x≤40；配方得w=-2(x-35)²+450，顶点在区间内得售价35元最大利润450。",
+    "operationSummary": "列$w=(x-20)[40-2(x-30)]=-2x^{2}+140x-2000$，由限价定$30\\le x\\le 40$；配方得$w=-2(x-35)^{2}+450$，顶点在区间内得售价35元最大利润450。",
     "status": "published"
   },
   {
@@ -14842,7 +14842,7 @@
     "order": 14,
     "role": "primary",
     "subType": "列销售利润二次函数解析式",
-    "operationSummary": "建立利润函数 y=-20x²+100x+6000 (0≤x≤20)。",
+    "operationSummary": "建立利润函数 $y=-20x^{2}+100x+6000 (0\\le x\\le 20)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -14854,7 +14854,7 @@
     "order": 15,
     "role": "primary",
     "subType": "配方直接求最大利润与定价",
-    "operationSummary": "第(1)问：由单件利润 (x+20) 乘日销量 (100-2x)，化简得 y=-2x²+60x+2000。",
+    "operationSummary": "第(1)问：由单件利润 $(x+20)$ 乘日销量 $(100-2x)$，化简得 $y=-2x^{2}+60x+2000$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -14866,7 +14866,7 @@
     "order": 12,
     "role": "primary",
     "subType": "配方直接求最大利润与定价",
-    "operationSummary": "第(2)问：将 y=-2x²+60x+2000 配方得 -2(x-15)²+2450，求得最大日利润 2450 元。",
+    "operationSummary": "第(2)问：将 $y=-2x^{2}+60x+2000$ 配方得 $-2(x-15)^{2}+2450$，求得最大日利润 2450 元。",
     "status": "published"
   },
   {
@@ -14998,7 +14998,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P81_G4_circumcenter_grid",
-    "operationSummary": "5×5 网格作 AC、BC 中垂线定外心 F。",
+    "operationSummary": "$5\\times 5$ 网格作 AC、BC 中垂线定外心 F。",
     "status": "published"
   },
   {
@@ -15031,7 +15031,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P81_G5_compass_circle",
-    "operationSummary": "尺规作 Rt△ABC 两边中垂线定外心 O 并作外接圆。",
+    "operationSummary": "尺规作 $Rt\\triangle ABC$ 两边中垂线定外心 O 并作外接圆。",
     "status": "published"
   },
   {
@@ -15075,7 +15075,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P81_G7_iso_equi_radius",
-    "operationSummary": "三线合一得 BD=4、高 3，列方程 R²=(3-R)²+4² 得 25/6。",
+    "operationSummary": "三线合一得 $BD=4$、高 3，列方程 $R^{2}=(3-R)^{2}+4^{2}$ 得 $25/6$。",
     "status": "published"
   },
   {
@@ -15086,7 +15086,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P81_G7_iso_equi_radius",
-    "operationSummary": "三线合一得 BD=3、高 4，列方程 x²=(4-x)²+3² 得 25/8。",
+    "operationSummary": "三线合一得 $BD=3$、高 4，列方程 $x^{2}=(4-x)^{2}+3^{2}$ 得 $25/8$。",
     "status": "published"
   },
   {
@@ -15097,7 +15097,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P81_G7_iso_equi_radius",
-    "operationSummary": "等边三角形作垂线得 BD=3、OD=r/2，勾股解得 r=2√3。",
+    "operationSummary": "等边三角形作垂线得 $BD=3$、$OD=r/2$，勾股解得 $r=2\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -15372,7 +15372,7 @@
     "order": 44,
     "role": "primary",
     "subType": "P81_G5_compass_circle",
-    "operationSummary": "尺规作 △ABC 外接圆。",
+    "operationSummary": "尺规作 $\\triangle ABC$ 外接圆。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -15396,7 +15396,7 @@
     "order": 46,
     "role": "primary",
     "subType": "P81_G6_right_tri_radius",
-    "operationSummary": "判定直角三角形并用斜边一半求外接圆半径 √13/2。",
+    "operationSummary": "判定直角三角形并用斜边一半求外接圆半径 $\\sqrt{13}/2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -15420,7 +15420,7 @@
     "order": 48,
     "role": "primary",
     "subType": "P81_G7_iso_equi_radius",
-    "operationSummary": "构造 30° 直角三角形求得外接圆半径 √3。",
+    "operationSummary": "构造 $30^\\circ$ 直角三角形求得外接圆半径 $\\sqrt{3}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -15444,7 +15444,7 @@
     "order": 50,
     "role": "primary",
     "subType": "P81_G7_iso_equi_radius",
-    "operationSummary": "由勾股定理求等边三角形外接圆半径与面积 12π。",
+    "operationSummary": "由勾股定理求等边三角形外接圆半径与面积 $12\\pi$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -15468,7 +15468,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P82_G1_negation_relation",
-    "operationSummary": "将“a 是负数（a<0）”精准否定为 a≥0，防漏等号。",
+    "operationSummary": "将“a 是负数（$a\\lt 0$）”精准否定为 $a\\ge 0$，防漏等号。",
     "status": "published"
   },
   {
@@ -15479,7 +15479,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P82_G1_negation_relation",
-    "operationSummary": "区分条件与结论，仅否定结论 ∠A<45° 得 ∠A≥45°。",
+    "operationSummary": "区分条件与结论，仅否定结论 $\\angle A\\lt 45^\\circ$ 得 $\\angle A\\ge 45^\\circ$。",
     "status": "published"
   },
   {
@@ -15490,7 +15490,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P82_G1_negation_relation",
-    "operationSummary": "识别几何结论“不平行”，反设为 l1∥l2。",
+    "operationSummary": "识别几何结论“不平行”，反设为 $l1\\parallel l2$。",
     "status": "published"
   },
   {
@@ -15501,7 +15501,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P82_G2_negation_quantifier",
-    "operationSummary": "将“至少有一个内角 ≥90°”同步否定量词与不等号得“每一个内角都 <90°”。",
+    "operationSummary": "将“至少有一个内角 ≥$90^\\circ$”同步否定量词与不等号得“每一个内角都 <$90^\\circ$”。",
     "status": "published"
   },
   {
@@ -15523,7 +15523,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P82_G2_negation_quantifier",
-    "operationSummary": "将“至少有一个角不大于 45°”否定为“∠A、∠B 都大于 45°”。",
+    "operationSummary": "将“至少有一个角不大于 $45^\\circ$”否定为“$\\angle A$、$\\angle B$ 都大于 $45^\\circ$”。",
     "status": "published"
   },
   {
@@ -15545,7 +15545,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P82_G3_steps_ordering",
-    "operationSummary": "按反设 ∠B≥90°→等腰推两角和 ≥180°→矛盾→存真排定 ③④②①。",
+    "operationSummary": "按反设 $\\angle B\\ge 90^\\circ$→等腰推两角和 ≥$180^\\circ$→矛盾→存真排定 ③④②①。",
     "status": "published"
   },
   {
@@ -15567,7 +15567,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P82_G4_geo_proof",
-    "operationSummary": "反设 l1∥l2→同位角相等→与已知矛盾→存真。",
+    "operationSummary": "反设 $l1\\parallel l2$→同位角相等→与已知矛盾→存真。",
     "status": "published"
   },
   {
@@ -15578,7 +15578,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P82_G4_geo_proof",
-    "operationSummary": "反设 ∠1≠∠2→作辅助平行线→与平行公理矛盾→存真。",
+    "operationSummary": "反设 $\\angle 1\\neq \\angle 2$→作辅助平行线→与平行公理矛盾→存真。",
     "status": "published"
   },
   {
@@ -15589,7 +15589,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P82_G4_geo_proof",
-    "operationSummary": "反设 a 与 b 相交于 P→过 P 有两条直线平行于 c，与平行公理矛盾→a∥b。",
+    "operationSummary": "反设 a 与 b 相交于 P→过 P 有两条直线平行于 c，与平行公理矛盾→$a\\parallel b$。",
     "status": "published"
   },
   {
@@ -15600,7 +15600,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P82_G5_irrational_proof",
-    "operationSummary": "按平方→代偶→化简→推偶顺序排定 √2 无理数证明 ②①④③。",
+    "operationSummary": "按平方→代偶→化简→推偶顺序排定 $\\sqrt{2}$ 无理数证明 ②①④③。",
     "status": "published"
   },
   {
@@ -15611,7 +15611,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P82_G5_irrational_proof",
-    "operationSummary": "补全 √2 无理数反证法关键空（2a²、偶数、互质数、不是）。",
+    "operationSummary": "补全 $\\sqrt{2}$ 无理数反证法关键空（$2a^{2}$、偶数、互质数、不是）。",
     "status": "published"
   },
   {
@@ -15622,7 +15622,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P82_G5_irrational_proof",
-    "operationSummary": "设 √3=q/p 互质→平方推 q、p 均为 3 的倍数→与互质矛盾→√3 为无理数。",
+    "operationSummary": "设 $\\sqrt{3}=q/p$ 互质→平方推 q、p 均为 3 的倍数→与互质矛盾→$\\sqrt{3}$ 为无理数。",
     "status": "published"
   },
   {
@@ -15633,7 +15633,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P82_G6_counterexample",
-    "operationSummary": "代入 a=-3,b=1 满足 a²>4b² 但不满足 a>2b，辨识假命题。",
+    "operationSummary": "代入 $a=-3,b=1$ 满足 $a^{2}>4b^{2}$ 但不满足 $a>2b$，辨识假命题。",
     "status": "published"
   },
   {
@@ -15644,7 +15644,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P82_G6_counterexample",
-    "operationSummary": "排除不满足条件项，选 n=-2 满足 n<1 但 n²-1>0。",
+    "operationSummary": "排除不满足条件项，选 $n=-2$ 满足 $n\\lt 1$ 但 $n^{2}-1>0$。",
     "status": "published"
   },
   {
@@ -15655,7 +15655,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P82_G6_counterexample",
-    "operationSummary": "验算 (3√2)²=18 为有理数，反驳“无理数平方仍为无理数”。",
+    "operationSummary": "验算 $(3\\sqrt{2})^{2}=18$ 为有理数，反驳“无理数平方仍为无理数”。",
     "status": "published"
   },
   {
@@ -15834,7 +15834,7 @@
     "order": 33,
     "role": "primary",
     "subType": "P82_G4_geo_proof",
-    "operationSummary": "写出反设 ∠BGF≠∠DHF。",
+    "operationSummary": "写出反设 $\\angle BGF\\neq \\angle DHF$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -15858,7 +15858,7 @@
     "order": 35,
     "role": "primary",
     "subType": "P82_G5_irrational_proof",
-    "operationSummary": "反设 √2 为有理数推出奇偶矛盾。",
+    "operationSummary": "反设 $\\sqrt{2}$ 为有理数推出奇偶矛盾。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -15966,7 +15966,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P88_G1_opp_with_inscribed",
-    "operationSummary": "由等弧得 ∠ADC=50°；由圆内接四边形对角互补得 ∠ABC=130°。",
+    "operationSummary": "由等弧得 $\\angle ADC=50^\\circ$；由圆内接四边形对角互补得 $\\angle ABC=130^\\circ$。",
     "status": "published"
   },
   {
@@ -15977,7 +15977,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P88_G1_opp_with_inscribed",
-    "operationSummary": "由对角互补得 ∠B=58°；由圆周角定理得 ∠AOC=116°。",
+    "operationSummary": "由对角互补得 $\\angle B=58^\\circ$；由圆周角定理得 $\\angle AOC=116^\\circ$。",
     "status": "published"
   },
   {
@@ -15988,7 +15988,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P88_G1_opp_with_inscribed",
-    "operationSummary": "由对角互补得 ∠CBA=130°、作差得 ∠CBD=50°；由同弧得 ∠CAD=50°。",
+    "operationSummary": "由对角互补得 $\\angle CBA=130^\\circ$、作差得 $\\angle CBD=50^\\circ$；由同弧得 $\\angle CAD=50^\\circ$。",
     "status": "published"
   },
   {
@@ -15999,7 +15999,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P88_G2_construct_cyclic",
-    "operationSummary": "优弧取点 D 补构圆内接四边形，圆周角得 ∠ADB=60°；对角互补得 ∠ACB=120°。",
+    "operationSummary": "优弧取点 D 补构圆内接四边形，圆周角得 $\\angle ADB=60^\\circ$；对角互补得 $\\angle ACB=120^\\circ$。",
     "status": "published"
   },
   {
@@ -16010,7 +16010,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P88_G2_construct_cyclic",
-    "operationSummary": "优弧取点 E 补构内接四边形，得 ∠AEC=53°；由外角等于内对角得 ∠CBD=53°。",
+    "operationSummary": "优弧取点 E 补构内接四边形，得 $\\angle AEC=53^\\circ$；由外角等于内对角得 $\\angle CBD=53^\\circ$。",
     "status": "published"
   },
   {
@@ -16021,7 +16021,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P88_G2_construct_cyclic",
-    "operationSummary": "圆上取点 G 补构内接四边形，得 ∠AGE=45°；对角互补得 ∠ADE=135°。",
+    "operationSummary": "圆上取点 G 补构内接四边形，得 $\\angle AGE=45^\\circ$；对角互补得 $\\angle ADE=135^\\circ$。",
     "status": "published"
   },
   {
@@ -16032,7 +16032,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P88_G3_opp_with_diameter",
-    "operationSummary": "由直径得 ∠ACB=90°、∠CAB=70°；由对角互补得 ∠CDB=110°。",
+    "operationSummary": "由直径得 $\\angle ACB=90^\\circ$、$\\angle CAB=70^\\circ$；由对角互补得 $\\angle CDB=110^\\circ$。",
     "status": "published"
   },
   {
@@ -16043,7 +16043,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P88_G3_opp_with_diameter",
-    "operationSummary": "由对角互补得 ∠BCD=76°；由直径得 ∠BCE=90°，作差得 ∠DCE=14°。",
+    "operationSummary": "由对角互补得 $\\angle BCD=76^\\circ$；由直径得 $\\angle BCE=90^\\circ$，作差得 $\\angle DCE=14^\\circ$。",
     "status": "published"
   },
   {
@@ -16054,7 +16054,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P88_G3_opp_with_diameter",
-    "operationSummary": "连 BC，由直径得 ∠ACB=90°、∠ABC=70°；由对角互补得 ∠ADC=110°。",
+    "operationSummary": "连 BC，由直径得 $\\angle ACB=90^\\circ$、$\\angle ABC=70^\\circ$；由对角互补得 $\\angle ADC=110^\\circ$。",
     "status": "published"
   },
   {
@@ -16065,7 +16065,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P88_G4_opp_parallel_iso",
-    "operationSummary": "由 AB∥CD 同旁内角互补得 ∠ABC=80°；由对角互补得 ∠AEC=100°。",
+    "operationSummary": "由 $AB\\parallel CD$ 同旁内角互补得 $\\angle ABC=80^\\circ$；由对角互补得 $\\angle AEC=100^\\circ$。",
     "status": "published"
   },
   {
@@ -16076,7 +16076,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P88_G4_opp_parallel_iso",
-    "operationSummary": "由对角互补得 ∠A=80°；由等腰 AB=AD 得底角 ∠ABD=50°。",
+    "operationSummary": "由对角互补得 $\\angle A=80^\\circ$；由等腰 $AB=AD$ 得底角 $\\angle ABD=50^\\circ$。",
     "status": "published"
   },
   {
@@ -16087,7 +16087,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P88_G4_opp_parallel_iso",
-    "operationSummary": "由对角互补得 ∠ABC=70°；由半径等腰得 ∠OBC=30°，作差得 ∠ABO=40°。",
+    "operationSummary": "由对角互补得 $\\angle ABC=70^\\circ$；由半径等腰得 $\\angle OBC=30^\\circ$，作差得 $\\angle ABO=40^\\circ$。",
     "status": "published"
   },
   {
@@ -16098,7 +16098,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P88_G5_exterior_proof",
-    "operationSummary": "由对角互补与邻补角同补证得外角 ∠GCB=∠BAD。",
+    "operationSummary": "由对角互补与邻补角同补证得外角 $\\angle GCB=\\angle BAD$。",
     "status": "published"
   },
   {
@@ -16109,7 +16109,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P88_G5_exterior_proof",
-    "operationSummary": "由对角互补得 ∠C=75°=∠DBC；由等角对等边证 BD=CD。",
+    "operationSummary": "由对角互补得 $\\angle C=75^\\circ=\\angle DBC$；由等角对等边证 $BD=CD$。",
     "status": "published"
   },
   {
@@ -16156,7 +16156,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P83_G1_direct_pythagoras",
-    "operationSummary": "连接半径 OA、OB，由 C 为弦 AB 中点及垂径定理推论得 AC=3、OC⊥AB，在 Rt△AOC 中用勾股定理算得 OA=5。",
+    "operationSummary": "连接半径 OA、OB，由 C 为弦 AB 中点及垂径定理推论得 $AC=3$、$OC\\perp AB$，在 $Rt\\triangle AOC$ 中用勾股定理算得 $OA=5$。",
     "status": "published"
   },
   {
@@ -16167,7 +16167,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P83_G1_direct_pythagoras",
-    "operationSummary": "连接半径 OC，由直径 AB=10 得半径 5 及弦心距 OE=3，在 Rt△COE 中用勾股定理求半弦 CE=4，得弦长 CD=8。",
+    "operationSummary": "连接半径 OC，由直径 $AB=10$ 得半径 5 及弦心距 $OE=3$，在 $Rt\\triangle COE$ 中用勾股定理求半弦 $CE=4$，得弦长 $CD=8$。",
     "status": "published"
   },
   {
@@ -16178,7 +16178,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P83_G1_direct_pythagoras",
-    "operationSummary": "由直径 AB=4 得半径 2，由 CD 垂直平分 OA 得 OE=1，在 Rt△OEC 中用勾股定理求半弦 CE=√3，得 CD=2√3。",
+    "operationSummary": "由直径 $AB=4$ 得半径 2，由 CD 垂直平分 OA 得 $OE=1$，在 $Rt\\triangle OEC$ 中用勾股定理求半弦 $CE=\\sqrt{3}$，得 $CD=2\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -16189,7 +16189,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P83_G2_equation_pythagoras",
-    "operationSummary": "连接半径 OD 并设半径为 r，由垂径定理得半弦 DE=4、弦心距 OE=r-2，在 Rt△ODE 中列勾股方程 (r-2)²+4²=r² 解得 r=5。",
+    "operationSummary": "连接半径 OD 并设半径为 r，由垂径定理得半弦 $DE=4$、弦心距 $OE=r-2$，在 $Rt\\triangle ODE$ 中列勾股方程 $(r-2)^{2}+4^{2}=r^{2}$ 解得 $r=5$。",
     "status": "published"
   },
   {
@@ -16200,7 +16200,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P83_G2_equation_pythagoras",
-    "operationSummary": "连接 OA 并设半径为 r，由 D 为 AB 中点得 AD=4、OD=6-r，在 Rt△AOD 中列方程 r²=(6-r)²+4² 解得 r=13/3，求得 OD=5/3 cm。",
+    "operationSummary": "连接 OA 并设半径为 r，由 D 为 AB 中点得 $AD=4$、$OD=6-r$，在 $Rt\\triangle AOD$ 中列方程 $r^{2}=(6-r)^{2}+4^{2}$ 解得 $r=13/3$，求得 $OD=5/3 cm$。",
     "status": "published"
   },
   {
@@ -16211,7 +16211,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P83_G2_equation_pythagoras",
-    "operationSummary": "连接半径 CO，由垂径定理得 CE=3、E 为 OA 中点得 OE=r/2，在 Rt△OEC 中列勾股方程 (r/2)²+3²=r² 解得半径 r=2√3。",
+    "operationSummary": "连接半径 CO，由垂径定理得 $CE=3$、E 为 OA 中点得 $OE=r/2$，在 $Rt\\triangle OEC$ 中列勾股方程 $(r/2)^{2}+3^{2}=r^{2}$ 解得半径 $r=2\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -16244,7 +16244,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P83_G3_parallel_chords",
-    "operationSummary": "分别过 O 作两平行弦垂线，由半弦 3√2、3√3 用勾股定理算得弦心距 3√2 cm 与 3 cm，分同侧与异侧两类得 (3√2-3) cm 或 (3√2+3) cm。",
+    "operationSummary": "分别过 O 作两平行弦垂线，由半弦 $3\\sqrt{2}$、$3\\sqrt{3}$ 用勾股定理算得弦心距 $3\\sqrt{2} cm$ 与 3 cm，分同侧与异侧两类得 $(3\\sqrt{2}-3) cm$ 或 $(3\\sqrt{2}+3) cm$。",
     "status": "published"
   },
   {
@@ -16255,7 +16255,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P83_G4_concentric_circles",
-    "operationSummary": "作公共垂线 OE⊥AB 并连 OA、OC，在大圆直角三角形中算得公共弦心距 OE=6，在小圆直角三角形中求得 CE=√13，得 CD=2√13。",
+    "operationSummary": "作公共垂线 $OE\\perp AB$ 并连 OA、OC，在大圆直角三角形中算得公共弦心距 $OE=6$，在小圆直角三角形中求得 $CE=\\sqrt{13}$，得 $CD=2\\sqrt{13}$。",
     "status": "published"
   },
   {
@@ -16266,7 +16266,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P83_G4_concentric_circles",
-    "operationSummary": "作公共垂线 OH⊥AB 并设 OC=r、OA=2r，由半弦 CH=2、AH=6 利用公共弦心距 OH² 列双勾股方程 r²-2²=4r²-6² 解得 r=4√6/3。",
+    "operationSummary": "作公共垂线 $OH\\perp AB$ 并设 $OC=r$、$OA=2r$，由半弦 $CH=2$、$AH=6$ 利用公共弦心距 $OH^{2}$ 列双勾股方程 $r^{2}-2^{2}=4r^{2}-6^{2}$ 解得 $r=4\\sqrt{6}/3$。",
     "status": "published"
   },
   {
@@ -16277,7 +16277,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P83_G4_concentric_circles",
-    "operationSummary": "连接 AO、CO，结合垂径垂线 OE=3 分别在大小圆直角三角形中用勾股定理求得 AE=√91、CE=3√3，作差得 AC=√91-3√3。",
+    "operationSummary": "连接 AO、CO，结合垂径垂线 $OE=3$ 分别在大小圆直角三角形中用勾股定理求得 $AE=\\sqrt{91}$、$CE=3\\sqrt{3}$，作差得 $AC=\\sqrt{91}-3\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -16384,7 +16384,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P83_G2_equation_pythagoras",
-    "operationSummary": "双勾股求得小圆半径 3√2。",
+    "operationSummary": "双勾股求得小圆半径 $3\\sqrt{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -16396,7 +16396,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P84_G1_minor_arc_radius",
-    "operationSummary": "抽象石拱门为劣弧模型，由半弦 3 m、拱高 2 m 得弦心距 r-2，在 Rt△OAD 中列方程 r²=3²+(r-2)² 解得半径 13/4 米。",
+    "operationSummary": "抽象石拱门为劣弧模型，由半弦 3 m、拱高 2 m 得弦心距 $r-2$，在 $Rt\\triangle OAD$ 中列方程 $r^{2}=3^{2}+(r-2)^{2}$ 解得半径 $13/4$ 米。",
     "status": "published"
   },
   {
@@ -16407,7 +16407,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P84_G1_minor_arc_radius",
-    "operationSummary": "抽象筒车水下部分为劣弧模型，由水面半弦 3 m、最大深度 1 m 得弦心距 r-1，列方程 r²=(r-1)²+3² 解得半径 5 米。",
+    "operationSummary": "抽象筒车水下部分为劣弧模型，由水面半弦 3 m、最大深度 1 m 得弦心距 $r-1$，列方程 $r^{2}=(r-1)^{2}+3^{2}$ 解得半径 5 米。",
     "status": "published"
   },
   {
@@ -16418,7 +16418,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P84_G1_minor_arc_radius",
-    "operationSummary": "抽象赵州桥主桥拱为劣弧模型，由半弦 15 m、拱高 5 m 得弦心距 r-5，列方程 r²-(r-5)²=15² 解得主桥拱半径 25 m。",
+    "operationSummary": "抽象赵州桥主桥拱为劣弧模型，由半弦 15 m、拱高 5 m 得弦心距 $r-5$，列方程 $r^{2}-(r-5)^{2}=15^{2}$ 解得主桥拱半径 25 m。",
     "status": "published"
   },
   {
@@ -16429,7 +16429,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P84_G2_major_arc_radius",
-    "operationSummary": "抽象隧道截面为优弧模型，由半弦 1 m、总高 3 m 得弦心距 3-r，在 Rt△ACO 中列方程 1²+(3-r)²=r² 解得半径 5/3 m。",
+    "operationSummary": "抽象隧道截面为优弧模型，由半弦 1 m、总高 3 m 得弦心距 $3-r$，在 $Rt\\triangle ACO$ 中列方程 $1^{2}+(3-r)^{2}=r^{2}$ 解得半径 $5/3 m$。",
     "status": "published"
   },
   {
@@ -16440,7 +16440,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P84_G2_major_arc_radius",
-    "operationSummary": "抽象月洞门为优弧模型，由半弦 1.5 m、拱高 2.5 m 得弦心距 2.5-r，列方程 r²=(2.5-r)²+1.5² 解得半径 1.7 m。",
+    "operationSummary": "抽象月洞门为优弧模型，由半弦 1.5 m、拱高 2.5 m 得弦心距 $2.5-r$，列方程 $r^{2}=(2.5-r)^{2}+1.5^{2}$ 解得半径 1.7 m。",
     "status": "published"
   },
   {
@@ -16451,7 +16451,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P84_G2_major_arc_radius",
-    "operationSummary": "抽象公路隧道截面为优弧模型，由半弦 5 m、最大高度 8 m 得弦心距 8-x，列方程 x²=(8-x)²+5² 解得半径 89/16 m。",
+    "operationSummary": "抽象公路隧道截面为优弧模型，由半弦 5 m、最大高度 8 m 得弦心距 $8-x$，列方程 $x^{2}=(8-x)^{2}+5^{2}$ 解得半径 $89/16 m$。",
     "status": "published"
   },
   {
@@ -16462,7 +16462,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P84_G3_minor_arc_diameter",
-    "operationSummary": "抽象筒车截面为劣弧模型，由半弦 4 m、水下深度 2 m 列方程 (r-2)²+4²=r² 解得 r=5，核对所求为直径得 2r=10 m。",
+    "operationSummary": "抽象筒车截面为劣弧模型，由半弦 4 m、水下深度 2 m 列方程 $(r-2)^{2}+4^{2}=r^{2}$ 解得 $r=5$，核对所求为直径得 $2r=10 m$。",
     "status": "published"
   },
   {
@@ -16473,7 +16473,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P84_G3_minor_arc_diameter",
-    "operationSummary": "抽象“圆材埋壁”为劣弧模型，由半弦 4 寸、锯口深 2 寸列方程 r²=4²+(r-2)² 解得 r=5，核对所求为直径得 2r=10 寸。",
+    "operationSummary": "抽象“圆材埋壁”为劣弧模型，由半弦 4 寸、锯口深 2 寸列方程 $r^{2}=4^{2}+(r-2)^{2}$ 解得 $r=5$，核对所求为直径得 $2r=10$ 寸。",
     "status": "published"
   },
   {
@@ -16506,7 +16506,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P84_G4_arc_direct_calc",
-    "operationSummary": "抽象管道水面截面，由水面宽 6 得半弦 AD=3、弦心距 OD=3，在 Rt△AOD 中由勾股定理直接求得半径 AO=3√2。",
+    "operationSummary": "抽象管道水面截面，由水面宽 6 得半弦 $AD=3$、弦心距 $OD=3$，在 $Rt\\triangle AOD$ 中由勾股定理直接求得半径 $AO=3\\sqrt{2}$。",
     "status": "published"
   },
   {
@@ -16564,7 +16564,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P85_G1_concept_id",
-    "operationSummary": "核对 ∠ACB 顶点 C 是否位于圆心 O，锁定图 D 为圆心角。",
+    "operationSummary": "核对 $\\angle ACB$ 顶点 C 是否位于圆心 O，锁定图 D 为圆心角。",
     "status": "published"
   },
   {
@@ -16586,7 +16586,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P85_G2_arc_degree",
-    "operationSummary": "依据劣弧度数等于所对圆心角度数，由劣弧 AB 度数 75° 得 ∠AOB=75°。",
+    "operationSummary": "依据劣弧度数等于所对圆心角度数，由劣弧 AB 度数 $75^\\circ$ 得 $\\angle AOB=75^\\circ$。",
     "status": "published"
   },
   {
@@ -16597,7 +16597,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P85_G2_arc_degree",
-    "operationSummary": "由“将圆五等分”及等弧对等圆心角算得 α=360°÷5=72°。",
+    "operationSummary": "由“将圆五等分”及等弧对等圆心角算得 α=$360^\\circ\\div 5=72^\\circ$。",
     "status": "published"
   },
   {
@@ -16608,7 +16608,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P85_G3_radius_isosceles",
-    "operationSummary": "由半径 OA=OB 得 ∠OBA=∠OAB=50°；由三角形内角和得 ∠AOB=80°。",
+    "operationSummary": "由半径 $OA=OB$ 得 $\\angle OBA=\\angle OAB=50^\\circ$；由三角形内角和得 $\\angle AOB=80^\\circ$。",
     "status": "published"
   },
   {
@@ -16619,7 +16619,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P85_G3_radius_isosceles",
-    "operationSummary": "由 OA=OB 且 ∠AOB=60° 判定等边 △AOB；得半径 OA=AB=3。",
+    "operationSummary": "由 $OA=OB$ 且 $\\angle AOB=60^\\circ$ 判定等边 $\\triangle AOB$；得半径 $OA=AB=3$。",
     "status": "published"
   },
   {
@@ -16630,7 +16630,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P85_G3_radius_isosceles",
-    "operationSummary": "由 AB=OA=OB=3 判等边三角形得 ∠AOB=60°；转化为劣弧 AB 度数 60°。",
+    "operationSummary": "由 $AB=OA=OB=3$ 判等边三角形得 $\\angle AOB=60^\\circ$；转化为劣弧 AB 度数 $60^\\circ$。",
     "status": "published"
   },
   {
@@ -16641,7 +16641,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P85_G4_one_to_three",
-    "operationSummary": "同圆中由等弦 AB=CD 直接推等弧 AB=CD 与等圆心角 ∠AOB=∠COD。",
+    "operationSummary": "同圆中由等弦 $AB=CD$ 直接推等弧 $AB=CD$ 与等圆心角 $\\angle AOB=\\angle COD$。",
     "status": "published"
   },
   {
@@ -16652,7 +16652,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P85_G4_one_to_three",
-    "operationSummary": "同圆中由等弧 AB=CD 直接推等弦 AB=CD 与等圆心角 ∠AOB=∠COD。",
+    "operationSummary": "同圆中由等弧 $AB=CD$ 直接推等弦 $AB=CD$ 与等圆心角 $\\angle AOB=\\angle COD$。",
     "status": "published"
   },
   {
@@ -16663,7 +16663,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P85_G4_one_to_three",
-    "operationSummary": "同圆中由等圆心角 ∠AOB=∠COD 直接推等弦 AB=CD 与等弧 AB=CD。",
+    "operationSummary": "同圆中由等圆心角 $\\angle AOB=\\angle COD$ 直接推等弦 $AB=CD$ 与等弧 $AB=CD$。",
     "status": "published"
   },
   {
@@ -16674,7 +16674,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P85_G5_common_arc_judge",
-    "operationSummary": "由 AB=CD 得等弧等角，同减公共角/公共弧得 ∠AOC=∠BOD、弧AC=弧BD，判 C 错误。",
+    "operationSummary": "由 $AB=CD$ 得等弧等角，同减公共角/公共弧得 $\\angle AOC=\\angle BOD$、弧$AC=$弧BD，判 C 错误。",
     "status": "published"
   },
   {
@@ -16685,7 +16685,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P85_G5_common_arc_judge",
-    "operationSummary": "由弧AB=弧CD 推 AB=CD；同加公共弧 BC 得弧AC=弧BD，进而推 AC=BD、∠AOC=∠BOD。",
+    "operationSummary": "由弧$AB=$弧CD 推 $AB=CD$；同加公共弧 BC 得弧$AC=$弧BD，进而推 $AC=BD$、$\\angle AOC=\\angle BOD$。",
     "status": "published"
   },
   {
@@ -16696,7 +16696,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P85_G5_common_arc_judge",
-    "operationSummary": "由 ∠1=∠2 得等弧；同加公共角 ∠COB 得 ∠BOD=∠AOC，进而推弧BD=弧AC、BD=AC。",
+    "operationSummary": "由 $\\angle 1=\\angle 2$ 得等弧；同加公共角 $\\angle COB$ 得 $\\angle BOD=\\angle AOC$，进而推弧$BD=$弧AC、$BD=AC$。",
     "status": "published"
   },
   {
@@ -16729,7 +16729,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P85_G6_common_arc_proof",
-    "operationSummary": "将 ∠AOD=∠BOC=90° 同减公共角 ∠COD 得 ∠AOC=∠BOD。",
+    "operationSummary": "将 $\\angle AOD=\\angle BOC=90^\\circ$ 同减公共角 $\\angle COD$ 得 $\\angle AOC=\\angle BOD$。",
     "status": "published"
   },
   {
@@ -16740,7 +16740,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P85_G7_angle_with_straight",
-    "operationSummary": "由等弧得 ∠BOD=∠AOE=35°；由对顶角得 ∠AOC=35°，相加得 ∠COE=70°。",
+    "operationSummary": "由等弧得 $\\angle BOD=\\angle AOE=35^\\circ$；由对顶角得 $\\angle AOC=35^\\circ$，相加得 $\\angle COE=70^\\circ$。",
     "status": "published"
   },
   {
@@ -16751,7 +16751,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P85_G7_angle_with_straight",
-    "operationSummary": "由平角得 ∠BOC=72°；由等弦得 ∠COD=36°，相加得 ∠AOD=144°。",
+    "operationSummary": "由平角得 $\\angle BOC=72^\\circ$；由等弦得 $\\angle COD=36^\\circ$，相加得 $\\angle AOD=144^\\circ$。",
     "status": "published"
   },
   {
@@ -16762,7 +16762,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P85_G7_angle_with_straight",
-    "operationSummary": "由直径平角得 ∠AOE=105°；由三段等弧均分得 ∠AOC=35°。",
+    "operationSummary": "由直径平角得 $\\angle AOE=105^\\circ$；由三段等弧均分得 $\\angle AOC=35^\\circ$。",
     "status": "published"
   },
   {
@@ -16773,7 +16773,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P85_G8_equal_arc_isosceles",
-    "operationSummary": "由弧中点得 ∠BOC=2∠AOB=100°；由半径等腰求底角 ∠OBC=40°。",
+    "operationSummary": "由弧中点得 $\\angle BOC=2\\angle AOB=100^\\circ$；由半径等腰求底角 $\\angle OBC=40^\\circ$。",
     "status": "published"
   },
   {
@@ -16784,7 +16784,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P85_G8_equal_arc_isosceles",
-    "operationSummary": "由平角得 ∠AOC=140°、等弧得 ∠AOD=70°；由半径等腰求 ∠A=55°。",
+    "operationSummary": "由平角得 $\\angle AOC=140^\\circ$、等弧得 $\\angle AOD=70^\\circ$；由半径等腰求 $\\angle A=55^\\circ$。",
     "status": "published"
   },
   {
@@ -16795,7 +16795,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P85_G8_equal_arc_isosceles",
-    "operationSummary": "连 OC，由等弦设等圆心角 x 联立平角得 x=110°；由半径等腰求 ∠D=35°。",
+    "operationSummary": "连 OC，由等弦设等圆心角 x 联立平角得 $x=110^\\circ$；由半径等腰求 $\\angle D=35^\\circ$。",
     "status": "published"
   },
   {
@@ -16806,7 +16806,7 @@
     "order": 24,
     "role": "primary",
     "subType": "P85_G9_parallel_angle",
-    "operationSummary": "由弧AC=70° 得 ∠AOC=70°；由 AD∥OC 与半径等腰得 ∠AOD=40°，即弧AD=40°。",
+    "operationSummary": "由弧$AC=70^\\circ$ 得 $\\angle AOC=70^\\circ$；由 $AD\\parallel OC$ 与半径等腰得 $\\angle AOD=40^\\circ$，即弧$AD=40^\\circ$。",
     "status": "published"
   },
   {
@@ -16817,7 +16817,7 @@
     "order": 25,
     "role": "primary",
     "subType": "P85_G9_parallel_angle",
-    "operationSummary": "连 OE 得 ∠COE=40°；由半径等腰得 ∠OCE=70°，由 CE∥AB 内错角得 ∠AOC=70°。",
+    "operationSummary": "连 OE 得 $\\angle COE=40^\\circ$；由半径等腰得 $\\angle OCE=70^\\circ$，由 $CE\\parallel AB$ 内错角得 $\\angle AOC=70^\\circ$。",
     "status": "published"
   },
   {
@@ -16828,7 +16828,7 @@
     "order": 26,
     "role": "primary",
     "subType": "P85_G9_parallel_angle",
-    "operationSummary": "连 OD，由 BD∥OC 与半径等腰推等圆心角；得等弧及 AC=CD。",
+    "operationSummary": "连 OD，由 $BD\\parallel OC$ 与半径等腰推等圆心角；得等弧及 $AC=CD$。",
     "status": "published"
   },
   {
@@ -16910,7 +16910,7 @@
     "order": 34,
     "role": "primary",
     "subType": "P85_G6_common_arc_proof",
-    "operationSummary": "结合角的和差算得 ∠AOB=150°。",
+    "operationSummary": "结合角的和差算得 $\\angle AOB=150^\\circ$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -16981,7 +16981,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P86_G1_concept_id",
-    "operationSummary": "锁定弧 BC 与弧 CD 端点，写出所对圆周角 ∠BDC 与 ∠CBD、∠CAD。",
+    "operationSummary": "锁定弧 BC 与弧 CD 端点，写出所对圆周角 $\\angle BDC$ 与 $\\angle CBD$、$\\angle CAD$。",
     "status": "published"
   },
   {
@@ -16992,7 +16992,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P86_G2_central_inscribed",
-    "operationSummary": "由同弧圆周角等于圆心角一半，算得 ∠ACB=80°÷2=40°。",
+    "operationSummary": "由同弧圆周角等于圆心角一半，算得 $\\angle ACB=80^\\circ\\div 2=40^\\circ$。",
     "status": "published"
   },
   {
@@ -17003,7 +17003,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P86_G2_central_inscribed",
-    "operationSummary": "逆用圆周角定理，由 ∠ACB=40° 算得 ∠AOB=2×40°=80°。",
+    "operationSummary": "逆用圆周角定理，由 $\\angle ACB=40^\\circ$ 算得 $\\angle AOB=2\\times 40^\\circ=80^\\circ$。",
     "status": "published"
   },
   {
@@ -17014,7 +17014,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P86_G2_central_inscribed",
-    "operationSummary": "识别 C 在劣弧上、∠ACB 对优弧 AB，算优弧圆心角 270° 后折半得 135°。",
+    "operationSummary": "识别 C 在劣弧上、$\\angle ACB$ 对优弧 AB，算优弧圆心角 $270^\\circ$ 后折半得 $135^\\circ$。",
     "status": "published"
   },
   {
@@ -17025,7 +17025,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P86_G3_equal_arc_angle",
-    "operationSummary": "由三段等弧推三圆周角均为 21°，求和得 ∠AED=63°。",
+    "operationSummary": "由三段等弧推三圆周角均为 $21^\\circ$，求和得 $\\angle AED=63^\\circ$。",
     "status": "published"
   },
   {
@@ -17036,7 +17036,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P86_G3_equal_arc_angle",
-    "operationSummary": "由直径垂直弦得等弧 DE=DF，再由等弧圆周角定理得 ∠DCF=29°。",
+    "operationSummary": "由直径垂直弦得等弧 $DE=DF$，再由等弧圆周角定理得 $\\angle DCF=29^\\circ$。",
     "status": "published"
   },
   {
@@ -17047,7 +17047,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P86_G4_same_arc_triangle",
-    "operationSummary": "由等腰 AB=AC 算顶角 ∠A=40°；由同弧圆周角相等得 ∠BDC=40°。",
+    "operationSummary": "由等腰 $AB=AC$ 算顶角 $\\angle A=40^\\circ$；由同弧圆周角相等得 $\\angle BDC=40^\\circ$。",
     "status": "published"
   },
   {
@@ -17058,7 +17058,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P86_G4_same_arc_triangle",
-    "operationSummary": "由同弧得 ∠C=∠A=50°，结合对顶角 100° 用内角和算得 ∠B=30°。",
+    "operationSummary": "由同弧得 $\\angle C=\\angle A=50^\\circ$，结合对顶角 $100^\\circ$ 用内角和算得 $\\angle B=30^\\circ$。",
     "status": "published"
   },
   {
@@ -17069,7 +17069,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P86_G4_same_arc_triangle",
-    "operationSummary": "由同弧得 ∠CDB=∠CAB=40°；由三角形外角性质算得 ∠B=66°-40°=26°。",
+    "operationSummary": "由同弧得 $\\angle CDB=\\angle CAB=40^\\circ$；由三角形外角性质算得 $\\angle B=66^\\circ-40^\\circ=26^\\circ$。",
     "status": "published"
   },
   {
@@ -17080,7 +17080,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P86_G5_inscribed_proof",
-    "operationSummary": "连 BD，由同弧得 ∠1=25°、作差得 ∠2=25°；由等圆周角推等弧等弦 AD=CD。",
+    "operationSummary": "连 BD，由同弧得 $\\angle 1=25^\\circ$、作差得 $\\angle 2=25^\\circ$；由等圆周角推等弧等弦 $AD=CD$。",
     "status": "published"
   },
   {
@@ -17103,7 +17103,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P87_G1_diameter_right_calc",
-    "operationSummary": "由 AB 是直径得 ∠C=90°；在 Rt△ABC 中互余得 ∠B=36°。",
+    "operationSummary": "由 AB 是直径得 $\\angle C=90^\\circ$；在 $Rt\\triangle ABC$ 中互余得 $\\angle B=36^\\circ$。",
     "status": "published"
   },
   {
@@ -17114,7 +17114,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P87_G1_diameter_right_calc",
-    "operationSummary": "连 AD 得 ∠ADB=90°；由同弧得 ∠ADC=26°，作差得 ∠BDC=64°。",
+    "operationSummary": "连 AD 得 $\\angle ADB=90^\\circ$；由同弧得 $\\angle ADC=26^\\circ$，作差得 $\\angle BDC=64^\\circ$。",
     "status": "published"
   },
   {
@@ -17125,7 +17125,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P87_G1_diameter_right_calc",
-    "operationSummary": "由 AB 是直径得 ∠ACB=90°、∠A=20°；由 OD∥AC 得 ∠AOD=20°。",
+    "operationSummary": "由 AB 是直径得 $\\angle ACB=90^\\circ$、$\\angle A=20^\\circ$；由 $OD\\parallel AC$ 得 $\\angle AOD=20^\\circ$。",
     "status": "published"
   },
   {
@@ -17147,7 +17147,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P87_G2_right_to_diameter",
-    "operationSummary": "在 △ABD 中由内角和算得 ∠ADB=90°；逆推 AB 为 ⊙O 直径。",
+    "operationSummary": "在 $\\triangle ABD$ 中由内角和算得 $\\angle ADB=90^\\circ$；逆推 AB 为 ⊙O 直径。",
     "status": "published"
   },
   {
@@ -17158,7 +17158,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P87_G2_right_to_diameter",
-    "operationSummary": "连 AB、AD，等弧与同弧代换得 ∠CAD=90°；逆推 CD 为直径。",
+    "operationSummary": "连 AB、AD，等弧与同弧代换得 $\\angle CAD=90^\\circ$；逆推 CD 为直径。",
     "status": "published"
   },
   {
@@ -17169,7 +17169,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P87_G3_pythagoras_radius",
-    "operationSummary": "连 AC，由 ∠ABC=90° 得 AC 为直径；勾股得 AC=10 cm，半径 5 cm。",
+    "operationSummary": "连 AC，由 $\\angle ABC=90^\\circ$ 得 AC 为直径；勾股得 $AC=10 cm$，半径 5 cm。",
     "status": "published"
   },
   {
@@ -17191,7 +17191,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P87_G4_double_right_concyclic",
-    "operationSummary": "由双直角判四点共圆；互余得 ∠CAD=50°，同弧得 ∠CBD=50°。",
+    "operationSummary": "由双直角判四点共圆；互余得 $\\angle CAD=50^\\circ$，同弧得 $\\angle CBD=50^\\circ$。",
     "status": "published"
   },
   {
@@ -17202,7 +17202,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P89_G1_direct_arc",
-    "operationSummary": "已知 R=6、n=60，直接代入弧长公式得 2π。",
+    "operationSummary": "已知 $R=6$、$n=60$，直接代入弧长公式得 $2\\pi$。",
     "status": "published"
   },
   {
@@ -17213,7 +17213,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P89_G1_direct_arc",
-    "operationSummary": "定滑轮上升高度即弧长，代入 R=6、n=150 得 5π cm。",
+    "operationSummary": "定滑轮上升高度即弧长，代入 $R=6$、$n=150$ 得 $5\\pi cm$。",
     "status": "published"
   },
   {
@@ -17224,7 +17224,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P89_G1_direct_arc",
-    "operationSummary": "已知 CA=3、∠ACB=120°，直接代入弧长公式得 2π。",
+    "operationSummary": "已知 $CA=3$、$\\angle ACB=120^\\circ$，直接代入弧长公式得 $2\\pi$。",
     "status": "published"
   },
   {
@@ -17235,7 +17235,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P89_G2_inverse_radius",
-    "operationSummary": "代入 n=120、l=12π 反解得半径 r=18 cm。",
+    "operationSummary": "代入 $n=120$、$l=12\\pi$ 反解得半径 $r=18 cm$。",
     "status": "published"
   },
   {
@@ -17246,7 +17246,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P89_G2_inverse_radius",
-    "operationSummary": "代入 n=45、l=12π 反解得半径 r=48。",
+    "operationSummary": "代入 $n=45$、$l=12\\pi$ 反解得半径 $r=48$。",
     "status": "published"
   },
   {
@@ -17257,7 +17257,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P89_G2_inverse_radius",
-    "operationSummary": "代入 n=60、l=4π 反解得半径 r=12 cm。",
+    "operationSummary": "代入 $n=60$、$l=4\\pi$ 反解得半径 $r=12 cm$。",
     "status": "published"
   },
   {
@@ -17268,7 +17268,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P89_G3_inverse_angle",
-    "operationSummary": "代入 r=4、l=3π 反解得圆心角 n=135°。",
+    "operationSummary": "代入 $r=4$、$l=3\\pi$ 反解得圆心角 $n=135^\\circ$。",
     "status": "published"
   },
   {
@@ -17279,7 +17279,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P89_G3_inverse_angle",
-    "operationSummary": "代入 r=10、l=6π 反解得旋转角 n=108°。",
+    "operationSummary": "代入 $r=10$、$l=6\\pi$ 反解得旋转角 $n=108^\\circ$。",
     "status": "published"
   },
   {
@@ -17290,7 +17290,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P89_G3_inverse_angle",
-    "operationSummary": "代入 r=6、l=3π 反解得圆心角 90°；折半得所对圆周角 45°。",
+    "operationSummary": "代入 $r=6$、$l=3\\pi$ 反解得圆心角 $90^\\circ$；折半得所对圆周角 $45^\\circ$。",
     "status": "published"
   },
   {
@@ -17301,7 +17301,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P89_G4_grid_rotation",
-    "operationSummary": "网格勾股求旋转半径 √5；代入 180° 弧长公式得 √5π。",
+    "operationSummary": "网格勾股求旋转半径 $\\sqrt{5}$；代入 $180^\\circ$ 弧长公式得 $\\sqrt{5}\\pi$。",
     "status": "published"
   },
   {
@@ -17312,7 +17312,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P89_G4_grid_rotation",
-    "operationSummary": "网格勾股求旋转半径 √13；代入 90° 弧长公式得 √13π/2。",
+    "operationSummary": "网格勾股求旋转半径 $\\sqrt{13}$；代入 $90^\\circ$ 弧长公式得 $\\sqrt{13}\\pi /2$。",
     "status": "published"
   },
   {
@@ -17323,7 +17323,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P89_G5_multi_segment",
-    "operationSummary": "拆分为平移段 5 与 90° 旋转弧长 2π，累加得 5+2π。",
+    "operationSummary": "拆分为平移段 5 与 $90^\\circ$ 旋转弧长 $2\\pi$，累加得 $5+2\\pi$。",
     "status": "published"
   },
   {
@@ -17334,7 +17334,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P89_G5_multi_segment",
-    "operationSummary": "勾股求对角线 10，累加两次翻滚弧长 8π/3+5π=23π/3。",
+    "operationSummary": "勾股求对角线 10，累加两次翻滚弧长 $8\\pi /3+5\\pi =23\\pi /3$。",
     "status": "published"
   },
   {
@@ -17345,7 +17345,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P90_G1_direct_sector",
-    "operationSummary": "由圆周角 70° 得圆心角 140°，代入扇形面积公式得 7π/2。",
+    "operationSummary": "由圆周角 $70^\\circ$ 得圆心角 $140^\\circ$，代入扇形面积公式得 $7\\pi /2$。",
     "status": "published"
   },
   {
@@ -17356,7 +17356,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P90_G1_direct_sector",
-    "operationSummary": "4 小时对应 120°，代入扇形面积公式得 27π cm²。",
+    "operationSummary": "4 小时对应 $120^\\circ$，代入扇形面积公式得 $27\\pi cm^{2}$。",
     "status": "published"
   },
   {
@@ -17367,7 +17367,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P90_G1_direct_sector",
-    "operationSummary": "求弧长 2π，优选 S=½lR 算得 6π。",
+    "operationSummary": "求弧长 $2\\pi$，优选 $S=$½lR 算得 $6\\pi$。",
     "status": "published"
   },
   {
@@ -17378,7 +17378,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P90_G2_bow_area",
-    "operationSummary": "弓形和差法：S_扇形−S_△=π−2。",
+    "operationSummary": "弓形和差法：$S_$扇形−$S_\\triangle =\\pi -2$。",
     "status": "published"
   },
   {
@@ -17389,7 +17389,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P90_G2_bow_area",
-    "operationSummary": "60° 构成等边 △AOB，作差得 6π−9√3。",
+    "operationSummary": "$60^\\circ$ 构成等边 $\\triangle AOB$，作差得 $6\\pi -9\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -17400,7 +17400,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P90_G2_bow_area",
-    "operationSummary": "r=AB=3 判等边三角形，作差得 (6π−9√3)/4。",
+    "operationSummary": "$r=AB=3$ 判等边三角形，作差得 $(6\\pi -9\\sqrt{3})/4$。",
     "status": "published"
   },
   {
@@ -17411,7 +17411,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P90_G3_sector_annulus",
-    "operationSummary": "扇环和差法：72° 大小扇形作差得 325π cm²。",
+    "operationSummary": "扇环和差法：$72^\\circ$ 大小扇形作差得 $325\\pi cm^{2}$。",
     "status": "published"
   },
   {
@@ -17422,7 +17422,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P90_G3_sector_annulus",
-    "operationSummary": "扇环和差法：120° 大小扇形作差得 252π cm²。",
+    "operationSummary": "扇环和差法：$120^\\circ$ 大小扇形作差得 $252\\pi cm^{2}$。",
     "status": "published"
   },
   {
@@ -17433,7 +17433,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P90_G4_rotation_annulus",
-    "operationSummary": "勾股得 AC=5，旋转全等抵消得扇环差 9π/4。",
+    "operationSummary": "勾股得 $AC=5$，旋转全等抵消得扇环差 $9\\pi /4$。",
     "status": "published"
   },
   {
@@ -17444,7 +17444,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P90_G4_rotation_annulus",
-    "operationSummary": "勾股得 AB=2，旋转全等抵消得扇环差 π/2。",
+    "operationSummary": "勾股得 $AB=2$，旋转全等抵消得扇环差 $\\pi /2$。",
     "status": "published"
   },
   {
@@ -17455,7 +17455,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P90_G5_grid_sector",
-    "operationSummary": "网格勾股求半径 √13，代入 90° 扇形面积得 13π/4。",
+    "operationSummary": "网格勾股求半径 $\\sqrt{13}$，代入 $90^\\circ$ 扇形面积得 $13\\pi /4$。",
     "status": "published"
   },
   {
@@ -17466,7 +17466,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P90_G5_grid_sector",
-    "operationSummary": "网格勾股求半径 5，代入 90° 扇形面积得 25π/4。",
+    "operationSummary": "网格勾股求半径 5，代入 $90^\\circ$ 扇形面积得 $25\\pi /4$。",
     "status": "published"
   },
   {
@@ -17477,7 +17477,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P90_G5_grid_sector",
-    "operationSummary": "网格勾股求半径 √5，代入 90° 扇形面积得 5π/4。",
+    "operationSummary": "网格勾股求半径 $\\sqrt{5}$，代入 $90^\\circ$ 扇形面积得 $5\\pi /4$。",
     "status": "published"
   },
   {
@@ -17500,7 +17500,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P91_G1_lateral_direct",
-    "operationSummary": "已知 r=3、l=4，直接代入 S=πrl 得 12π cm²。",
+    "operationSummary": "已知 $r=3$、$l=4$，直接代入 $S=\\pi rl$ 得 $12\\pi cm^{2}$。",
     "status": "published"
   },
   {
@@ -17511,7 +17511,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P91_G1_lateral_direct",
-    "operationSummary": "已知 r=2、l=3，直接代入 S=πrl 得 6π cm²。",
+    "operationSummary": "已知 $r=2$、$l=3$，直接代入 $S=\\pi rl$ 得 $6\\pi cm^{2}$。",
     "status": "published"
   },
   {
@@ -17522,7 +17522,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P91_G1_lateral_direct",
-    "operationSummary": "直径 d=4 得周长 4π，代入 S=½Cl 得 16π cm²。",
+    "operationSummary": "直径 $d=4$ 得周长 $4\\pi$，代入 $S=$½Cl 得 $16\\pi cm^{2}$。",
     "status": "published"
   },
   {
@@ -17544,7 +17544,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P91_G3_pythagoras_area",
-    "operationSummary": "勾股求母线 √2，代入 S=πrl 得 √2π m²。",
+    "operationSummary": "勾股求母线 $\\sqrt{2}$，代入 $S=\\pi rl$ 得 $\\sqrt{2}\\pi m^{2}$。",
     "status": "published"
   },
   {
@@ -17555,7 +17555,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P91_G3_pythagoras_area",
-    "operationSummary": "勾股求母线 5，侧面积 15π 加底面积 9π 得全面积 24π。",
+    "operationSummary": "勾股求母线 5，侧面积 $15\\pi$ 加底面积 $9\\pi$ 得全面积 $24\\pi$。",
     "status": "published"
   },
   {
@@ -17566,7 +17566,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P91_G3_pythagoras_area",
-    "operationSummary": "勾股求底面半径 15，代入 S=πrl 得 375π cm²。",
+    "operationSummary": "勾股求底面半径 15，代入 $S=\\pi rl$ 得 $375\\pi cm^{2}$。",
     "status": "published"
   },
   {
@@ -17577,7 +17577,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P91_G4_arc_to_r",
-    "operationSummary": "算展开弧长 4π，由 2πr=4π 得 r=2 cm。",
+    "operationSummary": "算展开弧长 $4\\pi$，由 $2\\pi r=4\\pi$ 得 $r=2 cm$。",
     "status": "published"
   },
   {
@@ -17588,7 +17588,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P91_G4_arc_to_r",
-    "operationSummary": "算展开弧长 5π/2，由 2πr=5π/2 得 r=5/4。",
+    "operationSummary": "算展开弧长 $5\\pi /2$，由 $2\\pi r=5\\pi /2$ 得 $r=5/4$。",
     "status": "published"
   },
   {
@@ -17599,7 +17599,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P91_G4_arc_to_r",
-    "operationSummary": "列等式 2πr=120π×60/180 解得 r=20 cm。",
+    "operationSummary": "列等式 $2\\pi r=120\\pi \\times 60/180$ 解得 $r=20 cm$。",
     "status": "published"
   },
   {
@@ -17610,7 +17610,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P91_G5_arc_to_l",
-    "operationSummary": "由 2π×12=180πR/180 反求母线长 R=24 cm。",
+    "operationSummary": "由 $2\\pi \\times 12=180\\pi R/180$ 反求母线长 $R=24 cm$。",
     "status": "published"
   },
   {
@@ -17621,7 +17621,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P91_G6_find_angle",
-    "operationSummary": "由 20π=nπ×60/180 解得展开圆心角 n=60°。",
+    "operationSummary": "由 $20\\pi =n\\pi \\times 60/180$ 解得展开圆心角 $n=60^\\circ$。",
     "status": "published"
   },
   {
@@ -17632,7 +17632,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P91_G6_find_angle",
-    "operationSummary": "由底面周长 20π=nπ×25/180 解得 n=144°。",
+    "operationSummary": "由底面周长 $20\\pi =n\\pi \\times 25/180$ 解得 $n=144^\\circ$。",
     "status": "published"
   },
   {
@@ -17643,7 +17643,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P91_G6_find_angle",
-    "operationSummary": "直径 32 得周长 32π，解得 n=192°。",
+    "operationSummary": "直径 32 得周长 $32\\pi$，解得 $n=192^\\circ$。",
     "status": "published"
   },
   {
@@ -17654,7 +17654,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P91_G7_arc_pythagoras",
-    "operationSummary": "算弧长 2π 得 r=1，勾股求高 2√6。",
+    "operationSummary": "算弧长 $2\\pi$ 得 $r=1$，勾股求高 $2\\sqrt{6}$。",
     "status": "published"
   },
   {
@@ -17665,7 +17665,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P91_G7_arc_pythagoras",
-    "operationSummary": "由弧长 10π 得 r=5，勾股求母线 13。",
+    "operationSummary": "由弧长 $10\\pi$ 得 $r=5$，勾股求母线 13。",
     "status": "published"
   },
   {
@@ -17676,7 +17676,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P91_G7_arc_pythagoras",
-    "operationSummary": "由 2π×2=120πR/180 得 R=6，勾股求高 4√2。",
+    "operationSummary": "由 $2\\pi \\times 2=120\\pi R/180$ 得 $R=6$，勾股求高 $4\\sqrt{2}$。",
     "status": "published"
   },
   {
@@ -17687,7 +17687,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P91_G8_shortest_path",
-    "operationSummary": "求展开角 180°，对侧中点对应 90°，勾股得 2√5 cm。",
+    "operationSummary": "求展开角 $180^\\circ$，对侧中点对应 $90^\\circ$，勾股得 $2\\sqrt{5} cm$。",
     "status": "published"
   },
   {
@@ -17698,7 +17698,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P91_G8_shortest_path",
-    "operationSummary": "求展开角 90°，绕行至同侧中点对应 90°，勾股得 4√5。",
+    "operationSummary": "求展开角 $90^\\circ$，绕行至同侧中点对应 $90^\\circ$，勾股得 $4\\sqrt{5}$。",
     "status": "published"
   },
   {
@@ -17709,7 +17709,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P91_G8_shortest_path",
-    "operationSummary": "直径 6 转半径 3，展开角 180°、半角 90°，勾股得 3√5 cm。",
+    "operationSummary": "直径 6 转半径 3，展开角 $180^\\circ$、半角 $90^\\circ$，勾股得 $3\\sqrt{5} cm$。",
     "status": "published"
   },
   {
@@ -17780,7 +17780,7 @@
     "order": 26,
     "role": "primary",
     "subType": "P91_G6_find_angle",
-    "operationSummary": "由 2πr=nπl/180 求得展开圆心角 216°。",
+    "operationSummary": "由 $2\\pi r=n\\pi l/180$ 求得展开圆心角 $216^\\circ$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -17840,7 +17840,7 @@
     "order": 31,
     "role": "primary",
     "subType": "P91_G7_arc_pythagoras",
-    "operationSummary": "由弧长等于底面周长求 r=1，勾股算圆锥高 2√2。",
+    "operationSummary": "由弧长等于底面周长求 $r=1$，勾股算圆锥高 $2\\sqrt{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -17852,7 +17852,7 @@
     "order": 32,
     "role": "primary",
     "subType": "P91_G7_arc_pythagoras",
-    "operationSummary": "求底面半径 r=2 后勾股算高 2√35。",
+    "operationSummary": "求底面半径 $r=2$ 后勾股算高 $2\\sqrt{35}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -17912,7 +17912,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P20_G2_sub_root_linear_param",
-    "operationSummary": "将已知根 x=2 代入方程 x²+bx-2=0，解得一次方程定 b 值，选 A。",
+    "operationSummary": "将已知根 $x=2$ 代入方程 $x^{2}+bx-2=0$，解得一次方程定 b 值，选 A。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -17924,7 +17924,7 @@
     "order": 50,
     "role": "primary",
     "subType": "G4_移项提单x公因式",
-    "operationSummary": "移项得 x²+3x=0 并提公因式 x(x+3)=0，解得 x₁=0、x₂=-3。",
+    "operationSummary": "移项得 $x^{2}+3x=0$ 并提公因式 $x(x+3)=0$，解得 $x_{1}=0$、$x_{2}=-3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -17936,7 +17936,7 @@
     "order": 51,
     "role": "primary",
     "subType": "G13_十字相乘_c负异号",
-    "operationSummary": "十字相乘分解为 (x-9)(x+5)=0，解得 x₁=9、x₂=-5。",
+    "operationSummary": "十字相乘分解为 $(x-9)(x+5)=0$，解得 $x_{1}=9$、$x_{2}=-5$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -17948,7 +17948,7 @@
     "order": 52,
     "role": "primary",
     "subType": "G7_同号整体公因式",
-    "operationSummary": "移项并提取整体公因式 (x+4) 得 (x+4)(x+3)=0，解得 x₁=-4、x₂=-3。",
+    "operationSummary": "移项并提取整体公因式 $(x+4)$ 得 $(x+4)(x+3)=0$，解得 $x_{1}=-4$、$x_{2}=-3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -17960,7 +17960,7 @@
     "order": 49,
     "role": "primary",
     "subType": "SG_linear_comb_eval",
-    "operationSummary": "由韦达定理得 x₁+x₂=-1、x₁x₂=-2，整体代入 x₁+x₂-4x₁x₂ 算得 7。",
+    "operationSummary": "由韦达定理得 $x_{1}+x_{2}=-1$、$x_{1}x_{2}=-2$，整体代入 $x_{1}+x_{2}-4x_{1}x_{2}$ 算得 7。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -17972,7 +17972,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P02_G1_配方变形",
-    "operationSummary": "移项得 x²-8x=7，两边加 16 化为 (x-4)²-23=0，选 A。",
+    "operationSummary": "移项得 $x^{2}-8x=7$，两边加 16 化为 $(x-4)^{2}-23=0$，选 A。",
     "status": "published"
   },
   {
@@ -17983,7 +17983,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P02_G3_配方求解",
-    "operationSummary": "移项得 x²-8x=-13，两边加 16 配成 (x-4)²=3，开方得 x₁=4+√3、x₂=4-√3。",
+    "operationSummary": "移项得 $x^{2}-8x=-13$，两边加 16 配成 $(x-4)^{2}=3$，开方得 $x_{1}=4+\\sqrt{3}$、$x_{2}=4-\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -17994,7 +17994,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P02_G4_分数与非首一配方求解",
-    "operationSummary": "移项得 x²-3x=1，两边加 9/4 配成 (x-3/2)²=13/4，开方得 x=(3±√13)/2。",
+    "operationSummary": "移项得 $x^{2}-3x=1$，两边加 $9/4$ 配成 $(x-3/2)^{2}=13/4$，开方得 $x=(3\\pm \\sqrt{13})/2$。",
     "status": "published"
   },
   {
@@ -18005,7 +18005,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P02_G4_分数与非首一配方求解",
-    "operationSummary": "两边除以 2 化为 x²-7/2·x=-3/2，加 49/16 配成 (x-7/4)²=25/16，解得 x₁=3、x₂=1/2。",
+    "operationSummary": "两边除以 2 化为 $x^{2}-7/2\\cdot x=-3/2$，加 $49/16$ 配成 $(x-7/4)^{2}=25/16$，解得 $x_{1}=3$、$x_{2}=1/2$。",
     "status": "published"
   },
   {
@@ -18027,7 +18027,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P02_G5_配方错解诊断与修正",
-    "operationSummary": "移项并除以 2 得 x²-4x=-3/2，加 4 配成 (x-2)²=5/2，开方得 x=2±√10/2。",
+    "operationSummary": "移项并除以 2 得 $x^{2}-4x=-3/2$，加 4 配成 $(x-2)^{2}=5/2$，开方得 $x=2\\pm \\sqrt{10}/2$。",
     "status": "published"
   },
   {
@@ -18049,7 +18049,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P02_G3_配方求解",
-    "operationSummary": "移项合并为 x²+2x=4，两边加 1 配成 (x+1)²=5，开方得 x=-1±√5。",
+    "operationSummary": "移项合并为 $x^{2}+2x=4$，两边加 1 配成 $(x+1)^{2}=5$，开方得 $x=-1\\pm \\sqrt{5}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18061,7 +18061,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P02_G2_配方定参",
-    "operationSummary": "移项加 9 配成 (x-3)²=2026，对照读出 b=2026，选 D。",
+    "operationSummary": "移项加 9 配成 $(x-3)^{2}=2026$，对照读出 $b=2026$，选 D。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18073,7 +18073,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P02_G2_配方定参",
-    "operationSummary": "移项加 16 配成 (x+4)²=13，得 p=4、q=13，算得 q-p=9。",
+    "operationSummary": "移项加 16 配成 $(x+4)^{2}=13$，得 $p=4$、$q=13$，算得 $q-p=9$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18097,7 +18097,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P02_G2_配方定参",
-    "operationSummary": "配方得 (x-3)²=9-n，对照 (x-m)²=2 解得 m=3、n=7，选 A。",
+    "operationSummary": "配方得 $(x-3)^{2}=9-n$，对照 $(x-m)^{2}=2$ 解得 $m=3$、$n=7$，选 A。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18109,7 +18109,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P02_G2_配方定参",
-    "operationSummary": "配方得 (x-1)²=2，读出 a=-1、b=2，代入算得 (a+b)²⁰²⁶=1。",
+    "operationSummary": "配方得 $(x-1)^{2}=2$，读出 $a=-1$、$b=2$，代入算得 $(a+b)^{2026}=1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18121,7 +18121,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P02_G2_配方定参",
-    "operationSummary": "展开 (x-m)²=9 对照 x²-4x+c=0 解得 m=2、c=-5，得 c+m=-3。",
+    "operationSummary": "展开 $(x-m)^{2}=9$ 对照 $x^{2}-4x+c=0$ 解得 $m=2$、$c=-5$，得 $c+m=-3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18133,7 +18133,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P02_G3_配方求解",
-    "operationSummary": "移项加 1 配成 (x-1)²=2，开方得 x₁=1+√2、x₂=1-√2。",
+    "operationSummary": "移项加 1 配成 $(x-1)^{2}=2$，开方得 $x_{1}=1+\\sqrt{2}$、$x_{2}=1-\\sqrt{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18145,7 +18145,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P02_G3_配方求解",
-    "operationSummary": "展开移项得 x²+6x=7，加 9 配成 (x+3)²=16，解得 x₁=1、x₂=-7。",
+    "operationSummary": "展开移项得 $x^{2}+6x=7$，加 9 配成 $(x+3)^{2}=16$，解得 $x_{1}=1$、$x_{2}=-7$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18169,7 +18169,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P03_G1_单变量配方最值",
-    "operationSummary": "配方得 x²+2x+3=(x+1)²+2≥2，判定有最小值 2，选 A。",
+    "operationSummary": "配方得 $x^{2}+2x+3=(x+1)^{2}+2\\ge 2$，判定有最小值 2，选 A。",
     "status": "published"
   },
   {
@@ -18180,7 +18180,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P03_G2_消元配方最值",
-    "operationSummary": "由 b=30-3a 代入得 2ab=-6(a-5)²+150，由平方非正得最大值 150，选 D。",
+    "operationSummary": "由 $b=30-3a$ 代入得 $2ab=-6(a-5)^{2}+150$，由平方非正得最大值 150，选 D。",
     "status": "published"
   },
   {
@@ -18191,7 +18191,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P03_G3_双变量分组配方",
-    "operationSummary": "按 x、y 分组配成 (x+2)²+(y-1)²+3，由两平方非负得最小值 3，选 C。",
+    "operationSummary": "按 x、y 分组配成 $(x+2)^{2}+(y-1)^{2}+3$，由两平方非负得最小值 3，选 C。",
     "status": "published"
   },
   {
@@ -18202,7 +18202,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P03_G1_单变量配方最值",
-    "operationSummary": "配方得 x²+6x+6=(x+3)²-3≥-3，得最小值 -3，选 B。",
+    "operationSummary": "配方得 $x^{2}+6x+6=(x+3)^{2}-3\\ge -3$，得最小值 $-3$，选 B。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18214,7 +18214,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P03_G2_消元配方最值",
-    "operationSummary": "移项用 b 表示 a=-b²+3b-1=-(b-3/2)²+5/4，得 a 的最大值 5/4，选 C。",
+    "operationSummary": "移项用 b 表示 $a=-b^{2}+3b-1=-(b-3/2)^{2}+5/4$，得 a 的最大值 $5/4$，选 C。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18226,7 +18226,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P03_G1_单变量配方最值",
-    "operationSummary": "分别配成 (x+2)²+1 与 -2(x-1)²+7，写出对应最值点与最值。",
+    "operationSummary": "分别配成 $(x+2)^{2}+1$ 与 $-2(x-1)^{2}+7$，写出对应最值点与最值。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18238,7 +18238,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P03_G1_单变量配方最值",
-    "operationSummary": "提公因式 -2 配成 -2(x-1)²+8，得 x=1 时有最大值 8。",
+    "operationSummary": "提公因式 $-2$ 配成 $-2(x-1)^{2}+8$，得 $x=1$ 时有最大值 8。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18250,7 +18250,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P03_G1_单变量配方最值",
-    "operationSummary": "配方得 x²-4x+6=(x-2)²+2，由平方非负得最小值 2。",
+    "operationSummary": "配方得 $x^{2}-4x+6=(x-2)^{2}+2$，由平方非负得最小值 2。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18262,7 +18262,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P03_G1_单变量配方最值",
-    "operationSummary": "提负号配成 -(x+4)²+26，由 -(x+4)²≤0 得最大值 26。",
+    "operationSummary": "提负号配成 $-(x+4)^{2}+26$，由 $-(x+4)^{2}\\le 0$ 得最大值 26。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18296,7 +18296,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P92_G1_边长和差与围墙列方程",
-    "operationSummary": "设矩形一边长为 x 米、另一边长 (5-x) 米，按面积 6 平方米列方程 x(5-x)=6（或 x²-5x+6=0）。",
+    "operationSummary": "设矩形一边长为 x 米、另一边长 $(5-x)$ 米，按面积 6 平方米列方程 $x(5-x)=6$（或 $x^{2}-5x+6=0$）。",
     "status": "published"
   },
   {
@@ -18362,7 +18362,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P92_G3_平移拼合道路列方程",
-    "operationSummary": "将三条小路平移拼合得绿化区长 (64-2x) m、宽 (40-x) m，列方程 (64-2x)(40-x)=64×40×75%，选 A。",
+    "operationSummary": "将三条小路平移拼合得绿化区长 $(64-2x) m$、宽 $(40-x) m$，列方程 $(64-2x)(40-x)=64\\times 40\\times 75$%，选 A。",
     "status": "published"
   },
   {
@@ -18373,7 +18373,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P92_G4_平移拼合求解并检验舍根",
-    "operationSummary": "将两横两纵小径平移拼合列 (12-2x)(8-2x)=12×8×(1-3/8)，化简解得 x=1 或 9，舍去越界根 9 得宽 1 米。",
+    "operationSummary": "将两横两纵小径平移拼合列 $(12-2x)(8-2x)=12\\times 8\\times (1-3/8)$，化简解得 $x=1$ 或 9，舍去越界根 9 得宽 1 米。",
     "status": "published"
   },
   {
@@ -18384,7 +18384,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P92_G4_平移拼合求解并检验舍根",
-    "operationSummary": "将四条小路平移拼合列 (100-2x)(50-2x)=3600，解得 x₁=5、x₂=70，舍去越界根 70 得宽 5 m。",
+    "operationSummary": "将四条小路平移拼合列 $(100-2x)(50-2x)=3600$，解得 $x_{1}=5$、$x_{2}=70$，舍去越界根 70 得宽 5 m。",
     "status": "published"
   },
   {
@@ -18407,7 +18407,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P92_G3_平移拼合道路列方程",
-    "operationSummary": "将三条通道平移拼合，由六块草坪总面积列方程 (40-2x)(26-x)=144×6。",
+    "operationSummary": "将三条通道平移拼合，由六块草坪总面积列方程 $(40-2x)(26-x)=144\\times 6$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18442,7 +18442,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P93_G1_直角三角形双动点列面积方程",
-    "operationSummary": "设运动 t 秒（0≤t≤4），由起点与速度分别表示 BP=(6-t) cm、BQ=2t cm。",
+    "operationSummary": "设运动 t 秒（$0\\le t\\le 4$），由起点与速度分别表示 $BP=(6-t) cm$、$BQ=2t cm$。",
     "status": "published"
   },
   {
@@ -18453,7 +18453,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P93_G2_直角三角形动点面积求解与越界舍根",
-    "operationSummary": "代入面积公式 ½(6-t)·2t=8，化简解得 t=2 或 4，检验均满足 0≤t≤4。",
+    "operationSummary": "代入面积公式 ½$(6-t)\\cdot 2t=8$，化简解得 $t=2$ 或 4，检验均满足 $0\\le t\\le 4$。",
     "status": "published"
   },
   {
@@ -18464,7 +18464,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P93_G2_直角三角形动点面积求解与越界舍根",
-    "operationSummary": "由 0≤t≤4，表示 CP=6-t、CQ=2t，列 ½(6-t)·2t=5 解得 t=1 或 5，舍去越界根 5 得 t=1，选 A。",
+    "operationSummary": "由 $0\\le t\\le 4$，表示 $CP=6-t$、$CQ=2t$，列 ½$(6-t)\\cdot 2t=5$ 解得 $t=1$ 或 5，舍去越界根 5 得 $t=1$，选 A。",
     "status": "published"
   },
   {
@@ -18475,7 +18475,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P93_G2_直角三角形动点面积求解与越界舍根",
-    "operationSummary": "由 0≤t≤3，表示 PB=8-t、BQ=2t，列 ½(8-t)·2t=15 解得 t=3 或 5，舍去越界根 5 得 t=3 秒。",
+    "operationSummary": "由 $0\\le t\\le 3$，表示 $PB=8-t$、$BQ=2t$，列 ½$(8-t)\\cdot 2t=15$ 解得 $t=3$ 或 5，舍去越界根 5 得 $t=3$ 秒。",
     "status": "published"
   },
   {
@@ -18486,7 +18486,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P93_G3_动点面积存在性判别与比例转化",
-    "operationSummary": "令 ½(5-t)·2t=8 化为 t²-5t+8=0，算得 Δ=25-32=-7<0，方程无实根，判定面积不能等于 8 cm²。",
+    "operationSummary": "令 ½$(5-t)\\cdot 2t=8$ 化为 $t^{2}-5t+8=0$，算得 Δ=$25-32=-7\\lt 0$，方程无实根，判定面积不能等于 $8 cm^{2}$。",
     "status": "published"
   },
   {
@@ -18497,7 +18497,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P93_G3_动点面积存在性判别与比例转化",
-    "operationSummary": "先算 S△ABC=24，由 S四边形APQC=S△ABC-S△BPQ=9 得 t(8-t)=15，解得 t=3（舍去越界根 5），选 A。",
+    "operationSummary": "先算 $S\\triangle ABC=24$，由 S四边形$APQC=S\\triangle ABC-S\\triangle BPQ=9$ 得 $t(8-t)=15$，解得 $t=3$（舍去越界根 5），选 A。",
     "status": "published"
   },
   {
@@ -18508,7 +18508,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P93_G3_动点面积存在性判别与比例转化",
-    "operationSummary": "由 △CDE 面积为四边形 ABED 的 1/3 得 S△CDE=¼S△ABC=6，列 ½(8-4t)·3t=6 解得 t=1。",
+    "operationSummary": "由 $\\triangle CDE$ 面积为四边形 ABED 的 $1/3$ 得 $S\\triangle CDE=$¼$S\\triangle ABC=6$，列 ½$(8-4t)\\cdot 3t=6$ 解得 $t=1$。",
     "status": "published"
   },
   {
@@ -18519,7 +18519,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P93_G4_矩形双动点割补法求动态面积",
-    "operationSummary": "设运动 x 秒（0≤x≤6），表示 PB=(12-2x) cm、CQ=(6-x) cm，列 S△PQC=½(12-2x)(6-x)=16 求解并取合理值，选 A。",
+    "operationSummary": "设运动 x 秒（$0\\le x\\le 6$），表示 $PB=(12-2x) cm$、$CQ=(6-x) cm$，列 $S\\triangle PQC=$½$(12-2x)(6-x)=16$ 求解并取合理值，选 A。",
     "status": "published"
   },
   {
@@ -18530,7 +18530,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P93_G4_矩形双动点割补法求动态面积",
-    "operationSummary": "设运动 x 秒，用矩形面积减三个直角三角形面积列 S△DPQ=31 的方程，解得 x=1 或 5。",
+    "operationSummary": "设运动 x 秒，用矩形面积减三个直角三角形面积列 $S\\triangle DPQ=31$ 的方程，解得 $x=1$ 或 5。",
     "status": "published"
   },
   {
@@ -18541,7 +18541,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P93_G4_矩形双动点割补法求动态面积",
-    "operationSummary": "设运动 x 秒，用矩形割补法列 S△DPQ=28 的方程整理求解，得 2 秒或 4 秒。",
+    "operationSummary": "设运动 x 秒，用矩形割补法列 $S\\triangle DPQ=28$ 的方程整理求解，得 2 秒或 4 秒。",
     "status": "published"
   },
   {
@@ -18552,7 +18552,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P93_G2_直角三角形动点面积求解与越界舍根",
-    "operationSummary": "设 t 秒，由 PB=5-t、BQ=2t 列 ½(5-t)·2t=6，化简得 t²-5t+6=0，解得 t=2 或 3 秒。",
+    "operationSummary": "设 t 秒，由 $PB=5-t$、$BQ=2t$ 列 ½$(5-t)\\cdot 2t=6$，化简得 $t^{2}-5t+6=0$，解得 $t=2$ 或 3 秒。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18612,7 +18612,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P93_G3_动点面积存在性判别与比例转化",
-    "operationSummary": "由面积 1:2 分情况转化 S△PBQ，列 ½(6-t)·2t 方程求解检验，选 C。",
+    "operationSummary": "由面积 1:2 分情况转化 $S\\triangle PBQ$，列 ½$(6-t)\\cdot 2t$ 方程求解检验，选 C。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18624,7 +18624,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P93_G2_直角三角形动点面积求解与越界舍根",
-    "operationSummary": "设 x 秒（0<x≤3.5），由 ½(5-x)·2x=4 求解并舍去越界根，得第 1 秒。",
+    "operationSummary": "设 x 秒（$0\\lt x\\le 3.5$），由 ½$(5-x)\\cdot 2x=4$ 求解并舍去越界根，得第 1 秒。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18795,7 +18795,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P95_G1_识别有理数个数",
-    "operationSummary": "排除含 π 的 π/2，其余 4 个（整数、分数、循环小数、有限小数）均为有理数，选 D。",
+    "operationSummary": "排除含 $\\pi$ 的 $\\pi /2$，其余 4 个（整数、分数、循环小数、有限小数）均为有理数，选 D。",
     "status": "published"
   },
   {
@@ -18806,7 +18806,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P95_G1_识别有理数个数",
-    "operationSummary": "排除 π，其余 2、0、-3.7、4.8 共 4 个为有理数，选 D。",
+    "operationSummary": "排除 $\\pi$，其余 2、0、$-3.7$、4.8 共 4 个为有理数，选 D。",
     "status": "published"
   },
   {
@@ -18817,7 +18817,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P95_G1_识别有理数个数",
-    "operationSummary": "排除 π 与无限不循环小数，其余 4 个（有限小数、循环小数、百分数、分数）为有理数，选 C。",
+    "operationSummary": "排除 $\\pi$ 与无限不循环小数，其余 4 个（有限小数、循环小数、百分数、分数）为有理数，选 C。",
     "status": "published"
   },
   {
@@ -18861,7 +18861,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P95_G3_按集合分类与非字集合填空",
-    "operationSummary": "注意 π 属正数但不属正有理数和分数，有限小数与百分数归入分数，分四类填入集合。",
+    "operationSummary": "注意 $\\pi$ 属正数但不属正有理数和分数，有限小数与百分数归入分数，分四类填入集合。",
     "status": "published"
   },
   {
@@ -18978,7 +18978,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P95_G3_按集合分类与非字集合填空",
-    "operationSummary": "注意 π 属正数与非负数但不属分数，将 11 个数分七类填入集合。",
+    "operationSummary": "注意 $\\pi$ 属正数与非负数但不属分数，将 11 个数分七类填入集合。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -18990,7 +18990,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P95_G3_按集合分类与非字集合填空",
-    "operationSummary": "排除 π/3，识别有限小数 2.030030003 为正分数，分七类填入集合。",
+    "operationSummary": "排除 $\\pi /3$，识别有限小数 2.030030003 为正分数，分七类填入集合。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19002,7 +19002,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P95_G3_按集合分类与非字集合填空",
-    "operationSummary": "排除 -5π/6，转译非负有理数（含 0），分七类填入集合。",
+    "operationSummary": "排除 $-5\\pi /6$，转译非负有理数（含 0），分七类填入集合。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19026,7 +19026,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P95_G3_按集合分类与非字集合填空",
-    "operationSummary": "注意 2π 属正数但不属分数，非正数含负数与 0，分五类填入集合。",
+    "operationSummary": "注意 $2\\pi$ 属正数但不属分数，非正数含负数与 0，分五类填入集合。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19222,7 +19222,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P97_G1_由到原点距离反求点表示的数",
-    "operationSummary": "原点左右两侧距原点 5 个单位的点分别为 +5 和 -5，即 ±5。",
+    "operationSummary": "原点左右两侧距原点 5 个单位的点分别为 +5 和 $-5$，即 $\\pm 5$。",
     "status": "published"
   },
   {
@@ -19480,7 +19480,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "10800 为 5 位数，取 a=1.08、n=5-1=4，表示为 1.08×10⁴，选 C。",
+    "operationSummary": "10800 为 5 位数，取 $a=1.08$、$n=5-1=4$，表示为 $1.08\\times 10^{4}$，选 C。",
     "status": "published"
   },
   {
@@ -19491,7 +19491,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "30000000 为 8 位数，取 a=3、n=7，表示为 3×10⁷，选 B。",
+    "operationSummary": "30000000 为 8 位数，取 $a=3$、$n=7$，表示为 $3\\times 10^{7}$，选 B。",
     "status": "published"
   },
   {
@@ -19502,7 +19502,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "13737 为 5 位数，小数点左移 4 位得 1.3737×10⁴，选 B。",
+    "operationSummary": "13737 为 5 位数，小数点左移 4 位得 $1.3737\\times 10^{4}$，选 B。",
     "status": "published"
   },
   {
@@ -19513,7 +19513,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P100_G2_含万亿单位或一步乘积转科学记数法",
-    "operationSummary": "59 亿 = 59×10⁸ = 5.9×10⁹，选 D。",
+    "operationSummary": "59 亿 = $59\\times 10^{8} = 5.9\\times 10^{9}$，选 D。",
     "status": "published"
   },
   {
@@ -19524,7 +19524,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P100_G2_含万亿单位或一步乘积转科学记数法",
-    "operationSummary": "215 亿 = 215×10⁸ = 2.15×10¹⁰，选 C。",
+    "operationSummary": "215 亿 = $215\\times 10^{8} = 2.15\\times 10^{10}$，选 C。",
     "status": "published"
   },
   {
@@ -19535,7 +19535,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P100_G2_含万亿单位或一步乘积转科学记数法",
-    "operationSummary": "依次化为 2.021×10³、5.76×10⁶、2.7×10²、-7.089×10⁴（覆盖万与负数）。",
+    "operationSummary": "依次化为 $2.021\\times 10^{3}$、$5.76\\times 10^{6}$、$2.7\\times 10^{2}$、$-7.089\\times 10^{4}$（覆盖万与负数）。",
     "status": "published"
   },
   {
@@ -19546,7 +19546,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P100_G3_由科学记数法还原原数与判断整数位数",
-    "operationSummary": "1.102×10¹¹ = 1102×10⁸ = 1102 亿，选 C。",
+    "operationSummary": "$1.102\\times 10^{11} = 1102\\times 10^{8} = 1102$ 亿，选 C。",
     "status": "published"
   },
   {
@@ -19579,7 +19579,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "将九大天体轨道半长径依次表示为 5.8×10⁷ 至 5.9×10⁹。",
+    "operationSummary": "将九大天体轨道半长径依次表示为 $5.8\\times 10^{7}$ 至 $5.9\\times 10^{9}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19591,7 +19591,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "9600000 为 7 位数，表示为 9.6×10⁶，选 C。",
+    "operationSummary": "9600000 为 7 位数，表示为 $9.6\\times 10^{6}$，选 C。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19603,7 +19603,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "2700000 为 7 位数，表示为 2.7×10⁶，选 D。",
+    "operationSummary": "2700000 为 7 位数，表示为 $2.7\\times 10^{6}$，选 D。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19615,7 +19615,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "2400000000 为 10 位数，表示为 2.4×10⁹，选 B。",
+    "operationSummary": "2400000000 为 10 位数，表示为 $2.4\\times 10^{9}$，选 B。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19627,7 +19627,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "2560000 为 7 位数，表示为 2.56×10⁶，选 B。",
+    "operationSummary": "2560000 为 7 位数，表示为 $2.56\\times 10^{6}$，选 B。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19639,7 +19639,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "120000 为 6 位数，表示为 1.2×10⁵，选 C。",
+    "operationSummary": "120000 为 6 位数，表示为 $1.2\\times 10^{5}$，选 C。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19651,7 +19651,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P100_G1_直接将大数写成科学记数法",
-    "operationSummary": "11000 为 5 位数，表示为 1.1×10⁴，选 B。",
+    "operationSummary": "11000 为 5 位数，表示为 $1.1\\times 10^{4}$，选 B。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19663,7 +19663,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P100_G2_含万亿单位或一步乘积转科学记数法",
-    "operationSummary": "2215 万 = 22150000 = 2.215×10⁷（8 位数，末尾 4 个 0），选 D。",
+    "operationSummary": "2215 万 = $22150000 = 2.215\\times 10^{7}$（8 位数，末尾 4 个 0），选 D。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19675,7 +19675,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P100_G2_含万亿单位或一步乘积转科学记数法",
-    "operationSummary": "先算 50×8×10³ = 400×10³ = 4×10⁵。",
+    "operationSummary": "先算 $50\\times 8\\times 10^{3} = 400\\times 10^{3} = 4\\times 10^{5}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19687,7 +19687,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P100_G2_含万亿单位或一步乘积转科学记数法",
-    "operationSummary": "960 万 × 1.3×10⁸ = 9.6×10⁶ × 1.3×10⁸ = 12.48×10¹⁴ = 1.248×10¹⁵。",
+    "operationSummary": "960 万 × $1.3\\times 10^{8} = 9.6\\times 10^{6} \\times 1.3\\times 10^{8} = 12.48\\times 10^{14} = 1.248\\times 10^{15}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19699,7 +19699,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P100_G3_由科学记数法还原原数与判断整数位数",
-    "operationSummary": "将 6.3×10⁶ 还原为 6300000，数字 3 后面共有 5 个 0，选 C。",
+    "operationSummary": "将 $6.3\\times 10^{6}$ 还原为 6300000，数字 3 后面共有 5 个 0，选 C。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19711,7 +19711,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P100_G3_由科学记数法还原原数与判断整数位数",
-    "operationSummary": "4.1×10⁸ 即 4.1 亿（1 亿 = 10⁸）。",
+    "operationSummary": "$4.1\\times 10^{8}$ 即 4.1 亿（1 亿 = $10^{8}$）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -19791,7 +19791,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P101_G2_判断近似数精确到哪一位",
-    "operationSummary": "1.2×10⁴ = 12000，数字 2 在千位，故精确到千位，选 B。",
+    "operationSummary": "$1.2\\times 10^{4} = 12000$，数字 2 在千位，故精确到千位，选 B。",
     "status": "published"
   },
   {
@@ -19813,7 +19813,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P101_G3_按要求用四舍五入法取近似数",
-    "operationSummary": "33700000 = 3.37×10⁷，精确到百万位看十万位 7 进 1 得 3.4×10⁷，选 D。",
+    "operationSummary": "$33700000 = 3.37\\times 10^{7}$，精确到百万位看十万位 7 进 1 得 $3.4\\times 10^{7}$，选 D。",
     "status": "published"
   },
   {
@@ -19824,7 +19824,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P101_G3_按要求用四舍五入法取近似数",
-    "operationSummary": "按目标位四舍五入（高位近似转科学记数法并保留末尾 0），依次得 5.796×10²、0.0041、9.0、6.9255×10⁵、4.8×10⁴、8.0×10⁴。",
+    "operationSummary": "按目标位四舍五入（高位近似转科学记数法并保留末尾 0），依次得 $5.796\\times 10^{2}$、0.0041、9.0、$6.9255\\times 10^{5}$、$4.8\\times 10^{4}$、$8.0\\times 10^{4}$。",
     "status": "published"
   },
   {
@@ -20094,7 +20094,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P106_G1_识别乘方底数指数与意义辨析",
-    "operationSummary": "区分括号作用域：(1) 底 4 指 4；(2) 底 -3/4 指 3；(3) -6² 底 6 指 2。",
+    "operationSummary": "区分括号作用域：(1) 底 4 指 4；(2) 底 $-3/4$ 指 3；$(3) -6^{2}$ 底 6 指 2。",
     "status": "published"
   },
   {
@@ -20105,7 +20105,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P106_G1_识别乘方底数指数与意义辨析",
-    "operationSummary": "(-3)²=9 而 -3²=-9，两数不相等，选 A。",
+    "operationSummary": "$(-3)^{2}=9$ 而 $-3^{2}=-9$，两数不相等，选 A。",
     "status": "published"
   },
   {
@@ -20116,7 +20116,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P106_G1_识别乘方底数指数与意义辨析",
-    "operationSummary": "仅丙关于 (-3)⁴ 底数与指数的观点正确，共 1 个，选 B。",
+    "operationSummary": "仅丙关于 $(-3)^{4}$ 底数与指数的观点正确，共 1 个，选 B。",
     "status": "published"
   },
   {
@@ -20127,7 +20127,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P106_G2_运用乘方符号规律计算乘方",
-    "operationSummary": "-1⁶ 表示 1⁶ 的相反数，结果为 -1，选 B。",
+    "operationSummary": "$-1^{6}$ 表示 $1^{6}$ 的相反数，结果为 $-1$，选 B。",
     "status": "published"
   },
   {
@@ -20172,7 +20172,7 @@
     "order": 30,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "a 的相反数 -a 与 b 的平方的差列为 -a-b²（同类超限扩充）。",
+    "operationSummary": "a 的相反数 $-a$ 与 b 的平方的差列为 $-a-b^{2}$（同类超限扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -20184,7 +20184,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "第(1)问：按“先和后平方”添括号，列出 a 与 b 的和的平方 (a+b)²。",
+    "operationSummary": "第(1)问：按“先和后平方”添括号，列出 a 与 b 的和的平方 $(a+b)^{2}$。",
     "status": "published"
   },
   {
@@ -20207,7 +20207,7 @@
     "order": 32,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "第(1)问：先写 m 与 n 的差的平方 (m-n)²，再加 3 得 (m-n)²+3。",
+    "operationSummary": "第(1)问：先写 m 与 n 的差的平方 $(m-n)^{2}$，再加 3 得 $(m-n)^{2}+3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -20267,7 +20267,7 @@
     "order": 37,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "第(3)问：表示两数平方和 a²+b² 并加上积的 2 倍，列式为 a²+b²+2ab。",
+    "operationSummary": "第(3)问：表示两数平方和 $a^{2}+b^{2}$ 并加上积的 2 倍，列式为 $a^{2}+b^{2}+2ab$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -20279,7 +20279,7 @@
     "order": 38,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "第(4)问：分别写出和的平方 (a+b)² 与差的平方 (a-b)² 再作差，得 (a+b)²-(a-b)²。",
+    "operationSummary": "第(4)问：分别写出和的平方 $(a+b)^{2}$ 与差的平方 $(a-b)^{2}$ 再作差，得 $(a+b)^{2}-(a-b)^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -20363,7 +20363,7 @@
     "order": 45,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "第(1)问：按“先倍、平方再求差”列式为 3a-b²。",
+    "operationSummary": "第(1)问：按“先倍、平方再求差”列式为 $3a-b^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -20375,7 +20375,7 @@
     "order": 46,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "第(2)问：表示 x 与 y 的平方之和，列式为 x+y²。",
+    "operationSummary": "第(2)问：表示 x 与 y 的平方之和，列式为 $x+y^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -20387,7 +20387,7 @@
     "order": 47,
     "role": "primary",
     "subType": "P05_text_to_expr",
-    "operationSummary": "第(3)问：两数平方和 x²+y² 减去积的 2 倍，列式为 x²+y²-2xy。",
+    "operationSummary": "第(3)问：两数平方和 $x^{2}+y^{2}$ 减去积的 2 倍，列式为 $x^{2}+y^{2}-2xy$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -20447,7 +20447,7 @@
     "order": 52,
     "role": "primary",
     "subType": "P05_real_word_problem",
-    "operationSummary": "第(1)问：由 A 比 B 的 2 倍多 50，列出 A 试验田面积 (2x+50) m²。",
+    "operationSummary": "第(1)问：由 A 比 B 的 2 倍多 50，列出 A 试验田面积 $(2x+50) m^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -20459,7 +20459,7 @@
     "order": 53,
     "role": "primary",
     "subType": "P05_real_word_problem",
-    "operationSummary": "第(2)问：由 A 面积 y 逆推 B 试验田面积，用分数线写为 (y-50)/2 m²。",
+    "operationSummary": "第(2)问：由 A 面积 y 逆推 B 试验田面积，用分数线写为 $(y-50)/2 m^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21082,7 +21082,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P47_polynomial_terms_degree",
-    "operationSummary": "第(1)问：识别单项式为 b²/3、-2。",
+    "operationSummary": "第(1)问：识别单项式为 $b^{2}/3$、$-2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21094,7 +21094,7 @@
     "order": 29,
     "role": "primary",
     "subType": "P47_polynomial_terms_degree",
-    "operationSummary": "第(2)问：识别多项式为 xy/2+3、(ab+x)/5、-2a+b²-ab。",
+    "operationSummary": "第(2)问：识别多项式为 $xy/2+3$、$(ab+x)/5$、$-2a+b^{2}-ab$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21118,7 +21118,7 @@
     "order": 31,
     "role": "primary",
     "subType": "P47_polynomial_terms_degree",
-    "operationSummary": "第(1)问：确定 4a²+3a-1 最高次数为 2、项数为 3，是二次三项式。",
+    "operationSummary": "第(1)问：确定 $4a^{2}+3a-1$ 最高次数为 2、项数为 3，是二次三项式。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21142,7 +21142,7 @@
     "order": 33,
     "role": "primary",
     "subType": "P47_polynomial_terms_degree",
-    "operationSummary": "第(1)问：识别单项式为 -ab/4、2a²b。",
+    "operationSummary": "第(1)问：识别单项式为 $-ab/4$、$2a^{2}b$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21154,7 +21154,7 @@
     "order": 34,
     "role": "primary",
     "subType": "P47_polynomial_terms_degree",
-    "operationSummary": "第(2)问：识别多项式为 -xy+2、-2a²+3a+1、(a²+b²)/3。",
+    "operationSummary": "第(2)问：识别多项式为 $-xy+2$、$-2a^{2}+3a+1$、$(a^{2}+b^{2})/3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21166,7 +21166,7 @@
     "order": 35,
     "role": "primary",
     "subType": "P47_polynomial_terms_degree",
-    "operationSummary": "第(3)问：识别二次三项式为 -2a²+3a+1。",
+    "operationSummary": "第(3)问：识别二次三项式为 $-2a^{2}+3a+1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21202,7 +21202,7 @@
     "order": 38,
     "role": "primary",
     "subType": "P47_polynomial_terms_degree",
-    "operationSummary": "第(3)问：确定最高次单项式 -2πm³y 的次数为 4、系数为 -2π。",
+    "operationSummary": "第(3)问：确定最高次单项式 $-2\\pi m^{3}y$ 的次数为 4、系数为 $-2\\pi$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21274,7 +21274,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P48_G1_由目标次数与系数不为0求参",
-    "operationSummary": "第(3)问：由四次三项式列 |k|+2+1=4 且 k-1≠0，解得 k=-1。",
+    "operationSummary": "第(3)问：由四次三项式列 $|k|+2+1=4$ 且 $k-1\\neq 0$，解得 $k=-1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21286,7 +21286,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P48_G2_降次减项令多余项系数为0求参",
-    "operationSummary": "第(1)问：由二次多项式令三次项系数 |k|-3=0 且二次项系数 k-3≠0，解得 k=-3。",
+    "operationSummary": "第(1)问：由二次多项式令三次项系数 $|k|-3=0$ 且二次项系数 $k-3\\neq 0$，解得 $k=-3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21298,7 +21298,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P48_G1_由目标次数与系数不为0求参",
-    "operationSummary": "第(1)问：由七次单项式列 3+(a-1)=7 得 a=5，代入 a²+2a+1 算得 36。",
+    "operationSummary": "第(1)问：由七次单项式列 $3+(a-1)=7$ 得 $a=5$，代入 $a^{2}+2a+1$ 算得 36。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21310,7 +21310,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P48_G1_由目标次数与系数不为0求参",
-    "operationSummary": "第(2)问：将求得的 a=5 代入 (a+1)² 算得 36。",
+    "operationSummary": "第(2)问：将求得的 $a=5$ 代入 $(a+1)^{2}$ 算得 36。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21334,7 +21334,7 @@
     "order": 25,
     "role": "primary",
     "subType": "P48_G1_由目标次数与系数不为0求参",
-    "operationSummary": "第(2)问：将 a=-3, b=4 代入 (1/2)b²+3b+4a-5 算得 3。",
+    "operationSummary": "第(2)问：将 $a=-3, b=4$ 代入 $(1/2)b^{2}+3b+4a-5$ 算得 3。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21358,7 +21358,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P48_G1_由目标次数与系数不为0求参",
-    "operationSummary": "第(2)问：代入 m=6 后按 x 的降幂排列为 -3x⁴+x²y⁶+xy³-8。",
+    "operationSummary": "第(2)问：代入 $m=6$ 后按 x 的降幂排列为 $-3x^{4}+x^{2}y^{6}+xy^{3}-8$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21370,7 +21370,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P48_G1_由目标次数与系数不为0求参",
-    "operationSummary": "第(1)问：由六次四项式列 2+(n+1)=6 得 n=3，按 x 升幂排列为 xy²-13x²y⁴-3x³-6x⁴。",
+    "operationSummary": "第(1)问：由六次四项式列 $2+(n+1)=6$ 得 $n=3$，按 x 升幂排列为 $xy^{2}-13x^{2}y^{4}-3x^{3}-6x^{4}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21514,7 +21514,7 @@
     "order": 24,
     "role": "primary",
     "subType": "P49_like_terms_id_and_param",
-    "operationSummary": "第(1)问：3x²y 与 -2xy² 相同字母指数不同，不是同类项。",
+    "operationSummary": "第(1)问：$3x^{2}y$ 与 $-2xy^{2}$ 相同字母指数不同，不是同类项。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21526,7 +21526,7 @@
     "order": 25,
     "role": "primary",
     "subType": "P49_like_terms_id_and_param",
-    "operationSummary": "第(2)问：5m²n³ 与 -n³m² 所含字母及对应指数均相同，是同类项。",
+    "operationSummary": "第(2)问：$5m^{2}n^{3}$ 与 $-n^{3}m^{2}$ 所含字母及对应指数均相同，是同类项。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21550,7 +21550,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P49_like_terms_id_and_param",
-    "operationSummary": "第(4)问：3² 与 -2 都是常数项，是同类项。",
+    "operationSummary": "第(4)问：$3^{2}$ 与 $-2$ 都是常数项，是同类项。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21586,7 +21586,7 @@
     "order": 30,
     "role": "primary",
     "subType": "P49_like_terms_id_and_param",
-    "operationSummary": "第(3)问：a²bc 与 ab²c 中 a、b 指数不同，不是同类项。",
+    "operationSummary": "第(3)问：$a^{2}bc$ 与 $ab^{2}c$ 中 a、b 指数不同，不是同类项。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21610,7 +21610,7 @@
     "order": 32,
     "role": "primary",
     "subType": "P49_like_terms_id_and_param",
-    "operationSummary": "第(5)问：-8xy² 与 (1/2)xy² 字母与指数均相同，是同类项。",
+    "operationSummary": "第(5)问：$-8xy^{2}$ 与 $(1/2)xy^{2}$ 字母与指数均相同，是同类项。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21730,7 +21730,7 @@
     "order": 18,
     "role": "primary",
     "subType": "P51_G1_合并同类项辨析与直接化简",
-    "operationSummary": "第(1)问：分别合并 x² 项与 x 项系数，化简得 -2x²-x。",
+    "operationSummary": "第(1)问：分别合并 $x^{2}$ 项与 x 项系数，化简得 $-2x^{2}-x$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21742,7 +21742,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P51_G1_合并同类项辨析与直接化简",
-    "operationSummary": "第(2)问：合并 x²y² 项与 xy 项系数，化简得 -x²y²-(5/2)xy-1。",
+    "operationSummary": "第(2)问：合并 $x^{2}y^{2}$ 项与 xy 项系数，化简得 $-x^{2}y^{2}-(5/2)xy-1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21754,7 +21754,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P51_G1_合并同类项辨析与直接化简",
-    "operationSummary": "第(1)问：m² 项抵消，合并 m 项与常数项得 -m+2。",
+    "operationSummary": "第(1)问：$m^{2}$ 项抵消，合并 m 项与常数项得 $-m+2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21766,7 +21766,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P51_G1_合并同类项辨析与直接化简",
-    "operationSummary": "第(2)问：xy 项抵消，合并 x² 与 y² 项得 -x²-y²。",
+    "operationSummary": "第(2)问：xy 项抵消，合并 $x^{2}$ 与 $y^{2}$ 项得 $-x^{2}-y^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21778,7 +21778,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P51_G2_先合并同类项再直接代入求值",
-    "operationSummary": "第(1)问：先合并同类项得 -5a²+8a-3，再代入 a=-1 算得 -16。",
+    "operationSummary": "第(1)问：先合并同类项得 $-5a^{2}+8a-3$，再代入 $a=-1$ 算得 $-16$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21790,7 +21790,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P51_G2_先合并同类项再直接代入求值",
-    "operationSummary": "第(2)问：先合并同类项得 5a²-24ab-5b²，再代入 a=1/2, b=-1/2 算得 6。",
+    "operationSummary": "第(2)问：先合并同类项得 $5a^{2}-24ab-5b^{2}$，再代入 $a=1/2, b=-1/2$ 算得 6。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -21958,7 +21958,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P28_G2_整式加减求未知多项式与M加减N",
-    "operationSummary": "第(1)问：加括号作差 (3x²-2xy+y²)-(2x²+xy-3y²)，去括号合并得 x²-3xy+4y²。",
+    "operationSummary": "第(1)问：加括号作差 $(3x^{2}-2xy+y^{2})-(2x^{2}+xy-3y^{2})$，去括号合并得 $x^{2}-3xy+4y^{2}$。",
     "status": "published"
   },
   {
@@ -21969,7 +21969,7 @@
     "order": 39,
     "role": "primary",
     "subType": "P28_G2_整式加减求未知多项式与M加减N",
-    "operationSummary": "第(2)问：加括号求和 (3x²-2xy+y²)+(2x²+xy-3y²)，合并得 5x²-xy-2y²。",
+    "operationSummary": "第(2)问：加括号求和 $(3x^{2}-2xy+y^{2})+(2x^{2}+xy-3y^{2})$，合并得 $5x^{2}-xy-2y^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22053,7 +22053,7 @@
     "order": 46,
     "role": "primary",
     "subType": "P28_G1_去括号辨析与多层括号化简",
-    "operationSummary": "第(1)问：分配系数展开并合并同类项，xy² 项抵消得 8x²y。",
+    "operationSummary": "第(1)问：分配系数展开并合并同类项，$xy^{2}$ 项抵消得 $8x^{2}y$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22113,7 +22113,7 @@
     "order": 51,
     "role": "primary",
     "subType": "P28_G1_去括号辨析与多层括号化简",
-    "operationSummary": "第(4)问：去括号得 3x²-xy-2y²-2x²-2xy+4y²，合并得 x²-3xy+2y²。",
+    "operationSummary": "第(4)问：去括号得 $3x^{2}-xy-2y^{2}-2x^{2}-2xy+4y^{2}$，合并得 $x^{2}-3xy+2y^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22125,7 +22125,7 @@
     "order": 52,
     "role": "primary",
     "subType": "P28_G3_先去括号合并化简再直接代入求值",
-    "operationSummary": "第(1)问：去括号合并得 a²b-3ab²，再代入 a=-1/2, b=3 算得 57/4。",
+    "operationSummary": "第(1)问：去括号合并得 $a^{2}b-3ab^{2}$，再代入 $a=-1/2, b=3$ 算得 $57/4$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22137,7 +22137,7 @@
     "order": 53,
     "role": "primary",
     "subType": "P28_G1_去括号辨析与多层括号化简",
-    "operationSummary": "第(1)问：去括号得 a²-2ab+2b²-b²，合并得 a²-2ab+b²。",
+    "operationSummary": "第(1)问：去括号得 $a^{2}-2ab+2b^{2}-b^{2}$，合并得 $a^{2}-2ab+b^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22149,7 +22149,7 @@
     "order": 54,
     "role": "primary",
     "subType": "P28_G1_去括号辨析与多层括号化简",
-    "operationSummary": "第(2)问：去括号得 x²-y²-6x²+9y²，合并得 -5x²+8y²。",
+    "operationSummary": "第(2)问：去括号得 $x^{2}-y^{2}-6x^{2}+9y^{2}$，合并得 $-5x^{2}+8y^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22161,7 +22161,7 @@
     "order": 55,
     "role": "primary",
     "subType": "P28_G1_去括号辨析与多层括号化简",
-    "operationSummary": "第(3)问：去括号并合并同类项，化简得 7a²b+ab²。",
+    "operationSummary": "第(3)问：去括号并合并同类项，化简得 $7a^{2}b+ab^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22173,7 +22173,7 @@
     "order": 56,
     "role": "primary",
     "subType": "P28_G2_整式加减求未知多项式与M加减N",
-    "operationSummary": "第(1)问：加括号代入 2A-B，去括号合并同类项得 6x³+9x²y-6xy²+y³+2。",
+    "operationSummary": "第(1)问：加括号代入 $2A-B$，去括号合并同类项得 $6x^{3}+9x^{2}y-6xy^{2}+y^{3}+2$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22197,7 +22197,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P50_G1_与某字母取值无关求参数",
-    "operationSummary": "第(1)问：合并得 (m-1)x²+(4+n)xy-2y²-2y+6，由与 x 无关得 m=1, n=-4，算得 (m+n)³=-27。",
+    "operationSummary": "第(1)问：合并得 $(m-1)x^{2}+(4+n)xy-2y^{2}-2y+6$，由与 x 无关得 $m=1, n=-4$，算得 $(m+n)^{3}=-27$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22209,7 +22209,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P50_G2_不含某次项求参数",
-    "operationSummary": "第(2)问：合并得 (3m-1)x²+(2n+2)xy+9x+y+4，由不含二次项得 m=1/3, n=-1，算得 m-n=4/3。",
+    "operationSummary": "第(2)问：合并得 $(3m-1)x^{2}+(2n+2)xy+9x+y+4$，由不含二次项得 $m=1/3, n=-1$，算得 $m-n=4/3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22276,7 +22276,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P107_G2_单项式除以单项式与乘除混合",
-    "operationSummary": "第(1)问：先算积的乘方 (-3x²y)²=9x⁴y²，再从左到右乘除得 6x²y。",
+    "operationSummary": "第(1)问：先算积的乘方 $(-3x^{2}y)^{2}=9x^{4}y^{2}$，再从左到右乘除得 $6x^{2}y$。",
     "status": "published"
   },
   {
@@ -22287,7 +22287,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P107_G2_单项式除以单项式与乘除混合",
-    "operationSummary": "第(2)问：分项算单项式除法、同底数幂乘法与积的乘方，合并得 10a⁴。",
+    "operationSummary": "第(2)问：分项算单项式除法、同底数幂乘法与积的乘方，合并得 $10a^{4}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22299,7 +22299,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P107_G1_同底数幂除法与逆用求值",
-    "operationSummary": "第(1)问：逆用幂的乘方化为 (2ᵃ)²-(2ᵇ)²，代入 3²-5² 算得 -16。",
+    "operationSummary": "第(1)问：逆用幂的乘方化为 (2ᵃ)²-(2ᵇ)²，代入 $3^{2}-5^{2}$ 算得 $-16$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22311,7 +22311,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P107_G1_同底数幂除法与逆用求值",
-    "operationSummary": "第(2)问：逆用同底数幂乘除法化为 2ᶜ÷2ᵇ×2²，代入 75÷5×4 算得 60。",
+    "operationSummary": "第(2)问：逆用同底数幂乘除法化为 2ᶜ÷2ᵇ×$2^{2}$，代入 $75\\div 5\\times 4$ 算得 60。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22323,7 +22323,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P107_G1_同底数幂除法与逆用求值",
-    "operationSummary": "第(3)问：由 2ᵃ·(2ᵇ)²=3×25=75=2ᶜ 得 2 的 a+2b 次方等于 2ᶜ，从而说明 a+2b=c。",
+    "operationSummary": "第(3)问：由 2ᵃ·(2ᵇ)²=$3\\times 25=75=2$ᶜ 得 2 的 $a+2b$ 次方等于 2ᶜ，从而说明 $a+2b=c$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22390,7 +22390,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P109_G1_负整数指数幂直接计算与零指数混合",
-    "operationSummary": "按分数负指数取倒数得 (1/3)⁻² = 3² = 9。",
+    "operationSummary": "按分数负指数取倒数得 $(1/3)^{-2} = 3^{2} = 9$。",
     "status": "published"
   },
   {
@@ -22401,7 +22401,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P109_G1_负整数指数幂直接计算与零指数混合",
-    "operationSummary": "分别算得零指数幂 (2026-3π)⁰=1 与 3⁻¹=1/3，作差得 2/3。",
+    "operationSummary": "分别算得零指数幂 $(2026-3\\pi )^{0}=1$ 与 $3^{-1}=1/3$，作差得 $2/3$。",
     "status": "published"
   },
   {
@@ -22412,7 +22412,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P109_G2_整数指数幂运算法则化简与正指数化",
-    "operationSummary": "先算积的乘方 (-2ab⁻¹)³=-8a³b⁻³，再乘 ab² 得 -8a⁴b⁻¹=-8a⁴/b。",
+    "operationSummary": "先算积的乘方 $(-2ab^{-1})^{3}=-8a^{3}b^{-3}$，再乘 $ab^{2}$ 得 $-8a^{4}b^{-1}=-8a^{4}/b$。",
     "status": "published"
   },
   {
@@ -22423,7 +22423,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P109_G2_整数指数幂运算法则化简与正指数化",
-    "operationSummary": "按积的乘方化为 (-1)⁻²a⁻²b⁻⁴=a⁻²b⁻⁴，化为正指数得 1/(a²b⁴)。",
+    "operationSummary": "按积的乘方化为 $(-1)^{-2}a^{-2}b^{-4}=a^{-2}b^{-4}$，化为正指数得 $1/(a^{2}b^{4})$。",
     "status": "published"
   },
   {
@@ -22434,7 +22434,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P109_G2_整数指数幂运算法则化简与正指数化",
-    "operationSummary": "先算积的乘方得 a⁻⁴b⁻⁴÷((1/8)a⁶b³)=8a⁻¹⁰b⁻⁷，化正指数得 8/(a¹⁰b⁷)。",
+    "operationSummary": "先算积的乘方得 $a^{-4}b^{-4}\\div ((1/8)a^{6}b^{3})=8a^{-10}b^{-7}$，化正指数得 $8/(a^{10}b^{7})$。",
     "status": "published"
   },
   {
@@ -22493,7 +22493,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P109_G1_负整数指数幂直接计算与零指数混合",
-    "operationSummary": "按定义 3⁻² = 1/9（同类扩充）。",
+    "operationSummary": "按定义 $3^{-2} = 1/9$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22505,7 +22505,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P109_G1_负整数指数幂直接计算与零指数混合",
-    "operationSummary": "分别算得 (-1)⁻²=1、1⁰=1、|-3|=3，相加得 5（同类扩充）。",
+    "operationSummary": "分别算得 $(-1)^{-2}=1$、$1^{0}=1$、$|-3|=3$，相加得 5（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22565,7 +22565,7 @@
     "order": 17,
     "role": "primary",
     "subType": "P109_G1_负整数指数幂直接计算与零指数混合",
-    "operationSummary": "算得 (-2)³+1 = -7（同类扩充）。",
+    "operationSummary": "算得 $(-2)^{3}+1 = -7$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22601,7 +22601,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P109_G1_负整数指数幂直接计算与零指数混合",
-    "operationSummary": "辨析 2⁻⁴ 表示 1/2⁴（同类扩充）。",
+    "operationSummary": "辨析 $2^{-4}$ 表示 $1/2^{4}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22649,7 +22649,7 @@
     "order": 24,
     "role": "primary",
     "subType": "P109_G2_整数指数幂运算法则化简与正指数化",
-    "operationSummary": "先定偶次幂 (-a)⁻²=a⁻²，同底数幂相乘得 a²（同类扩充）。",
+    "operationSummary": "先定偶次幂 $(-a)^{-2}=a^{-2}$，同底数幂相乘得 $a^{2}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22673,7 +22673,7 @@
     "order": 26,
     "role": "primary",
     "subType": "P109_G2_整数指数幂运算法则化简与正指数化",
-    "operationSummary": "先算乘方再做单项式乘除，得 -12x⁷y¹²（同类扩充）。",
+    "operationSummary": "先算乘方再做单项式乘除，得 $-12x^{7}y^{12}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22685,7 +22685,7 @@
     "order": 27,
     "role": "primary",
     "subType": "P109_G2_整数指数幂运算法则化简与正指数化",
-    "operationSummary": "先算幂的乘方得 a¹⁰，再乘 a⁻⁵ 得 a⁵（同类扩充）。",
+    "operationSummary": "先算幂的乘方得 a¹⁰，再乘 $a^{-5}$ 得 $a^{5}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22709,7 +22709,7 @@
     "order": 29,
     "role": "primary",
     "subType": "P109_G2_整数指数幂运算法则化简与正指数化",
-    "operationSummary": "先算乘方得 a⁻⁶b⁶，同底数幂相除得 a⁴b⁻⁴（同类扩充）。",
+    "operationSummary": "先算乘方得 $a^{-6}b^{6}$，同底数幂相除得 $a^{4}b^{-4}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22757,7 +22757,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "定 a=6.9，数 6 前共 5 个 0 得 n=5，表示为 6.9×10⁻⁵。",
+    "operationSummary": "定 $a=6.9$，数 6 前共 5 个 0 得 $n=5$，表示为 $6.9\\times 10^{-5}$。",
     "status": "published"
   },
   {
@@ -22768,7 +22768,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "定 a=3.6，数 3 前共 5 个 0 得 n=5，表示为 3.6×10⁻⁵。",
+    "operationSummary": "定 $a=3.6$，数 3 前共 5 个 0 得 $n=5$，表示为 $3.6\\times 10^{-5}$。",
     "status": "published"
   },
   {
@@ -22779,7 +22779,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "定 a=2.26，数 2 前共 5 个 0 得 n=5，表示为 2.26×10⁻⁵。",
+    "operationSummary": "定 $a=2.26$，数 2 前共 5 个 0 得 $n=5$，表示为 $2.26\\times 10^{-5}$。",
     "status": "published"
   },
   {
@@ -22790,7 +22790,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P110_G2_科学记数法还原为小数",
-    "operationSummary": "将 5×10⁻⁹ 的小数点向左移 9 位补足前导 0，还原为 0.000000005。",
+    "operationSummary": "将 $5\\times 10^{-9}$ 的小数点向左移 9 位补足前导 0，还原为 0.000000005。",
     "status": "published"
   },
   {
@@ -22801,7 +22801,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P110_G2_科学记数法还原为小数",
-    "operationSummary": "将 3.05×10⁻⁴ 的小数点向左移 4 位，还原为 0.000305。",
+    "operationSummary": "将 $3.05\\times 10^{-4}$ 的小数点向左移 4 位，还原为 0.000305。",
     "status": "published"
   },
   {
@@ -22812,7 +22812,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P110_G2_科学记数法还原为小数",
-    "operationSummary": "第(1)问：将 2.4×10⁻³ 的小数点向左移 3 位，还原为 0.0024。",
+    "operationSummary": "第(1)问：将 $2.4\\times 10^{-3}$ 的小数点向左移 3 位，还原为 0.0024。",
     "status": "published"
   },
   {
@@ -22823,7 +22823,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P110_G2_科学记数法还原为小数",
-    "operationSummary": "第(2)问：保留负号并将 6.23×10⁻⁵ 小数点左移 5 位，得 -0.0000623。",
+    "operationSummary": "第(2)问：保留负号并将 $6.23\\times 10^{-5}$ 小数点左移 5 位，得 $-0.0000623$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22835,7 +22835,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P110_G2_科学记数法还原为小数",
-    "operationSummary": "第(1)问：将 3.5×10⁻⁵ 还原为 0.000035（同类扩充）。",
+    "operationSummary": "第(1)问：将 $3.5\\times 10^{-5}$ 还原为 0.000035（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22847,7 +22847,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "第(2)问：将 0.00063 表示为 6.3×10⁻⁴（同类扩充）。",
+    "operationSummary": "第(2)问：将 0.00063 表示为 $6.3\\times 10^{-4}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22859,7 +22859,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.00003004 表示为 3.004×10⁻⁵（同类扩充）。",
+    "operationSummary": "将 0.00003004 表示为 $3.004\\times 10^{-5}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22871,7 +22871,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.000015 表示为 1.5×10⁻⁵（同类扩充）。",
+    "operationSummary": "将 0.000015 表示为 $1.5\\times 10^{-5}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22883,7 +22883,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.000024 表示为 2.4×10⁻⁵（同类扩充）。",
+    "operationSummary": "将 0.000024 表示为 $2.4\\times 10^{-5}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22907,7 +22907,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.00000002 表示为 2×10⁻⁸（同类扩充）。",
+    "operationSummary": "将 0.00000002 表示为 $2\\times 10^{-8}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22919,7 +22919,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将万有引力常数表示为 6.67×10⁻¹¹（同类扩充）。",
+    "operationSummary": "将万有引力常数表示为 $6.67\\times 10^{-11}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22931,7 +22931,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.00000000063 表示为 6.3×10⁻¹⁰（同类扩充）。",
+    "operationSummary": "将 0.00000000063 表示为 $6.3\\times 10^{-10}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22979,7 +22979,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.00000169 表示为 1.69×10⁻⁶（同类扩充）。",
+    "operationSummary": "将 0.00000169 表示为 $1.69\\times 10^{-6}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -22991,7 +22991,7 @@
     "order": 21,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.000042 表示为 4.2×10⁻⁵（同类扩充）。",
+    "operationSummary": "将 0.000042 表示为 $4.2\\times 10^{-5}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23003,7 +23003,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.000128 表示为 1.28×10⁻⁴（同类扩充）。",
+    "operationSummary": "将 0.000128 表示为 $1.28\\times 10^{-4}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23027,7 +23027,7 @@
     "order": 24,
     "role": "primary",
     "subType": "P110_G1_纯小数化为科学记数法",
-    "operationSummary": "将 0.00000007 表示为 7×10⁻⁸（同类扩充）。",
+    "operationSummary": "将 0.00000007 表示为 $7\\times 10^{-8}$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23072,7 +23072,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P111_G2_化为一元一次方程求解并验根",
-    "operationSummary": "分解 x²-4=(x+2)(x-2)，同乘最简公分母解得 x=0，检验最简公分母为 -4≠0。",
+    "operationSummary": "分解 $x^{2}-4=(x+2)(x-2)$，同乘最简公分母解得 $x=0$，检验最简公分母为 $-4\\neq 0$。",
     "status": "published"
   },
   {
@@ -23117,7 +23117,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P111_G1_识别分式方程与去分母转化",
-    "operationSummary": "去分母得 x-1=0 解得 x=1，检验 x+2=3≠0（同类扩充）。",
+    "operationSummary": "去分母得 $x-1=0$ 解得 $x=1$，检验 $x+2=3\\neq 0$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23249,7 +23249,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P111_G1_识别分式方程与去分母转化",
-    "operationSummary": "排除分母仅含常数或 π 的方程，识别分式方程（同类扩充）。",
+    "operationSummary": "排除分母仅含常数或 $\\pi$ 的方程，识别分式方程（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23450,7 +23450,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P112_G2_由增根或无解求参数",
-    "operationSummary": "去分母化整式方程后代入增根 x=±2 求解参数 k=0。",
+    "operationSummary": "去分母化整式方程后代入增根 $x=\\pm 2$ 求解参数 $k=0$。",
     "status": "published"
   },
   {
@@ -23472,7 +23472,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P112_G3_由解的符号或范围求参数并排除增根",
-    "operationSummary": "去分母得 x=a+8，由 x≥0 且 x≠5 解得 a≥-8 且 a≠-3。",
+    "operationSummary": "去分母得 $x=a+8$，由 $x\\ge 0$ 且 $x\\neq 5$ 解得 $a\\ge -8$ 且 $a\\neq -3$。",
     "status": "published"
   },
   {
@@ -23483,7 +23483,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P112_G3_由解的符号或范围求参数并排除增根",
-    "operationSummary": "第(3)问：由解的符号列不等式并扣除增根对应参数，得 a>-2 且 a≠2。",
+    "operationSummary": "第(3)问：由解的符号列不等式并扣除增根对应参数，得 $a>-2$ 且 $a\\neq 2$。",
     "status": "published"
   },
   {
@@ -23562,7 +23562,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P113_G2_由直线与圆位置关系反求d或r范围",
-    "operationSummary": "先由直径 8cm 得半径 r=4cm，由 2 个公共点（相交）得 0≤d<4。",
+    "operationSummary": "先由直径 8cm 得半径 $r=4cm$，由 2 个公共点（相交）得 $0\\le d\\lt 4$。",
     "status": "published"
   },
   {
@@ -23573,7 +23573,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P113_G2_由直线与圆位置关系反求d或r范围",
-    "operationSummary": "由直线与半径为 8 的圆相交，确定距离范围 0≤d<8（注意非负下界）。",
+    "operationSummary": "由直线与半径为 8 的圆相交，确定距离范围 $0\\le d\\lt 8$（注意非负下界）。",
     "status": "published"
   },
   {
@@ -23680,7 +23680,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P114_G1_切线性质连半径构直角求角求长",
-    "operationSummary": "连结切点半径 OA 得 OA⊥BA，结合直角三角形与圆周角定理求目标角。",
+    "operationSummary": "连结切点半径 OA 得 $OA\\perp BA$，结合直角三角形与圆周角定理求目标角。",
     "status": "published"
   },
   {
@@ -23691,7 +23691,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P114_G1_切线性质连半径构直角求角求长",
-    "operationSummary": "连结 OC 得 ∠OCP=90°，结合 OA=OC 与外角性质算得目标角 120°。",
+    "operationSummary": "连结 OC 得 $\\angle OCP=90^\\circ$，结合 $OA=OC$ 与外角性质算得目标角 $120^\\circ$。",
     "status": "published"
   },
   {
@@ -23702,7 +23702,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P114_G1_切线性质连半径构直角求角求长",
-    "operationSummary": "连结切点半径 OB 得 ∠OBP=90°，由 ∠P=40° 得圆心角 50° 及圆周角 25°。",
+    "operationSummary": "连结切点半径 OB 得 $\\angle OBP=90^\\circ$，由 $\\angle P=40^\\circ$ 得圆心角 $50^\\circ$ 及圆周角 $25^\\circ$。",
     "status": "published"
   },
   {
@@ -23724,7 +23724,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P114_G2_切线概念辨析与判定证切线",
-    "operationSummary": "由 5²+12²=13² 按勾股逆定理证 OA⊥PA，结合 A 在圆上判定相切。",
+    "operationSummary": "由 $5^{2}+12^{2}=13^{2}$ 按勾股逆定理证 $OA\\perp PA$，结合 A 在圆上判定相切。",
     "status": "published"
   },
   {
@@ -23735,7 +23735,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P114_G2_切线概念辨析与判定证切线",
-    "operationSummary": "由 OA=OB、∠AOB=120° 得 ∠OAB=30°，令 ∠OAC=90° 算得 ∠BAC=60°。",
+    "operationSummary": "由 $OA=OB$、$\\angle AOB=120^\\circ$ 得 $\\angle OAB=30^\\circ$，令 $\\angle OAC=90^\\circ$ 算得 $\\angle BAC=60^\\circ$。",
     "status": "published"
   },
   {
@@ -23746,7 +23746,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P114_G1_切线性质连半径构直角求角求长",
-    "operationSummary": "连结 OD 得 ∠ODC=90°，由 ∠C=30°、OC=4 得 OD=2 与弧长 2π/3（同类扩充）。",
+    "operationSummary": "连结 OD 得 $\\angle ODC=90^\\circ$，由 $\\angle C=30^\\circ$、$OC=4$ 得 $OD=2$ 与弧长 $2\\pi /3$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23770,7 +23770,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P114_G2_切线概念辨析与判定证切线",
-    "operationSummary": "第(1)问：连结 OC，由 OA=OB、CA=CB 及三线合一证 OC⊥AB，得 AB 是切线。",
+    "operationSummary": "第(1)问：连结 OC，由 $OA=OB$、$CA=CB$ 及三线合一证 $OC\\perp AB$，得 AB 是切线。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23782,7 +23782,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P114_G1_切线性质连半径构直角求角求长",
-    "operationSummary": "连结 OC 得 ∠OCD=90°，利用等腰三角形与直角三角形求角（同类扩充）。",
+    "operationSummary": "连结 OC 得 $\\angle OCD=90^\\circ$，利用等腰三角形与直角三角形求角（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23794,7 +23794,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P114_G2_切线概念辨析与判定证切线",
-    "operationSummary": "第(1)问：连结 OA、OB、OP，证 △OAP≌△OBP 得 ∠OBP=90°，证 PB 为切线。",
+    "operationSummary": "第(1)问：连结 OA、OB、OP，证 $\\triangle OAP\\cong \\triangle OBP$ 得 $\\angle OBP=90^\\circ$，证 PB 为切线。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23840,7 +23840,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P115_G1_切线长相等转化线段长与周长",
-    "operationSummary": "利用切线长等量代换将 △PCD 周长转化为 PA+PB=10+10=20。",
+    "operationSummary": "利用切线长等量代换将 $\\triangle PCD$ 周长转化为 $PA+PB=10+10=20$。",
     "status": "published"
   },
   {
@@ -23851,7 +23851,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P115_G2_切线长结合角平分与直角三角形求解",
-    "operationSummary": "由 PA=PB 且 ∠APB=60° 判定 △PAB 为等边三角形，求得周长。",
+    "operationSummary": "由 $PA=PB$ 且 $\\angle APB=60^\\circ$ 判定 $\\triangle PAB$ 为等边三角形，求得周长。",
     "status": "published"
   },
   {
@@ -23862,7 +23862,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P115_G2_切线长结合角平分与直角三角形求解",
-    "operationSummary": "由切线性质得 ∠OAP=90°，结合 ∠APO=30°、OA=3 算得 PB=PA=3√3。",
+    "operationSummary": "由切线性质得 $\\angle OAP=90^\\circ$，结合 $\\angle APO=30^\\circ$、$OA=3$ 算得 $PB=PA=3\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -23873,7 +23873,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P115_G2_切线长结合角平分与直角三角形求解",
-    "operationSummary": "由圆周角 ∠ACB=58° 得圆心角 ∠AOB=116°，结合切线垂直得 ∠P=64°。",
+    "operationSummary": "由圆周角 $\\angle ACB=58^\\circ$ 得圆心角 $\\angle AOB=116^\\circ$，结合切线垂直得 $\\angle P=64^\\circ$。",
     "status": "published"
   },
   {
@@ -23884,7 +23884,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P115_G1_切线长相等转化线段长与周长",
-    "operationSummary": "利用切线长定理转化 △PDE 周长并求解（同类扩充）。",
+    "operationSummary": "利用切线长定理转化 $\\triangle PDE$ 周长并求解（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -23944,7 +23944,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P116_G1_利用内心角平分线性质求角",
-    "operationSummary": "由内心是角平分线交点得 ∠BIC=90°+(1/2)∠A=90°+30°=120°。",
+    "operationSummary": "由内心是角平分线交点得 $\\angle BIC=90^\\circ+(1/2)\\angle A=90^\\circ+30^\\circ=120^\\circ$。",
     "status": "published"
   },
   {
@@ -23955,7 +23955,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P116_G1_利用内心角平分线性质求角",
-    "operationSummary": "由点 I 为内心知 AI 平分 ∠BAC=80°，得 ∠BAI=40°。",
+    "operationSummary": "由点 I 为内心知 AI 平分 $\\angle BAC=80^\\circ$，得 $\\angle BAI=40^\\circ$。",
     "status": "published"
   },
   {
@@ -23966,7 +23966,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P116_G1_利用内心角平分线性质求角",
-    "operationSummary": "由 ∠BOC=90°+(1/2)∠A=117° 反求得 ∠A=54°。",
+    "operationSummary": "由 $\\angle BOC=90^\\circ+(1/2)\\angle A=117^\\circ$ 反求得 $\\angle A=54^\\circ$。",
     "status": "published"
   },
   {
@@ -23988,7 +23988,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P116_G2_求三角形内切圆半径与面积周长关系",
-    "operationSummary": "由切线长定理算得周长 C=2(2+4+3)=18，再用 S=(1/2)Cr=(1/2)×18×1=9。",
+    "operationSummary": "由切线长定理算得周长 $C=2(2+4+3)=18$，再用 $S=(1/2)Cr=(1/2)\\times 18\\times 1=9$。",
     "status": "published"
   },
   {
@@ -24094,7 +24094,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P117_G1_正多边形中心角与边数正逆计算",
-    "operationSummary": "套用正多边形中心角公式 360°÷10=36°。",
+    "operationSummary": "套用正多边形中心角公式 $360^\\circ\\div 10=36^\\circ$。",
     "status": "published"
   },
   {
@@ -24105,7 +24105,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P117_G1_正多边形中心角与边数正逆计算",
-    "operationSummary": "由中心角 72° 反求边数 n=360°÷72°=5。",
+    "operationSummary": "由中心角 $72^\\circ$ 反求边数 $n=360^\\circ\\div 72^\\circ=5$。",
     "status": "published"
   },
   {
@@ -24116,7 +24116,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P117_G1_正多边形中心角与边数正逆计算",
-    "operationSummary": "正五边形中心角 ∠AOB=360°÷5=72°。",
+    "operationSummary": "正五边形中心角 $\\angle AOB=360^\\circ\\div 5=72^\\circ$。",
     "status": "published"
   },
   {
@@ -24127,7 +24127,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P117_G2_正六边形与正多边形半径边长周长计算",
-    "operationSummary": "由正六边形边长等于外接圆半径得 R=2，外接圆面积 πR²=4π。",
+    "operationSummary": "由正六边形边长等于外接圆半径得 $R=2$，外接圆面积 $\\pi R^{2}=4\\pi$。",
     "status": "published"
   },
   {
@@ -24138,7 +24138,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P117_G2_正六边形与正多边形半径边长周长计算",
-    "operationSummary": "由圆内接正六边形边长等于半径 5m，算得周长 6×5=30m。",
+    "operationSummary": "由圆内接正六边形边长等于半径 5m，算得周长 $6\\times 5=30m$。",
     "status": "published"
   },
   {
@@ -24149,7 +24149,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P117_G2_正六边形与正多边形半径边长周长计算",
-    "operationSummary": "逐项核对边长为 2 的正六边形中心角 60°、内角 120°、半径 2 与边心距 √3。",
+    "operationSummary": "逐项核对边长为 2 的正六边形中心角 $60^\\circ$、内角 $120^\\circ$、半径 2 与边心距 $\\sqrt{3}$。",
     "status": "published"
   },
   {
@@ -24160,7 +24160,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P117_G1_正多边形中心角与边数正逆计算",
-    "operationSummary": "正十二边形中心角 360°÷12=30°（同类扩充）。",
+    "operationSummary": "正十二边形中心角 $360^\\circ\\div 12=30^\\circ$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24172,7 +24172,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P117_G1_正多边形中心角与边数正逆计算",
-    "operationSummary": "由中心角 45° 得边数 n=360°÷45°=8（同类扩充）。",
+    "operationSummary": "由中心角 $45^\\circ$ 得边数 $n=360^\\circ\\div 45^\\circ=8$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24196,7 +24196,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P117_G1_正多边形中心角与边数正逆计算",
-    "operationSummary": "正八边形中心角 360°÷8=45°（同类扩充）。",
+    "operationSummary": "正八边形中心角 $360^\\circ\\div 8=45^\\circ$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24208,7 +24208,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P117_G1_正多边形中心角与边数正逆计算",
-    "operationSummary": "由中心角 36° 得边数 n=360°÷36°=10（同类扩充）。",
+    "operationSummary": "由中心角 $36^\\circ$ 得边数 $n=360^\\circ\\div 36^\\circ=10$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24268,7 +24268,7 @@
     "order": 16,
     "role": "primary",
     "subType": "P117_G1_正多边形中心角与边数正逆计算",
-    "operationSummary": "正八边形跨 2 边对应圆心角 ∠DOF=2×45°=90°（同类扩充）。",
+    "operationSummary": "正八边形跨 2 边对应圆心角 $\\angle DOF=2\\times 45^\\circ=90^\\circ$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24418,7 +24418,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P118_G2_利用轴对称性质求角与线段长",
-    "operationSummary": "由对称点得 MP=MP₁、NP=NP₂，将 △PMN 周长转化为线段 P₁P₂ 长（同类扩充）。",
+    "operationSummary": "由对称点得 $MP=MP_{1}$、$NP=NP_{2}$，将 $\\triangle PMN$ 周长转化为线段 $P_{1}P_{2}$ 长（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24430,7 +24430,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P118_G2_利用轴对称性质求角与线段长",
-    "operationSummary": "由对称轴平分 ∠BOB′ 得半角，再求目标角 36°（同类扩充）。",
+    "operationSummary": "由对称轴平分 $\\angle BOB$′ 得半角，再求目标角 $36^\\circ$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24454,7 +24454,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P118_G2_利用轴对称性质求角与线段长",
-    "operationSummary": "由对称得 DC=DC₁、EC=EC₂，将周长转化为 C₁C₂=9cm（同类扩充）。",
+    "operationSummary": "由对称得 $DC=DC_{1}$、$EC=EC_{2}$，将周长转化为 $C_{1}C_{2}=9cm$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24502,7 +24502,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P118_G2_利用轴对称性质求角与线段长",
-    "operationSummary": "利用对称点将 △PAB 周长转化为线段 GH 长（同类扩充）。",
+    "operationSummary": "利用对称点将 $\\triangle PAB$ 周长转化为线段 GH 长（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24514,7 +24514,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P118_G2_利用轴对称性质求角与线段长",
-    "operationSummary": "由对称得 ∠EAB=∠DAB、∠FAC=∠DAC，故 ∠EAF=2∠BAC=112°（同类扩充）。",
+    "operationSummary": "由对称得 $\\angle EAB=\\angle DAB$、$\\angle FAC=\\angle DAC$，故 $\\angle EAF=2\\angle BAC=112^\\circ$（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -24537,7 +24537,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P120_G1_作对称点连线段求两点一动点最短路径",
-    "operationSummary": "作 A(0,2) 关于 x 轴的对称点 A′(0,-2)，连结 A′B 用勾股定理算得最小值 √13。",
+    "operationSummary": "作 A(0,2) 关于 x 轴的对称点 A′$(0,-2)$，连结 A′B 用勾股定理算得最小值 $\\sqrt{13}$。",
     "status": "published"
   },
   {
@@ -40903,7 +40903,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P04_identify_algebraic_expr",
-    "operationSummary": "排除含等号和不等号的②③⑥，选出属于代数式的序号①④⑤（含常数 π）。",
+    "operationSummary": "排除含等号和不等号的②③⑥，选出属于代数式的序号①④⑤（含常数 $\\pi$）。",
     "status": "published"
   },
   {
@@ -40925,7 +40925,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P04_identify_algebraic_expr",
-    "operationSummary": "剔除等式 x+y=2 及不等式 a≠1、x≤3，识别出①0、②a、④x-5、⑤2a 共4个代数式。",
+    "operationSummary": "剔除等式 $x+y=2$ 及不等式 $a\\neq 1$、$x\\le 3$，识别出①0、②a、④$x-5$、⑤2a 共4个代数式。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -40973,7 +40973,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P04_identify_algebraic_expr",
-    "operationSummary": "排除不等式 m+s<2 与等式 S=ab，统计出 n-3、a²b³、1+80%t、-xy 共4个代数式。",
+    "operationSummary": "排除不等式 $m+s\\lt 2$ 与等式 $S=ab$，统计出 $n-3$、$a^{2}b^{3}$、$1+80$%t、$-xy$ 共4个代数式。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -41193,7 +41193,7 @@
     "questionId": "mul1_5",
     "procedureId": "P135",
     "subType": "P135_G3_多因数连乘定符号与选数求最大积",
-    "operationSummary": "比较两负卡之积 (-3)×(-8)=24 与两正卡之积 2×5=10，得最大积 24。",
+    "operationSummary": "比较两负卡之积 $(-3)\\times (-8)=24$ 与两正卡之积 $2\\times 5=10$，得最大积 24。",
     "visibility": "bank_only",
     "sortOrder": 12,
     "order": 12
@@ -41202,7 +41202,7 @@
     "questionId": "mul1_14",
     "procedureId": "P135",
     "subType": "P135_G3_多因数连乘定符号与选数求最大积",
-    "operationSummary": "用负数表示支出，列乘法算式 (-4)×3 = -12 元。",
+    "operationSummary": "用负数表示支出，列乘法算式 $(-4)\\times 3 = -12$ 元。",
     "visibility": "bank_only",
     "sortOrder": 13,
     "order": 13
@@ -41226,7 +41226,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P136_writing_convention",
-    "operationSummary": "纠正 x÷y 与 1又1/3a 的书写错误，选出格式正确的序号③④。",
+    "operationSummary": "纠正 $x\\div y$ 与 1又$1/3a$ 的书写错误，选出格式正确的序号③④。",
     "status": "published"
   },
   {
@@ -41273,7 +41273,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P136_writing_convention",
-    "operationSummary": "检查带分数 2又1/2ab 与系数 -1a²b 的规范性，选出书写规范的2个单项式。",
+    "operationSummary": "检查带分数 2又$1/2ab$ 与系数 $-1a^{2}b$ 的规范性，选出书写规范的2个单项式。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -41345,7 +41345,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P105_G1_两数相除与已知积求因数",
-    "operationSummary": "由 6÷(-2)=-3 求得方框内为 -3，选 B。",
+    "operationSummary": "由 $6\\div (-2)=-3$ 求得方框内为 $-3$，选 B。",
     "status": "published"
   },
   {
@@ -41356,7 +41356,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P105_G1_两数相除与已知积求因数",
-    "operationSummary": "化为 (-1/4)×(8/5)，异号得负约分得 -2/5。",
+    "operationSummary": "化为 $(-1/4)\\times (8/5)$，异号得负约分得 $-2/5$。",
     "status": "published"
   },
   {
@@ -41367,7 +41367,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P105_G1_两数相除与已知积求因数",
-    "operationSummary": "列 (-6 2/5)÷(4/5)=(-32/5)×(5/4)=-8。",
+    "operationSummary": "列 $(-6 2/5)\\div (4/5)=(-32/5)\\times (5/4)=-8$。",
     "status": "published"
   },
   {
@@ -41411,7 +41411,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P105_G3_乘除同级从左到右混合计算",
-    "operationSummary": "从左到右把除法转为乘倒数：3×(1/2)×(-1/2)=-3/4。",
+    "operationSummary": "从左到右把除法转为乘倒数：$3\\times (1/2)\\times (-1/2)=-3/4$。",
     "status": "published"
   },
   {
@@ -41422,7 +41422,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P105_G3_乘除同级从左到右混合计算",
-    "operationSummary": "从左到右除变乘倒数：(-1)×(-1/5)×(3/5)=3/25。",
+    "operationSummary": "从左到右除变乘倒数：$(-1)\\times (-1/5)\\times (3/5)=3/25$。",
     "status": "published"
   },
   {
@@ -41433,7 +41433,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P105_G2_分数符号化简",
-    "operationSummary": "化简 8 道含小数、绝对值与多重符号的分数（与 div_10/11/14 同类超 3 道上限）。",
+    "operationSummary": "化简 8 道含小数、绝对值与多重符号的分数（与 $div_10/11/14$ 同类超 3 道上限）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -41663,7 +41663,7 @@
     "questionId": "ch28_1_1_a_q11",
     "procedureId": "P138",
     "subType": "P138_G3_计算旋转角大小",
-    "operationSummary": "连结对应圆心 O、O' 与旋转中心 P，量取夹角 ∠OPO' 即得旋转角。",
+    "operationSummary": "连结对应圆心 O、O' 与旋转中心 P，量取夹角 $\\angle OPO'$ 即得旋转角。",
     "visibility": "featured",
     "sortOrder": 8,
     "order": 8
@@ -41699,7 +41699,7 @@
     "questionId": "ch28_1_1_b_q4",
     "procedureId": "P139",
     "subType": "P139_G1_利用旋转角相等求角度",
-    "operationSummary": "由旋转角 ∠BAB'=60° 减去原角 ∠BAC=35° 直接求出 ∠CAB'=25°。",
+    "operationSummary": "由旋转角 $\\angle BAB'=60^\\circ$ 减去原角 $\\angle BAC=35^\\circ$ 直接求出 $\\angle CAB'=25^\\circ$。",
     "visibility": "featured",
     "isExample": true,
     "sortOrder": 1,
@@ -41709,7 +41709,7 @@
     "questionId": "ch28_1_1_b_q5",
     "procedureId": "P139",
     "subType": "P139_G1_利用旋转角相等求角度",
-    "operationSummary": "由旋转角 ∠BAD=66° 减去 ∠BAC=30° 求得 ∠CAD=36°。",
+    "operationSummary": "由旋转角 $\\angle BAD=66^\\circ$ 减去 $\\angle BAC=30^\\circ$ 求得 $\\angle CAD=36^\\circ$。",
     "visibility": "featured",
     "sortOrder": 2,
     "order": 2
@@ -41718,7 +41718,7 @@
     "questionId": "ch28_1_1_b_q8",
     "procedureId": "P139",
     "subType": "P139_G1_利用旋转角相等求角度",
-    "operationSummary": "由旋转角 ∠AOC=65° 与 ∠AOB=30° 作差求出 ∠BOC=35°。",
+    "operationSummary": "由旋转角 $\\angle AOC=65^\\circ$ 与 $\\angle AOB=30^\\circ$ 作差求出 $\\angle BOC=35^\\circ$。",
     "visibility": "featured",
     "sortOrder": 3,
     "order": 3
@@ -41736,7 +41736,7 @@
     "questionId": "ch28_1_1_a_q8",
     "procedureId": "P139",
     "subType": "P139_G2_结合等腰三角形与旋转性质倒角",
-    "operationSummary": "由 AC=AE 且顶角 ∠CAE=56° 算出等腰三角形底角 ∠ACE=62°。",
+    "operationSummary": "由 $AC=AE$ 且顶角 $\\angle CAE=56^\\circ$ 算出等腰三角形底角 $\\angle ACE=62^\\circ$。",
     "visibility": "featured",
     "sortOrder": 5,
     "order": 5
@@ -41745,7 +41745,7 @@
     "questionId": "ch28_1_1_a_q9",
     "procedureId": "P139",
     "subType": "P139_G2_结合等腰三角形与旋转性质倒角",
-    "operationSummary": "由 AB=AD 得等腰底角 ∠ADB=∠B=35°，再用内角和求旋转角 110°。",
+    "operationSummary": "由 $AB=AD$ 得等腰底角 $\\angle ADB=\\angle B=35^\\circ$，再用内角和求旋转角 $110^\\circ$。",
     "visibility": "featured",
     "sortOrder": 6,
     "order": 6
@@ -41754,7 +41754,7 @@
     "questionId": "ch28_1_1_b_q12",
     "procedureId": "P139",
     "subType": "P139_G3_利用旋转全等求线段与几何证明",
-    "operationSummary": "利用旋转前后对应边相等转化直角边，结合勾股定理算出距离 2√5。",
+    "operationSummary": "利用旋转前后对应边相等转化直角边，结合勾股定理算出距离 $2\\sqrt{5}$。",
     "visibility": "featured",
     "sortOrder": 7,
     "order": 7
@@ -41763,7 +41763,7 @@
     "questionId": "ch28_1_1_b_q13",
     "procedureId": "P139",
     "subType": "P139_G3_利用旋转全等求线段与几何证明",
-    "operationSummary": "由旋转全等得 BA=BD 与 ∠A=∠BDE，借等边对等角证 BD 平分 ∠ADE。",
+    "operationSummary": "由旋转全等得 $BA=BD$ 与 $\\angle A=\\angle BDE$，借等边对等角证 BD 平分 $\\angle ADE$。",
     "visibility": "featured",
     "sortOrder": 8,
     "order": 8
@@ -41781,7 +41781,7 @@
     "questionId": "ch28_1_1_b_q3",
     "procedureId": "P139",
     "subType": "P139_G1_利用旋转角相等求角度",
-    "operationSummary": "依据旋转前后对应角相等辨别与 ∠AOB 相等的角。",
+    "operationSummary": "依据旋转前后对应角相等辨别与 $\\angle AOB$ 相等的角。",
     "visibility": "bank_only",
     "sortOrder": 10,
     "order": 10
@@ -41790,7 +41790,7 @@
     "questionId": "ch28_1_1_b_q9",
     "procedureId": "P139",
     "subType": "P139_G1_利用旋转角相等求角度",
-    "operationSummary": "用旋转角 45° 减去 ∠AOB=15° 求得 ∠BOC=30°。",
+    "operationSummary": "用旋转角 $45^\\circ$ 减去 $\\angle AOB=15^\\circ$ 求得 $\\angle BOC=30^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 11,
     "order": 11
@@ -41799,7 +41799,7 @@
     "questionId": "ch28_1_1_b_q10",
     "procedureId": "P139",
     "subType": "P139_G1_利用旋转角相等求角度",
-    "operationSummary": "将 ∠AOB=40° 与 ∠BOC=15° 相加求出旋转角 ∠AOC=55°。",
+    "operationSummary": "将 $\\angle AOB=40^\\circ$ 与 $\\angle BOC=15^\\circ$ 相加求出旋转角 $\\angle AOC=55^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 12,
     "order": 12
@@ -41817,7 +41817,7 @@
     "questionId": "ch28_1_1_b_q15",
     "procedureId": "P139",
     "subType": "P139_G1_利用旋转角相等求角度",
-    "operationSummary": "利用共顶点直角三角板旋转中的公共角加减证 ∠AOD+∠BOC=120°。",
+    "operationSummary": "利用共顶点直角三角板旋转中的公共角加减证 $\\angle AOD+\\angle BOC=120^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 14,
     "order": 14
@@ -41908,7 +41908,7 @@
     "partId": "(3)",
     "procedureId": "P140",
     "subType": "P140_G2_在网格与坐标系中画旋转图形",
-    "operationSummary": "在网格中用 L 形直角边互换法将 △ABC 绕点 B 顺时针旋转 90° 作图。",
+    "operationSummary": "在网格中用 L 形直角边互换法将 $\\triangle ABC$ 绕点 B 顺时针旋转 $90^\\circ$ 作图。",
     "visibility": "featured",
     "isExample": true,
     "sortOrder": 4,
@@ -42046,7 +42046,7 @@
     "questionId": "ch28_1_2_b_q8",
     "procedureId": "P141",
     "subType": "P141_G3_坐标系中的周期性旋转规律",
-    "operationSummary": "每秒转 90° 周期为 4，由 2026÷4 余 2 确定第 2026 秒坐标与旋转 180° 相同。",
+    "operationSummary": "每秒转 $90^\\circ$ 周期为 4，由 $2026\\div 4$ 余 2 确定第 2026 秒坐标与旋转 $180^\\circ$ 相同。",
     "visibility": "featured",
     "sortOrder": 7,
     "order": 7
@@ -42073,7 +42073,7 @@
     "questionId": "ch28_1_3_a_q14",
     "procedureId": "P141",
     "subType": "P141_G1_求点绕原点旋转90度的坐标",
-    "operationSummary": "作出 △AOB 绕原点顺时针旋转 90° 图形并写出 A₁(3,2)、B₁(1,3)。",
+    "operationSummary": "作出 $\\triangle AOB$ 绕原点顺时针旋转 $90^\\circ$ 图形并写出 $A_{1}(3,2)$、$B_{1}(1,3)$。",
     "visibility": "bank_only",
     "sortOrder": 10,
     "order": 10
@@ -42145,7 +42145,7 @@
     "questionId": "ch28_2_1_b_q11",
     "procedureId": "P142",
     "subType": "P142_G1_识别成中心对称与性质判别",
-    "operationSummary": "由点 D、C 关于 E 对称得 DE=CE，结合平行证 △ADE≌△FCE 得 AE=FE。",
+    "operationSummary": "由点 D、C 关于 E 对称得 $DE=CE$，结合平行证 $\\triangle ADE\\cong \\triangle FCE$ 得 $AE=FE$。",
     "visibility": "featured",
     "sortOrder": 3,
     "order": 3
@@ -42154,7 +42154,7 @@
     "questionId": "ch28_2_1_a_q10",
     "procedureId": "P142",
     "subType": "P142_G2_运用中心对称性质求长度、周长与面积",
-    "operationSummary": "由中心对称得 AD=2AC=4、DE=AB=3 且 ∠ADE=90°，勾股算得 AE=5。",
+    "operationSummary": "由中心对称得 $AD=2AC=4$、$DE=AB=3$ 且 $\\angle ADE=90^\\circ$，勾股算得 $AE=5$。",
     "visibility": "featured",
     "isExample": true,
     "sortOrder": 4,
@@ -42164,7 +42164,7 @@
     "questionId": "ch28_2_1_b_q10",
     "procedureId": "P142",
     "subType": "P142_G2_运用中心对称性质求长度、周长与面积",
-    "operationSummary": "利用中心对称割补法将半圆阴影拼合成整圆，直接求面积和 8π。",
+    "operationSummary": "利用中心对称割补法将半圆阴影拼合成整圆，直接求面积和 $8\\pi$。",
     "visibility": "featured",
     "sortOrder": 5,
     "order": 5
@@ -42173,7 +42173,7 @@
     "questionId": "ch28_2_1_b_q15",
     "procedureId": "P142",
     "subType": "P142_G2_运用中心对称性质求长度、周长与面积",
-    "operationSummary": "由中心对称转化对应边与 30° 直角三角形边长，再用勾股定理求得 √7。",
+    "operationSummary": "由中心对称转化对应边与 $30^\\circ$ 直角三角形边长，再用勾股定理求得 $\\sqrt{7}$。",
     "visibility": "featured",
     "sortOrder": 6,
     "order": 6
@@ -42291,7 +42291,7 @@
     "questionId": "ch28_2_1_b_q4",
     "procedureId": "P143",
     "subType": "P143_G3_方格纸补涂与网格作中心对称图形",
-    "operationSummary": "以 3×3 方格中心为对称中心，将已涂方格成对匹配找出缺失方格。",
+    "operationSummary": "以 $3\\times 3$ 方格中心为对称中心，将已涂方格成对匹配找出缺失方格。",
     "visibility": "featured",
     "sortOrder": 7,
     "order": 7
@@ -42300,7 +42300,7 @@
     "questionId": "ch28_2_1_b_q9",
     "procedureId": "P143",
     "subType": "P143_G3_方格纸补涂与网格作中心对称图形",
-    "operationSummary": "锁定 4×4 网格中心并逐格中心对称匹配，选出编号 ④ 补成中心对称图形。",
+    "operationSummary": "锁定 $4\\times 4$ 网格中心并逐格中心对称匹配，选出编号 ④ 补成中心对称图形。",
     "visibility": "featured",
     "sortOrder": 8,
     "order": 8
@@ -42679,7 +42679,7 @@
     "questionId": "ch28_2_3_b_q5",
     "procedureId": "P144",
     "subType": "P144_G2_由两点关于原点对称列方程求参数",
-    "operationSummary": "由 A(a,-2) 与 B(3,b) 关于原点对称得 a=-3、b=2，算出 a²=9。",
+    "operationSummary": "由 $A(a,-2)$ 与 B(3,b) 关于原点对称得 $a=-3$、$b=2$，算出 $a^{2}=9$。",
     "visibility": "featured",
     "sortOrder": 5,
     "order": 5
@@ -44224,7 +44224,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P31_meaningful_condition",
-    "operationSummary": "由分式 (x-2)/(x+2) 有意义，令分母 x+2≠0 得 x≠-2。",
+    "operationSummary": "由分式 $(x-2)/(x+2)$ 有意义，令分母 $x+2\\neq 0$ 得 $x\\neq -2$。",
     "status": "published"
   },
   {
@@ -44235,7 +44235,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P31_zero_value_condition",
-    "operationSummary": "由分式 (x-2)/(x+3) 值为 0，令分子 x-2=0 且分母 x+3≠0，解得 x=2。",
+    "operationSummary": "由分式 $(x-2)/(x+3)$ 值为 0，令分子 $x-2=0$ 且分母 $x+3\\neq 0$，解得 $x=2$。",
     "status": "published"
   },
   {
@@ -44271,7 +44271,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P31_meaningful_condition",
-    "operationSummary": "第(2)问：令分母 (x+1)(x-3)≠0，得 x≠-1 且 x≠3 时分式有意义。",
+    "operationSummary": "第(2)问：令分母 $(x+1)(x-3)\\neq 0$，得 $x\\neq -1$ 且 $x\\neq 3$ 时分式有意义。",
     "status": "published"
   },
   {
@@ -44283,7 +44283,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P31_zero_value_condition",
-    "operationSummary": "第(3)问：令分子 x²-1=0 得 x=±1，结合分母不为 0 舍去 x=-1，定解 x=1。",
+    "operationSummary": "第(3)问：令分子 $x^{2}-1=0$ 得 $x=\\pm 1$，结合分母不为 0 舍去 $x=-1$，定解 $x=1$。",
     "status": "published"
   },
   {
@@ -44294,7 +44294,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P31_zero_value_condition",
-    "operationSummary": "由分式 (b+3)/(a-2) 值为 0，列出分子 b+3=0（b=-3）且分母 a-2≠0（a≠2）。",
+    "operationSummary": "由分式 $(b+3)/(a-2)$ 值为 0，列出分子 $b+3=0$（$b=-3$）且分母 $a-2\\neq 0$（$a\\neq 2$）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -44327,7 +44327,7 @@
     "questionId": "ch18_1_1_b_q1",
     "procedureId": "P31",
     "subType": "P31_identify_fraction",
-    "operationSummary": "按原式分母是否含有表示未知数的字母（π 除外）区分分式与整式。",
+    "operationSummary": "按原式分母是否含有表示未知数的字母（$\\pi$ 除外）区分分式与整式。",
     "visibility": "bank_only",
     "sortOrder": 11,
     "order": 11
@@ -44336,7 +44336,7 @@
     "questionId": "ch18_1_1_b_q3",
     "procedureId": "P31",
     "subType": "P31_identify_fraction",
-    "operationSummary": "按原式分母是否含有表示未知数的字母（π 除外）区分分式与整式。",
+    "operationSummary": "按原式分母是否含有表示未知数的字母（$\\pi$ 除外）区分分式与整式。",
     "visibility": "bank_only",
     "sortOrder": 12,
     "order": 12
@@ -44345,7 +44345,7 @@
     "questionId": "ch18_1_1_b_q5",
     "procedureId": "P31",
     "subType": "P31_identify_fraction",
-    "operationSummary": "按原式分母是否含有表示未知数的字母（π 除外）区分分式与整式。",
+    "operationSummary": "按原式分母是否含有表示未知数的字母（$\\pi$ 除外）区分分式与整式。",
     "visibility": "bank_only",
     "sortOrder": 13,
     "order": 13
@@ -44417,7 +44417,7 @@
     "questionId": "ch18_1_1_b_q14",
     "procedureId": "P31",
     "subType": "P31_identify_fraction",
-    "operationSummary": "按原式分母是否含有表示未知数的字母（π 除外）区分分式与整式。",
+    "operationSummary": "按原式分母是否含有表示未知数的字母（$\\pi$ 除外）区分分式与整式。",
     "visibility": "bank_only",
     "sortOrder": 21,
     "order": 21
@@ -44444,7 +44444,7 @@
     "questionId": "ch18_1_1_g_q5",
     "procedureId": "P31",
     "subType": "P31_identify_fraction",
-    "operationSummary": "按原式分母是否含有表示未知数的字母（π 除外）区分分式与整式。",
+    "operationSummary": "按原式分母是否含有表示未知数的字母（$\\pi$ 除外）区分分式与整式。",
     "visibility": "bank_only",
     "sortOrder": 24,
     "order": 24
@@ -44507,7 +44507,7 @@
     "questionId": "ch18_1_1_g_q13",
     "procedureId": "P31",
     "subType": "P31_identify_fraction",
-    "operationSummary": "按原式分母是否含有表示未知数的字母（π 除外）区分分式与整式。",
+    "operationSummary": "按原式分母是否含有表示未知数的字母（$\\pi$ 除外）区分分式与整式。",
     "visibility": "bank_only",
     "sortOrder": 31,
     "order": 31
@@ -44552,7 +44552,7 @@
     "questionId": "ch18_1_1_t_q5",
     "procedureId": "P31",
     "subType": "P31_identify_fraction",
-    "operationSummary": "按原式分母是否含有表示未知数的字母（π 除外）区分分式与整式。",
+    "operationSummary": "按原式分母是否含有表示未知数的字母（$\\pi$ 除外）区分分式与整式。",
     "visibility": "bank_only",
     "sortOrder": 36,
     "order": 36
@@ -44634,7 +44634,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P146_G1_分式基本性质变形与符号化简",
-    "operationSummary": "由分母 2xy 同乘 xy 变为 2x²y²，将分子 3(x-1) 同乘 xy 得 k=xy(x-1)。",
+    "operationSummary": "由分母 2xy 同乘 xy 变为 $2x^{2}y^{2}$，将分子 $3(x-1)$ 同乘 xy 得 $k=xy(x-1)$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -44646,7 +44646,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P146_G2_因式分解约分与最简分式",
-    "operationSummary": "逐一检查分子分母有无公因式，识别出最简分式 (x+π)/x 与 (a+b)/(b-a) 共 2 个。",
+    "operationSummary": "逐一检查分子分母有无公因式，识别出最简分式 $(x+\\pi )/x$ 与 $(a+b)/(b-a)$ 共 2 个。",
     "visibility": "featured",
     "status": "published"
   },
@@ -44670,7 +44670,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P146_G2_因式分解约分与最简分式",
-    "operationSummary": "分子提公因式 a(2a-b)、分母套完全平方 (2a-b)²，约去 (2a-b) 得 a/(2a-b)。",
+    "operationSummary": "分子提公因式 $a(2a-b)$、分母套完全平方 $(2a-b)^{2}$，约去 $(2a-b)$ 得 $a/(2a-b)$。",
     "visibility": "featured",
     "status": "published",
     "isExample": true
@@ -44708,7 +44708,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P146_G3_求最简公分母与分式通分",
-    "operationSummary": "确定最简公分母 (x-2)(x+3)²，逐项核对通分结果并找出错误结论。",
+    "operationSummary": "确定最简公分母 $(x-2)(x+3)^{2}$，逐项核对通分结果并找出错误结论。",
     "visibility": "featured",
     "status": "published"
   },
@@ -44720,7 +44720,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P146_G1_分式基本性质变形与符号化简",
-    "operationSummary": "将分母 a²-4 分解为 (a+2)(a-2)，分子分母同除以 (a+2) 得空缺分母 a-2。",
+    "operationSummary": "将分母 $a^{2}-4$ 分解为 $(a+2)(a-2)$，分子分母同除以 $(a+2)$ 得空缺分母 $a-2$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -44732,7 +44732,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P146_G1_分式基本性质变形与符号化简",
-    "operationSummary": "辨析隐含条件：①中左边分式有意义必有 a≠0 故正确，②中未说明 a≠0 故不一定成立，两人说法均错。",
+    "operationSummary": "辨析隐含条件：①中左边分式有意义必有 $a\\neq 0$ 故正确，②中未说明 $a\\neq 0$ 故不一定成立，两人说法均错。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -44820,7 +44820,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P146_G1_分式基本性质变形与符号化简",
-    "operationSummary": "第(1)问：分子分母同乘 10 化为整数系数 (10x-2y²)/(5x+10y²)。",
+    "operationSummary": "第(1)问：分子分母同乘 10 化为整数系数 $(10x-2y^{2})/(5x+10y^{2})$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -44833,7 +44833,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P146_G1_分式基本性质变形与符号化简",
-    "operationSummary": "第(2)问：提取分子负号放到分数线前，化为 -(y²-x)/(x³+y²)。",
+    "operationSummary": "第(2)问：提取分子负号放到分数线前，化为 $-(y^{2}-x)/(x^{3}+y^{2})$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -44869,7 +44869,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P146_G1_分式基本性质变形与符号化简",
-    "operationSummary": "用 3x, 3y 替换得 27x²/[3(x+y)]=3×[3x²/(x+y)]，算出新值为 3×4=12。",
+    "operationSummary": "用 3x, 3y 替换得 $27x^{2}/[3(x+y)]=3\\times [3x^{2}/(x+y)]$，算出新值为 $3\\times 4=12$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -44881,7 +44881,7 @@
     "order": 23,
     "role": "primary",
     "subType": "P146_G1_分式基本性质变形与符号化简",
-    "operationSummary": "用 3x, 3y 替换得 6x/[9(3x²+5y²)]=(1/3)×原式，算出新值为 9/3=3。",
+    "operationSummary": "用 3x, 3y 替换得 $6x/[9(3x^{2}+5y^{2})]=(1/3)\\times$原式，算出新值为 $9/3=3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -44982,7 +44982,7 @@
     "order": 31,
     "role": "primary",
     "subType": "P146_G3_求最简公分母与分式通分",
-    "operationSummary": "将三项分母分解为 (a-1)²、(a+1)、a(a-1)，确定最简公分母 a(a+1)(a-1)²。",
+    "operationSummary": "将三项分母分解为 $(a-1)^{2}$、$(a+1)$、$a(a-1)$，确定最简公分母 $a(a+1)(a-1)^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -44994,7 +44994,7 @@
     "order": 32,
     "role": "primary",
     "subType": "P146_G3_求最简公分母与分式通分",
-    "operationSummary": "分母分解为 (a+1)² 与 -(a+1)(a-1)，取最简公分母 (a+1)²(a-1) 通分。",
+    "operationSummary": "分母分解为 $(a+1)^{2}$ 与 $-(a+1)(a-1)$，取最简公分母 $(a+1)^{2}(a-1)$ 通分。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -45007,7 +45007,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P146_G3_求最简公分母与分式通分",
-    "operationSummary": "第(1)问：将整式 x-y 视为 (x-y)/1，取最简公分母 x+y 通分为 (x²-y²)/(x+y) 与 2y²/(x+y)。",
+    "operationSummary": "第(1)问：将整式 $x-y$ 视为 $(x-y)/1$，取最简公分母 $x+y$ 通分为 $(x^{2}-y^{2})/(x+y)$ 与 $2y^{2}/(x+y)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -45020,7 +45020,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P146_G3_求最简公分母与分式通分",
-    "operationSummary": "第(2)问：分母分解为 -3(a-3)、(a+3)(a-3)、(a-3)²，取最简公分母通分。",
+    "operationSummary": "第(2)问：分母分解为 $-3(a-3)$、$(a+3)(a-3)$、$(a-3)^{2}$，取最简公分母通分。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -46591,7 +46591,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P26_direct_formula_eval",
-    "operationSummary": "由平方差公式 9m²-n²=(3m+n)(3m-n)，将 3m+n=6、3m-n=4 整体代入相乘得 24。",
+    "operationSummary": "由平方差公式 $9m^{2}-n^{2}=(3m+n)(3m-n)$，将 $3m+n=6$、$3m-n=4$ 整体代入相乘得 24。",
     "status": "published"
   },
   {
@@ -46602,7 +46602,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "将 1185×1187 拆为 (1186-1)(1186+1)=1186²-1，去括号与 1186² 抵消算得结果为 1。",
+    "operationSummary": "将 $1185\\times 1187$ 拆为 $(1186-1)(1186+1)=1186^{2}-1$，去括号与 $1186^{2}$ 抵消算得结果为 1。",
     "status": "published"
   },
   {
@@ -46613,7 +46613,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P26_overall_diff_of_squares",
-    "operationSummary": "将 x²+y² 看作整体 A，套用平方差公式得 A²-9=16 即 A²=25，结合偶次方非负性 x²+y²≥0 求得 x²+y²=5。",
+    "operationSummary": "将 $x^{2}+y^{2}$ 看作整体 A，套用平方差公式得 $A^{2}-9=16$ 即 $A^{2}=25$，结合偶次方非负性 $x^{2}+y^{2}\\ge 0$ 求得 $x^{2}+y^{2}=5$。",
     "status": "published"
   },
   {
@@ -46624,7 +46624,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P26_chain_diff_of_squares",
-    "operationSummary": "连续两次套用平方差公式：(x²+9)(x+3)(x-3)=(x²+9)(x²-9)=x⁴-81，对照 xⁿ-81 得出 n=4。",
+    "operationSummary": "连续两次套用平方差公式：$(x^{2}+9)(x+3)(x-3)=(x^{2}+9)(x^{2}-9)=x^{4}-81$，对照 xⁿ$-81$ 得出 $n=4$。",
     "status": "published"
   },
   {
@@ -46636,7 +46636,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P26_chain_diff_of_squares",
-    "operationSummary": "第(1)问：先算 (a+2)(a-2)=a²-4，再与 (a²+4) 套用平方差公式得 a⁴-16。",
+    "operationSummary": "第(1)问：先算 $(a+2)(a-2)=a^{2}-4$，再与 $(a^{2}+4)$ 套用平方差公式得 $a^{4}-16$。",
     "status": "published"
   },
   {
@@ -46648,7 +46648,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P26_expand_and_combine",
-    "operationSummary": "第(2)问：两组分别套用平方差公式并加括号得 (25x²-36y²)-(36x²-25y²)，去括号合并得 -11x²-11y²。",
+    "operationSummary": "第(2)问：两组分别套用平方差公式并加括号得 $(25x^{2}-36y^{2})-(36x^{2}-25y^{2})$，去括号合并得 $-11x^{2}-11y^{2}$。",
     "status": "published"
   },
   {
@@ -46660,7 +46660,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P26_structure_match_fill",
-    "operationSummary": "第(1)问：由平方差结果 16b²-4a²=(4b)²-(2a)² 及已知因式 (2a+4b)，配对填出另一因式 4b-2a。",
+    "operationSummary": "第(1)问：由平方差结果 $16b^{2}-4a^{2}=(4b)^{2}-(2a)^{2}$ 及已知因式 $(2a+4b)$，配对填出另一因式 $4b-2a$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -46673,7 +46673,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P26_structure_match_fill",
-    "operationSummary": "第(2)问：由平方差结果 9x⁴-4y⁴=(-3x²)²-(2y²)² 及已知因式 (-3x²+2y²)，配对填出另一因式 -3x²-2y²。",
+    "operationSummary": "第(2)问：由平方差结果 $9x^{4}-4y^{4}=(-3x^{2})^{2}-(2y^{2})^{2}$ 及已知因式 $(-3x^{2}+2y^{2})$，配对填出另一因式 $-3x^{2}-2y^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -46685,7 +46685,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "由 m+99²=101²-1 移项并用平方差公式算得 m=(101+99)(101-99)-1=200×2-1=399。",
+    "operationSummary": "由 $m+99^{2}=101^{2}-1$ 移项并用平方差公式算得 $m=(101+99)(101-99)-1=200\\times 2-1=399$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -46721,7 +46721,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P26_chain_diff_of_squares",
-    "operationSummary": "第(3)问：连续套用平方差公式逐次翻倍指数，化简得 a⁶⁴-b⁶⁴。",
+    "operationSummary": "第(3)问：连续套用平方差公式逐次翻倍指数，化简得 $a^{64}-b^{64}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -46747,7 +46747,7 @@
     "questionId": "ch16_3_1_t_q2",
     "procedureId": "P26",
     "subType": "P26_structure_match_fill",
-    "operationSummary": "对照平方差公式 (2a+3b)(2a-3b)=4a²-9b² 补全括号内代数式。",
+    "operationSummary": "对照平方差公式 $(2a+3b)(2a-3b)=4a^{2}-9b^{2}$ 补全括号内代数式。",
     "visibility": "bank_only",
     "sortOrder": 16,
     "order": 16
@@ -46756,7 +46756,7 @@
     "questionId": "ch16_3_1_b_q6",
     "procedureId": "P26",
     "subType": "P26_direct_formula_eval",
-    "operationSummary": "直接套用平方差公式展开 (a+1)(a-1)=a²-1。",
+    "operationSummary": "直接套用平方差公式展开 $(a+1)(a-1)=a^{2}-1$。",
     "visibility": "bank_only",
     "sortOrder": 17,
     "order": 17
@@ -46765,7 +46765,7 @@
     "questionId": "ch16_3_1_b_q7",
     "procedureId": "P26",
     "subType": "P26_direct_formula_eval",
-    "operationSummary": "直接套用平方差公式化简 (x-y)(x+y)=x²-y²。",
+    "operationSummary": "直接套用平方差公式化简 $(x-y)(x+y)=x^{2}-y^{2}$。",
     "visibility": "bank_only",
     "sortOrder": 18,
     "order": 18
@@ -46774,7 +46774,7 @@
     "questionId": "ch16_3_1_b_q10",
     "procedureId": "P26",
     "subType": "P26_direct_formula_eval",
-    "operationSummary": "利用 a²-b²=(a+b)(a-b) 整体代入 5×3=15。",
+    "operationSummary": "利用 $a^{2}-b^{2}=(a+b)(a-b)$ 整体代入 $5\\times 3=15$。",
     "visibility": "bank_only",
     "sortOrder": 19,
     "order": 19
@@ -46783,7 +46783,7 @@
     "questionId": "ch16_3_1_g_q6",
     "procedureId": "P26",
     "subType": "P26_direct_formula_eval",
-    "operationSummary": "直接套用平方差公式算得 (3m)²-(2n)²=9m²-4n²。",
+    "operationSummary": "直接套用平方差公式算得 $(3m)^{2}-(2n)^{2}=9m^{2}-4n^{2}$。",
     "visibility": "bank_only",
     "sortOrder": 20,
     "order": 20
@@ -46801,7 +46801,7 @@
     "questionId": "ch16_3_1_t_q1",
     "procedureId": "P26",
     "subType": "P26_direct_formula_eval",
-    "operationSummary": "锁定相同项 -6x 与相反项 ±5y，套平方差得 36x²-25y²。",
+    "operationSummary": "锁定相同项 $-6x$ 与相反项 $\\pm 5y$，套平方差得 $36x^{2}-25y^{2}$。",
     "visibility": "bank_only",
     "sortOrder": 22,
     "order": 22
@@ -46819,7 +46819,7 @@
     "questionId": "ch16_3_1_b_q2",
     "procedureId": "P26",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "把 202×198 改写为 (200+2)(200-2) 套用平方差公式简算。",
+    "operationSummary": "把 $202\\times 198$ 改写为 $(200+2)(200-2)$ 套用平方差公式简算。",
     "visibility": "bank_only",
     "sortOrder": 24,
     "order": 24
@@ -46828,7 +46828,7 @@
     "questionId": "ch16_3_1_b_q5",
     "procedureId": "P26",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "对照分配律与平方差公式变形检验 102×98 的简便计算过程。",
+    "operationSummary": "对照分配律与平方差公式变形检验 $102\\times 98$ 的简便计算过程。",
     "visibility": "bank_only",
     "sortOrder": 25,
     "order": 25
@@ -46837,7 +46837,7 @@
     "questionId": "ch16_3_1_b_q8",
     "procedureId": "P26",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "把 499×501 写成 (500-1)(500+1)=500²-1，作差得 1。",
+    "operationSummary": "把 $499\\times 501$ 写成 $(500-1)(500+1)=500^{2}-1$，作差得 1。",
     "visibility": "bank_only",
     "sortOrder": 26,
     "order": 26
@@ -46846,7 +46846,7 @@
     "questionId": "ch16_3_1_b_q9",
     "procedureId": "P26",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "把 2025×2023 写成 2024²-1，作差直接得 1。",
+    "operationSummary": "把 $2025\\times 2023$ 写成 $2024^{2}-1$，作差直接得 1。",
     "visibility": "bank_only",
     "sortOrder": 27,
     "order": 27
@@ -46855,7 +46855,7 @@
     "questionId": "ch16_3_1_b_q12",
     "procedureId": "P26",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "把 2026×2028 改写为 (2027-1)(2027+1)=2027²-1，作差得 -1。",
+    "operationSummary": "把 $2026\\times 2028$ 改写为 $(2027-1)(2027+1)=2027^{2}-1$，作差得 $-1$。",
     "visibility": "bank_only",
     "sortOrder": 28,
     "order": 28
@@ -46873,7 +46873,7 @@
     "questionId": "ch16_3_1_g_q8",
     "procedureId": "P26",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "把 2024×2026 写为 2025²-1，比较得出 M > N。",
+    "operationSummary": "把 $2024\\times 2026$ 写为 $2025^{2}-1$，比较得出 $M > N$。",
     "visibility": "bank_only",
     "sortOrder": 30,
     "order": 30
@@ -46900,7 +46900,7 @@
     "questionId": "ch16_3_1_t_q9",
     "procedureId": "P26",
     "subType": "P26_number_shortcut_calc",
-    "operationSummary": "将 99²-1 与 101²-1 用平方差拆成连乘后约分求 a。",
+    "operationSummary": "将 $99^{2}-1$ 与 $101^{2}-1$ 用平方差拆成连乘后约分求 a。",
     "visibility": "bank_only",
     "sortOrder": 33,
     "order": 33
@@ -46918,7 +46918,7 @@
     "questionId": "ch16_3_1_g_q3",
     "procedureId": "P26",
     "subType": "P26_overall_diff_of_squares",
-    "operationSummary": "把 a+b 看作整体套用平方差得 (a+b)²-1=3，解得 (a+b)²=4。",
+    "operationSummary": "把 $a+b$ 看作整体套用平方差得 $(a+b)^{2}-1=3$，解得 $(a+b)^{2}=4$。",
     "visibility": "bank_only",
     "sortOrder": 35,
     "order": 35
@@ -46927,7 +46927,7 @@
     "questionId": "ch16_3_1_g_q7",
     "procedureId": "P26",
     "subType": "P26_overall_diff_of_squares",
-    "operationSummary": "把 a+b 看作整体套用平方差得 (a+b)²-4=5，解得 (a+b)²=9。",
+    "operationSummary": "把 $a+b$ 看作整体套用平方差得 $(a+b)^{2}-4=5$，解得 $(a+b)^{2}=9$。",
     "visibility": "bank_only",
     "sortOrder": 36,
     "order": 36
@@ -46936,7 +46936,7 @@
     "questionId": "ch16_3_1_g_q5",
     "procedureId": "P26",
     "subType": "P26_chain_diff_of_squares",
-    "operationSummary": "从左到右连续套用平方差公式化简得 x⁸-1。",
+    "operationSummary": "从左到右连续套用平方差公式化简得 $x^{8}-1$。",
     "visibility": "bank_only",
     "sortOrder": 37,
     "order": 37
@@ -46945,7 +46945,7 @@
     "questionId": "ch16_3_1_t_q3",
     "procedureId": "P26",
     "subType": "P26_chain_diff_of_squares",
-    "operationSummary": "从左到右连续三次套用平方差公式得 256x⁸-1。",
+    "operationSummary": "从左到右连续三次套用平方差公式得 $256x^{8}-1$。",
     "visibility": "bank_only",
     "sortOrder": 38,
     "order": 38
@@ -46954,7 +46954,7 @@
     "questionId": "ch16_3_1_b_q11",
     "procedureId": "P26",
     "subType": "P26_expand_and_combine",
-    "operationSummary": "先用平方差展开 (x+3)(x-3)=x²-9，再减 x² 得 -9。",
+    "operationSummary": "先用平方差展开 $(x+3)(x-3)=x^{2}-9$，再减 $x^{2}$ 得 $-9$。",
     "visibility": "bank_only",
     "sortOrder": 39,
     "order": 39
@@ -46972,7 +46972,7 @@
     "questionId": "ch16_3_1_b_q14",
     "procedureId": "P26",
     "subType": "P26_expand_and_combine",
-    "operationSummary": "先展开化简 -x²-(x²-1)=-2x²+1，再代入 x=1/2 求值。",
+    "operationSummary": "先展开化简 $-x^{2}-(x^{2}-1)=-2x^{2}+1$，再代入 $x=1/2$ 求值。",
     "visibility": "bank_only",
     "sortOrder": 41,
     "order": 41
@@ -47021,7 +47021,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P23_direct_expand",
-    "operationSummary": "将 102² 拆为 (100+2)²，按完全平方公式展开为 100² + 2×100×2 + 2²。",
+    "operationSummary": "将 $102^{2}$ 拆为 $(100+2)^{2}$，按完全平方公式展开为 $100^{2} + 2\\times 100\\times 2 + 2^{2}$。",
     "status": "published"
   },
   {
@@ -47032,7 +47032,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P23_sign_transform_expand",
-    "operationSummary": "对 (a-b)(-a+b) 提取负号变形为 -(a-b)²，判定其能用完全平方公式计算（其余三项均为平方差公式）。",
+    "operationSummary": "对 $(a-b)(-a+b)$ 提取负号变形为 $-(a-b)^{2}$，判定其能用完全平方公式计算（其余三项均为平方差公式）。",
     "status": "published"
   },
   {
@@ -47043,7 +47043,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "运用完全平方公式与平方差公式展开为 (4x²-12x+9)-(x²-y²)-y²，去括号合并同类项得 3x²-12x+9。",
+    "operationSummary": "运用完全平方公式与平方差公式展开为 $(4x^{2}-12x+9)-(x^{2}-y^{2})-y^{2}$，去括号合并同类项得 $3x^{2}-12x+9$。",
     "status": "published"
   },
   {
@@ -47055,7 +47055,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "第(1)问：用完全平方与平方差公式将中括号内展开合并为 2x²-4xy，再除以 2x 得 x-2y。",
+    "operationSummary": "第(1)问：用完全平方与平方差公式将中括号内展开合并为 $2x^{2}-4xy$，再除以 2x 得 $x-2y$。",
     "status": "published"
   },
   {
@@ -47067,7 +47067,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "第(2)问：先化为 (x+y)²-1-(x²-4y²)，再用完全平方公式展开合并得 5y²+2xy-1。",
+    "operationSummary": "第(2)问：先化为 $(x+y)^{2}-1-(x^{2}-4y^{2})$，再用完全平方公式展开合并得 $5y^{2}+2xy-1$。",
     "status": "published"
   },
   {
@@ -47078,7 +47078,7 @@
     "order": 6,
     "role": "primary",
     "subType": "P23_expand_overall_eval",
-    "operationSummary": "将 (a-1)²+a(a-4)-2 展开合并为 2a²-6a-1 = 2(a²-3a)-1，将 a²-3a=7 整体代入算得 13。",
+    "operationSummary": "将 $(a-1)^{2}+a(a-4)-2$ 展开合并为 $2a^{2}-6a-1 = 2(a^{2}-3a)-1$，将 $a^{2}-3a=7$ 整体代入算得 13。",
     "status": "published"
   },
   {
@@ -47089,7 +47089,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P23_expand_overall_eval",
-    "operationSummary": "将 (a-1)²-2(a+2)(a-2) 展开合并为 -a²-2a+9 = -(a²+2a)+9，将 a²+2a=1 整体代入算得 8。",
+    "operationSummary": "将 $(a-1)^{2}-2(a+2)(a-2)$ 展开合并为 $-a^{2}-2a+9 = -(a^{2}+2a)+9$，将 $a^{2}+2a=1$ 整体代入算得 8。",
     "status": "published"
   },
   {
@@ -47100,7 +47100,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P23_identify_perfect_square",
-    "operationSummary": "对照完全平方式 a²±2ab+b² 的结构特征（首尾平方项同正、中间项为两倍积），识别出 x²-2x+1 = (x-1)² 是完全平方式。",
+    "operationSummary": "对照完全平方式 $a^{2}\\pm 2ab+b^{2}$ 的结构特征（首尾平方项同正、中间项为两倍积），识别出 $x^{2}-2x+1 = (x-1)^{2}$ 是完全平方式。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47112,7 +47112,7 @@
     "order": 9,
     "role": "primary",
     "subType": "P23_perfect_square_param",
-    "operationSummary": "将 9x²+12x+m 改写为 (3x)² + 2·(3x)·2 + m，由尾平方关系得出常数 m = 2² = 4。",
+    "operationSummary": "将 $9x^{2}+12x+m$ 改写为 $(3x)^{2} + 2\\cdot (3x)\\cdot 2 + m$，由尾平方关系得出常数 $m = 2^{2} = 4$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47124,7 +47124,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P23_perfect_square_param",
-    "operationSummary": "将 (x+a)² 展开为 x²+2ax+a² 对照 x²+mx+25，由 a²=25 得 a=±5、m=2a=±10，算出 a-m = -5 或 5。",
+    "operationSummary": "将 $(x+a)^{2}$ 展开为 $x^{2}+2ax+a^{2}$ 对照 $x^{2}+mx+25$，由 $a^{2}=25$ 得 $a=\\pm 5$、$m=2a=\\pm 10$，算出 $a-m = -5$ 或 5。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47136,7 +47136,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P23_expand_overall_eval",
-    "operationSummary": "将 3(x-2)²-6(x+1)(x-1) 展开合并为 -3x²-12x+18 = -3(x²+4x)+18，代入 x²+4x=5 算得 3。",
+    "operationSummary": "将 $3(x-2)^{2}-6(x+1)(x-1)$ 展开合并为 $-3x^{2}-12x+18 = -3(x^{2}+4x)+18$，代入 $x^{2}+4x=5$ 算得 3。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -47149,7 +47149,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "第(1)问：用完全平方与平方差公式展开合并得 2a²-6ab+5b²，代入 a=1, b=-1 算得 13。",
+    "operationSummary": "第(1)问：用完全平方与平方差公式展开合并得 $2a^{2}-6ab+5b^{2}$，代入 $a=1, b=-1$ 算得 13。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -47162,7 +47162,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P23_expand_overall_eval",
-    "operationSummary": "第(2)问：展开 (a+1)²+(a+2)(a-2) 合并为 2a²+2a-3 = 2(a²+a)-3，代入 a²+a=1 算得 -1。",
+    "operationSummary": "第(2)问：展开 $(a+1)^{2}+(a+2)(a-2)$ 合并为 $2a^{2}+2a-3 = 2(a^{2}+a)-3$，代入 $a^{2}+a=1$ 算得 $-1$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -47174,7 +47174,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P23_symmetric_identity_eval",
-    "operationSummary": "对 m+n=4 两边平方展开得 m²+2mn+n²=16，将 m²+n²=4+2mn 代入得 4+4mn=16，解得 mn=3。",
+    "operationSummary": "对 $m+n=4$ 两边平方展开得 $m^{2}+2mn+n^{2}=16$，将 $m^{2}+n^{2}=4+2mn$ 代入得 $4+4mn=16$，解得 $mn=3$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47187,7 +47187,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P23_symmetric_identity_eval",
-    "operationSummary": "第(1)问：对 x-1/x=1 两边平方展开得 x²-2+1/x²=1，移项求得 x²+1/x² = 3。",
+    "operationSummary": "第(1)问：对 $x-1/x=1$ 两边平方展开得 $x^{2}-2+1/x^{2}=1$，移项求得 $x^{2}+1/x^{2} = 3$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47200,7 +47200,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P23_symmetric_identity_eval",
-    "operationSummary": "第(2)问：对 x²+1/x²=3 两边再次平方展开得 x⁴+2+1/x⁴=9，移项求得 x⁴+1/x⁴ = 7。",
+    "operationSummary": "第(2)问：对 $x^{2}+1/x^{2}=3$ 两边再次平方展开得 $x^{4}+2+1/x^{4}=9$，移项求得 $x^{4}+1/x^{4} = 7$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47229,7 +47229,7 @@
     "questionId": "ch16_3_2_l1_b_q2",
     "procedureId": "P23",
     "subType": "P23_perfect_square_param",
-    "operationSummary": "展开 (x-2)²=x²-4x+4，对比一次项系数得 k=4。",
+    "operationSummary": "展开 $(x-2)^{2}=x^{2}-4x+4$，对比一次项系数得 $k=4$。",
     "visibility": "bank_only",
     "sortOrder": 19,
     "order": 19
@@ -47238,7 +47238,7 @@
     "questionId": "ch16_3_2_l1_b_q3",
     "procedureId": "P23",
     "subType": "P23_perfect_square_param",
-    "operationSummary": "展开 (2x+1/2)²=4x²+2x+1/4，对比系数得 m=2。",
+    "operationSummary": "展开 $(2x+1/2)^{2}=4x^{2}+2x+1/4$，对比系数得 $m=2$。",
     "visibility": "bank_only",
     "sortOrder": 20,
     "order": 20
@@ -47247,7 +47247,7 @@
     "questionId": "ch16_3_2_l1_b_q8",
     "procedureId": "P23",
     "subType": "P23_perfect_square_param",
-    "operationSummary": "展开 (y+a)²=y²+2ay+a²，对比得 a=-3、b=9，算得 a+b=6。",
+    "operationSummary": "展开 $(y+a)^{2}=y^{2}+2ay+a^{2}$，对比得 $a=-3$、$b=9$，算得 $a+b=6$。",
     "visibility": "bank_only",
     "sortOrder": 21,
     "order": 21
@@ -47256,7 +47256,7 @@
     "questionId": "ch16_3_2_l1_g_q2",
     "procedureId": "P23",
     "subType": "P23_perfect_square_param",
-    "operationSummary": "对照 (x+2y)²=x²+4xy+4y² 得中间项 A=4xy。",
+    "operationSummary": "对照 $(x+2y)^{2}=x^{2}+4xy+4y^{2}$ 得中间项 $A=4xy$。",
     "visibility": "bank_only",
     "sortOrder": 22,
     "order": 22
@@ -47265,7 +47265,7 @@
     "questionId": "ch16_3_2_l1_g_q3",
     "procedureId": "P23",
     "subType": "P23_perfect_square_param",
-    "operationSummary": "展开 (2x-3)²=4x²-12x+9，对比系数求 m+n=-3。",
+    "operationSummary": "展开 $(2x-3)^{2}=4x^{2}-12x+9$，对比系数求 $m+n=-3$。",
     "visibility": "bank_only",
     "sortOrder": 23,
     "order": 23
@@ -47274,7 +47274,7 @@
     "questionId": "ch16_3_2_l1_t_q6",
     "procedureId": "P23",
     "subType": "P23_perfect_square_param",
-    "operationSummary": "展开 (2x-1)²=4x²-4x+1 读出 a,b,c（或令 x=-2 代入）求值。",
+    "operationSummary": "展开 $(2x-1)^{2}=4x^{2}-4x+1$ 读出 a,b,c（或令 $x=-2$ 代入）求值。",
     "visibility": "bank_only",
     "sortOrder": 24,
     "order": 24
@@ -47283,7 +47283,7 @@
     "questionId": "ch16_3_2_l1_b_q6",
     "procedureId": "P23",
     "subType": "P23_direct_expand",
-    "operationSummary": "直接套用完全平方差公式展开 (3x-2y)²=9x²-12xy+4y²。",
+    "operationSummary": "直接套用完全平方差公式展开 $(3x-2y)^{2}=9x^{2}-12xy+4y^{2}$。",
     "visibility": "bank_only",
     "sortOrder": 25,
     "order": 25
@@ -47301,7 +47301,7 @@
     "questionId": "ch16_3_2_l1_g_q1",
     "procedureId": "P23",
     "subType": "P23_sign_transform_expand",
-    "operationSummary": "先展开 (x-y)²=x²-2xy+y²，再对括号前负号逐项变号。",
+    "operationSummary": "先展开 $(x-y)^{2}=x^{2}-2xy+y^{2}$，再对括号前负号逐项变号。",
     "visibility": "bank_only",
     "sortOrder": 27,
     "order": 27
@@ -47319,7 +47319,7 @@
     "questionId": "ch16_3_2_l1_b_q1",
     "procedureId": "P23",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "先展开 (a+1)²=a²+2a+1，再减 a² 得 2a+1。",
+    "operationSummary": "先展开 $(a+1)^{2}=a^{2}+2a+1$，再减 $a^{2}$ 得 $2a+1$。",
     "visibility": "bank_only",
     "sortOrder": 29,
     "order": 29
@@ -47328,7 +47328,7 @@
     "questionId": "ch16_3_2_l1_b_q7",
     "procedureId": "P23",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "逆用完全平方公式化为 (202+198)²=400² 简便计算。",
+    "operationSummary": "逆用完全平方公式化为 $(202+198)^{2}=400^{2}$ 简便计算。",
     "visibility": "bank_only",
     "sortOrder": 30,
     "order": 30
@@ -47355,7 +47355,7 @@
     "questionId": "ch16_3_2_l1_g_q7",
     "procedureId": "P23",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "分母逆用完全平方化为 (99+1)²=100²，约分得 1/100。",
+    "operationSummary": "分母逆用完全平方化为 $(99+1)^{2}=100^{2}$，约分得 $1/100$。",
     "visibility": "bank_only",
     "sortOrder": 33,
     "order": 33
@@ -47364,7 +47364,7 @@
     "questionId": "ch16_3_2_l1_b_q4",
     "procedureId": "P23",
     "subType": "P23_symmetric_identity_eval",
-    "operationSummary": "运用恒等变形 a²+b²=(a+b)²-2ab 代入求值。",
+    "operationSummary": "运用恒等变形 $a^{2}+b^{2}=(a+b)^{2}-2ab$ 代入求值。",
     "visibility": "bank_only",
     "sortOrder": 34,
     "order": 34
@@ -47373,7 +47373,7 @@
     "questionId": "ch16_3_2_l1_b_q9",
     "procedureId": "P23",
     "subType": "P23_symmetric_identity_eval",
-    "operationSummary": "运用 (x-y)²=(x+y)²-4xy 代入求得 10-8=2。",
+    "operationSummary": "运用 $(x-y)^{2}=(x+y)^{2}-4xy$ 代入求得 $10-8=2$。",
     "visibility": "bank_only",
     "sortOrder": 35,
     "order": 35
@@ -47382,7 +47382,7 @@
     "questionId": "ch16_3_2_l1_b_q13",
     "procedureId": "P23",
     "subType": "P23_symmetric_identity_eval",
-    "operationSummary": "将 (x+y)² 与 (x-y)² 相加减分别求出 x²+y² 与 xy。",
+    "operationSummary": "将 $(x+y)^{2}$ 与 $(x-y)^{2}$ 相加减分别求出 $x^{2}+y^{2}$ 与 xy。",
     "visibility": "bank_only",
     "sortOrder": 36,
     "order": 36
@@ -47391,7 +47391,7 @@
     "questionId": "ch16_3_2_l1_g_q4",
     "procedureId": "P23",
     "subType": "P23_symmetric_identity_eval",
-    "operationSummary": "先由 a+b 与 a²+b² 求出 ab，再代入展开式 (a-2)(b-2)。",
+    "operationSummary": "先由 $a+b$ 与 $a^{2}+b^{2}$ 求出 ab，再代入展开式 $(a-2)(b-2)$。",
     "visibility": "bank_only",
     "sortOrder": 37,
     "order": 37
@@ -47400,7 +47400,7 @@
     "questionId": "ch16_3_2_l1_g_q9",
     "procedureId": "P23",
     "subType": "P23_symmetric_identity_eval",
-    "operationSummary": "由 (x-y)²=(x+y)²-4xy=4 开方求得 x-y=±2。",
+    "operationSummary": "由 $(x-y)^{2}=(x+y)^{2}-4xy=4$ 开方求得 $x-y=\\pm 2$。",
     "visibility": "bank_only",
     "sortOrder": 38,
     "order": 38
@@ -47418,7 +47418,7 @@
     "questionId": "ch16_3_2_l1_t_q7",
     "procedureId": "P23",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "设 n=333333，把分子化为 (n+1)²+(n-1)²-2=2n² 约分得 2。",
+    "operationSummary": "设 $n=333333$，把分子化为 $(n+1)^{2}+(n-1)^{2}-2=2n^{2}$ 约分得 2。",
     "visibility": "bank_only",
     "sortOrder": 40,
     "order": 40
@@ -47427,7 +47427,7 @@
     "questionId": "ch16_3_2_l1_g_q8",
     "procedureId": "P23",
     "subType": "P23_expand_and_simplify",
-    "operationSummary": "作差 M-N=x²-4xy+4y²=(x-2y)²≥0，从而判定 M≥N。",
+    "operationSummary": "作差 $M-N=x^{2}-4xy+4y^{2}=(x-2y)^{2}\\ge 0$，从而判定 $M\\ge N$。",
     "visibility": "bank_only",
     "sortOrder": 41,
     "order": 41
@@ -47472,7 +47472,7 @@
   {
     "questionId": "ch16_3_2_l2_b_q7",
     "subType": "P149_G2_添括号转化为平方差公式展开",
-    "operationSummary": "将 (x+2) 归为同号组，套用平方差得 (x+2)²-y² 再展开。",
+    "operationSummary": "将 $(x+2)$ 归为同号组，套用平方差得 $(x+2)^{2}-y^{2}$ 再展开。",
     "visibility": "featured",
     "procedureId": "P149",
     "sortOrder": 5,
@@ -47490,7 +47490,7 @@
   {
     "questionId": "ch16_3_2_l2_b_q11",
     "subType": "P149_G3_三项式整体套用完全平方与公式综合化简",
-    "operationSummary": "整体逆用完全平方差公式化为 [(2x+3y)-(2x-3y)]²=36y²。",
+    "operationSummary": "整体逆用完全平方差公式化为 $[(2x+3y)-(2x-3y)]^{2}=36y^{2}$。",
     "visibility": "featured",
     "procedureId": "P149",
     "sortOrder": 7,
@@ -47499,7 +47499,7 @@
   {
     "questionId": "ch16_3_2_l2_b_q12",
     "subType": "P149_G3_三项式整体套用完全平方与公式综合化简",
-    "operationSummary": "先用平方差得 (9x²-1)²，再套完全平方公式展开。",
+    "operationSummary": "先用平方差得 $(9x^{2}-1)^{2}$，再套完全平方公式展开。",
     "visibility": "featured",
     "procedureId": "P149",
     "sortOrder": 8,
@@ -47598,7 +47598,7 @@
   {
     "questionId": "ch16_3_2_l2_b_q9",
     "subType": "P149_G2_添括号转化为平方差公式展开",
-    "operationSummary": "将同号项 (m-1) 归为一组，套用平方差得 (m-1)²-4n² 展开。",
+    "operationSummary": "将同号项 $(m-1)$ 归为一组，套用平方差得 $(m-1)^{2}-4n^{2}$ 展开。",
     "visibility": "bank_only",
     "procedureId": "P149",
     "sortOrder": 19,
@@ -47607,7 +47607,7 @@
   {
     "questionId": "ch16_3_2_l2_b_q13",
     "subType": "P149_G2_添括号转化为平方差公式展开",
-    "operationSummary": "把 (a+b) 视为整体套用平方差得 (a+b)²-c² 展开。",
+    "operationSummary": "把 $(a+b)$ 视为整体套用平方差得 $(a+b)^{2}-c^{2}$ 展开。",
     "visibility": "bank_only",
     "procedureId": "P149",
     "sortOrder": 20,
@@ -47634,7 +47634,7 @@
   {
     "questionId": "ch16_3_2_l1_g_q6",
     "subType": "P149_G2_添括号转化为平方差公式展开",
-    "operationSummary": "锁定同号项 (b-c) 与异号项 ±2a，套用平方差公式展开。",
+    "operationSummary": "锁定同号项 $(b-c)$ 与异号项 $\\pm 2a$，套用平方差公式展开。",
     "visibility": "bank_only",
     "procedureId": "P149",
     "sortOrder": 23,
@@ -47670,7 +47670,7 @@
   {
     "questionId": "ch16_3_2_l2_t_q11",
     "subType": "P149_G3_三项式整体套用完全平方与公式综合化简",
-    "operationSummary": "展开 (x+y+3)(x+y-3)=x²+2xy+y²-9，对比系数得 a=1、b=-9。",
+    "operationSummary": "展开 $(x+y+3)(x+y-3)=x^{2}+2xy+y^{2}-9$，对比系数得 $a=1$、$b=-9$。",
     "visibility": "bank_only",
     "procedureId": "P149",
     "sortOrder": 27,
@@ -47684,7 +47684,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P149_G2_添括号转化为平方差公式展开",
-    "operationSummary": "将 (a+2b) 看作整体化为 [(a+2b)-1]²，连续两次运用完全平方公式展开得 a²+4ab+4b²-2a-4b+1。",
+    "operationSummary": "将 $(a+2b)$ 看作整体化为 $[(a+2b)-1]^{2}$，连续两次运用完全平方公式展开得 $a^{2}+4ab+4b^{2}-2a-4b+1$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47696,7 +47696,7 @@
     "order": 29,
     "role": "primary",
     "subType": "P149_G2_添括号转化为平方差公式展开",
-    "operationSummary": "添括号化为 [a+(2b-c)][a-(2b-c)] = a²-(2b-c)²，再用完全平方公式展开得 a²-4b²+4bc-c²。",
+    "operationSummary": "添括号化为 $[a+(2b-c)][a-(2b-c)] = a^{2}-(2b-c)^{2}$，再用完全平方公式展开得 $a^{2}-4b^{2}+4bc-c^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -47709,7 +47709,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P149_G2_添括号转化为平方差公式展开",
-    "operationSummary": "第(1)问：添括号化为 [(-2)+(3x+2y)][(-2)-(3x+2y)] = 4-(3x+2y)²，再用完全平方公式展开得 4-9x²-12xy-4y²。",
+    "operationSummary": "第(1)问：添括号化为 $[(-2)+(3x+2y)][(-2)-(3x+2y)] = 4-(3x+2y)^{2}$，再用完全平方公式展开得 $4-9x^{2}-12xy-4y^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47722,7 +47722,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P149_G2_添括号转化为平方差公式展开",
-    "operationSummary": "第(2)问：将 (a-1) 看作整体分别用平方差与完全平方公式展开，合并同类项得 2ab-2b-2b²。",
+    "operationSummary": "第(2)问：将 $(a-1)$ 看作整体分别用平方差与完全平方公式展开，合并同类项得 $2ab-2b-2b^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -47836,7 +47836,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P119_G2_网格画轴对称图形与补全对称方格",
-    "operationSummary": "按不同对称轴统计 4×4 网格中可补涂方格的情况数（同类扩充）。",
+    "operationSummary": "按不同对称轴统计 $4\\times 4$ 网格中可补涂方格的情况数（同类扩充）。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -48132,7 +48132,7 @@
     "questionId": "ch15_2_l2_g_q12",
     "procedureId": "P119",
     "subType": "P119_G2_网格画轴对称图形与补全对称方格",
-    "operationSummary": "将 △ABC 各顶点关于坐标轴对称后连线并写坐标。",
+    "operationSummary": "将 $\\triangle ABC$ 各顶点关于坐标轴对称后连线并写坐标。",
     "visibility": "bank_only",
     "sortOrder": 42,
     "order": 42
@@ -48168,7 +48168,7 @@
     "questionId": "ch15_2_l2_t_q12",
     "procedureId": "P119",
     "subType": "P119_G2_网格画轴对称图形与补全对称方格",
-    "operationSummary": "画出 △ABC 关于 x 轴对称的图形并标注顶点。",
+    "operationSummary": "画出 $\\triangle ABC$ 关于 x 轴对称的图形并标注顶点。",
     "visibility": "bank_only",
     "sortOrder": 46,
     "order": 46
@@ -48177,7 +48177,7 @@
     "questionId": "ch15_2_l2_t_q13",
     "procedureId": "P119",
     "subType": "P119_G2_网格画轴对称图形与补全对称方格",
-    "operationSummary": "在坐标系中作 △ABC 的轴对称图形并读出坐标。",
+    "operationSummary": "在坐标系中作 $\\triangle ABC$ 的轴对称图形并读出坐标。",
     "visibility": "bank_only",
     "sortOrder": 47,
     "order": 47
@@ -48234,7 +48234,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P37_both_sides_and_angles",
-    "operationSummary": "第(1)问：由 ∠B=∠C 得等腰三角形及三线合一，结合 DE∥AB 证得 △ADE 是等腰三角形。",
+    "operationSummary": "第(1)问：由 $\\angle B=\\angle C$ 得等腰三角形及三线合一，结合 $DE\\parallel AB$ 证得 $\\triangle ADE$ 是等腰三角形。",
     "status": "published"
   },
   {
@@ -48408,7 +48408,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P37_bisector_parallel_iso",
-    "operationSummary": "第(1)问：由角平分线与平行线内错角相等得 ∠1=∠3，按等角对等边证得 BD=CD。",
+    "operationSummary": "第(1)问：由角平分线与平行线内错角相等得 $\\angle 1=\\angle 3$，按等角对等边证得 $BD=CD$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -48420,7 +48420,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P37_bisector_parallel_iso",
-    "operationSummary": "第(2)问：由 AD⊥BD 及 ∠CDA=28° 结合等腰三角形两底角相等算得 ∠3。",
+    "operationSummary": "第(2)问：由 $AD\\perp BD$ 及 $\\angle CDA=28^\\circ$ 结合等腰三角形两底角相等算得 $\\angle 3$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -48428,7 +48428,7 @@
     "questionId": "ch15_3_1_l1_b_q3",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由中垂线得 DA=DC，再用等边对等角与外角求 ∠BDC。",
+    "operationSummary": "由中垂线得 $DA=DC$，再用等边对等角与外角求 $\\angle BDC$。",
     "visibility": "bank_only",
     "sortOrder": 21,
     "order": 21
@@ -48437,7 +48437,7 @@
     "questionId": "ch15_3_1_l1_b_q5",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由 AB=BC 得 ∠C=∠A=45°，用内角和求顶角 ∠B=90°。",
+    "operationSummary": "由 $AB=BC$ 得 $\\angle C=\\angle A=45^\\circ$，用内角和求顶角 $\\angle B=90^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 22,
     "order": 22
@@ -48446,7 +48446,7 @@
     "questionId": "ch15_3_1_l1_b_q6",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由中垂线得 CA=CB，利用等腰直角互余算出 ∠B=55°。",
+    "operationSummary": "由中垂线得 $CA=CB$，利用等腰直角互余算出 $\\angle B=55^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 23,
     "order": 23
@@ -48455,7 +48455,7 @@
     "questionId": "ch15_3_1_l1_b_q7",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由外角 ∠DAC=140° 且 AB=AC 得底角 ∠B=70°。",
+    "operationSummary": "由外角 $\\angle DAC=140^\\circ$ 且 $AB=AC$ 得底角 $\\angle B=70^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 24,
     "order": 24
@@ -48464,7 +48464,7 @@
     "questionId": "ch15_3_1_l1_b_q8",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由顶角 40° 算底角 ∠C=70°，在 Rt△BCD 中得 ∠CBD=20°。",
+    "operationSummary": "由顶角 $40^\\circ$ 算底角 $\\angle C=70^\\circ$，在 $Rt\\triangle BCD$ 中得 $\\angle CBD=20^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 25,
     "order": 25
@@ -48473,7 +48473,7 @@
     "questionId": "ch15_3_1_l1_b_q9",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由 AB=AC 得 ∠B=∠C，结合 BD=CE 用 SAS 证全等。",
+    "operationSummary": "由 $AB=AC$ 得 $\\angle B=\\angle C$，结合 $BD=CE$ 用 SAS 证全等。",
     "visibility": "bank_only",
     "sortOrder": 26,
     "order": 26
@@ -48482,7 +48482,7 @@
     "questionId": "ch15_3_1_l1_b_q10",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由 AB=AE 得 ∠B=∠AEB，结合平行同位角证 ∠B=∠C。",
+    "operationSummary": "由 $AB=AE$ 得 $\\angle B=\\angle AEB$，结合平行同位角证 $\\angle B=\\angle C$。",
     "visibility": "bank_only",
     "sortOrder": 27,
     "order": 27
@@ -48491,7 +48491,7 @@
     "questionId": "ch15_3_1_l1_g_q1",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由 AB=AC、∠ABC=65° 得 ∠C=65°，在直角三角形中求 ∠CBD=25°。",
+    "operationSummary": "由 $AB=AC$、$\\angle ABC=65^\\circ$ 得 $\\angle C=65^\\circ$，在直角三角形中求 $\\angle CBD=25^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 28,
     "order": 28
@@ -48545,7 +48545,7 @@
     "questionId": "ch15_3_1_l1_g_q10",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由 AB=AC 算底角 70°，由中垂线得 DA=DB 得 ∠ABD=40°，作差得 30°。",
+    "operationSummary": "由 $AB=AC$ 算底角 $70^\\circ$，由中垂线得 $DA=DB$ 得 $\\angle ABD=40^\\circ$，作差得 $30^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 34,
     "order": 34
@@ -48554,7 +48554,7 @@
     "questionId": "ch15_3_1_l1_t_q3",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "设 ∠A=x，连续用等边对等角与外角列方程 5x=180° 解得 36°。",
+    "operationSummary": "设 $\\angle A=x$，连续用等边对等角与外角列方程 $5x=180^\\circ$ 解得 $36^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 35,
     "order": 35
@@ -48563,7 +48563,7 @@
     "questionId": "ch15_3_1_l1_t_q5",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由 CD=AD 得 ∠DAC=35°、外角 ∠ADB=70°，再由 AB=AD 得 ∠B=70°。",
+    "operationSummary": "由 $CD=AD$ 得 $\\angle DAC=35^\\circ$、外角 $\\angle ADB=70^\\circ$，再由 $AB=AD$ 得 $\\angle B=70^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 36,
     "order": 36
@@ -48572,7 +48572,7 @@
     "questionId": "ch15_3_1_l1_t_q8",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "对等腰 △OPC 按顶角/底角分三种情况讨论求角度。",
+    "operationSummary": "对等腰 $\\triangle OPC$ 按顶角/底角分三种情况讨论求角度。",
     "visibility": "bank_only",
     "sortOrder": 37,
     "order": 37
@@ -48581,7 +48581,7 @@
     "questionId": "ch15_3_1_l2_b_q2",
     "procedureId": "P37",
     "subType": "P37_bisector_parallel_iso",
-    "operationSummary": "由角平分线与 DE∥BC 得 ∠EBD=∠EDB，等角对等边得 BE=DE=5，故 AB=12。",
+    "operationSummary": "由角平分线与 $DE\\parallel BC$ 得 $\\angle EBD=\\angle EDB$，等角对等边得 $BE=DE=5$，故 $AB=12$。",
     "visibility": "bank_only",
     "sortOrder": 38,
     "order": 38
@@ -48608,7 +48608,7 @@
     "questionId": "ch15_3_1_l2_b_q6",
     "procedureId": "P37",
     "subType": "P37_both_sides_and_angles",
-    "operationSummary": "先证 Rt△ABC≌Rt△BAD 得 ∠OAB=∠OBA，由等角对等边判等腰三角形。",
+    "operationSummary": "先证 $Rt\\triangle ABC\\cong Rt\\triangle BAD$ 得 $\\angle OAB=\\angle OBA$，由等角对等边判等腰三角形。",
     "visibility": "bank_only",
     "sortOrder": 41,
     "order": 41
@@ -48617,7 +48617,7 @@
     "questionId": "ch15_3_1_l2_b_q7",
     "procedureId": "P37",
     "subType": "P37_both_sides_and_angles",
-    "operationSummary": "由 ∠B=∠ADB 得等角对等边 AB=AD，再证三角形全等得 ∠C=∠E。",
+    "operationSummary": "由 $\\angle B=\\angle ADB$ 得等角对等边 $AB=AD$，再证三角形全等得 $\\angle C=\\angle E$。",
     "visibility": "bank_only",
     "sortOrder": 42,
     "order": 42
@@ -48626,7 +48626,7 @@
     "questionId": "ch15_3_1_l2_b_q11",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由 AB=AC、顶角 50° 直接算出底角 (180°-50°)÷2=65°。",
+    "operationSummary": "由 $AB=AC$、顶角 $50^\\circ$ 直接算出底角 $(180^\\circ-50^\\circ)\\div 2=65^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 43,
     "order": 43
@@ -48635,7 +48635,7 @@
     "questionId": "ch15_3_1_l2_b_q12",
     "procedureId": "P37",
     "subType": "P37_sides_to_angles",
-    "operationSummary": "由中垂线得 AE=BE，将 △BCE 周长转化为 AC+BC 求解。",
+    "operationSummary": "由中垂线得 $AE=BE$，将 $\\triangle BCE$ 周长转化为 $AC+BC$ 求解。",
     "visibility": "bank_only",
     "sortOrder": 44,
     "order": 44
@@ -48644,7 +48644,7 @@
     "questionId": "ch15_3_1_l2_b_q13",
     "procedureId": "P37",
     "subType": "P37_both_sides_and_angles",
-    "operationSummary": "由 ∠B=∠C 得 AB=AC，结合三线合一算出 BC 或周长。",
+    "operationSummary": "由 $\\angle B=\\angle C$ 得 $AB=AC$，结合三线合一算出 BC 或周长。",
     "visibility": "bank_only",
     "sortOrder": 45,
     "order": 45
@@ -48671,7 +48671,7 @@
     "questionId": "ch15_3_1_l2_g_q5",
     "procedureId": "P37",
     "subType": "P37_bisector_parallel_iso",
-    "operationSummary": "由双角平分线+双平行得 OE=BE、OF=CF，转化 △OEF 周长等于 BC。",
+    "operationSummary": "由双角平分线+双平行得 $OE=BE$、$OF=CF$，转化 $\\triangle OEF$ 周长等于 BC。",
     "visibility": "bank_only",
     "sortOrder": 48,
     "order": 48
@@ -48734,7 +48734,7 @@
     "questionId": "ch15_3_1_l2_t_q5",
     "procedureId": "P37",
     "subType": "P37_bisector_parallel_iso",
-    "operationSummary": "由外角平分线平行底边推得 ∠B=∠C，判定 △ABC 为等腰三角形。",
+    "operationSummary": "由外角平分线平行底边推得 $\\angle B=\\angle C$，判定 $\\triangle ABC$ 为等腰三角形。",
     "visibility": "bank_only",
     "sortOrder": 55,
     "order": 55
@@ -48743,7 +48743,7 @@
     "questionId": "ch15_3_1_l2_t_q6",
     "procedureId": "P37",
     "subType": "P37_both_sides_and_angles",
-    "operationSummary": "证 △DAB≌△CBA 得 ∠EAB=∠EBA，等角对等边证 EA=EB。",
+    "operationSummary": "证 $\\triangle DAB\\cong \\triangle CBA$ 得 $\\angle EAB=\\angle EBA$，等角对等边证 $EA=EB$。",
     "visibility": "bank_only",
     "sortOrder": 56,
     "order": 56
@@ -48909,7 +48909,7 @@
     "questionId": "ch15_3_1_l1_b_q11",
     "procedureId": "P10",
     "subType": "P10_isosceles_three_lines_in_one",
-    "operationSummary": "由三线合一得 AD⊥BC，在 Rt△ABD 中算得 ∠BAD=90°-62°=28°。",
+    "operationSummary": "由三线合一得 $AD\\perp BC$，在 $Rt\\triangle ABD$ 中算得 $\\angle BAD=90^\\circ-62^\\circ=28^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 14,
     "order": 14
@@ -48918,7 +48918,7 @@
     "questionId": "ch15_3_1_l1_b_q12",
     "procedureId": "P10",
     "subType": "P10_isosceles_three_lines_in_one",
-    "operationSummary": "由三线合一得 AD 平分顶角且垂直底边，直接求出 ∠BAD=65°。",
+    "operationSummary": "由三线合一得 AD 平分顶角且垂直底边，直接求出 $\\angle BAD=65^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 15,
     "order": 15
@@ -48927,7 +48927,7 @@
     "questionId": "ch15_3_1_l1_b_q13",
     "procedureId": "P10",
     "subType": "P10_isosceles_three_lines_in_one",
-    "operationSummary": "由三线合一得 ∠CAD=∠BAD=50°、AD⊥BC，算出底角。",
+    "operationSummary": "由三线合一得 $\\angle CAD=\\angle BAD=50^\\circ$、$AD\\perp BC$，算出底角。",
     "visibility": "bank_only",
     "sortOrder": 16,
     "order": 16
@@ -48945,7 +48945,7 @@
     "questionId": "ch15_3_1_l1_b_q15",
     "procedureId": "P10",
     "subType": "P10_isosceles_three_lines_in_one",
-    "operationSummary": "由三线合一得 AD⊥BC 且平分顶角，结合 DE=AE 倒角求证。",
+    "operationSummary": "由三线合一得 $AD\\perp BC$ 且平分顶角，结合 $DE=AE$ 倒角求证。",
     "visibility": "bank_only",
     "sortOrder": 18,
     "order": 18
@@ -48963,7 +48963,7 @@
     "questionId": "ch15_3_1_l1_g_q13",
     "procedureId": "P10",
     "subType": "P10_isosceles_three_lines_in_one",
-    "operationSummary": "由三线合一得 AD⊥BC 且 ∠CAD=∠BAD=32°，再由外角求目标角。",
+    "operationSummary": "由三线合一得 $AD\\perp BC$ 且 $\\angle CAD=\\angle BAD=32^\\circ$，再由外角求目标角。",
     "visibility": "bank_only",
     "sortOrder": 20,
     "order": 20
@@ -48972,7 +48972,7 @@
     "questionId": "ch15_3_1_l1_g_q15",
     "procedureId": "P10",
     "subType": "P10_isosceles_three_lines_in_one",
-    "operationSummary": "由三线合一得 AD 平分顶角，结合 DE∥AB 证 DE=AE。",
+    "operationSummary": "由三线合一得 AD 平分顶角，结合 $DE\\parallel AB$ 证 $DE=AE$。",
     "visibility": "bank_only",
     "sortOrder": 21,
     "order": 21
@@ -49069,7 +49069,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P38_equilateral_congruence",
-    "operationSummary": "第(1)问：利用等边三角形边等与 60° 扣去公共角，按 SAS 证得 △DBC≌△EAC。",
+    "operationSummary": "第(1)问：利用等边三角形边等与 $60^\\circ$ 扣去公共角，按 SAS 证得 $\\triangle DBC\\cong \\triangle EAC$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -49077,7 +49077,7 @@
     "questionId": "ch15_3_2_l1_b_q1",
     "procedureId": "P38",
     "subType": "P38_equilateral_angles",
-    "operationSummary": "由等边三角形 ∠C=60° 及外角性质得 ∠ADB=∠C+∠DBC=95°。",
+    "operationSummary": "由等边三角形 $\\angle C=60^\\circ$ 及外角性质得 $\\angle ADB=\\angle C+\\angle DBC=95^\\circ$。",
     "visibility": "featured",
     "sortOrder": 9,
     "order": 9,
@@ -49129,7 +49129,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P38_equilateral_congruence",
-    "operationSummary": "第(2)问：由全等得 ∠EAC=∠B=60°=∠ACB，判定 AE∥BC。",
+    "operationSummary": "第(2)问：由全等得 $\\angle EAC=\\angle B=60^\\circ=\\angle ACB$，判定 $AE\\parallel BC$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -49141,7 +49141,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P38_equilateral_congruence",
-    "operationSummary": "第(1)问：证 △ACD≌△BAE（SAS）得 AD=BE，利用外角转化求得 ∠BFD=60°。",
+    "operationSummary": "第(1)问：证 $\\triangle ACD\\cong \\triangle BAE$（SAS）得 $AD=BE$，利用外角转化求得 $\\angle BFD=60^\\circ$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -49185,7 +49185,7 @@
     "questionId": "ch15_3_2_l1_b_q6",
     "procedureId": "P38",
     "subType": "P38_equilateral_angles",
-    "operationSummary": "由三线合一得 ∠CBD=30°，在等腰 △BDF 中求底角 ∠BDF=75°。",
+    "operationSummary": "由三线合一得 $\\angle CBD=30^\\circ$，在等腰 $\\triangle BDF$ 中求底角 $\\angle BDF=75^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 19,
     "order": 19
@@ -49194,7 +49194,7 @@
     "questionId": "ch15_3_2_l1_b_q7",
     "procedureId": "P38",
     "subType": "P38_equilateral_angles",
-    "operationSummary": "利用等边 60° 与外角定理（一线三等角）证 ∠BAD=∠CDE。",
+    "operationSummary": "利用等边 $60^\\circ$ 与外角定理（一线三等角）证 $\\angle BAD=\\angle CDE$。",
     "visibility": "bank_only",
     "sortOrder": 20,
     "order": 20
@@ -49203,7 +49203,7 @@
     "questionId": "ch15_3_2_l1_b_q8",
     "procedureId": "P38",
     "subType": "P38_equilateral_angles",
-    "operationSummary": "由三线合一得 CD=3、∠DBC=30°=∠E，等角对等边证 BD=DE。",
+    "operationSummary": "由三线合一得 $CD=3$、$\\angle DBC=30^\\circ=\\angle E$，等角对等边证 $BD=DE$。",
     "visibility": "bank_only",
     "sortOrder": 21,
     "order": 21
@@ -49212,7 +49212,7 @@
     "questionId": "ch15_3_2_l1_b_q9",
     "procedureId": "P38",
     "subType": "P38_equilateral_congruence",
-    "operationSummary": "由等边三边相等与 120° 补角用 SAS 证 △ACD≌△BAE。",
+    "operationSummary": "由等边三边相等与 $120^\\circ$ 补角用 SAS 证 $\\triangle ACD\\cong \\triangle BAE$。",
     "visibility": "bank_only",
     "sortOrder": 22,
     "order": 22
@@ -49221,7 +49221,7 @@
     "questionId": "ch15_3_2_l1_b_q10",
     "procedureId": "P38",
     "subType": "P38_equilateral_criteria",
-    "operationSummary": "由 AB=BC=8 且 ∠B=60° 判定等边三角形，直接得 AC=8。",
+    "operationSummary": "由 $AB=BC=8$ 且 $\\angle B=60^\\circ$ 判定等边三角形，直接得 $AC=8$。",
     "visibility": "bank_only",
     "sortOrder": 23,
     "order": 23
@@ -49230,7 +49230,7 @@
     "questionId": "ch15_3_2_l1_b_q11",
     "procedureId": "P38",
     "subType": "P38_equilateral_criteria",
-    "operationSummary": "由旋转得 AB=AE=5 且 ∠BAE=60°，判等边得 BE=5。",
+    "operationSummary": "由旋转得 $AB=AE=5$ 且 $\\angle BAE=60^\\circ$，判等边得 $BE=5$。",
     "visibility": "bank_only",
     "sortOrder": 24,
     "order": 24
@@ -49248,7 +49248,7 @@
     "questionId": "ch15_3_2_l1_b_q13",
     "procedureId": "P38",
     "subType": "P38_equilateral_criteria",
-    "operationSummary": "由 AB=AC 且 ∠B=60° 判等边，结合三线合一求线段长。",
+    "operationSummary": "由 $AB=AC$ 且 $\\angle B=60^\\circ$ 判等边，结合三线合一求线段长。",
     "visibility": "bank_only",
     "sortOrder": 26,
     "order": 26
@@ -49257,7 +49257,7 @@
     "questionId": "ch15_3_2_l1_b_q15",
     "procedureId": "P38",
     "subType": "P38_equilateral_criteria",
-    "operationSummary": "由平行线同位角 60° 判定 △ODE 为等边三角形。",
+    "operationSummary": "由平行线同位角 $60^\\circ$ 判定 $\\triangle ODE$ 为等边三角形。",
     "visibility": "bank_only",
     "sortOrder": 27,
     "order": 27
@@ -49275,7 +49275,7 @@
     "questionId": "ch15_3_2_l1_g_q2",
     "procedureId": "P38",
     "subType": "P38_equilateral_angles",
-    "operationSummary": "由三线合一得 ∠DAE=30°，在等腰 △AED 中算底角 75°。",
+    "operationSummary": "由三线合一得 $\\angle DAE=30^\\circ$，在等腰 $\\triangle AED$ 中算底角 $75^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 29,
     "order": 29
@@ -49284,7 +49284,7 @@
     "questionId": "ch15_3_2_l1_g_q4",
     "procedureId": "P38",
     "subType": "P38_equilateral_angles",
-    "operationSummary": "由三线合一得 ∠CAD=30°、∠ADE=75°，故 ∠EDC=90°-75°=15°。",
+    "operationSummary": "由三线合一得 $\\angle CAD=30^\\circ$、$\\angle ADE=75^\\circ$，故 $\\angle EDC=90^\\circ-75^\\circ=15^\\circ$。",
     "visibility": "bank_only",
     "sortOrder": 30,
     "order": 30
@@ -49302,7 +49302,7 @@
     "questionId": "ch15_3_2_l1_g_q7",
     "procedureId": "P38",
     "subType": "P38_equilateral_congruence",
-    "operationSummary": "双等边共顶点手拉手用 SAS 证 △ACD≌△BCE 得 AD=BE。",
+    "operationSummary": "双等边共顶点手拉手用 SAS 证 $\\triangle ACD\\cong \\triangle BCE$ 得 $AD=BE$。",
     "visibility": "bank_only",
     "sortOrder": 32,
     "order": 32
@@ -49320,7 +49320,7 @@
     "questionId": "ch15_3_2_l1_g_q12",
     "procedureId": "P38",
     "subType": "P38_equilateral_criteria",
-    "operationSummary": "由 AB=AC、∠ABC=60° 判等边，结合三线合一求 AB=6cm。",
+    "operationSummary": "由 $AB=AC$、$\\angle ABC=60^\\circ$ 判等边，结合三线合一求 $AB=6cm$。",
     "visibility": "bank_only",
     "sortOrder": 34,
     "order": 34
@@ -49328,7 +49328,7 @@
   {
     "questionId": "ch15_3_2_l2_b_q1",
     "subType": "P150_G1_直接利用30度对边等于斜边一半求边长",
-    "operationSummary": "在 Rt△ABC 中 ∠A=30°，直接套用 BC=1/2 AB=5。",
+    "operationSummary": "在 $Rt\\triangle ABC$ 中 $\\angle A=30^\\circ$，直接套用 $BC=1/2 AB=5$。",
     "visibility": "featured",
     "isExample": true,
     "procedureId": "P150",
@@ -49338,7 +49338,7 @@
   {
     "questionId": "ch15_3_2_l2_b_q6",
     "subType": "P150_G1_直接利用30度对边等于斜边一半求边长",
-    "operationSummary": "在 Rt△ABC 中 ∠A=30°、BC=4，由斜边等于 2 倍对边得 AB=8。",
+    "operationSummary": "在 $Rt\\triangle ABC$ 中 $\\angle A=30^\\circ$、$BC=4$，由斜边等于 2 倍对边得 $AB=8$。",
     "visibility": "featured",
     "procedureId": "P150",
     "sortOrder": 2,
@@ -49347,7 +49347,7 @@
   {
     "questionId": "ch15_3_2_l2_b_q8",
     "subType": "P150_G1_直接利用30度对边等于斜边一半求边长",
-    "operationSummary": "由 ∠A=60° 得 ∠B=30°、AB=2AC，结合 AC+AB=9 解得 AC=3cm。",
+    "operationSummary": "由 $\\angle A=60^\\circ$ 得 $\\angle B=30^\\circ$、$AB=2AC$，结合 $AC+AB=9$ 解得 $AC=3cm$。",
     "visibility": "featured",
     "procedureId": "P150",
     "sortOrder": 3,
@@ -49356,7 +49356,7 @@
   {
     "questionId": "ch15_3_2_l2_b_q4",
     "subType": "P150_G2_嵌套直角三角形与垂直平分线连环转化",
-    "operationSummary": "在 Rt△BCP 与 Rt△ABC 中连续两次套用 30° 半斜边性质求边长。",
+    "operationSummary": "在 $Rt\\triangle BCP$ 与 $Rt\\triangle ABC$ 中连续两次套用 $30^\\circ$ 半斜边性质求边长。",
     "visibility": "featured",
     "procedureId": "P150",
     "sortOrder": 4,
@@ -49365,7 +49365,7 @@
   {
     "questionId": "ch15_3_2_l2_b_q15",
     "subType": "P150_G2_嵌套直角三角形与垂直平分线连环转化",
-    "operationSummary": "作斜边高 AD，在 Rt△ABD 与 Rt△ABC 中连续两次用 1:2 关系证明。",
+    "operationSummary": "作斜边高 AD，在 $Rt\\triangle ABD$ 与 $Rt\\triangle ABC$ 中连续两次用 1:2 关系证明。",
     "visibility": "featured",
     "procedureId": "P150",
     "sortOrder": 5,
@@ -49374,7 +49374,7 @@
   {
     "questionId": "ch15_3_2_l2_g_q3",
     "subType": "P150_G2_嵌套直角三角形与垂直平分线连环转化",
-    "operationSummary": "由中垂线得 DA=DB 且 ∠DAB=30°，在 Rt△ACD 中用半斜边性质求 CD。",
+    "operationSummary": "由中垂线得 $DA=DB$ 且 $\\angle DAB=30^\\circ$，在 $Rt\\triangle ACD$ 中用半斜边性质求 CD。",
     "visibility": "featured",
     "procedureId": "P150",
     "sortOrder": 6,
@@ -49401,7 +49401,7 @@
   {
     "questionId": "ch15_3_2_l2_b_q13",
     "subType": "P150_G3_等腰三角形作高构造含30度角直角三角形",
-    "operationSummary": "由等腰底角 30° 得顶角 120° 及 ∠DAC=30°，结合 Rt△ABD 求 BC。",
+    "operationSummary": "由等腰底角 $30^\\circ$ 得顶角 $120^\\circ$ 及 $\\angle DAC=30^\\circ$，结合 $Rt\\triangle ABD$ 求 BC。",
     "visibility": "featured",
     "procedureId": "P150",
     "sortOrder": 9,
@@ -49428,7 +49428,7 @@
   {
     "questionId": "ch15_3_2_l2_g_q9",
     "subType": "P150_G1_直接利用30度对边等于斜边一半求边长",
-    "operationSummary": "由 ∠C=60° 得 ∠B=30°，在直角三角形中套用半斜边性质求解。",
+    "operationSummary": "由 $\\angle C=60^\\circ$ 得 $\\angle B=30^\\circ$，在直角三角形中套用半斜边性质求解。",
     "visibility": "bank_only",
     "procedureId": "P150",
     "sortOrder": 12,
@@ -49437,7 +49437,7 @@
   {
     "questionId": "ch15_3_2_l2_b_q9",
     "subType": "P150_G2_嵌套直角三角形与垂直平分线连环转化",
-    "operationSummary": "先在 Rt△PBE 中由 30° 得垂线段，再由角平分线性质得 PD。",
+    "operationSummary": "先在 $Rt\\triangle PBE$ 中由 $30^\\circ$ 得垂线段，再由角平分线性质得 PD。",
     "visibility": "bank_only",
     "procedureId": "P150",
     "sortOrder": 13,
@@ -49446,7 +49446,7 @@
   {
     "questionId": "ch15_3_2_l2_b_q10",
     "subType": "P150_G2_嵌套直角三角形与垂直平分线连环转化",
-    "operationSummary": "由中垂线与 ∠ABC=120° 推出 30° 直角三角形求边长。",
+    "operationSummary": "由中垂线与 $\\angle ABC=120^\\circ$ 推出 $30^\\circ$ 直角三角形求边长。",
     "visibility": "bank_only",
     "procedureId": "P150",
     "sortOrder": 14,
@@ -49527,7 +49527,7 @@
   {
     "questionId": "ch15_3_2_l2_g_q13",
     "subType": "P150_G3_等腰三角形作高构造含30度角直角三角形",
-    "operationSummary": "由等边与平行得 ∠ACD=60°、∠CAD=30°，在 Rt△ACD 中求 CD。",
+    "operationSummary": "由等边与平行得 $\\angle ACD=60^\\circ$、$\\angle CAD=30^\\circ$，在 $Rt\\triangle ACD$ 中求 CD。",
     "visibility": "bank_only",
     "procedureId": "P150",
     "sortOrder": 23,
@@ -49956,7 +49956,7 @@
     "questionId": "ch6_1_2_g_q1",
     "procedureId": "P152",
     "subType": "P152_G2_直棱柱顶点数面数棱数公式计算",
-    "operationSummary": "由 5 个面反推三棱柱 n=3，算出棱数 3×3=9。",
+    "operationSummary": "由 5 个面反推三棱柱 $n=3$，算出棱数 $3\\times 3=9$。",
     "visibility": "featured",
     "sortOrder": 6,
     "order": 6
@@ -50253,7 +50253,7 @@
     "questionId": "ch6_2_1_b_q4",
     "procedureId": "P153",
     "subType": "P153_G3_有序计数线段射线及往返车票问题",
-    "operationSummary": "直线上 3 个点按有序配对算得线段条数 3×2÷2=3 条。",
+    "operationSummary": "直线上 3 个点按有序配对算得线段条数 $3\\times 2\\div 2=3$ 条。",
     "visibility": "featured",
     "isExample": true,
     "sortOrder": 7,
@@ -50272,7 +50272,7 @@
     "questionId": "ch6_2_1_b_q11",
     "procedureId": "P153",
     "subType": "P153_G3_有序计数线段射线及往返车票问题",
-    "operationSummary": "含起终点共 5 个站，往返车票考虑方向共有 5×4=20 种。",
+    "operationSummary": "含起终点共 5 个站，往返车票考虑方向共有 $5\\times 4=20$ 种。",
     "visibility": "featured",
     "sortOrder": 9,
     "order": 9
@@ -50804,7 +50804,7 @@
     "questionId": "ch6_3_1_b_q4",
     "procedureId": "P155",
     "subType": "P155_G1_角的规范表示与有序数角",
-    "operationSummary": "4 条共顶点射线按顺序配对数出 4×3÷2=6 个角并规范写出。",
+    "operationSummary": "4 条共顶点射线按顺序配对数出 $4\\times 3\\div 2=6$ 个角并规范写出。",
     "visibility": "featured",
     "sortOrder": 2,
     "order": 2
@@ -50813,7 +50813,7 @@
     "questionId": "ch6_3_1_g_q2",
     "procedureId": "P155",
     "subType": "P155_G1_角的规范表示与有序数角",
-    "operationSummary": "找出顶点 O 处仅有一个角的图形，确认可用 ∠1、∠EOF、∠O 表示。",
+    "operationSummary": "找出顶点 O 处仅有一个角的图形，确认可用 $\\angle 1$、$\\angle EOF$、$\\angle O$ 表示。",
     "visibility": "featured",
     "sortOrder": 3,
     "order": 3
@@ -50832,7 +50832,7 @@
     "questionId": "ch6_3_1_b_q6",
     "procedureId": "P155",
     "subType": "P155_G2_度分秒60进制双向换算与比较大小",
-    "operationSummary": "将 38°18' 化为 38.3°，与 38.18° 比较得出 ∠A > ∠B。",
+    "operationSummary": "将 $38^\\circ18'$ 化为 $38.3^\\circ$，与 $38.18^\\circ$ 比较得出 $\\angle A > \\angle B$。",
     "visibility": "featured",
     "sortOrder": 5,
     "order": 5
@@ -50859,7 +50859,7 @@
     "questionId": "ch6_3_1_b_q12",
     "procedureId": "P155",
     "subType": "P155_G3_方位角读写与钟面夹角计算",
-    "operationSummary": "套用钟面夹角公式 |30×8 - 5.5×30| 算得 8:30 夹角为 75°。",
+    "operationSummary": "套用钟面夹角公式 $|30\\times 8 - 5.5\\times 30|$ 算得 8:30 夹角为 $75^\\circ$。",
     "visibility": "featured",
     "sortOrder": 8,
     "order": 8
@@ -51344,7 +51344,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P24_determine_common_factor",
-    "operationSummary": "在 -6a²c²-18a³c² 中，系数取最大公约数并连同首项负号取 -6，相同字母取最低次幂 a²c²，确定公因式为 -6a²c²。",
+    "operationSummary": "在 $-6a^{2}c^{2}-18a^{3}c^{2}$ 中，系数取最大公约数并连同首项负号取 $-6$，相同字母取最低次幂 $a^{2}c^{2}$，确定公因式为 $-6a^{2}c^{2}$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -51356,7 +51356,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "对 x²+3x 提取公因式 x 得 x(x+3)，对照 x(x+k) 得出 k = 3。",
+    "operationSummary": "对 $x^{2}+3x$ 提取公因式 x 得 $x(x+3)$，对照 $x(x+k)$ 得出 $k = 3$。",
     "status": "published"
   },
   {
@@ -51367,7 +51367,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "对 8m²n-2mn 提取公因式 2mn，第二项与公因式相同保留商 -1，得 2mn(4m-1)。",
+    "operationSummary": "对 $8m^{2}n-2mn$ 提取公因式 2mn，第二项与公因式相同保留商 $-1$，得 $2mn(4m-1)$。",
     "status": "published"
   },
   {
@@ -51378,7 +51378,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P24_factor_then_eval",
-    "operationSummary": "对前两项 m²n-mn² 提取公因式 mn 化为 mn(m-n)+5，代入 mn=5, m-n=-3 算得 -10。",
+    "operationSummary": "对前两项 $m^{2}n-mn^{2}$ 提取公因式 mn 化为 $mn(m-n)+5$，代入 $mn=5, m-n=-3$ 算得 $-10$。",
     "status": "published"
   },
   {
@@ -51389,7 +51389,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P24_power_factor_calc",
-    "operationSummary": "提取最低次幂 (-5)²⁰²³ 得 (-5)²⁰²³×[1+(-5)] = (-5)²⁰²³×(-4) = 4×5²⁰²³。",
+    "operationSummary": "提取最低次幂 $(-5)^{2023}$ 得 $(-5)^{2023}\\times [1+(-5)] = (-5)^{2023}\\times (-4) = 4\\times 5^{2023}$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -51413,7 +51413,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P24_factor_then_eval",
-    "operationSummary": "对括号内提取 -b 将 -ab(-ab³-b) 化为 ab²(ab²+1)，整体代入 ab²=-3 算得 (-3)×(-2)=6。",
+    "operationSummary": "对括号内提取 $-b$ 将 $-ab(-ab^{3}-b)$ 化为 $ab^{2}(ab^{2}+1)$，整体代入 $ab^{2}=-3$ 算得 $(-3)\\times (-2)=6$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -51426,7 +51426,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P24_power_factor_calc",
-    "operationSummary": "第(1)问：提取公因式 2²⁰²⁴ 得 2²⁰²⁴×(2-1) = 2²⁰²⁴。",
+    "operationSummary": "第(1)问：提取公因式 $2^{2024}$ 得 $2^{2024}\\times (2-1) = 2^{2024}$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -51439,7 +51439,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P24_power_factor_calc",
-    "operationSummary": "第(2)问：提取公因式 (-2)¹⁰⁰ 得 (-2)¹⁰⁰×(-2+1) = -2¹⁰⁰。",
+    "operationSummary": "第(2)问：提取公因式 $(-2)^{100}$ 得 $(-2)^{100}\\times (-2+1) = -2^{100}$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -51479,7 +51479,7 @@
     "order": 13,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "确定各项公因式为 4a，提取后得 4a(a²-7b)。",
+    "operationSummary": "确定各项公因式为 4a，提取后得 $4a(a^{2}-7b)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51491,7 +51491,7 @@
     "order": 14,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "确定 2xy²-2x²y 的公因式为 2xy，提取后得 2xy(y-x)。",
+    "operationSummary": "确定 $2xy^{2}-2x^{2}y$ 的公因式为 2xy，提取后得 $2xy(y-x)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51503,7 +51503,7 @@
     "order": 15,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "对 -2a+(1/32)a⁴ 提取首项带负号的公因式 -a，括号内变号得 -a(2 - 1/32a³)。",
+    "operationSummary": "对 $-2a+(1/32)a^{4}$ 提取首项带负号的公因式 $-a$，括号内变号得 $-a(2 - 1/32a^{3})$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51516,7 +51516,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "第(1)问：对 a²-5a 提取公因式 a 得 a(a-5)。",
+    "operationSummary": "第(1)问：对 $a^{2}-5a$ 提取公因式 a 得 $a(a-5)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51542,7 +51542,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "第(3)问：对 4a³b²-6ab³c 提取最大公因式 2ab² 得 2ab²(2a²-3bc)。",
+    "operationSummary": "第(3)问：对 $4a^{3}b^{2}-6ab^{3}c$ 提取最大公因式 $2ab^{2}$ 得 $2ab^{2}(2a^{2}-3bc)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51555,7 +51555,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "第(4)问：对 x²y-2x²y³-3x³y 提取公因式 x²y（首项保留 1）得 x²y(1-2y²-3x)。",
+    "operationSummary": "第(4)问：对 $x^{2}y-2x^{2}y^{3}-3x^{3}y$ 提取公因式 $x^{2}y$（首项保留 1）得 $x^{2}y(1-2y^{2}-3x)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51581,7 +51581,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "第(2)问：对 -4a³b³+6a²b-2ab 提取公因式 -2ab（末项变号并保留 +1）得 -2ab(2a²b²-3a+1)。",
+    "operationSummary": "第(2)问：对 $-4a^{3}b^{3}+6a^{2}b-2ab$ 提取公因式 $-2ab$（末项变号并保留 +1）得 $-2ab(2a^{2}b^{2}-3a+1)$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -51594,7 +51594,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P24_extract_monomial_factor",
-    "operationSummary": "第(3)问：对 -10a²bc+15bc²-20ab²c 提取公因式 -5bc 得 -5bc(2a²-3c+4ab)。",
+    "operationSummary": "第(3)问：对 $-10a^{2}bc+15bc^{2}-20ab^{2}c$ 提取公因式 $-5bc$ 得 $-5bc(2a^{2}-3c+4ab)$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -51786,7 +51786,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P157_G1_提取多项式整体公因式与符号转化",
-    "operationSummary": "将 2-a 变形为 -(a-2) 得 m²(a-2)-m(a-2)，提取公因式 m(a-2)（末项保留 -1）得 m(a-2)(m-1)。",
+    "operationSummary": "将 $2-a$ 变形为 $-(a-2)$ 得 $m^{2}(a-2)-m(a-2)$，提取公因式 $m(a-2)$（末项保留 $-1$）得 $m(a-2)(m-1)$。",
     "status": "published",
     "visibility": "featured",
     "isExample": true
@@ -51830,7 +51830,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P157_G1_提取多项式整体公因式与符号转化",
-    "operationSummary": "第(1)问：对后三项添括号化为 -(1-b+b²)，提取整体公因式 (1-b+b²) 得 (a-1)(1-b+b²)。",
+    "operationSummary": "第(1)问：对后三项添括号化为 $-(1-b+b^{2})$，提取整体公因式 $(1-b+b^{2})$ 得 $(a-1)(1-b+b^{2})$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51890,7 +51890,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P157_G1_提取多项式整体公因式与符号转化",
-    "operationSummary": "提取公因式 (x+y) 后，将剩余因式 (x+y)²-xy 展开合并得 A = x²+xy+y²。",
+    "operationSummary": "提取公因式 $(x+y)$ 后，将剩余因式 $(x+y)^{2}-xy$ 展开合并得 $A = x^{2}+xy+y^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51902,7 +51902,7 @@
     "order": 11,
     "role": "primary",
     "subType": "P157_G1_提取多项式整体公因式与符号转化",
-    "operationSummary": "将 -(y-x) 变号为 +(x-y)，提取公因式 (x-y) 并展开合并括号内项得 (x-y)(x²-xy+y²)。",
+    "operationSummary": "将 $-(y-x)$ 变号为 +$(x-y)$，提取公因式 $(x-y)$ 并展开合并括号内项得 $(x-y)(x^{2}-xy+y^{2})$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51914,7 +51914,7 @@
     "order": 12,
     "role": "primary",
     "subType": "P157_G1_提取多项式整体公因式与符号转化",
-    "operationSummary": "利用偶次幂 (n-m)²=(m-n)² 统一底数，提取公因式 (m-n)² 并合并 [(m-n)-m-n] 得 -2n(m-n)²。",
+    "operationSummary": "利用偶次幂 $(n-m)^{2}=(m-n)^{2}$ 统一底数，提取公因式 $(m-n)^{2}$ 并合并 $[(m-n)-m-n]$ 得 $-2n(m-n)^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51940,7 +51940,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P157_G1_提取多项式整体公因式与符号转化",
-    "operationSummary": "第(3)问：利用奇次幂 (b-a)³=-(a-b)³ 变号，提取公因式 (a-b)² 得 (a-b)²(x+ay-by)。",
+    "operationSummary": "第(3)问：利用奇次幂 $(b-a)^{3}=-(a-b)^{3}$ 变号，提取公因式 $(a-b)^{2}$ 得 $(a-b)^{2}(x+ay-by)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -51953,7 +51953,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P157_G1_提取多项式整体公因式与符号转化",
-    "operationSummary": "第(4)问：利用偶次幂 (-x-y)²=(x+y)²，提取公因式 2(x+y)² 并合并得 2(x+y)²(3x+3y-1)。",
+    "operationSummary": "第(4)问：利用偶次幂 $(-x-y)^{2}=(x+y)^{2}$，提取公因式 $2(x+y)^{2}$ 并合并得 $2(x+y)^{2}(3x+3y-1)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -52190,7 +52190,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "按“两项平方且异号”排除同号平方和 ①x²+4 与 ④-x²-y²，识别出 ②m²-n²、③-a²+b²、⑤1-4b² 共 3 个可用平方差公式分解。",
+    "operationSummary": "按“两项平方且异号”排除同号平方和 ①$x^{2}+4$ 与 ④$-x^{2}-y^{2}$，识别出 ②$m^{2}-n^{2}$、③$-a^{2}+b^{2}$、⑤$1-4b^{2}$ 共 3 个可用平方差公式分解。",
     "visibility": "featured",
     "status": "published"
   },
@@ -52202,7 +52202,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "由平方差公式 (3x+4y)(3x-4y) = 9x²-16y² 对照 ax²+by² 得 a=9, b=-16，求得 a+b = -7。",
+    "operationSummary": "由平方差公式 $(3x+4y)(3x-4y) = 9x^{2}-16y^{2}$ 对照 $ax^{2}+by^{2}$ 得 $a=9, b=-16$，求得 $a+b = -7$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -52214,7 +52214,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "将 y²-4x² 提取负号并用平方差公式化为 -(2x+y)(2x-y)，代入 2x+y=1, 2x-y=5 算得 -5。",
+    "operationSummary": "将 $y^{2}-4x^{2}$ 提取负号并用平方差公式化为 $-(2x+y)(2x-y)$，代入 $2x+y=1, 2x-y=5$ 算得 $-5$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -52226,7 +52226,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P25_G2_整体换元与连续平方差分解",
-    "operationSummary": "对 81x⁴-y⁴ 连续两次套用平方差公式：先化为 (9x²+y²)(9x²-y²)，再将 9x²-y² 分解为 (3x+y)(3x-y)。",
+    "operationSummary": "对 $81x^{4}-y^{4}$ 连续两次套用平方差公式：先化为 $(9x^{2}+y^{2})(9x^{2}-y^{2})$，再将 $9x^{2}-y^{2}$ 分解为 $(3x+y)(3x-y)$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -52252,7 +52252,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P25_G2_整体换元与连续平方差分解",
-    "operationSummary": "第(2)问：对 x⁴-y⁴ 连续两次运用平方差公式，彻底分解为 (x²+y²)(x-y)(x+y)。",
+    "operationSummary": "第(2)问：对 $x^{4}-y^{4}$ 连续两次运用平方差公式，彻底分解为 $(x^{2}+y^{2})(x-y)(x+y)$。",
     "visibility": "featured",
     "status": "published"
   },
@@ -52264,7 +52264,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "将 y⁴-9x² 用平方差公式分解为 (y²-3x)(y²+3x)，对照 m(-3x+y²) 得出另一个因式 m = 3x+y²。",
+    "operationSummary": "将 $y^{4}-9x^{2}$ 用平方差公式分解为 $(y^{2}-3x)(y^{2}+3x)$，对照 $m(-3x+y^{2})$ 得出另一个因式 $m = 3x+y^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -52276,7 +52276,7 @@
     "order": 8,
     "role": "primary",
     "subType": "P25_G2_整体换元与连续平方差分解",
-    "operationSummary": "检查 16-b⁴=(4+b²)(4-b²) 的第二个因式，指出 4-b² 还能继续用平方差公式分解为 (2+b)(2-b)，故原结果不正确。",
+    "operationSummary": "检查 $16-b^{4}=(4+b^{2})(4-b^{2})$ 的第二个因式，指出 $4-b^{2}$ 还能继续用平方差公式分解为 $(2+b)(2-b)$，故原结果不正确。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -52296,7 +52296,7 @@
     "questionId": "ch17_2_l1_b_q1",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 10,
     "order": 10
@@ -52305,7 +52305,7 @@
     "questionId": "ch17_2_l1_b_q2",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 11,
     "order": 11
@@ -52314,7 +52314,7 @@
     "questionId": "ch17_2_l1_b_q3",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 12,
     "order": 12
@@ -52323,7 +52323,7 @@
     "questionId": "ch17_2_l1_b_q4",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 13,
     "order": 13
@@ -52332,7 +52332,7 @@
     "questionId": "ch17_2_l1_b_q5",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 14,
     "order": 14
@@ -52341,7 +52341,7 @@
     "questionId": "ch17_2_l1_b_q6",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 15,
     "order": 15
@@ -52350,7 +52350,7 @@
     "questionId": "ch17_2_l1_b_q7",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 16,
     "order": 16
@@ -52359,7 +52359,7 @@
     "questionId": "ch17_2_l1_b_q8",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 17,
     "order": 17
@@ -52368,7 +52368,7 @@
     "questionId": "ch17_2_l1_b_q9",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 18,
     "order": 18
@@ -52377,7 +52377,7 @@
     "questionId": "ch17_2_l1_b_q11",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 19,
     "order": 19
@@ -52386,7 +52386,7 @@
     "questionId": "ch17_2_l1_g_q1",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 20,
     "order": 20
@@ -52395,7 +52395,7 @@
     "questionId": "ch17_2_l1_g_q2",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 21,
     "order": 21
@@ -52404,7 +52404,7 @@
     "questionId": "ch17_2_l1_g_q6",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 22,
     "order": 22
@@ -52413,7 +52413,7 @@
     "questionId": "ch17_2_l1_g_q7",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 23,
     "order": 23
@@ -52422,7 +52422,7 @@
     "questionId": "ch17_2_l1_t_q1",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 24,
     "order": 24
@@ -52431,7 +52431,7 @@
     "questionId": "ch17_2_l1_t_q6",
     "procedureId": "P25",
     "subType": "P25_G1_平方差公式识别与直接分解",
-    "operationSummary": "辨析两项异号平方差结构并直接套用 a²-b²=(a+b)(a-b) 分解。",
+    "operationSummary": "辨析两项异号平方差结构并直接套用 $a^{2}-b^{2}=(a+b)(a-b)$ 分解。",
     "visibility": "bank_only",
     "sortOrder": 25,
     "order": 25
@@ -52562,7 +52562,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "核对三项式首尾平方与中间两倍积，识别出 a²+4a+1 中间项 4a≠2a，不能用完全平方公式分解。",
+    "operationSummary": "核对三项式首尾平方与中间两倍积，识别出 $a^{2}+4a+1$ 中间项 $4a\\neq 2a$，不能用完全平方公式分解。",
     "visibility": "featured",
     "status": "published"
   },
@@ -52574,7 +52574,7 @@
     "order": 2,
     "role": "primary",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "逐项检验完全平方与提公因式法则，识别 4x²-4x+1 = (2x-1)² 分解正确。",
+    "operationSummary": "逐项检验完全平方与提公因式法则，识别 $4x^{2}-4x+1 = (2x-1)^{2}$ 分解正确。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52586,7 +52586,7 @@
     "order": 3,
     "role": "primary",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "将 y²+(2/3)y+1/9 匹配为 y²+2·y·(1/3)+(1/3)²，套用完全平方公式分解为 (y+1/3)²。",
+    "operationSummary": "将 $y^{2}+(2/3)y+1/9$ 匹配为 $y^{2}+2\\cdot y\\cdot (1/3)+(1/3)^{2}$，套用完全平方公式分解为 $(y+1/3)^{2}$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52598,7 +52598,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "将 (a-b) 看作整体 A，对 A²-2Ab+b² 套用完全平方公式得 (a-b-b)² = (a-2b)²。",
+    "operationSummary": "将 $(a-b)$ 看作整体 A，对 $A^{2}-2Ab+b^{2}$ 套用完全平方公式得 $(a-b-b)^{2} = (a-2b)^{2}$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52610,7 +52610,7 @@
     "order": 5,
     "role": "primary",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "由 x²+(m-3)x+4 = (x±2)² 知中间项系数 m-3 = ±4，解得 m = 7 或 m = -1。",
+    "operationSummary": "由 $x^{2}+(m-3)x+4 = (x\\pm 2)^{2}$ 知中间项系数 $m-3 = \\pm 4$，解得 $m = 7$ 或 $m = -1$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52618,7 +52618,7 @@
     "questionId": "ch17_2_l2_b_q3",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "featured",
     "sortOrder": 6,
     "order": 6,
@@ -52632,7 +52632,7 @@
     "order": 7,
     "role": "primary",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "先将 (x-3)(x-5)+1 展开合并为 x²-8x+16，再套用完全平方公式分解为 (x-4)²。",
+    "operationSummary": "先将 $(x-3)(x-5)+1$ 展开合并为 $x^{2}-8x+16$，再套用完全平方公式分解为 $(x-4)^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -52645,7 +52645,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "第(1)问：分别套用完全平方公式分解得 (x-5)²、(3x+1)²、(2x-3)²。",
+    "operationSummary": "第(1)问：分别套用完全平方公式分解得 $(x-5)^{2}$、$(3x+1)^{2}$、$(2x-3)^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -52658,7 +52658,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "第(2)问：由 ax²+bx+c = (√a·x±√c)² 归纳出系数满足的数量关系 b² = 4ac。",
+    "operationSummary": "第(2)问：由 $ax^{2}+bx+c = (\\sqrt{a}\\cdot x\\pm \\sqrt{c})^{2}$ 归纳出系数满足的数量关系 $b^{2} = 4ac$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -52666,7 +52666,7 @@
     "questionId": "ch17_2_l2_b_q1",
     "procedureId": "P137",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "依据“首平方、尾平方、中间 ±2ab”辨别完全平方式或求待定参数。",
+    "operationSummary": "依据“首平方、尾平方、中间 $\\pm 2ab$”辨别完全平方式或求待定参数。",
     "visibility": "bank_only",
     "sortOrder": 10,
     "order": 10
@@ -52675,7 +52675,7 @@
     "questionId": "ch17_2_l2_b_q2",
     "procedureId": "P137",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "依据“首平方、尾平方、中间 ±2ab”辨别完全平方式或求待定参数。",
+    "operationSummary": "依据“首平方、尾平方、中间 $\\pm 2ab$”辨别完全平方式或求待定参数。",
     "visibility": "bank_only",
     "sortOrder": 11,
     "order": 11
@@ -52684,7 +52684,7 @@
     "questionId": "ch17_2_l2_g_q1",
     "procedureId": "P137",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "依据“首平方、尾平方、中间 ±2ab”辨别完全平方式或求待定参数。",
+    "operationSummary": "依据“首平方、尾平方、中间 $\\pm 2ab$”辨别完全平方式或求待定参数。",
     "visibility": "bank_only",
     "sortOrder": 12,
     "order": 12
@@ -52693,7 +52693,7 @@
     "questionId": "ch17_2_l2_g_q2",
     "procedureId": "P137",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "依据“首平方、尾平方、中间 ±2ab”辨别完全平方式或求待定参数。",
+    "operationSummary": "依据“首平方、尾平方、中间 $\\pm 2ab$”辨别完全平方式或求待定参数。",
     "visibility": "bank_only",
     "sortOrder": 13,
     "order": 13
@@ -52702,7 +52702,7 @@
     "questionId": "ch17_2_l2_g_q3",
     "procedureId": "P137",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "依据“首平方、尾平方、中间 ±2ab”辨别完全平方式或求待定参数。",
+    "operationSummary": "依据“首平方、尾平方、中间 $\\pm 2ab$”辨别完全平方式或求待定参数。",
     "visibility": "bank_only",
     "sortOrder": 14,
     "order": 14
@@ -52711,7 +52711,7 @@
     "questionId": "ch17_2_l2_t_q1",
     "procedureId": "P137",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "依据“首平方、尾平方、中间 ±2ab”辨别完全平方式或求待定参数。",
+    "operationSummary": "依据“首平方、尾平方、中间 $\\pm 2ab$”辨别完全平方式或求待定参数。",
     "visibility": "bank_only",
     "sortOrder": 15,
     "order": 15
@@ -52720,7 +52720,7 @@
     "questionId": "ch17_2_l2_t_q2",
     "procedureId": "P137",
     "subType": "P137_G1_完全平方式识别与求参",
-    "operationSummary": "依据“首平方、尾平方、中间 ±2ab”辨别完全平方式或求待定参数。",
+    "operationSummary": "依据“首平方、尾平方、中间 $\\pm 2ab$”辨别完全平方式或求待定参数。",
     "visibility": "bank_only",
     "sortOrder": 16,
     "order": 16
@@ -52729,7 +52729,7 @@
     "questionId": "ch17_2_l2_b_q4",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 17,
     "order": 17
@@ -52738,7 +52738,7 @@
     "questionId": "ch17_2_l2_b_q6",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 18,
     "order": 18
@@ -52747,7 +52747,7 @@
     "questionId": "ch17_2_l2_b_q7",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 19,
     "order": 19
@@ -52756,7 +52756,7 @@
     "questionId": "ch17_2_l2_b_q8",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 20,
     "order": 20
@@ -52765,7 +52765,7 @@
     "questionId": "ch17_2_l2_b_q9",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 21,
     "order": 21
@@ -52774,7 +52774,7 @@
     "questionId": "ch17_2_l2_b_q11",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 22,
     "order": 22
@@ -52783,7 +52783,7 @@
     "questionId": "ch17_2_l2_b_q13",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 23,
     "order": 23
@@ -52792,7 +52792,7 @@
     "questionId": "ch17_2_l2_g_q4",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 24,
     "order": 24
@@ -52801,7 +52801,7 @@
     "questionId": "ch17_2_l2_g_q6",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 25,
     "order": 25
@@ -52810,7 +52810,7 @@
     "questionId": "ch17_2_l2_g_q7",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 26,
     "order": 26
@@ -52819,7 +52819,7 @@
     "questionId": "ch17_2_l2_g_q8",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 27,
     "order": 27
@@ -52828,7 +52828,7 @@
     "questionId": "ch17_2_l2_g_q11",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 28,
     "order": 28
@@ -52837,7 +52837,7 @@
     "questionId": "ch17_2_l2_g_q13",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 29,
     "order": 29
@@ -52846,7 +52846,7 @@
     "questionId": "ch17_2_l2_t_q3",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 30,
     "order": 30
@@ -52855,7 +52855,7 @@
     "questionId": "ch17_2_l2_t_q8",
     "procedureId": "P137",
     "subType": "P137_G2_完全平方公式直接与整体分解",
-    "operationSummary": "直接或通过整体换元套用完全平方公式 a²±2ab+b²=(a±b)² 分解因式。",
+    "operationSummary": "直接或通过整体换元套用完全平方公式 $a^{2}\\pm 2ab+b^{2}=(a\\pm b)^{2}$ 分解因式。",
     "visibility": "bank_only",
     "sortOrder": 31,
     "order": 31
@@ -52868,7 +52868,7 @@
     "order": 1,
     "role": "primary",
     "subType": "P158_G1_先提公因式再套平方差公式",
-    "operationSummary": "先对 2(a-1)²-8 提取公因式 2 得 2[(a-1)²-4]，再用平方差公式分解为 2(a+1)(a-3)。",
+    "operationSummary": "先对 $2(a-1)^{2}-8$ 提取公因式 2 得 $2[(a-1)^{2}-4]$，再用平方差公式分解为 $2(a+1)(a-3)$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52881,7 +52881,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P158_G1_先提公因式再套平方差公式",
-    "operationSummary": "第(1)问：对 2xy²-8x 先提公因式 2x 得 2x(y²-4)，再用平方差公式分解为 2x(y+2)(y-2)。",
+    "operationSummary": "第(1)问：对 $2xy^{2}-8x$ 先提公因式 2x 得 $2x(y^{2}-4)$，再用平方差公式分解为 $2x(y+2)(y-2)$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52894,7 +52894,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P158_G1_先提公因式再套平方差公式",
-    "operationSummary": "第(2)问：将 y-x 变形为 -(x-y)，先提取 (x-y) 得 (x-y)(a²-9b²)，再用平方差公式得 (x-y)(a+3b)(a-3b)。",
+    "operationSummary": "第(2)问：将 $y-x$ 变形为 $-(x-y)$，先提取 $(x-y)$ 得 $(x-y)(a^{2}-9b^{2})$，再用平方差公式得 $(x-y)(a+3b)(a-3b)$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52906,7 +52906,7 @@
     "order": 4,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "先提出负号得 -(m²+4mn+4n²)，再对括号内套用完全平方公式分解为 -(m+2n)²。",
+    "operationSummary": "先提出负号得 $-(m^{2}+4mn+4n^{2})$，再对括号内套用完全平方公式分解为 $-(m+2n)^{2}$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52919,7 +52919,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "第(1)问：对 2x²-12x+18 先提公因式 2 得 2(x²-6x+9)，再用完全平方公式分解为 2(x-3)²。",
+    "operationSummary": "第(1)问：对 $2x^{2}-12x+18$ 先提公因式 2 得 $2(x^{2}-6x+9)$，再用完全平方公式分解为 $2(x-3)^{2}$。",
     "status": "published",
     "visibility": "featured",
     "isExample": true
@@ -52933,7 +52933,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "第(2)问：先用平方差公式化为 (a²+4+4a)(a²+4-4a)，再用完全平方公式彻底分解为 (a+2)²(a-2)²。",
+    "operationSummary": "第(2)问：先用平方差公式化为 $(a^{2}+4+4a)(a^{2}+4-4a)$，再用完全平方公式彻底分解为 $(a+2)^{2}(a-2)^{2}$。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52946,7 +52946,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P158_G3_先因式分解再整体代入求值",
-    "operationSummary": "第(1)问：先提公因式 xy 再套完全平方公式化为 xy(x-y)²，代入 x-y=1, xy=2 算得 2。",
+    "operationSummary": "第(1)问：先提公因式 xy 再套完全平方公式化为 $xy(x-y)^{2}$，代入 $x-y=1, xy=2$ 算得 2。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52959,7 +52959,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P158_G3_先因式分解再整体代入求值",
-    "operationSummary": "第(2)问：先提公因式 (1/2)ab 再套完全平方公式化为 (1/2)ab(a-b)²，代入 a-b=2, ab=2 算得 4。",
+    "operationSummary": "第(2)问：先提公因式 $(1/2)ab$ 再套完全平方公式化为 $(1/2)ab(a-b)^{2}$，代入 $a-b=2, ab=2$ 算得 4。",
     "status": "published",
     "visibility": "featured"
   },
@@ -52972,7 +52972,7 @@
     "partOrder": 1,
     "role": "secondary",
     "subType": "P158_G3_先因式分解再整体代入求值",
-    "operationSummary": "第(1)问：调用 P23 完全平方公式变形 a²+b²=(a+b)²-2ab，代入 a+b=2, ab=-15 算得 34。",
+    "operationSummary": "第(1)问：调用 P23 完全平方公式变形 $a^{2}+b^{2}=(a+b)^{2}-2ab$，代入 $a+b=2, ab=-15$ 算得 34。",
     "visibility": "featured",
     "status": "published"
   },
@@ -52984,7 +52984,7 @@
     "order": 10,
     "role": "primary",
     "subType": "P158_G1_先提公因式再套平方差公式",
-    "operationSummary": "先提取公因式 3(x+y) 得 3(x+y)[(x+y)²-9]，再用平方差公式分解为 3(x+y)(x+y+3)(x+y-3)。",
+    "operationSummary": "先提取公因式 $3(x+y)$ 得 $3(x+y)[(x+y)^{2}-9]$，再用平方差公式分解为 $3(x+y)(x+y+3)(x+y-3)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -52997,7 +52997,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P158_G1_先提公因式再套平方差公式",
-    "operationSummary": "第(1)问：先提公因式 -6m³n⁴ 得 -6m³n⁴(4m²-n²)，再用平方差公式得 -6m³n⁴(2m+n)(2m-n)。",
+    "operationSummary": "第(1)问：先提公因式 $-6m^{3}n^{4}$ 得 $-6m^{3}n^{4}(4m^{2}-n^{2})$，再用平方差公式得 $-6m^{3}n^{4}(2m+n)(2m-n)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53010,7 +53010,7 @@
     "partOrder": 3,
     "role": "primary",
     "subType": "P158_G1_先提公因式再套平方差公式",
-    "operationSummary": "第(3)问：连续两次运用平方差公式将 x⁴-16y⁴ 分解为 (x²+4y²)(x+2y)(x-2y)。",
+    "operationSummary": "第(3)问：连续两次运用平方差公式将 $x^{4}-16y^{4}$ 分解为 $(x^{2}+4y^{2})(x+2y)(x-2y)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53068,7 +53068,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "第(2)问：对 9m²n-6n²m+3mn 提取公因式 3mn（末项保留 +1）得 3mn(3m-2n+1)。",
+    "operationSummary": "第(2)问：对 $9m^{2}n-6n^{2}m+3mn$ 提取公因式 3mn（末项保留 +1）得 $3mn(3m-2n+1)$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53080,7 +53080,7 @@
     "order": 19,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "先用完全平方公式将 x⁴-2x²y²+y⁴ 化为 (x²-y²)²，再对底数用平方差公式分解得 (x+y)²(x-y)²。",
+    "operationSummary": "先用完全平方公式将 $x^{4}-2x^{2}y^{2}+y^{4}$ 化为 $(x^{2}-y^{2})^{2}$，再对底数用平方差公式分解得 $(x+y)^{2}(x-y)^{2}$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -53092,7 +53092,7 @@
     "order": 20,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "将 (x²+y²) 看作整体展开加 16 配成 (x²+y²-4)²，其中 x²+y²-4 不能在实数范围内继续套公式。",
+    "operationSummary": "将 $(x^{2}+y^{2})$ 看作整体展开加 16 配成 $(x^{2}+y^{2}-4)^{2}$，其中 $x^{2}+y^{2}-4$ 不能在实数范围内继续套公式。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -53105,7 +53105,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "第(1)问：先提取公因式 ab 得 ab(a²-2ab+b²)，再用完全平方公式分解为 ab(a-b)²。",
+    "operationSummary": "第(1)问：先提取公因式 ab 得 $ab(a^{2}-2ab+b^{2})$，再用完全平方公式分解为 $ab(a-b)^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53118,7 +53118,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "第(2)问：先用平方差公式化为 (2x+x²+1)(2x-x²-1)，再提负号并用完全平方公式得 -(x+1)²(x-1)²。",
+    "operationSummary": "第(2)问：先用平方差公式化为 $(2x+x^{2}+1)(2x-x^{2}-1)$，再提负号并用完全平方公式得 $-(x+1)^{2}(x-1)^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53131,7 +53131,7 @@
     "partOrder": 1,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "第(1)问：按降幂排列并提取公因式 -3y² 得 -3y²(9y²-6y+1)，再用完全平方公式得 -3y²(3y-1)²。",
+    "operationSummary": "第(1)问：按降幂排列并提取公因式 $-3y^{2}$ 得 $-3y^{2}(9y^{2}-6y+1)$，再用完全平方公式得 $-3y^{2}(3y-1)^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53144,7 +53144,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "第(2)问：先用完全平方公式化为 (m²-9)²，再用平方差公式彻底分解为 (m+3)²(m-3)²。",
+    "operationSummary": "第(2)问：先用完全平方公式化为 $(m^{2}-9)^{2}$，再用平方差公式彻底分解为 $(m+3)^{2}(m-3)^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53157,7 +53157,7 @@
     "partOrder": 4,
     "role": "primary",
     "subType": "P158_G2_先提公因式再套完全平方与多步分解",
-    "operationSummary": "第(4)问：先用平方差公式化为 (a²+b²+2ab)(a²+b²-2ab)，再用完全平方公式得 (a+b)²(a-b)²。",
+    "operationSummary": "第(4)问：先用平方差公式化为 $(a^{2}+b^{2}+2ab)(a^{2}+b^{2}-2ab)$，再用完全平方公式得 $(a+b)^{2}(a-b)^{2}$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53170,7 +53170,7 @@
     "partOrder": 2,
     "role": "primary",
     "subType": "P158_G3_先因式分解再整体代入求值",
-    "operationSummary": "第(2)问：对后两项提取公因式 ab 化为 -3(a²+b²)+ab(a²+b²)=(a²+b²)(ab-3)，代入 34×(-18) 算得 -612。",
+    "operationSummary": "第(2)问：对后两项提取公因式 ab 化为 $-3(a^{2}+b^{2})+ab(a^{2}+b^{2})=(a^{2}+b^{2})(ab-3)$，代入 $34\\times (-18)$ 算得 $-612$。",
     "visibility": "bank_only",
     "status": "published"
   },
@@ -53451,7 +53451,7 @@
     "order": 22,
     "role": "primary",
     "subType": "P83_G1_direct_pythagoras",
-    "operationSummary": "由垂径定理得半弦 AC=2，结合弦心距 OC=2 判定等腰直角三角形求得 ∠AOC=45°。",
+    "operationSummary": "由垂径定理得半弦 $AC=2$，结合弦心距 $OC=2$ 判定等腰直角三角形求得 $\\angle AOC=45^\\circ$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53473,7 +53473,7 @@
     "order": 28,
     "role": "primary",
     "subType": "P85_G2_arc_degree",
-    "operationSummary": "由圆形八等分直接用 360°÷8 求得相邻两方位间圆心角为 45°。",
+    "operationSummary": "由圆形八等分直接用 $360^\\circ\\div 8$ 求得相邻两方位间圆心角为 $45^\\circ$。",
     "status": "published"
   },
   {
@@ -53483,7 +53483,7 @@
     "order": 36,
     "role": "primary",
     "subType": "P91_G8_shortest_path",
-    "operationSummary": "由底面周长 40π 与母线 60 求得展开图圆心角 120°，再构造等腰三角形求最短灯带长 60√3 cm。",
+    "operationSummary": "由底面周长 $40\\pi$ 与母线 60 求得展开图圆心角 $120^\\circ$，再构造等腰三角形求最短灯带长 $60\\sqrt{3} cm$。",
     "status": "published",
     "visibility": "bank_only"
   },
@@ -53494,7 +53494,829 @@
     "order": 37,
     "role": "primary",
     "subType": "P91_G6_find_angle",
-    "operationSummary": "先由原圆锥底面直径 8 与母线 12 求展开圆心角 120°，再保持圆心角不变以新母线 9 求侧面积 27π。",
+    "operationSummary": "先由原圆锥底面直径 8 与母线 12 求展开圆心角 $120^\\circ$，再保持圆心角不变以新母线 9 求侧面积 $27\\pi$。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_2_b_q4",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 1,
+    "order": 1,
+    "role": "primary",
+    "subType": "P159_G1_angle_add_sub",
+    "operationSummary": "利用三角板特殊角之和计算 $\\angle ABC=30^\\circ+90^\\circ=120^\\circ$，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_2_b_q5",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 2,
+    "order": 2,
+    "role": "primary",
+    "subType": "P159_G1_angle_add_sub",
+    "operationSummary": "由 $\\angle AOC=\\angle BOC=90^\\circ$ 与 $\\angle 1=56^\\circ$ 逐步作差求目标角，选 B。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_2_b_q7",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 3,
+    "order": 3,
+    "role": "primary",
+    "subType": "P159_G1_angle_add_sub",
+    "operationSummary": "由平角减直角得 $\\angle 1+\\angle 2=90^\\circ$，故 $\\angle 2=90^\\circ-35^\\circ=55^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_2_b_q6",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 4,
+    "order": 4,
+    "role": "primary",
+    "subType": "P159_G2_dms_ops",
+    "operationSummary": "由平角 $180^\\circ$ 减去 $\\angle 2$ 和 $\\angle 3$，60 进制借位算得 $\\angle 1=65^\\circ 15'$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_2_b_q8",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 5,
+    "order": 5,
+    "role": "primary",
+    "subType": "P159_G2_dms_ops",
+    "operationSummary": "按度分秒 60 进制借位与进位完成两道角度加减计算。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_2_b_q10",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 6,
+    "order": 6,
+    "role": "primary",
+    "subType": "P159_G3_bisector_calc",
+    "operationSummary": "由平角得 $\\angle BOC=142^\\circ$，再用角平分线 $OD$ 折半求角，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_2_b_q11",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 7,
+    "order": 7,
+    "role": "primary",
+    "subType": "P159_G3_bisector_calc",
+    "operationSummary": "利用双角平分线 $OB,OD$ 将 $\\angle BOD$ 转化为 $\\angle BOC+\\angle COD$ 求解，选 B。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_2_b_q12",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 8,
+    "order": 8,
+    "role": "primary",
+    "subType": "P159_G3_bisector_calc",
+    "operationSummary": "先作差 $\\angle AOC=75^\\circ-35^\\circ=40^\\circ$，再由角平分线 $OB$ 折半得 $20^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_2_g_q4",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 9,
+    "order": 9,
+    "role": "primary",
+    "subType": "P159_G1_angle_add_sub",
+    "operationSummary": "同类三角板拼角和差计算巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_2_g_q5",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 10,
+    "order": 10,
+    "role": "primary",
+    "subType": "P159_G1_angle_add_sub",
+    "operationSummary": "同类图形角度和差计算巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_2_g_q6",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 11,
+    "order": 11,
+    "role": "primary",
+    "subType": "P159_G2_dms_ops",
+    "operationSummary": "同类度分秒 60 进制角度运算巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_2_g_q10",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 12,
+    "order": 12,
+    "role": "primary",
+    "subType": "P159_G3_bisector_calc",
+    "operationSummary": "同类角平分线结合平角计算巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_2_g_q11",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 13,
+    "order": 13,
+    "role": "primary",
+    "subType": "P159_G3_bisector_calc",
+    "operationSummary": "同类双角平分线夹角计算巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_2_g_q12",
+    "procedureId": "P159",
+    "partId": null,
+    "sortOrder": 14,
+    "order": 14,
+    "role": "primary",
+    "subType": "P159_G3_bisector_calc",
+    "operationSummary": "同类角平分线与和差计算巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_3_b_q1",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 1,
+    "order": 1,
+    "role": "primary",
+    "subType": "P160_G1_comp_supp_basic",
+    "operationSummary": "由互余定义得 $\\angle A=90^\\circ-30^\\circ=60^\\circ$，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_3_b_q3",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 2,
+    "order": 2,
+    "role": "primary",
+    "subType": "P160_G1_comp_supp_basic",
+    "operationSummary": "把 $90^\\circ$ 改写为 $89^\\circ 60'$，减去 $70^\\circ 25'$ 得 $19^\\circ 35'$，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_3_b_q4",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 3,
+    "order": 3,
+    "role": "primary",
+    "subType": "P160_G1_comp_supp_basic",
+    "operationSummary": "由互余定义算得余角 $=90^\\circ-46^\\circ=44^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_3_b_q2",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 4,
+    "order": 4,
+    "role": "primary",
+    "subType": "P160_G2_comp_supp_combo",
+    "operationSummary": "先由补角求原角 $180^\\circ-150^\\circ=30^\\circ$，再求余角 $90^\\circ-30^\\circ=60^\\circ$，选 A。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_3_b_q5",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 5,
+    "order": 5,
+    "role": "primary",
+    "subType": "P160_G2_comp_supp_combo",
+    "operationSummary": "由补角 $125^\\circ$ 得原角 $55^\\circ$，再求余角 $90^\\circ-55^\\circ=35^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_3_b_q6",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 6,
+    "order": 6,
+    "role": "primary",
+    "subType": "P160_G2_comp_supp_combo",
+    "operationSummary": "设该角为 $x$，列方程 $(90^\\circ-x)-x=10^\\circ$，解得 $x=40^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_3_b_q10",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 7,
+    "order": 7,
+    "role": "primary",
+    "subType": "P160_G3_same_angle_prop",
+    "operationSummary": "两直角共公共角，依据“同角的余角相等”得 $\\angle AOC=\\angle DOB$，选 A。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_3_b_q11",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 8,
+    "order": 8,
+    "role": "primary",
+    "subType": "P160_G3_same_angle_prop",
+    "operationSummary": "由 $\\angle \\alpha+\\angle \\beta=180^\\circ$ 与 $\\angle \\beta+\\angle \\gamma=180^\\circ$，据同角的补角相等得 $\\angle \\alpha=\\angle \\gamma$，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch6_3_3_b_q7",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 9,
+    "order": 9,
+    "role": "primary",
+    "subType": "P160_G2_comp_supp_combo",
+    "operationSummary": "同类度分秒由补角求余角巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_3_g_q1",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 10,
+    "order": 10,
+    "role": "primary",
+    "subType": "P160_G1_comp_supp_basic",
+    "operationSummary": "同类余角基本定义巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_3_g_q2",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 11,
+    "order": 11,
+    "role": "primary",
+    "subType": "P160_G2_comp_supp_combo",
+    "operationSummary": "同类补角与余角互求巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_3_g_q3",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 12,
+    "order": 12,
+    "role": "primary",
+    "subType": "P160_G1_comp_supp_basic",
+    "operationSummary": "同类余补角基础计算巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_3_g_q4",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 13,
+    "order": 13,
+    "role": "primary",
+    "subType": "P160_G1_comp_supp_basic",
+    "operationSummary": "同类余角求值巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch6_3_3_g_q5",
+    "procedureId": "P160",
+    "partId": null,
+    "sortOrder": 14,
+    "order": 14,
+    "role": "primary",
+    "subType": "P160_G2_comp_supp_combo",
+    "operationSummary": "同类余补角转换巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_1_b_q1",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 1,
+    "order": 1,
+    "role": "primary",
+    "subType": "P161_G1_adj_supp",
+    "operationSummary": "依据公共边及反向延长线特征直接判定为邻补角。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_b_q2",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 2,
+    "order": 2,
+    "role": "primary",
+    "subType": "P161_G1_adj_supp",
+    "operationSummary": "直线 $AB$ 上引出 $4$ 条射线，每条射线形成 $1$ 对邻补角，共 $4$ 对。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_b_q4",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 3,
+    "order": 3,
+    "role": "primary",
+    "subType": "P161_G1_adj_supp",
+    "operationSummary": "由邻补角互补得 $\\angle BOC=179^\\circ 60'-124^\\circ 42'=55^\\circ 18'$，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_b_q3",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 4,
+    "order": 4,
+    "role": "primary",
+    "subType": "P161_G2_vert_angle",
+    "operationSummary": "对顶角 $\\angle 1=\\angle 2$ 且互余得 $\\angle 1=45^\\circ$，邻补角 $\\angle 3=180^\\circ-45^\\circ=135^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_b_q5",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 5,
+    "order": 5,
+    "role": "primary",
+    "subType": "P161_G2_vert_angle",
+    "operationSummary": "由邻补角得 $\\angle 1=40^\\circ$，对顶角 $\\angle 3=40^\\circ$，故 $\\angle 1+\\angle 3=80^\\circ$，选 B。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_b_q9",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 6,
+    "order": 6,
+    "role": "primary",
+    "subType": "P161_G2_vert_angle",
+    "operationSummary": "由对顶角相等得 $\\angle 1=43^\\circ$，再由邻补角互补得 $\\angle 3=137^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_b_q8",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 7,
+    "order": 7,
+    "role": "primary",
+    "subType": "P161_G3_bisector_inter",
+    "operationSummary": "先由邻补角算 $\\angle AOC=150^\\circ 42'$，折半得 $\\angle COD=75^\\circ 21'$，再加 $\\angle BOC$ 得 $104^\\circ 39'$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_b_q11",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 8,
+    "order": 8,
+    "role": "primary",
+    "subType": "P161_G3_bisector_inter",
+    "operationSummary": "利用邻补角互补与角平分线定义分步求出 $\\angle MOD=55^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_b_q12",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 9,
+    "order": 9,
+    "role": "primary",
+    "subType": "P161_G3_bisector_inter",
+    "operationSummary": "结合平角 $180^\\circ$、直角 $90^\\circ$ 与角平分线求出 $\\angle DOE=20^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_1_g_q1",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 10,
+    "order": 10,
+    "role": "primary",
+    "subType": "P161_G1_adj_supp",
+    "operationSummary": "同类邻补角识别巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_1_g_q2",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 11,
+    "order": 11,
+    "role": "primary",
+    "subType": "P161_G1_adj_supp",
+    "operationSummary": "同类邻补角性质巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_1_g_q4",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 12,
+    "order": 12,
+    "role": "primary",
+    "subType": "P161_G1_adj_supp",
+    "operationSummary": "同类邻补角互补求值巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_1_g_q5",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 13,
+    "order": 13,
+    "role": "primary",
+    "subType": "P161_G2_vert_angle",
+    "operationSummary": "同类对顶角相等求值巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_1_g_q8",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 14,
+    "order": 14,
+    "role": "primary",
+    "subType": "P161_G3_bisector_inter",
+    "operationSummary": "同类相交线与角平分线综合巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_1_g_q9",
+    "procedureId": "P161",
+    "partId": null,
+    "sortOrder": 15,
+    "order": 15,
+    "role": "primary",
+    "subType": "P161_G2_vert_angle",
+    "operationSummary": "同类对顶角与邻补角解答巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_2_b_q4",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 1,
+    "order": 1,
+    "role": "primary",
+    "subType": "P162_G1_perp_angle",
+    "operationSummary": "由 $AO\\perp OC,OB\\perp OD$ 得两直角 $90^\\circ$，结合 $\\angle COD=52^\\circ$ 求目标角，选 B。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q5",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 2,
+    "order": 2,
+    "role": "primary",
+    "subType": "P162_G1_perp_angle",
+    "operationSummary": "由 $OE\\perp AB$ 得 $\\angle BOE=90^\\circ$，故 $\\angle DOE=90^\\circ-43^\\circ=47^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q6",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 3,
+    "order": 3,
+    "role": "primary",
+    "subType": "P162_G1_perp_angle",
+    "operationSummary": "由平角减去直角 $90^\\circ$ 与 $38^\\circ$，得 $\\angle AOM=52^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q17",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 4,
+    "order": 4,
+    "role": "primary",
+    "subType": "P162_G2_perp_shortest",
+    "operationSummary": "点到直线最短路径沿垂线段方向选取，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q18",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 5,
+    "order": 5,
+    "role": "primary",
+    "subType": "P162_G2_perp_shortest",
+    "operationSummary": "沿垂线段 $PC$ 去公路边最短，依据“垂线段最短”，选 B。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q19",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 6,
+    "order": 6,
+    "role": "primary",
+    "subType": "P162_G2_perp_shortest",
+    "operationSummary": "由垂线段最短得 $CP \\lt AC=7$，仅选项 A 满足，选 A。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q20",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 7,
+    "order": 7,
+    "role": "primary",
+    "subType": "P162_G3_point_line_dist",
+    "operationSummary": "识别两条直角边长并由等面积法算斜边高 $2.4$ 得三组点到直线距离。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q21",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 8,
+    "order": 8,
+    "role": "primary",
+    "subType": "P162_G3_point_line_dist",
+    "operationSummary": "依据垂直定义与垂线段最短辨析点到直线距离，选 B。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q22",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 9,
+    "order": 9,
+    "role": "primary",
+    "subType": "P162_G3_point_line_dist",
+    "operationSummary": "由 $PA\\perp PC$ 知点 $A$ 到直线 $PC$ 的距离为垂线段 $AP$ 的长。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_2_b_q7",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 10,
+    "order": 10,
+    "role": "primary",
+    "subType": "P162_G1_perp_angle",
+    "operationSummary": "同类垂直定义与平角求值巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_2_b_q12",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 11,
+    "order": 11,
+    "role": "primary",
+    "subType": "P162_G1_perp_angle",
+    "operationSummary": "同类三角尺画垂线规范辨析巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_2_b_q13",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 12,
+    "order": 12,
+    "role": "primary",
+    "subType": "P162_G1_perp_angle",
+    "operationSummary": "同类过一点作垂线操作辨析巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_2_g_q4",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 13,
+    "order": 13,
+    "role": "primary",
+    "subType": "P162_G1_perp_angle",
+    "operationSummary": "同类垂直求角度巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_2_g_q5",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 14,
+    "order": 14,
+    "role": "primary",
+    "subType": "P162_G1_perp_angle",
+    "operationSummary": "同类垂直与相交线求角巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_2_g_q17",
+    "procedureId": "P162",
+    "partId": null,
+    "sortOrder": 15,
+    "order": 15,
+    "role": "primary",
+    "subType": "P162_G2_perp_shortest",
+    "operationSummary": "同类垂线段最短判定巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_3_b_q1",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 1,
+    "order": 1,
+    "role": "primary",
+    "subType": "P163_G1_identify_three",
+    "operationSummary": "描边找截线，仅选项 A 中 $\\angle 1$ 与 $\\angle 2$ 在两被截线之间且分居截线两侧呈 Z 形，选 A。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_3_b_q3",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 2,
+    "order": 2,
+    "role": "primary",
+    "subType": "P163_G1_identify_three",
+    "operationSummary": "描边找截线，选项 A 中两角在两被截线之间且截线同侧呈 U 形，选 A。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_3_b_q5",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 3,
+    "order": 3,
+    "role": "primary",
+    "subType": "P163_G1_identify_three",
+    "operationSummary": "找公共边定截线 $DE$，判定 $\\angle 1$ 与 $\\angle 3$ 是直线 $AB,AC$ 被 $DE$ 所截的内错角。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_3_b_q2",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 4,
+    "order": 4,
+    "role": "primary",
+    "subType": "P163_G2_count_pairs",
+    "operationSummary": "按截线分类枚举 F 形位置关系统计同位角对数，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_3_b_q4",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 5,
+    "order": 5,
+    "role": "primary",
+    "subType": "P163_G2_count_pairs",
+    "operationSummary": "分截线统计复杂相交图形中同位角总对数，选 C。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_3_b_q7",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 6,
+    "order": 6,
+    "role": "primary",
+    "subType": "P163_G2_count_pairs",
+    "operationSummary": "以 $\\angle C$ 的两条边分别作截线枚举 U 形同旁内角，共 $4$ 个。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_3_b_q6",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 7,
+    "order": 7,
+    "role": "primary",
+    "subType": "P163_G3_angle_with_transversal",
+    "operationSummary": "先辨识 $\\angle 1$ 与 $\\angle 2$ 的同位/内错/同旁内角及邻补角关系，再算出目标角 $135^\\circ$。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_3_b_q11",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 8,
+    "order": 8,
+    "role": "primary",
+    "subType": "P163_G3_angle_with_transversal",
+    "operationSummary": "按 F / Z / U 模型逐一列出图中标注角的全部同位角、内错角与同旁内角。",
+    "status": "published"
+  },
+  {
+    "questionId": "ch7_1_3_g_q1",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 9,
+    "order": 9,
+    "role": "primary",
+    "subType": "P163_G1_identify_three",
+    "operationSummary": "同类三线八角识别巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_3_g_q2",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 10,
+    "order": 10,
+    "role": "primary",
+    "subType": "P163_G2_count_pairs",
+    "operationSummary": "同类同位角/内错角计数巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_3_g_q3",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 11,
+    "order": 11,
+    "role": "primary",
+    "subType": "P163_G1_identify_three",
+    "operationSummary": "同类同旁内角识别巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_3_g_q4",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 12,
+    "order": 12,
+    "role": "primary",
+    "subType": "P163_G2_count_pairs",
+    "operationSummary": "同类三线八角对数统计巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_3_g_q5",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 13,
+    "order": 13,
+    "role": "primary",
+    "subType": "P163_G1_identify_three",
+    "operationSummary": "同类截线与被截线识别巩固题。",
+    "status": "published",
+    "visibility": "bank_only"
+  },
+  {
+    "questionId": "ch7_1_3_g_q6",
+    "procedureId": "P163",
+    "partId": null,
+    "sortOrder": 14,
+    "order": 14,
+    "role": "primary",
+    "subType": "P163_G3_angle_with_transversal",
+    "operationSummary": "同类三线八角结合邻补角求值巩固题。",
     "status": "published",
     "visibility": "bank_only"
   }

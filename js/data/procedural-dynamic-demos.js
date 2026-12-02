@@ -31862,7 +31862,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -31940,7 +31940,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p107_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p107_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p107_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P108": {
     "procedureId": "P108",
@@ -32046,7 +32066,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 7.5,
@@ -32124,7 +32144,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p108_r1_1",
+        "tStart": 0,
+        "tEnd": 7.5,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p108_r2_1",
+        "tStart": 7.5,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p108_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P109": {
     "procedureId": "P109",
@@ -32230,7 +32270,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -32308,7 +32348,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p109_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p109_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p109_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P110": {
     "procedureId": "P110",
@@ -32414,7 +32474,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -32492,7 +32552,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p110_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p110_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p110_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P111": {
     "procedureId": "P111",
@@ -32598,7 +32678,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -32676,7 +32756,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p111_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p111_r2_1",
+        "tStart": 8,
+        "tEnd": 17,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p111_r3_conc",
+        "tStart": 17,
+        "tEnd": 26,
+        "color": "teal"
+      }
+    ]
   },
   "P112": {
     "procedureId": "P112",
@@ -32782,7 +32882,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -32860,7 +32960,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p112_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p112_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p112_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P113": {
     "procedureId": "P113",
@@ -32966,7 +33086,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -33052,7 +33172,27 @@
       "caption": "点击播放观察：直径 $8\\Rightarrow r=4$，有 $2$ 个公共点即相交，垂距 $d$ 满足 $0\\le d<4$",
       "svgHtml": "<svg viewBox=\"0 0 280 175\" class=\"w-full max-w-[280px] h-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n        <circle cx=\"140\" cy=\"78\" r=\"52\" fill=\"#F2F7FF\" stroke=\"#0071E3\" stroke-width=\"2\"/>\n        <circle cx=\"140\" cy=\"78\" r=\"2.8\" fill=\"#0F172A\"/>\n        <text x=\"132\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">O</text>\n        <line class=\"proc-geo-anim\" data-appear-at=\"2.0\" data-dur=\"0.6\" x1=\"140\" y1=\"78\" x2=\"192\" y2=\"78\" stroke=\"#0284C7\" stroke-width=\"2\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"2.4\" data-dur=\"0.4\" x=\"158\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#0284C7\" style=\"opacity:0;\">r=4</text>\n        <line class=\"proc-geo-anim\" data-appear-at=\"8.8\" data-dur=\"0.7\" x1=\"40\" y1=\"108\" x2=\"240\" y2=\"108\" stroke=\"#E11D48\" stroke-width=\"2.2\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"9.2\" data-dur=\"0.4\" x=\"232\" y=\"102\" font-size=\"11\" font-weight=\"700\" fill=\"#E11D48\" style=\"opacity:0;\">l</text>\n        <circle class=\"proc-geo-anim\" data-appear-at=\"9.5\" data-dur=\"0.4\" cx=\"97.5\" cy=\"108\" r=\"3.2\" fill=\"#E11D48\" style=\"opacity:0;\"/>\n        <circle class=\"proc-geo-anim\" data-appear-at=\"9.5\" data-dur=\"0.4\" cx=\"182.5\" cy=\"108\" r=\"3.2\" fill=\"#E11D48\" style=\"opacity:0;\"/>\n        <line class=\"proc-geo-anim\" data-appear-at=\"16.8\" data-dur=\"0.6\" x1=\"140\" y1=\"78\" x2=\"140\" y2=\"108\" stroke=\"#D97706\" stroke-width=\"2\" stroke-dasharray=\"4 2\" style=\"opacity:0;\"/>\n        <rect class=\"proc-geo-anim\" data-appear-at=\"17.2\" data-dur=\"0.4\" x=\"140\" y=\"100\" width=\"8\" height=\"8\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.3\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"17.4\" data-dur=\"0.4\" x=\"146\" y=\"96\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\" style=\"opacity:0;\">d &lt; 4</text>\n        <text x=\"140\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">2个公共点 ⇔ 相交 ⇔ 0 ≤ d &lt; r</text>\n      </svg>"
     },
-    "svgAnnotations": []
+    "svgAnnotations": [],
+    "tokenHighlights": [
+      {
+        "tokenId": "p113_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p113_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p113_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P114": {
     "procedureId": "P114",
@@ -33158,7 +33298,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -33244,7 +33384,27 @@
       "caption": "点击播放观察：连半径 $OB$ 得 $\\angle OBP=90^{\\circ}$ → 算 $\\angle POB=50^{\\circ}$ → 圆周角 $\\angle A=25^{\\circ}$",
       "svgHtml": "<svg viewBox=\"0 0 280 175\" class=\"w-full max-w-[280px] h-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n        <circle cx=\"115\" cy=\"95\" r=\"52\" fill=\"#F2F7FF\" stroke=\"#0071E3\" stroke-width=\"2\"/>\n        <circle cx=\"115\" cy=\"95\" r=\"2.6\" fill=\"#0F172A\"/><text x=\"109\" y=\"110\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">O</text>\n        <line x1=\"63\" y1=\"95\" x2=\"245\" y2=\"95\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <circle cx=\"63\" cy=\"95\" r=\"2.6\" fill=\"#334155\"/><text x=\"50\" y=\"99\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">A</text>\n        <circle cx=\"240\" cy=\"95\" r=\"2.6\" fill=\"#E11D48\"/><text x=\"244\" y=\"99\" font-size=\"11\" font-weight=\"700\" fill=\"#E11D48\">P</text>\n        <line x1=\"240\" y1=\"95\" x2=\"128\" y2=\"41\" stroke=\"#E11D48\" stroke-width=\"2\"/>\n        <circle cx=\"148\" cy=\"55\" r=\"2.8\" fill=\"#E11D48\"/><text x=\"148\" y=\"45\" font-size=\"11\" font-weight=\"700\" fill=\"#E11D48\">B</text>\n        <line x1=\"63\" y1=\"95\" x2=\"148\" y2=\"55\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <text x=\"206\" y=\"91\" font-size=\"10\" font-weight=\"700\" fill=\"#E11D48\">40°</text>\n        <line class=\"proc-geo-anim\" data-appear-at=\"2.0\" data-dur=\"0.7\" x1=\"115\" y1=\"95\" x2=\"148\" y2=\"55\" stroke=\"#0284C7\" stroke-width=\"2.2\" stroke-dasharray=\"4 2\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"2.6\" data-dur=\"0.4\" x=\"137\" y=\"68\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0284C7\" style=\"opacity:0;\">90°</text>\n        <text class=\"proc-geo-anim\" data-appear-at=\"9.2\" data-dur=\"0.5\" x=\"128\" y=\"91\" font-size=\"10\" font-weight=\"700\" fill=\"#D97706\" style=\"opacity:0;\">50°</text>\n        <text class=\"proc-geo-anim\" data-appear-at=\"17.2\" data-dur=\"0.5\" x=\"76\" y=\"91\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0071E3\" style=\"opacity:0;\">25°</text>\n      </svg>"
     },
-    "svgAnnotations": []
+    "svgAnnotations": [],
+    "tokenHighlights": [
+      {
+        "tokenId": "p114_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p114_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p114_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P115": {
     "procedureId": "P115",
@@ -33350,7 +33510,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -33436,7 +33596,27 @@
       "caption": "点击播放观察：$CA=CE$、$DB=DE \\Rightarrow C_{\\triangle PCD}=PA+PB=20$",
       "svgHtml": "<svg viewBox=\"0 0 280 175\" class=\"w-full max-w-[280px] h-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n        <circle cx=\"195\" cy=\"88\" r=\"48\" fill=\"#F2F7FF\" stroke=\"#0071E3\" stroke-width=\"2\"/>\n        <circle cx=\"195\" cy=\"88\" r=\"2.5\" fill=\"#0F172A\"/><text x=\"201\" y=\"92\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">O</text>\n        <line x1=\"35\" y1=\"88\" x2=\"175\" y2=\"43\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <line x1=\"35\" y1=\"88\" x2=\"175\" y2=\"133\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <circle cx=\"35\" cy=\"88\" r=\"2.8\" fill=\"#0F172A\"/><text x=\"22\" y=\"92\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">P</text>\n        <circle cx=\"175\" cy=\"43\" r=\"2.6\" fill=\"#0284C7\"/><text x=\"175\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"#0284C7\">A</text>\n        <circle cx=\"175\" cy=\"133\" r=\"2.6\" fill=\"#0284C7\"/><text x=\"175\" y=\"149\" font-size=\"11\" font-weight=\"700\" fill=\"#0284C7\">B</text>\n        <line class=\"proc-geo-anim\" data-appear-at=\"2.0\" data-dur=\"0.7\" x1=\"147\" y1=\"52\" x2=\"147\" y2=\"124\" stroke=\"#E11D48\" stroke-width=\"2.2\" style=\"opacity:0;\"/>\n        <circle class=\"proc-geo-anim\" data-appear-at=\"2.4\" data-dur=\"0.4\" cx=\"147\" cy=\"52\" r=\"2.6\" fill=\"#E11D48\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"2.5\" data-dur=\"0.4\" x=\"136\" y=\"47\" font-size=\"11\" font-weight=\"700\" fill=\"#E11D48\" style=\"opacity:0;\">C</text>\n        <circle class=\"proc-geo-anim\" data-appear-at=\"2.4\" data-dur=\"0.4\" cx=\"147\" cy=\"124\" r=\"2.6\" fill=\"#E11D48\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"2.5\" data-dur=\"0.4\" x=\"136\" y=\"138\" font-size=\"11\" font-weight=\"700\" fill=\"#E11D48\" style=\"opacity:0;\">D</text>\n        <circle class=\"proc-geo-anim\" data-appear-at=\"2.6\" data-dur=\"0.4\" cx=\"147\" cy=\"88\" r=\"2.6\" fill=\"#D97706\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"2.7\" data-dur=\"0.4\" x=\"152\" y=\"92\" font-size=\"10.5\" font-weight=\"700\" fill=\"#D97706\" style=\"opacity:0;\">E</text>\n        <text class=\"proc-geo-anim\" data-appear-at=\"9.2\" data-dur=\"0.5\" x=\"82\" y=\"61\" font-size=\"10\" font-weight=\"700\" fill=\"#0071E3\" style=\"opacity:0;\">PA=10</text>\n        <text class=\"proc-geo-anim\" data-appear-at=\"17.2\" data-dur=\"0.5\" x=\"45\" y=\"164\" font-size=\"10.5\" font-weight=\"700\" fill=\"#E11D48\" style=\"opacity:0;\">周长 = PA + PB = 20</text>\n      </svg>"
     },
-    "svgAnnotations": []
+    "svgAnnotations": [],
+    "tokenHighlights": [
+      {
+        "tokenId": "p115_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p115_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p115_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P116": {
     "procedureId": "P116",
@@ -33542,7 +33722,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -33628,7 +33808,27 @@
       "caption": "点击播放观察：勾股得斜边 $10$，圆心到三边垂距均为 $r$，套用公式得 $r=2$",
       "svgHtml": "<svg viewBox=\"0 0 280 175\" class=\"w-full max-w-[280px] h-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n        <polygon points=\"55,140 215,140 55,20\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <rect x=\"55\" y=\"130\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n        <text x=\"42\" y=\"148\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">C</text>\n        <text x=\"42\" y=\"22\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">A</text>\n        <text x=\"220\" y=\"146\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">B</text>\n        <text x=\"37\" y=\"84\" font-size=\"11\" font-weight=\"700\" fill=\"#0284C7\">6</text>\n        <text x=\"132\" y=\"156\" font-size=\"11\" font-weight=\"700\" fill=\"#0284C7\">8</text>\n        <text class=\"proc-geo-anim\" data-appear-at=\"2.2\" data-dur=\"0.5\" x=\"142\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\" style=\"opacity:0;\">AB=10</text>\n        <circle class=\"proc-geo-anim\" data-appear-at=\"9.2\" data-dur=\"0.7\" cx=\"95\" cy=\"100\" r=\"40\" fill=\"#F2F7FF\" fill-opacity=\"0.75\" stroke=\"#0071E3\" stroke-width=\"2\" style=\"opacity:0;\"/>\n        <circle class=\"proc-geo-anim\" data-appear-at=\"9.4\" data-dur=\"0.4\" cx=\"95\" cy=\"100\" r=\"2.6\" fill=\"#0071E3\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"9.5\" data-dur=\"0.4\" x=\"99\" y=\"96\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0071E3\" style=\"opacity:0;\">I</text>\n        <line class=\"proc-geo-anim\" data-appear-at=\"17.0\" data-dur=\"0.6\" x1=\"95\" y1=\"100\" x2=\"95\" y2=\"140\" stroke=\"#E11D48\" stroke-width=\"2\" stroke-dasharray=\"3 2\" style=\"opacity:0;\"/>\n        <line class=\"proc-geo-anim\" data-appear-at=\"17.0\" data-dur=\"0.6\" x1=\"95\" y1=\"100\" x2=\"55\" y2=\"100\" stroke=\"#E11D48\" stroke-width=\"2\" stroke-dasharray=\"3 2\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"17.4\" data-dur=\"0.4\" x=\"100\" y=\"124\" font-size=\"11\" font-weight=\"700\" fill=\"#E11D48\" style=\"opacity:0;\">r=2</text>\n      </svg>"
     },
-    "svgAnnotations": []
+    "svgAnnotations": [],
+    "tokenHighlights": [
+      {
+        "tokenId": "p116_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p116_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p116_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P117": {
     "procedureId": "P117",
@@ -33734,7 +33934,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -33814,7 +34014,27 @@
       "caption": "点击播放观察：中心角 $\\alpha=\\frac{360^{\\circ}}{n}=72^{\\circ}\\Rightarrow n=5$，每个内角 $180^{\\circ}-72^{\\circ}=108^{\\circ}$",
       "svgHtml": "<svg viewBox=\"0 0 280 175\" class=\"w-full max-w-[280px] h-auto\" xmlns=\"http://www.w3.org/2000/svg\">\n        <circle cx=\"140\" cy=\"88\" r=\"62\" fill=\"#F2F7FF\" stroke=\"#94A3B8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n        <polygon points=\"140,26 199,69 176,138 104,138 81,69\" fill=\"#FFFFFF\" fill-opacity=\"0.7\" stroke=\"#0071E3\" stroke-width=\"2\"/>\n        <circle cx=\"140\" cy=\"88\" r=\"2.8\" fill=\"#0F172A\"/><text x=\"135\" y=\"102\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">O</text>\n        <line class=\"proc-geo-anim\" data-appear-at=\"2.0\" data-dur=\"0.6\" x1=\"140\" y1=\"88\" x2=\"140\" y2=\"26\" stroke=\"#0284C7\" stroke-width=\"2\" style=\"opacity:0;\"/>\n        <line class=\"proc-geo-anim\" data-appear-at=\"2.0\" data-dur=\"0.6\" x1=\"140\" y1=\"88\" x2=\"199\" y2=\"69\" stroke=\"#0284C7\" stroke-width=\"2\" style=\"opacity:0;\"/>\n        <text class=\"proc-geo-anim\" data-appear-at=\"2.6\" data-dur=\"0.4\" x=\"150\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#E11D48\" style=\"opacity:0;\">72°</text>\n        <text class=\"proc-geo-anim\" data-appear-at=\"9.4\" data-dur=\"0.5\" x=\"210\" y=\"54\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0071E3\" style=\"opacity:0;\">n=5</text>\n        <text class=\"proc-geo-anim\" data-appear-at=\"17.2\" data-dur=\"0.5\" x=\"172\" y=\"130\" font-size=\"10.5\" font-weight=\"700\" fill=\"#D97706\" style=\"opacity:0;\">108°</text>\n      </svg>"
     },
-    "svgAnnotations": []
+    "svgAnnotations": [],
+    "tokenHighlights": [
+      {
+        "tokenId": "p117_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p117_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p117_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P118": {
     "procedureId": "P118",
@@ -33926,7 +34146,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -34007,7 +34227,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p118_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p118_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p118_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P119": {
     "procedureId": "P119",
@@ -34119,7 +34359,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -34199,7 +34439,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p119_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p119_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p119_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P120": {
     "procedureId": "P120",
@@ -34311,7 +34571,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -34392,7 +34652,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p120_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p120_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p120_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P121": {
     "procedureId": "P121",
@@ -34498,7 +34778,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -34577,7 +34857,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p121_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p121_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p121_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P122": {
     "procedureId": "P122",
@@ -34683,7 +34983,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -34761,7 +35061,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p122_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p122_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p122_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P123": {
     "procedureId": "P123",
@@ -34867,7 +35187,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -34945,7 +35265,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p123_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p123_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p123_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P124": {
     "procedureId": "P124",
@@ -35051,7 +35391,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -35129,7 +35469,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p124_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p124_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p124_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P125": {
     "procedureId": "P125",
@@ -35235,7 +35595,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -35313,7 +35673,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p125_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p125_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p125_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P126": {
     "procedureId": "P126",
@@ -35419,7 +35799,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -35497,7 +35877,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p126_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p126_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p126_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P127": {
     "procedureId": "P127",
@@ -35603,7 +36003,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -35681,7 +36081,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p127_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p127_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p127_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P128": {
     "procedureId": "P128",
@@ -35787,7 +36207,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -35865,7 +36285,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p128_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p128_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p128_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P129": {
     "procedureId": "P129",
@@ -35971,7 +36411,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -36049,7 +36489,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p129_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p129_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p129_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P130": {
     "procedureId": "P130",
@@ -36155,7 +36615,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -36233,7 +36693,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p130_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p130_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p130_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P131": {
     "procedureId": "P131",
@@ -36339,7 +36819,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -36417,7 +36897,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p131_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p131_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p131_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P132": {
     "procedureId": "P132",
@@ -36523,7 +37023,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -36601,7 +37101,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p132_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p132_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p132_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P133": {
     "procedureId": "P133",
@@ -36707,7 +37227,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -36785,7 +37305,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p133_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p133_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p133_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P134": {
     "procedureId": "P134",
@@ -36891,7 +37431,7 @@
         ]
       }
     ],
-    "captions": [
+    "subtitles": [
       {
         "tStart": 0,
         "tEnd": 8,
@@ -36969,7 +37509,27 @@
           }
         ]
       }
-    }
+    },
+    "tokenHighlights": [
+      {
+        "tokenId": "p134_r1_1",
+        "tStart": 0,
+        "tEnd": 8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p134_r2_1",
+        "tStart": 8,
+        "tEnd": 16,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p134_r3_conc",
+        "tStart": 16,
+        "tEnd": 24,
+        "color": "teal"
+      }
+    ]
   },
   "P135": {
     "procedureId": "P135",
@@ -42138,6 +42698,1198 @@
         "correctDetail": "合并 $2a-2-1=2a-3$，得 $p=2,q=-3$。",
         "wrongFeedback": "先化为 $2(a-1)^{2}-(a-1)=(a-1)(2a-2-1)=(a-1)(2a-3)$，故 $p=2,q=-3$。",
         "specificWrongHints": []
+      }
+    }
+  },
+  "P159": {
+    "procedureId": "P159",
+    "title": "利用角平分线与角的和差关系进行角度计算",
+    "exampleTitle": "点 $O$ 在直线 $AB$ 上，$OD$ 平分 $\\angle BOC$，若 $\\angle AOC = 38^\\circ$，求 $\\angle BOD$ 与 $\\angle AOD$ 的度数",
+    "exampleFormula": "$\\angle AOC = 38^\\circ,\\ OD \\text{ 平分 } \\angle BOC$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "角度运算草稿区（同步展示平角相减与角平分线折半过程）",
+    "practiceSectionTitle": "角的和差与角平分线计算跟做练习",
+    "practiceSectionSub": "完成两道基础动作练习，检验平角转化与角平分线运算",
+    "steps": [
+      {
+        "step": 1,
+        "name": "由平角求邻角 $\\angle BOC$",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "点 $O$ 在直线 $AB$ 上，说明 $\\angle AOB = 180^\\circ$，故 $\\angle BOC = 180^\\circ - 38^\\circ = 142^\\circ$。"
+      },
+      {
+        "step": 2,
+        "name": "用角平分线折半求 $\\angle BOD$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "因为 $OD$ 平分 $\\angle BOC$，所以 $\\angle BOD = \\angle COD = \\frac{1}{2}\\angle BOC = 71^\\circ$。"
+      },
+      {
+        "step": 3,
+        "name": "由角的和求 $\\angle AOD$",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "将相邻两角相加：$\\angle AOD = \\angle AOC + \\angle COD = 38^\\circ + 71^\\circ = 109^\\circ$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "识别平角"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "角平分线折半"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "求和得结果"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：直线上的平角与角平分线",
+      "caption": "播放观察 $\\angle AOC = 38^\\circ$、平分线 $OD$ 与 $\\angle BOD = 71^\\circ$ 逐步高亮",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"120\" x2=\"240\" y2=\"120\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"120\" r=\"3\" fill=\"#0071E3\"/><text x=\"16\" y=\"136\" font-size=\"12\" fill=\"#334155\">A</text><text x=\"126\" y=\"138\" font-size=\"12\" fill=\"#334155\">O</text><text x=\"236\" y=\"136\" font-size=\"12\" fill=\"#334155\">B</text><line class=\"proc-geo-anim\" data-appear-at=\"0.6\" data-dur=\"1.0\" data-dash-len=\"120\" x1=\"130\" y1=\"120\" x2=\"48\" y2=\"56\" stroke=\"#0071E3\" stroke-width=\"2.2\"/><text x=\"36\" y=\"52\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">C</text><path class=\"proc-geo-anim\" data-appear-at=\"1.8\" data-dur=\"0.8\" data-dash-len=\"40\" d=\"M 98 120 A 32 32 0 0 1 105 100\" fill=\"none\" stroke=\"#0071E3\" stroke-width=\"2\"/><text x=\"68\" y=\"110\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">38°</text><line class=\"proc-geo-anim\" data-appear-at=\"8.6\" data-dur=\"1.0\" data-dash-len=\"120\" x1=\"130\" y1=\"120\" x2=\"168\" y2=\"24\" stroke=\"#D97706\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><text x=\"170\" y=\"22\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">D</text><path class=\"proc-geo-anim\" data-appear-at=\"10.0\" data-dur=\"0.8\" data-dash-len=\"60\" d=\"M 164 120 A 34 34 0 0 0 142 88\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"2\"/><text x=\"166\" y=\"104\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">71°</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 平角",
+        "tokens": [
+          {
+            "id": "p159_t1",
+            "appearAt": 0.5,
+            "dur": 1.2,
+            "math": "$\\because$ 点 $O$ 在直线 $AB$ 上，$\\therefore \\angle AOB = 180^\\circ$"
+          },
+          {
+            "id": "p159_t2",
+            "appearAt": 3.2,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle BOC = 180^\\circ - 38^\\circ = 142^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 平分线",
+        "tokens": [
+          {
+            "id": "p159_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$\\because OD$ 平分 $\\angle BOC$"
+          },
+          {
+            "id": "p159_t4",
+            "appearAt": 11.2,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle BOD = \\angle COD = \\frac{1}{2}\\times 142^\\circ = 71^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 求和",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p159_t5",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$\\angle AOD = \\angle AOC + \\angle COD = 38^\\circ + 71^\\circ = 109^\\circ$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "平角与折半速算",
+        "showStart": 2.0,
+        "showEnd": 15.5,
+        "tokens": [
+          {
+            "id": "p159_sp1",
+            "appearAt": 2.2,
+            "dur": 1.0,
+            "math": "$180^\\circ - 38^\\circ = 142^\\circ$"
+          },
+          {
+            "id": "p159_sp2",
+            "appearAt": 10.5,
+            "dur": 1.0,
+            "math": "$142^\\circ \\div 2 = 71^\\circ$"
+          }
+        ],
+        "note": "平角是 $180^\\circ$，角平分线把角平均分成两份。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p159_t2",
+        "tStart": 3.2,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p159_t4",
+        "tStart": 11.2,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p159_t5",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p159_t2",
+        "toToken": "p159_t4",
+        "tStart": 9.8,
+        "tDrawEnd": 11.0,
+        "tFadeStart": 14.5,
+        "tEnd": 15.8,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "折半"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：由点 $O$ 在直线 $AB$ 上得平角 $180^\\circ$，相减算出 $\\angle BOC = 142^\\circ$。",
+        "focusToken": "p159_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：利用角平分线定义，$\\angle BOD = \\angle COD = \\frac{1}{2}\\angle BOC = 71^\\circ$。",
+        "focusToken": "p159_t4"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：按角的和差相加得 $\\angle AOD = 38^\\circ + 71^\\circ = 109^\\circ$。",
+        "focusToken": "p159_t5"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：角平分线折半",
+        "givenLabel": "已知：",
+        "givenFormula": "点 $O$ 在直线 $AB$ 上，$\\angle AOC = 50^\\circ$，$OD$ 平分 $\\angle BOC$",
+        "questionText": "则 $\\angle BOD$ 的度数为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $50^\\circ$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $65^\\circ$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $75^\\circ$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "判断准确！",
+          "calcLines": [
+            "$\\angle BOC = 180^\\circ - 50^\\circ = 130^\\circ$",
+            "$\\angle BOD = \\frac{1}{2}\\times 130^\\circ = 65^\\circ$"
+          ],
+          "summary": "先用平角求邻角，再用角平分线除以 $2$。"
+        },
+        "wrongFeedback": "先由平角算出 $\\angle BOC = 180^\\circ - 50^\\circ = 130^\\circ$，再折半求 $\\angle BOD$。"
+      },
+      "practice2": {
+        "title": "练习二：角的和差计算",
+        "givenLabel": "已知：",
+        "givenFormula": "$\\angle AOD = 75^\\circ$，$\\angle COD = 35^\\circ$，$OB$ 平分 $\\angle AOC$",
+        "questionText": "求 $\\angle AOB$ 的度数（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$\\angle AOB =$",
+        "input1Suffix": "$^\\circ$",
+        "expectedX": "20",
+        "correctFeedback": "计算完全正确！",
+        "correctDetail": "$\\angle AOC = 75^\\circ - 35^\\circ = 40^\\circ$，$OB$ 平分 $\\angle AOC$ 得 $\\angle AOB = 20^\\circ$。",
+        "wrongFeedback": "先算 $\\angle AOC = \\angle AOD - \\angle COD = 40^\\circ$，再除以 $2$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "40",
+            "hint": "$40^\\circ$ 是 $\\angle AOC$ 的度数，别忘了 $OB$ 平分 $\\angle AOC$ 需再除以 $2$。"
+          }
+        ]
+      }
+    }
+  },
+  "P160": {
+    "procedureId": "P160",
+    "title": "求一个角的余角与补角及应用“同角（等角）的余角/补角相等”",
+    "exampleTitle": "已知 $\\angle A$ 的补角是 $150^\\circ$，求 $\\angle A$ 的余角",
+    "exampleFormula": "$180^\\circ - \\angle A = 150^\\circ \\Rightarrow 90^\\circ - \\angle A = ?$",
+    "totalDuration": 22,
+    "scratchpadIdleHint": "余补角速算草稿区（牢记：同一角的补角比余角大 $90^\\circ$）",
+    "practiceSectionTitle": "余角与补角计算跟做练习",
+    "practiceSectionSub": "完成两道练习，掌握余角补角互求与度分秒借位",
+    "steps": [
+      {
+        "step": 1,
+        "name": "由补角定义求原角 $\\angle A$",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "互为补角的两角和为 $180^\\circ$，所以 $\\angle A = 180^\\circ - 150^\\circ = 30^\\circ$。"
+      },
+      {
+        "step": 2,
+        "name": "由余角定义求 $\\angle A$ 的余角",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "互为余角的两角和为 $90^\\circ$，故 $\\angle A$ 的余角为 $90^\\circ - 30^\\circ = 60^\\circ$。"
+      },
+      {
+        "step": 3,
+        "name": "用“补角比余角大 $90^\\circ$”验算",
+        "tStart": 16,
+        "tEnd": 22,
+        "explanation": "$(180^\\circ - \\angle A) - (90^\\circ - \\angle A) = 90^\\circ$，验算 $150^\\circ - 90^\\circ = 60^\\circ$ 无误。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "求原角"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "求余角"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "性质验算"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 补角",
+        "tokens": [
+          {
+            "id": "p160_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because \\angle A$ 的补角为 $150^\\circ$"
+          },
+          {
+            "id": "p160_t2",
+            "appearAt": 3.0,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle A = 180^\\circ - 150^\\circ = 30^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 余角",
+        "tokens": [
+          {
+            "id": "p160_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$\\angle A$ 的余角 $= 90^\\circ - \\angle A$"
+          },
+          {
+            "id": "p160_t4",
+            "appearAt": 11.2,
+            "dur": 1.2,
+            "math": "$= 90^\\circ - 30^\\circ = 60^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 验算",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p160_t5",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "速检：补角 $-$ 余角 $= 90^\\circ \\Rightarrow 150^\\circ - 90^\\circ = 60^\\circ$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "余补角核心公式",
+        "showStart": 1.0,
+        "showEnd": 21.5,
+        "tokens": [
+          {
+            "id": "p160_sp1",
+            "appearAt": 1.2,
+            "dur": 1.0,
+            "math": "补角 $= 180^\\circ - \\alpha$"
+          },
+          {
+            "id": "p160_sp2",
+            "appearAt": 8.8,
+            "dur": 1.0,
+            "math": "余角 $= 90^\\circ - \\alpha$"
+          }
+        ],
+        "note": "带分秒相减时：$90^\\circ = 89^\\circ 60'$，$180^\\circ = 179^\\circ 60'$。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p160_t2",
+        "tStart": 3.0,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p160_t4",
+        "tStart": 11.2,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p160_t5",
+        "tStart": 16.6,
+        "tEnd": 21.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p160_t2",
+        "toToken": "p160_t4",
+        "tStart": 9.8,
+        "tDrawEnd": 11.0,
+        "tFadeStart": 14.5,
+        "tEnd": 15.8,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "代入"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：互为补角的两角之和为 $180^\\circ$，先算出 $\\angle A = 180^\\circ - 150^\\circ = 30^\\circ$。",
+        "focusToken": "p160_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：互为余角的两角之和为 $90^\\circ$，求出 $\\angle A$ 的余角为 $90^\\circ - 30^\\circ = 60^\\circ$。",
+        "focusToken": "p160_t4"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 22,
+        "text": "第三步：用“同一角的补角比余角大 $90^\\circ$”快速验算：$150^\\circ - 90^\\circ = 60^\\circ$。",
+        "focusToken": "p160_t5"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：度分秒求余角",
+        "givenLabel": "已知：",
+        "givenFormula": "$\\angle A$ 与 $\\angle B$ 互余，且 $\\angle A = 70^\\circ 25'$",
+        "questionText": "则 $\\angle B$ 的度数为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $20^\\circ 25'$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $19^\\circ 35'$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $109^\\circ 35'$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "借位非常准确！",
+          "calcLines": [
+            "$90^\\circ = 89^\\circ 60'$",
+            "$\\angle B = 89^\\circ 60' - 70^\\circ 25' = 19^\\circ 35'$"
+          ],
+          "summary": "度分秒减法务必先借 $1^\\circ$ 化为 $60'$。"
+        },
+        "wrongFeedback": "把 $90^\\circ$ 写成 $89^\\circ 60'$，再与 $70^\\circ 25'$ 分别相减。"
+      },
+      "practice2": {
+        "title": "练习二：由补角求余角",
+        "givenLabel": "已知：",
+        "givenFormula": "一个角的补角是 $125^\\circ$",
+        "questionText": "则这个角的余角为（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "余角 $=$",
+        "input1Suffix": "$^\\circ$",
+        "expectedX": "35",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "原角 $=180^\\circ-125^\\circ=55^\\circ$，余角 $=90^\\circ-55^\\circ=35^\\circ$（或直接 $125^\\circ-90^\\circ=35^\\circ$）。",
+        "wrongFeedback": "先用 $180^\\circ-125^\\circ$ 求出原角 $55^\\circ$，再用 $90^\\circ-55^\\circ$ 求余角。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "55",
+            "hint": "$55^\\circ$ 是原角度数，题目问的是它的余角 $90^\\circ-55^\\circ$。"
+          }
+        ]
+      }
+    }
+  },
+  "P161": {
+    "procedureId": "P161",
+    "title": "识别对顶角与邻补角并利用其性质列式求角度",
+    "exampleTitle": "两条直线相交于点 $O$，若对顶角 $\\angle 1 + \\angle 2 = 86^\\circ$，求邻补角 $\\angle 3$ 的度数",
+    "exampleFormula": "$\\angle 1 + \\angle 2 = 86^\\circ \\Rightarrow \\angle 3 = ?$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "相交线角度草稿区（对顶角相等，邻补角互补）",
+    "practiceSectionTitle": "对顶角与邻补角求值跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固对顶角相等与邻补角互补",
+    "steps": [
+      {
+        "step": 1,
+        "name": "辨识对顶角关系",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "两条直线相交于点 $O$，$\\angle 1$ 与 $\\angle 2$ 有公共顶点且两边互为反向延长线，互为对顶角，故 $\\angle 1 = \\angle 2$。"
+      },
+      {
+        "step": 2,
+        "name": "由对顶角相等求 $\\angle 1$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "将 $\\angle 1 = \\angle 2$ 代入 $\\angle 1 + \\angle 2 = 86^\\circ$，得 $2\\angle 1 = 86^\\circ$，解得 $\\angle 1 = 43^\\circ$。"
+      },
+      {
+        "step": 3,
+        "name": "由邻补角互补求 $\\angle 3$",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "$\\angle 3$ 与 $\\angle 1$ 互为邻补角，故 $\\angle 3 = 180^\\circ - \\angle 1 = 180^\\circ - 43^\\circ = 137^\\circ$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "识别对顶角"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "求基准角"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "邻补角互补"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：两条相交直线的对顶角与邻补角",
+      "caption": "播放观察对顶角 $\\angle 1 = \\angle 2 = 43^\\circ$ 与邻补角 $\\angle 3 = 137^\\circ$",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"30\" y1=\"115\" x2=\"230\" y2=\"35\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"30\" y1=\"35\" x2=\"230\" y2=\"115\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"75\" r=\"3\" fill=\"#0071E3\"/><text x=\"126\" y=\"96\" font-size=\"11\" fill=\"#475569\">O</text><path class=\"proc-geo-anim\" data-appear-at=\"0.8\" data-dur=\"0.8\" data-dash-len=\"40\" d=\"M 102 64 A 30 30 0 0 0 102 86\" fill=\"none\" stroke=\"#0071E3\" stroke-width=\"2.2\"/><text x=\"78\" y=\"79\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">∠1</text><path class=\"proc-geo-anim\" data-appear-at=\"1.6\" data-dur=\"0.8\" data-dash-len=\"40\" d=\"M 158 64 A 30 30 0 0 1 158 86\" fill=\"none\" stroke=\"#0071E3\" stroke-width=\"2.2\"/><text x=\"166\" y=\"79\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">∠2</text><path class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"1.0\" data-dash-len=\"70\" d=\"M 106 65 A 28 28 0 0 1 154 65\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"120\" y=\"42\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">∠3=137°</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 对顶角",
+        "tokens": [
+          {
+            "id": "p161_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because \\angle 1$ 与 $\\angle 2$ 互为对顶角"
+          },
+          {
+            "id": "p161_t2",
+            "appearAt": 3.0,
+            "dur": 1.0,
+            "math": "$\\therefore \\angle 1 = \\angle 2$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 求基准角",
+        "tokens": [
+          {
+            "id": "p161_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "又 $\\because \\angle 1 + \\angle 2 = 86^\\circ$"
+          },
+          {
+            "id": "p161_t4",
+            "appearAt": 11.2,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle 1 = \\frac{1}{2}\\times 86^\\circ = 43^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 邻补角",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p161_t5",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$\\therefore \\angle 3 = 180^\\circ - \\angle 1 = 180^\\circ - 43^\\circ = 137^\\circ$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "相交线两大性质",
+        "showStart": 1.0,
+        "showEnd": 23.0,
+        "tokens": [
+          {
+            "id": "p161_sp1",
+            "appearAt": 1.2,
+            "dur": 1.0,
+            "math": "对顶角相等：$\\angle 1 = \\angle 2$"
+          },
+          {
+            "id": "p161_sp2",
+            "appearAt": 16.8,
+            "dur": 1.0,
+            "math": "邻补角互补：$\\angle 1 + \\angle 3 = 180^\\circ$"
+          }
+        ],
+        "note": "两条直线相交共形成 2 对对顶角、4 对邻补角。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p161_t2",
+        "tStart": 3.0,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p161_t4",
+        "tStart": 11.2,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p161_t5",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p161_t4",
+        "toToken": "p161_t5",
+        "tStart": 16.8,
+        "tDrawEnd": 18.0,
+        "tFadeStart": 21.5,
+        "tEnd": 23.0,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "代入互补"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：识别 $\\angle 1$ 与 $\\angle 2$ 是对顶角，根据“对顶角相等”得 $\\angle 1 = \\angle 2$。",
+        "focusToken": "p161_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：结合 $\\angle 1 + \\angle 2 = 86^\\circ$，折半求出 $\\angle 1 = 43^\\circ$。",
+        "focusToken": "p161_t4"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：$\\angle 3$ 与 $\\angle 1$ 互为邻补角，用 $180^\\circ - 43^\\circ$ 得 $\\angle 3 = 137^\\circ$。",
+        "focusToken": "p161_t5"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：邻补角与对顶角综合",
+        "givenLabel": "已知：",
+        "givenFormula": "两直线相交，已知 $\\angle 2 = 140^\\circ$，$\\angle 1, \\angle 3$ 均与 $\\angle 2$ 互为邻补角",
+        "questionText": "则 $\\angle 1 + \\angle 3$ 的度数为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $40^\\circ$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $80^\\circ$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $140^\\circ$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "非常准确！",
+          "calcLines": [
+            "$\\angle 1 = 180^\\circ - 140^\\circ = 40^\\circ$",
+            "$\\angle 3 = \\angle 1 = 40^\\circ$，故 $\\angle 1 + \\angle 3 = 80^\\circ$"
+          ],
+          "summary": "先由邻补角求 $\\angle 1$，再由对顶角相等得 $\\angle 3$。"
+        },
+        "wrongFeedback": "$\\angle 1$ 与 $\\angle 2$ 互补得 $40^\\circ$，且 $\\angle 3$ 与 $\\angle 1$ 是对顶角，两者之和为 $80^\\circ$。"
+      },
+      "practice2": {
+        "title": "练习二：对顶角互余求邻补角",
+        "givenLabel": "已知：",
+        "givenFormula": "直线 $a, b$ 相交，对顶角 $\\angle 1$ 与 $\\angle 2$ 互余，$\\angle 3$ 是 $\\angle 1$ 的邻补角",
+        "questionText": "求 $\\angle 3$ 的度数（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$\\angle 3 =$",
+        "input1Suffix": "$^\\circ$",
+        "expectedX": "135",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "$\\angle 1 = \\angle 2$ 且 $\\angle 1 + \\angle 2 = 90^\\circ \\Rightarrow \\angle 1 = 45^\\circ$，故 $\\angle 3 = 180^\\circ - 45^\\circ = 135^\\circ$。",
+        "wrongFeedback": "对顶角相等且互余得 $\\angle 1 = 45^\\circ$，再用 $180^\\circ - 45^\\circ$ 求 $\\angle 3$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "45",
+            "hint": "$45^\\circ$ 是 $\\angle 1$ 的度数，别忘了再求它的邻补角 $180^\\circ - 45^\\circ$。"
+          }
+        ]
+      }
+    }
+  },
+  "P162": {
+    "procedureId": "P162",
+    "title": "利用垂直定义求角及应用“垂线段最短”判定点到直线的距离",
+    "exampleTitle": "直线 $AB, CD$ 交于点 $O$，$OE \\perp AB$ 于 $O$，若 $\\angle DOB = 43^\\circ$，求 $\\angle DOE$ 与 $\\angle COE$",
+    "exampleFormula": "$OE \\perp AB,\\ \\angle DOB = 43^\\circ$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "垂直与距离要点区（$\\perp \\Rightarrow 90^\\circ$；垂线段的长度即距离）",
+    "practiceSectionTitle": "垂直求角与垂线段最短跟做练习",
+    "practiceSectionSub": "完成两道练习，掌握垂直转 $90^\\circ$ 与垂线段最短判定",
+    "steps": [
+      {
+        "step": 1,
+        "name": "垂直符号转 $90^\\circ$ 直角",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "由 $OE \\perp AB$ 于点 $O$，根据垂直定义立即得 $\\angle AOE = \\angle BOE = 90^\\circ$。"
+      },
+      {
+        "step": 2,
+        "name": "利用 $90^\\circ$ 减法求 $\\angle DOE$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "因为 $\\angle DOE + \\angle DOB = \\angle BOE = 90^\\circ$，所以 $\\angle DOE = 90^\\circ - 43^\\circ = 47^\\circ$。"
+      },
+      {
+        "step": 3,
+        "name": "由平角求 $\\angle COE$ 并强化垂线段最短",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "$\\angle COE = 180^\\circ - \\angle DOE = 133^\\circ$；在距离问题中，过直线外一点的垂线段最短。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "垂直转90°"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "求余角"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "平角与结论"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：垂线与 $90^\\circ$ 直角转化",
+      "caption": "播放观察 $OE \\perp AB$ 的直角符号及 $\\angle DOE = 47^\\circ$ 标注",
+      "svgHtml": "<svg viewBox=\"0 0 260 155\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"105\" x2=\"240\" y2=\"105\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"45\" y1=\"140\" x2=\"215\" y2=\"30\" stroke=\"#334155\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"0.6\" data-dur=\"1.0\" data-dash-len=\"100\" x1=\"130\" y1=\"105\" x2=\"130\" y2=\"18\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><polyline class=\"proc-geo-anim\" data-appear-at=\"1.8\" data-dur=\"0.6\" data-dash-len=\"30\" points=\"130,93 142,93 142,105\" fill=\"none\" stroke=\"#0071E3\" stroke-width=\"1.8\"/><text x=\"16\" y=\"120\" font-size=\"12\" fill=\"#334155\">A</text><text x=\"236\" y=\"120\" font-size=\"12\" fill=\"#334155\">B</text><text x=\"126\" y=\"15\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">E</text><text x=\"216\" y=\"30\" font-size=\"12\" fill=\"#334155\">D</text><text x=\"36\" y=\"148\" font-size=\"12\" fill=\"#334155\">C</text><text x=\"126\" y=\"122\" font-size=\"11\" fill=\"#475569\">O</text><text x=\"170\" y=\"97\" font-size=\"11\" fill=\"#334155\">43°</text><text class=\"proc-geo-anim\" data-appear-at=\"9.5\" data-dur=\"0.8\" x=\"136\" y=\"68\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">47°</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 垂直",
+        "tokens": [
+          {
+            "id": "p162_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because OE \\perp AB$ 于点 $O$"
+          },
+          {
+            "id": "p162_t2",
+            "appearAt": 3.0,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle BOE = 90^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 算余角",
+        "tokens": [
+          {
+            "id": "p162_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$\\angle DOE = \\angle BOE - \\angle DOB$"
+          },
+          {
+            "id": "p162_t4",
+            "appearAt": 11.2,
+            "dur": 1.2,
+            "math": "$= 90^\\circ - 43^\\circ = 47^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 邻补角",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p162_t5",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$\\angle COE = 180^\\circ - \\angle DOE = 133^\\circ$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "垂直与距离核心结论",
+        "showStart": 1.0,
+        "showEnd": 23.0,
+        "tokens": [
+          {
+            "id": "p162_sp1",
+            "appearAt": 1.2,
+            "dur": 1.0,
+            "math": "$OE \\perp AB \\Leftrightarrow \\angle BOE = 90^\\circ$"
+          },
+          {
+            "id": "p162_sp2",
+            "appearAt": 17.0,
+            "dur": 1.0,
+            "math": "垂线段最短；距离 $=$ 垂线段长度"
+          }
+        ],
+        "note": "点到直线的所有连线中，垂线段最短。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p162_t2",
+        "tStart": 3.0,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p162_t4",
+        "tStart": 11.2,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p162_t5",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p162_t2",
+        "toToken": "p162_t4",
+        "tStart": 9.8,
+        "tDrawEnd": 11.0,
+        "tFadeStart": 14.5,
+        "tEnd": 15.8,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "代入 90°"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：看到 $OE \\perp AB$ 立即转化为直角条件 $\\angle BOE = 90^\\circ$。",
+        "focusToken": "p162_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：用 $90^\\circ$ 减去已知的 $\\angle DOB = 43^\\circ$，得 $\\angle DOE = 47^\\circ$。",
+        "focusToken": "p162_t4"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：由直线 $CD$ 的平角得 $\\angle COE = 133^\\circ$；同时牢记“垂线段最短”。",
+        "focusToken": "p162_t5"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：垂线段最短判定",
+        "givenLabel": "已知：",
+        "givenFormula": "在 $\\triangle ABC$ 中，$BC = 10,\\ AC = 7,\\ CP \\perp AB$ 于点 $P$",
+        "questionText": "则垂线段 $CP$ 的长可能是（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $6$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $7$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $8$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "判定准确！",
+          "calcLines": [
+            "由垂线段最短得 $CP \\lt AC = 7$",
+            "仅选项 A（$6$）满足 $CP \\lt 7$"
+          ],
+          "summary": "垂线段严格短于同一顶点到该直线的任意斜线段。"
+        },
+        "wrongFeedback": "根据“垂线段最短”，$CP$ 必须小于斜线段 $AC = 7$。"
+      },
+      "practice2": {
+        "title": "练习二：垂直与平角求角度",
+        "givenLabel": "已知：",
+        "givenFormula": "点 $O$ 在直线 $MN$ 上，$OA \\perp OB$，且 $\\angle BON = 38^\\circ$",
+        "questionText": "求 $\\angle AOM$ 的度数（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$\\angle AOM =$",
+        "input1Suffix": "$^\\circ$",
+        "expectedX": "52",
+        "correctFeedback": "计算完全正确！",
+        "correctDetail": "$\\angle AOM = 180^\\circ - 90^\\circ - 38^\\circ = 52^\\circ$。",
+        "wrongFeedback": "平角 $180^\\circ$ 减去直角 $90^\\circ$ 再减去 $38^\\circ$ 即得 $\\angle AOM$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "142",
+            "hint": "别忘了减去 $OA \\perp OB$ 形成的直角 $90^\\circ$。"
+          }
+        ]
+      }
+    }
+  },
+  "P163": {
+    "procedureId": "P163",
+    "title": "在“三线八角”中准确识别同位角、内错角与同旁内角",
+    "exampleTitle": "直线 $a, b$ 被截线 $l$ 所截，按“找截线 → 定内部 → 套 F/Z/U 模型”辨别 $\\angle 1$ 与 $\\angle 5, \\angle 3, \\angle 4$",
+    "exampleFormula": "截线 $l$ 截两直线 $a,\\ b \\Rightarrow \\text{F / Z / U}$ 模型",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "三线八角模型速查区（F 同位 · Z 内错 · U 同旁内）",
+    "practiceSectionTitle": "三线八角识别跟做练习",
+    "practiceSectionSub": "完成两道识图练习，熟练分辨同位角、内错角与同旁内角",
+    "steps": [
+      {
+        "step": 1,
+        "name": "找截线并识别同位角（F 形）",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "先锁定两角的公共边所在直线为截线 $l$；在截线同侧且被截线同旁呈 **F** 形的 $\\angle 1$ 与 $\\angle 5$ 是同位角。"
+      },
+      {
+        "step": 2,
+        "name": "在两线之间识别内错角（Z 形）",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "位于两被截直线 $a, b$ 之间，且分居截线 $l$ 两侧呈 **Z** 形的 $\\angle 3$ 与 $\\angle 5$ 是内错角。"
+      },
+      {
+        "step": 3,
+        "name": "在两线之间识别同旁内角（U 形）",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "位于两被截直线 $a, b$ 之间，且在截线 $l$ 同侧呈 **U** 形的 $\\angle 4$ 与 $\\angle 5$ 是同旁内角。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "F形同位角"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "Z形内错角"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "U形同旁内角"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：标准三线八角 F / Z / U 模型",
+      "caption": "播放依次高亮同位角（蓝）、内错角（橙）与同旁内角（绿）",
+      "svgHtml": "<svg viewBox=\"0 0 260 160\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"24\" y1=\"50\" x2=\"236\" y2=\"40\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"24\" y1=\"118\" x2=\"236\" y2=\"118\" stroke=\"#334155\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"0.4\" data-dur=\"0.8\" data-dash-len=\"180\" x1=\"156\" y1=\"10\" x2=\"104\" y2=\"152\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><text x=\"226\" y=\"34\" font-size=\"11\" fill=\"#475569\">a</text><text x=\"226\" y=\"134\" font-size=\"11\" fill=\"#475569\">b</text><text x=\"162\" y=\"20\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">l(截线)</text><text class=\"proc-geo-anim\" data-appear-at=\"1.4\" data-dur=\"0.6\" x=\"152\" y=\"40\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">∠1</text><text class=\"proc-geo-anim\" data-appear-at=\"2.2\" data-dur=\"0.6\" x=\"128\" y=\"110\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">∠5</text><text class=\"proc-geo-anim\" data-appear-at=\"9.0\" data-dur=\"0.6\" x=\"116\" y=\"66\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">∠3</text><text class=\"proc-geo-anim\" data-appear-at=\"17.0\" data-dur=\"0.6\" x=\"144\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#059669\">∠4</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · F 形",
+        "tokens": [
+          {
+            "id": "p163_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "公共边锁定截线 $l$，同侧同旁呈 F 形："
+          },
+          {
+            "id": "p163_t2",
+            "appearAt": 3.0,
+            "dur": 1.2,
+            "math": "$\\angle 1$ 与 $\\angle 5$ 是同位角"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · Z 形",
+        "tokens": [
+          {
+            "id": "p163_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "两线 $a, b$ 之间、截线两侧呈 Z 形："
+          },
+          {
+            "id": "p163_t4",
+            "appearAt": 11.2,
+            "dur": 1.2,
+            "math": "$\\angle 3$ 与 $\\angle 5$ 是内错角"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · U 形",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p163_t5",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "两线 $a, b$ 之间、截线同侧呈 U 形：$\\angle 4$ 与 $\\angle 5$ 是同旁内角"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "三线八角口诀卡",
+        "showStart": 1.0,
+        "showEnd": 23.0,
+        "tokens": [
+          {
+            "id": "p163_sp1",
+            "appearAt": 1.2,
+            "dur": 1.0,
+            "math": "同位角：F 形（共 $4$ 对）"
+          },
+          {
+            "id": "p163_sp2",
+            "appearAt": 9.0,
+            "dur": 1.0,
+            "math": "内错角：Z 形（共 $2$ 对）"
+          },
+          {
+            "id": "p163_sp3",
+            "appearAt": 17.0,
+            "dur": 1.0,
+            "math": "同旁内角：U 形（共 $2$ 对）"
+          }
+        ],
+        "note": "记忆口诀：先描公共边定截线，再看 F / Z / U 字母形状。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p163_t2",
+        "tStart": 3.0,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p163_t4",
+        "tStart": 11.2,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p163_t5",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：先找到公共边所在的截线 $l$，截线同侧且位置相同的 F 形角 $\\angle 1$ 与 $\\angle 5$ 是同位角。",
+        "focusToken": "p163_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：夹在两被截线之间且分居截线两侧的 Z 形角 $\\angle 3$ 与 $\\angle 5$ 是内错角。",
+        "focusToken": "p163_t4"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：夹在两被截线之间且在截线同侧的 U 形角 $\\angle 4$ 与 $\\angle 5$ 是同旁内角。",
+        "focusToken": "p163_t5"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：F / Z / U 模型判断",
+        "givenLabel": "问题：",
+        "givenFormula": "两条直线被第三条直线所截，若两角位于两被截直线之间且在截线同侧",
+        "questionText": "则这两个角互为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 同位角",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. 内错角",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. 同旁内角",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "识别准确！",
+          "calcLines": [
+            "两线之间 $+$ 截线同侧 $=$ U 形模型",
+            "对应关系为同旁内角"
+          ],
+          "summary": "牢记：F 同位、Z 内错、U 同旁内。"
+        },
+        "wrongFeedback": "注意关键词“两被截直线之间（内）”且“截线同侧（同旁）”，呈 U 形，是同旁内角。"
+      },
+      "practice2": {
+        "title": "练习二：标准三线八角对数统计",
+        "givenLabel": "已知：",
+        "givenFormula": "两条直线被第三条直线所截（标准三线八角图）",
+        "questionText": "图中共有多少对同位角（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "同位角共有",
+        "input1Suffix": "对",
+        "expectedX": "4",
+        "correctFeedback": "回答正确！",
+        "correctDetail": "标准三线八角中共有 $4$ 对同位角、$2$ 对内错角、$2$ 对同旁内角。",
+        "wrongFeedback": "截线两侧上下各有 $2$ 组同方向位置，共 $4$ 对同位角。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "2",
+            "hint": "$2$ 对是内错角或同旁内角的对数，同位角共有 $4$ 对。"
+          }
+        ]
       }
     }
   }

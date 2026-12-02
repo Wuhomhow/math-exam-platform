@@ -18,10 +18,10 @@
     return escapeHtml(str);
   }
 
-  // AI 逐字流式演示速度参数：板书慢写（约 4–5 字/秒），底部讲解快出（约 12 字/秒，不干等）
-  const STREAM_BASE_FLOW_SCALE = 0.65;
-  const STREAM_CHARS_PER_SEC = 4.5;
-  const SUBTITLE_CHARS_PER_SEC = 18;
+  // AI 逐字流式演示速度参数：板书自然书写，底部讲解流畅同步
+  const STREAM_BASE_FLOW_SCALE = 0.85;
+  const STREAM_CHARS_PER_SEC = 5.5;
+  const SUBTITLE_CHARS_PER_SEC = 20;
 
   // 将含 $...$ 公式的文本安全拆分为「单字 + 完整公式原子」流式单元（KaTeX 一次性预渲染，播放期零重排）
   function renderStreamUnitsHtml(str, mode = 'board') {
@@ -108,7 +108,7 @@
     if (window.GraphData && !window.GraphData.initialized) {
       window.GraphData.init();
     }
-    let nodeId = PROC_TO_GRAPH_NODE_ID[proc.id] || '';
+    let nodeId = proc.graphNodeId || PROC_TO_GRAPH_NODE_ID[proc.id] || '';
     if (!nodeId && window.GraphData && proc.exampleQuestionId) {
       const primaryNode = window.GraphData.getPrimaryKnowledgeNode(proc.exampleQuestionId);
       if (primaryNode) nodeId = primaryNode.id;
@@ -132,6 +132,55 @@
       chapterName: proc.chapterGroup || proc.chapter || '未分组章节',
       chapterOrder: 99999,
       nodeOrder: 99999
+    };
+  }
+
+  let _catalogProcMapCache = null;
+  function getCatalogAlignment(proc) {
+    if (!proc) return null;
+    if (!_catalogProcMapCache) {
+      _catalogProcMapCache = new Map();
+      const catalog = Array.isArray(window.CURRICULUM_CATALOG) ? window.CURRICULUM_CATALOG : [];
+      catalog.forEach((ch, chIdx) => {
+        const numMatch = String(ch.id || '').match(/_c(\d+)/);
+        const chapterOrder = numMatch ? parseInt(numMatch[1], 10) : (1000 + chIdx);
+        const semOrder = ch.semester === '下册' ? 1 : 0;
+        (ch.sections || []).forEach((sec, secIdx) => {
+          (sec.procedureIds || []).forEach((pid, pIdx) => {
+            if (!_catalogProcMapCache.has(pid)) {
+              _catalogProcMapCache.set(pid, {
+                chapterId: ch.id,
+                chapterName: ch.chapterGroup,
+                chapterOrder: semOrder * 100 + chapterOrder,
+                semester: ch.semester || '上册',
+                procGrade: ch.procGrade || '',
+                sectionId: sec.id,
+                sectionCode: sec.code || '',
+                sectionTitle: sec.title || sec.code || '',
+                sectionOrder: secIdx,
+                procOrderInSection: pIdx,
+                sectionProcIds: Array.isArray(sec.procedureIds) ? sec.procedureIds : []
+              });
+            }
+          });
+        });
+      });
+    }
+    const hit = _catalogProcMapCache.get(proc.id);
+    if (hit) return hit;
+    const ga = getGraphAlignment(proc);
+    return {
+      chapterId: ga.chapterId,
+      chapterName: ga.chapterName,
+      chapterOrder: 90000 + ga.chapterOrder,
+      semester: '上册',
+      procGrade: proc.grade || '九年级',
+      sectionId: ga.nodeId,
+      sectionCode: extractSectionCode(proc.chapter),
+      sectionTitle: proc.chapter || ga.nodeName,
+      sectionOrder: ga.nodeOrder,
+      procOrderInSection: 0,
+      sectionProcIds: [proc.id]
     };
   }
 
@@ -204,6 +253,7 @@
     practiceVisible: true,
     // 关联题目筛选、展开与原题抽屉状态
     relatedTypeFilter: 'all',
+    relatedSubTypeFilter: 'all',
     relatedExpanded: false,
     previewQuestionId: null,
     // 详情页内部访问历史栈与跨模块返回挂起快照
@@ -289,6 +339,7 @@
     ProceduralState.isContinuousMode = false;
     ProceduralState.practiceVisible = true;
     ProceduralState.relatedTypeFilter = 'all';
+    ProceduralState.relatedSubTypeFilter = 'all';
     ProceduralState.relatedExpanded = false;
     ProceduralState.expandedAnalysisIds = [];
     ProceduralState.prac1SelectedKey = null;
@@ -398,11 +449,56 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const wbStage = document.getElementById('procWhiteboardStage');
+        if (wbStage && wbStage.classList.contains('is-fullscreen')) {
+          wbStage.classList.remove('is-fullscreen');
+          document.body.style.overflow = '';
+          const fsText = document.getElementById('procWbFullscreenText');
+          if (fsText) fsText.textContent = '全屏投屏';
+          if (typeof ProceduralState.activeTimelineRenderFn === 'function') {
+            requestAnimationFrame(() => ProceduralState.activeTimelineRenderFn(ProceduralState.currentTime));
+          }
+          return;
+        }
         const drawer = document.getElementById('procQuestionDrawer');
         if (drawer && !drawer.classList.contains('translate-x-full')) {
           ProceduralView.closeQuestionDrawer();
         }
         ProceduralView.closeMobileSidebar();
+        return;
+      }
+
+      // 仅在程序性知识视图且未聚焦输入框时响应白板快捷键
+      const isProcView = !document.getElementById('viewProceduralKnowledge')?.classList.contains('hidden');
+      if (!isProcView) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.code === 'Space') {
+        const playBtn = document.getElementById('btnProcDynPlayPause');
+        if (playBtn) {
+          e.preventDefault();
+          playBtn.click();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        const prevBtn = document.getElementById('btnProcDynPrev');
+        if (prevBtn && !prevBtn.disabled) {
+          e.preventDefault();
+          prevBtn.click();
+        }
+      } else if (e.key === 'ArrowRight') {
+        const nextBtn = document.getElementById('btnProcDynNext');
+        if (nextBtn && !nextBtn.disabled) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      } else if (e.key === 'r' || e.key === 'R') {
+        const replayBtn = document.getElementById('btnProcDynReplayStep');
+        if (replayBtn) {
+          e.preventDefault();
+          replayBtn.click();
+        }
       }
     });
 
@@ -731,6 +827,14 @@
 
       const isSelected = state.selectedIds.has(q.id);
       const diffColor = typeof getDifficultyBadgeClass === 'function' ? getDifficultyBadgeClass(q.difficulty) : 'q-meta-diff';
+      const curCol = window.ProceduralKnowledgeService?.getQuestionCollectionByProcedure(ProceduralState.selectedProcedureId);
+      const matchedRelItem = (curCol?.items || []).find(it => it.question && it.question.id === q.id);
+      const drawerPartBadgeHtml = matchedRelItem?.partId
+        ? `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold">聚焦第 ${escapeHtml(matchedRelItem.partId)} 问</span>`
+        : '';
+      const drawerOpSummaryHtml = matchedRelItem?.operationSummary
+        ? `<div class="p-3 rounded-lg bg-[#F2F7FF] border border-[#C7E0FF] text-xs text-[#005BB5] leading-relaxed"><span class="font-bold text-[#0071E3] mr-1">操作拆解：</span>${renderMathText(matchedRelItem.operationSummary)}</div>`
+        : '';
       const optionsHtml = (q.options && q.options.length > 0) ? `
         <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-3 text-sm text-slate-800">
           ${q.options.map(opt => `<div class="answer-option ${typeof getOptionLayoutClass === 'function' ? getOptionLayoutClass(opt) : ''}">${renderMathText(opt)}</div>`).join('')}
@@ -746,6 +850,7 @@
         <div id="procDrawerCaptureCard" class="space-y-4 bg-white rounded-xl">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="q-meta-chapter">${escapeHtml(q.chapter)}</span>
+            ${drawerPartBadgeHtml}
             <span class="q-meta-type">${escapeHtml(q.typeName)}</span>
             <span class="${diffColor}">${escapeHtml(q.difficulty)}</span>
             <span class="text-slate-400">编号：${escapeHtml(q.id)}</span>
@@ -764,6 +869,7 @@
           </div>
 
           <div class="q-analysis-panel text-sm space-y-2">
+            ${drawerOpSummaryHtml}
             ${typeof window.renderQuestionAnalysisBoxHtml === 'function' ? window.renderQuestionAnalysisBoxHtml(q) : `
               <div class="flex items-baseline gap-2 font-bold text-slate-900">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] shrink-0"></span>
@@ -882,8 +988,14 @@
         if (ProceduralState.searchKeyword) {
           const kw = ProceduralState.searchKeyword.toLowerCase();
           const align = getGraphAlignment(p);
+          const catAlign = getCatalogAlignment(p);
           const nameMatch = (p.name || '').toLowerCase().includes(kw);
           const graphMatch = (align.nodeName || '').toLowerCase().includes(kw) || (align.chapterName || '').toLowerCase().includes(kw);
+          const catMatch = Boolean(catAlign) && (
+            (catAlign.sectionTitle || '').toLowerCase().includes(kw) ||
+            (catAlign.sectionCode || '').toLowerCase().includes(kw) ||
+            (catAlign.chapterName || '').toLowerCase().includes(kw)
+          );
           const descMatch = (p.description || '').toLowerCase().includes(kw);
           const chapMatch = (p.chapter || '').toLowerCase().includes(kw) || (p.chapterGroup || '').toLowerCase().includes(kw);
           const secCodeMatch = extractSectionCode(p.chapter).toLowerCase().includes(kw);
@@ -891,7 +1003,7 @@
             (st.title || '').toLowerCase().includes(kw) ||
             (st.description || '').toLowerCase().includes(kw)
           );
-          if (!nameMatch && !graphMatch && !descMatch && !chapMatch && !secCodeMatch && !stepMatch) return false;
+          if (!nameMatch && !graphMatch && !catMatch && !descMatch && !chapMatch && !secCodeMatch && !stepMatch) return false;
         }
         return true;
       });
@@ -918,7 +1030,7 @@
     },
 
     // =========================================================================
-    // 左侧章节目录（与「题目图谱」二级章节 -> 三级核心考点完全对齐）
+    // 左侧章节目录（与共享 curriculum-catalog.js 教材标准小节目录 100% 对齐）
     // =========================================================================
     renderSidebar() {
       const chapterNavEl = document.getElementById('procChapterSidebar');
@@ -927,10 +1039,10 @@
       if (!chapterNavEl) return;
 
       const currentProc = getPublishedProcedureById(ProceduralState.selectedProcedureId);
-      const currentAlign = currentProc ? getGraphAlignment(currentProc) : null;
-      const currentNodeId = currentAlign ? currentAlign.nodeId : '';
-      if (mobileBadgeEl && currentAlign) {
-        mobileBadgeEl.textContent = currentAlign.nodeName || currentProc.name;
+      const currentCat = currentProc ? getCatalogAlignment(currentProc) : null;
+      const currentSectionId = currentCat ? currentCat.sectionId : '';
+      if (mobileBadgeEl && currentCat) {
+        mobileBadgeEl.textContent = currentCat.sectionTitle || currentProc.name;
       }
 
       const filteredCols = this.getFilteredCollections();
@@ -952,9 +1064,9 @@
       }
 
       const gradeDisplayMap = {
-        '七年级': { title: '初一（七年级）', semester: '上册' },
-        '八年级': { title: '初二（八年级）', semester: '上册' },
-        '九年级': { title: '初三（九年级）', semester: '上册' }
+        '七年级': { title: '初一（七年级）' },
+        '八年级': { title: '初二（八年级）' },
+        '九年级': { title: '初三（九年级）' }
       };
       const gradeOrder = ['七年级', '八年级', '九年级'];
 
@@ -971,44 +1083,58 @@
         .filter(g => byGrade.has(g))
         .map(g => {
           const gCols = byGrade.get(g);
-          const gMeta = gradeDisplayMap[g] || { title: g, semester: '全册' };
+          const gMeta = gradeDisplayMap[g] || { title: g };
           const byChapter = new Map();
           gCols.forEach(c => {
-            const align = getGraphAlignment(c.procedure);
-            const chKey = align.chapterName;
+            const cat = getCatalogAlignment(c.procedure);
+            const chKey = cat.chapterName;
             if (!byChapter.has(chKey)) {
-              byChapter.set(chKey, { name: chKey, order: align.chapterOrder, nodes: new Map() });
+              byChapter.set(chKey, {
+                name: chKey,
+                order: cat.chapterOrder,
+                semester: cat.semester,
+                sections: new Map()
+              });
             }
             const chObj = byChapter.get(chKey);
-            if (!chObj.nodes.has(align.nodeId)) {
-              chObj.nodes.set(align.nodeId, { id: align.nodeId, name: align.nodeName, order: align.nodeOrder, procs: [] });
+            if (!chObj.sections.has(cat.sectionId)) {
+              chObj.sections.set(cat.sectionId, {
+                id: cat.sectionId,
+                title: cat.sectionTitle,
+                order: cat.sectionOrder,
+                procs: []
+              });
             }
-            chObj.nodes.get(align.nodeId).procs.push(c.procedure);
+            chObj.sections.get(cat.sectionId).procs.push({
+              proc: c.procedure,
+              inSecOrder: cat.procOrderInSection
+            });
           });
 
           const orderedChapters = Array.from(byChapter.values()).sort((a, b) => a.order - b.order);
-          const gradeHasActive = gCols.some(c => getGraphAlignment(c.procedure).nodeId === currentNodeId);
+          const gradeHasActive = gCols.some(c => getCatalogAlignment(c.procedure).sectionId === currentSectionId);
           const shouldOpenGrade = isSearching || ProceduralState.gradeFilter !== 'all' || gradeHasActive || g === '七年级';
 
           const groupCardsHtml = orderedChapters.map(chObj => {
-            const orderedNodes = Array.from(chObj.nodes.values()).sort((a, b) => a.order - b.order);
-            const groupHasActive = orderedNodes.some(nd => nd.id === currentNodeId);
+            const orderedSections = Array.from(chObj.sections.values()).sort((a, b) => a.order - b.order);
+            const groupHasActive = orderedSections.some(sec => sec.id === currentSectionId);
             const shouldOpenGroup = isSearching || groupHasActive || ProceduralState.gradeFilter !== 'all';
 
             return `
               <details class="nav-chapter-group-card mb-2" ${shouldOpenGroup ? 'open' : ''}>
                 <summary>
                   <span>${escapeHtml(chObj.name)}</span>
-                  <span class="nav-chapter-group-badge">${orderedNodes.length} 考点</span>
+                  <span class="nav-chapter-group-badge">${orderedSections.length} 节</span>
                 </summary>
                 <div class="nav-chapter-group-content space-y-1">
-                  ${orderedNodes.map(nd => {
-                    const active = nd.id === currentNodeId;
-                    const firstPid = nd.procs[0]?.id || '';
+                  ${orderedSections.map(sec => {
+                    sec.procs.sort((a, b) => a.inSecOrder - b.inSecOrder);
+                    const active = sec.id === currentSectionId;
+                    const firstPid = sec.procs[0]?.proc?.id || '';
                     return `
-                      <button type="button" class="proc-sec-btn chapter-tree-btn nav-topic-button ${active ? 'is-active' : ''}" data-proc-section="${escapeHtml(nd.id)}" data-first-pid="${escapeHtml(firstPid)}" title="${escapeHtml(nd.name)}">
-                        <span class="nav-topic-label">${escapeHtml(nd.name)}</span>
-                        ${nd.procs.length > 1 ? `<span class="nav-topic-count" title="该考点包含 ${nd.procs.length} 个程序性知识">${nd.procs.length}</span>` : ''}
+                      <button type="button" class="proc-sec-btn chapter-tree-btn nav-topic-button ${active ? 'is-active' : ''}" data-proc-section="${escapeHtml(sec.id)}" data-first-pid="${escapeHtml(firstPid)}" title="${escapeHtml(sec.title)}">
+                        <span class="nav-topic-label">${escapeHtml(sec.title)}</span>
+                        ${sec.procs.length > 1 ? `<span class="nav-topic-count" title="该小节包含 ${sec.procs.length} 个程序性知识">${sec.procs.length}</span>` : ''}
                       </button>
                     `;
                   }).join('')}
@@ -1133,11 +1259,20 @@
         `;
       }).join('');
 
-      const subtitlesHtml = (demoData.subtitles || []).map((sub, idx) => `
+      const rawSubtitles = (Array.isArray(demoData.subtitles) && demoData.subtitles.length > 0)
+        ? demoData.subtitles
+        : (Array.isArray(demoData.captions) ? demoData.captions : []);
+      const subtitlesHtml = rawSubtitles.map((sub, idx) => `
         <span class="proc-wb-sub-item ${idx === 0 ? 'inline' : 'hidden'}" data-sub-idx="${idx}" data-t-start="${sub.tStart}" data-t-end="${sub.tEnd}" data-focus-token="${escapeHtml(sub.focusToken || '')}">
           ${renderStreamUnitsHtml(sub.text, 'subtitle')}
         </span>
       `).join('');
+
+      const hasGeoDiagram = Boolean(demoData.geometryDiagram && demoData.geometryDiagram.svgHtml);
+      const hasScratchpads = Array.isArray(demoData.scratchpadCards) && demoData.scratchpadCards.length > 0;
+      const hasRightPanel = hasGeoDiagram || hasScratchpads;
+      const idleFormulaHtml = renderMathText(demoData.exampleFormula || demoData.exampleTitle || '');
+      const scratchpadHintText = demoData.scratchpadIdleHint || '旁白草稿演算区（关键演算步骤将在此同步展开）';
 
       const stepExplanationsHtml = demoData.steps.map(st => `
         <span class="proc-wb-step-exp ${st.step === curStep ? 'inline' : 'hidden'}" data-exp-step="${st.step}">
@@ -1147,87 +1282,7 @@
 
       return `
         <div id="procDynamicDemoModule" class="space-y-3.5">
-          <!-- A. 学习进度与可横滑步骤导航区 -->
-          <div class="p-4 rounded-xl bg-white border border-[#C7E0FF] space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">动态演示</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-700">示例题：${renderMathText(demoData.exampleTitle)}</span>
-            </div>
-
-            <div class="pt-1.5 border-t border-slate-100">
-              <div class="proc-step-tabs-scroll" id="procStepTabsContainer">
-                ${demoData.steps.map(st => {
-                  const isAct = st.step === curStep;
-                  return `
-                    <button type="button" class="proc-dyn-step-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg border text-left text-xs transition-all flex items-center gap-1.5 ${
-                      isAct
-                        ? 'bg-[#0071E3] text-white border-[#0071E3] font-bold'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-[#F2F7FF] hover:border-[#C7E0FF]'
-                    }" data-step="${st.step}" title="${escapeHtml(st.name)}">
-                      <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
-                        isAct ? 'bg-white text-[#0071E3]' : 'bg-white text-slate-600 border border-slate-200'
-                      }">${st.step}</span>
-                      <span>${renderMathText(st.name)}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          </div>
-
-          <!-- B-Top. 60fps 视频级时间轴与播放控制栏 -->
-          <div class="p-3.5 rounded-xl bg-white border border-[#C7E0FF] shadow-sm space-y-2.5">
-            <div class="flex items-center gap-3">
-              <span id="procTimeCurrentLabel" class="text-xs font-mono font-bold text-[#0071E3] w-14 shrink-0">00:00.0</span>
-              <div class="relative flex-1 flex items-center">
-                <input type="range" id="procTimelineRange" class="proc-timeline-range" min="0" max="${demoData.totalDuration}" step="0.05" value="0">
-              </div>
-              <span class="text-xs font-mono text-slate-400 w-14 text-right shrink-0">${formatTimeSec(demoData.totalDuration)}</span>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <button type="button" id="btnProcDynPlayPause" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">
-                  <span id="procDynPlayBtnIcon">▶</span>
-                  <span id="procDynPlayBtnText">开始</span>
-                </button>
-                <button type="button" id="btnProcDynPrev" class="proc-dyn-ctrl-btn btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold" disabled>
-                  ← 上一步
-                </button>
-                <button type="button" id="btnProcDynNext" class="proc-dyn-ctrl-btn btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold">
-                  下一步 →
-                </button>
-                <button type="button" id="btnProcDynPrevBeat" class="proc-dyn-ctrl-btn btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="跳转到上一个关键节点">
-                  ◀ 上一节点
-                </button>
-                <button type="button" id="btnProcDynNextBeat" class="proc-dyn-ctrl-btn btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="跳转到下一个关键节点">
-                  下一节点 ▶
-                </button>
-                <button type="button" id="btnProcDynReplayStep" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="重播当前步骤">
-                  ↻ 重播本步
-                </button>
-                <button type="button" id="btnProcDynRestart" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="回到开头">
-                  ↺ 开头
-                </button>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
-                  ${[0.5, 0.75, 1.0].map(rate => `
-                    <button type="button" class="proc-speed-btn px-2 py-1 rounded-md font-semibold transition ${
-                      ProceduralState.playbackRate === rate ? 'bg-[#0071E3] text-white' : 'text-slate-600 hover:text-[#0071E3]'
-                    }" data-rate="${rate}">${rate}x</button>
-                  `).join('')}
-                </div>
-
-                <button type="button" id="btnProcDynGoPractice" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-bold text-[#0071E3] inline-flex items-center gap-1">
-                  <span>✎ 跟着操作</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- B. 单一视觉焦点「网课互动演算白板」 -->
+          <!-- 一体化「网课互动演算白板」工作台（步骤条 + 演算画布 + 字幕 + 控制栏整合为一屏） -->
           <div id="procWhiteboardStage" class="proc-wb-stage proc-wb-grid-bg p-4 space-y-3">
             <svg id="procBoardSvgOverlay" class="proc-wb-svg-overlay" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -1244,48 +1299,145 @@
             <div id="procBoardLabelLayer" class="proc-wb-label-layer"></div>
             <div id="procTeacherPen" class="proc-teacher-pen" style="left: 48px; top: 48px; opacity: 0;"></div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-teal-100/80 relative z-10">
-              <div class="flex items-center gap-2 text-xs">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#0071E3]"></span>
-                <span class="font-bold text-slate-800">${renderMathText(demoData.exampleTitle)}</span>
+            <!-- 顶栏：示范例题标题 + 全屏投屏 / 截图复制 / 跟着操作 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-teal-100/80 relative z-10">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold shrink-0">动态演示</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800">${renderMathText(demoData.exampleTitle)}</span>
               </div>
-              <button type="button" id="btnProcWbScreenshot" data-html2canvas-ignore="true" class="q-aux-btn" title="将当前演示白板画面高清截图并复制到剪贴板">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                <span class="screenshot-btn-text">截图复制</span>
-              </button>
+              <div data-html2canvas-ignore="true" class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" id="btnProcWbFullscreen" class="q-aux-btn text-[#0071E3] font-semibold" title="全屏放大投屏演示（Esc 退出）">
+                  <span>⛶</span>
+                  <span id="procWbFullscreenText">全屏投屏</span>
+                </button>
+                <button type="button" id="btnProcWbScreenshot" class="q-aux-btn" title="将当前演示白板画面高清截图并复制到剪贴板">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
+                  <span class="screenshot-btn-text">截图复制</span>
+                </button>
+                <button type="button" id="btnProcDynGoPractice" class="q-aux-btn text-[#0071E3] font-semibold" title="跳转到下方跟着操作练习">
+                  <span>✎ 跟着操作</span>
+                </button>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start relative z-10 min-h-[240px]">
-              <div class="xl:col-span-8 space-y-2.5 relative" id="procWbMainEquations">
-                <div id="procWbIdlePlaceholder" class="min-h-[140px] rounded-xl border border-dashed border-teal-200/80 bg-white/75"></div>
+            <!-- 步骤导航条（内嵌于白板顶部） -->
+            <div data-html2canvas-ignore="true" class="relative z-10">
+              <div class="proc-step-tabs-scroll" id="procStepTabsContainer">
+                ${demoData.steps.map(st => {
+                  const isAct = st.step === curStep;
+                  return `
+                    <button type="button" class="proc-dyn-step-tab shrink-0 whitespace-nowrap px-3 py-1 rounded-lg border text-left text-xs transition-all flex items-center gap-1.5 ${
+                      isAct
+                        ? 'bg-[#0071E3] text-white border-[#0071E3] font-bold'
+                        : 'bg-white/90 text-slate-700 border-slate-200 hover:bg-[#F2F7FF] hover:border-[#C7E0FF]'
+                    }" data-step="${st.step}" title="${escapeHtml(st.name)}">
+                      <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                        isAct ? 'bg-white text-[#0071E3]' : 'bg-slate-50 text-slate-600 border border-slate-200'
+                      }">${st.step}</span>
+                      <span>${renderMathText(st.name)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 主演算画布区（自适应全宽或 8:4 双栏） -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start relative z-10 min-h-[220px]">
+              <div class="${hasRightPanel ? 'xl:col-span-8' : 'xl:col-span-12'} space-y-2.5 relative" id="procWbMainEquations">
+                <div id="procWbIdlePlaceholder" class="min-h-[168px] p-5 rounded-xl border border-dashed border-[#C7E0FF] bg-white/85 flex flex-col items-center justify-center text-center gap-3">
+                  <div class="text-xs font-semibold text-slate-400">当前示范例题</div>
+                  <div class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed max-w-full overflow-x-auto px-2">${idleFormulaHtml}</div>
+                  <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <button type="button" id="btnProcIdleStart" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+                      <span>▶</span>
+                      <span>开始逐步推演</span>
+                    </button>
+                    <button type="button" id="btnProcIdleExpandAll" class="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] inline-flex items-center gap-1">
+                      <span>展开完整板书</span>
+                    </button>
+                  </div>
+                  <div class="text-[11px] text-slate-400 hidden sm:block">快捷键：Space 播放/暂停 · ← / → 切换步骤 · R 重播本步</div>
+                </div>
                 ${boardRowsHtml}
               </div>
 
-              <div class="xl:col-span-4 xl:sticky xl:top-4 space-y-2.5">
-                ${demoData.geometryDiagram ? `
-                  <div class="p-3.5 rounded-xl bg-white border border-[#C7E0FF] shadow-sm space-y-2">
-                    <div class="flex items-center justify-between pb-1.5 border-b border-teal-100">
-                      <span class="text-xs font-bold text-[#0071E3] inline-flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
-                        <span>${renderMathText(demoData.geometryDiagram.title || '动态几何图形')}</span>
-                      </span>
-                      <span class="px-1.5 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] text-[10px] font-bold">实时几何联动</span>
+              ${hasRightPanel ? `
+                <div class="xl:col-span-4 xl:sticky xl:top-4 space-y-2.5">
+                  ${hasGeoDiagram ? `
+                    <div class="p-3.5 rounded-xl bg-white border border-[#C7E0FF] shadow-sm space-y-2">
+                      <div class="flex items-center justify-between pb-1.5 border-b border-teal-100">
+                        <span class="text-xs font-bold text-[#0071E3] inline-flex items-center gap-1.5">
+                          <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
+                          <span>${renderMathText(demoData.geometryDiagram.title || '动态几何图形')}</span>
+                        </span>
+                        <span class="px-1.5 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] text-[10px] font-bold">实时几何联动</span>
+                      </div>
+                      <div class="flex justify-center items-center bg-[#F8FAFC] rounded-lg p-2 border border-slate-100">
+                        ${demoData.geometryDiagram.svgHtml}
+                      </div>
+                      ${demoData.geometryDiagram.caption ? `<div class="text-[11px] text-slate-500 text-center leading-relaxed">${renderMathText(demoData.geometryDiagram.caption)}</div>` : ''}
                     </div>
-                    <div class="flex justify-center items-center bg-[#F8FAFC] rounded-lg p-2 border border-slate-100">
-                      ${demoData.geometryDiagram.svgHtml}
+                  ` : ''}
+                  ${scratchpadCardsHtml}
+                  ${hasScratchpads ? `
+                    <div id="procScratchpadIdleHint" class="min-h-[52px] p-3.5 rounded-xl border border-dashed border-slate-200 bg-white/75 text-xs text-slate-400 leading-relaxed flex items-center">
+                      <span>${renderMathText(scratchpadHintText)}</span>
                     </div>
-                    ${demoData.geometryDiagram.caption ? `<div class="text-[11px] text-slate-500 text-center leading-relaxed">${renderMathText(demoData.geometryDiagram.caption)}</div>` : ''}
-                  </div>
-                ` : ''}
-                ${scratchpadCardsHtml}
-                <div id="procScratchpadIdleHint" class="min-h-[52px] p-3.5 rounded-xl border border-dashed border-slate-200 bg-white/60"></div>
-              </div>
+                  ` : ''}
+                </div>
+              ` : ''}
             </div>
 
+            <!-- 底部讲解字幕条 -->
             <div class="proc-wb-subtitle-bar flex items-center gap-3 relative z-10">
               <span class="px-2 py-0.5 rounded bg-white/20 text-white text-[11px] font-bold shrink-0">讲解</span>
               <div class="text-xs sm:text-sm font-medium leading-relaxed flex-1">
                 ${subtitlesHtml}
+              </div>
+            </div>
+
+            <!-- 底部一体化时间轴与精简播放控制栏（全屏投屏时同步可用） -->
+            <div data-html2canvas-ignore="true" class="pt-2.5 border-t border-slate-200/70 space-y-2 relative z-10">
+              <div class="flex items-center gap-3">
+                <span id="procTimeCurrentLabel" class="text-xs font-mono font-bold text-[#0071E3] w-14 shrink-0">00:00.0</span>
+                <div class="relative flex-1 flex items-center">
+                  <input type="range" id="procTimelineRange" class="proc-timeline-range" min="0" max="${demoData.totalDuration}" step="0.05" value="0">
+                </div>
+                <span class="text-xs font-mono text-slate-400 w-14 text-right shrink-0">${formatTimeSec(demoData.totalDuration)}</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="btnProcDynPlayPause" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">
+                    <span id="procDynPlayBtnIcon">▶</span>
+                    <span id="procDynPlayBtnText">开始</span>
+                  </button>
+                  <button type="button" id="btnProcDynPrev" class="proc-dyn-ctrl-btn btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold" disabled title="上一步 (←)">
+                    ← 上一步
+                  </button>
+                  <button type="button" id="btnProcDynNext" class="proc-dyn-ctrl-btn btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold" title="下一步 (→)">
+                    下一步 →
+                  </button>
+                  <button type="button" id="btnProcDynReplayStep" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="重播当前步骤 (R)">
+                    ↻ 重播
+                  </button>
+                  <button type="button" id="btnProcDynRestart" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="回到开头">
+                    ↺ 开头
+                  </button>
+                  <button type="button" id="btnProcDynExpandAll" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3]" title="一键展开完整板书（讲义模式）">
+                    完整板书
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <div class="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
+                    ${[0.75, 1.0, 1.5, 2.0].map(rate => `
+                      <button type="button" class="proc-speed-btn px-2 py-0.5 rounded-md font-semibold transition ${
+                        ProceduralState.playbackRate === rate ? 'bg-[#0071E3] text-white' : 'text-slate-600 hover:text-[#0071E3]'
+                      }" data-rate="${rate}">${rate}x</button>
+                    `).join('')}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1346,9 +1498,12 @@
                   <div class="text-xs text-slate-700 pt-0.5">${renderMathText(prac1.correctFeedback.summary)}</div>
                 </div>
 
-                <div id="prac1FeedbackWrong" class="hidden p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-1">
+                <div id="prac1FeedbackWrong" class="hidden p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-2">
                   <div class="font-bold">${escapeHtml(prac1.wrongTitle || '提示：请留意当前步骤的核心法则')}</div>
                   <div>${renderMathText(prac1.wrongFeedback)}</div>
+                  <button type="button" id="btnPrac1ReviewDemo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-800 hover:bg-amber-100/70 text-xs font-semibold transition">
+                    <span>↺ 回看白板演示</span>
+                  </button>
                 </div>
               </div>
 
@@ -1395,9 +1550,12 @@
                   <div class="text-xs text-slate-700 leading-relaxed">${renderMathText(prac2.correctDetail)}</div>
                 </div>
 
-                <div id="prac2FeedbackWrong" class="hidden p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-1">
+                <div id="prac2FeedbackWrong" class="hidden p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-2">
                   <div class="font-bold">提示：请再检查一下</div>
                   <div id="prac2WrongHintText">${renderMathText(prac2.wrongFeedback)}</div>
+                  <button type="button" id="btnPrac2ReviewDemo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-800 hover:bg-amber-100/70 text-xs font-semibold transition">
+                    <span>↺ 回看白板演示</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1778,12 +1936,36 @@
         });
 
         let activeFocusToken = writingTokenId;
+        // 判定当前应显示的字幕索引：单步播完停在交界点 t == tEnd 时保留刚播完的本步完整字幕，避免字幕栏空白
+        let activeSubIdx = -1;
+        for (let idx = 0; idx < subtitleList.length; idx++) {
+          const subItem = subtitleList[idx];
+          const atStepEndPause = !ProceduralState.isPlaying && !ProceduralState.isContinuousMode && t > 0.02 && Math.abs(t - subItem.tEnd) <= 0.02;
+          if (atStepEndPause && Math.abs(ProceduralState.targetStopTime - subItem.tEnd) <= 0.05) {
+            activeSubIdx = idx;
+            break;
+          }
+        }
+        if (activeSubIdx === -1) {
+          for (let idx = 0; idx < subtitleList.length; idx++) {
+            const subItem = subtitleList[idx];
+            if ((t >= subItem.tStart && t < subItem.tEnd) || (idx === subtitleList.length - 1 && t >= subItem.tStart)) {
+              activeSubIdx = idx;
+              break;
+            }
+          }
+        }
+        if (activeSubIdx === -1 && subtitleList.length > 0) {
+          activeSubIdx = 0;
+        }
+
         subtitleList.forEach((subItem, idx) => {
-          const isCur = (t >= subItem.tStart && t < subItem.tEnd) || (idx === subtitleList.length - 1 && t >= subItem.tStart);
+          const isCur = idx === activeSubIdx;
           subItem.el.classList.toggle('inline', isCur);
           subItem.el.classList.toggle('hidden', !isCur);
           if (isCur) {
-            const subProgress = t <= 0.02 ? 1 : clamp01((t - subItem.tStart) / Math.max(0.2, subItem.typeDur));
+            const rawProg = clamp01((t - subItem.tStart) / Math.max(0.2, subItem.typeDur));
+            const subProgress = (t <= 0.02 || (!ProceduralState.isPlaying && rawProg <= 0.01)) ? 1 : rawProg;
             const subW = subProgress * subItem.totalWeight;
             let lastShownSubEl = null;
             for (let i = 0; i < subItem.units.length; i++) {
@@ -1817,7 +1999,7 @@
           }
         });
 
-        if (teacherPen && t > 0.02) {
+        if (teacherPen && t > 0.02 && ProceduralState.isPlaying) {
           let penRect = null;
           if (activeWritingUnitEl && wbStage) {
             const stRect = wbStage.getBoundingClientRect();
@@ -1898,9 +2080,10 @@
           const nextT = ProceduralState.currentTime + dt * (ProceduralState.playbackRate || 1.0) * STREAM_BASE_FLOW_SCALE;
 
           if (nextT >= ProceduralState.targetStopTime) {
-            renderTimelineAt(ProceduralState.targetStopTime, true);
+            const stopT = ProceduralState.targetStopTime;
             ProceduralState.isContinuousMode = false;
             stopDynamicPlayback();
+            renderTimelineAt(stopT, true);
             return;
           }
 
@@ -1995,6 +2178,37 @@
           const startT = ProceduralState.currentTime >= totalDuration - 0.2 ? 0 : ProceduralState.currentTime;
           playTimelineTo(startT, totalDuration, true);
         }
+      });
+
+      // 首屏引导卡与底栏快捷入口：开始逐步推演 / 展开完整板书 / 全屏投屏
+      container.querySelector('#btnProcIdleStart')?.addEventListener('click', () => {
+        playSingleStep(1);
+      });
+      const expandFullBoard = () => {
+        stopDynamicPlayback();
+        ProceduralState.dynamicStep = totalSteps;
+        ProceduralState.targetStopTime = totalDuration;
+        renderTimelineAt(totalDuration, true);
+      };
+      container.querySelector('#btnProcIdleExpandAll')?.addEventListener('click', expandFullBoard);
+      container.querySelector('#btnProcDynExpandAll')?.addEventListener('click', expandFullBoard);
+
+      // 课堂全屏投屏模式切换
+      container.querySelector('#btnProcWbFullscreen')?.addEventListener('click', () => {
+        if (!wbStage) return;
+        const nextFs = !wbStage.classList.contains('is-fullscreen');
+        wbStage.classList.toggle('is-fullscreen', nextFs);
+        document.body.style.overflow = nextFs ? 'hidden' : '';
+        const fsText = container.querySelector('#procWbFullscreenText');
+        if (fsText) fsText.textContent = nextFs ? '退出全屏' : '全屏投屏';
+        requestAnimationFrame(() => renderTimelineAt(ProceduralState.currentTime, false));
+      });
+
+      // 长公式横向滚动时同步重绘 SVG 批注坐标，防止箭头错位
+      container.querySelectorAll('.proc-wb-row-expr').forEach(exprEl => {
+        exprEl.addEventListener('scroll', () => {
+          renderSvgAnnotationsAt(ProceduralState.currentTime);
+        }, { passive: true });
       });
 
       // 重播本步
@@ -2092,7 +2306,46 @@
       const prac2WrongEl = container.querySelector('#prac2FeedbackWrong');
       const prac2WrongHintText = container.querySelector('#prac2WrongHintText');
 
-      const normalizeNumStr = (val) => String(val || '').trim().replace(/[−﹣－]/g, '-').replace(/＜/g, '<').replace(/＞/g, '>').replace(/＝/g, '=').replace(/^\+/, '');
+      const normalizeNumStr = (val) => {
+        let s = String(val || '').trim()
+          .replace(/\s+/g, '')
+          .replace(/[−﹣－]/g, '-')
+          .replace(/／/g, '/')
+          .replace(/＜/g, '<')
+          .replace(/＞/g, '>')
+          .replace(/＝/g, '=')
+          .replace(/，/g, ',')
+          .replace(/°|度/g, '');
+        // 容错去掉前导变量赋值如 "x=3" -> "3"
+        const assignM = s.match(/^[a-zA-Z][0-9₀-₉]*=(.+)$/);
+        if (assignM) s = assignM[1];
+        return s.replace(/^\+/, '');
+      };
+
+      const parseNumericValue = (str) => {
+        const s = normalizeNumStr(str);
+        if (!s) return NaN;
+        if (/^[+-]?\d+(?:\.\d+)?$/.test(s)) return parseFloat(s);
+        const fracM = s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
+        if (fracM) {
+          const den = parseFloat(fracM[2]);
+          if (den !== 0) return parseFloat(fracM[1]) / den;
+        }
+        return NaN;
+      };
+
+      const isEquivalentMathAnswer = (rawInput, rawExpected) => {
+        const a = normalizeNumStr(rawInput);
+        const b = normalizeNumStr(rawExpected);
+        if (!a || !b) return false;
+        if (a === b) return true;
+        const na = parseNumericValue(a);
+        const nb = parseNumericValue(b);
+        if (Number.isFinite(na) && Number.isFinite(nb)) {
+          return Math.abs(na - nb) < 1e-6;
+        }
+        return false;
+      };
 
       inputX?.addEventListener('input', () => { ProceduralState.prac2InputX = inputX.value; });
       inputMin?.addEventListener('input', () => { ProceduralState.prac2InputMin = inputMin.value; });
@@ -2107,9 +2360,9 @@
         const expX = p2Cfg.expectedX;
         const expMin = p2Cfg.expectedMin;
         const isMatch = p2Cfg.singleInput
-          ? (xVal === expX)
-          : ((xVal === expX && minVal === expMin) ||
-            (Boolean(p2Cfg.allowOrderSwap) && xVal === expMin && minVal === expX));
+          ? isEquivalentMathAnswer(xVal, expX)
+          : ((isEquivalentMathAnswer(xVal, expX) && isEquivalentMathAnswer(minVal, expMin)) ||
+            (Boolean(p2Cfg.allowOrderSwap) && isEquivalentMathAnswer(xVal, expMin) && isEquivalentMathAnswer(minVal, expX)));
 
         if (isMatch) {
           prac2CorrectEl?.classList.remove('hidden');
@@ -2145,6 +2398,15 @@
         prac2CorrectEl?.classList.add('hidden');
         prac2WrongEl?.classList.add('hidden');
       });
+
+      // 错题提示一键回看白板演示
+      const reviewDemoFromPractice = () => {
+        const demoAnchor = document.getElementById('procDemoAnchor');
+        if (demoAnchor) demoAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        playSingleStep(1);
+      };
+      container.querySelector('#btnPrac1ReviewDemo')?.addEventListener('click', reviewDemoFromPractice);
+      container.querySelector('#btnPrac2ReviewDemo')?.addEventListener('click', reviewDemoFromPractice);
 
       // 白板与跟做练习一键截图复制
       container.querySelector('#btnProcWbScreenshot')?.addEventListener('click', (e) => {
@@ -2192,15 +2454,32 @@
 
       const allItems = col.items || [];
       const typeCounts = { all: allItems.length, choice: 0, blank: 0, judge: 0, calc: 0 };
+      const subTypeGroups = [];
+      const subTypeMap = new Map();
       allItems.forEach(it => {
         const t = normalizeQuestionType(it.question);
         if (typeCounts[t] !== undefined) typeCounts[t]++;
+        const stKey = it.subType || '';
+        if (stKey) {
+          if (!subTypeMap.has(stKey)) {
+            const gObj = { key: stKey, idx: subTypeGroups.length + 1, count: 0 };
+            subTypeMap.set(stKey, gObj);
+            subTypeGroups.push(gObj);
+          }
+          subTypeMap.get(stKey).count++;
+        }
       });
 
       const activeType = ProceduralState.relatedTypeFilter || 'all';
-      const filteredItems = activeType === 'all'
-        ? allItems
-        : allItems.filter(it => normalizeQuestionType(it.question) === activeType);
+      const activeSubType = (ProceduralState.relatedSubTypeFilter && subTypeMap.has(ProceduralState.relatedSubTypeFilter))
+        ? ProceduralState.relatedSubTypeFilter
+        : 'all';
+
+      const filteredItems = allItems.filter(it => {
+        if (activeType !== 'all' && normalizeQuestionType(it.question) !== activeType) return false;
+        if (activeSubType !== 'all' && (it.subType || '') !== activeSubType) return false;
+        return true;
+      });
 
       const visibleItems = ProceduralState.relatedExpanded
         ? filteredItems
@@ -2222,12 +2501,32 @@
           </button>
         `).join('');
 
+      const subTypePillsHtml = subTypeGroups.length >= 2 ? `
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+          <span class="text-[11px] font-semibold text-slate-400 mr-0.5">题型变式：</span>
+          <button type="button" class="proc-subtype-pill ${activeSubType === 'all' ? 'is-active' : ''}" data-rel-subtype="all">
+            全部变式 (${allItems.length})
+          </button>
+          ${subTypeGroups.map(g => `
+            <button type="button" class="proc-subtype-pill ${activeSubType === g.key ? 'is-active' : ''}" data-rel-subtype="${escapeHtml(g.key)}" title="${escapeHtml(g.key)}">
+              变式 ${g.idx} (${g.count})
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+
       const cardsHtml = visibleItems.map((item) => {
         const q = item.question;
         const seqNum = allItems.indexOf(item) + 1;
         const isSelected = state.selectedIds.has(q.id);
         const diffColor = typeof getDifficultyBadgeClass === 'function' ? getDifficultyBadgeClass(q.difficulty) : 'q-meta-diff';
         const isAnalysisOpen = ProceduralState.expandedAnalysisIds.includes(q.id);
+        const partBadgeHtml = item.partId
+          ? `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold">聚焦第 ${escapeHtml(item.partId)} 问</span>`
+          : '';
+        const opSummaryHtml = item.operationSummary
+          ? `<div class="mb-2 p-2.5 rounded-lg bg-[#F2F7FF] border border-[#C7E0FF] text-xs text-[#005BB5] leading-relaxed"><span class="font-bold text-[#0071E3] mr-1">操作拆解：</span>${renderMathText(item.operationSummary)}</div>`
+          : '';
 
         const optionsHtml = (q.options && q.options.length > 0) ? `
           <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2 text-sm text-slate-800">
@@ -2241,6 +2540,7 @@
             <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">#${seqNum}</span>
+                ${partBadgeHtml}
                 <span class="q-meta-chapter">${renderMathText(col.procedure.name)}</span>
                 <span class="q-meta-type">${escapeHtml(q.typeName)}</span>
                 <span class="${diffColor}">${escapeHtml(q.difficulty)}</span>
@@ -2257,6 +2557,7 @@
             </div>
 
             <div id="proc_q_analysis_${escapeHtml(q.id)}" class="${isAnalysisOpen ? '' : 'hidden'} q-analysis-panel text-sm space-y-1.5">
+              ${opSummaryHtml}
               ${typeof window.renderQuestionAnalysisBoxHtml === 'function' ? window.renderQuestionAnalysisBoxHtml(q) : ''}
             </div>
 
@@ -2265,6 +2566,10 @@
                 <button type="button" class="btn-proc-toggle-analysis q-aux-btn" data-id="${escapeHtml(q.id)}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                   <span class="analysis-btn-text">${isAnalysisOpen ? '收起答案' : '查看答案'}</span>
+                </button>
+                <button type="button" class="btn-proc-spotlight q-aux-btn" data-id="${escapeHtml(q.id)}" title="全屏课堂投屏讲题（支持数位板批注与演算板）">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  <span>投屏讲题</span>
                 </button>
                 <button type="button" class="btn-proc-screenshot q-aux-btn" data-id="${escapeHtml(q.id)}" data-number="${seqNum}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
@@ -2301,23 +2606,25 @@
       blockEl.innerHTML = `
         <div class="ui-card p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
+            <div class="flex items-center gap-2">
               <h3 class="text-sm sm:text-base font-bold text-slate-900">
-                关联题目
+                精选代表题
               </h3>
+              <span class="px-2 py-0.5 rounded-full bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF] text-[11px] font-semibold">共 ${allItems.length} 题</span>
             </div>
             <button type="button" id="btnProcAddAllToBasket" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-              + 全部选入试题篮
+              + ${filteredItems.length < allItems.length ? `当前筛选 ${filteredItems.length} 题入篮` : '全部选入试题篮'}
             </button>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
             ${filterPillsHtml}
           </div>
+          ${subTypePillsHtml}
         </div>
 
         <div class="space-y-3" id="procDetailQuestionList">
-          ${cardsHtml || '<div class="ui-card py-10 text-center text-xs text-slate-400">当前题型下暂无关联题目</div>'}
+          ${cardsHtml || '<div class="ui-card py-10 text-center text-xs text-slate-400">当前筛选条件下暂无精选代表题</div>'}
         </div>
         ${expandFooterHtml}
       `;
@@ -2330,18 +2637,27 @@
         });
       });
 
+      blockEl.querySelectorAll('[data-rel-subtype]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ProceduralState.relatedSubTypeFilter = btn.getAttribute('data-rel-subtype') || 'all';
+          ProceduralState.relatedExpanded = false;
+          this.renderRelatedQuestionsBlock();
+        });
+      });
+
       blockEl.querySelector('#btnProcToggleExpandRelated')?.addEventListener('click', () => {
         ProceduralState.relatedExpanded = !ProceduralState.relatedExpanded;
         this.renderRelatedQuestionsBlock();
       });
 
       blockEl.querySelector('#btnProcAddAllToBasket')?.addEventListener('click', () => {
-        allItems.forEach(it => state.selectedIds.add(it.question.id));
+        const targets = filteredItems.length > 0 ? filteredItems : allItems;
+        targets.forEach(it => state.selectedIds.add(it.question.id));
         if (typeof updateStats === 'function') updateStats();
         if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
         this.renderRelatedQuestionsBlock();
         if (typeof showToast === 'function') {
-          showToast(`已将「${col.procedure.name}」的 ${col.totalQuestions} 道题目加入试题篮！`, 'success');
+          showToast(`已将「${col.procedure.name}」的 ${targets.length} 道精选代表题加入试题篮！`, 'success');
         }
       });
 
@@ -2362,6 +2678,15 @@
             } else {
               ProceduralState.expandedAnalysisIds = ProceduralState.expandedAnalysisIds.filter(id => id !== qid);
             }
+          }
+        });
+      });
+
+      blockEl.querySelectorAll('.btn-proc-spotlight').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-id');
+          if (qid && window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
+            window.ClassroomSpotlight.open(qid, filteredItems.map(it => it.question.id));
           }
         });
       });
@@ -2406,12 +2731,14 @@
 
       const p = col.procedure;
       const curAlign = getGraphAlignment(p);
+      const curCat = getCatalogAlignment(p);
       const demoData = window.PROCEDURAL_DYNAMIC_DEMOS ? window.PROCEDURAL_DYNAMIC_DEMOS[p.id] : null;
 
-      // 查找同一图谱考点下的全部已发布程序性知识（若 >= 2 个则顶部渲染 Tab 切换）
+      // 查找同一教材标准小节下的全部已发布程序性知识（按 curriculum-catalog.js 顺序排列）
       const sameSectionProcs = getPublishedCollections()
         .map(c => c.procedure)
-        .filter(item => getGraphAlignment(item).nodeId === curAlign.nodeId);
+        .filter(item => getCatalogAlignment(item).sectionId === curCat.sectionId)
+        .sort((a, b) => getCatalogAlignment(a).procOrderInSection - getCatalogAlignment(b).procOrderInSection);
 
       const sectionTabsHtml = sameSectionProcs.length > 1 ? `
         <div class="pt-2.5 border-t border-slate-100">
@@ -2435,19 +2762,19 @@
         </div>
       ` : '';
 
-      // 历史返回按钮（展示图谱考点名称）
+      // 历史返回按钮（展示标准小节名称）
       const prevHistorySnap = Array.isArray(ProceduralState.detailHistoryStack) && ProceduralState.detailHistoryStack.length > 0
         ? ProceduralState.detailHistoryStack[ProceduralState.detailHistoryStack.length - 1]
         : null;
       const prevProcObj = prevHistorySnap ? getPublishedProcedureById(prevHistorySnap.procedureId) : null;
-      const prevAlign = prevProcObj ? getGraphAlignment(prevProcObj) : null;
+      const prevCat = prevProcObj ? getCatalogAlignment(prevProcObj) : null;
 
-      // 前置知识区块（位于动态演示之上，按知识点逐行排列：已做可跳转，未做保留灰色）
+      // 前置知识与后续进阶知识（位于动态演示之上：前置逐行可跳，后续紧凑胶囊直达）
       const prereqs = Array.isArray(p.prerequisites) ? p.prerequisites : [];
       const prereqRowsHtml = prereqs.map(pr => {
         const linkedProc = pr.id ? getPublishedProcedureById(pr.id) : null;
         if (linkedProc) {
-          const targetNodeName = getGraphAlignment(linkedProc).nodeName;
+          const targetLabel = getCatalogAlignment(linkedProc).sectionTitle || getGraphAlignment(linkedProc).nodeName;
           return `
             <button type="button" class="proc-prereq-row is-clickable" data-nav-proc="${escapeHtml(linkedProc.id)}" title="点击直达该前置知识的动态演示">
               <span class="flex items-center gap-2 min-w-0">
@@ -2455,7 +2782,7 @@
                 <span class="font-medium truncate">${renderMathText(pr.name || linkedProc.name)}</span>
               </span>
               <span class="inline-flex items-center gap-1.5 shrink-0 text-xs font-semibold text-[#0071E3]">
-                <span class="px-1.5 py-0.5 rounded bg-white/90 border border-[#C7E0FF] text-[11px]">${escapeHtml(targetNodeName)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-white/90 border border-[#C7E0FF] text-[11px]">${escapeHtml(targetLabel)}</span>
                 <span>&rarr;</span>
               </span>
             </button>
@@ -2472,32 +2799,58 @@
         `;
       }).join('');
 
-      const prereqSectionHtml = prereqs.length > 0 ? `
-        <section class="ui-card p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-800">前置知识</h3>
+      const subsequentProcs = (Array.isArray(p.subsequentProcedureIds) ? p.subsequentProcedureIds : [])
+        .map(sid => getPublishedProcedureById(sid))
+        .filter(Boolean);
+
+      const subsequentHtml = subsequentProcs.length > 0 ? `
+        <div class="${prereqs.length > 0 ? 'pt-2.5 border-t border-slate-100' : ''} space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-800">后续进阶</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${subsequentProcs.map(sp => `
+              <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-800 border border-emerald-200/80 text-xs font-medium transition" data-nav-proc="${escapeHtml(sp.id)}" title="点击进入后续进阶知识：${escapeHtml(sp.name)}">
+                <span>${renderMathText(sp.name)}</span>
+                <span class="text-emerald-600 font-bold">&rarr;</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const prereqSectionHtml = (prereqs.length > 0 || subsequentProcs.length > 0) ? `
+        <section class="ui-card p-4 space-y-2.5">
+          ${prereqs.length > 0 ? `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
+                  <h3 class="text-xs sm:text-sm font-bold text-slate-800">前置知识</h3>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                ${prereqRowsHtml}
+              </div>
             </div>
-          </div>
-          <div class="space-y-1.5">
-            ${prereqRowsHtml}
-          </div>
+          ` : ''}
+          ${subsequentHtml}
         </section>
       ` : '';
 
       container.innerHTML = `
-        <!-- 右侧吸顶工具条（含返回上一知识点、图谱考点标识与同考点 Tab） -->
+        <!-- 右侧吸顶工具条（含返回上一知识点、标准小节标识与同小节 Tab） -->
         <div class="proc-sticky-header ui-card px-4 py-3 space-y-2.5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0 flex-1">
               ${prevProcObj ? `
                 <button type="button" id="btnProcBackPrevKnowledge" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF] text-xs font-semibold hover:bg-[#E8F2FF]/60 transition inline-flex items-center gap-1" title="返回上一个浏览的知识点：${escapeHtml(prevProcObj.name)}">
                   <span>← 返回</span>
-                  <span class="hidden sm:inline">${escapeHtml(prevAlign ? prevAlign.nodeName : prevProcObj.name)}</span>
+                  <span class="hidden sm:inline">${escapeHtml(prevCat ? prevCat.sectionTitle : prevProcObj.name)}</span>
                 </button>
               ` : ''}
-              <span class="shrink-0 px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">${escapeHtml(curAlign.nodeName)}</span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">${escapeHtml(curCat.sectionTitle || curAlign.nodeName)}</span>
               <span class="shrink-0 px-2 py-0.5 rounded bg-[#F2F7FF] text-[#005BB5] border border-[#E8F2FF] text-xs font-semibold">${escapeHtml(p.grade)}</span>
               <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate" title="${escapeHtml(p.name)}">${renderMathText(p.name)}</h2>
             </div>

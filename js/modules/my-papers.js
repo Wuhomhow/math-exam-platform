@@ -749,6 +749,9 @@
             <button type="button" class="mp-btn-preview btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">
               预览排版
             </button>
+            <button type="button" class="mp-btn-spotlight btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="直接进入全屏课堂投屏讲题模式">
+              课堂投屏
+            </button>
             <button type="button" class="mp-btn-export-word btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="直接导出该组卷为 Word 文档">
               导出 Word
             </button>
@@ -1029,6 +1032,22 @@
       btn.addEventListener('click', () => {
         const paper = findPaper(btn.getAttribute('data-id'), btn.getAttribute('data-featured') === '1');
         if (paper) loadPaperWithConflictCheck(paper, 'paper');
+      });
+    });
+
+    root.querySelectorAll('.mp-btn-spotlight').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const paper = findPaper(btn.getAttribute('data-id'), btn.getAttribute('data-featured') === '1');
+        if (!paper || !Array.isArray(paper.questionIds) || paper.questionIds.length === 0) return;
+        const byId = getQuestionByIdMap();
+        const validIds = paper.questionIds.filter(id => byId.has(id));
+        if (validIds.length === 0) {
+          if (typeof showToast === 'function') showToast('该组卷暂无有效题目可供投屏', 'warn');
+          return;
+        }
+        if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
+          window.ClassroomSpotlight.open(validIds[0], validIds);
+        }
       });
     });
 

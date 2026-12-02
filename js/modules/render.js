@@ -1011,6 +1011,10 @@ function getDifficultyBadgeClass(diff) {
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                   <span class="sim-analysis-btn-text">查看答案解析</span>
                 </button>
+                <button class="btn-sim-spotlight q-aux-btn" data-id="${sq.id}" title="全屏课堂投屏讲题（支持数位板批注与演算板）">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  <span>投屏讲题</span>
+                </button>
                 <button class="btn-sim-screenshot q-aux-btn" data-id="${sq.id}" data-label="变式 ${idx + 1}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
                   <span class="screenshot-btn-text">截图复制</span>
@@ -1035,6 +1039,17 @@ function getDifficultyBadgeClass(diff) {
           const isHidden = panel.classList.contains('hidden');
           panel.classList.toggle('hidden', !isHidden);
           if (textSpan) textSpan.textContent = isHidden ? '收起答案解析' : '查看答案解析';
+        });
+      });
+
+      bodyEl.querySelectorAll('.btn-sim-spotlight').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          const listIds = similarItems.map(it => (it.question ? it.question.id : it.id)).filter(Boolean);
+          closeSimilarQuestionsModal();
+          if (id && window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
+            window.ClassroomSpotlight.open(id, listIds.length ? listIds : [id]);
+          }
         });
       });
 
@@ -2483,6 +2498,7 @@ function getDifficultyBadgeClass(diff) {
           : null;
         if (!clickedImg) return;
         if (!clickedImg.closest('.question-card, .similar-question-card, .paper-sheet, .spotlight-stage-card')) return;
+        if (clickedImg.classList.contains('spotlight-ink-export-mirror') || clickedImg.closest('#classroomSpotlightModal.is-drawing-mode')) return;
         const src = clickedImg.getAttribute('src');
         if (!src) return;
 

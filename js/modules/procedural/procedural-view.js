@@ -288,11 +288,13 @@
     const targetHash = `#/procedural/${encodeURIComponent(pid)}`;
     if (window.location.hash === targetHash) return;
     ProceduralState._suppressHashChange = true;
+    window._suppressAppHashChange = true;
     try {
       window.location.hash = targetHash;
     } finally {
       setTimeout(() => {
         ProceduralState._suppressHashChange = false;
+        window._suppressAppHashChange = false;
       }, 0);
     }
   }
@@ -1538,17 +1540,17 @@
                 <div class="p-3.5 rounded-lg bg-white border border-slate-200 space-y-3 text-xs sm:text-sm">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="text-slate-700 font-medium">${renderMathText(prac2.input1Prefix !== undefined ? prac2.input1Prefix : '当 $x =$')}</span>
-                    <input type="text" id="prac2InputX" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-200 text-center font-bold text-sm">
+                    <input type="text" id="prac2InputX" placeholder="填写答案" autocomplete="off" class="proc-prac-input w-28 px-3 py-1.5 text-center font-bold text-sm">
                     ${prac2.singleInput
                       ? (prac2.input1Suffix ? `<span class="text-slate-700 font-medium">${renderMathText(prac2.input1Suffix)}</span>` : '')
                       : `<span class="text-slate-700 font-medium">${renderMathText(prac2.input2Prefix || '时，取得最小值')}</span>
-                    <input type="text" id="prac2InputMin" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-200 text-center font-bold text-sm">
+                    <input type="text" id="prac2InputMin" placeholder="填写答案" autocomplete="off" class="proc-prac-input w-28 px-3 py-1.5 text-center font-bold text-sm">
                     ${prac2.input2Suffix ? `<span class="text-xs text-slate-400">${escapeHtml(prac2.input2Suffix)}</span>` : ''}`}
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2 pt-1">
                     <button type="button" id="btnPrac2Submit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">
-                      提交检验
+                      提交答案
                     </button>
                   </div>
                 </div>
@@ -2553,9 +2555,6 @@
                 <span class="q-meta-type">${escapeHtml(q.typeName)}</span>
                 <span class="${diffColor}">${escapeHtml(q.difficulty)}</span>
               </div>
-              <div class="q-meta-kp">
-                <span>考点：</span><span class="q-meta-kp-text">${escapeHtml(window.GraphData ? window.GraphData.getDisplayKnowledgeName(q) : (q.knowledge || ''))}</span>
-              </div>
             </div>
 
             <div class="q-card-body text-sm leading-relaxed text-slate-900">
@@ -2583,8 +2582,9 @@
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
                   <span class="screenshot-btn-text">截图复制</span>
                 </button>
-                <button type="button" class="btn-proc-preview-drawer q-aux-btn text-[#0071E3] font-semibold" data-preview-q="${escapeHtml(q.id)}">
-                  <span>详情</span>
+                <button type="button" class="btn-proc-similar btn-open-similar q-aux-btn" data-id="${escapeHtml(q.id)}" data-number="${seqNum}" title="查看使用相同程序性知识的相似变式题">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                  <span>举一反三</span>
                 </button>
               </div>
 
@@ -2709,10 +2709,13 @@
         });
       });
 
-      blockEl.querySelectorAll('.btn-proc-preview-drawer').forEach(btn => {
+      blockEl.querySelectorAll('.btn-proc-similar').forEach(btn => {
         btn.addEventListener('click', () => {
-          const qid = btn.getAttribute('data-preview-q');
-          if (qid) this.openQuestionDrawer(qid);
+          const qid = btn.getAttribute('data-id');
+          const qNum = btn.getAttribute('data-number') || '';
+          if (qid && typeof openSimilarQuestionsModal === 'function') {
+            openSimilarQuestionsModal(qid, qNum);
+          }
         });
       });
 

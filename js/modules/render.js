@@ -135,11 +135,39 @@ function getDifficultyBadgeClass(diff) {
     window.ensureDocxExportLoaded = ensureDocxExportLoaded;
 
     // Switch Main Views (题库 / 题目图谱 / 程序性知识 / 我的组卷 / 试卷预览)
-    function switchView(viewName) {
+    function syncAppUrlHash(viewName, options = {}) {
+      if (options.skipHashSync || typeof window === 'undefined' || !window.location) return;
+      if (viewName === 'procedural') return; // ProceduralView manages #/procedural/<id>
+      if (viewName === 'paper' && state.sharedPaperSession && state.sharedPaperSession.rawHash) {
+        return; // Keep #/share/... while previewing shared paper
+      }
+      const routeMap = {
+        bank: '#/bank',
+        graph: '#/graph',
+        myPapers: (window.MyPapersModule && typeof window.MyPapersModule.getActiveTab === 'function' && window.MyPapersModule.getActiveTab() === 'featured')
+          ? '#/papers/featured'
+          : '#/papers',
+        paper: '#/paper'
+      };
+      const targetHash = routeMap[viewName] || '#/bank';
+      if (window.location.hash === targetHash) return;
+      window._suppressAppHashChange = true;
+      try {
+        window.location.hash = targetHash;
+      } finally {
+        setTimeout(() => { window._suppressAppHashChange = false; }, 0);
+      }
+    }
+    window.syncAppUrlHash = syncAppUrlHash;
+
+    function switchView(viewName, options = {}) {
       if (viewName !== 'paper' && viewName !== 'myPapers' && viewName !== 'graph' && viewName !== 'procedural') viewName = 'bank';
       const prevView = state.currentView;
       if (prevView === 'procedural' && viewName !== 'procedural' && window.ProceduralView && typeof window.ProceduralView.suspendCurrentDetailState === 'function') {
         window.ProceduralView.suspendCurrentDetailState();
+      }
+      if (viewName !== 'paper' || !options.keepSharedSession) {
+        state.sharedPaperSession = null;
       }
       state.currentView = viewName;
       try {
@@ -173,6 +201,7 @@ function getDifficultyBadgeClass(diff) {
       if (mobilePaperBtn) mobilePaperBtn.classList.toggle('is-active', isPaperFamily);
 
       saveUiPreferences();
+      syncAppUrlHash(viewName, options);
       if (viewName === 'myPapers' && window.MyPapersModule && typeof window.MyPapersModule.render === 'function') {
         window.MyPapersModule.render();
       }
@@ -2073,25 +2102,88 @@ function getDifficultyBadgeClass(diff) {
       renderMath();
     }
 
-    function renderPaperHeader(isTeacher) {
+    function renderSharedPaperBanner(shared) {
+      const bannerEl = document.getElementById('sharedPaperBanner');
+      if (!bannerEl) return;
+      if (!shared) {
+        bannerEl.classList.add('hidden');
+        bannerEl.innerHTML = '';
+        return;
+      }
+      const tagsHtml = (shared.tags || []).filter(t => t && t !== '平台精选').map(t =>
+        `<span class="px-2 py-0.5 rounded-full text-[11px] bg-white/80 text-[#005BB5] border border-[#C7E0FF]">${escapeNavText(t)}</span>`
+      ).join('');
+      bannerEl.classList.remove('hidden');
+      bannerEl.innerHTML = `
+        <div class="ui-card px-4 py-3.5 bg-gradient-to-r from-[#EEF6FF] via-[#F5F9FF] to-white border-[#C7E0FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-[#0071E3] text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#0071E3] text-white">收到分享试卷 · 只读预览</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-[#C7E0FF] text-[#0071E3]">${(shared.questionIds || []).length} 题</span>
+                ${shared.grade ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white border border-slate-200 text-slate-700">${escapeNavText(shared.grade)}</span>` : ''}
+                ${tagsHtml}
+              </div>
+              <p class="text-xs text-slate-600 mt-1">
+                当前处于独立只读预览态，不会覆盖您本地试题篮（现有 ${state.selectedIds.size} 题）。可直接投屏、导出 Word、打印，或一键存入「我的组卷」。
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="btnSharedSaveToMine" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">保存到我的组卷</button>
+            <button type="button" id="btnSharedLoadToBasket" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition">载入试题篮改题</button>
+            <button type="button" id="btnSharedExitPreview" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-black/5 transition">退出预览</button>
+          </div>
+        </div>
+      `;
+
+      bannerEl.querySelector('#btnSharedSaveToMine')?.addEventListener('click', () => {
+        if (window.MyPapersModule && typeof window.MyPapersModule.openSavePaperModal === 'function') {
+          window.MyPapersModule.openSavePaperModal({
+            mode: 'importShared',
+            sharedPaper: state.sharedPaperSession
+          });
+        }
+      });
+      bannerEl.querySelector('#btnSharedLoadToBasket')?.addEventListener('click', () => {
+        const cur = state.sharedPaperSession;
+        if (!cur) return;
+        state.sharedPaperSession = null;
+        if (window.MyPapersModule && typeof window.MyPapersModule.loadPaperWithConflictCheck === 'function') {
+          window.MyPapersModule.loadPaperWithConflictCheck(cur, 'paper');
+        }
+      });
+      bannerEl.querySelector('#btnSharedExitPreview')?.addEventListener('click', () => {
+        state.sharedPaperSession = null;
+        switchView('myPapers');
+      });
+    }
+
+    function renderPaperHeader(isTeacher, sharedPaper = null) {
       const headerEl = document.getElementById('paperHeaderSection');
       if (!headerEl) return;
-      const rawTitle = (state.paperTitle || '').trim();
-      const rawSubtitle = (state.paperSubtitle || '').trim();
+      const isShared = Boolean(sharedPaper);
+      const rawTitle = (isShared ? (sharedPaper.title || '') : (state.paperTitle || '')).trim();
+      const rawSubtitle = (isShared ? (sharedPaper.subtitle || '') : (state.paperSubtitle || '')).trim();
       const displayTitle = rawTitle || '题典网智能组卷';
       const safeTitle = escapeNavText(displayTitle);
       const safeSubtitle = escapeNavText(rawSubtitle);
 
       headerEl.innerHTML = `
         <div class="relative group">
-          <h1 id="paperEditableTitle" contenteditable="true" spellcheck="false" title="点击可直接修改试卷主标题（同步应用于打印和 Word 导出）" class="text-xl sm:text-2xl font-bold text-[#1D1D1F] tracking-wide outline-none rounded-lg px-2 py-0.5 hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text">${safeTitle}</h1>
-          <p id="paperEditableSubtitle" contenteditable="true" spellcheck="false" data-placeholder="点击添加副标题或考试说明（如：满分100分 · 45分钟，留空则不打印）" title="点击可直接修改副标题" class="mt-1 text-xs sm:text-sm text-[#6E6E73] outline-none rounded-lg px-2 py-0.5 hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text empty:before:content-[attr(data-placeholder)] empty:before:text-slate-300 ${rawSubtitle ? '' : 'no-print'}" ${rawSubtitle ? '' : 'data-html2canvas-ignore="true"'}>${safeSubtitle}</p>
+          <h1 id="paperEditableTitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" title="${isShared ? '分享试卷只读预览（存入我的组卷后可自由编辑）' : '点击可直接修改试卷主标题（同步应用于打印和 Word 导出）'}" class="text-xl sm:text-2xl font-bold text-[#1D1D1F] tracking-wide outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'}">${safeTitle}</h1>
+          <p id="paperEditableSubtitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" data-placeholder="点击添加副标题或考试说明（如：满分100分 · 45分钟，留空则不打印）" title="${isShared ? '' : '点击可直接修改副标题'}" class="mt-1 text-xs sm:text-sm text-[#6E6E73] outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'} empty:before:content-[attr(data-placeholder)] empty:before:text-slate-300 ${rawSubtitle ? '' : 'no-print'}" ${rawSubtitle ? '' : 'data-html2canvas-ignore="true"'}>${safeSubtitle}</p>
         </div>
         <div class="pt-1.5 text-xs sm:text-sm text-slate-700 tracking-wider font-sans">
           学校：___________　姓名：___________　班级：___________　考号：___________
         </div>
         ${isTeacher ? '<div class="text-xs font-bold text-[#0071E3] font-sans">（教师解析版）</div>' : ''}
       `;
+
+      if (isShared) return;
 
       const titleEl = headerEl.querySelector('#paperEditableTitle');
       const subtitleEl = headerEl.querySelector('#paperEditableSubtitle');
@@ -2135,20 +2227,49 @@ function getDifficultyBadgeClass(diff) {
     // Render Paper View (with Inline Floating Glass Action Pill: ↑ / ↓ / 换一题 / 投屏 / 截图 / 移出)
     function renderPaper() {
       const container = document.getElementById('paperContentContainer');
-      const isTeacher = state.paperViewMode === 'teacher';
-      const isDouble = state.isDoubleColumn;
-      const isAddedOrder = state.paperOrderMode === 'added';
+      const shared = state.sharedPaperSession || null;
+      const isShared = Boolean(shared);
+      const isTeacher = (isShared ? shared.paperViewMode : state.paperViewMode) === 'teacher';
+      const isDouble = Boolean(isShared ? shared.isDoubleColumn : state.isDoubleColumn);
+      const isAddedOrder = (isShared ? shared.paperOrderMode : state.paperOrderMode) === 'added';
+      const answerHeights = (isShared ? (shared.answerSpaceHeights || {}) : state.answerSpaceHeights) || {};
 
-      renderPaperHeader(isTeacher);
+      renderSharedPaperBanner(shared);
+      renderPaperHeader(isTeacher, shared);
+
+      // Sync toolbar toggles to active session (shared or local)
+      document.getElementById('btnLayoutSingle')?.classList.toggle('is-active', !isDouble);
+      document.getElementById('btnLayoutDouble')?.classList.toggle('is-active', isDouble);
+      document.getElementById('btnOrderByAdded')?.classList.toggle('is-active', isAddedOrder);
+      document.getElementById('btnOrderByType')?.classList.toggle('is-active', !isAddedOrder);
+      const teacherToggle = document.getElementById('toggleTeacherMode');
+      if (teacherToggle) teacherToggle.checked = isTeacher;
+
+      const saveToolbarBtn = document.getElementById('btnSavePaperToolbar');
+      if (saveToolbarBtn) saveToolbarBtn.classList.toggle('hidden', isShared);
+
       if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
         window.MyPapersModule.syncSaveButtonState();
       }
+      if (isShared) {
+        const activeBadge = document.getElementById('paperActiveMetaBadge');
+        if (activeBadge) {
+          activeBadge.classList.remove('hidden');
+          activeBadge.innerHTML = `<span class="truncate max-w-[200px]" title="${escapeNavText(shared.title)}">分享预览：${escapeNavText(shared.title)}</span><span class="shrink-0 text-[#0071E3] font-semibold">· 只读</span>`;
+        }
+      }
 
-      const selected = getSelectedQuestions();
+      const selected = isShared
+        ? (() => {
+            const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+            return (shared.questionIds || []).map(id => byId.get(id)).filter(Boolean);
+          })()
+        : getSelectedQuestions();
+
       if (selected.length === 0) {
         container.innerHTML = `
           <div class="py-16 text-center space-y-3 font-sans">
-            <div class="text-sm font-medium text-[#6E6E73]">试题篮中暂无题目</div>
+            <div class="text-sm font-medium text-[#6E6E73]">${isShared ? '该分享试卷中暂无有效题目' : '试题篮中暂无题目'}</div>
             <div class="flex items-center justify-center gap-2">
               <button type="button" id="btnEmptyPaperGoBank" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">去题库选题</button>
               <button type="button" id="btnEmptyPaperGoFeatured" class="btn-secondary px-4 py-1.5 rounded-full text-xs font-medium text-[#0071E3]">选用平台精选卷</button>
@@ -2163,7 +2284,12 @@ function getDifficultyBadgeClass(diff) {
         return;
       }
 
-      const renderPaperQActionBar = (qid, idx, isFirst, isLast) => `
+      const renderPaperQActionBar = (qid, idx, isFirst, isLast) => isShared ? `
+        <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity absolute -top-2.5 right-0 z-10 inline-flex items-center gap-0.5">
+          <button type="button" class="paper-q-act-btn btn-paper-q-spotlight" data-id="${qid}" title="全屏投屏讲解第 ${idx} 题">投屏</button>
+          <button type="button" class="paper-q-act-btn btn-paper-q-screenshot" data-paper-q-idx="${idx}" title="截图复制第 ${idx} 题"><span class="screenshot-btn-text">截图</span></button>
+        </div>
+      ` : `
         <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity absolute -top-2.5 right-0 z-10 inline-flex items-center gap-0.5">
           <button type="button" class="paper-q-act-btn btn-paper-q-move" data-id="${qid}" data-offset="-1" title="上移" ${isFirst ? 'disabled' : ''}>↑</button>
           <button type="button" class="paper-q-act-btn btn-paper-q-move" data-id="${qid}" data-offset="1" title="下移" ${isLast ? 'disabled' : ''}>↓</button>
@@ -2199,7 +2325,7 @@ function getDifficultyBadgeClass(diff) {
                       <div class="leading-relaxed pl-2 border-l-2 border-[#0071E3]">${formatMathHtml(getPreviewExplanation(q) || q.answer || '')}</div>
                     </div>
                   ` : `
-                    <div class="answer-space-resizable border border-dashed border-slate-200 rounded-lg mt-3 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${state.answerSpaceHeights[q.id] || 112}px">
+                    <div class="answer-space-resizable border border-dashed border-slate-200 rounded-lg mt-3 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${answerHeights[q.id] || 112}px">
                       请在此空白区域内书写解题过程与答案
                     </div>
                   `;
@@ -2380,7 +2506,7 @@ function getDifficultyBadgeClass(diff) {
                     <div class="leading-relaxed pl-2 border-l-2 border-[#0071E3]">${formatMathHtml(getPreviewExplanation(q) || q.answer || '')}</div>
                   </div>
                 ` : `
-                  <div class="answer-space-resizable border border-dashed border-slate-200 rounded-lg mt-3 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${state.answerSpaceHeights[q.id] || 112}px">
+                  <div class="answer-space-resizable border border-dashed border-slate-200 rounded-lg mt-3 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${answerHeights[q.id] || 112}px">
                     请在此空白区域内书写解题过程与答案
                   </div>
                 `;

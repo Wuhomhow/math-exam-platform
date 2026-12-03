@@ -448,6 +448,7 @@
     const LAST_VIEW_STORAGE_KEY = 'mathQuestionBank:lastView:v1';
     const UI_PREFS_STORAGE_KEY = 'mathQuestionBank:uiPreferences:v2';
     const MY_PAPERS_STORAGE_KEY = 'mathQuestionBank:myPapers:v1';
+    const MY_FOLDERS_STORAGE_KEY = 'mathQuestionBank:myPaperFolders:v1';
 
     function getAllFeaturedPapers() {
       const result = [];
@@ -538,6 +539,27 @@
         if (typeof showToast === 'function') {
           showToast('浏览器本地存储空间不足或受限，建议导出 JSON 备份以防丢失', 'warn');
         }
+        return false;
+      }
+    }
+
+    function restorePaperFoldersFromStorage() {
+      try {
+        const saved = localStorage.getItem(MY_FOLDERS_STORAGE_KEY);
+        if (!saved) return [];
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(f => f && typeof f === 'object' && typeof f.id === 'string' && typeof f.name === 'string');
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function savePaperFoldersToStorage() {
+      try {
+        localStorage.setItem(MY_FOLDERS_STORAGE_KEY, JSON.stringify(state.paperFolders || []));
+        return true;
+      } catch (error) {
         return false;
       }
     }
@@ -660,6 +682,8 @@
       currentView: 'bank', // 'bank' | 'myPapers' | 'paper' | 'graph' | 'procedural'
       selectedIds: new Set(),
       myPapers: [],
+      paperFolders: [],
+      sharedPaperSession: null,
       activePaperId: null,
       paperTitle: '',
       paperSubtitle: '',
@@ -683,6 +707,7 @@
       quizTimerInterval: null,
     };
     state.myPapers = restoreMyPapersFromStorage();
+    state.paperFolders = restorePaperFoldersFromStorage();
     restoreBasketFromStorage();
     restoreAnswerSpaceHeights();
     restoreUiPreferences();

@@ -13,6 +13,8 @@
   <!-- Question Card Screenshot Engines (html-to-image primary, html2canvas fallback; backup CDNs loaded on demand) -->
   <script defer src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" data-fallback-lib="htmlToImage" data-fallback-src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" data-fallback-lib="html2canvas" data-fallback-src="https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- QR Code Generator for Paper Sharing -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" data-fallback-lib="qrcode" data-fallback-src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -470,6 +472,9 @@
 
   <!-- VIEW 2: 试卷排版与预览中心 (Exam Paper Preview & Print) -->
   <main id="viewPaperPreview" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- 分享试卷独立只读预览提示条 -->
+    <div id="sharedPaperBanner" class="hidden mb-4 no-print"></div>
+
     <!-- Top Action Toolbar -->
     <div class="ui-card px-4 py-3 mb-6 no-print space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -674,6 +679,7 @@
 
   <!-- 5. 业务视图渲染与课堂投屏模块 -->
   <script defer src="js/modules/render.js"></script>
+  <script defer src="js/modules/paper-share.js"></script>
   <script defer src="js/modules/my-papers.js"></script>
   <script defer src="js/modules/spotlight-ink.js"></script>
   <script defer src="js/modules/spotlight.js"></script>

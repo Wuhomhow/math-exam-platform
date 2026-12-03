@@ -792,39 +792,59 @@ function initEvents() {
     }
   });
 
-  // 教师解析模式（精简复选框交互）
+  // 教师解析模式（精简复选框交互，兼容分享只读预览态）
   const teacherToggle = document.getElementById('toggleTeacherMode');
   if (teacherToggle) {
     teacherToggle.addEventListener('change', (e) => {
-      state.paperViewMode = e.target.checked ? 'teacher' : 'student';
-      saveUiPreferences();
+      const mode = e.target.checked ? 'teacher' : 'student';
+      if (state.sharedPaperSession) {
+        state.sharedPaperSession.paperViewMode = mode;
+      } else {
+        state.paperViewMode = mode;
+        saveUiPreferences();
+      }
       renderPaper();
     });
   }
 
-  // 单双栏排版切换
+  // 单双栏排版切换（兼容分享只读预览态）
   const layoutSingle = document.getElementById('btnLayoutSingle');
   const layoutDouble = document.getElementById('btnLayoutDouble');
   if (layoutSingle && layoutDouble) {
     layoutSingle.addEventListener('click', () => {
-      state.isDoubleColumn = false;
+      if (state.sharedPaperSession) {
+        state.sharedPaperSession.isDoubleColumn = false;
+      } else {
+        state.isDoubleColumn = false;
+        saveUiPreferences();
+      }
       layoutSingle.classList.add('is-active');
       layoutDouble.classList.remove('is-active');
-      saveUiPreferences();
       renderPaper();
     });
     layoutDouble.addEventListener('click', () => {
-      state.isDoubleColumn = true;
+      if (state.sharedPaperSession) {
+        state.sharedPaperSession.isDoubleColumn = true;
+      } else {
+        state.isDoubleColumn = true;
+        saveUiPreferences();
+      }
       layoutDouble.classList.add('is-active');
       layoutSingle.classList.remove('is-active');
-      saveUiPreferences();
       renderPaper();
     });
   }
 
   // 题目排列顺序切换（按加入顺序 / 按题型分组）
   function setPaperOrderMode(mode) {
-    state.paperOrderMode = mode === 'type' ? 'type' : 'added';
+    const nextMode = mode === 'type' ? 'type' : 'added';
+    if (state.sharedPaperSession && state.currentView === 'paper') {
+      state.sharedPaperSession.paperOrderMode = nextMode;
+      renderPaper();
+      showToast(nextMode === 'added' ? '已切换为：按加入顺序排列' : '已切换为：按题型分组排列', 'info');
+      return;
+    }
+    state.paperOrderMode = nextMode;
     syncUiToState();
     saveUiPreferences();
     renderBasketDrawer();
@@ -836,19 +856,24 @@ function initEvents() {
   document.getElementById('btnDrawerOrderByAdded')?.addEventListener('click', () => setPaperOrderMode('added'));
   document.getElementById('btnDrawerOrderByType')?.addEventListener('click', () => setPaperOrderMode('type'));
 
-  // 课堂投屏讲题（从试卷预览按当前排卷顺序直接进入投屏）
+  // 课堂投屏讲题（从试卷预览按当前排卷顺序直接进入投屏，兼容分享只读预览态）
   document.getElementById('btnSpotlightPaper')?.addEventListener('click', () => {
-    const selected = typeof getSelectedQuestions === 'function' ? getSelectedQuestions() : [];
+    const shared = state.sharedPaperSession;
+    const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+    const selected = shared
+      ? (shared.questionIds || []).map(id => byId.get(id)).filter(Boolean)
+      : (typeof getSelectedQuestions === 'function' ? getSelectedQuestions() : []);
     if (!selected.length) {
       if (typeof showToast === 'function') showToast('当前试卷暂无题目，请先选题后再开启课堂投屏', 'warn');
       return;
     }
-    const ordered = state.paperOrderMode === 'type'
+    const orderMode = shared ? shared.paperOrderMode : state.paperOrderMode;
+    const ordered = orderMode === 'type'
       ? [
-          ...selected.filter(q => q.type === 'choice'),
-          ...selected.filter(q => q.type === 'blank'),
-          ...selected.filter(q => q.type === 'judge'),
-          ...selected.filter(q => q.type === 'calc')
+          ...selected.filter(q => normalizeQuestionType(q) === 'choice'),
+          ...selected.filter(q => normalizeQuestionType(q) === 'blank'),
+          ...selected.filter(q => normalizeQuestionType(q) === 'judge'),
+          ...selected.filter(q => normalizeQuestionType(q) === 'calc')
         ]
       : selected;
     if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
@@ -856,17 +881,20 @@ function initEvents() {
     }
   });
 
-  // 整卷截图复制、打印与 Word 导出（Word 导出引擎按需加载）
+  // 整卷截图复制、打印与 Word 导出（Word 导出引擎按需加载，兼容分享只读预览态）
   document.getElementById('btnScreenshotPaper')?.addEventListener('click', () => {
-    const selected = typeof getSelectedQuestions === 'function' ? getSelectedQuestions() : [];
-    if (!selected.length) {
+    const shared = state.sharedPaperSession;
+    const hasQuestions = shared
+      ? (shared.questionIds || []).length > 0
+      : (typeof getSelectedQuestions === 'function' && getSelectedQuestions().length > 0);
+    if (!hasQuestions) {
       if (typeof showToast === 'function') showToast('试题篮为空，请先选题后再截图', 'warn');
       return;
     }
     const printArea = document.getElementById('printArea');
     const btn = document.getElementById('btnScreenshotPaper');
-    const isTeacher = state.paperViewMode === 'teacher';
-    const customTitle = (state.paperTitle || '').trim();
+    const isTeacher = (shared ? shared.paperViewMode : state.paperViewMode) === 'teacher';
+    const customTitle = ((shared ? shared.title : state.paperTitle) || '').trim();
     const baseName = customTitle ? customTitle.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40) : '排版试卷';
     if (printArea && typeof window.captureElementScreenshot === 'function') {
       window.captureElementScreenshot(printArea, btn, {
@@ -885,7 +913,7 @@ function initEvents() {
         await window.ensureDocxExportLoaded();
       }
       if (typeof exportWordDoc === 'function') {
-        await exportWordDoc();
+        await exportWordDoc(state.sharedPaperSession || null);
       }
     } catch (err) {
       console.error('Failed to run Word export:', err);
@@ -930,11 +958,61 @@ function bootstrapApp() {
   updateStats();
   renderQuestionList();
   renderBasketDrawer();
-  if (typeof location !== 'undefined' && /^#\/procedural(?:\/|$)/.test(location.hash || '')) {
-    state.currentView = 'procedural';
+  function applyRouteFromHash(rawHash, opts = {}) {
+    const h = String(rawHash || '').trim();
+    if (!h) return false;
+    if (/^#\/share\//.test(h)) {
+      if (window.PaperShareModule && typeof window.PaperShareModule.openSharedHash === 'function') {
+        window.PaperShareModule.openSharedHash(h, { skipHashWrite: true, silent: Boolean(opts.silent) });
+        return true;
+      }
+    }
+    if (/^#\/procedural(?:\/|$)/.test(h)) {
+      switchView('procedural', { skipHashSync: true });
+      return true;
+    }
+    if (/^#\/papers\/featured(?:\/|$)/.test(h)) {
+      if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {
+        window.MyPapersModule.setActiveTab('featured', { skipRender: true });
+      }
+      switchView('myPapers', { skipHashSync: true });
+      return true;
+    }
+    if (/^#\/papers(?:\/|$)/.test(h)) {
+      if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {
+        window.MyPapersModule.setActiveTab('mine', { skipRender: true });
+      }
+      switchView('myPapers', { skipHashSync: true });
+      return true;
+    }
+    if (/^#\/paper(?:\/|$)/.test(h)) {
+      switchView('paper', { skipHashSync: true });
+      return true;
+    }
+    if (/^#\/graph(?:\/|$)/.test(h)) {
+      switchView('graph', { skipHashSync: true });
+      return true;
+    }
+    if (/^#\/bank(?:\/|$)/.test(h)) {
+      switchView('bank', { skipHashSync: true });
+      return true;
+    }
+    return false;
   }
-  switchView(state.currentView);
+
+  const initialHashHandled = (typeof location !== 'undefined') && applyRouteFromHash(location.hash, { silent: false });
+  if (!initialHashHandled) {
+    switchView(state.currentView);
+  }
   setTimeout(renderMath, 80);
+
+  if (!window._appHashRouterBound) {
+    window._appHashRouterBound = true;
+    window.addEventListener('hashchange', () => {
+      if (window._suppressAppHashChange) return;
+      applyRouteFromHash(window.location.hash, { silent: false });
+    });
+  }
 
   // Restore scroll position if saved
   if (state.savedScrollY > 0) {

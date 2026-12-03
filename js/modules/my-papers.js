@@ -1,13 +1,32 @@
+// ==========================================================================
+// 题典网 · 我的组卷管理中心 v2
+// 支持：单层文件夹归档（增删改色 / 拖拽归档 / 安全删目录）、精简卡片与 ⋯ 更多菜单、
+// 零后端 URL 分享联动、卷面题目速览抽屉（单题挑入试题篮）、批量整理模式与 v2 备份兼容
+// ==========================================================================
 (function () {
   const PRESET_GRADES = ['六年级', '初一', '初二', '初三', '高一', '高二', '高三', '综合'];
   const PRESET_TAGS = ['周测', '单元测试', '期中复习', '期末复习', '专题训练', '错题专练', '压轴巩固', '同步作业'];
+  const FOLDER_COLORS = [
+    { id: '#0071E3', name: '苹果蓝' },
+    { id: '#10B981', name: '翠绿' },
+    { id: '#F59E0B', name: '琥珀' },
+    { id: '#EF4444', name: '珊瑚红' },
+    { id: '#8B5CF6', name: '紫罗兰' },
+    { id: '#EC4899', name: '玫红' },
+    { id: '#64748B', name: '石板灰' }
+  ];
 
   const mpState = {
     activeTab: 'mine', // 'mine' | 'featured'
+    activeFolderId: 'all', // 'all' | 'unfiled' | <folderId>
     searchKeyword: '',
     gradeFilter: 'all',
     tagFilter: 'all',
-    sortBy: 'updatedAt' // 'updatedAt' | 'createdAt' | 'count'
+    sortBy: 'updatedAt', // 'updatedAt' | 'createdAt' | 'count'
+    batchMode: false,
+    selectedPaperIds: new Set(),
+    openMenuPaperId: null,
+    backupMenuOpen: false
   };
 
   let _questionByIdCache = null;
@@ -38,6 +57,19 @@
 
   function generatePaperId() {
     return `mp_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  function generateFolderId() {
+    return `fld_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  function getFolders() {
+    return Array.isArray(state.paperFolders) ? state.paperFolders : [];
+  }
+
+  function getFolderById(fid) {
+    if (!fid) return null;
+    return getFolders().find(f => f.id === fid) || null;
   }
 
   function getActivePaper() {
@@ -169,7 +201,7 @@
     }
 
     const activeBadge = document.getElementById('paperActiveMetaBadge');
-    if (activeBadge) {
+    if (activeBadge && !state.sharedPaperSession) {
       if (active) {
         activeBadge.classList.remove('hidden');
         activeBadge.innerHTML = `
@@ -202,7 +234,7 @@
       }
     } else {
       state.selectedIds = new Set(validIds);
-      state.activePaperId = paper.sourceType === 'featured' ? null : paper.id;
+      state.activePaperId = (paper.sourceType === 'featured' || paper.sourceType === 'shared') ? null : paper.id;
       state.paperTitle = paper.title || '';
       state.paperSubtitle = paper.subtitle || '';
       if (paper.paperOrderMode === 'added' || paper.paperOrderMode === 'type') {
@@ -244,9 +276,8 @@
     const curIds = [...state.selectedIds];
     const targetIds = paper.questionIds || [];
 
-    // 无冲突：试题篮为空 / 题目完全相同且无未保存改动 / 当前已保存且无脏改
     const sameAsTarget = isSameIdSequence(curIds, targetIds) &&
-      (paper.sourceType === 'featured' || state.activePaperId === paper.id);
+      (paper.sourceType === 'featured' || paper.sourceType === 'shared' || state.activePaperId === paper.id);
     const hasUnsavedWork = curIds.length > 0 && !sameAsTarget && isCurrentBasketDirty();
 
     if (!hasUnsavedWork) {
@@ -261,9 +292,9 @@
     document.getElementById('loadPaperConflictModal')?.remove();
     const modal = document.createElement('div');
     modal.id = 'loadPaperConflictModal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 no-print';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 no-print';
     modal.innerHTML = `
-      <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">当前试题篮有未保存的选题</h3>
           <button type="button" class="mp-modal-close text-slate-400 hover:text-slate-600 text-lg leading-none px-1">✕</button>
@@ -301,42 +332,327 @@
     });
   }
 
+  // =========================================================================
+  // 文件夹管理（新建 / 重命名换色 / 安全删除 / 移入文件夹）
+  // =========================================================================
+  function createFolder(name, color) {
+    const trimmed = String(name || '').trim().slice(0, 24);
+    if (!trimmed) return null;
+    const folders = getFolders();
+    const dup = folders.find(f => f.name === trimmed);
+    if (dup) return dup;
+    const newFolder = {
+      id: generateFolderId(),
+      name: trimmed,
+      color: color || FOLDER_COLORS[folders.length % FOLDER_COLORS.length].id,
+      order: folders.length,
+      createdAt: Date.now()
+    };
+    state.paperFolders = [...folders, newFolder];
+    if (typeof savePaperFoldersToStorage === 'function') savePaperFoldersToStorage();
+    return newFolder;
+  }
+
+  function movePapersToFolder(paperIds, targetFolderId) {
+    const idSet = new Set(Array.isArray(paperIds) ? paperIds : [paperIds]);
+    if (idSet.size === 0) return;
+    const validFolder = targetFolderId ? getFolderById(targetFolderId) : null;
+    const finalFid = validFolder ? validFolder.id : null;
+    let movedCount = 0;
+    (state.myPapers || []).forEach(p => {
+      if (idSet.has(p.id)) {
+        p.folderId = finalFid;
+        movedCount++;
+      }
+    });
+    if (movedCount > 0) {
+      saveMyPapersToStorage();
+      render();
+      if (typeof showToast === 'function') {
+        showToast(
+          finalFid
+            ? `已将 ${movedCount} 份试卷移入「${validFolder.name}」`
+            : `已将 ${movedCount} 份试卷移至「未归档」`,
+          'success'
+        );
+      }
+    }
+  }
+
+  function openFolderModal(options = {}) {
+    const mode = options.mode || 'create'; // 'create' | 'edit'
+    const folder = mode === 'edit' ? getFolderById(options.folderId) : null;
+    if (mode === 'edit' && !folder) return;
+
+    document.getElementById('mpFolderModal')?.remove();
+    const initialName = folder ? folder.name : '';
+    let selectedColor = folder ? (folder.color || FOLDER_COLORS[0].id) : FOLDER_COLORS[getFolders().length % FOLDER_COLORS.length].id;
+
+    const modal = document.createElement('div');
+    modal.id = 'mpFolderModal';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 no-print';
+    modal.innerHTML = `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">${mode === 'edit' ? '编辑文件夹' : '新建文件夹'}</h3>
+          <button type="button" class="mp-modal-close text-slate-400 hover:text-slate-600 text-lg leading-none px-1">✕</button>
+        </div>
+        <form id="mpFolderForm" class="p-5 space-y-4">
+          <div class="space-y-1.5">
+            <label class="block text-xs font-semibold text-slate-700">文件夹名称 <span class="text-red-500">*</span></label>
+            <input type="text" id="mpFolderNameInput" required maxlength="24" value="${escapeHtml(initialName)}" placeholder="例如：八上整式专题、初三一模冲刺" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-[#0071E3]">
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-semibold text-slate-700">标记颜色</label>
+            <div class="flex items-center gap-2.5" id="mpFolderColorPicker">
+              ${FOLDER_COLORS.map(c => `
+                <button type="button" class="mp-color-dot w-7 h-7 rounded-full flex items-center justify-center transition ${c.id === selectedColor ? 'ring-2 ring-offset-2 ring-slate-800 scale-105' : 'hover:scale-105'}" data-color="${c.id}" style="background-color:${c.id}" title="${c.name}">
+                  ${c.id === selectedColor ? '<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" class="mp-modal-close btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold">取消</button>
+            <button type="submit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">${mode === 'edit' ? '保存修改' : '创建文件夹'}</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.querySelectorAll('.mp-modal-close').forEach(b => b.addEventListener('click', close));
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+    modal.querySelectorAll('.mp-color-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        selectedColor = dot.getAttribute('data-color');
+        modal.querySelectorAll('.mp-color-dot').forEach(d => {
+          const active = d.getAttribute('data-color') === selectedColor;
+          d.className = `mp-color-dot w-7 h-7 rounded-full flex items-center justify-center transition ${active ? 'ring-2 ring-offset-2 ring-slate-800 scale-105' : 'hover:scale-105'}`;
+          d.innerHTML = active ? '<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : '';
+        });
+      });
+    });
+
+    const inputEl = modal.querySelector('#mpFolderNameInput');
+    setTimeout(() => { inputEl?.focus(); inputEl?.select(); }, 30);
+
+    modal.querySelector('#mpFolderForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = (inputEl?.value || '').trim();
+      if (!name) return;
+      if (mode === 'edit' && folder) {
+        folder.name = name.slice(0, 24);
+        folder.color = selectedColor;
+        if (typeof savePaperFoldersToStorage === 'function') savePaperFoldersToStorage();
+        close();
+        render();
+        if (typeof showToast === 'function') showToast(`已更新文件夹「${folder.name}」`, 'success');
+      } else {
+        const created = createFolder(name, selectedColor);
+        close();
+        if (created) {
+          if (typeof options.onCreated === 'function') {
+            options.onCreated(created);
+          } else {
+            mpState.activeFolderId = created.id;
+            render();
+          }
+          if (typeof showToast === 'function') showToast(`已创建文件夹「${created.name}」`, 'success');
+        }
+      }
+    });
+  }
+
+  function openDeleteFolderModal(folder) {
+    if (!folder) return;
+    const countInside = (state.myPapers || []).filter(p => p.folderId === folder.id).length;
+    document.getElementById('mpDeleteFolderModal')?.remove();
+    const modal = document.createElement('div');
+    modal.id = 'mpDeleteFolderModal';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 no-print';
+    modal.innerHTML = `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">删除文件夹</h3>
+          <button type="button" class="mp-modal-close text-slate-400 hover:text-slate-600 text-lg leading-none px-1">✕</button>
+        </div>
+        <div class="p-5 text-xs sm:text-sm text-slate-600 space-y-2">
+          <p>确定删除文件夹「<b class="text-slate-900">${escapeHtml(folder.name)}</b>」吗？</p>
+          <p class="text-xs text-slate-500">${countInside > 0 ? `文件夹内的 <b class="text-[#0071E3]">${countInside}</b> 份试卷不会被删除，将自动移回「未归档」。` : '该文件夹当前为空，删除后不影响任何试卷。'}</p>
+        </div>
+        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+          <button type="button" class="mp-modal-close btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold">取消</button>
+          <button type="button" id="mpConfirmDeleteFolderBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition">确认删除</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.querySelectorAll('.mp-modal-close').forEach(b => b.addEventListener('click', close));
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    modal.querySelector('#mpConfirmDeleteFolderBtn')?.addEventListener('click', () => {
+      state.paperFolders = getFolders().filter(f => f.id !== folder.id);
+      (state.myPapers || []).forEach(p => {
+        if (p.folderId === folder.id) p.folderId = null;
+      });
+      if (mpState.activeFolderId === folder.id) mpState.activeFolderId = 'all';
+      if (typeof savePaperFoldersToStorage === 'function') savePaperFoldersToStorage();
+      saveMyPapersToStorage();
+      close();
+      render();
+      if (typeof showToast === 'function') {
+        showToast(countInside > 0 ? `已删除文件夹「${folder.name}」，${countInside} 份试卷已移回未归档` : `已删除文件夹「${folder.name}」`, 'info');
+      }
+    });
+  }
+
+  function openMoveFolderModal(paperIds) {
+    const ids = Array.isArray(paperIds) ? paperIds : [paperIds];
+    if (ids.length === 0) return;
+    const folders = getFolders();
+    const firstPaper = (state.myPapers || []).find(p => p.id === ids[0]);
+    const currentFid = ids.length === 1 && firstPaper ? (firstPaper.folderId || '') : '';
+
+    document.getElementById('mpMoveFolderModal')?.remove();
+    const modal = document.createElement('div');
+    modal.id = 'mpMoveFolderModal';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 no-print';
+    modal.innerHTML = `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">移入文件夹（共 ${ids.length} 份）</h3>
+          <button type="button" class="mp-modal-close text-slate-400 hover:text-slate-600 text-lg leading-none px-1">✕</button>
+        </div>
+        <div class="p-4 space-y-1.5 max-h-[320px] overflow-y-auto">
+          <button type="button" class="mp-move-target w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-medium transition ${currentFid === '' ? 'bg-[#F2F7FF] border-[#C7E0FF] text-[#0071E3]' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}" data-folder-id="">
+            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span>未归档</span></span>
+            ${currentFid === '' ? '<span class="text-[11px] font-semibold">当前</span>' : ''}
+          </button>
+          ${folders.map(f => {
+            const active = currentFid === f.id;
+            const cnt = (state.myPapers || []).filter(p => p.folderId === f.id).length;
+            return `
+              <button type="button" class="mp-move-target w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-medium transition ${active ? 'bg-[#F2F7FF] border-[#C7E0FF] text-[#0071E3]' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}" data-folder-id="${escapeHtml(f.id)}">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${escapeHtml(f.color || '#0071E3')}"></span>
+                  <span class="truncate">${escapeHtml(f.name)}</span>
+                </span>
+                <span class="text-[11px] opacity-60 shrink-0">${active ? '当前' : `${cnt} 份`}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+          <button type="button" id="mpMoveCreateFolderBtn" class="text-xs font-semibold text-[#0071E3] hover:underline">+ 新建文件夹并移入</button>
+          <button type="button" class="mp-modal-close btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold">取消</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.querySelectorAll('.mp-modal-close').forEach(b => b.addEventListener('click', close));
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+    modal.querySelectorAll('.mp-move-target').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fid = btn.getAttribute('data-folder-id') || null;
+        close();
+        movePapersToFolder(ids, fid);
+        if (mpState.batchMode) {
+          mpState.selectedPaperIds.clear();
+          render();
+        }
+      });
+    });
+
+    modal.querySelector('#mpMoveCreateFolderBtn')?.addEventListener('click', () => {
+      close();
+      openFolderModal({
+        mode: 'create',
+        onCreated: (newFolder) => {
+          movePapersToFolder(ids, newFolder.id);
+          if (mpState.batchMode) {
+            mpState.selectedPaperIds.clear();
+            render();
+          }
+        }
+      });
+    });
+  }
+
+  // =========================================================================
+  // 保存 / 编辑 / 转存分享试卷弹窗（支持选择所属文件夹）
+  // =========================================================================
   function openSavePaperModal(options = {}) {
-    const mode = options.mode || 'save'; // 'save' | 'edit'
+    const mode = options.mode || 'save'; // 'save' | 'edit' | 'importShared'
+    const sharedPaper = mode === 'importShared' ? options.sharedPaper : null;
     const editingPaper = mode === 'edit'
       ? (state.myPapers || []).find(p => p.id === options.paperId)
-      : getActivePaper();
+      : (mode === 'save' ? getActivePaper() : null);
 
     if (mode === 'save' && state.selectedIds.size === 0) {
       if (typeof showToast === 'function') showToast('试题篮为空，请先选择题目后再保存组卷', 'warn');
       return;
     }
     if (mode === 'edit' && !editingPaper) return;
+    if (mode === 'importShared' && !sharedPaper) return;
 
     document.getElementById('savePaperModal')?.remove();
 
-    const curIds = mode === 'edit' ? (editingPaper.questionIds || []) : [...state.selectedIds];
+    const curIds = mode === 'edit'
+      ? (editingPaper.questionIds || [])
+      : (mode === 'importShared' ? (sharedPaper.questionIds || []) : [...state.selectedIds]);
     const inferred = inferDefaultPaperMeta(curIds);
     const canOverwrite = mode === 'save' && Boolean(editingPaper);
 
     const initialTitle = mode === 'edit'
       ? (editingPaper.title || '')
-      : ((state.paperTitle || '').trim() || (editingPaper ? editingPaper.title : inferred.title));
+      : (mode === 'importShared'
+          ? (sharedPaper.title || inferred.title)
+          : ((state.paperTitle || '').trim() || (editingPaper ? editingPaper.title : inferred.title)));
     const initialSubtitle = mode === 'edit'
       ? (editingPaper.subtitle || '')
-      : ((state.paperSubtitle || '').trim() || (editingPaper ? (editingPaper.subtitle || '') : ''));
-    const initialGrade = (editingPaper && editingPaper.grade) ? editingPaper.grade : inferred.grade;
-    const initialTags = new Set(editingPaper && Array.isArray(editingPaper.tags) ? editingPaper.tags : []);
+      : (mode === 'importShared'
+          ? (sharedPaper.subtitle || '')
+          : ((state.paperSubtitle || '').trim() || (editingPaper ? (editingPaper.subtitle || '') : '')));
+    const initialGrade = (mode === 'importShared' && sharedPaper.grade)
+      ? sharedPaper.grade
+      : ((editingPaper && editingPaper.grade) ? editingPaper.grade : inferred.grade);
+    const initialTags = new Set(
+      mode === 'importShared'
+        ? (Array.isArray(sharedPaper.tags) ? sharedPaper.tags.filter(t => t !== '平台精选') : [])
+        : (editingPaper && Array.isArray(editingPaper.tags) ? editingPaper.tags : [])
+    );
+    const initialFolderId = editingPaper
+      ? (editingPaper.folderId || '')
+      : (mpState.activeFolderId !== 'all' && mpState.activeFolderId !== 'unfiled' ? mpState.activeFolderId : '');
+
+    const renderFolderSelectOptions = (selectedId) => {
+      const folders = getFolders();
+      return `
+        <option value="" ${!selectedId ? 'selected' : ''}>未归档</option>
+        ${folders.map(f => `<option value="${escapeHtml(f.id)}" ${f.id === selectedId ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+      `;
+    };
+
+    const modalTitle = mode === 'edit'
+      ? '修改组卷信息'
+      : (mode === 'importShared' ? '保存分享试卷到我的组卷' : '保存到我的组卷');
 
     const modal = document.createElement('div');
     modal.id = 'savePaperModal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 no-print';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 no-print';
     modal.innerHTML = `
-      <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
         <div class="bg-[#0071E3] px-5 py-3.5 flex items-center justify-between text-white">
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
-            <h3 class="text-sm sm:text-base font-bold">${mode === 'edit' ? '编辑组卷信息' : '保存到我的组卷'}</h3>
+            <h3 class="text-sm sm:text-base font-bold">${modalTitle}</h3>
           </div>
           <button type="button" class="mp-modal-close text-white/80 hover:text-white text-lg leading-none px-1">✕</button>
         </div>
@@ -358,7 +674,6 @@
           <div class="space-y-1.5">
             <label class="block text-xs font-semibold text-slate-700">试卷主标题 <span class="text-red-500">*</span></label>
             <input type="text" id="mpInputTitle" required maxlength="80" value="${escapeHtml(initialTitle)}" placeholder="例如：八年级上册整式乘法周测卷（A卷）" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-[#0071E3]">
-            <p class="text-[11px] text-slate-400">主标题将同步显示在试卷预览卷首，并作为 Word 导出标题和默认文件名</p>
           </div>
 
           <div class="space-y-1.5">
@@ -374,9 +689,19 @@
               </select>
             </div>
             <div class="space-y-1.5">
-              <label class="block text-xs font-semibold text-slate-700">自定义标签（空格或逗号分隔）</label>
-              <input type="text" id="mpInputCustomTags" value="${escapeHtml([...initialTags].filter(t => !PRESET_TAGS.includes(t)).join(' '))}" placeholder="例如：一模、A卷" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#0071E3]">
+              <div class="flex items-center justify-between">
+                <label class="block text-xs font-semibold text-slate-700">所属文件夹</label>
+                <button type="button" id="mpInlineNewFolderBtn" class="text-[11px] font-semibold text-[#0071E3] hover:underline">+ 新建</button>
+              </div>
+              <select id="mpInputFolder" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-[#0071E3]">
+                ${renderFolderSelectOptions(initialFolderId)}
+              </select>
             </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-semibold text-slate-700">自定义标签（空格或逗号分隔）</label>
+            <input type="text" id="mpInputCustomTags" value="${escapeHtml([...initialTags].filter(t => !PRESET_TAGS.includes(t)).join(' '))}" placeholder="例如：一模、A卷" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#0071E3]">
           </div>
 
           <div class="space-y-1.5">
@@ -405,6 +730,16 @@
     modal.querySelectorAll('.mp-modal-close').forEach(btn => btn.addEventListener('click', close));
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
 
+    modal.querySelector('#mpInlineNewFolderBtn')?.addEventListener('click', () => {
+      openFolderModal({
+        mode: 'create',
+        onCreated: (created) => {
+          const sel = modal.querySelector('#mpInputFolder');
+          if (sel) sel.innerHTML = renderFolderSelectOptions(created.id);
+        }
+      });
+    });
+
     const selectedTags = new Set(initialTags);
     modal.querySelectorAll('.mp-tag-chip').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -431,6 +766,7 @@
       }
       const subtitle = (modal.querySelector('#mpInputSubtitle')?.value || '').trim();
       const grade = modal.querySelector('#mpInputGrade')?.value || '综合';
+      const folderId = modal.querySelector('#mpInputFolder')?.value || null;
       const customRaw = (modal.querySelector('#mpInputCustomTags')?.value || '').trim();
       const customList = customRaw ? customRaw.split(/[\s,，、;；]+/).map(s => s.trim()).filter(Boolean) : [];
       const finalTags = [...new Set([...[...selectedTags].filter(t => PRESET_TAGS.includes(t)), ...customList])].slice(0, 8);
@@ -440,6 +776,7 @@
         editingPaper.title = title;
         editingPaper.subtitle = subtitle;
         editingPaper.grade = grade;
+        editingPaper.folderId = folderId;
         editingPaper.tags = finalTags;
         editingPaper.updatedAt = now;
         if (state.activePaperId === editingPaper.id) {
@@ -456,6 +793,31 @@
         return;
       }
 
+      if (mode === 'importShared' && sharedPaper) {
+        const newPaper = {
+          id: generatePaperId(),
+          title,
+          subtitle,
+          grade,
+          folderId,
+          tags: finalTags,
+          pinned: false,
+          questionIds: (sharedPaper.questionIds || []).slice(),
+          paperOrderMode: sharedPaper.paperOrderMode || 'added',
+          paperViewMode: sharedPaper.paperViewMode || 'student',
+          isDoubleColumn: Boolean(sharedPaper.isDoubleColumn),
+          answerSpaceHeights: { ...(sharedPaper.answerSpaceHeights || {}) },
+          createdAt: now,
+          updatedAt: now
+        };
+        state.myPapers = [newPaper, ...(state.myPapers || [])];
+        saveMyPapersToStorage();
+        close();
+        if (typeof showToast === 'function') showToast(`已将分享试卷「${title}」保存到我的组卷！`, 'success');
+        if (typeof options.onSaved === 'function') options.onSaved(newPaper);
+        return;
+      }
+
       const saveAction = canOverwrite
         ? (modal.querySelector('input[name="mpSaveAction"]:checked')?.value || 'overwrite')
         : 'new';
@@ -467,6 +829,7 @@
         editingPaper.title = title;
         editingPaper.subtitle = subtitle;
         editingPaper.grade = grade;
+        editingPaper.folderId = folderId;
         editingPaper.tags = finalTags;
         editingPaper.questionIds = questionIds;
         editingPaper.paperOrderMode = state.paperOrderMode || 'added';
@@ -481,6 +844,7 @@
           title,
           subtitle,
           grade,
+          folderId,
           tags: finalTags,
           pinned: false,
           questionIds,
@@ -510,19 +874,24 @@
     });
   }
 
-  function openDeleteConfirmModal(paper) {
+  function openDeleteConfirmModal(papers) {
+    const list = Array.isArray(papers) ? papers : [papers];
+    if (list.length === 0) return;
     document.getElementById('deletePaperConfirmModal')?.remove();
     const modal = document.createElement('div');
     modal.id = 'deletePaperConfirmModal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 no-print';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 no-print';
     modal.innerHTML = `
-      <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-sm w-full overflow-hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full overflow-hidden">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-900">删除组卷确认</h3>
+          <h3 class="text-sm font-bold text-slate-900">${list.length > 1 ? `批量删除 ${list.length} 份组卷` : '删除组卷确认'}</h3>
           <button type="button" class="mp-modal-close text-slate-400 hover:text-slate-600 text-lg leading-none px-1">✕</button>
         </div>
         <div class="p-5 text-xs sm:text-sm text-slate-600 space-y-2">
-          <p>确定删除组卷「<b class="text-slate-900">${escapeHtml(paper.title)}</b>」吗？</p>
+          <p>${list.length > 1
+            ? `确定删除已选中的 <b class="text-red-600">${list.length}</b> 份组卷吗？`
+            : `确定删除组卷「<b class="text-slate-900">${escapeHtml(list[0].title)}</b>」吗？`
+          }</p>
           <p class="text-xs text-slate-400">删除后无法撤销（不影响原题库题目）。</p>
         </div>
         <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
@@ -537,16 +906,20 @@
     modal.querySelectorAll('.mp-modal-close').forEach(btn => btn.addEventListener('click', close));
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
     modal.querySelector('#mpConfirmDeleteBtn')?.addEventListener('click', () => {
-      state.myPapers = (state.myPapers || []).filter(p => p.id !== paper.id);
-      if (state.activePaperId === paper.id) {
+      const delIds = new Set(list.map(p => p.id));
+      state.myPapers = (state.myPapers || []).filter(p => !delIds.has(p.id));
+      if (state.activePaperId && delIds.has(state.activePaperId)) {
         state.activePaperId = null;
       }
+      delIds.forEach(id => mpState.selectedPaperIds.delete(id));
       saveMyPapersToStorage();
       saveUiPreferences();
       close();
       syncSaveButtonState();
       render();
-      if (typeof showToast === 'function') showToast(`已删除组卷「${paper.title}」`, 'info');
+      if (typeof showToast === 'function') {
+        showToast(list.length > 1 ? `已删除 ${list.length} 份组卷` : `已删除组卷「${list[0].title}」`, 'info');
+      }
     });
   }
 
@@ -563,6 +936,7 @@
       title: copyTitle,
       subtitle: sourcePaper.subtitle || '',
       grade: sourcePaper.grade || '初一',
+      folderId: isFromFeatured ? null : (sourcePaper.folderId || null),
       tags: copyTags,
       pinned: false,
       questionIds: Array.isArray(sourcePaper.questionIds) ? sourcePaper.questionIds.slice() : [],
@@ -590,29 +964,171 @@
     render();
   }
 
-  async function directExportWordForPaper(paper) {
-    try {
-      if (typeof exportWordDoc !== 'function' && typeof window.ensureDocxExportLoaded === 'function') {
-        await window.ensureDocxExportLoaded();
+  // =========================================================================
+  // 卷面题目速览抽屉（免载入看题 + 单题挑入试题篮）
+  // =========================================================================
+  function openQuickPeekDrawer(paper, isFeatured = false) {
+    if (!paper) return;
+    document.getElementById('mpQuickPeekDrawerWrap')?.remove();
+
+    const analysis = analyzePaperQuestions(paper.questionIds);
+    let showAnswers = false;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'mpQuickPeekDrawerWrap';
+    wrap.className = 'fixed inset-0 z-50 flex justify-end no-print';
+    wrap.innerHTML = `
+      <div id="mpQuickPeekOverlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px]"></div>
+      <div class="relative z-10 w-full max-w-xl bg-[#F5F5F7] h-full shadow-2xl border-l border-black/10 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 bg-white border-b border-black/5 shrink-0 space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center flex-wrap gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]">${analysis.validQuestions.length} 题速览</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(paper.grade || '综合')}</span>
+                ${isFeatured ? '<span class="px-2 py-0.5 rounded text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200">平台精选</span>' : ''}
+              </div>
+              <h3 class="text-base font-bold text-slate-900 leading-snug break-words">${escapeHtml(paper.title)}</h3>
+            </div>
+            <button type="button" id="mpQuickPeekClose" class="text-slate-400 hover:text-slate-800 p-1.5 rounded-lg hover:bg-slate-100 transition text-lg leading-none shrink-0" title="关闭 (Esc)">✕</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 text-xs">
+            <span class="text-slate-500">只读速览不覆盖当前试题篮，可单题挑入篮中</span>
+            <label class="inline-flex items-center gap-1.5 text-slate-700 font-medium cursor-pointer select-none shrink-0">
+              <input type="checkbox" id="mpQuickPeekAnswerToggle" class="rounded border-slate-300">
+              <span>显示答案与解析</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Question List Body -->
+        <div id="mpQuickPeekBody" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+        <!-- Drawer Footer -->
+        <div class="px-5 py-3 bg-white border-t border-black/5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="mpQuickPeekShareBtn" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium transition">分享试卷</button>
+            <button type="button" id="mpQuickPeekSpotlightBtn" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition">课堂投屏</button>
+          </div>
+          <button type="button" id="mpQuickPeekPreviewBtn" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold transition">进入完整排版预览 &rarr;</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    const bodyEl = wrap.querySelector('#mpQuickPeekBody');
+    const close = () => {
+      document.removeEventListener('keydown', onKeyDown);
+      wrap.remove();
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') close();
+    };
+    document.addEventListener('keydown', onKeyDown);
+
+    const renderQuestions = () => {
+      if (!bodyEl) return;
+      if (analysis.validQuestions.length === 0) {
+        bodyEl.innerHTML = '<div class="py-12 text-center text-xs text-slate-400">该组卷暂无有效题目</div>';
+        return;
       }
-      if (typeof exportWordDoc === 'function') {
-        await exportWordDoc(paper);
+      bodyEl.innerHTML = analysis.validQuestions.map((q, idx) => {
+        const inBasket = state.selectedIds.has(q.id);
+        const qType = typeof normalizeQuestionType === 'function' ? normalizeQuestionType(q) : (q.type || 'calc');
+        const stemHtml = typeof formatMathHtml === 'function' ? formatMathHtml(q.stem) : escapeHtml(q.stem);
+        const optsHtml = (qType === 'choice' && Array.isArray(q.options) && q.options.length > 0)
+          ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2 text-xs text-slate-700">${q.options.map(o => `<div>${typeof formatMathHtml === 'function' ? formatMathHtml(o) : escapeHtml(o)}</div>`).join('')}</div>`
+          : '';
+        const imgHtml = q.image ? `<div class="mt-2"><img src="${escapeHtml(q.image)}" class="max-h-28 max-w-[200px] object-contain rounded border border-slate-100"></div>` : '';
+        const ansHtml = showAnswers ? `
+          <div class="mt-2.5 p-2.5 rounded-lg bg-[#F5F5F7] border border-black/5 text-xs text-slate-700 space-y-1">
+            ${q.answer ? `<div><b>【答案】</b><span class="text-[#0071E3] font-semibold">${typeof formatMathHtml === 'function' ? formatMathHtml(q.answer) : escapeHtml(q.answer)}</span></div>` : ''}
+            ${q.analysis || q.explanation ? `<div class="leading-relaxed text-slate-600"><b>【解析】</b>${typeof formatMathHtml === 'function' ? formatMathHtml(q.analysis || q.explanation) : escapeHtml(q.analysis || q.explanation)}</div>` : ''}
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-white rounded-xl border border-black/[0.06] p-3.5 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-1.5 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] font-bold">#${idx + 1}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${escapeHtml(q.typeName || '')}</span>
+                <span class="text-slate-400">${escapeHtml(q.difficulty || '')}</span>
+              </div>
+              <button type="button" class="mp-peek-toggle-basket px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${inBasket ? 'bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]' : 'bg-slate-100 hover:bg-[#0071E3] hover:text-white text-slate-700'}" data-qid="${escapeHtml(q.id)}">
+                ${inBasket ? '✓ 已在试题篮' : '+ 挑入试题篮'}
+              </button>
+            </div>
+            <div class="text-xs sm:text-[13px] text-slate-800 leading-relaxed">${stemHtml}${imgHtml}${optsHtml}</div>
+            ${ansHtml}
+          </div>
+        `;
+      }).join('');
+
+      bodyEl.querySelectorAll('.mp-peek-toggle-basket').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-qid');
+          if (!qid) return;
+          if (typeof toggleCartItem === 'function') {
+            toggleCartItem(qid);
+          } else {
+            if (state.selectedIds.has(qid)) state.selectedIds.delete(qid);
+            else state.selectedIds.add(qid);
+            if (typeof updateStats === 'function') updateStats();
+            if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
+          }
+          const nowIn = state.selectedIds.has(qid);
+          btn.className = `mp-peek-toggle-basket px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${nowIn ? 'bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]' : 'bg-slate-100 hover:bg-[#0071E3] hover:text-white text-slate-700'}`;
+          btn.textContent = nowIn ? '✓ 已在试题篮' : '+ 挑入试题篮';
+        });
+      });
+
+      if (typeof renderMath === 'function') renderMath();
+    };
+
+    renderQuestions();
+
+    wrap.querySelector('#mpQuickPeekOverlay')?.addEventListener('click', close);
+    wrap.querySelector('#mpQuickPeekClose')?.addEventListener('click', close);
+    wrap.querySelector('#mpQuickPeekAnswerToggle')?.addEventListener('change', e => {
+      showAnswers = Boolean(e.target.checked);
+      renderQuestions();
+    });
+    wrap.querySelector('#mpQuickPeekShareBtn')?.addEventListener('click', () => {
+      if (window.PaperShareModule) window.PaperShareModule.openShareModal(paper, isFeatured);
+    });
+    wrap.querySelector('#mpQuickPeekSpotlightBtn')?.addEventListener('click', () => {
+      const validIds = analysis.validQuestions.map(q => q.id);
+      if (!validIds.length) return;
+      close();
+      if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
+        window.ClassroomSpotlight.open(validIds[0], validIds);
       }
-    } catch (err) {
-      console.error('Direct export word failed:', err);
-      if (typeof showToast === 'function') showToast('Word 导出失败，请稍后重试', 'warn');
-    }
+    });
+    wrap.querySelector('#mpQuickPeekPreviewBtn')?.addEventListener('click', () => {
+      close();
+      loadPaperWithConflictCheck(paper, 'paper');
+    });
   }
 
-  function exportPapersJson(papers, filename) {
+  // =========================================================================
+  // 备份导出与导入（v2 含文件夹，向下兼容 v1）
+  // =========================================================================
+  function exportPapersJson(papers, filename, includeFolders = true) {
     if (!papers || papers.length === 0) {
       if (typeof showToast === 'function') showToast('暂无可导出的组卷', 'warn');
       return;
     }
+    const usedFolderIds = new Set(papers.map(p => p.folderId).filter(Boolean));
+    const exportFolders = includeFolders
+      ? getFolders().filter(f => usedFolderIds.size === 0 || usedFolderIds.has(f.id) || papers.length === (state.myPapers || []).length)
+      : [];
     const payload = {
       app: 'math-exam-platform',
-      schemaVersion: 1,
+      schemaVersion: 2,
       exportedAt: new Date().toISOString(),
+      folders: exportFolders,
       papers
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -640,6 +1156,22 @@
           if (typeof showToast === 'function') showToast('未在 JSON 文件中识别到有效组卷数据', 'warn');
           return;
         }
+
+        // Restore folders if present in v2 backup
+        const folderIdMap = new Map();
+        if (Array.isArray(parsed?.folders)) {
+          parsed.folders.forEach(rawF => {
+            if (!rawF || !rawF.name) return;
+            const existing = getFolders().find(f => f.id === rawF.id || f.name === rawF.name);
+            if (existing) {
+              folderIdMap.set(rawF.id, existing.id);
+            } else {
+              const created = createFolder(rawF.name, rawF.color);
+              if (created) folderIdMap.set(rawF.id, created.id);
+            }
+          });
+        }
+
         const byId = getQuestionByIdMap();
         const existingIds = new Set((state.myPapers || []).map(p => p.id));
         const imported = [];
@@ -650,11 +1182,13 @@
           if (!validIds.length) return;
           const newId = (!raw.id || existingIds.has(raw.id)) ? `${generatePaperId()}_${idx}` : String(raw.id);
           existingIds.add(newId);
+          const mappedFolderId = raw.folderId ? (folderIdMap.get(raw.folderId) || (getFolderById(raw.folderId) ? raw.folderId : null)) : null;
           imported.push({
             id: newId,
             title: String(raw.title || '导入组卷').trim().slice(0, 80),
             subtitle: String(raw.subtitle || '').trim().slice(0, 100),
             grade: String(raw.grade || '综合'),
+            folderId: mappedFolderId,
             tags: Array.isArray(raw.tags) ? raw.tags.map(t => String(t).trim()).filter(Boolean).slice(0, 8) : [],
             pinned: Boolean(raw.pinned),
             questionIds: validIds,
@@ -683,9 +1217,16 @@
     reader.readAsText(file, 'utf-8');
   }
 
+  // =========================================================================
+  // 卡片渲染（精简底部 4 按钮 + 右上角 ⋯ 更多菜单 + 可拖拽归档 + 速览徽章）
+  // =========================================================================
   function renderPaperCardHtml(paper, isFeatured) {
     const analysis = analyzePaperQuestions(paper.questionIds);
     const isActive = !isFeatured && state.activePaperId === paper.id;
+    const isSelected = !isFeatured && mpState.batchMode && mpState.selectedPaperIds.has(paper.id);
+    const folder = !isFeatured && paper.folderId ? getFolderById(paper.folderId) : null;
+    const isMenuOpen = !isFeatured && mpState.openMenuPaperId === paper.id;
+
     const typeParts = [];
     if (analysis.typeCounts.choice) typeParts.push(`单选 ${analysis.typeCounts.choice}`);
     if (analysis.typeCounts.blank) typeParts.push(`填空 ${analysis.typeCounts.blank}`);
@@ -693,17 +1234,29 @@
     if (analysis.typeCounts.calc) typeParts.push(`解答 ${analysis.typeCounts.calc}`);
 
     const tags = Array.isArray(paper.tags) ? paper.tags : [];
+    const canDrag = !isFeatured && !mpState.batchMode;
 
     return `
-      <div class="ui-card p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all hover:border-[#C7E0FF] ${isActive ? 'ring-2 ring-[#0071E3]/25 border-[#0071E3]' : ''}" data-paper-card-id="${escapeHtml(paper.id)}">
+      <div class="mp-paper-card ui-card relative p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all hover:border-[#C7E0FF] ${isSelected ? 'ring-2 ring-[#0071E3] border-[#0071E3] bg-[#F8FBFF]' : (isActive ? 'ring-2 ring-[#0071E3]/25 border-[#0071E3]' : '')} ${mpState.batchMode && !isFeatured ? 'cursor-pointer select-none' : ''}"
+           data-paper-card-id="${escapeHtml(paper.id)}"
+           ${canDrag ? 'draggable="true"' : ''}>
         <div class="space-y-2.5">
           <!-- Card Header -->
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center flex-wrap gap-1.5">
+                ${mpState.batchMode && !isFeatured ? `
+                  <input type="checkbox" class="mp-batch-checkbox w-4 h-4 rounded border-slate-300 text-[#0071E3] cursor-pointer mr-0.5" data-id="${escapeHtml(paper.id)}" ${isSelected ? 'checked' : ''}>
+                ` : ''}
                 ${!isFeatured && paper.pinned ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">置顶</span>' : ''}
                 ${isFeatured ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]">平台精选</span>' : ''}
                 ${isActive ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0071E3] text-white">当前编辑中</span>' : ''}
+                ${folder && mpState.activeFolderId === 'all' ? `
+                  <button type="button" class="mp-card-folder-pill inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition" data-folder-id="${escapeHtml(folder.id)}" title="点击筛选此文件夹">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background-color:${escapeHtml(folder.color || '#0071E3')}"></span>
+                    <span class="truncate max-w-[90px]">${escapeHtml(folder.name)}</span>
+                  </button>
+                ` : ''}
                 <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(paper.grade || '综合')}</span>
                 ${tags.filter(t => t !== '平台精选').map(t => `<span class="px-2 py-0.5 rounded text-[11px] bg-[#F2F7FF] text-[#005BB5] border border-[#E8F2FF]">${escapeHtml(t)}</span>`).join('')}
               </div>
@@ -712,13 +1265,27 @@
             </div>
 
             <div class="shrink-0 flex items-center gap-1">
-              <span class="px-2.5 py-1 rounded-lg bg-[#F2F7FF] border border-[#E8F2FF] text-xs font-bold text-[#0071E3] whitespace-nowrap">
+              <button type="button" class="mp-btn-quick-peek px-2.5 py-1 rounded-lg bg-[#F2F7FF] hover:bg-[#E1EFFF] border border-[#E8F2FF] text-xs font-bold text-[#0071E3] whitespace-nowrap transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="点击速览本卷全部题目（不覆盖当前试题篮）">
                 ${analysis.validQuestions.length} 题
-              </span>
-              ${!isFeatured ? `
+              </button>
+              ${!isFeatured && !mpState.batchMode ? `
                 <button type="button" class="mp-btn-pin p-1.5 rounded-lg border border-transparent hover:border-slate-200 hover:bg-slate-50 transition ${paper.pinned ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}" data-id="${escapeHtml(paper.id)}" title="${paper.pinned ? '取消置顶' : '置顶组卷'}">
                   <svg class="w-4 h-4" fill="${paper.pinned ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
                 </button>
+                <div class="relative">
+                  <button type="button" class="mp-btn-more-menu p-1.5 rounded-lg border border-transparent hover:border-slate-200 hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition ${isMenuOpen ? 'bg-slate-100 text-slate-900' : ''}" data-id="${escapeHtml(paper.id)}" title="更多操作">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+                  </button>
+                  <div class="mp-card-more-popover ${isMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1 w-40 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-30 text-xs">
+                    <button type="button" class="mp-menu-peek w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 flex items-center gap-2" data-id="${escapeHtml(paper.id)}">速览题目</button>
+                    <button type="button" class="mp-menu-edit w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 flex items-center gap-2" data-id="${escapeHtml(paper.id)}">修改标题与标签</button>
+                    <button type="button" class="mp-menu-move-folder w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 flex items-center gap-2" data-id="${escapeHtml(paper.id)}">移入文件夹...</button>
+                    <button type="button" class="mp-menu-duplicate w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 flex items-center gap-2" data-id="${escapeHtml(paper.id)}">复制副本</button>
+                    <button type="button" class="mp-menu-export-json w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 flex items-center gap-2" data-id="${escapeHtml(paper.id)}">导出单卷备份</button>
+                    <div class="my-1 border-t border-slate-100"></div>
+                    <button type="button" class="mp-menu-delete w-full text-left px-3.5 py-2 hover:bg-red-50 text-red-600 font-medium flex items-center gap-2" data-id="${escapeHtml(paper.id)}">删除组卷</button>
+                  </div>
+                </div>
               ` : ''}
             </div>
           </div>
@@ -740,43 +1307,36 @@
           </div>
         </div>
 
-        <!-- Card Footer -->
+        <!-- Card Footer (精简为 4 个高频核心操作) -->
         <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div class="text-[11px] text-slate-400">
             ${isFeatured ? '只读精选卷 · 支持复制后自由改题' : `更新于 ${formatDateTime(paper.updatedAt)}`}
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" class="mp-btn-preview btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">
-              预览排版
-            </button>
-            <button type="button" class="mp-btn-spotlight btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="直接进入全屏课堂投屏讲题模式">
-              课堂投屏
-            </button>
-            <button type="button" class="mp-btn-export-word btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="直接导出该组卷为 Word 文档">
-              导出 Word
-            </button>
-            ${isFeatured ? `
-              <button type="button" class="mp-btn-clone-featured btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}">
-                复制为我的组卷
+          ${!mpState.batchMode ? `
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" class="mp-btn-preview btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">
+                预览排版
               </button>
-            ` : `
-              <button type="button" class="mp-btn-continue-bank btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" title="载入试题篮并返回题库继续增删题目">
-                继续选题
+              <button type="button" class="mp-btn-spotlight btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="直接进入全屏课堂投屏讲题模式">
+                课堂投屏
               </button>
-              <button type="button" class="mp-btn-edit-meta px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0071E3] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="编辑标题与标签">
-                编辑
+              ${isFeatured ? `
+                <button type="button" class="mp-btn-clone-featured btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}">
+                  复制为我的组卷
+                </button>
+              ` : `
+                <button type="button" class="mp-btn-continue-bank btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" title="载入试题篮并返回题库继续增删题目">
+                  继续选题
+                </button>
+              `}
+              <button type="button" class="mp-btn-share btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition inline-flex items-center gap-1" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="生成直达分享链接与二维码">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                <span>分享</span>
               </button>
-              <button type="button" class="mp-btn-duplicate px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0071E3] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="复制一份副本（如制作 A/B 卷）">
-                复制
-              </button>
-              <button type="button" class="mp-btn-export-json px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:text-[#0071E3] hover:bg-slate-100 transition" data-id="${escapeHtml(paper.id)}" title="导出单卷 JSON 备份">
-                备份
-              </button>
-              <button type="button" class="mp-btn-delete px-2 py-1.5 rounded-lg text-xs text-slate-400 hover:text-red-600 hover:bg-red-50 transition" data-id="${escapeHtml(paper.id)}" title="删除组卷">
-                删除
-              </button>
-            `}
-          </div>
+            </div>
+          ` : `
+            <span class="text-xs font-medium ${isSelected ? 'text-[#0071E3]' : 'text-slate-400'}">${isSelected ? '已选中' : '点击卡片勾选'}</span>
+          `}
         </div>
       </div>
     `;
@@ -785,6 +1345,10 @@
   function filterAndSortPapers(list, isFeatured) {
     const kw = (mpState.searchKeyword || '').trim().toLowerCase();
     const filtered = (list || []).filter(p => {
+      if (!isFeatured) {
+        if (mpState.activeFolderId === 'unfiled' && p.folderId && getFolderById(p.folderId)) return false;
+        if (mpState.activeFolderId !== 'all' && mpState.activeFolderId !== 'unfiled' && p.folderId !== mpState.activeFolderId) return false;
+      }
       if (mpState.gradeFilter !== 'all' && p.grade !== mpState.gradeFilter) return false;
       if (mpState.tagFilter !== 'all' && !(Array.isArray(p.tags) && p.tags.includes(mpState.tagFilter))) return false;
       if (kw) {
@@ -811,55 +1375,78 @@
     });
   }
 
+  function renderFolderBarHtml(myPapers) {
+    const folders = getFolders();
+    const validFolderIds = new Set(folders.map(f => f.id));
+    const unfiledCount = myPapers.filter(p => !p.folderId || !validFolderIds.has(p.folderId)).length;
+    const activeCustomFolder = (mpState.activeFolderId !== 'all' && mpState.activeFolderId !== 'unfiled')
+      ? getFolderById(mpState.activeFolderId)
+      : null;
+
+    return `
+      <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+          <button type="button" class="mp-folder-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition border ${mpState.activeFolderId === 'all' ? 'bg-[#0071E3] text-white border-[#0071E3] shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}" data-folder-id="all">
+            <span>全部试卷</span>
+            <span class="opacity-75 text-[11px]">${myPapers.length}</span>
+          </button>
+
+          <button type="button" class="mp-folder-tab mp-folder-dropzone inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition border ${mpState.activeFolderId === 'unfiled' ? 'bg-[#0071E3] text-white border-[#0071E3] shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}" data-folder-id="unfiled" title="可拖拽试卷卡片至此移出文件夹">
+            <span>未归档</span>
+            <span class="opacity-75 text-[11px]">${unfiledCount}</span>
+          </button>
+
+          ${folders.map(f => {
+            const cnt = myPapers.filter(p => p.folderId === f.id).length;
+            const active = mpState.activeFolderId === f.id;
+            return `
+              <button type="button" class="mp-folder-tab mp-folder-dropzone inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition border ${active ? 'bg-[#0071E3] text-white border-[#0071E3] shadow-sm' : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'}" data-folder-id="${escapeHtml(f.id)}" title="点击筛选，或将试卷卡片拖拽至此归档">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${active ? '#FFFFFF' : escapeHtml(f.color || '#0071E3')}"></span>
+                <span class="max-w-[140px] truncate">${escapeHtml(f.name)}</span>
+                <span class="opacity-75 text-[11px]">${cnt}</span>
+              </button>
+            `;
+          }).join('')}
+
+          <button type="button" id="mpBtnNewFolder" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full font-semibold text-[#0071E3] bg-[#F2F7FF] hover:bg-[#E1EFFF] border border-dashed border-[#A8D1FF] transition">
+            <span>+ 新建文件夹</span>
+          </button>
+        </div>
+
+        ${activeCustomFolder ? `
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="mpBtnEditActiveFolder" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:text-[#0071E3] hover:bg-slate-100 transition">重命名 / 换色</button>
+            <button type="button" id="mpBtnDeleteActiveFolder" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-red-600 hover:bg-red-50 transition">删除文件夹</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
   function render() {
     const root = document.getElementById('myPapersWorkspace');
     if (!root) return;
 
     const myPapers = state.myPapers || [];
     const featuredPapers = typeof window.getAllFeaturedPapers === 'function' ? window.getAllFeaturedPapers() : [];
-    const activePaper = getActivePaper();
-    const dirty = isCurrentBasketDirty();
     const isFeaturedTab = mpState.activeTab === 'featured';
+    if (isFeaturedTab && mpState.batchMode) {
+      mpState.batchMode = false;
+      mpState.selectedPaperIds.clear();
+    }
+    if (mpState.activeFolderId !== 'all' && mpState.activeFolderId !== 'unfiled' && !getFolderById(mpState.activeFolderId)) {
+      mpState.activeFolderId = 'all';
+    }
+
     const sourceList = isFeaturedTab ? featuredPapers : myPapers;
     const displayed = filterAndSortPapers(sourceList, isFeaturedTab);
 
     const allGrades = [...new Set(sourceList.map(p => p.grade).filter(Boolean))];
     const allTags = [...new Set(sourceList.flatMap(p => (p.tags || []).filter(t => t !== '平台精选')))];
+    const selectedCount = mpState.selectedPaperIds.size;
 
     root.innerHTML = `
-      <!-- 顶部当前试题篮工作条 -->
-      <div class="ui-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-[#F2F7FF] to-white border-[#E8F2FF]">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-[#0071E3] text-white flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center flex-wrap gap-2">
-              <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">
-                ${activePaper ? escapeHtml(activePaper.title) : (state.paperTitle ? escapeHtml(state.paperTitle) : '当前试题篮（未命名草稿）')}
-              </h2>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white border border-[#C7E0FF] text-[#0071E3]">${state.selectedIds.size} 题</span>
-              ${activePaper && dirty ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">有未保存修改</span>' : ''}
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">
-              ${state.selectedIds.size > 0 ? '可直接进入排版预览、修改主副标题并导出 Word，或保存为我的组卷长期复用' : '试题篮暂无题目，可去题库选题或直接载入下方任意组卷'}
-            </p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="mpBtnGoPaperPreview" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold transition" ${state.selectedIds.size === 0 ? 'disabled' : ''}>
-            进入排版与预览 &rarr;
-          </button>
-          <button type="button" id="mpBtnSaveCurrentDraft" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-semibold transition" ${state.selectedIds.size === 0 ? 'disabled' : ''}>
-            ${activePaper ? '保存更新' : '保存为我的组卷'}
-          </button>
-          <button type="button" id="mpBtnGoBank" class="btn-secondary px-3 py-2 rounded-lg text-xs font-medium transition">
-            去题库选题
-          </button>
-        </div>
-      </div>
-
-      <!-- 主分类切换 + 筛选工具栏 -->
+      <!-- 主分类切换 + 文件夹导航 + 分享/批量/备份工具栏 -->
       <div class="ui-card p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="inline-flex rounded-lg bg-slate-100 border border-slate-200 p-1 text-xs">
@@ -873,17 +1460,36 @@
 
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <input type="file" id="mpImportFileInput" accept=".json,application/json" class="hidden">
-            <button type="button" id="mpBtnImportJson" class="btn-secondary px-3 py-1.5 rounded-lg font-medium transition">
-              导入备份 (.json)
+
+            <button type="button" id="mpBtnOpenShareLink" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-[#0071E3] transition" title="粘贴好友发来的分享链接或微信文案直接预览">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+              <span>打开分享链接</span>
             </button>
-            ${!isFeaturedTab ? `
-              <button type="button" id="mpBtnExportAllJson" class="btn-secondary px-3 py-1.5 rounded-lg font-medium transition" ${myPapers.length === 0 ? 'disabled' : ''}>
-                导出全部备份
+
+            ${!isFeaturedTab && myPapers.length > 0 ? `
+              <button type="button" id="mpBtnToggleBatch" class="px-3 py-1.5 rounded-lg font-medium transition border ${mpState.batchMode ? 'bg-[#0071E3] text-white border-[#0071E3]' : 'btn-secondary border-slate-200'}">
+                ${mpState.batchMode ? '退出批量管理' : '批量管理'}
               </button>
             ` : ''}
+
+            <div class="relative">
+              <button type="button" id="mpBtnBackupMenu" class="btn-secondary inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-medium transition">
+                <span>数据备份</span>
+                <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="mpBackupPopover" class="${mpState.backupMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 w-44 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-30 text-xs">
+                <button type="button" id="mpBtnImportJson" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium">导入备份 (.json)</button>
+                ${!isFeaturedTab ? `
+                  <button type="button" id="mpBtnExportAllJson" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium disabled:opacity-40" ${myPapers.length === 0 ? 'disabled' : ''}>导出全部备份 (.json)</button>
+                ` : ''}
+              </div>
+            </div>
           </div>
         </div>
 
+        ${!isFeaturedTab ? renderFolderBarHtml(myPapers) : ''}
+
+        <!-- 搜索与筛选行 -->
         <div class="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-2.5 text-xs">
           <div class="relative flex-1 min-w-[200px] max-w-md">
             <input type="text" id="mpSearchInput" value="${escapeHtml(mpState.searchKeyword)}" placeholder="搜索试卷标题、备注、标签或核心考点..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#0071E3]">
@@ -915,6 +1521,22 @@
         </div>
       </div>
 
+      <!-- 批量整理操作条 -->
+      ${!isFeaturedTab && mpState.batchMode ? `
+        <div class="ui-card px-4 py-3 bg-[#F2F7FF] border-[#C7E0FF] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-3">
+            <span class="font-semibold text-[#005BB5]">已选择 <b>${selectedCount}</b> 份试卷</span>
+            <button type="button" id="mpBatchSelectAll" class="text-[#0071E3] hover:underline font-medium">全选当前 (${displayed.length})</button>
+            ${selectedCount > 0 ? '<button type="button" id="mpBatchClearSel" class="text-slate-500 hover:text-slate-800">清空选择</button>' : ''}
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="mpBatchMoveFolder" class="btn-primary px-3 py-1.5 rounded-lg font-semibold disabled:opacity-40" ${selectedCount === 0 ? 'disabled' : ''}>移入文件夹</button>
+            <button type="button" id="mpBatchExportJson" class="btn-secondary px-3 py-1.5 rounded-lg font-medium disabled:opacity-40" ${selectedCount === 0 ? 'disabled' : ''}>导出所选备份</button>
+            <button type="button" id="mpBatchDelete" class="px-3 py-1.5 rounded-lg font-semibold text-red-600 bg-white border border-red-200 hover:bg-red-50 disabled:opacity-40 transition" ${selectedCount === 0 ? 'disabled' : ''}>批量删除</button>
+          </div>
+        </div>
+      ` : ''}
+
       <!-- 组卷卡片列表 -->
       ${displayed.length > 0 ? `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -922,67 +1544,125 @@
         </div>
       ` : `
         <div class="ui-card py-14 px-6 text-center space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-[#F2F7FF] border border-[#E8F2FF] text-[#0071E3] flex items-center justify-center mx-auto text-2xl">
-            ${isFeaturedTab ? '📚' : '🗂️'}
+          <div class="w-12 h-12 rounded-2xl bg-[#F2F7FF] border border-[#E8F2FF] text-[#0071E3] flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
           </div>
           <div class="text-sm font-semibold text-slate-800">
-            ${sourceList.length === 0 ? '还没有保存过个人组卷' : '没有符合当前筛选条件的组卷'}
+            ${sourceList.length === 0 ? '还没有保存过个人组卷' : '当前条件下暂无匹配试卷'}
           </div>
           <p class="text-xs text-slate-500 max-w-md mx-auto">
             ${sourceList.length === 0
-              ? '在题库挑好题后，点击顶部「保存为我的组卷」即可永久保存；也可以先去「平台精选」复制现成好卷进行二次修改。'
-              : '试试清空搜索关键词或切换年级、标签筛选条件。'}
+              ? '在题库挑好题后，点击右上角「试题篮 → 保存组卷」即可永久保存；也可以先去「平台精选」复制现成好卷。'
+              : (mpState.activeFolderId !== 'all' ? '当前文件夹下暂无符合条件的试卷，可切换至「全部试卷」查看或拖拽试卷至此文件夹。' : '试试清空搜索关键词或切换年级、标签筛选条件。')}
           </p>
-          ${sourceList.length === 0 ? `
-            <div class="pt-1 flex items-center justify-center gap-2">
-              ${state.selectedIds.size > 0 ? '<button type="button" id="mpEmptySaveNow" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">保存当前试题篮</button>' : ''}
-              <button type="button" id="mpEmptySwitchFeatured" class="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold">看看平台精选 (${featuredPapers.length})</button>
-            </div>
-          ` : ''}
+          <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+            ${!isFeaturedTab && mpState.activeFolderId !== 'all' ? '<button type="button" id="mpEmptyShowAllFolders" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">查看全部试卷</button>' : ''}
+            ${sourceList.length === 0 && state.selectedIds.size > 0 ? '<button type="button" id="mpEmptySaveNow" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">保存当前试题篮</button>' : ''}
+            ${sourceList.length === 0 ? `<button type="button" id="mpEmptySwitchFeatured" class="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold">看看平台精选 (${featuredPapers.length})</button>` : ''}
+          </div>
         </div>
       `}
     `;
 
-    bindWorkspaceEvents(root, featuredPapers);
+    bindWorkspaceEvents(root, featuredPapers, displayed);
     syncSaveButtonState();
   }
 
-  function bindWorkspaceEvents(root, featuredPapers) {
+  function bindWorkspaceEvents(root, featuredPapers, displayed) {
     const findPaper = (id, isFeatured) => {
       if (isFeatured) return featuredPapers.find(p => p.id === id);
       return (state.myPapers || []).find(p => p.id === id);
     };
 
-    root.querySelector('#mpBtnGoPaperPreview')?.addEventListener('click', () => {
-      if (typeof switchView === 'function') switchView('paper');
-    });
-    root.querySelector('#mpBtnSaveCurrentDraft')?.addEventListener('click', () => openSavePaperModal({ mode: 'save' }));
-    root.querySelector('#mpBtnGoBank')?.addEventListener('click', () => {
-      if (typeof switchView === 'function') switchView('bank');
-    });
     root.querySelector('#mpEmptySaveNow')?.addEventListener('click', () => openSavePaperModal({ mode: 'save' }));
+    root.querySelector('#mpEmptyShowAllFolders')?.addEventListener('click', () => {
+      mpState.activeFolderId = 'all';
+      render();
+    });
     root.querySelector('#mpEmptySwitchFeatured')?.addEventListener('click', () => {
-      mpState.activeTab = 'featured';
-      mpState.gradeFilter = 'all';
-      mpState.tagFilter = 'all';
+      setActiveTab('featured');
+    });
+
+    root.querySelector('#mpTabMine')?.addEventListener('click', () => setActiveTab('mine'));
+    root.querySelector('#mpTabFeatured')?.addEventListener('click', () => setActiveTab('featured'));
+
+    root.querySelector('#mpBtnOpenShareLink')?.addEventListener('click', () => {
+      if (window.PaperShareModule) window.PaperShareModule.openReceiveShareModal();
+    });
+
+    root.querySelector('#mpBtnToggleBatch')?.addEventListener('click', () => {
+      mpState.batchMode = !mpState.batchMode;
+      mpState.openMenuPaperId = null;
+      if (!mpState.batchMode) mpState.selectedPaperIds.clear();
       render();
     });
 
-    root.querySelector('#mpTabMine')?.addEventListener('click', () => {
-      if (mpState.activeTab === 'mine') return;
-      mpState.activeTab = 'mine';
-      mpState.gradeFilter = 'all';
-      mpState.tagFilter = 'all';
-      render();
+    // Backup dropdown
+    root.querySelector('#mpBtnBackupMenu')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mpState.backupMenuOpen = !mpState.backupMenuOpen;
+      mpState.openMenuPaperId = null;
+      root.querySelector('#mpBackupPopover')?.classList.toggle('hidden', !mpState.backupMenuOpen);
     });
-    root.querySelector('#mpTabFeatured')?.addEventListener('click', () => {
-      if (mpState.activeTab === 'featured') return;
-      mpState.activeTab = 'featured';
-      mpState.gradeFilter = 'all';
-      mpState.tagFilter = 'all';
-      render();
+    root.querySelector('#mpBackupPopover')?.addEventListener('click', e => e.stopPropagation());
+
+    const fileInput = root.querySelector('#mpImportFileInput');
+    root.querySelector('#mpBtnImportJson')?.addEventListener('click', () => {
+      mpState.backupMenuOpen = false;
+      fileInput?.click();
+    });
+    fileInput?.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleImportJsonFile(f);
+      e.target.value = '';
     });
 
+    root.querySelector('#mpBtnExportAllJson')?.addEventListener('click', () => {
+      mpState.backupMenuOpen = false;
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const fname = `题典网_我的组卷备份_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.json`;
+      exportPapersJson(state.myPapers || [], fname, true);
+    });
+
+    // Folder bar tabs & drag-drop targets
+    root.querySelectorAll('.mp-folder-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fid = btn.getAttribute('data-folder-id') || 'all';
+        mpState.activeFolderId = fid;
+        mpState.openMenuPaperId = null;
+        render();
+      });
+    });
+
+    root.querySelectorAll('.mp-folder-dropzone').forEach(zone => {
+      zone.addEventListener('dragover', e => {
+        e.preventDefault();
+        zone.classList.add('ring-2', 'ring-[#0071E3]', 'scale-105');
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('ring-2', 'ring-[#0071E3]', 'scale-105');
+      });
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('ring-2', 'ring-[#0071E3]', 'scale-105');
+        const draggedPaperId = e.dataTransfer?.getData('text/plain');
+        if (!draggedPaperId) return;
+        const targetFid = zone.getAttribute('data-folder-id');
+        movePapersToFolder([draggedPaperId], targetFid === 'unfiled' ? null : targetFid);
+      });
+    });
+
+    root.querySelector('#mpBtnNewFolder')?.addEventListener('click', () => openFolderModal({ mode: 'create' }));
+    root.querySelector('#mpBtnEditActiveFolder')?.addEventListener('click', () => {
+      openFolderModal({ mode: 'edit', folderId: mpState.activeFolderId });
+    });
+    root.querySelector('#mpBtnDeleteActiveFolder')?.addEventListener('click', () => {
+      const f = getFolderById(mpState.activeFolderId);
+      if (f) openDeleteFolderModal(f);
+    });
+
+    // Search & filters
     const searchInput = root.querySelector('#mpSearchInput');
     if (searchInput) {
       let timer = null;
@@ -999,7 +1679,6 @@
         }, 200);
       });
     }
-
     root.querySelector('#mpFilterGrade')?.addEventListener('change', e => {
       mpState.gradeFilter = e.target.value;
       render();
@@ -1013,21 +1692,144 @@
       render();
     });
 
-    const fileInput = root.querySelector('#mpImportFileInput');
-    root.querySelector('#mpBtnImportJson')?.addEventListener('click', () => fileInput?.click());
-    fileInput?.addEventListener('change', e => {
-      const f = e.target.files && e.target.files[0];
-      if (f) handleImportJsonFile(f);
-      e.target.value = '';
+    // Batch actions
+    root.querySelector('#mpBatchSelectAll')?.addEventListener('click', () => {
+      displayed.forEach(p => mpState.selectedPaperIds.add(p.id));
+      render();
     });
-
-    root.querySelector('#mpBtnExportAllJson')?.addEventListener('click', () => {
+    root.querySelector('#mpBatchClearSel')?.addEventListener('click', () => {
+      mpState.selectedPaperIds.clear();
+      render();
+    });
+    root.querySelector('#mpBatchMoveFolder')?.addEventListener('click', () => {
+      openMoveFolderModal([...mpState.selectedPaperIds]);
+    });
+    root.querySelector('#mpBatchExportJson')?.addEventListener('click', () => {
+      const chosen = (state.myPapers || []).filter(p => mpState.selectedPaperIds.has(p.id));
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
-      const fname = `题典网_我的组卷备份_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.json`;
-      exportPapersJson(state.myPapers || [], fname);
+      exportPapersJson(chosen, `题典网_批量组卷备份_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.json`, true);
+    });
+    root.querySelector('#mpBatchDelete')?.addEventListener('click', () => {
+      const chosen = (state.myPapers || []).filter(p => mpState.selectedPaperIds.has(p.id));
+      if (chosen.length) openDeleteConfirmModal(chosen);
     });
 
+    // Card drag & batch selection
+    root.querySelectorAll('.mp-paper-card').forEach(card => {
+      const pid = card.getAttribute('data-paper-card-id');
+      if (card.getAttribute('draggable') === 'true') {
+        card.addEventListener('dragstart', e => {
+          e.dataTransfer?.setData('text/plain', pid);
+          card.classList.add('opacity-60');
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('opacity-60');
+        });
+      }
+      if (mpState.batchMode && mpState.activeTab === 'mine') {
+        card.addEventListener('click', e => {
+          if (e.target.closest('button')) return;
+          if (mpState.selectedPaperIds.has(pid)) mpState.selectedPaperIds.delete(pid);
+          else mpState.selectedPaperIds.add(pid);
+          render();
+        });
+      }
+    });
+
+    root.querySelectorAll('.mp-batch-checkbox').forEach(cb => {
+      cb.addEventListener('click', e => e.stopPropagation());
+      cb.addEventListener('change', () => {
+        const pid = cb.getAttribute('data-id');
+        if (cb.checked) mpState.selectedPaperIds.add(pid);
+        else mpState.selectedPaperIds.delete(pid);
+        render();
+      });
+    });
+
+    // Folder pill on card header
+    root.querySelectorAll('.mp-card-folder-pill').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const fid = btn.getAttribute('data-folder-id');
+        if (fid) {
+          mpState.activeFolderId = fid;
+          render();
+        }
+      });
+    });
+
+    // Quick peek drawer on "23 题" badge
+    root.querySelectorAll('.mp-btn-quick-peek').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const paper = findPaper(btn.getAttribute('data-id'), btn.getAttribute('data-featured') === '1');
+        if (paper) openQuickPeekDrawer(paper, btn.getAttribute('data-featured') === '1');
+      });
+    });
+
+    // Card "⋯" more menu
+    root.querySelectorAll('.mp-btn-more-menu').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const pid = btn.getAttribute('data-id');
+        mpState.openMenuPaperId = mpState.openMenuPaperId === pid ? null : pid;
+        mpState.backupMenuOpen = false;
+        render();
+      });
+    });
+    root.querySelectorAll('.mp-card-more-popover').forEach(pop => {
+      pop.addEventListener('click', e => e.stopPropagation());
+    });
+    root.querySelectorAll('.mp-menu-peek').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mpState.openMenuPaperId = null;
+        const paper = findPaper(btn.getAttribute('data-id'), false);
+        render();
+        if (paper) openQuickPeekDrawer(paper, false);
+      });
+    });
+    root.querySelectorAll('.mp-menu-edit').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mpState.openMenuPaperId = null;
+        render();
+        openSavePaperModal({ mode: 'edit', paperId: btn.getAttribute('data-id') });
+      });
+    });
+    root.querySelectorAll('.mp-menu-move-folder').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mpState.openMenuPaperId = null;
+        render();
+        openMoveFolderModal([btn.getAttribute('data-id')]);
+      });
+    });
+    root.querySelectorAll('.mp-menu-duplicate').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mpState.openMenuPaperId = null;
+        const paper = findPaper(btn.getAttribute('data-id'), false);
+        if (paper) clonePaperToMine(paper, false);
+      });
+    });
+    root.querySelectorAll('.mp-menu-export-json').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mpState.openMenuPaperId = null;
+        render();
+        const paper = findPaper(btn.getAttribute('data-id'), false);
+        if (!paper) return;
+        const safeName = String(paper.title || '组卷').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40);
+        exportPapersJson([paper], `${safeName}.json`, true);
+      });
+    });
+    root.querySelectorAll('.mp-menu-delete').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mpState.openMenuPaperId = null;
+        render();
+        const paper = findPaper(btn.getAttribute('data-id'), false);
+        if (paper) openDeleteConfirmModal(paper);
+      });
+    });
+
+    // Core 4 card footer buttons
     root.querySelectorAll('.mp-btn-preview').forEach(btn => {
       btn.addEventListener('click', () => {
         const paper = findPaper(btn.getAttribute('data-id'), btn.getAttribute('data-featured') === '1');
@@ -1051,13 +1853,6 @@
       });
     });
 
-    root.querySelectorAll('.mp-btn-export-word').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const paper = findPaper(btn.getAttribute('data-id'), btn.getAttribute('data-featured') === '1');
-        if (paper) directExportWordForPaper(paper);
-      });
-    });
-
     root.querySelectorAll('.mp-btn-clone-featured').forEach(btn => {
       btn.addEventListener('click', () => {
         const paper = findPaper(btn.getAttribute('data-id'), true);
@@ -1072,45 +1867,62 @@
       });
     });
 
-    root.querySelectorAll('.mp-btn-edit-meta').forEach(btn => {
+    root.querySelectorAll('.mp-btn-share').forEach(btn => {
       btn.addEventListener('click', () => {
-        openSavePaperModal({ mode: 'edit', paperId: btn.getAttribute('data-id') });
-      });
-    });
-
-    root.querySelectorAll('.mp-btn-duplicate').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const paper = findPaper(btn.getAttribute('data-id'), false);
-        if (paper) clonePaperToMine(paper, false);
-      });
-    });
-
-    root.querySelectorAll('.mp-btn-export-json').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const paper = findPaper(btn.getAttribute('data-id'), false);
-        if (!paper) return;
-        const safeName = String(paper.title || '组卷').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40);
-        exportPapersJson([paper], `${safeName}.json`);
-      });
-    });
-
-    root.querySelectorAll('.mp-btn-delete').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const paper = findPaper(btn.getAttribute('data-id'), false);
-        if (paper) openDeleteConfirmModal(paper);
+        const isFeat = btn.getAttribute('data-featured') === '1';
+        const paper = findPaper(btn.getAttribute('data-id'), isFeat);
+        if (paper && window.PaperShareModule) {
+          window.PaperShareModule.openShareModal(paper, isFeat);
+        }
       });
     });
 
     root.querySelectorAll('.mp-btn-pin').forEach(btn => {
       btn.addEventListener('click', () => togglePinPaper(btn.getAttribute('data-id')));
     });
+
+    // Global click-outside dismissal for card ⋯ menu and backup popover
+    if (!document.body.dataset.mpOutsideDismissBound) {
+      document.body.dataset.mpOutsideDismissBound = '1';
+      document.addEventListener('click', () => {
+        if (mpState.openMenuPaperId || mpState.backupMenuOpen) {
+          mpState.openMenuPaperId = null;
+          mpState.backupMenuOpen = false;
+          if (state.currentView === 'myPapers') render();
+        }
+      });
+    }
+  }
+
+  function setActiveTab(tab, options = {}) {
+    const next = tab === 'featured' ? 'featured' : 'mine';
+    if (mpState.activeTab === next && !options.force) return;
+    mpState.activeTab = next;
+    mpState.gradeFilter = 'all';
+    mpState.tagFilter = 'all';
+    mpState.openMenuPaperId = null;
+    mpState.backupMenuOpen = false;
+    if (next === 'featured') {
+      mpState.batchMode = false;
+      mpState.selectedPaperIds.clear();
+    }
+    if (!options.skipRender) {
+      render();
+      if (state.currentView === 'myPapers' && typeof window.syncAppUrlHash === 'function') {
+        window.syncAppUrlHash('myPapers');
+      }
+    }
   }
 
   window.MyPapersModule = {
     render,
     openSavePaperModal,
+    loadPaperWithConflictCheck,
+    openQuickPeekDrawer,
     syncSaveButtonState,
     isCurrentBasketDirty,
-    getActivePaper
+    getActivePaper,
+    getActiveTab: () => mpState.activeTab,
+    setActiveTab
   };
 })();

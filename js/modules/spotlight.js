@@ -6,12 +6,20 @@
 // ==========================================================================
 (function () {
   const THEME_STORAGE_KEY = 'mathQuestionBank:spotlightTheme:v1';
-  const SCALE_STORAGE_KEY = 'mathQuestionBank:spotlightScaleIdx:v1';
+  const SCALE_STORAGE_KEY = 'mathQuestionBank:spotlightScaleIdx:v2';
+  const DEFAULT_SCALE_IDX = 5;
   const FONT_SCALES = [
-    { stemPx: 18, optPx: 16, ansPx: 16, label: '90%' },
+    { stemPx: 11, optPx: 10, ansPx: 10, label: '50%' },
+    { stemPx: 13, optPx: 11, ansPx: 11, label: '60%' },
+    { stemPx: 15, optPx: 13, ansPx: 12, label: '70%' },
+    { stemPx: 17, optPx: 15, ansPx: 14, label: '80%' },
+    { stemPx: 19, optPx: 16, ansPx: 15, label: '90%' },
     { stemPx: 21, optPx: 18, ansPx: 17, label: '100%' },
-    { stemPx: 25, optPx: 21, ansPx: 19, label: '120%' },
-    { stemPx: 29, optPx: 24, ansPx: 21, label: '140%' }
+    { stemPx: 23, optPx: 20, ansPx: 19, label: '110%' },
+    { stemPx: 25, optPx: 21, ansPx: 20, label: '120%' },
+    { stemPx: 27, optPx: 23, ansPx: 22, label: '130%' },
+    { stemPx: 29, optPx: 25, ansPx: 24, label: '140%' },
+    { stemPx: 32, optPx: 27, ansPx: 26, label: '150%' }
   ];
 
   const SVG_ICONS = {
@@ -35,6 +43,9 @@
     clear: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg>',
     paper: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
     pinImg: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-4.5-4.5L7 20"/></svg>',
+    sun: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    camera: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
     chevron: '<svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
   };
 
@@ -57,7 +68,7 @@
   const spState = {
     isOpen: false,
     theme: 'light', // 'light' | 'dark'
-    scaleIdx: 1,
+    scaleIdx: DEFAULT_SCALE_IDX,
     playlistIds: [],
     currentIndex: 0,
     revealLevel: 0,
@@ -82,6 +93,7 @@
     spaceUsedForPan: false,
     // Popovers
     navOpen: false,
+    fontMenuOpen: false,
     shapeMenuOpen: false,
     eraserMenuOpen: false,
     styleMenuOpen: false,
@@ -294,12 +306,16 @@
     renderSpotlight();
   }
 
-  function adjustScale(delta) {
-    const next = Math.max(0, Math.min(FONT_SCALES.length - 1, spState.scaleIdx + delta));
+  function setScaleIdx(targetIdx) {
+    const next = Math.max(0, Math.min(FONT_SCALES.length - 1, targetIdx));
     if (next === spState.scaleIdx) return;
     spState.scaleIdx = next;
     saveSpotlightPrefs();
     renderSpotlight();
+  }
+
+  function adjustScale(delta) {
+    setScaleIdx(spState.scaleIdx + delta);
   }
 
   function toggleFullscreen() {
@@ -312,6 +328,7 @@
   }
 
   function closeAllFloatingMenus() {
+    spState.fontMenuOpen = false;
     spState.shapeMenuOpen = false;
     spState.eraserMenuOpen = false;
     spState.styleMenuOpen = false;
@@ -609,6 +626,11 @@
     const styleMenu = modal.querySelector('#spStylePopover');
     if (styleMenu) {
       styleMenu.classList.toggle('hidden', !spState.styleMenuOpen);
+    }
+
+    const fontMenu = modal.querySelector('#spFontPopover');
+    if (fontMenu) {
+      fontMenu.classList.toggle('hidden', !spState.fontMenuOpen);
     }
 
     const paperMenu = modal.querySelector('#spPaperPopover');
@@ -924,7 +946,7 @@
     modal.classList.toggle('spotlight-theme-dark', isDark);
     modal.classList.toggle('is-drawing-mode', spState.inkTool !== 'cursor');
 
-    const scale = FONT_SCALES[spState.scaleIdx] || FONT_SCALES[1];
+    const scale = FONT_SCALES[spState.scaleIdx] || FONT_SCALES[DEFAULT_SCALE_IDX];
     const total = spState.playlistIds.length;
     const pos = spState.currentIndex + 1;
     const isInBasket = typeof state !== 'undefined' && state.selectedIds && state.selectedIds.has(q.id);
@@ -1128,19 +1150,40 @@
             ${isSplit ? '◫ 左题右板' : '▭ 单栏居中'}
           </button>
 
-          <div class="inline-flex rounded-full p-0.5 ${isDark ? 'bg-white/10' : 'bg-black/[0.06]'} text-xs">
-            <button type="button" id="spThemeLight" class="px-2.5 py-1 rounded-full font-medium transition ${!isDark ? 'bg-white text-[#1D1D1F] shadow-sm' : 'text-zinc-300 hover:text-white'}">☀️ 白板</button>
-            <button type="button" id="spThemeDark" class="px-2.5 py-1 rounded-full font-medium transition ${isDark ? 'bg-[#2C303A] text-white shadow-sm' : 'text-[#6E6E73] hover:text-[#1D1D1F]'}">🌙 黑板</button>
+          <button type="button" id="spToggleThemeBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="切换白板 / 黑板模式 (B)">
+            ${isDark ? SVG_ICONS.moon : SVG_ICONS.sun}
+            <span>${isDark ? '黑板' : '白板'}</span>
+          </button>
+
+          <div class="relative inline-flex items-center">
+            <button type="button" id="spFontMenuTrigger" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="调整题目字号 (50%-150%，快捷键 - / +)">
+              <span class="font-bold tracking-tight">Aa</span>
+              <span id="spFontTriggerLabel" class="tabular-nums opacity-85">${scale.label}</span>
+              ${SVG_ICONS.chevron}
+            </button>
+            <div id="spFontPopover" class="${spState.fontMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-3 rounded-2xl border shadow-2xl w-[224px] z-50 space-y-2.5 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] opacity-60 font-medium">题目字号</span>
+                <span id="spFontPopoverLabel" class="text-xs font-semibold tabular-nums ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${scale.label}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="spFontDec" class="w-7 h-7 shrink-0 inline-flex items-center justify-center rounded-full text-xs font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.scaleIdx <= 0 ? 'disabled' : ''} title="缩小字号 (-)">−</button>
+                <input type="range" id="spFontRange" min="0" max="${FONT_SCALES.length - 1}" step="1" value="${spState.scaleIdx}" class="flex-1 min-w-0 accent-[#0071E3] cursor-pointer h-1.5">
+                <button type="button" id="spFontInc" class="w-7 h-7 shrink-0 inline-flex items-center justify-center rounded-full text-xs font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.scaleIdx >= FONT_SCALES.length - 1 ? 'disabled' : ''} title="放大字号 (+)">+</button>
+              </div>
+              <div class="grid grid-cols-4 gap-1 pt-1 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+                ${[0, 3, 5, 10].map(idx => {
+                  const s = FONT_SCALES[idx];
+                  const active = spState.scaleIdx === idx;
+                  return `<button type="button" class="sp-font-preset px-1.5 py-1 rounded-lg text-[11px] font-medium tabular-nums transition ${active ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/5 hover:bg-white/15 text-zinc-300' : 'bg-black/[0.04] hover:bg-black/10 text-[#1D1D1F]')}" data-scale-idx="${idx}">${s.label}</button>`;
+                }).join('')}
+              </div>
+            </div>
           </div>
 
-          <div class="inline-flex items-center rounded-full px-1 py-0.5 ${isDark ? 'bg-white/10 text-zinc-200' : 'bg-black/[0.06] text-[#1D1D1F]'} text-xs">
-            <button type="button" id="spFontDec" class="px-2 py-0.5 rounded-full hover:bg-black/10 disabled:opacity-30 font-semibold" ${spState.scaleIdx <= 0 ? 'disabled' : ''} title="缩小字号 (-)">A-</button>
-            <span class="px-1 text-[11px] opacity-75 select-none">${scale.label}</span>
-            <button type="button" id="spFontInc" class="px-2 py-0.5 rounded-full hover:bg-black/10 disabled:opacity-30 font-semibold" ${spState.scaleIdx >= FONT_SCALES.length - 1 ? 'disabled' : ''} title="放大字号 (+)">A+</button>
-          </div>
-
-          <button type="button" id="spBoardScreenshotBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将题目与完整手写板书合成为高清图片并复制">
-            <span class="screenshot-btn-text">📷 板书截图</span>
+          <button type="button" id="spBoardScreenshotBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将题目与完整手写板书合成为高清图片并复制">
+            ${SVG_ICONS.camera}
+            <span class="screenshot-btn-text">板书截图</span>
           </button>
 
           <button type="button" id="spFullscreenBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="浏览器原生全屏 (F)">
@@ -1262,15 +1305,53 @@
 
   function bindSpotlightEvents(modal, q, inkRec) {
     modal.querySelector('#spCloseBtn')?.addEventListener('click', close);
-    modal.querySelector('#spThemeLight')?.addEventListener('click', () => toggleTheme('light'));
-    modal.querySelector('#spThemeDark')?.addEventListener('click', () => toggleTheme('dark'));
+    modal.querySelector('#spToggleThemeBtn')?.addEventListener('click', () => toggleTheme());
     modal.querySelector('#spToggleLayoutBtn')?.addEventListener('click', toggleLayout);
     modal.querySelector('#spSwitchToSplitHint')?.addEventListener('click', () => {
       spState.layoutOverride = 'split';
       renderSpotlight();
     });
-    modal.querySelector('#spFontDec')?.addEventListener('click', () => adjustScale(-1));
-    modal.querySelector('#spFontInc')?.addEventListener('click', () => adjustScale(1));
+    modal.querySelector('#spFontMenuTrigger')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !spState.fontMenuOpen;
+      closeAllFloatingMenus();
+      spState.fontMenuOpen = next;
+      syncInkToolbarUi();
+    });
+    modal.querySelector('#spFontPopover')?.addEventListener('click', (e) => e.stopPropagation());
+    modal.querySelector('#spFontDec')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      adjustScale(-1);
+    });
+    modal.querySelector('#spFontInc')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      adjustScale(1);
+    });
+    const fontRangeEl = modal.querySelector('#spFontRange');
+    if (fontRangeEl) {
+      fontRangeEl.addEventListener('input', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(e.target.value, 10);
+        const s = FONT_SCALES[idx];
+        if (!s) return;
+        const tLabel = modal.querySelector('#spFontTriggerLabel');
+        const pLabel = modal.querySelector('#spFontPopoverLabel');
+        if (tLabel) tLabel.textContent = s.label;
+        if (pLabel) pLabel.textContent = s.label;
+      });
+      fontRangeEl.addEventListener('change', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(e.target.value, 10);
+        if (Number.isInteger(idx)) setScaleIdx(idx);
+      });
+    }
+    modal.querySelectorAll('.sp-font-preset').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(btn.getAttribute('data-scale-idx'), 10);
+        if (Number.isInteger(idx)) setScaleIdx(idx);
+      });
+    });
     modal.querySelector('#spFullscreenBtn')?.addEventListener('click', toggleFullscreen);
     modal.querySelector('#spPrevBtn')?.addEventListener('click', () => stepQuestion(-1));
     modal.querySelector('#spNextBtn')?.addEventListener('click', () => stepQuestion(1));
@@ -1562,7 +1643,7 @@
     if (!modal.dataset.popoverDismissBound) {
       modal.dataset.popoverDismissBound = '1';
       modal.addEventListener('click', () => {
-        if (spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
+        if (spState.fontMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
           closeAllFloatingMenus();
           syncInkToolbarUi();
         }
@@ -1650,7 +1731,7 @@
           spState.activeSelectionSurface.clearSelection();
           return;
         }
-        if (spState.navOpen || spState.variantOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
+        if (spState.navOpen || spState.variantOpen || spState.fontMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
           spState.navOpen = false;
           spState.variantOpen = false;
           closeAllFloatingMenus();

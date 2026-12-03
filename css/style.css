@@ -1648,6 +1648,31 @@
       color: #FFFFFF !important;
     }
 
+    /* 跟着操作练习二：清晰可辨识的填空输入框（覆盖全局无边框搜索框样式） */
+    .proc-prac-input {
+      background-color: #FFFFFF !important;
+      border: 1.5px solid #CBD5E1 !important;
+      border-radius: 9px !important;
+      color: var(--color-text-main);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+    .proc-prac-input::placeholder {
+      color: #94A3B8;
+      font-weight: 400;
+      font-size: 0.78rem;
+    }
+    .proc-prac-input:hover {
+      border-color: #93C5FD !important;
+      background-color: #FAFBFD !important;
+    }
+    .proc-prac-input:focus {
+      outline: none !important;
+      background-color: #FFFFFF !important;
+      border-color: var(--color-primary) !important;
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16) !important;
+    }
+
     /* 程序性知识左侧章节目录树：年级分组 + 章节折叠卡（解决默认 details/summary 拥挤问题） */
     .nav-grade-card {
       border-radius: 12px;

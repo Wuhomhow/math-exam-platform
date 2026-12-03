@@ -1648,6 +1648,111 @@
       color: #FFFFFF !important;
     }
 
+    /* 程序性知识左侧章节目录树：年级分组 + 章节折叠卡（解决默认 details/summary 拥挤问题） */
+    .nav-grade-card {
+      border-radius: 12px;
+      background: transparent;
+    }
+    .nav-grade-card > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: 10px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--color-text-main);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+    .nav-grade-card > summary::-webkit-details-marker {
+      display: none;
+    }
+    .nav-grade-card > summary:hover {
+      background-color: rgba(0, 0, 0, 0.035);
+    }
+    .nav-grade-card > summary .proc-nav-chevron {
+      width: 0.875rem;
+      height: 0.875rem;
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+      transition: transform var(--transition-fast);
+    }
+    .nav-grade-card:not([open]) > summary .proc-nav-chevron {
+      transform: rotate(-90deg);
+    }
+    .nav-grade-content {
+      padding: 0.4rem 0 0.25rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    #procChapterSidebar details.nav-chapter-group-card {
+      margin-bottom: 0;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--color-card-bg);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    #procChapterSidebar details.nav-chapter-group-card:hover {
+      border-color: rgba(0, 113, 227, 0.24);
+    }
+    #procChapterSidebar details.nav-chapter-group-card[open] {
+      border-color: rgba(0, 113, 227, 0.22);
+      box-shadow: 0 2px 8px rgba(0, 113, 227, 0.04);
+    }
+    #procChapterSidebar details.nav-chapter-group-card > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.58rem 0.72rem;
+      background: #FAFAFC;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--color-text-main);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+    #procChapterSidebar details.nav-chapter-group-card > summary::-webkit-details-marker {
+      display: none;
+    }
+    #procChapterSidebar details.nav-chapter-group-card > summary:hover {
+      background-color: var(--color-primary-bg);
+      color: var(--color-primary);
+    }
+    #procChapterSidebar details.nav-chapter-group-card[open] > summary {
+      background-color: #F7FAFF;
+      color: var(--color-primary-dark);
+    }
+    #procChapterSidebar details.nav-chapter-group-card > summary .proc-nav-chevron {
+      width: 0.8rem;
+      height: 0.8rem;
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+      transition: transform var(--transition-fast);
+    }
+    #procChapterSidebar details.nav-chapter-group-card:not([open]) > summary .proc-nav-chevron {
+      transform: rotate(-90deg);
+    }
+    #procChapterSidebar details.nav-chapter-group-card > .nav-chapter-group-content {
+      padding: 0.42rem 0.48rem 0.48rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      background: var(--color-card-bg);
+      border-top: 1px solid var(--color-border-light);
+    }
+
     @media (max-width: 1023px) {
       .proc-sidebar-panel {
         display: none;

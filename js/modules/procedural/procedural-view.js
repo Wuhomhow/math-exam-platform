@@ -1121,12 +1121,17 @@
             const shouldOpenGroup = isSearching || groupHasActive || ProceduralState.gradeFilter !== 'all';
 
             return `
-              <details class="nav-chapter-group-card mb-2" ${shouldOpenGroup ? 'open' : ''}>
+              <details class="nav-chapter-group-card" ${shouldOpenGroup ? 'open' : ''}>
                 <summary>
-                  <span>${escapeHtml(chObj.name)}</span>
-                  <span class="nav-chapter-group-badge">${orderedSections.length} 节</span>
+                  <span class="min-w-0 flex-1 truncate" title="${escapeHtml(chObj.name)}">${escapeHtml(chObj.name)}</span>
+                  <span class="inline-flex items-center gap-1.5 shrink-0">
+                    <span class="nav-chapter-group-badge">${orderedSections.length} 节</span>
+                    <svg class="proc-nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </span>
                 </summary>
-                <div class="nav-chapter-group-content space-y-1">
+                <div class="nav-chapter-group-content">
                   ${orderedSections.map(sec => {
                     sec.procs.sort((a, b) => a.inSecOrder - b.inSecOrder);
                     const active = sec.id === currentSectionId;
@@ -1146,19 +1151,22 @@
           return `
             <details class="nav-grade-card" ${shouldOpenGrade ? 'open' : ''}>
               <summary>
-                <span>${escapeHtml(gMeta.title)}</span>
-                <span class="text-xs font-semibold text-slate-500">${gCols.length} 项</span>
+                <span class="inline-flex items-center gap-1.5 min-w-0">
+                  <svg class="proc-nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                  <span class="truncate">${escapeHtml(gMeta.title)}</span>
+                </span>
+                <span class="text-xs font-semibold text-slate-500 shrink-0">${gCols.length} 项</span>
               </summary>
               <div class="nav-grade-content">
-                <div class="space-y-1">
-                  ${groupCardsHtml}
-                </div>
+                ${groupCardsHtml}
               </div>
             </details>
           `;
         }).join('');
 
-      chapterNavEl.innerHTML = `<div class="space-y-2.5">${gradeCardsHtml}</div>`;
+      chapterNavEl.innerHTML = `<div class="space-y-3">${gradeCardsHtml}</div>`;
 
       chapterNavEl.querySelectorAll('.proc-sec-btn').forEach(btn => {
         btn.addEventListener('click', () => {

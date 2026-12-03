@@ -7,6 +7,7 @@
 (function () {
   const THEME_STORAGE_KEY = 'mathQuestionBank:spotlightTheme:v1';
   const SCALE_STORAGE_KEY = 'mathQuestionBank:spotlightScaleIdx:v2';
+  const BOARD_PREFS_STORAGE_KEY = 'mathQuestionBank:spotlightBoardPrefs:v1';
   const DEFAULT_SCALE_IDX = 5;
   const FONT_SCALES = [
     { stemPx: 11, optPx: 10, ansPx: 10, label: '50%' },
@@ -113,6 +114,19 @@
     if (Number.isInteger(savedScale) && savedScale >= 0 && savedScale < FONT_SCALES.length) {
       spState.scaleIdx = savedScale;
     }
+    const rawBoardPrefs = localStorage.getItem(BOARD_PREFS_STORAGE_KEY);
+    if (rawBoardPrefs) {
+      const bp = JSON.parse(rawBoardPrefs);
+      if (bp && typeof bp === 'object') {
+        if (['blank', 'grid', 'dot', 'ruled'].includes(bp.scratchPattern)) spState.scratchPattern = bp.scratchPattern;
+        if (typeof bp.snapToGrid === 'boolean') spState.snapToGrid = bp.snapToGrid;
+        if (typeof bp.pressureEnabled === 'boolean') spState.pressureEnabled = bp.pressureEnabled;
+        if (typeof bp.holdToShape === 'boolean') spState.holdToShape = bp.holdToShape;
+        if (Number.isInteger(bp.splitLeftPct) && bp.splitLeftPct >= 28 && bp.splitLeftPct <= 68) {
+          spState.splitLeftPct = bp.splitLeftPct;
+        }
+      }
+    }
   } catch (_) {}
 
   function escapeHtml(str) {
@@ -196,6 +210,13 @@
     try {
       localStorage.setItem(THEME_STORAGE_KEY, spState.theme);
       localStorage.setItem(SCALE_STORAGE_KEY, String(spState.scaleIdx));
+      localStorage.setItem(BOARD_PREFS_STORAGE_KEY, JSON.stringify({
+        scratchPattern: spState.scratchPattern,
+        snapToGrid: spState.snapToGrid,
+        pressureEnabled: spState.pressureEnabled,
+        holdToShape: spState.holdToShape,
+        splitLeftPct: spState.splitLeftPct
+      }));
     } catch (_) {}
   }
 
@@ -231,6 +252,9 @@
   }
 
   function close() {
+    if (window.SpotlightInk && typeof window.SpotlightInk.flushPendingSaves === 'function') {
+      window.SpotlightInk.flushPendingSaves(false);
+    }
     if (document.fullscreenElement) {
       try { document.exitFullscreen(); } catch (_) {}
     }
@@ -251,6 +275,9 @@
 
   function jumpToIndex(targetIdx) {
     if (targetIdx < 0 || targetIdx >= spState.playlistIds.length) return;
+    if (window.SpotlightInk && typeof window.SpotlightInk.flushPendingSaves === 'function') {
+      window.SpotlightInk.flushPendingSaves(false);
+    }
     spState.currentIndex = targetIdx;
     spState.revealLevel = 0;
     spState.pickedOptionIdx = -1;
@@ -372,6 +399,7 @@
 
   function togglePressure() {
     spState.pressureEnabled = !spState.pressureEnabled;
+    saveSpotlightPrefs();
     syncInkToolbarUi();
     if (typeof showToast === 'function') {
       showToast(spState.pressureEnabled ? '已开启数位板压感笔锋' : '已切换为匀速签字笔模式', 'info');
@@ -380,6 +408,7 @@
 
   function toggleHoldToShape() {
     spState.holdToShape = !spState.holdToShape;
+    saveSpotlightPrefs();
     syncInkToolbarUi();
     if (typeof showToast === 'function') {
       showToast(spState.holdToShape ? '已开启“一笔成型”：画完图形停顿 0.35s 自动规整' : '已关闭一笔成型', 'info');
@@ -388,6 +417,7 @@
 
   function toggleSnapToGrid() {
     spState.snapToGrid = !spState.snapToGrid;
+    saveSpotlightPrefs();
     syncInkToolbarUi();
     if (typeof showToast === 'function') {
       showToast(spState.snapToGrid ? '已开启网格交点吸附（方格/点阵下画图形自动对齐）' : '已关闭网格吸附', 'info');
@@ -724,8 +754,41 @@
     }
   }
 
+  function syncInkSaveBadge(statusInfo) {
+    const badge = document.getElementById('spInkSaveBadge');
+    if (!badge) return;
+    const qid = spState.playlistIds[spState.currentIndex];
+    const hasInk = Boolean(qid && window.SpotlightInk && window.SpotlightInk.hasAnyInkForQuestion(qid));
+    const status = statusInfo?.status || (window.SpotlightInk ? window.SpotlightInk.getSaveState().status : 'idle');
+    const isDark = spState.theme === 'dark';
+
+    if (status === 'saving') {
+      badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium transition ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}`;
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span><span>保存中…</span>';
+      badge.title = '正在将当前板书自动保存到本地浏览器';
+      return;
+    }
+    if (status === 'error') {
+      badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/15 text-amber-500 transition';
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>本地保存受限</span>';
+      badge.title = '浏览器本地存储空间受限，当前仅在内存中保留板书';
+      return;
+    }
+    if (hasInk) {
+      badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium transition ${isDark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-500/10 text-emerald-700'}`;
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>已存本地</span>';
+      badge.title = '演算板与题干批注已自动保存到本地，刷新或下次打开该题将自动恢复';
+      return;
+    }
+    badge.className = 'hidden';
+    badge.innerHTML = '';
+  }
+
   function renderNavigatorPopoverHtml(isDark) {
     if (!spState.navOpen) return '';
+    const savedInPlaylist = window.SpotlightInk && typeof window.SpotlightInk.getSavedQuestionCount === 'function'
+      ? window.SpotlightInk.getSavedQuestionCount(spState.playlistIds)
+      : 0;
     const itemsHtml = spState.playlistIds.map((id, idx) => {
       const itemQ = getQuestionById(id);
       const isCur = idx === spState.currentIndex;
@@ -739,7 +802,7 @@
         }" data-jump-idx="${idx}" title="跳至第 ${idx + 1} 题（${escapeHtml(itemQ?.typeName || '')}）">
           <span class="text-sm leading-tight">${idx + 1}</span>
           <span class="text-[10px] opacity-75 mt-0.5">${tag}</span>
-          ${hasInk ? `<span class="absolute top-1 right-1 w-2 h-2 rounded-full ${isCur ? 'bg-amber-300' : 'bg-[#E11D48]'}" title="该题已有手写板书"></span>` : ''}
+          ${hasInk ? `<span class="absolute top-1 right-1 w-2 h-2 rounded-full ${isCur ? 'bg-amber-300' : 'bg-[#E11D48]'}" title="该题已有本地保存的板书"></span>` : ''}
         </button>
       `;
     }).join('');
@@ -749,13 +812,19 @@
         <div class="flex items-center justify-between mb-3">
           <div class="text-xs font-bold flex items-center gap-2">
             <span>题目速跳矩阵（共 ${spState.playlistIds.length} 题）</span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-normal opacity-70"><span class="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>红点表示已有板书</span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-normal opacity-70"><span class="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>红点表示已存本地板书</span>
           </div>
           <button type="button" id="spCloseNavPopover" class="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5">✕</button>
         </div>
         <div class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-[52vh] overflow-y-auto pr-1">
           ${itemsHtml}
         </div>
+        ${savedInPlaylist > 0 ? `
+          <div class="mt-3 pt-2.5 border-t flex items-center justify-between text-[11px] ${isDark ? 'border-white/10 text-zinc-400' : 'border-black/5 text-[#6E6E73]'}">
+            <span>本组已自动保存 <b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">${savedInPlaylist}</b> 题板书到本地</span>
+            <button type="button" id="spClearPlaylistInkBtn" class="px-2 py-0.5 rounded-md font-semibold text-rose-500 hover:bg-rose-500/10 transition" title="清除当前队列所有题目的本地保存板书">清空本组板书</button>
+          </div>
+        ` : ''}
       </div>
     `;
   }
@@ -1075,6 +1144,7 @@
               ${q.image ? `
                 <button type="button" class="sp-pin-img-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="把左侧题目配图复制贴入当前演算板">${SVG_ICONS.pinImg}<span>贴入原图</span></button>
               ` : ''}
+              <span id="spInkSaveBadge" class="hidden"></span>
             </div>
 
             <div class="flex items-center gap-1.5">
@@ -1252,6 +1322,9 @@
           autoPenOnStylus: false,
           onMutated: () => {
             spState.lastActiveSurface = 'stem';
+            if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
+              window.SpotlightInk.scheduleSave(q.id);
+            }
             syncInkToolbarUi();
           },
           onSelectionChange: (info) => updateLassoActionBar(spState.stemSurface, info),
@@ -1272,6 +1345,9 @@
             onAutoActivatePen: () => setInkTool('pen'),
             onMutated: () => {
               spState.lastActiveSurface = 'scratch';
+              if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
+                window.SpotlightInk.scheduleSave(q.id);
+              }
               syncInkToolbarUi();
             },
             onCameraChange: (cam) => {
@@ -1279,6 +1355,13 @@
               syncZoomLabel(cam);
               if (spState.scratchSurface && spState.scratchSurface.selectedIds.size > 0) {
                 spState.scratchSurface.notifySelectionChange();
+              }
+              if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
+                window.SpotlightInk.scheduleSave(q.id, {
+                  delayMs: window.SpotlightInk.CAMERA_SAVE_DEBOUNCE_MS || 850,
+                  onlyIfNonEmpty: true,
+                  silent: true
+                });
               }
             },
             onSelectionChange: (info) => updateLassoActionBar(spState.scratchSurface, info),
@@ -1293,6 +1376,7 @@
 
     bindSpotlightEvents(modal, q, inkRec);
     syncInkToolbarUi();
+    syncInkSaveBadge();
 
     if (typeof renderMath === 'function') {
       renderMath();
@@ -1396,6 +1480,17 @@
       spState.navOpen = false;
       renderSpotlight();
     });
+    modal.querySelector('#spClearPlaylistInkBtn')?.addEventListener('click', async () => {
+      if (!window.SpotlightInk || typeof window.SpotlightInk.clearQuestionsInk !== 'function') return;
+      const ok = window.confirm('确定清空当前队列所有题目的本地保存板书吗？清空后将无法撤回。');
+      if (!ok) return;
+      const count = await window.SpotlightInk.clearQuestionsInk(spState.playlistIds);
+      spState.navOpen = false;
+      renderSpotlight();
+      if (typeof showToast === 'function') {
+        showToast(count > 0 ? `已清空本组 ${count} 题的本地板书` : '当前队列暂无本地板书', 'info');
+      }
+    });
     modal.querySelectorAll('.sp-nav-cell').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.getAttribute('data-jump-idx'), 10);
@@ -1463,6 +1558,9 @@
         const pIdx = parseInt(btn.getAttribute('data-scratch-page'), 10);
         if (inkRec && Number.isInteger(pIdx) && pIdx >= 0 && pIdx < inkRec.scratchPages.length) {
           inkRec.activeScratchPage = pIdx;
+          if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
+            window.SpotlightInk.scheduleSave(q.id, { onlyIfNonEmpty: true, silent: true });
+          }
           renderSpotlight();
         }
       });
@@ -1471,6 +1569,9 @@
       if (!inkRec || !window.SpotlightInk) return;
       inkRec.scratchPages.push(window.SpotlightInk.createEmptyBoardData());
       inkRec.activeScratchPage = inkRec.scratchPages.length - 1;
+      if (typeof window.SpotlightInk.scheduleSave === 'function') {
+        window.SpotlightInk.scheduleSave(q.id, { onlyIfNonEmpty: true, silent: true });
+      }
       renderSpotlight();
     });
     modal.querySelector('#spPaperTriggerBtn')?.addEventListener('click', (e) => {
@@ -1487,6 +1588,7 @@
         const pat = btn.getAttribute('data-pattern');
         if (!pat) return;
         spState.scratchPattern = pat;
+        saveSpotlightPrefs();
         modal.querySelectorAll('.sp-pattern-btn').forEach(b => {
           b.classList.toggle('is-active', b.getAttribute('data-pattern') === pat);
         });
@@ -1529,6 +1631,7 @@
         const onUp = () => {
           window.removeEventListener('pointermove', onMove);
           window.removeEventListener('pointerup', onUp);
+          saveSpotlightPrefs();
           if (spState.stemSurface) spState.stemSurface.syncSize();
           if (spState.scratchSurface) spState.scratchSurface.syncSize();
         };
@@ -1797,6 +1900,24 @@
         }
       }
     });
+  }
+
+  // 监听本地板书水合与保存状态变化，自动同步画布与状态徽章
+  if (window.SpotlightInk) {
+    if (typeof window.SpotlightInk.onHydrated === 'function') {
+      window.SpotlightInk.onHydrated(({ changedAny }) => {
+        if (spState.isOpen && changedAny) {
+          renderSpotlight();
+        }
+      });
+    }
+    if (typeof window.SpotlightInk.onSaveStatusChange === 'function') {
+      window.SpotlightInk.onSaveStatusChange((info) => {
+        if (spState.isOpen) {
+          syncInkSaveBadge(info);
+        }
+      });
+    }
   }
 
   window.ClassroomSpotlight = {

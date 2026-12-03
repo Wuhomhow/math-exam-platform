@@ -499,8 +499,442 @@
     }
   }
 
-  // 会话级内存板书状态存储（不写入 localStorage）
+  // ========================================================================
+  // 本地持久化板书存储引擎（IndexedDB 主存储 + localStorage 自动降级 & 离页热备）
+  // 支持 file:// 离线与 http(s) 环境，按题独立持久化题干批注与多页无限演算板
+  // ========================================================================
+  const IDB_NAME = 'mathQuestionBankSpotlightInkDB';
+  const IDB_VERSION = 1;
+  const IDB_STORE = 'boards';
+  const LS_FALLBACK_KEY = 'mathQuestionBank:spotlightInk:fallback:v1';
+  const LS_EMERGENCY_KEY = 'mathQuestionBank:spotlightInk:emergency:v1';
+  const SAVE_DEBOUNCE_MS = 350;
+  const CAMERA_SAVE_DEBOUNCE_MS = 850;
+
   const sessionStore = new Map();
+  const pendingTimers = new Map();
+  const dirtyQuestionIds = new Set();
+  const hydratedListeners = new Set();
+  const saveStatusListeners = new Set();
+
+  let _dbPromise = null;
+  let _storageBackend = 'indexeddb'; // 'indexeddb' | 'localstorage'
+  let _isHydrated = false;
+  let _saveStatus = 'idle'; // 'idle' | 'saving' | 'saved' | 'error'
+  let _lastSavedAt = 0;
+
+  function roundNum(val, digits) {
+    if (typeof val !== 'number' || !Number.isFinite(val)) return 0;
+    const p = Math.pow(10, digits);
+    return Math.round(val * p) / p;
+  }
+
+  function advanceStrokeIdSeq(strokes) {
+    if (!Array.isArray(strokes)) return;
+    for (const s of strokes) {
+      if (s && typeof s.id === 'string') {
+        const m = /^el_(\d+)$/.exec(s.id);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (Number.isFinite(n) && n >= _strokeIdSeq) {
+            _strokeIdSeq = n + 1;
+          }
+        }
+      }
+    }
+  }
+
+  function serializeStroke(stroke, coordDigits) {
+    if (!stroke || typeof stroke !== 'object') return null;
+    const out = {
+      id: typeof stroke.id === 'string' ? stroke.id : nextStrokeId(),
+      kind: stroke.kind
+    };
+    if (stroke.colorKey !== undefined) out.colorKey = stroke.colorKey;
+    if (stroke.width !== undefined) out.width = roundNum(stroke.width, 2);
+    if (stroke.usePressure) out.usePressure = true;
+
+    if (Array.isArray(stroke.points)) {
+      out.points = stroke.points.map(pt => {
+        const item = {
+          x: roundNum(pt.x, coordDigits),
+          y: roundNum(pt.y, coordDigits)
+        };
+        if (pt.p !== undefined) item.p = roundNum(pt.p, 2);
+        return item;
+      });
+      return out;
+    }
+
+    if (stroke.kind === 'image') {
+      out.src = stroke.src || '';
+      out.x = roundNum(stroke.x, coordDigits);
+      out.y = roundNum(stroke.y, coordDigits);
+      out.w = roundNum(stroke.w, coordDigits);
+      out.h = roundNum(stroke.h, coordDigits);
+      if (stroke.rotation) out.rotation = roundNum(stroke.rotation, 4);
+      return out;
+    }
+
+    if (stroke.kind === 'text') {
+      out.text = stroke.text || '';
+      out.fontSize = roundNum(stroke.fontSize || 20, 1);
+      out.x = roundNum(stroke.x, coordDigits);
+      out.y = roundNum(stroke.y, coordDigits);
+      out.w = roundNum(stroke.w, coordDigits);
+      out.h = roundNum(stroke.h, coordDigits);
+      if (stroke.rotation) out.rotation = roundNum(stroke.rotation, 4);
+      return out;
+    }
+
+    out.x1 = roundNum(stroke.x1, coordDigits);
+    out.y1 = roundNum(stroke.y1, coordDigits);
+    out.x2 = roundNum(stroke.x2, coordDigits);
+    out.y2 = roundNum(stroke.y2, coordDigits);
+    return out;
+  }
+
+  function serializeQuestionRecord(questionId, rec) {
+    if (!rec) return null;
+    const stemStrokes = Array.isArray(rec.stem?.strokes)
+      ? rec.stem.strokes.map(s => serializeStroke(s, 4)).filter(Boolean)
+      : [];
+    const scratchPages = (Array.isArray(rec.scratchPages) && rec.scratchPages.length > 0
+      ? rec.scratchPages
+      : [createEmptyBoardData()]
+    ).map(pg => ({
+      strokes: Array.isArray(pg?.strokes)
+        ? pg.strokes.map(s => serializeStroke(s, 2)).filter(Boolean)
+        : [],
+      camera: {
+        panX: roundNum(pg?.camera?.panX || 0, 1),
+        panY: roundNum(pg?.camera?.panY || 0, 1),
+        zoom: roundNum(pg?.camera?.zoom || 1, 3)
+      }
+    }));
+
+    const hasContent = stemStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0);
+    if (!hasContent) return null;
+
+    const activeScratchPage = Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1));
+    return {
+      questionId: String(questionId),
+      version: 1,
+      updatedAt: Date.now(),
+      activeScratchPage,
+      stem: { strokes: stemStrokes },
+      scratchPages
+    };
+  }
+
+  function hydrateBoardData(rawBoard) {
+    const strokes = Array.isArray(rawBoard?.strokes) ? cloneStrokes(rawBoard.strokes) : [];
+    advanceStrokeIdSeq(strokes);
+    const cam = rawBoard?.camera || {};
+    const zoom = typeof cam.zoom === 'number' && Number.isFinite(cam.zoom)
+      ? Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, cam.zoom))
+      : 1;
+    return {
+      strokes,
+      undoStack: [],
+      redoStack: [],
+      camera: {
+        panX: typeof cam.panX === 'number' && Number.isFinite(cam.panX) ? cam.panX : 0,
+        panY: typeof cam.panY === 'number' && Number.isFinite(cam.panY) ? cam.panY : 0,
+        zoom
+      }
+    };
+  }
+
+  function isRecordEmpty(rec) {
+    if (!rec) return true;
+    if (rec.stem && Array.isArray(rec.stem.strokes) && rec.stem.strokes.length > 0) return false;
+    if (Array.isArray(rec.scratchPages) && rec.scratchPages.some(pg => pg && Array.isArray(pg.strokes) && pg.strokes.length > 0)) {
+      return false;
+    }
+    return true;
+  }
+
+  function applySerializedRecordToMemory(payload) {
+    if (!payload || !payload.questionId) return false;
+    const qid = String(payload.questionId);
+    const existing = sessionStore.get(qid);
+
+    // 若用户在异步水合完成前已在该题落笔，以用户当前操作为准，不覆盖
+    if (existing && !isRecordEmpty(existing)) return false;
+
+    const hydratedStem = hydrateBoardData(payload.stem);
+    const rawPages = Array.isArray(payload.scratchPages) && payload.scratchPages.length > 0
+      ? payload.scratchPages
+      : [{}];
+    const hydratedPages = rawPages.map(hydrateBoardData);
+    const activePage = Math.max(0, Math.min(payload.activeScratchPage || 0, hydratedPages.length - 1));
+
+    if (existing) {
+      existing.stem.strokes = hydratedStem.strokes;
+      existing.stem.undoStack = [];
+      existing.stem.redoStack = [];
+      existing.stem.camera = hydratedStem.camera;
+      existing.scratchPages.splice(0, existing.scratchPages.length, ...hydratedPages);
+      existing.activeScratchPage = activePage;
+      existing.updatedAt = payload.updatedAt || Date.now();
+    } else {
+      sessionStore.set(qid, {
+        stem: hydratedStem,
+        scratchPages: hydratedPages,
+        activeScratchPage: activePage,
+        updatedAt: payload.updatedAt || Date.now()
+      });
+    }
+    return true;
+  }
+
+  function notifySaveStatus(status, questionId) {
+    _saveStatus = status;
+    if (status === 'saved') _lastSavedAt = Date.now();
+    const snapshot = {
+      status: _saveStatus,
+      backend: _storageBackend,
+      questionId: questionId || null,
+      lastSavedAt: _lastSavedAt,
+      savedCount: getSavedQuestionCount()
+    };
+    saveStatusListeners.forEach(fn => {
+      try { fn(snapshot); } catch (_) {}
+    });
+  }
+
+  function openInkDB() {
+    if (_dbPromise) return _dbPromise;
+    if (typeof indexedDB === 'undefined') {
+      _storageBackend = 'localstorage';
+      _dbPromise = Promise.resolve(null);
+      return _dbPromise;
+    }
+    _dbPromise = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            const store = db.createObjectStore(IDB_STORE, { keyPath: 'questionId' });
+            store.createIndex('updatedAt', 'updatedAt', { unique: false });
+          }
+        };
+        req.onsuccess = () => {
+          _storageBackend = 'indexeddb';
+          resolve(req.result);
+        };
+        req.onerror = () => {
+          _storageBackend = 'localstorage';
+          resolve(null);
+        };
+      } catch (_) {
+        _storageBackend = 'localstorage';
+        resolve(null);
+      }
+    });
+    return _dbPromise;
+  }
+
+  function readFallbackMap() {
+    try {
+      const raw = localStorage.getItem(LS_FALLBACK_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeFallbackMap(mapObj) {
+    try {
+      localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(mapObj));
+      return true;
+    } catch (_) {
+      // 超出 localStorage 配额时按 updatedAt 淘汰最旧记录后重试
+      try {
+        const entries = Object.entries(mapObj).sort((a, b) => (a[1]?.updatedAt || 0) - (b[1]?.updatedAt || 0));
+        while (entries.length > 1) {
+          const [oldestKey] = entries.shift();
+          delete mapObj[oldestKey];
+          try {
+            localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(mapObj));
+            return true;
+          } catch (_) {}
+        }
+      } catch (_) {}
+      return false;
+    }
+  }
+
+  function writeEmergencyBackup(recordsMap) {
+    try {
+      const keys = Object.keys(recordsMap);
+      if (!keys.length) {
+        localStorage.removeItem(LS_EMERGENCY_KEY);
+        return;
+      }
+      localStorage.setItem(LS_EMERGENCY_KEY, JSON.stringify(recordsMap));
+    } catch (_) {}
+  }
+
+  function consumeEmergencyBackup() {
+    try {
+      const raw = localStorage.getItem(LS_EMERGENCY_KEY);
+      if (!raw) return null;
+      localStorage.removeItem(LS_EMERGENCY_KEY);
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function persistQuestionNow(questionId) {
+    if (!questionId) return false;
+    const qid = String(questionId);
+    const rec = sessionStore.get(qid);
+    const payload = serializeQuestionRecord(qid, rec);
+    dirtyQuestionIds.delete(qid);
+
+    const db = await openInkDB();
+    if (db) {
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          if (payload) {
+            store.put(payload);
+          } else {
+            store.delete(qid);
+          }
+          tx.oncomplete = () => {
+            notifySaveStatus('saved', qid);
+            resolve(true);
+          };
+          tx.onerror = () => {
+            const mapObj = readFallbackMap();
+            if (payload) mapObj[qid] = payload;
+            else delete mapObj[qid];
+            const ok = writeFallbackMap(mapObj);
+            notifySaveStatus(ok ? 'saved' : 'error', qid);
+            resolve(ok);
+          };
+        } catch (_) {
+          notifySaveStatus('error', qid);
+          resolve(false);
+        }
+      });
+    }
+
+    const mapObj = readFallbackMap();
+    if (payload) mapObj[qid] = payload;
+    else delete mapObj[qid];
+    const ok = writeFallbackMap(mapObj);
+    notifySaveStatus(ok ? 'saved' : 'error', qid);
+    return ok;
+  }
+
+  function scheduleSave(questionId, options = {}) {
+    if (!questionId) return;
+    const qid = String(questionId);
+    const rec = sessionStore.get(qid);
+    if (options.onlyIfNonEmpty && isRecordEmpty(rec)) return;
+
+    const delayMs = typeof options.delayMs === 'number' ? options.delayMs : SAVE_DEBOUNCE_MS;
+    dirtyQuestionIds.add(qid);
+
+    if (pendingTimers.has(qid)) {
+      clearTimeout(pendingTimers.get(qid));
+    }
+
+    if (!options.silent) {
+      notifySaveStatus('saving', qid);
+    }
+
+    const timer = setTimeout(() => {
+      pendingTimers.delete(qid);
+      persistQuestionNow(qid);
+    }, delayMs);
+    pendingTimers.set(qid, timer);
+  }
+
+  function flushPendingSaves(isPageUnload = false) {
+    const idsToFlush = new Set(dirtyQuestionIds);
+    pendingTimers.forEach((timer, qid) => {
+      clearTimeout(timer);
+      idsToFlush.add(qid);
+    });
+    pendingTimers.clear();
+
+    if (idsToFlush.size === 0) return;
+
+    // 页面卸载瞬间：同步写一份轻量热备到 localStorage，防止异步 IDB 事务被浏览器提前中断
+    if (isPageUnload) {
+      const emergencyMap = {};
+      idsToFlush.forEach(qid => {
+        const payload = serializeQuestionRecord(qid, sessionStore.get(qid));
+        emergencyMap[qid] = payload || { __deleted: true, questionId: qid, updatedAt: Date.now() };
+      });
+      writeEmergencyBackup(emergencyMap);
+    }
+
+    idsToFlush.forEach(qid => {
+      persistQuestionNow(qid);
+    });
+  }
+
+  async function hydrateFromLocal() {
+    let changedAny = false;
+    try {
+      const db = await openInkDB();
+      if (db) {
+        const records = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve([]);
+          } catch (_) {
+            resolve([]);
+          }
+        });
+        for (const item of records) {
+          if (applySerializedRecordToMemory(item)) changedAny = true;
+        }
+      }
+
+      // 合并 localStorage 降级数据（若存在）
+      const fallbackMap = readFallbackMap();
+      for (const item of Object.values(fallbackMap)) {
+        if (applySerializedRecordToMemory(item)) changedAny = true;
+      }
+
+      // 合并上次页面关闭瞬间的热备数据并回写主库
+      const emergencyMap = consumeEmergencyBackup();
+      if (emergencyMap) {
+        for (const [qid, item] of Object.entries(emergencyMap)) {
+          if (item && item.__deleted) {
+            if (!sessionStore.has(qid) || isRecordEmpty(sessionStore.get(qid))) {
+              sessionStore.delete(qid);
+              persistQuestionNow(qid);
+              changedAny = true;
+            }
+          } else if (item && applySerializedRecordToMemory(item)) {
+            persistQuestionNow(qid);
+            changedAny = true;
+          }
+        }
+      }
+    } catch (_) {}
+
+    _isHydrated = true;
+    hydratedListeners.forEach(fn => {
+      try { fn({ changedAny, savedCount: getSavedQuestionCount() }); } catch (_) {}
+    });
+  }
 
   function createEmptyBoardData() {
     return {
@@ -513,21 +947,124 @@
 
   function ensureQuestionInkRecord(questionId) {
     if (!questionId) return null;
-    if (!sessionStore.has(questionId)) {
-      sessionStore.set(questionId, {
+    const qid = String(questionId);
+    if (!sessionStore.has(qid)) {
+      sessionStore.set(qid, {
         stem: createEmptyBoardData(),
         scratchPages: [createEmptyBoardData()],
-        activeScratchPage: 0
+        activeScratchPage: 0,
+        updatedAt: 0
       });
     }
-    return sessionStore.get(questionId);
+    return sessionStore.get(qid);
   }
 
   function hasAnyInkForQuestion(questionId) {
-    const rec = sessionStore.get(questionId);
-    if (!rec) return false;
-    if (rec.stem.strokes.length > 0) return true;
-    return rec.scratchPages.some(pg => pg.strokes.length > 0);
+    if (!questionId) return false;
+    const rec = sessionStore.get(String(questionId));
+    return !isRecordEmpty(rec);
+  }
+
+  function getSavedQuestionCount(questionIds) {
+    if (Array.isArray(questionIds)) {
+      let n = 0;
+      for (const id of questionIds) {
+        if (hasAnyInkForQuestion(id)) n++;
+      }
+      return n;
+    }
+    let count = 0;
+    sessionStore.forEach((rec) => {
+      if (!isRecordEmpty(rec)) count++;
+    });
+    return count;
+  }
+
+  async function clearQuestionsInk(questionIds) {
+    if (!Array.isArray(questionIds) || questionIds.length === 0) return 0;
+    let cleared = 0;
+    const tasks = [];
+    for (const rawId of questionIds) {
+      const qid = String(rawId);
+      if (pendingTimers.has(qid)) {
+        clearTimeout(pendingTimers.get(qid));
+        pendingTimers.delete(qid);
+      }
+      dirtyQuestionIds.delete(qid);
+      const rec = sessionStore.get(qid);
+      if (rec && !isRecordEmpty(rec)) {
+        cleared++;
+      }
+      sessionStore.delete(qid);
+      tasks.push(persistQuestionNow(qid));
+    }
+    await Promise.all(tasks);
+    notifySaveStatus('saved');
+    return cleared;
+  }
+
+  async function clearAllSavedInk() {
+    pendingTimers.forEach(t => clearTimeout(t));
+    pendingTimers.clear();
+    dirtyQuestionIds.clear();
+    sessionStore.clear();
+    try {
+      localStorage.removeItem(LS_FALLBACK_KEY);
+      localStorage.removeItem(LS_EMERGENCY_KEY);
+    } catch (_) {}
+    const db = await openInkDB();
+    if (db) {
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+    notifySaveStatus('idle');
+  }
+
+  function onHydrated(fn) {
+    if (typeof fn !== 'function') return () => {};
+    hydratedListeners.add(fn);
+    if (_isHydrated) {
+      try { fn({ changedAny: false, savedCount: getSavedQuestionCount() }); } catch (_) {}
+    }
+    return () => hydratedListeners.delete(fn);
+  }
+
+  function onSaveStatusChange(fn) {
+    if (typeof fn !== 'function') return () => {};
+    saveStatusListeners.add(fn);
+    return () => saveStatusListeners.delete(fn);
+  }
+
+  function getSaveState() {
+    return {
+      status: _saveStatus,
+      backend: _storageBackend,
+      isHydrated: _isHydrated,
+      lastSavedAt: _lastSavedAt,
+      savedCount: getSavedQuestionCount()
+    };
+  }
+
+  // 页面启动即异步水合本地板书；离页/切后台时立即刷盘
+  if (typeof window !== 'undefined') {
+    hydrateFromLocal();
+    window.addEventListener('pagehide', () => flushPendingSaves(true));
+    window.addEventListener('beforeunload', () => flushPendingSaves(true));
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          flushPendingSaves(true);
+        }
+      });
+    }
   }
 
   // Draw dynamic infinite background pattern on canvas in world coordinates
@@ -2384,10 +2921,19 @@
     WIDTH_PRESETS,
     ERASER_SIZES,
     SHAPE_TOOLS,
+    CAMERA_SAVE_DEBOUNCE_MS,
     InkSurface,
     createEmptyBoardData,
     ensureQuestionInkRecord,
     hasAnyInkForQuestion,
+    getSavedQuestionCount,
+    scheduleSave,
+    flushPendingSaves,
+    clearQuestionsInk,
+    clearAllSavedInk,
+    onHydrated,
+    onSaveStatusChange,
+    getSaveState,
     resolveColor,
     recognizeInkShape,
     splitStrokeByEraser,

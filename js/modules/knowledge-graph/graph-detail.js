@@ -554,7 +554,7 @@
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-id');
           if (id && window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
-            window.ClassroomSpotlight.open(id, filteredEntries.map(e => e.question.id));
+            window.ClassroomSpotlight.open(id, filteredEntries.map(e => e.question.id), { scopeKey: 'graph' });
           }
         });
       });

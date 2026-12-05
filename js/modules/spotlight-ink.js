@@ -945,31 +945,40 @@
     };
   }
 
-  function ensureQuestionInkRecord(questionId) {
-    if (!questionId) return null;
+  // 按试卷/投屏上下文隔离存储主键：不同试卷中同一道题互不覆盖、互不同步
+  function makeBoardKey(questionId, scopeKey) {
+    if (!questionId) return '';
     const qid = String(questionId);
-    if (!sessionStore.has(qid)) {
-      sessionStore.set(qid, {
+    const scope = scopeKey ? String(scopeKey).trim() : '';
+    return scope ? `${scope}::${qid}` : qid;
+  }
+
+  function ensureQuestionInkRecord(questionId, scopeKey) {
+    const boardKey = makeBoardKey(questionId, scopeKey);
+    if (!boardKey) return null;
+    if (!sessionStore.has(boardKey)) {
+      sessionStore.set(boardKey, {
         stem: createEmptyBoardData(),
         scratchPages: [createEmptyBoardData()],
         activeScratchPage: 0,
         updatedAt: 0
       });
     }
-    return sessionStore.get(qid);
+    return sessionStore.get(boardKey);
   }
 
-  function hasAnyInkForQuestion(questionId) {
-    if (!questionId) return false;
-    const rec = sessionStore.get(String(questionId));
+  function hasAnyInkForQuestion(questionId, scopeKey) {
+    const boardKey = makeBoardKey(questionId, scopeKey);
+    if (!boardKey) return false;
+    const rec = sessionStore.get(boardKey);
     return !isRecordEmpty(rec);
   }
 
-  function getSavedQuestionCount(questionIds) {
+  function getSavedQuestionCount(questionIds, scopeKey) {
     if (Array.isArray(questionIds)) {
       let n = 0;
       for (const id of questionIds) {
-        if (hasAnyInkForQuestion(id)) n++;
+        if (hasAnyInkForQuestion(id, scopeKey)) n++;
       }
       return n;
     }
@@ -980,23 +989,24 @@
     return count;
   }
 
-  async function clearQuestionsInk(questionIds) {
+  async function clearQuestionsInk(questionIds, scopeKey) {
     if (!Array.isArray(questionIds) || questionIds.length === 0) return 0;
     let cleared = 0;
     const tasks = [];
     for (const rawId of questionIds) {
-      const qid = String(rawId);
-      if (pendingTimers.has(qid)) {
-        clearTimeout(pendingTimers.get(qid));
-        pendingTimers.delete(qid);
+      const boardKey = makeBoardKey(rawId, scopeKey);
+      if (!boardKey) continue;
+      if (pendingTimers.has(boardKey)) {
+        clearTimeout(pendingTimers.get(boardKey));
+        pendingTimers.delete(boardKey);
       }
-      dirtyQuestionIds.delete(qid);
-      const rec = sessionStore.get(qid);
+      dirtyQuestionIds.delete(boardKey);
+      const rec = sessionStore.get(boardKey);
       if (rec && !isRecordEmpty(rec)) {
         cleared++;
       }
-      sessionStore.delete(qid);
-      tasks.push(persistQuestionNow(qid));
+      sessionStore.delete(boardKey);
+      tasks.push(persistQuestionNow(boardKey));
     }
     await Promise.all(tasks);
     notifySaveStatus('saved');
@@ -2923,6 +2933,7 @@
     SHAPE_TOOLS,
     CAMERA_SAVE_DEBOUNCE_MS,
     InkSurface,
+    makeBoardKey,
     createEmptyBoardData,
     ensureQuestionInkRecord,
     hasAnyInkForQuestion,

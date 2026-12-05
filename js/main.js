@@ -877,7 +877,11 @@ function initEvents() {
         ]
       : selected;
     if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
-      window.ClassroomSpotlight.open(ordered[0].id, ordered.map(q => q.id));
+      const orderedIds = ordered.map(q => q.id);
+      const scopeKey = typeof window.ClassroomSpotlight.resolvePaperScopeKey === 'function'
+        ? window.ClassroomSpotlight.resolvePaperScopeKey(orderedIds)
+        : 'draft:paper';
+      window.ClassroomSpotlight.open(orderedIds[0], orderedIds, { scopeKey });
     }
   });
 

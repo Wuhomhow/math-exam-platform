@@ -1103,7 +1103,8 @@
       if (!validIds.length) return;
       close();
       if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
-        window.ClassroomSpotlight.open(validIds[0], validIds);
+        const scopeKey = isFeatured ? `featured:${paper.id}` : `paper:${paper.id}`;
+        window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey });
       }
     });
     wrap.querySelector('#mpQuickPeekPreviewBtn')?.addEventListener('click', () => {
@@ -1839,7 +1840,8 @@
 
     root.querySelectorAll('.mp-btn-spotlight').forEach(btn => {
       btn.addEventListener('click', () => {
-        const paper = findPaper(btn.getAttribute('data-id'), btn.getAttribute('data-featured') === '1');
+        const isFeatured = btn.getAttribute('data-featured') === '1';
+        const paper = findPaper(btn.getAttribute('data-id'), isFeatured);
         if (!paper || !Array.isArray(paper.questionIds) || paper.questionIds.length === 0) return;
         const byId = getQuestionByIdMap();
         const validIds = paper.questionIds.filter(id => byId.has(id));
@@ -1848,7 +1850,8 @@
           return;
         }
         if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
-          window.ClassroomSpotlight.open(validIds[0], validIds);
+          const scopeKey = isFeatured ? `featured:${paper.id}` : `paper:${paper.id}`;
+          window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey });
         }
       });
     });

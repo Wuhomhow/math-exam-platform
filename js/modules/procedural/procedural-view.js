@@ -2694,7 +2694,7 @@
         btn.addEventListener('click', () => {
           const qid = btn.getAttribute('data-id');
           if (qid && window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
-            window.ClassroomSpotlight.open(qid, filteredItems.map(it => it.question.id));
+            window.ClassroomSpotlight.open(qid, filteredItems.map(it => it.question.id), { scopeKey: 'procedural' });
           }
         });
       });

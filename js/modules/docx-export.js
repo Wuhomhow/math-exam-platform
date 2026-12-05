@@ -188,6 +188,10 @@
       return `<m:bar><m:barPr><m:pos m:val="${escXml(pos)}"/><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:barPr><m:e>${baseXml}</m:e></m:bar>`;
     }
 
+    function ommlLimUpp(baseXml, limXml) {
+      return `<m:limUpp><m:limUppPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:limUppPr><m:e>${baseXml}</m:e><m:lim>${limXml}</m:lim></m:limUpp>`;
+    }
+
     function ommlCases(rowsXml) {
       return `<m:d><m:dPr><m:begChr m:val="{"/><m:endChr m:val=""/><m:grow m:val="1"/><m:shp m:val="match"/><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:dPr><m:e><m:eqArr><m:eqArrPr/>${rowsXml}</m:eqArr></m:e></m:d>`;
     }
@@ -433,68 +437,71 @@
         .replace(/\\(?:qquad|quad|enspace)(?![a-zA-Z])/g, '  ')
         .replace(/\\[;:!]/g, ' ')
         .replace(/[\u00a0\u2002-\u200a\u202f\u205f\u3000]/g, ' ')
-        .replace(/\\overset\{\\frown\}\{([^{}]*)\}/g, '$1⏜')
+        .replace(/\\overset\s*\{\s*\\frown\s*\}\s*\{([^{}]*)\}/g, '\\wideparen{$1}')
         .replace(/\\overset\{\\rightarrow\}\{([^{}]*)\}/g, '$1\u20d7')
         .replace(/\\overset\{([^{}]*)\}\{([^{}]*)\}/g, '($1)$2')
-        .replace(/\\wideparen\{([^{}]*)\}/g, '$1⏜')
-        .replace(/\\(?:implies|Rightarrow)(?![a-zA-Z])/g, '⇒')
-        .replace(/\\(?:iff|Leftrightarrow)(?![a-zA-Z])/g, '⇔')
-        .replace(/\\leftrightarrow(?![a-zA-Z])/g, '↔')
-        .replace(/\\(?:rightarrow|to)(?![a-zA-Z])/g, '→')
-        .replace(/\\leftarrow(?![a-zA-Z])/g, '←')
-        .replace(/\\uparrow(?![a-zA-Z])/g, '↑')
-        .replace(/\\downarrow(?![a-zA-Z])/g, '↓')
-        .replace(/\\otimes(?![a-zA-Z])/g, '⊗')
-        .replace(/\\oplus(?![a-zA-Z])/g, '⊕')
-        .replace(/\\odot(?![a-zA-Z])/g, '⊙')
-        .replace(/\\langle(?![a-zA-Z])/g, '⟨')
-        .replace(/\\rangle(?![a-zA-Z])/g, '⟩')
-        .replace(/\\Omega(?![a-zA-Z])/g, 'Ω')
-        .replace(/\\Phi(?![a-zA-Z])/g, 'Φ')
-        .replace(/\\checkmark(?![a-zA-Z])/g, '✓')
-        .replace(/\\varnothing(?![a-zA-Z])/g, '∅')
-        .replace(/\\blacksquare(?![a-zA-Z])/g, '■')
-        .replace(/\\star(?![a-zA-Z])/g, '⋆')
-        .replace(/\\ast(?![a-zA-Z])/g, '∗')
-        .replace(/\\sum(?![a-zA-Z])/g, '∑')
-        .replace(/\\backsim(?![a-zA-Z])/g, '∽')
-        .replace(/\\sim(?![a-zA-Z])/g, '∽')
-        .replace(/\\angle(?![a-zA-Z])/g, '∠')
-        .replace(/\\circ(?![a-zA-Z])/g, '°')
-        .replace(/\\parallel(?![a-zA-Z])/g, '∥')
-        .replace(/\\perp(?![a-zA-Z])/g, '⊥')
-        .replace(/\\cong(?![a-zA-Z])/g, '≅')
-        .replace(/\\alpha(?![a-zA-Z])/g, 'α')
-        .replace(/\\beta(?![a-zA-Z])/g, 'β')
-        .replace(/\\gamma(?![a-zA-Z])/g, 'γ')
-        .replace(/\\theta(?![a-zA-Z])/g, 'θ')
-        .replace(/\\lambda(?![a-zA-Z])/g, 'λ')
-        .replace(/\\mu(?![a-zA-Z])/g, 'μ')
-        .replace(/\\sigma(?![a-zA-Z])/g, 'σ')
-        .replace(/\\omega(?![a-zA-Z])/g, 'ω')
-        .replace(/\\pi(?![a-zA-Z])/g, 'π')
-        .replace(/\\pm(?![a-zA-Z])/g, '±')
-        .replace(/\\mp(?![a-zA-Z])/g, '∓')
-        .replace(/\\leq?(?![a-zA-Z])/g, '≤')
-        .replace(/\\geq?(?![a-zA-Z])/g, '≥')
-        .replace(/\\lt(?![a-zA-Z])/g, '<')
-        .replace(/\\gt(?![a-zA-Z])/g, '>')
-        .replace(/\\notin(?![a-zA-Z])/g, '∉')
-        .replace(/\\in(?![a-zA-Z])/g, '∈')
-        .replace(/\\infty(?![a-zA-Z])/g, '∞')
-        .replace(/\\cdots(?![a-zA-Z])/g, '⋯')
-        .replace(/\\dots(?![a-zA-Z])/g, '…')
-        .replace(/\\cdot(?![a-zA-Z])/g, '·')
-        .replace(/\\times(?![a-zA-Z])/g, '×')
-        .replace(/\\div(?![a-zA-Z])/g, '÷')
-        .replace(/\\neq?(?![a-zA-Z])/g, '≠')
-        .replace(/\\approx(?![a-zA-Z])/g, '≈')
-        .replace(/\\because(?![a-zA-Z])/g, '∵')
-        .replace(/\\therefore(?![a-zA-Z])/g, '∴')
-        .replace(/\\triangle(?![a-zA-Z])/g, '△')
-        .replace(/\\Delta(?![a-zA-Z])/g, 'Δ')
-        .replace(/\\square(?![a-zA-Z])/g, '□')
-        .replace(/\\Box(?![a-zA-Z])/g, '□')
+        .replace(/\^\s*\{\s*\\circ\s*\}/g, '°')
+        .replace(/\^\s*\\circ(?![a-zA-Z])\s*/g, '°')
+        .replace(/\^\s*\{\s*°\s*\}/g, '°')
+        .replace(/\^\s*°/g, '°')
+        .replace(/\\(?:implies|Rightarrow)(?![a-zA-Z])\s*/g, '⇒')
+        .replace(/\\(?:iff|Leftrightarrow)(?![a-zA-Z])\s*/g, '⇔')
+        .replace(/\\leftrightarrow(?![a-zA-Z])\s*/g, '↔')
+        .replace(/\\(?:rightarrow|to)(?![a-zA-Z])\s*/g, '→')
+        .replace(/\\leftarrow(?![a-zA-Z])\s*/g, '←')
+        .replace(/\\uparrow(?![a-zA-Z])\s*/g, '↑')
+        .replace(/\\downarrow(?![a-zA-Z])\s*/g, '↓')
+        .replace(/\\otimes(?![a-zA-Z])\s*/g, '⊗')
+        .replace(/\\oplus(?![a-zA-Z])\s*/g, '⊕')
+        .replace(/\\odot(?![a-zA-Z])\s*/g, '⊙')
+        .replace(/\\langle(?![a-zA-Z])\s*/g, '⟨')
+        .replace(/\\rangle(?![a-zA-Z])\s*/g, '⟩')
+        .replace(/\\Omega(?![a-zA-Z])\s*/g, 'Ω')
+        .replace(/\\Phi(?![a-zA-Z])\s*/g, 'Φ')
+        .replace(/\\checkmark(?![a-zA-Z])\s*/g, '✓')
+        .replace(/\\varnothing(?![a-zA-Z])\s*/g, '∅')
+        .replace(/\\blacksquare(?![a-zA-Z])\s*/g, '■')
+        .replace(/\\star(?![a-zA-Z])\s*/g, '⋆')
+        .replace(/\\ast(?![a-zA-Z])\s*/g, '∗')
+        .replace(/\\sum(?![a-zA-Z])\s*/g, '∑')
+        .replace(/\\backsim(?![a-zA-Z])\s*/g, '∽')
+        .replace(/\\sim(?![a-zA-Z])\s*/g, '∽')
+        .replace(/\\angle(?![a-zA-Z])\s*/g, '∠')
+        .replace(/\\circ(?![a-zA-Z])\s*/g, '°')
+        .replace(/\\parallel(?![a-zA-Z])\s*/g, '∥')
+        .replace(/\\perp(?![a-zA-Z])\s*/g, '⊥')
+        .replace(/\\cong(?![a-zA-Z])\s*/g, '≅')
+        .replace(/\\alpha(?![a-zA-Z])\s*/g, 'α')
+        .replace(/\\beta(?![a-zA-Z])\s*/g, 'β')
+        .replace(/\\gamma(?![a-zA-Z])\s*/g, 'γ')
+        .replace(/\\theta(?![a-zA-Z])\s*/g, 'θ')
+        .replace(/\\lambda(?![a-zA-Z])\s*/g, 'λ')
+        .replace(/\\mu(?![a-zA-Z])\s*/g, 'μ')
+        .replace(/\\sigma(?![a-zA-Z])\s*/g, 'σ')
+        .replace(/\\omega(?![a-zA-Z])\s*/g, 'ω')
+        .replace(/\\pi(?![a-zA-Z])\s*/g, 'π')
+        .replace(/\\pm(?![a-zA-Z])\s*/g, '±')
+        .replace(/\\mp(?![a-zA-Z])\s*/g, '∓')
+        .replace(/\\leq?(?![a-zA-Z])\s*/g, '≤')
+        .replace(/\\geq?(?![a-zA-Z])\s*/g, '≥')
+        .replace(/\\lt(?![a-zA-Z])\s*/g, '<')
+        .replace(/\\gt(?![a-zA-Z])\s*/g, '>')
+        .replace(/\\notin(?![a-zA-Z])\s*/g, '∉')
+        .replace(/\\in(?![a-zA-Z])\s*/g, '∈')
+        .replace(/\\infty(?![a-zA-Z])\s*/g, '∞')
+        .replace(/\\cdots(?![a-zA-Z])\s*/g, '⋯')
+        .replace(/\\dots(?![a-zA-Z])\s*/g, '…')
+        .replace(/\\cdot(?![a-zA-Z])\s*/g, '·')
+        .replace(/\\times(?![a-zA-Z])\s*/g, '×')
+        .replace(/\\div(?![a-zA-Z])\s*/g, '÷')
+        .replace(/\\neq?(?![a-zA-Z])\s*/g, '≠')
+        .replace(/\\approx(?![a-zA-Z])\s*/g, '≈')
+        .replace(/\\because(?![a-zA-Z])\s*/g, '∵')
+        .replace(/\\therefore(?![a-zA-Z])\s*/g, '∴')
+        .replace(/\\triangle(?![a-zA-Z])\s*/g, '△')
+        .replace(/\\Delta(?![a-zA-Z])\s*/g, 'Δ')
+        .replace(/\\square(?![a-zA-Z])\s*/g, '□')
+        .replace(/\\Box(?![a-zA-Z])\s*/g, '□')
         .replace(/\\underbrace\{([^{}]*)\}_\{([^{}]*)\}/g, '$1（共 $2）')
         .replace(/\\underbrace\{([^{}]*)\}/g, '$1')
         .replace(/(?<!\\)\\[ \t]+/g, ' ')
@@ -578,6 +585,19 @@
         } else if (s.startsWith('\\}', i)) {
           atoms.push(ommlRun('}'));
           i += 2;
+        } else if (s.startsWith('\\wideparen', i) && !/[A-Za-z]/.test(s[i + 10] || '')) {
+          let nextI = i + 10;
+          while (nextI < s.length && s[nextI] === ' ') nextI++;
+          if (s[nextI] === '{') {
+            const g = readBraceGroup(s, nextI);
+            atoms.push(ommlLimUpp(parseLatexInner(g.content), ommlRun('⌢', true)));
+            i = g.nextIdx;
+          } else if (nextI < s.length) {
+            atoms.push(ommlLimUpp(ommlRun(s[nextI]), ommlRun('⌢', true)));
+            i = nextI + 1;
+          } else {
+            i = nextI;
+          }
         } else if (s.startsWith('\\overline', i) && !/[A-Za-z]/.test(s[i + 9] || '')) {
           let nextI = i + 9;
           while (nextI < s.length && s[nextI] === ' ') nextI++;
@@ -694,7 +714,7 @@
           }
         } else if (s[i] === '|') {
           let k = s.indexOf('|', i + 1);
-          if (k !== -1) {
+          if (k > i + 1) {
             const innerStr = s.slice(i + 1, k);
             atoms.push(ommlDelim('|', '|', parseLatexInner(innerStr)));
             i = k + 1;
@@ -845,18 +865,19 @@
         .replace(/<\/div>\s*<div[^>]*>/gi, '\n')
         .replace(/<div[^>]*>/gi, '\n')
         .replace(/<\/div>/gi, '')
-        .replace(/<\/?[a-zA-Z][^>]*>/g, '');
+        .replace(/<\/?(?:span|div|p|b|strong|i|em|u|s|del|ins|sub|sup|font|small|big|center|blockquote|pre|code|ul|ol|li|h[1-6]|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|a|hr|section|article|header|footer|nav|main|figure|figcaption|label)\b[^>]*>/gi, '');
       return s.split('\n').map(l => l.trim()).filter(Boolean);
     }
 
     function makeParagraph(runsXml, pOpts = {}) {
       const align = pOpts.align ? `<w:jc w:val="${pOpts.align}"/>` : '';
+      const textAlign = pOpts.textAlign ? `<w:textAlignment w:val="${pOpts.textAlign}"/>` : '';
       const before = pOpts.before !== undefined ? ` w:before="${pOpts.before}"` : ' w:before="60"';
       const after = pOpts.after !== undefined ? ` w:after="${pOpts.after}"` : ' w:after="60"';
       const line = pOpts.line || 320;
       const indent = pOpts.indent ? `<w:ind w:left="${pOpts.indent}"/>` : '';
       const borderBottom = pOpts.borderBottom ? `<w:pBdr><w:bottom w:val="${pOpts.borderBottom}" w:sz="6" w:space="4" w:color="333333"/></w:pBdr>` : '';
-      return `<w:p><w:pPr>${borderBottom}<w:spacing${before}${after} w:line="${line}" w:lineRule="auto"/>${indent}${align}</w:pPr>${runsXml}</w:p>`;
+      return `<w:p><w:pPr>${borderBottom}<w:spacing${before}${after} w:line="${line}" w:lineRule="auto"/>${indent}${align}${textAlign}</w:pPr>${runsXml}</w:p>`;
     }
 
     function makeDrawingXml(rId, cx = '2232000', cy = '600923', docPrId = 1) {
@@ -906,6 +927,18 @@
         }
       }
       return null;
+    }
+
+    function detectImageExtensionFromBytes(bytes, src = '') {
+      if (bytes && bytes.length >= 4) {
+        if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) return 'png';
+        if (bytes[0] === 0xFF && bytes[1] === 0xD8) return 'jpeg';
+        if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46) return 'gif';
+      }
+      const lower = String(src || '').toLowerCase();
+      if (lower.includes('image/jpeg') || lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'jpeg';
+      if (lower.includes('image/gif') || lower.endsWith('.gif')) return 'gif';
+      return 'png';
     }
 
     const IMAGE_BASE64_PARTS = [
@@ -1110,10 +1143,10 @@
         }
       }
 
-      const defaultMaxCx = isDouble ? 1500000 : 1800000;
-      const defaultMaxCy = isDouble ? 1250000 : 1450000;
+      const defaultMaxCx = isDouble ? 1650000 : 2500000;
+      const defaultMaxCy = isDouble ? 1450000 : 2100000;
 
-      function registerImageTag(imgTag, maxCx = defaultMaxCx, maxCy = defaultMaxCy) {
+      function registerImageTag(imgTag, maxCx = defaultMaxCx, maxCy = defaultMaxCy, minCx = 0) {
         const srcM = imgTag.match(/src=["']([^"']+)["']/i);
         if (!srcM) return '';
         const src = srcM[1];
@@ -1140,11 +1173,14 @@
           const dims = getImageDimensionsFromBytes(imgBytes);
           const styleWidthM = imgTag.match(/(?:max-)?width\s*:\s*(\d+)px/i);
           if (styleWidthM) {
-            cx = parseInt(styleWidthM[1], 10) * 5200;
+            cx = parseInt(styleWidthM[1], 10) * 9525;
           } else if (dims) {
-            cx = dims.width * 5200;
+            cx = dims.width * 9525;
           } else {
             cx = maxCx;
+          }
+          if (minCx > 0 && cx < minCx && (!dims || dims.width >= 60)) {
+            cx = Math.min(minCx, Math.round(cx * 1.45));
           }
           if (dims && dims.width > 0 && dims.height > 0) {
             cy = Math.round(cx * (dims.height / dims.width));
@@ -1159,8 +1195,8 @@
         }
         const idNum = imgCounter++;
         const rId = `rIdImg${idNum}`;
-        const isJpg = src.toLowerCase().endsWith('.jpg') || src.toLowerCase().endsWith('.jpeg');
-        const fileName = `image${idNum}.${isJpg ? 'jpeg' : 'png'}`;
+        const ext = detectImageExtensionFromBytes(imgBytes, src);
+        const fileName = `image${idNum}.${ext}`;
         mediaFiles.push({ name: `word/media/${fileName}`, data: imgBytes });
         relsExtra.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${fileName}"/>`);
         return makeDrawingXml(rId, String(cx), String(cy), idNum);
@@ -1173,19 +1209,23 @@
         const font = opts.font || '宋体';
         const maxCx = opts.maxCx || defaultMaxCx;
         const maxCy = opts.maxCy || defaultMaxCy;
+        const minCx = opts.minCx || 0;
         const rPr = `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="${font}" w:cs="Times New Roman"/>${bold}${color}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
 
-        const imgSplit = String(text).split(/(<img[^>]+>)/g);
+        const normalizedText = String(text).replace(/\$\$([^$]+)\$\$/g, (_, inner) => `$${inner}$`);
+        const imgSplit = normalizedText.split(/(<img[^>]+>)/g);
         let xml = '';
         for (const seg of imgSplit) {
           if (!seg) continue;
           if (seg.startsWith('<img')) {
-            xml += registerImageTag(seg, maxCx, maxCy);
+            xml += registerImageTag(seg, maxCx, maxCy, minCx);
           } else {
             const parts = seg.split(/\$([^$]+)\$/g);
             for (let i = 0; i < parts.length; i++) {
               if (i % 2 === 0) {
-                const t = parts[i];
+                const t = parts[i]
+                  .replace(/（[\s\u3000]+）/g, '（\u00A0\u00A0\u00A0\u00A0）')
+                  .replace(/\([\s\u3000]+\)/g, '(\u00A0\u00A0\u00A0\u00A0)');
                 if (t) {
                   xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(t)}</w:t></w:r>`;
                 }
@@ -1237,7 +1277,7 @@
           .replace(/<\/div>\s*<div[^>]*>/gi, '\n')
           .replace(/<div[^>]*>/gi, '\n')
           .replace(/<\/div>/gi, '')
-          .replace(/<\/?(?!img\b)[a-zA-Z][^>]*>/g, '');
+          .replace(/<\/?(?:span|div|p|b|strong|i|em|u|s|del|ins|sub|sup|font|small|big|center|blockquote|pre|code|ul|ol|li|h[1-6]|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|a|hr|section|article|header|footer|nav|main|figure|figcaption|label)\b[^>]*>/gi, '');
         s = decodeHtmlEntities(s);
         return s.split('\n').map(l => l.trim()).filter(Boolean);
       }
@@ -1259,7 +1299,10 @@
           return tds;
         });
 
-        const baseColW = Math.floor(8400 / maxCols);
+        const totalTblW = isDouble ? 6400 : 8400;
+        const tblInd = isDouble ? 240 : 360;
+        const baseColW = Math.floor(totalTblW / maxCols);
+        const tblGridXml = `<w:tblGrid>${Array.from({ length: maxCols }, () => `<w:gridCol w:w="${baseColW}"/>`).join('')}</w:tblGrid>`;
         let rowsXml = '';
         for (const tds of parsedRows) {
           let cellsXml = '';
@@ -1272,10 +1315,10 @@
               : makeParagraph('', { align: 'center', before: 20, after: 20, line: 260 });
             cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${gridSpanXml}</w:tcPr>${pXml}</w:tc>`;
           }
-          rowsXml += `<w:tr>${cellsXml}</w:tr>`;
+          rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellsXml}</w:tr>`;
         }
 
-        return `<w:tbl><w:tblPr><w:tblW w:w="8400" w:type="dxa"/><w:tblInd w:w="360" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:left w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:right w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="64748B"/></w:tblBorders></w:tblPr>${rowsXml}</w:tbl>`;
+        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:left w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:right w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="64748B"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
       }
 
       function renderRichContentToWordXml(htmlStr, firstPrefixXml = '', firstSuffixText = '', textOpts = { sz: 21 }, pOpts = {}) {
@@ -1320,9 +1363,12 @@
           .replace(/<[^>]*>/g, '')
           .replace(/\$([^$]+)\$/g, (_, tex) => tex).length));
         const cols = (!hasImg && maxLen <= 14) ? 4 : (maxLen > 65 ? 1 : 2);
-        const colWidth = Math.floor(9000 / cols);
-        const maxImgCx = cols === 1 ? 1800000 : (cols === 4 ? 1100000 : 1450000);
-        const maxImgCy = cols === 1 ? 1350000 : (cols === 4 ? 950000 : 1150000);
+        const totalTblW = isDouble ? 6600 : 9000;
+        const tblInd = isDouble ? 240 : 360;
+        const colWidth = Math.floor(totalTblW / cols);
+        const maxImgCx = cols === 1 ? (isDouble ? 1650000 : 2100000) : (cols === 4 ? 1100000 : (isDouble ? 1300000 : 1550000));
+        const maxImgCy = cols === 1 ? 1450000 : (cols === 4 ? 950000 : 1250000);
+        const tblGridXml = `<w:tblGrid>${Array.from({ length: cols }, () => `<w:gridCol w:w="${colWidth}"/>`).join('')}</w:tblGrid>`;
 
         let rowsXml = '';
         for (let r = 0; r < options.length; r += cols) {
@@ -1331,15 +1377,18 @@
           for (let c = 0; c < cols; c++) {
             const optText = slice[c] || '';
             const optLines = splitHtmlLinesPreserveImg(optText);
+            const cellHasImg = /<img/i.test(optText);
+            const pOpts = cellHasImg ? { before: 30, after: 30, line: 280, textAlign: 'center' } : { before: 20, after: 20, line: 280 };
             const cellContentXml = optLines.length > 0
-              ? optLines.map(line => makeParagraph(textWithMathAndImgToRuns(line, { sz: 21, maxCx: maxImgCx, maxCy: maxImgCy }), { before: 20, after: 20, line: 280 })).join('')
+              ? optLines.map(line => makeParagraph(textWithMathAndImgToRuns(line, { sz: 21, maxCx: maxImgCx, maxCy: maxImgCy }), pOpts)).join('')
               : makeParagraph('', { before: 20, after: 20, line: 280 });
-            cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${colWidth}" w:type="dxa"/></w:tcPr>${cellContentXml}</w:tc>`;
+            const vAlignXml = cellHasImg ? '<w:vAlign w:val="center"/>' : '';
+            cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${colWidth}" w:type="dxa"/>${vAlignXml}</w:tcPr>${cellContentXml}</w:tc>`;
           }
-          rowsXml += `<w:tr>${cellsXml}</w:tr>`;
+          rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellsXml}</w:tr>`;
         }
 
-        return `<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblInd w:w="360" w:type="dxa"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>${rowsXml}</w:tbl>`;
+        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
       }
 
       const now = new Date();
@@ -1365,7 +1414,7 @@
         );
       }
       bodyXml += makeParagraph(
-        textWithMathAndImgToRuns('学校:___________姓名：___________班级：___________考号：___________', { sz: 20 }),
+        textWithMathAndImgToRuns('学校：___________姓名：___________班级：___________考号：___________', { sz: 20 }),
         { align: 'center', before: 20, after: 100 }
       );
       if (isTeacher) {
@@ -1398,16 +1447,17 @@
           const qType = getNormType(q);
           const qIsChoice = isChoice !== null ? isChoice : qType === 'choice';
           const qIsCalc = isCalc !== null ? isCalc : qType === 'calc';
+          const stemImgMinCx = isDouble ? 1050000 : 1235000;
           out += renderRichContentToWordXml(
             q.stem,
             textWithMathAndImgToRuns(`${num}．`, { sz: 21, bold: true }),
             '',
-            { sz: 21 },
+            { sz: 21, minCx: stemImgMinCx },
             { before: 120, after: 40 }
           );
 
           if (q.image) {
-            out += makeParagraph(registerImageTag(`<img src="${q.image}" data-cx="2232000" data-cy="600923">`), { indent: 360, before: 60, after: 60 });
+            out += makeParagraph(registerImageTag(`<img src="${q.image}">`, defaultMaxCx, defaultMaxCy, stemImgMinCx), { indent: 360, before: 60, after: 60 });
           }
 
           if (qIsChoice && q.options && q.options.length > 0) {
@@ -1415,8 +1465,11 @@
           }
 
           if (qIsCalc && !isTeacher) {
-            const answerSpaceTwips = Math.round((answerHeightsMap[q.id] || 112) * 15);
-            out += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${answerSpaceTwips}" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r></w:p>`;
+            const answerSpaceTwips = Math.round((answerHeightsMap[q.id] || 168) * 15);
+            const blankLineCount = Math.max(3, Math.round(answerSpaceTwips / 360));
+            for (let b = 0; b < blankLineCount; b++) {
+              out += makeParagraph('', { before: 0, after: 0, line: 340 });
+            }
           }
 
           if (isTeacher) {
@@ -1591,23 +1644,73 @@
   </w:p>
 </w:ftr>`;
 
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults>
+    <w:rPrDefault>
+      <w:rPr>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体" w:cs="Times New Roman"/>
+        <w:sz w:val="21"/>
+        <w:szCs w:val="21"/>
+      </w:rPr>
+    </w:rPrDefault>
+    <w:pPrDefault>
+      <w:pPr>
+        <w:spacing w:before="0" w:after="0" w:line="320" w:lineRule="auto"/>
+      </w:pPr>
+    </w:pPrDefault>
+  </w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Header">
+    <w:name w:val="header"/>
+    <w:basedOn w:val="Normal"/>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Footer">
+    <w:name w:val="footer"/>
+    <w:basedOn w:val="Normal"/>
+  </w:style>
+</w:styles>`;
+
+      const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+  <w:zoom w:percent="100"/>
+  <w:defaultTabStop w:val="420"/>
+  <m:mathPr>
+    <m:mathFont m:val="Cambria Math"/>
+    <m:brkBin m:val="before"/>
+    <m:brkBinSub m:val="--"/>
+    <m:smallFrac m:val="0"/>
+    <m:dispDef/>
+    <m:lMargin m:val="0"/>
+    <m:rMargin m:val="0"/>
+    <m:defJc m:val="centerGroup"/>
+    <m:wrapIndent m:val="1440"/>
+    <m:intLim m:val="subSup"/>
+    <m:naryLim m:val="undOvr"/>
+  </m:mathPr>
+</w:settings>`;
+
       const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${bodyXml}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader1"/><w:footerReference w:type="default" r:id="rIdFooter1"/><w:pgSz w:w="${pageW}" w:h="${pageH}"${orient}/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="720" w:footer="720" w:gutter="0"/>${colsXml}</w:sectPr></w:body></w:document>`;
 
       const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`;
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`;
 
       const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
 
       const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdHeader1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>${relsExtra.join('')}</Relationships>`;
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdSettings1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/><Relationship Id="rIdHeader1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>${relsExtra.join('')}</Relationships>`;
 
       const enc = new TextEncoder();
       const zipEntries = [
         { name: '[Content_Types].xml', data: enc.encode(contentTypesXml) },
         { name: '_rels/.rels', data: enc.encode(rootRelsXml) },
         { name: 'word/document.xml', data: enc.encode(documentXml) },
+        { name: 'word/styles.xml', data: enc.encode(stylesXml) },
+        { name: 'word/settings.xml', data: enc.encode(settingsXml) },
         { name: 'word/_rels/document.xml.rels', data: enc.encode(docRelsXml) },
         { name: 'word/header1.xml', data: enc.encode(headerXml) },
         { name: 'word/footer1.xml', data: enc.encode(footerXml) },

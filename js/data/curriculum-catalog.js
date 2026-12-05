@@ -780,9 +780,107 @@
         "fallback": false
       },
       {
+        "id": "g7_c7_s2",
+        "code": "7.2",
+        "title": "7.2 平行线",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c7_s3",
+        "code": "7.3",
+        "title": "7.3 定义、命题、定理",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c7_s4",
+        "code": "7.4",
+        "title": "7.4 平移",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
         "id": "g7_c7_fallback",
         "code": "7.综合",
         "title": "第七章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g7_c8",
+    "grade": "初一",
+    "procGrade": "七年级",
+    "semester": "下册",
+    "chapterGroup": "第八章 实数",
+    "aliases": [
+      "第八章 实数",
+      "第8章 实数"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g7_c8_s1",
+        "code": "8.1",
+        "title": "8.1 平方根",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c8_s2",
+        "code": "8.2",
+        "title": "8.2 立方根",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c8_s3",
+        "code": "8.3",
+        "title": "8.3 实数及其简单运算",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c8_fallback",
+        "code": "8.综合",
+        "title": "第八章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g7_c9",
+    "grade": "初一",
+    "procGrade": "七年级",
+    "semester": "下册",
+    "chapterGroup": "第九章 平面直角坐标系",
+    "aliases": [
+      "第九章 平面直角坐标系",
+      "第9章 平面直角坐标系"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g7_c9_s1",
+        "code": "9.1",
+        "title": "9.1 用坐标描述平面内点的位置",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c9_s2",
+        "code": "9.2",
+        "title": "9.2 坐标方法的简单应用",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c9_fallback",
+        "code": "9.综合",
+        "title": "第九章 综合与待细化",
         "procedureIds": [],
         "fallback": true
       }

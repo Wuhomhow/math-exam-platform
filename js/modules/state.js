@@ -179,6 +179,8 @@
         if (ch.startsWith('5.') || ch.includes('第五章')) return '第五章 一元一次方程';
         if (ch.startsWith('6.') || ch.includes('第六章')) return '第六章 几何图形初步';
         if (ch.startsWith('7.') || ch.includes('第七章')) return '第七章 相交线与平行线';
+        if (ch.startsWith('8.') || ch.includes('第八章')) return '第八章 实数';
+        if (ch.startsWith('9.') || ch.includes('第九章')) return '第九章 平面直角坐标系';
       } else if (grade === '初二') {
         if (ch.startsWith('13.') || ch.includes('第十三')) return '第十三章 三角形';
         if (ch.startsWith('14.') || ch.includes('第十四')) return '第十四章 全等三角形';

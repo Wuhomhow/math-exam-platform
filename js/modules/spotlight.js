@@ -70,6 +70,7 @@
     isOpen: false,
     theme: 'light', // 'light' | 'dark'
     scaleIdx: DEFAULT_SCALE_IDX,
+    scopeKey: 'bank',
     playlistIds: [],
     currentIndex: 0,
     revealLevel: 0,
@@ -220,13 +221,53 @@
     } catch (_) {}
   }
 
-  function open(questionId, contextIds = null) {
+  function hashScopeString(str) {
+    let h = 2166136261;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
+  function resolvePaperScopeKey(orderedIds) {
+    const ids = Array.isArray(orderedIds) ? orderedIds.join(',') : '';
+    if (typeof state !== 'undefined' && state) {
+      if (state.sharedPaperSession) {
+        const sh = state.sharedPaperSession;
+        const base = sh.id || sh.shareId || `${sh.title || ''}|${ids}`;
+        return `shared:${hashScopeString(base)}`;
+      }
+      if (state.activePaperId) {
+        return `paper:${state.activePaperId}`;
+      }
+      const draftSig = `${state.paperTitle || ''}|${ids}`;
+      return `draft:${hashScopeString(draftSig)}`;
+    }
+    return `draft:${hashScopeString(ids)}`;
+  }
+
+  function getBoardKey(qid) {
+    if (!qid) return '';
+    if (window.SpotlightInk && typeof window.SpotlightInk.makeBoardKey === 'function') {
+      return window.SpotlightInk.makeBoardKey(qid, spState.scopeKey);
+    }
+    return spState.scopeKey ? `${spState.scopeKey}::${qid}` : String(qid);
+  }
+
+  function open(questionId, contextIds = null, options = null) {
     const q = getQuestionById(questionId);
     if (!q) return;
 
     const validList = Array.isArray(contextIds) && contextIds.length > 0
       ? contextIds.filter(id => Boolean(getQuestionById(id)))
       : [questionId];
+
+    const rawScope = typeof options === 'string'
+      ? options
+      : (options && typeof options.scopeKey === 'string' ? options.scopeKey : '');
+    spState.scopeKey = rawScope.trim() || 'bank';
 
     const idx = validList.indexOf(questionId);
     spState.playlistIds = idx >= 0 ? validList : [questionId, ...validList];
@@ -758,14 +799,14 @@
     const badge = document.getElementById('spInkSaveBadge');
     if (!badge) return;
     const qid = spState.playlistIds[spState.currentIndex];
-    const hasInk = Boolean(qid && window.SpotlightInk && window.SpotlightInk.hasAnyInkForQuestion(qid));
+    const hasInk = Boolean(qid && window.SpotlightInk && window.SpotlightInk.hasAnyInkForQuestion(qid, spState.scopeKey));
     const status = statusInfo?.status || (window.SpotlightInk ? window.SpotlightInk.getSaveState().status : 'idle');
     const isDark = spState.theme === 'dark';
 
     if (status === 'saving') {
       badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium transition ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}`;
       badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span><span>保存中…</span>';
-      badge.title = '正在将当前板书自动保存到本地浏览器';
+      badge.title = '正在将当前试卷板书自动保存到本地浏览器';
       return;
     }
     if (status === 'error') {
@@ -777,7 +818,7 @@
     if (hasInk) {
       badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium transition ${isDark ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-500/10 text-emerald-700'}`;
       badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>已存本地</span>';
-      badge.title = '演算板与题干批注已自动保存到本地，刷新或下次打开该题将自动恢复';
+      badge.title = '已自动保存到本地（按试卷独立保存，不同试卷间互不同步）';
       return;
     }
     badge.className = 'hidden';
@@ -787,12 +828,12 @@
   function renderNavigatorPopoverHtml(isDark) {
     if (!spState.navOpen) return '';
     const savedInPlaylist = window.SpotlightInk && typeof window.SpotlightInk.getSavedQuestionCount === 'function'
-      ? window.SpotlightInk.getSavedQuestionCount(spState.playlistIds)
+      ? window.SpotlightInk.getSavedQuestionCount(spState.playlistIds, spState.scopeKey)
       : 0;
     const itemsHtml = spState.playlistIds.map((id, idx) => {
       const itemQ = getQuestionById(id);
       const isCur = idx === spState.currentIndex;
-      const hasInk = window.SpotlightInk && window.SpotlightInk.hasAnyInkForQuestion(id);
+      const hasInk = window.SpotlightInk && window.SpotlightInk.hasAnyInkForQuestion(id, spState.scopeKey);
       const tag = getShortTypeTag(itemQ);
       return `
         <button type="button" class="sp-nav-cell relative flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-semibold transition ${
@@ -1022,7 +1063,7 @@
     const kpText = typeof getDisplayKnowledgeName === 'function' ? getDisplayKnowledgeName(q) : (q.knowledge || '');
     const chapText = typeof getChapterDisplayLabel === 'function' ? getChapterDisplayLabel(q.chapter) : (q.chapter || '');
 
-    const inkRec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(q.id) : null;
+    const inkRec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(q.id, spState.scopeKey) : null;
     const scratchPages = inkRec ? inkRec.scratchPages : [];
     const activeScratchIdx = inkRec ? Math.min(inkRec.activeScratchPage, Math.max(0, scratchPages.length - 1)) : 0;
     const activeScratchZoom = scratchPages[activeScratchIdx]?.camera?.zoom || 1;
@@ -1323,7 +1364,7 @@
           onMutated: () => {
             spState.lastActiveSurface = 'stem';
             if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
-              window.SpotlightInk.scheduleSave(q.id);
+              window.SpotlightInk.scheduleSave(getBoardKey(q.id));
             }
             syncInkToolbarUi();
           },
@@ -1346,7 +1387,7 @@
             onMutated: () => {
               spState.lastActiveSurface = 'scratch';
               if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
-                window.SpotlightInk.scheduleSave(q.id);
+                window.SpotlightInk.scheduleSave(getBoardKey(q.id));
               }
               syncInkToolbarUi();
             },
@@ -1357,7 +1398,7 @@
                 spState.scratchSurface.notifySelectionChange();
               }
               if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
-                window.SpotlightInk.scheduleSave(q.id, {
+                window.SpotlightInk.scheduleSave(getBoardKey(q.id), {
                   delayMs: window.SpotlightInk.CAMERA_SAVE_DEBOUNCE_MS || 850,
                   onlyIfNonEmpty: true,
                   silent: true
@@ -1482,9 +1523,9 @@
     });
     modal.querySelector('#spClearPlaylistInkBtn')?.addEventListener('click', async () => {
       if (!window.SpotlightInk || typeof window.SpotlightInk.clearQuestionsInk !== 'function') return;
-      const ok = window.confirm('确定清空当前队列所有题目的本地保存板书吗？清空后将无法撤回。');
+      const ok = window.confirm('确定清空当前试卷/队列所有题目的本地保存板书吗？（不影响其他试卷的笔记，清空后无法撤回）');
       if (!ok) return;
-      const count = await window.SpotlightInk.clearQuestionsInk(spState.playlistIds);
+      const count = await window.SpotlightInk.clearQuestionsInk(spState.playlistIds, spState.scopeKey);
       spState.navOpen = false;
       renderSpotlight();
       if (typeof showToast === 'function') {
@@ -1559,7 +1600,7 @@
         if (inkRec && Number.isInteger(pIdx) && pIdx >= 0 && pIdx < inkRec.scratchPages.length) {
           inkRec.activeScratchPage = pIdx;
           if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
-            window.SpotlightInk.scheduleSave(q.id, { onlyIfNonEmpty: true, silent: true });
+            window.SpotlightInk.scheduleSave(getBoardKey(q.id), { onlyIfNonEmpty: true, silent: true });
           }
           renderSpotlight();
         }
@@ -1570,7 +1611,7 @@
       inkRec.scratchPages.push(window.SpotlightInk.createEmptyBoardData());
       inkRec.activeScratchPage = inkRec.scratchPages.length - 1;
       if (typeof window.SpotlightInk.scheduleSave === 'function') {
-        window.SpotlightInk.scheduleSave(q.id, { onlyIfNonEmpty: true, silent: true });
+        window.SpotlightInk.scheduleSave(getBoardKey(q.id), { onlyIfNonEmpty: true, silent: true });
       }
       renderSpotlight();
     });
@@ -1923,6 +1964,7 @@
   window.ClassroomSpotlight = {
     open,
     close,
+    resolvePaperScopeKey,
     isOpen: () => spState.isOpen
   };
 })();

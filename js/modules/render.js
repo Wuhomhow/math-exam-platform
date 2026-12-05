@@ -856,7 +856,7 @@ function getDifficultyBadgeClass(diff) {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-id');
           if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
-            window.ClassroomSpotlight.open(id, filtered.map(item => item.id));
+            window.ClassroomSpotlight.open(id, filtered.map(item => item.id), { scopeKey: 'bank' });
           }
         });
       });
@@ -1077,7 +1077,7 @@ function getDifficultyBadgeClass(diff) {
           const listIds = similarItems.map(it => (it.question ? it.question.id : it.id)).filter(Boolean);
           closeSimilarQuestionsModal();
           if (id && window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
-            window.ClassroomSpotlight.open(id, listIds.length ? listIds : [id]);
+            window.ClassroomSpotlight.open(id, listIds.length ? listIds : [id], { scopeKey: 'bank' });
           }
         });
       });
@@ -2556,7 +2556,10 @@ function getDifficultyBadgeClass(diff) {
           e.stopPropagation();
           const qid = btn.getAttribute('data-id');
           if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
-            window.ClassroomSpotlight.open(qid, paperOrderedIds);
+            const scopeKey = typeof window.ClassroomSpotlight.resolvePaperScopeKey === 'function'
+              ? window.ClassroomSpotlight.resolvePaperScopeKey(paperOrderedIds)
+              : 'draft:paper';
+            window.ClassroomSpotlight.open(qid, paperOrderedIds, { scopeKey });
           }
         });
       });

@@ -239,6 +239,16 @@
       return map[g] || g;
     },
 
+    // Format grade for UI display ("七年级" -> "初一", etc.)
+    formatGradeDisplay(g) {
+      const map = {
+        '七年级': '初一',
+        '八年级': '初二',
+        '九年级': '初三'
+      };
+      return map[g] || g;
+    },
+
     // Data validation utility per PRD Section 6 Step 6 & Section 11
     validateAll() {
       if (!this.initialized) this.init();

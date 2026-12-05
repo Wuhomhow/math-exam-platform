@@ -63,9 +63,9 @@
     ],
     "prerequisites": [
       {
-        "id": null,
-        "name": "平方根的意义：正数有两个互为相反数的平方根，0的平方根是0，负数没有实数平方根",
-        "type": "concept"
+        "id": "P171",
+        "name": "求非负数的平方根、利用正数两平方根互为相反数求值及开平方解方程",
+        "type": "procedural_knowledge"
       },
       {
         "id": "P22",
@@ -85,7 +85,8 @@
     ],
     "prerequisiteProcedureIds": [
       "P22",
-      "P19"
+      "P19",
+      "P171"
     ],
     "subsequentProcedureIds": [
       "P02"
@@ -1279,9 +1280,9 @@
         "type": "procedural_knowledge"
       },
       {
-        "id": null,
-        "name": "直接开平方法解简单平方方程（如 $m^{2}=a$）",
-        "type": "operation"
+        "id": "P171",
+        "name": "求非负数的平方根、利用正数两平方根互为相反数求值及开平方解方程",
+        "type": "procedural_knowledge"
       },
       {
         "id": null,
@@ -1293,7 +1294,8 @@
       "P46",
       "P07",
       "P31",
-      "P109"
+      "P109",
+      "P171"
     ],
     "subsequentProcedureIds": [
       "P12",
@@ -1522,9 +1524,9 @@
         "type": "procedural_knowledge"
       },
       {
-        "id": null,
-        "name": "平面直角坐标系四个象限的坐标符号特征",
-        "type": "concept"
+        "id": "P179",
+        "name": "根据四个象限及坐标轴上点的坐标符号特征判象限与求参数",
+        "type": "procedural_knowledge"
       },
       {
         "id": null,
@@ -1555,7 +1557,8 @@
     "prerequisiteProcedureIds": [
       "P11",
       "P12",
-      "P57"
+      "P57",
+      "P179"
     ],
     "subsequentProcedureIds": [
       "P14",
@@ -2726,7 +2729,10 @@
       "P124",
       "P125",
       "P126",
-      "P130"
+      "P130",
+      "P171",
+      "P174",
+      "P179"
     ],
     "relatedProcedureIds": [
       "P08"
@@ -4010,7 +4016,8 @@
       "P09",
       "P28",
       "P30",
-      "P100"
+      "P100",
+      "P177"
     ],
     "relatedProcedureIds": [
       "P08",
@@ -4139,7 +4146,9 @@
       "P14",
       "P32",
       "P39",
-      "P102"
+      "P102",
+      "P173",
+      "P176"
     ],
     "relatedProcedureIds": [
       "P54",
@@ -4710,9 +4719,9 @@
         "type": "concept"
       },
       {
-        "id": null,
-        "name": "平行线的性质",
-        "type": "concept"
+        "id": "P166",
+        "name": "运用平行线的三条性质（同位角/内错角相等、同旁内角互补）求角度",
+        "type": "procedural_knowledge"
       },
       {
         "id": "P42",
@@ -4747,7 +4756,8 @@
       "P44",
       "P128",
       "P130",
-      "P132"
+      "P132",
+      "P166"
     ],
     "subsequentProcedureIds": [
       "P10",
@@ -5287,9 +5297,9 @@
         "type": "concept"
       },
       {
-        "id": null,
-        "name": "垂线的定义",
-        "type": "concept"
+        "id": "P162",
+        "name": "利用垂直定义求角及应用“垂线段最短”判定点到直线的距离",
+        "type": "procedural_knowledge"
       },
       {
         "id": null,
@@ -5317,7 +5327,8 @@
       "P42",
       "P44",
       "P118",
-      "P133"
+      "P133",
+      "P162"
     ],
     "subsequentProcedureIds": [
       "P37",
@@ -5426,14 +5437,14 @@
         "type": "concept"
       },
       {
-        "id": null,
-        "name": "邻补角互补的性质",
-        "type": "concept"
+        "id": "P161",
+        "name": "识别对顶角与邻补角并利用其性质列式求角度",
+        "type": "procedural_knowledge"
       },
       {
-        "id": null,
-        "name": "平行线的性质",
-        "type": "concept"
+        "id": "P166",
+        "name": "运用平行线的三条性质（同位角/内错角相等、同旁内角互补）求角度",
+        "type": "procedural_knowledge"
       },
       {
         "id": "P130",
@@ -5442,7 +5453,9 @@
       }
     ],
     "prerequisiteProcedureIds": [
-      "P130"
+      "P130",
+      "P161",
+      "P166"
     ],
     "subsequentProcedureIds": [
       "P43",
@@ -6776,7 +6789,10 @@
       "P102",
       "P103",
       "P104",
-      "P135"
+      "P135",
+      "P172",
+      "P177",
+      "P178"
     ],
     "relatedProcedureIds": [
       "P55",
@@ -7115,18 +7131,20 @@
         "type": "procedural_knowledge"
       },
       {
-        "id": null,
-        "name": "平面直角坐标系中点的坐标与描点",
-        "type": "operation"
+        "id": "P178",
+        "name": "在平面直角坐标系中读写点的坐标、描点及由点到坐标轴的距离求坐标",
+        "type": "procedural_knowledge"
       },
       {
-        "id": null,
-        "name": "平面直角坐标系四个象限的符号特征",
-        "type": "concept"
+        "id": "P179",
+        "name": "根据四个象限及坐标轴上点的坐标符号特征判象限与求参数",
+        "type": "procedural_knowledge"
       }
     ],
     "prerequisiteProcedureIds": [
-      "P11"
+      "P11",
+      "P178",
+      "P179"
     ],
     "subsequentProcedureIds": [
       "P13",
@@ -8572,10 +8590,16 @@
         "id": "P69",
         "name": "由顶点式 $y=a(x-h)^2+k$ 读顶点、对称轴与增减性",
         "type": "procedural_knowledge"
+      },
+      {
+        "id": "P182",
+        "name": "运用平移的坐标变化规律（左减右加、上加下减）求对应点坐标、逆求原坐标与画图",
+        "type": "procedural_knowledge"
       }
     ],
     "prerequisiteProcedureIds": [
-      "P69"
+      "P69",
+      "P182"
     ],
     "subsequentProcedureIds": [],
     "relatedProcedureIds": [
@@ -8842,7 +8866,7 @@
       {
         "step": 3,
         "title": "结合开口与距离对称轴远近算最值",
-        "description": "若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\notin[m,n]$，单调取两端点。",
+        "description": "若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\text{不在}[m,n]$，单调取两端点。",
         "formula": "比较 $|m-h|$ 与 $|n-h|$ 写值域",
         "example": ""
       }
@@ -8861,7 +8885,7 @@
       {
         "step": 3,
         "action": "结合开口与距离对称轴远近算最值",
-        "detail": "若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\notin[m,n]$，单调取两端点。"
+        "detail": "若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\text{不在}[m,n]$，单调取两端点。"
       }
     ],
     "prerequisites": [
@@ -8909,7 +8933,7 @@
       {
         "step": 3,
         "title": "对应步骤 3（结合开口与距离对称轴远近算最值）",
-        "detail": "若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\notin[m,n]$，单调取两端点。"
+        "detail": "若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\text{不在}[m,n]$，单调取两端点。"
       }
     ],
     "graphNodeId": "cnm_235",
@@ -9578,11 +9602,17 @@
         "id": "P75",
         "name": "利用判别式 $\\Delta$ 判断抛物线与 $x$ 轴交点个数及求交点",
         "type": "procedural_knowledge"
+      },
+      {
+        "id": "P180",
+        "name": "建立适当平面直角坐标系并利用边长平行关系或割补法求图形顶点坐标与面积",
+        "type": "procedural_knowledge"
       }
     ],
     "prerequisiteProcedureIds": [
       "P74",
-      "P75"
+      "P75",
+      "P180"
     ],
     "subsequentProcedureIds": [],
     "relatedProcedureIds": [
@@ -9773,10 +9803,16 @@
         "id": "P81",
         "name": "运用“不在同一直线上的三点确定一个圆”作三角形外接圆并求外心与半径",
         "type": "procedural_knowledge"
+      },
+      {
+        "id": "P168",
+        "name": "判断命题、改写“如果……那么……”拆题设结论、举反例判真假与填推理依据",
+        "type": "procedural_knowledge"
       }
     ],
     "prerequisiteProcedureIds": [
-      "P81"
+      "P81",
+      "P168"
     ],
     "subsequentProcedureIds": [],
     "relatedProcedureIds": [
@@ -10772,12 +10808,18 @@
         "id": "P27",
         "name": "运用单项式与多项式乘法法则展开整式",
         "type": "procedural_knowledge"
+      },
+      {
+        "id": "P169",
+        "name": "识别平移变换并运用平移性质求线段长、角度、周长与小路面积",
+        "type": "procedural_knowledge"
       }
     ],
     "prerequisiteProcedureIds": [
       "P05",
       "P18",
-      "P27"
+      "P27",
+      "P169"
     ],
     "subsequentProcedureIds": [],
     "relatedProcedureIds": [
@@ -11102,7 +11144,8 @@
     ],
     "subsequentProcedureIds": [
       "P96",
-      "P99"
+      "P99",
+      "P175"
     ],
     "relatedProcedureIds": [
       "P94",
@@ -11212,7 +11255,9 @@
       "P97",
       "P98",
       "P54",
-      "P33"
+      "P33",
+      "P176",
+      "P178"
     ],
     "relatedProcedureIds": [
       "P95",
@@ -11314,7 +11359,8 @@
     ],
     "subsequentProcedureIds": [
       "P54",
-      "P98"
+      "P98",
+      "P176"
     ],
     "relatedProcedureIds": [
       "P96",
@@ -11425,7 +11471,9 @@
       "P54",
       "P33",
       "P102",
-      "P103"
+      "P103",
+      "P171",
+      "P177"
     ],
     "relatedProcedureIds": [
       "P99",
@@ -12305,7 +12353,10 @@
     ],
     "subsequentProcedureIds": [
       "P32",
-      "P100"
+      "P100",
+      "P171",
+      "P172",
+      "P174"
     ],
     "relatedProcedureIds": [
       "P32",
@@ -13261,10 +13312,16 @@
         "id": "P118",
         "name": "识别轴对称图形与利用轴对称性质求角、求线段长",
         "type": "procedural_knowledge"
+      },
+      {
+        "id": "P178",
+        "name": "在平面直角坐标系中读写点的坐标、描点及由点到坐标轴的距离求坐标",
+        "type": "procedural_knowledge"
       }
     ],
     "prerequisiteProcedureIds": [
-      "P118"
+      "P118",
+      "P178"
     ],
     "subsequentProcedureIds": [
       "P120",
@@ -14177,11 +14234,23 @@
         "id": "P22",
         "name": "利用去括号、移项与合并同类项解一元一次方程",
         "type": "procedural_knowledge"
+      },
+      {
+        "id": "P166",
+        "name": "运用平行线的三条性质（同位角/内错角相等、同旁内角互补）求角度",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P167",
+        "name": "综合运用平行线的判定与性质进行角度计算与规范推理证明",
+        "type": "procedural_knowledge"
       }
     ],
     "prerequisiteProcedureIds": [
       "P127",
-      "P22"
+      "P22",
+      "P166",
+      "P167"
     ],
     "subsequentProcedureIds": [
       "P131",
@@ -16609,7 +16678,8 @@
       "P152"
     ],
     "subsequentProcedureIds": [
-      "P154"
+      "P154",
+      "P164"
     ],
     "relatedProcedureIds": [
       "P152",
@@ -16711,7 +16781,8 @@
     ],
     "subsequentProcedureIds": [
       "P155",
-      "P120"
+      "P120",
+      "P169"
     ],
     "relatedProcedureIds": [
       "P153",
@@ -16813,7 +16884,8 @@
     ],
     "subsequentProcedureIds": [
       "P138",
-      "P159"
+      "P159",
+      "P181"
     ],
     "relatedProcedureIds": [
       "P154",
@@ -17448,7 +17520,11 @@
     ],
     "subsequentProcedureIds": [
       "P162",
-      "P163"
+      "P163",
+      "P42",
+      "P165",
+      "P166",
+      "P168"
     ],
     "relatedProcedureIds": [
       "P159",
@@ -17556,7 +17632,10 @@
       "P161"
     ],
     "subsequentProcedureIds": [
-      "P163"
+      "P163",
+      "P41",
+      "P164",
+      "P165"
     ],
     "relatedProcedureIds": [
       "P160",
@@ -17572,17 +17651,17 @@
       {
         "step": 1,
         "title": "步骤 1（垂直转 $90^\\circ$）",
-        "detail": "由 $OE\\perp AB$ 得 $\\angle BOE=90^\\circ$。"
+        "detail": "由 $OE \\perp AB$ 于点 $O$，得 $\\angle BOE = 90^\\circ$。"
       },
       {
         "step": 2,
-        "title": "步骤 2（余角求目标角）",
-        "detail": "由 $\\angle DOB=43^\\circ$ 得 $\\angle DOE=90^\\circ-43^\\circ=47^\\circ$。"
+        "title": "步骤 2（平角减去直角与已知角求 $\\angle COE$）",
+        "detail": "由平角定义及 $\\angle DOB = 43^\\circ$，得 $\\angle COE = 180^\\circ - \\angle DOB - \\angle BOE = 180^\\circ - 43^\\circ - 90^\\circ = 47^\\circ$。"
       },
       {
         "step": 3,
-        "title": "步骤 3（复核垂线段与距离）",
-        "detail": "明确垂直角度计算与垂线段最短两类场景的判别要点。"
+        "title": "步骤 3（复核邻补角与垂线段最短）",
+        "detail": "可知 $\\angle DOE = 180^\\circ - 47^\\circ = 133^\\circ$，并明确垂直求角与垂线段最短两类场景的判别要点。"
       }
     ],
     "graphNodeId": "cnm_064",
@@ -17662,7 +17741,10 @@
       "P161",
       "P162"
     ],
-    "subsequentProcedureIds": [],
+    "subsequentProcedureIds": [
+      "P165",
+      "P166"
+    ],
     "relatedProcedureIds": [
       "P161",
       "P162"
@@ -17690,6 +17772,2229 @@
       }
     ],
     "graphNodeId": "cnm_066",
+    "status": "published"
+  },
+  {
+    "id": "P164",
+    "name": "识别平面内两直线的位置关系、过直线外一点画平行线及应用平行公理推论",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.2.1 平行线的概念",
+    "description": "在“同一平面内”前提下辨识两直线相交与平行的位置关系，掌握直尺三角板“一落、二靠、三移、四画”或网格平移过直线外一点画平行线，并运用平行公理（唯一性）及其推论（平行传递性）进行推理。",
+    "purpose": "夯实平行线定义、画法与平行公理推论的基础操作，为平行线的判定（P165）与性质（P166）奠定几何前提。",
+    "applicability": [
+      "在“同一平面内”辨别两直线或三条直线的位置关系及交点个数。",
+      "借助直尺和三角板（或在方格纸网格中）过直线外一点画出已知直线的平行线。",
+      "运用“过直线外一点有且只有一条直线与已知直线平行”及“平行于同一条直线的两条直线互相平行”说明共线或平行。"
+    ],
+    "conditions": [
+      "限定在同一平面内讨论不重合直线的相交或平行关系",
+      "涉及过直线外一点作平行线或三条直线的平行传递推理"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定前提：确认“同一平面内”判相交或平行",
+        "description": "核对是否在同一平面内（空间异面直线不相交也不平行）；同一平面内不重合的两条直线只有相交与平行两种位置关系。",
+        "formula": "同一平面内不重合两直线 $\\implies$ 相交或平行",
+        "example": "同一平面内三条直线中只有两条平行时，第三条直线必与这两条平行线各有一个交点，共 $2$ 个交点。"
+      },
+      {
+        "step": 2,
+        "title": "画平行：按“一落二靠三移四画”或网格平移作图",
+        "description": "用三角板一边落于已知直线，直尺紧靠另一边，平移三角板至直线外已知点后沿边画线；网格作图按已知线段水平与竖直格数同向平移描格点连线。",
+        "formula": "过直线外一点 $P$ 作 $PQ \\parallel AB$",
+        "example": "过直线 $AB$ 外一点 $P$ 平移三角尺，即可准确画出 $CD \\parallel AB$。"
+      },
+      {
+        "step": 3,
+        "title": "用公理：以唯一性判相交/共线，以推论传递平行",
+        "description": "由平行公理，过直线外一点有且只有一条直线与已知直线平行（两直线同过 $P$ 且均平行于 $l$ 则三点共线）；由推论，$a \\parallel b, b \\parallel c \\Rightarrow a \\parallel c$。",
+        "formula": "$a \\parallel b,\\ b \\parallel c \\implies a \\parallel c$",
+        "example": "已知 $AB$ 与 $CD$ 交于点 $P$ 且 $AB \\parallel EF$，由平行公理可知 $CD$ 不平行于 $EF$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "核对同一平面前提判位置关系",
+        "detail": "确认同一平面内两不重合直线非相交即平行。"
+      },
+      {
+        "step": 2,
+        "action": "按一落二靠三移四画或网格法画平行线",
+        "detail": "借助直尺三角板平移或按网格横向纵向格数画出平行线。"
+      },
+      {
+        "step": 3,
+        "action": "应用平行公理唯一性与平行传递推论推理",
+        "detail": "由唯一性判共线或相交，由传递性推出第三组直线平行。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P153",
+        "name": "直线、射线、线段的表示与“两点确定一条直线”性质应用",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P162",
+        "name": "利用垂直定义求角及应用“垂线段最短”判定点到直线的距离",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P153",
+      "P162"
+    ],
+    "subsequentProcedureIds": [
+      "P165",
+      "P166",
+      "P169"
+    ],
+    "relatedProcedureIds": [
+      "P162",
+      "P165",
+      "P166"
+    ],
+    "pitfalls": [
+      "遗漏“在同一平面内”前提，误认为空间中任意两条不相交的直线都是平行线。",
+      "遗漏“过直线外一点”限制，将平行公理错记为“过一点有且只有一条直线与已知直线平行”（若点在直线上则无法画平行线）。"
+    ],
+    "exampleQuestionId": "ch7_2_1_b_q15",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（明确直线与点位置）",
+        "detail": "点 $P$ 在直线 $EF$ 外，且直线 $AB, CD$ 均经过点 $P$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（核对已知平行线）",
+        "detail": "已知过点 $P$ 的直线 $AB$ 满足 $AB \\parallel EF$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（套用平行公理唯一性得结论）",
+        "detail": "依据“经过直线外一点，有且只有一条直线与这条直线平行”，故另一条过点 $P$ 的直线 $CD$ 不平行于 $EF$。"
+      }
+    ],
+    "graphNodeId": "cnm_067",
+    "status": "published"
+  },
+  {
+    "id": "P165",
+    "name": "运用“同位角/内错角相等、同旁内角互补”判定两直线平行",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.2.2 平行线的判定",
+    "description": "先描出已知两角的四条边锁定截线与两被截直线，辨识同位角（F 形）、内错角（Z 形）或同旁内角（U 形），必要时先结合角平分线、垂直或邻补角算出等角/互补关系，再套用三条判定定理或“同垂直于一线则平行”判定两直线平行。",
+    "purpose": "掌握由“角的数量关系”推导“两直线平行”的标准推理链路，杜绝找错被截直线对。",
+    "applicability": [
+      "根据给定的同位角相等、内错角相等或同旁内角互补条件，准确判断哪两条直线互相平行。",
+      "结合对顶角、邻补角、角平分线或垂直定义先求出等角或互补角，再证明两直线平行。",
+      "辨析复杂多线图形中能或不能判定指定两直线平行的条件组合。"
+    ],
+    "conditions": [
+      "题目要求判定或证明两条直线互相平行",
+      "前置依赖三线八角识别（P163）、对顶角邻补角（P161）与垂直（P162）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定截线：描两角四边锁定被截直线对",
+        "description": "找出已知两角的公共边所在直线作为截线，另外两条边所在直线即为被截直线，明确可能平行的目标直线对。",
+        "formula": "公共边为截线 $\\implies$ 其余两边为待判平行直线",
+        "example": "若 $\\angle B = \\angle DCE$，公共边在 $BC$ 上，故被截线为 $AB$ 与 $CD$。"
+      },
+      {
+        "step": 2,
+        "title": "辨角型：化为同位角、内错角或同旁内角",
+        "description": "判断两角是 F 形同位角、Z 形内错角还是 U 形同旁内角；若角未直接对应，先用角平分线、垂直（$90^\\circ$）、对顶角或邻补角完成等量转化。",
+        "formula": "角平分线/垂直/邻补角 $\\implies$ 转化为同位角/内错角相等或同旁内角互补",
+        "example": "已知 $CF$ 平分 $\\angle DCE$ 且 $\\angle 2 = 55^\\circ$，先得 $\\angle DCE = 110^\\circ = \\angle 1$。"
+      },
+      {
+        "step": 3,
+        "title": "套判定：规范写出两直线平行及定理依据",
+        "description": "套用“同位角相等 / 内错角相等 / 同旁内角互补，两直线平行”（或同垂直于第三条直线则平行）写出结论。",
+        "formula": "同位角相等 / 内错角相等 / 同旁内角互补 $\\implies AB \\parallel CD$",
+        "example": "由 $\\angle 1 = \\angle DCE = 110^\\circ$，依据“同位角相等，两直线平行”得 $AB \\parallel CD$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "描边定截线与被截直线对",
+        "detail": "找出已知两角公共边为截线，确定另外两边才是待判平行线。"
+      },
+      {
+        "step": 2,
+        "action": "转化并辨识 F/Z/U 数量关系",
+        "detail": "必要时由角平分线、垂直或邻补角导出等角或互补角。"
+      },
+      {
+        "step": 3,
+        "action": "套用判定定理规范写结论",
+        "detail": "写出两直线平行并准确标注对应的判定定理依据。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P161",
+        "name": "识别对顶角与邻补角并利用其性质列式求角度",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P162",
+        "name": "利用垂直定义求角及应用“垂线段最短”判定点到直线的距离",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P163",
+        "name": "在“三线八角”中准确识别同位角、内错角与同旁内角",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P164",
+        "name": "识别平面内两直线的位置关系、过直线外一点画平行线及应用平行公理推论",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P161",
+      "P162",
+      "P163",
+      "P164"
+    ],
+    "subsequentProcedureIds": [
+      "P167",
+      "P168",
+      "P166"
+    ],
+    "relatedProcedureIds": [
+      "P163",
+      "P164",
+      "P166",
+      "P167"
+    ],
+    "pitfalls": [
+      "看错被截直线对：在四边形中由内错角相等判错平行边（例如 $\\angle 1 = \\angle 2$ 判出 $AD \\parallel BC$ 却误写为 $AB \\parallel CD$）。",
+      "把“同旁内角相等”误当作两直线平行的判定条件（正确应为同旁内角互补）。"
+    ],
+    "exampleQuestionId": "ch7_2_2_b_q5",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（由角平分线求出 $\\angle DCE$）",
+        "detail": "因为 $CF$ 平分 $\\angle DCE$ 且 $\\angle 2 = 55^\\circ$，所以 $\\angle DCE = 2\\angle 2 = 110^\\circ$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（对比 $\\angle 1$ 与 $\\angle DCE$）",
+        "detail": "已知 $\\angle 1 = 110^\\circ$，故 $\\angle 1 = \\angle DCE$，且两角是直线 $AB, CD$ 被 $AE$ 所截得的同位角。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（套用同位角判定得结论）",
+        "detail": "依据“同位角相等，两直线平行”，证得 $AB \\parallel CD$。"
+      }
+    ],
+    "graphNodeId": "cnm_068",
+    "status": "published"
+  },
+  {
+    "id": "P166",
+    "name": "运用平行线的三条性质（同位角/内错角相等、同旁内角互补）求角度",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.2.3 平行线的性质（第1课时）",
+    "description": "在已知两直线平行的前提下，锁定平行线与截线构成的三线八角，运用“两直线平行，同位角相等 / 内错角相等 / 同旁内角互补”将已知角度传导至目标位置，再结合邻补角、对顶角、垂直或角平分线算出目标角度。",
+    "purpose": "熟练完成由“两直线平行”到“角相等或互补”的正向性质传导与多步角度计算，支撑八年级三角形内角和与等腰三角形倒角。",
+    "applicability": [
+      "已知 $a \\parallel b$ 及其中一个角的度数，直接利用同位角、内错角或同旁内角性质求未知角。",
+      "已知平行线结合垂直（$90^\\circ$）、三角板、邻补角或角平分线求目标角度。",
+      "在两组平行线（如平行四边形边或折弯管道）图形中连续传导角度求值。"
+    ],
+    "conditions": [
+      "题干明确给出两直线平行（$AB \\parallel CD$ 或 $a \\parallel b$）",
+      "前置依赖对顶角邻补角（P161）、三线八角（P163）与平行线概念（P164）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定平行与截线：锁定 F/Z/U 角对",
+        "description": "在图中标出已知平行线对与连接已知角、未知角的截线，辨明对应同位角、内错角或同旁内角。",
+        "formula": "已知 $AB \\parallel CD$ $\\implies$ 找截线形成的同位/内错/同旁内角",
+        "example": "由 $AB \\parallel CD$ 被 $EF$ 所截，锁定内错角 $\\angle BEG$ 与 $\\angle 2$。"
+      },
+      {
+        "step": 2,
+        "title": "用性质传导：导出角相等或和为 $180^\\circ$",
+        "description": "应用平行线性质：两直线平行，同位角相等、内错角相等、同旁内角互补，将已知度数传递到目标角附近。",
+        "formula": "$AB \\parallel CD \\implies \\angle 1 = \\angle 2$ 或 $\\angle 1 + \\angle 3 = 180^\\circ$",
+        "example": "由 $AB \\parallel CD$ 且 $\\angle 2 = 50^\\circ$，得内错角 $\\angle BEG = 50^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "合角算值：结合角平分线、邻补角或垂直求目标角",
+        "description": "利用角平分线倍半关系、邻补角互补（$180^\\circ -$）或直角互余（$90^\\circ -$）算出最终角度。",
+        "formula": "结合角平分线 / $180^\\circ -$ / $90^\\circ -$ 算出目标角",
+        "example": "由 $EG$ 平分 $\\angle BEF$ 得 $\\angle BEF = 100^\\circ$，再由同旁内角或邻补角得 $\\angle 1 = 180^\\circ - 100^\\circ = 80^\\circ$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "锁定已知平行线与截线",
+        "detail": "在图中标出平行线对及截线，找出与已知角配对的 F/Z/U 角。"
+      },
+      {
+        "step": 2,
+        "action": "套用平行线性质传导度数",
+        "detail": "由两直线平行推出同位角相等、内错角相等或同旁内角互补。"
+      },
+      {
+        "step": 3,
+        "action": "结合角平分线、垂直或邻补角求值",
+        "detail": "利用加减、倍半或互余互补算出目标角的最终度数。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P161",
+        "name": "识别对顶角与邻补角并利用其性质列式求角度",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P163",
+        "name": "在“三线八角”中准确识别同位角、内错角与同旁内角",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P164",
+        "name": "识别平面内两直线的位置关系、过直线外一点画平行线及应用平行公理推论",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P165",
+        "name": "运用“同位角/内错角相等、同旁内角互补”判定两直线平行",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P161",
+      "P163",
+      "P164",
+      "P165"
+    ],
+    "subsequentProcedureIds": [
+      "P167",
+      "P168",
+      "P37",
+      "P42",
+      "P130"
+    ],
+    "relatedProcedureIds": [
+      "P163",
+      "P165",
+      "P167"
+    ],
+    "pitfalls": [
+      "未确认两直线平行就直接套用“同位角相等”或“内错角相等”。",
+      "混淆性质与判定的因果方向：已知平行推角关系写“两直线平行，……”，切勿误写成“……，两直线平行”。"
+    ],
+    "exampleQuestionId": "ch7_2_3_l1_g_q18",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（由平行性质导内错角相等）",
+        "detail": "因为 $AB \\parallel CD$，由“两直线平行，内错角相等”得 $\\angle BEG = \\angle 2 = 50^\\circ$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（由角平分线求 $\\angle BEF$）",
+        "detail": "因为 $EG$ 平分 $\\angle BEF$，所以 $\\angle BEF = 2\\angle BEG = 100^\\circ$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（由平角或同旁内角求 $\\angle 1$）",
+        "detail": "由邻补角互补得 $\\angle 1 = 180^\\circ - \\angle BEF = 180^\\circ - 100^\\circ = 80^\\circ$。"
+      }
+    ],
+    "graphNodeId": "cnm_069",
+    "status": "published"
+  },
+  {
+    "id": "P167",
+    "name": "综合运用平行线的判定与性质进行角度计算与规范推理证明",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.2.3 平行线的性质（第2课时）",
+    "description": "在未直接给出目标平行线（或含双截线、双平行线）的图形中，先由第一组角关系调用平行线判定（P165）证得两直线平行，再切换截线调用平行线性质（P166）导出目标角相等或互补，完成角度计算或规范推理证明填空。",
+    "purpose": "打通“角关系 $\\to$ 判定平行 $\\to$ 性质导角（或再判另一组平行）”的双向闭环推理。",
+    "applicability": [
+      "已知第一组同位角/内错角相等或同旁内角互补，先证两直线平行，再求另一截线上的未知角。",
+      "规范填写几何证明推理过程及括号内的理论依据，严格区分判定定理与性质定理。",
+      "在含两组平行线的图形中交替使用平行线性质与判定完成双步推理证明。"
+    ],
+    "conditions": [
+      "需同时组合使用平行线的判定（由角证平行）与平行线的性质（由平行导角）",
+      "前置依赖平行线的判定（P165）与平行线的性质（P166）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "先判定：由第一组角关系证两直线平行",
+        "description": "根据已知等角或互补角（如 $\\angle 1 = \\angle 2$ 或 $\\angle 1 + \\angle 2 = 180^\\circ$），调用判定定理先证出 $AB \\parallel CD$。",
+        "formula": "角关系 $\\implies$ $AB \\parallel CD$",
+        "example": "已知 $\\angle 1 = \\angle 2$，由“内错角相等，两直线平行”证得 $AB \\parallel CD$。"
+      },
+      {
+        "step": 2,
+        "title": "再性质：切换另一截线导出目标角关系",
+        "description": "以刚证得的 $AB \\parallel CD$ 为条件，沿另一条截线应用平行线性质，导出目标角相等或互补。",
+        "formula": "$AB \\parallel CD \\implies \\angle 3 = \\angle 4$（或互补）",
+        "example": "由 $AB \\parallel CD$ 及截线 $BD$，依据“两直线平行，同位角相等”得 $\\angle 3 = \\angle 4$。"
+      },
+      {
+        "step": 3,
+        "title": "定结论：代入求角或等量代换证第二组平行",
+        "description": "代入已知度数算出目标角；若为证明题，则通过等量代换再次触发判定定理完成闭环证明并复核每步理由。",
+        "formula": "$\\angle 3 = 75^\\circ \\implies \\angle 4 = 75^\\circ$",
+        "example": "代入 $\\angle 3 = 75^\\circ$，即得 $\\angle 4 = 75^\\circ$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "由已知角关系先用判定证平行",
+        "detail": "根据同位/内错角相等或同旁内角互补推出两直线平行。"
+      },
+      {
+        "step": 2,
+        "action": "切换截线用平行性质导出角关系",
+        "detail": "在平行线前提下，沿另一截线推出目标角相等或互补。"
+      },
+      {
+        "step": 3,
+        "action": "计算目标角或等量代换完成证明",
+        "detail": "代入数值求角，或结合等量代换再证第二组直线平行并核对依据。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P165",
+        "name": "运用“同位角/内错角相等、同旁内角互补”判定两直线平行",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P166",
+        "name": "运用平行线的三条性质（同位角/内错角相等、同旁内角互补）求角度",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P165",
+      "P166"
+    ],
+    "subsequentProcedureIds": [
+      "P168",
+      "P130"
+    ],
+    "relatedProcedureIds": [
+      "P165",
+      "P166",
+      "P168"
+    ],
+    "pitfalls": [
+      "证明填空时混淆“判定”与“性质”的括号理由（由角推平行填判定，由平行推角填性质）。",
+      "跳过“先证两直线平行”这一中间桥梁，直接由一组角相等推出另一截线上的角相等。"
+    ],
+    "exampleQuestionId": "ch7_2_3_l2_b_q9",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（由 $\\angle 1 = \\angle 2$ 判定 $AB \\parallel CD$）",
+        "detail": "直线 $AB, CD$ 被 $AC$ 所截，由 $\\angle 1 = \\angle 2$（同位角相等）判定 $AB \\parallel CD$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（由 $AB \\parallel CD$ 导出 $\\angle 3 = \\angle 4$）",
+        "detail": "切换截线 $BD$，由“两直线平行，内错角相等”得 $\\angle 3 = \\angle 4$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（代入 $\\angle 3 = 75^\\circ$ 得解）",
+        "detail": "因为 $\\angle 3 = 75^\\circ$，所以 $\\angle 4 = 75^\\circ$。"
+      }
+    ],
+    "graphNodeId": "cnm_070",
+    "status": "published"
+  },
+  {
+    "id": "P168",
+    "name": "判断命题、改写“如果……那么……”拆题设结论、举反例判真假与填推理依据",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.3 定义、命题、定理",
+    "description": "依据“是否对事情作出肯定或否定判断”识别命题与定义，将命题规范改写为“如果（题设）……那么（结论）……”形式拆分条件与结论；真命题依据定义、基本事实或定理推理，假命题则构造满足题设但违背结论的反例。",
+    "purpose": "建立初中几何严密逻辑推理与反例证伪的规范表达，衔接九年级反证法与举反例辨识（P82）。",
+    "applicability": [
+      "辨别给定语句是定义、命题还是非命题（疑问句、祈使句、感叹句均非命题）。",
+      "把简略命题（如“对顶角相等”“两直线平行，同旁内角互补”）改写为“如果……那么……”形式并拆分题设与结论。",
+      "判断命题真假，对假命题举出具体数值反例或几何反例，以及补全定理证明的推理依据。"
+    ],
+    "conditions": [
+      "涉及定义与命题识别、改写题设结论、真假命题判定与举反例或补全定理证明依据",
+      "前置依赖对顶角（P161）、平行线判定（P165）、性质（P166）及综合推理（P167）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "辨语句：看是否作出判断识别命题",
+        "description": "对某件事作出肯定或否定判断的陈述句才是命题；疑问句、感叹句、画图祈使句及短语都不是命题；明确揭示概念本质特征的语句是定义。",
+        "formula": "作出肯定/否定判断的陈述句 $\\implies$ 命题",
+        "example": "“相等的角是对顶角”是命题（假命题）；“你的作业做完了吗？”不是命题。"
+      },
+      {
+        "step": 2,
+        "title": "改结构：写成“如果……那么……”拆题设结论",
+        "description": "补全省略主语，将已知条件放在“如果”后作题设，将推导结果放在“那么”后作结论。",
+        "formula": "如果（题设），那么（结论）",
+        "example": "“对顶角相等”改写为：如果两个角是对顶角，那么这两个角相等。"
+      },
+      {
+        "step": 3,
+        "title": "判真假：真命题注定理依据，假命题举反例",
+        "description": "题设成立必能推出结论成立为真命题（用定义、基本事实、定理推理证明）；若能找到一个满足题设但结论不成立的例子（反例），即判定为假命题。",
+        "formula": "反例：满足题设 $\\text{ 且 }$ 不满足结论 $\\implies$ 假命题",
+        "example": "命题“若 $a^2 = b^2$，则 $a = b$”为假命题，反例：$a = -2, b = 2$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "识别命题与定义",
+        "detail": "排除疑问句、祈使句和短语，确认作出判断的陈述句为命题。"
+      },
+      {
+        "step": 2,
+        "action": "改写为“如果……那么……”拆分题设与结论",
+        "detail": "补全主语，准确分离题设（条件）与结论。"
+      },
+      {
+        "step": 3,
+        "action": "真命题推理注依据，假命题举具体反例",
+        "detail": "真命题按定理写出推理依据，假命题举出满足题设却违背结论的反例。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P161",
+        "name": "识别对顶角与邻补角并利用其性质列式求角度",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P165",
+        "name": "运用“同位角/内错角相等、同旁内角互补”判定两直线平行",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P166",
+        "name": "运用平行线的三条性质（同位角/内错角相等、同旁内角互补）求角度",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P167",
+        "name": "综合运用平行线的判定与性质进行角度计算与规范推理证明",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P161",
+      "P165",
+      "P166",
+      "P167"
+    ],
+    "subsequentProcedureIds": [
+      "P82"
+    ],
+    "relatedProcedureIds": [
+      "P165",
+      "P166",
+      "P167"
+    ],
+    "pitfalls": [
+      "误以为“假命题不是命题”（假命题同样作出了判断，只是判断错误）。",
+      "举反例时连题设条件都不满足（例如对“若 $a \\gt 2$，则 $a+3 \\gt 7$”错举 $a = 1$，正确应取满足 $a \\gt 2$ 但不满足 $a+3 \\gt 7$ 的 $a = 3$）。"
+    ],
+    "exampleQuestionId": "ch7_3_b_q15",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（拆分题设与结论并改写）",
+        "detail": "题设是“两直线平行”，结论是“同旁内角互补”，改写为“如果两直线平行，那么同旁内角互补”。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（由平行线性质得同位角相等）",
+        "detail": "因为 $AB \\parallel CD$，由“两直线平行，同位角相等”得 $\\angle AME = \\angle CNM$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（结合邻补角等量代换得证）",
+        "detail": "由邻补角 $\\angle AMN + \\angle AME = 180^\\circ$，等量代换即得 $\\angle AMN + \\angle CNM = 180^\\circ$。"
+      }
+    ],
+    "graphNodeId": "cnm_071",
+    "status": "published"
+  },
+  {
+    "id": "P169",
+    "name": "识别平移变换并运用平移性质求线段长、角度、周长与小路面积",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.4 平移",
+    "description": "依据“图形平移后形状、大小与朝向完全不变”识别平移图案；找出对应点与对应边，利用“对应点连线平行（或共线）且等于平移距离、对应边角相等”求线段长、角度与周长，并运用平移拼合法将台阶周长与弯曲/交叉小路面积转化为规则矩形计算。",
+    "purpose": "掌握平移性质的三大高频应用（图案识别、周长线段转化、小路/台阶拼合），支撑网格平移作图（P170）与九年级小路面积方程（P92）。",
+    "applicability": [
+      "在四个候选图案中排除旋转、翻折与缩放图形，选出由原图平移得到的图案。",
+      "已知三角形沿某边平移距离 $d$，利用 $AD = BE = CF = d$ 及对应边相等求线段长、平移距离、角度或新四边形周长。",
+      "利用平移转化思想求台阶地毯长度、凹凸图形周长以及长方形草地扣除小路后的剩余面积。"
+    ],
+    "conditions": [
+      "涉及平移现象识别、平移性质求线段/角度/周长，或台阶与小路面积平移拼合",
+      "前置依赖线段比较与运算（P154）与平行线概念（P164）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "辨特征：按“形状大小朝向不变”识平移",
+        "description": "核对图形是否沿直线整体移动：只要出现旋转、轴对称翻转或大小缩放，就不是平移。",
+        "formula": "平移 $\\implies$ 形状、大小、方向完全不变",
+        "example": "对比四个海豚图案，排除左右翻转与倒置项，选出朝向与原图一致的平移图。"
+      },
+      {
+        "step": 2,
+        "title": "找对应：用平移距离与对应边角相等求长和周长",
+        "description": "标出对应点连线均等于平移距离 $d$（$AD = BE = CF = d$）且对应边相等（$AC = DF$），整体代换求四边形周长或共线线段长。",
+        "formula": "$C_{\\text{四边形}ABFD} = C_{\\triangle ABC} + 2d$",
+        "example": "周长为 $8$ 的 $\\triangle ABC$ 沿 $BC$ 平移 $1$ 个单位得 $\\triangle DEF$，则四边形 $ABFD$ 周长为 $8 + 1 + 1 = 10$。"
+      },
+      {
+        "step": 3,
+        "title": "巧拼合：平移台阶边或小路两侧化为规则矩形",
+        "description": "将台阶水平段与竖直段平移拼成长和宽求和；将长方形内宽为 $w$ 的小路移至边沿，剩余草地拼合成长为 $(a-w)$、宽为 $b$ 的完整长方形算面积。",
+        "formula": "单条竖直小路剩余面积 $S = (a - w)b$",
+        "example": "长 $12\\text{ m}$、宽 $8\\text{ m}$ 长方形中间有宽 $2\\text{ m}$ 小路，拼合后花圃面积为 $(12 - 2)\\times 8 = 80\\text{ m}^2$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "按朝向与形状大小不变识别平移",
+        "detail": "排除旋转、翻折与缩放图形，锁定纯平移变换。"
+      },
+      {
+        "step": 2,
+        "action": "利用对应点连线等于平移距离与对应边相等求周长/线段",
+        "detail": "用平移距离 $d$ 与对应边等量代换计算目标线段或周长。"
+      },
+      {
+        "step": 3,
+        "action": "平移拼合台阶或小路求规则图形周长与面积",
+        "detail": "将零散线段或分割草地平移拼合为完整长方形直接计算。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P154",
+        "name": "线段的和差计算、中点性质与分类讨论求线段长",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P164",
+        "name": "识别平面内两直线的位置关系、过直线外一点画平行线及应用平行公理推论",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P154",
+      "P164"
+    ],
+    "subsequentProcedureIds": [
+      "P170",
+      "P92",
+      "P182"
+    ],
+    "relatedProcedureIds": [
+      "P164",
+      "P170"
+    ],
+    "pitfalls": [
+      "求平移后四边形 $ABFD$ 的周长时只加了一次平移距离 $d$（正确应加上 $AD$ 与 $CF$ 两次平移距离 $2d$）。",
+      "求含弯曲小路的长方形草地面积时被弯曲形状迷惑，未用平移拼合直接转化为 $(a - w)b$。"
+    ],
+    "exampleQuestionId": "ch7_4_b_q12",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（明确对应点连线等于平移距离）",
+        "detail": "$\\triangle ABC$ 沿 $BC$ 方向平移 $1$ 个单位得 $\\triangle DEF$，故 $AD = CF = 1$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（由对应边相等转化 $DF$）",
+        "detail": "由平移性质得对应边相等，即 $DF = AC$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（整体代换求出四边形周长）",
+        "detail": "$C_{\\text{四边形}ABFD} = AB + BC + CF + DF + AD = (AB + BC + AC) + 1 + 1 = 8 + 2 = 10$，故选 B。"
+      }
+    ],
+    "graphNodeId": "cnm_072",
+    "status": "published"
+  },
+  {
+    "id": "P170",
+    "name": "在方格纸与平面中确定平移方向距离并画平移后的图形",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第七章 相交线与平行线",
+    "chapter": "7.4 平移",
+    "description": "在正方形网格中，由一对已知对应点读出水平（左/右）与竖直（上/下）平移格数，按完全相同的方向和格数逐一描出图形所有关键顶点的对应点，再顺次连线并标注对应字母完成平移作图。",
+    "purpose": "掌握网格平移作图的“读向量 $\\to$ 移顶点 $\\to$ 顺次连线”标准流程，直接衔接第九章用坐标表示平移（P182）。",
+    "applicability": [
+      "在方格纸中观察平移前后的两个图形，读出水平与竖直方向的平移格数。",
+      "按题干给定的方向和格数（如“向左平移 $2$ 格，再向上平移 $4$ 格”）在网格中画出平移后的三角形。",
+      "已知图形及一个顶点的对应点（如 $A \\to D$），先反推平移方向和格数，再补全其余顶点并画出平移后的图形。"
+    ],
+    "conditions": [
+      "在正方形网格或平面中读取平移方向距离或完成平移作图",
+      "前置依赖平移性质（P169）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定规律：读出水平与竖直平移方向和格数",
+        "description": "若题干直接给出方向格数则直接提取；若给出一个顶点与其对应点（如 $A \\to D$），沿网格线数出“左/右移几格，上/下移几格”。",
+        "formula": "由 $A \\to D$ 读出：水平移 $\\Delta x$ 格、竖直移 $\\Delta y$ 格",
+        "example": "点 $A$ 向右平移 $4$ 格、向上平移 $2$ 格到达点 $D$，则所有顶点均执行“右 $4$、上 $2$”。"
+      },
+      {
+        "step": 2,
+        "title": "移顶点：逐一描出其余关键顶点的对应格点",
+        "description": "分别从其余各顶点（如 $B, C$）出发，严格按照步骤 1 的方向和格数移动并点出对应点 $E, F$（或 $B', C'$）。",
+        "formula": "对每个顶点 $B, C$ 执行相同平移 $\\implies E, F$",
+        "example": "将 $\\triangle ABC$ 的三个顶点分别向左移 $2$ 格、向上移 $4$ 格，描出 $A', B', C'$。"
+      },
+      {
+        "step": 3,
+        "title": "连图形：顺次连线标字母并复核平行全等",
+        "description": "用直尺顺次连接对应顶点成封闭图形，标清对应字母，检查对应边是否平行且相等（如 $BC \\parallel EF$ 且 $BC = EF$）。",
+        "formula": "顺次连线得 $\\triangle DEF$，复核 $BC \\parallel EF$ 且 $BC = EF$",
+        "example": "连结 $DE, EF, FD$ 得 $\\triangle DEF$，且对应线段 $BC$ 与 $EF$ 平行且相等。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "读取或由已知对应点反推平移方向与格数",
+        "detail": "分解为水平方向（左/右）与竖直方向（上/下）的格数。"
+      },
+      {
+        "step": 2,
+        "action": "按同方向同格数逐一描出各关键顶点对应点",
+        "detail": "确保每个顶点都移动完全相同的水平与竖直格数。"
+      },
+      {
+        "step": 3,
+        "action": "顺次连线标字母并复核对应边平行且相等",
+        "detail": "连接对应顶点成图，核对对应线段关系及图形全等。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P169",
+        "name": "识别平移变换并运用平移性质求线段长、角度、周长与小路面积",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P169"
+    ],
+    "subsequentProcedureIds": [
+      "P182"
+    ],
+    "relatedProcedureIds": [
+      "P169"
+    ],
+    "pitfalls": [
+      "把“点到点的平移格数”错数成两图形边沿之间的空隙格数（必须锁定同一对对应点来数格数）。",
+      "平移多个顶点时方向数反或漏移其中一个顶点，导致画出的图形变形。"
+    ],
+    "exampleQuestionId": "ch7_4_b_q23",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（由 $A \\to D$ 确定平移规律）",
+        "detail": "观察网格中点 $A$ 与对应点 $D$ 的相对位置，数出水平与竖直方向的平移格数。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（同步平移顶点 $B, C$ 得 $E, F$）",
+        "detail": "将顶点 $B, C$ 按完全相同的方向和格数平移，描出对应点 $E, F$ 并顺次连成 $\\triangle DEF$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（由平移性质写对应边关系）",
+        "detail": "根据平移后对应线段的关系，线段 $BC$ 与 $EF$ 平行且相等。"
+      }
+    ],
+    "graphNodeId": "cnm_073",
+    "status": "published"
+  },
+  {
+    "id": "P171",
+    "name": "求非负数的平方根、利用正数两平方根互为相反数求值及开平方解方程",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第八章 实数",
+    "chapter": "8.1 平方根（第1课时）",
+    "description": "先化简被开方数（带分数化假分数、先算乘方/根号/绝对值）并确认非负，逆用平方运算写出正数的两个互为相反数的平方根 $\\pm\\sqrt{a}$（$0$ 得 $0$）；利用正数两平方根之和为 $0$ 求参数与原数，并将 $(x+p)^2=k$ 直接开平方得双解。",
+    "purpose": "掌握平方根的双解特征与直接开平方降次方法，直接支撑九年级直接开平方法解一元二次方程（P01）与反比例函数含参求解（P11）。",
+    "applicability": [
+      "求整数、分数、小数、带分数及嵌套式（如 $(-4)^2$、$\\sqrt{16}$）的平方根。",
+      "已知一个正数的两个不同平方根为含参一次式（如 $2a+1$ 与 $a-7$），列和为 $0$ 求参数及原数。",
+      "将形如 $ax^2-c=0$ 或 $(x+p)^2=k$ 的方程整理后两边直接开平方求解。"
+    ],
+    "conditions": [
+      "被开方数必须是非负数（负数没有实数平方根）",
+      "前置依赖有理数乘方（P106）、相反数（P98）与解一元一次方程（P22）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "先化简验非负：整理被开方数",
+        "description": "遇带分数先化为假分数，遇 $(-4)^2$、$|-\\frac{9}{4}|$ 或 $\\sqrt{16}$ 先算出结果，确认被开方数 $\\ge 0$（负数无平方根）。",
+        "formula": "带分数化假分数；先算乘方/绝对值/内层根号，验 $a \\ge 0$",
+        "example": "求 $\\sqrt{16}$ 的平方根时，先化简 $\\sqrt{16} = 4$，再求 $4$ 的平方根得 $\\pm 2$。"
+      },
+      {
+        "step": 2,
+        "title": "逆平方写双解：正数平方根成对出现",
+        "description": "若 $x^2 = a\\ (a \\gt 0)$，则 $x = \\pm\\sqrt{a}$（正负两个互为相反数）；$0$ 的平方根是 $0$。",
+        "formula": "$x^2 = a\\ (a \\gt 0) \\implies x = \\pm\\sqrt{a}$",
+        "example": "$81$ 的平方根为 $\\pm 9$；$2x^2 - 32 = 0 \\implies x^2 = 16 \\implies x = \\pm 4$。"
+      },
+      {
+        "step": 3,
+        "title": "用相反数求参或开平方解方程",
+        "description": "正数两不同平方根 $A, B$ 必满足 $A + B = 0$，解出参数再回代平方得原数；解 $(x+p)^2 = k$ 开平方得 $x + p = \\pm\\sqrt{k}$ 分两支求 $x$。",
+        "formula": "$A + B = 0 \\implies$ 解参回代求原数 $m = A^2$",
+        "example": "由 $(2a+1)+(a-7)=0$ 得 $a=2$，故原数 $m=(2\\times 2+1)^2=25$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "化简被开方数并检验非负",
+        "detail": "带分数化假分数，先算内层乘方或根号，确认非负。"
+      },
+      {
+        "step": 2,
+        "action": "逆用平方写出正负双解",
+        "detail": "正数写 $\\pm\\sqrt{a}$，$0$ 得 $0$，切勿漏掉负平方根。"
+      },
+      {
+        "step": 3,
+        "action": "列和为 $0$ 求参或开平方解方程",
+        "detail": "利用两平方根互为相反数求参回代，或开平方拆两个一次方程求解。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P22",
+        "name": "利用去括号、移项与合并同类项解一元一次方程",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P98",
+        "name": "求有理数的相反数与判定互为相反数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P106",
+        "name": "识别有理数乘方的底数与指数并按符号规律计算乘方",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P22",
+      "P98",
+      "P106"
+    ],
+    "subsequentProcedureIds": [
+      "P172",
+      "P174",
+      "P01",
+      "P11"
+    ],
+    "relatedProcedureIds": [
+      "P172",
+      "P174"
+    ],
+    "pitfalls": [
+      "求正数的平方根或解 $x^2 = a$ 时漏写“$\\pm$”号，只写了算术平方根。",
+      "遇“$\\sqrt{16}$ 的平方根”时忘记先化简 $\\sqrt{16}=4$，误答成 $\\pm 4$（正确为 $\\pm 2$）。"
+    ],
+    "exampleQuestionId": "ch8_1_l1_b_q13",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（由两平方根互为相反数列方程）",
+        "detail": "正数 $m$ 的两个平方根是 $2a+1$ 和 $a-7$，故 $(2a+1)+(a-7)=0$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（解一元一次方程求 $a$）",
+        "detail": "合并同类项得 $3a - 6 = 0$，解得 $a = 2$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（回代求平方根再平方得原数 $m$）",
+        "detail": "代入得一个平方根为 $2\\times 2 + 1 = 5$，故 $m = 5^2 = 25$。"
+      }
+    ],
+    "graphNodeId": "cnm_075",
+    "status": "published"
+  },
+  {
+    "id": "P172",
+    "name": "求一个数的算术平方根、辨析嵌套根号陷阱及利用算术平方根非负性求值",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第八章 实数",
+    "chapter": "8.1 平方根（第2课时）",
+    "description": "紧扣算术平方根的非负性 $\\sqrt{a} \\ge 0$（正数的正平方根，遇嵌套根号先化简内层再开方），熟练运用 $\\sqrt{a^2} = |a|$ 与 $(\\sqrt{a})^2 = a\\ (a \\ge 0)$ 化简计算，并利用“几个非负数之和为 $0$，则每一项均为 $0$”求解参数。",
+    "purpose": "区分算术平方根与平方根的符号边界，掌握初中高频的“双重非负性零和模型”。",
+    "applicability": [
+      "求非负数及嵌套表达式（如 $\\sqrt{16}$、$\\sqrt{(-16)^2}$）的算术平方根。",
+      "运用 $\\sqrt{a^2} = |a|$ 与 $(\\sqrt{a})^2 = a$ 进行基础开方与混合运算。",
+      "由 $\\sqrt{A} + |B| = 0$ 或 $\\sqrt{A} + B^2 = 0$ 列 $A = 0, B = 0$ 求参数并代入求值。"
+    ],
+    "conditions": [
+      "聚焦算术平方根求值、$\\sqrt{a^2}=|a|$ 化简与非负性零和模型",
+      "前置依赖平方根（P171）、绝对值（P54）与有理数乘方（P106）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定非负去嵌套：先化简内层再取正根",
+        "description": "算术平方根 $\\sqrt{a} \\ge 0$ 唯一且非负；遇“$\\sqrt{16}$ 的算术平方根”先算 $\\sqrt{16}=4$，再求 $4$ 的算术平方根得 $2$。",
+        "formula": "$\\sqrt{a} \\ge 0\\ (a \\ge 0)$；嵌套先化内层再开方",
+        "example": "$\\sqrt{0.0081} = 0.09$，其算术平方根为 $\\sqrt{0.09} = 0.3$。"
+      },
+      {
+        "step": 2,
+        "title": "用恒等式：区分 $\\sqrt{a^2} = |a|$ 与 $(\\sqrt{a})^2 = a$",
+        "description": "开方内含平方时先化为绝对值 $\\sqrt{(-4)^2} = |-4| = 4$；括号外平方直接得原被开方数 $(-\\sqrt{3})^2 = 3$。",
+        "formula": "$\\sqrt{a^2} = |a|$；$(\\sqrt{a})^2 = a\\ (a \\ge 0)$",
+        "example": "$\\sqrt{(-7)^2} = |-7| = 7$，$\\sqrt{25} = 5$。"
+      },
+      {
+        "step": 3,
+        "title": "破零和：遇非负数之和为 $0$ 令各项为 $0$",
+        "description": "因为 $\\sqrt{A} \\ge 0$、$|B| \\ge 0$、$C^2 \\ge 0$，当它们之和为 $0$ 时，必有 $A = 0, B = 0, C = 0$，解出参数后代入目标式。",
+        "formula": "$\\sqrt{A} + |B| = 0 \\implies A = 0,\\ B = 0$",
+        "example": "由 $\\sqrt{2x-4} + |y-1| = 0$ 得 $2x-4=0, y-1=0$，解得 $x=2, y=1$，故 $xy=2$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "先化简内层嵌套式并取唯一非负根",
+        "detail": "确认算术平方根非负，先算内层根号或平方再开方。"
+      },
+      {
+        "step": 2,
+        "action": "用 $\\sqrt{a^2}=|a|$ 化简混合算式",
+        "detail": "负数平方开算术平方根结果必为正数。"
+      },
+      {
+        "step": 3,
+        "action": "由非负性零和列方程组求参代值",
+        "detail": "令每个非负项内部均为 $0$，解出未知数代入求值。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P54",
+        "name": "求有理数的绝对值与由绝对值反求原数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P106",
+        "name": "识别有理数乘方的底数与指数并按符号规律计算乘方",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P171",
+        "name": "求非负数的平方根、利用正数两平方根互为相反数求值及开平方解方程",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P54",
+      "P106",
+      "P171"
+    ],
+    "subsequentProcedureIds": [
+      "P173",
+      "P175",
+      "P177",
+      "P174",
+      "P178",
+      "P179"
+    ],
+    "relatedProcedureIds": [
+      "P171",
+      "P173"
+    ],
+    "pitfalls": [
+      "将 $\\sqrt{16}$ 误算成 $\\pm 4$（根号前无正负号仅表示算术平方根 $+4$）。",
+      "审题漏看两层含义：将“$\\sqrt{16}$ 的算术平方根”答成 $4$ 而非 $2$。"
+    ],
+    "exampleQuestionId": "ch8_1_l2_b_q18",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（识别双重非负性结构）",
+        "detail": "算术平方根 $\\sqrt{2x-4} \\ge 0$ 与绝对值 $|y-1| \\ge 0$ 之和为 $0$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（令各非负项内部为 $0$ 求解）",
+        "detail": "得 $2x - 4 = 0$ 且 $y - 1 = 0$，解得 $x = 2, y = 1$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（代入目标代数式求值）",
+        "detail": "将 $x = 2, y = 1$ 代入得 $xy = 2 \\times 1 = 2$，故选 C。"
+      }
+    ],
+    "graphNodeId": "cnm_074",
+    "status": "published"
+  },
+  {
+    "id": "P173",
+    "name": "用夹逼法估算算术平方根的取值范围、确定整数与小数部分及小数点移位规律",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第八章 实数",
+    "chapter": "8.1 平方根（第3课时）",
+    "description": "通过找与被开方数 $a$ 相邻的两个完全平方数 $n^2 \\lt a \\lt (n+1)^2$ 确定 $n \\lt \\sqrt{a} \\lt n+1$，进而提取整数部分 $n$ 与小数部分 $\\sqrt{a}-n$，并掌握被开方数小数点每移 $2$ 位、算术平方根同向移 $1$ 位的移位规律及平方法比大小。",
+    "purpose": "掌握无理数估值与整数/小数部分拆分的标准程序，为数轴定无理数（P176）与去绝对值化简（P177）提供估值工具。",
+    "applicability": [
+      "用夹逼法估计 $\\sqrt{a}$ 或 $c \\pm \\sqrt{a}$ 介于哪两个连续整数之间。",
+      "求 $\\sqrt{a}$ 或 $\\sqrt{a} \\pm k$ 的整数部分与小数部分，并代入求值。",
+      "运用“被开方数移 $2$ 位、根移 $1$ 位”的规律由已知近似值推算新近似值，或通过平方法比较大小。"
+    ],
+    "conditions": [
+      "涉及算术平方根大小估算、连续整数区间、整数/小数部分或小数点移位规律",
+      "前置依赖算术平方根（P172）与有理数大小比较（P33）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "找锚点夹逼：夹在相邻完全平方数之间",
+        "description": "找满足 $n^2 \\lt a \\lt (n+1)^2$ 的相邻完全平方数，两边开算术平方根得 $n \\lt \\sqrt{a} \\lt n+1$；若含加减常数 $c$，不等式三边同加减 $c$。",
+        "formula": "$n^2 \\lt a \\lt (n+1)^2 \\implies n \\lt \\sqrt{a} \\lt n+1$",
+        "example": "因 $9 \\lt 10 \\lt 16$，故 $3 \\lt \\sqrt{10} \\lt 4$。"
+      },
+      {
+        "step": 2,
+        "title": "拆整小部分：整数部分取下界，小数部分等于原数减整数部分",
+        "description": "由 $n \\lt \\sqrt{a} \\lt n+1$ 得整数部分为 $n$，小数部分必为原数减去整数部分，即 $\\sqrt{a} - n$（小数部分恒在 $0$ 到 $1$ 之间）。",
+        "formula": "整数部分 $= n$；小数部分 $= \\text{原数} - n$",
+        "example": "$\\sqrt{10}$ 的整数部分 $a = 3$，小数部分 $b = \\sqrt{10} - 3$。"
+      },
+      {
+        "step": 3,
+        "title": "用移位规律：被开方数移 $2$ 位，根同向移 $1$ 位",
+        "description": "被开方数的小数点每向左或向右移动 $2$ 位，算术平方根的小数点就向相同方向移动 $1$ 位（移 $1$ 位则不可直接套用）。",
+        "formula": "$\\sqrt{100a} = 10\\sqrt{a}$；$\\sqrt{0.01a} = 0.1\\sqrt{a}$",
+        "example": "已知 $\\sqrt{2017} \\approx 44.91$，被开方数左移 $2$ 位得 $\\sqrt{20.17} \\approx 4.491$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "找相邻完全平方数夹逼范围",
+        "detail": "确定 $n^2 \\lt a \\lt (n+1)^2$ 推出 $n \\lt \\sqrt{a} \\lt n+1$，遇加减常数同步平移。"
+      },
+      {
+        "step": 2,
+        "action": "提取整数部分并作差得小数部分",
+        "detail": "整数部分为下界 $n$，小数部分用原数减整数部分表示。"
+      },
+      {
+        "step": 3,
+        "action": "应用小数点“内移 $2$ 位外移 $1$ 位”规律",
+        "detail": "核对小数点移动位数是否为偶数，再同向移动根的小数点。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P33",
+        "name": "比较有理数的大小",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P172",
+        "name": "求一个数的算术平方根、辨析嵌套根号陷阱及利用算术平方根非负性求值",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P33",
+      "P172"
+    ],
+    "subsequentProcedureIds": [
+      "P176",
+      "P177"
+    ],
+    "relatedProcedureIds": [
+      "P172",
+      "P176"
+    ],
+    "pitfalls": [
+      "求 $\\sqrt{19} - 2$ 的小数部分时错写成 $\\sqrt{19} - 2 - 4$（应先估出 $2 \\lt \\sqrt{19} - 2 \\lt 3$，整数部分是 $2$，小数部分是 $(\\sqrt{19}-2) - 2 = \\sqrt{19} - 4$）。",
+      "被开方数只移动了 $1$ 位小数点就误用移位规律（必须选移动偶数位的已知值作基准）。"
+    ],
+    "exampleQuestionId": "ch8_1_l3_g_q14",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（找相邻完全平方数夹逼 $\\sqrt{10}$）",
+        "detail": "因为 $9 \\lt 10 \\lt 16$，即 $3^2 \\lt 10 \\lt 4^2$，所以 $3 \\lt \\sqrt{10} \\lt 4$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（确定整数部分 $a$）",
+        "detail": "由 $3 \\lt \\sqrt{10} \\lt 4$ 直接得整数部分 $a = 3$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（原数减整数部分得小数部分 $b$）",
+        "detail": "小数部分 $b = \\sqrt{10} - a = \\sqrt{10} - 3$。"
+      }
+    ],
+    "graphNodeId": "cnm_079",
+    "status": "published"
+  },
+  {
+    "id": "P174",
+    "name": "求实数的立方根、运用 $\\sqrt[3]{-a}=-\\sqrt[3]{a}$ 化简及开立方解方程",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第八章 实数",
+    "chapter": "8.2 立方根",
+    "description": "紧扣“任意实数都有且只有一个立方根且与原数同号”的核心特征，熟练运用 $\\sqrt[3]{-a}=-\\sqrt[3]{a}$ 外移负号、带分数化假分数求立方根，联立平方根与立方根求原数，并将 $(x+p)^3=k$ 整理后直接开立方求唯一解。",
+    "purpose": "掌握立方根保号唯一性与开立方解方程，并与平方根双解形成清晰对比。",
+    "applicability": [
+      "求正数、负数、$0$、分数、带分数及嵌套式的立方根（利用 $\\sqrt[3]{-a}=-\\sqrt[3]{a}$）。",
+      "由已知立方根反求原数（两边立方），或联立平方根/算术平方根与立方根求参数值。",
+      "整理 $(x+p)^3 = k$ 形式并两边直接开立方解方程。"
+    ],
+    "conditions": [
+      "任意实数（含负数）均有唯一实数立方根，且符号与原数一致",
+      "前置依赖有理数乘方（P106）、解一元一次方程（P22）与平方根（P171）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定符号化假分数：负数负号直接外移",
+        "description": "正数的立方根为正，负数的立方根为负，$0$ 的立方根为 $0$；遇负数先将负号移出根号外 $\\sqrt[3]{-a} = -\\sqrt[3]{a}$，带分数化为假分数。",
+        "formula": "$\\sqrt[3]{-a} = -\\sqrt[3]{a}$；$-15\\frac{5}{8} = -\\frac{125}{8}$",
+        "example": "$\\sqrt[3]{-8} = -\\sqrt[3]{8} = -2$；$\\sqrt[3]{-15\\frac{5}{8}} = -\\frac{5}{2}$。"
+      },
+      {
+        "step": 2,
+        "title": "逆立方求值或由立方根反求原数",
+        "description": "熟记常用立方数（$1^3$ 到 $10^3$）直接开立方；若已知 $\\sqrt[3]{A} = k$，则两边立方得 $A = k^3$ 求出未知数。",
+        "formula": "$\\sqrt[3]{A} = k \\iff A = k^3$",
+        "example": "由 $\\sqrt[3]{1-m} = -2$ 得 $1 - m = (-2)^3 = -8$，解得 $m = 9$。"
+      },
+      {
+        "step": 3,
+        "title": "系数化 $1$ 后直接开立方得唯一解",
+        "description": "解方程时先移项并除以系数，化为 $(x+p)^3 = k$，两边直接开立方得 $x + p = \\sqrt[3]{k}$（无正负双解），移项解出唯一 $x$。",
+        "formula": "$a(x+p)^3 = c \\implies (x+p)^3 = \\frac{c}{a} \\implies x + p = \\sqrt[3]{\\frac{c}{a}}$",
+        "example": "由 $2(x-1)^3 = -16$ 得 $(x-1)^3 = -8$，开立方得 $x - 1 = -2$，解得 $x = -1$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "保号外移负号并化假分数",
+        "detail": "用 $\\sqrt[3]{-a}=-\\sqrt[3]{a}$ 确定结果符号，带分数化假分数。"
+      },
+      {
+        "step": 2,
+        "action": "逆用立方求根或两边立方求原数",
+        "detail": "求值逆用立方，已知立方根反求原数则两边三次方。"
+      },
+      {
+        "step": 3,
+        "action": "化为 $(x+p)^3=k$ 开立方求唯一解",
+        "detail": "系数化 $1$ 后直接开立方，注意立方根不加 $\\pm$ 号。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P22",
+        "name": "利用去括号、移项与合并同类项解一元一次方程",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P106",
+        "name": "识别有理数乘方的底数与指数并按符号规律计算乘方",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P171",
+        "name": "求非负数的平方根、利用正数两平方根互为相反数求值及开平方解方程",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P172",
+        "name": "求一个数的算术平方根、辨析嵌套根号陷阱及利用算术平方根非负性求值",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P22",
+      "P106",
+      "P171",
+      "P172"
+    ],
+    "subsequentProcedureIds": [
+      "P175",
+      "P177",
+      "P176"
+    ],
+    "relatedProcedureIds": [
+      "P171",
+      "P177"
+    ],
+    "pitfalls": [
+      "受平方根习惯影响，开立方时误加“$\\pm$”号（如误将 $\\sqrt[3]{-8}$ 或 $x^3=8$ 写成 $\\pm 2$）。",
+      "误以为负数没有立方根（负数没有实数平方根，但有唯一负立方根）。"
+    ],
+    "exampleQuestionId": "ch8_2_b_q14",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（聚焦第(2)问：系数化 $1$ 化为标准立方型）",
+        "detail": "对 $2(x-1)^3 = -16$ 两边同除以 $2$，得 $(x-1)^3 = -8$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（保号开立方降次）",
+        "detail": "利用 $\\sqrt[3]{-8} = -\\sqrt[3]{8} = -2$，两边直接开立方得 $x - 1 = -2$（无正负双解）。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（移项求出唯一解）",
+        "detail": "移项计算 $x = -2 + 1 = -1$，原方程有唯一实数解 $x = -1$。"
+      }
+    ],
+    "graphNodeId": "cnm_076",
+    "status": "published"
+  },
+  {
+    "id": "P175",
+    "name": "识别无理数的三种典型特征并对实数进行标准分类",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第八章 实数",
+    "chapter": "8.3 实数及其简单运算（第1课时）",
+    "description": "先将带根号或绝对值的数化简去伪装（如 $\\sqrt{4}=2,\\sqrt[3]{-8}=-2$ 均是有理数），再依据“无限不循环小数”定义识别三类典型无理数（开方开不尽的根式、含 $\\pi$ 的式子、构造型无限不循环小数），最后按有理数/无理数与正负要求准确归类。",
+    "purpose": "彻底突破“带根号就是无理数”“分数是无理数”等概念误区，建立完整的实数分类体系。",
+    "applicability": [
+      "在一组混合实数中准确识别无理数并统计无理数的个数。",
+      "将一组实数准确填入整数、分数、有理数、无理数、正实数、负实数等集合括号中。",
+      "辨析有理数、无理数与实数分类相关的概念判断题。"
+    ],
+    "conditions": [
+      "涉及无理数识别、统计个数与实数多集合标准分类",
+      "前置依赖有理数分类（P95）、算术平方根（P172）与立方根（P174）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "先化简去伪装：能开尽方的是有理数",
+        "description": "逐一化简含根号、绝对值或乘方的数：凡能开尽方的根式（如 $\\sqrt{4}=2$、$\\sqrt[3]{8}=2$、$-\\sqrt{25}=-5$）以及分数（如 $\\frac{22}{7}$）、有限小数、无限循环小数（如 $0.\\dot{3}$）均为有理数。",
+        "formula": "$\\sqrt{4}=2,\\ \\sqrt[3]{8}=2,\\ \\frac{22}{7},\\ 0.\\dot{3} \\in \\text{有理数}$",
+        "example": "在 $\\sqrt{3}, \\sqrt[3]{8}, \\pi, 0.1010010001\\dots, 0$ 中，先化简 $\\sqrt[3]{8} = 2$（有理数）。"
+      },
+      {
+        "step": 2,
+        "title": "抓三类特征：精准锁定无理数",
+        "description": "无理数即无限不循环小数，常见三大类：①开方开不尽的根式（如 $\\sqrt{2}, \\sqrt[3]{4}$）；②含圆周率 $\\pi$ 的数（如 $\\pi, \\frac{\\pi}{3}, 3-\\pi$）；③人为构造的无限不循环小数（如 $0.1010010001\\dots$）。",
+        "formula": "无理数 $=$ 开不尽根式 / 含 $\\pi$ 式 / 构造型无限不循环小数",
+        "example": "接上例：无理数为 $\\sqrt{3}$、$\\pi$、$0.1010010001\\dots$，共 $3$ 个。"
+      },
+      {
+        "step": 3,
+        "title": "按要求归仓：核对有理/无理与正负零边界",
+        "description": "按题目指定的集合（有理数/无理数、整数/分数、正数/负数）写入原数形式，注意 $0$ 既不是正数也不是负数，属于整数和有理数。",
+        "formula": "实数 $=$ 有理数 $+$ 无理数（归类时写原数形式）",
+        "example": "填集合时将 $-\\sqrt{16}$ 归入整数/有理数集合并保留原式 $-\\sqrt{16}$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "先化简根式与绝对值去除伪装",
+        "detail": "把能开尽方的根式化为有理数，确认分数与循环小数属有理数。"
+      },
+      {
+        "step": 2,
+        "action": "对照三类典型特征锁定无理数",
+        "detail": "识别开不尽根式、含 $\\pi$ 式与构造型无限不循环小数。"
+      },
+      {
+        "step": 3,
+        "action": "按集合条件归类并保留原数形式",
+        "detail": "区分正负零边界，按题目要求统计个数或写入原数。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P95",
+        "name": "辨别有理数并按定义与正负标准进行分类",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P172",
+        "name": "求一个数的算术平方根、辨析嵌套根号陷阱及利用算术平方根非负性求值",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P174",
+        "name": "求实数的立方根、运用 $\\sqrt[3]{-a}=-\\sqrt[3]{a}$ 化简及开立方解方程",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P95",
+      "P172",
+      "P174"
+    ],
+    "subsequentProcedureIds": [
+      "P176",
+      "P177"
+    ],
+    "relatedProcedureIds": [
+      "P95",
+      "P176"
+    ],
+    "pitfalls": [
+      "未先化简就把 $\\sqrt{4}$、$\\sqrt[3]{8}$、$\\sqrt{16}$ 误当成无理数。",
+      "误把 $\\frac{22}{7}$ 或 $3.14$ 当成无理数（$\\frac{22}{7}$ 是分数，$3.14$ 是有限小数，都是有理数）。"
+    ],
+    "exampleQuestionId": "ch8_3_l1_b_q2",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（化简去除伪装）",
+        "detail": "$\\sqrt[3]{8} = 2$，$0$ 也是整数，故 $\\sqrt[3]{8}$ 与 $0$ 均为有理数。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（对照三类特征识别无理数）",
+        "detail": "$\\sqrt{3}$（开不尽方）、$\\pi$（含 $\\pi$）、$0.1010010001\\dots$（构造型无限不循环小数）均为无理数。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（核对个数选出答案）",
+        "detail": "无理数共有 $3$ 个，故选 C。"
+      }
+    ],
+    "graphNodeId": "cnm_077",
+    "status": "published"
+  },
+  {
+    "id": "P176",
+    "name": "在数轴上表示无理数、求实数点距及利用数轴比较实数大小",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第八章 实数",
+    "chapter": "8.3 实数及其简单运算（第1课时）",
+    "description": "利用“实数与数轴上的点一一对应”，由正方形面积求边长 $\\sqrt{S}$（或滚圆周长 $\\pi d$），从基准点 $x_0$ 向右加、向左减确定无理数点 $x_0 \\pm r$；利用 $|a-b| = x_{\\text{右}} - x_{\\text{左}}$ 求点距与对称点，并借助夹逼估值在数轴上按“右大左小”比较实数大小。",
+    "purpose": "打通几何图形（正方形画弧、滚圆）与数轴实数定位的数形结合程序。",
+    "applicability": [
+      "以面积为 $S$ 的正方形边长 $\\sqrt{S}$ 为半径画弧，或直径为 $d$ 的圆沿数轴滚动一周，求落点表示的实数。",
+      "求数轴上两个实数点之间的距离，或已知一点与距离/中点对称求另一点表示的实数。",
+      "估算无理数落点区间（如墨迹覆盖点），并在数轴上描点按“右大左小”比较实数大小。"
+    ],
+    "conditions": [
+      "涉及数轴上画弧/滚圆定无理数、实数点距对称或数轴比较实数大小",
+      "前置依赖数轴读写（P96）、数轴点距平移（P97）、有理数比大小（P33）、夹逼估算（P173）与无理数识别（P175）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定半径与基准点：右加左减写坐标",
+        "description": "面积为 $S$ 的正方形边长为 $\\sqrt{S}$，直径为 $d$ 的圆滚动 $1$ 周路程为 $\\pi d$；以基准点 $x_0$ 为起点，向右落点为 $x_0 + r$，向左落点为 $x_0 - r$。",
+        "formula": "右落点 $= x_0 + r$；左落点 $= x_0 - r$",
+        "example": "面积为 $2$ 的正方形边长为 $\\sqrt{2}$，以点 $1$ 为圆心向右画弧交数轴于 $1 + \\sqrt{2}$。"
+      },
+      {
+        "step": 2,
+        "title": "算点距与对称：大减小或双解分类",
+        "description": "数轴上两点距离 $AB = |x_A - x_B| = x_{\\text{右}} - x_{\\text{左}}$；与定点 $x_0$ 相距 $r$ 的点有左右两个 $x_0 \\pm r$；对称点用 $x_C = 2x_B - x_A$ 求解。",
+        "formula": "$AB = x_{\\text{右}} - x_{\\text{左}}$；相距 $r$ 的点为 $x_0 \\pm r$",
+        "example": "与 $-2$ 相距 $\\sqrt{2}$ 的点为 $-2 - \\sqrt{2}$ 或 $-2 + \\sqrt{2}$。"
+      },
+      {
+        "step": 3,
+        "title": "估落点比大小：数轴右大左小",
+        "description": "先化简各实数并用夹逼法（P173）估出无理数的大致范围标在数轴上，严格按“数轴上右边的数总比左边大”用“$\\lt$”或“$\\gt$”连接原数。",
+        "formula": "先化简估值描点 $\\implies$ 按从左到右升序排列原数",
+        "example": "$\\sqrt[3]{-27} = -3 \\lt -\\sqrt{2} \\lt 1 \\lt |-1.5| \\lt \\sqrt{5}$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "求半径/周长并从基准点右加左减定落点",
+        "detail": "由面积得 $\\sqrt{S}$ 或由直径得 $\\pi d$，注意基准点不一定是原点 $0$。"
+      },
+      {
+        "step": 2,
+        "action": "用右减左算点距或用 $x_0 \\pm r$ 求双向点",
+        "detail": "未定左右方向时保留两解，对称点利用等距列式。"
+      },
+      {
+        "step": 3,
+        "action": "估值描点按右大左小排序写原数",
+        "detail": "先化简并估算无理数落点区间，最终结论写回原数。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P33",
+        "name": "比较有理数的大小",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P96",
+        "name": "识别规范数轴并在数轴上读写有理数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P97",
+        "name": "由数轴上点到原点的距离与点的平移求点表示的数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P173",
+        "name": "用夹逼法估算算术平方根的取值范围、确定整数与小数部分及小数点移位规律",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P175",
+        "name": "识别无理数的三种典型特征并对实数进行标准分类",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P174",
+        "name": "求实数的立方根、运用 $\\sqrt[3]{-a}=-\\sqrt[3]{a}$ 化简及开立方解方程",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P33",
+      "P96",
+      "P97",
+      "P173",
+      "P175",
+      "P174"
+    ],
+    "subsequentProcedureIds": [
+      "P177",
+      "P178"
+    ],
+    "relatedProcedureIds": [
+      "P96",
+      "P97",
+      "P173"
+    ],
+    "pitfalls": [
+      "画弧起点不是原点（如以点 $1$ 或点 $-1$ 为圆心）时忘记加上起点坐标，把 $1 + \\sqrt{2}$ 错答成 $\\sqrt{2}$。",
+      "滚圆向左滚动 $1$ 周时漏掉负号（直径 $1$ 向左滚 $1$ 周落点为 $-\\pi$ 而非 $\\pi$）。"
+    ],
+    "exampleQuestionId": "ch8_3_l1_b_q14",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（由正方形面积求画弧半径）",
+        "detail": "正方形面积为 $2$，故其边长（即画弧半径）为 $\\sqrt{2}$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（锁定圆心基准点与落点方向）",
+        "detail": "圆心在数轴上表示 $1$ 的点处，交点 $A$ 在圆心右侧，故用加法。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（右加写出点 $A$ 表示的实数）",
+        "detail": "点 $A$ 表示的数为 $1 + \\sqrt{2}$，故选 D。"
+      }
+    ],
+    "graphNodeId": "cnm_078",
+    "status": "published"
+  },
+  {
+    "id": "P177",
+    "name": "求实数的相反数与绝对值（定正负去绝对值）及实数简单混合运算",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第八章 实数",
+    "chapter": "8.3 实数及其简单运算（第2课时）",
+    "description": "将有理数的相反数、绝对值与运算律推广到实数范围：差式的相反数整体变号 $-(a-b)=b-a$；去无理数绝对值前先比两数大小定正负（负数颠倒相减 $|\\text{小}-\\text{大}|=\\text{大}-\\text{小}$）；混合运算按先乘方开方绝对值、再乘除、后合并同类项计算。",
+    "purpose": "熟练掌握无理数绝对值化简与含平立根、乘方、绝对值的实数混合运算。",
+    "applicability": [
+      "求单个无理数或无理数差式（如 $2-\\sqrt{2}$、$\\sqrt{5}-4$）的相反数与绝对值。",
+      "通过比较两数大小判定正负，化简如 $|2-\\sqrt{5}| + |\\sqrt{5}-3|$ 的绝对值计算。",
+      "计算含乘方、算术平方根、立方根与绝对值的实数简单混合运算。"
+    ],
+    "conditions": [
+      "涉及实数相反数、绝对值化简及含平立根/乘方/绝对值的混合运算",
+      "前置依赖有理数混合运算（P32）、绝对值（P54）、相反数（P98）、算术平方根（P172）、夹逼估算（P173）、立方根（P174）与数轴实数（P176）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "求相反数：整体加负号，差式两项颠倒",
+        "description": "实数 $a$ 的相反数是 $-a$；对差式 $a - b$ 取相反数得 $-(a - b) = b - a$（切勿只变第一项符号）。",
+        "formula": "$-(a - b) = b - a$",
+        "example": "$2 - \\sqrt{2}$ 的相反数是 $-(2 - \\sqrt{2}) = \\sqrt{2} - 2$。"
+      },
+      {
+        "step": 2,
+        "title": "去绝对值：先比大小定正负，负式颠倒相减",
+        "description": "先用平方法或估值（P173）判断绝对值内 $a - b$ 的正负：若 $a \\ge b$ 则 $|a-b| = a - b$；若 $a \\lt b$ 则 $|a-b| = b - a$。",
+        "formula": "$a \\ge b \\implies |a-b| = a-b$；$a \\lt b \\implies |a-b| = b-a$",
+        "example": "因 $2 = \\sqrt{4} \\lt \\sqrt{5} \\lt \\sqrt{9} = 3$，故 $|2-\\sqrt{5}| = \\sqrt{5}-2$，$|\\sqrt{5}-3| = 3-\\sqrt{5}$。"
+      },
+      {
+        "step": 3,
+        "title": "混合运算：先算乘方开方绝对值，再合并化简",
+        "description": "依次算出乘方、算术平方根、立方根与绝对值，再按先乘除后加减顺序合并有理数项与同类无理数项。",
+        "formula": "先乘方/开方/绝对值 $\\to$ 再乘除 $\\to$ 后加减合并",
+        "example": "$|2-\\sqrt{5}| + |\\sqrt{5}-3| = (\\sqrt{5}-2) + (3-\\sqrt{5}) = 1$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "整体变号求实数与差式相反数",
+        "detail": "差式 $a-b$ 的相反数为 $b-a$，和式 $a+b$ 的相反数为 $-a-b$。"
+      },
+      {
+        "step": 2,
+        "action": "比较大小判正负后脱去绝对值",
+        "detail": "先判内部正负，正保留、负颠倒相减。"
+      },
+      {
+        "step": 3,
+        "action": "先算乘方开方绝对值再合并同类项",
+        "detail": "按实数运算顺序化简各项，合并有理部分与无理部分。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P32",
+        "name": "运用有理数乘方符号法则与混合运算顺序计算",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P54",
+        "name": "求有理数的绝对值与由绝对值反求原数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P98",
+        "name": "求有理数的相反数与判定互为相反数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P172",
+        "name": "求一个数的算术平方根、辨析嵌套根号陷阱及利用算术平方根非负性求值",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P173",
+        "name": "用夹逼法估算算术平方根的取值范围、确定整数与小数部分及小数点移位规律",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P174",
+        "name": "求实数的立方根、运用 $\\sqrt[3]{-a}=-\\sqrt[3]{a}$ 化简及开立方解方程",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P175",
+        "name": "识别无理数的三种典型特征并对实数进行标准分类",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P176",
+        "name": "在数轴上表示无理数、求实数点距及利用数轴比较实数大小",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P32",
+      "P54",
+      "P98",
+      "P172",
+      "P173",
+      "P174",
+      "P175",
+      "P176"
+    ],
+    "subsequentProcedureIds": [],
+    "relatedProcedureIds": [
+      "P32",
+      "P54",
+      "P173",
+      "P174"
+    ],
+    "pitfalls": [
+      "去绝对值未先判正负，直接把 $|2-\\sqrt{5}|$ 写成 $2 - \\sqrt{5}$（$2 - \\sqrt{5} \\lt 0$，应为 $\\sqrt{5} - 2$）。",
+      "求差式 $2 - \\sqrt{2}$ 的相反数时只给前面加负号未变第二项符号，错写成 $-2 - \\sqrt{2}$。"
+    ],
+    "exampleQuestionId": "ch8_3_l2_b_q7",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（用平方法判断两绝对值内部正负）",
+        "detail": "因为 $4 \\lt 5 \\lt 9$，所以 $2 \\lt \\sqrt{5} \\lt 3$，故 $2 - \\sqrt{5} \\lt 0$ 且 $\\sqrt{5} - 3 \\lt 0$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（负数绝对值颠倒相减）",
+        "detail": "$|2 - \\sqrt{5}| = \\sqrt{5} - 2$，$|\\sqrt{5} - 3| = 3 - \\sqrt{5}$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（合并同类项抵消无理数得解）",
+        "detail": "原式 $= (\\sqrt{5} - 2) + (3 - \\sqrt{5}) = 1$，故选 A。"
+      }
+    ],
+    "graphNodeId": "cnm_080",
+    "status": "published"
+  },
+  {
+    "id": "P178",
+    "name": "在平面直角坐标系中读写点的坐标、描点及由点到坐标轴的距离求坐标",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第九章 平面直角坐标系",
+    "chapter": "9.1.1 平面直角坐标系",
+    "description": "过点分别向 $x$ 轴、$y$ 轴作垂线按“先横后纵”读写有序数对 $(x, y)$ 或描点；牢记点 $P(x, y)$ 到 $x$ 轴的距离等于纵坐标的绝对值 $|y|$、到 $y$ 轴的距离等于横坐标的绝对值 $|x|$，结合象限或平行于坐标轴直线特征确定正负号（未限定象限时分类写全）。",
+    "purpose": "建立平面内点与有序实数对的一一对应操作，直接支撑象限求参（P179）、八年级轴对称坐标（P119）与九年级函数描点（P57）。",
+    "applicability": [
+      "在平面直角坐标系中读取已知点的坐标、按给定坐标描点，或由两个已知点反推原点位置。",
+      "已知点坐标求到 $x$ 轴、$y$ 轴的距离，或已知点到两坐标轴的距离结合所在位置反求点坐标。",
+      "利用平行于 $x$ 轴（纵坐标相同）或平行于 $y$ 轴（横坐标相同）的直线特征求点坐标。"
+    ],
+    "conditions": [
+      "涉及平面直角坐标系读写坐标、描点、点到坐标轴距离及平行于坐标轴直线上的点特征",
+      "前置依赖绝对值（P54）、数轴读写（P96）与数轴实数（P176）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "先横后纵：作两轴垂线读写或描出 $(x, y)$",
+        "description": "过点向 $x$ 轴作垂线读横坐标 $x$，向 $y$ 轴作垂线读纵坐标 $y$，严格按 $(x, y)$ 顺序书写；描点时先找横坐标再找纵坐标交汇处。",
+        "formula": "点 $P$ 的坐标记为 $(x, y)$（先横坐标、后纵坐标）",
+        "example": "点 $P$ 向 $x$ 轴作垂线垂足在 $-4$、向 $y$ 轴作垂线垂足在 $3$，则 $P(-4, 3)$。"
+      },
+      {
+        "step": 2,
+        "title": "算轴距：到 $x$ 轴距离为 $|y|$，到 $y$ 轴距离为 $|x|$",
+        "description": "切忌弄反坐标分量：到 $x$ 轴的距离看纵坐标 $|y|$，到 $y$ 轴的距离看横坐标 $|x|$。",
+        "formula": "$d(P, x\\text{轴}) = |y|$；$d(P, y\\text{轴}) = |x|$",
+        "example": "点 $P(-4, 3)$ 到 $x$ 轴的距离是 $|3| = 3$，到 $y$ 轴的距离是 $|-4| = 4$。"
+      },
+      {
+        "step": 3,
+        "title": "定符号与特征：平行轴找同分量，未定象限写全解",
+        "description": "垂直于 $y$ 轴（平行于 $x$ 轴）的直线纵坐标相等，平行于 $y$ 轴的直线横坐标相等；由距离反求坐标时，若未限定象限须保留正负全部解。",
+        "formula": "$AB \\parallel x\\text{轴} \\implies y_A = y_B$；$AB \\parallel y\\text{轴} \\implies x_A = x_B$",
+        "example": "过 $A(-3, 4)$ 垂直于 $y$ 轴的直线交 $y$ 轴于 $B$，纵坐标均为 $4$，故 $B(0, 4)$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "按先横后纵读写坐标或描点",
+        "detail": "过点向两轴作垂线，先读横坐标 $x$ 再读纵坐标 $y$。"
+      },
+      {
+        "step": 2,
+        "action": "用 $|y|$ 和 $|x|$ 计算点到两轴距离",
+        "detail": "牢记到 $x$ 轴距离是 $|y|$、到 $y$ 轴距离是 $|x|$。"
+      },
+      {
+        "step": 3,
+        "action": "结合位置或平行轴特征定坐标（未定象限分类）",
+        "detail": "利用平行轴等分量特征求解，由距离反求坐标时按象限取舍或写全解。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P54",
+        "name": "求有理数的绝对值与由绝对值反求原数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P96",
+        "name": "识别规范数轴并在数轴上读写有理数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P176",
+        "name": "在数轴上表示无理数、求实数点距及利用数轴比较实数大小",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P172",
+        "name": "求一个数的算术平方根、辨析嵌套根号陷阱及利用算术平方根非负性求值",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P54",
+      "P96",
+      "P176",
+      "P172"
+    ],
+    "subsequentProcedureIds": [
+      "P179",
+      "P180",
+      "P181",
+      "P182",
+      "P57",
+      "P119"
+    ],
+    "relatedProcedureIds": [
+      "P179",
+      "P180"
+    ],
+    "pitfalls": [
+      "把点到 $x$ 轴的距离误当成 $|x|$（正确应为 $|y|$，可画垂线直观核对）。",
+      "题目只说“点 $M$ 到 $x$ 轴距离为 $3$、到 $y$ 轴距离为 $4$”而未指定象限时，漏写其余象限的坐标解。"
+    ],
+    "exampleQuestionId": "ch9_1_1_b_q1",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（识别垂线与平行 $x$ 轴特征）",
+        "detail": "过点 $A(-3, 4)$ 且垂直于 $y$ 轴的直线平行于 $x$ 轴，该直线上所有点的纵坐标都等于 $4$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（结合交点在 $y$ 轴上定横坐标）",
+        "detail": "点 $B$ 为该直线与 $y$ 轴的交点，故其横坐标为 $0$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（写出点 $B$ 的坐标）",
+        "detail": "综合横纵坐标得点 $B(0, 4)$，故选 A。"
+      }
+    ],
+    "graphNodeId": "cnm_082",
+    "status": "published"
+  },
+  {
+    "id": "P179",
+    "name": "根据四个象限及坐标轴上点的坐标符号特征判象限与求参数",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第九章 平面直角坐标系",
+    "chapter": "9.1.1 平面直角坐标系",
+    "description": "熟练对照四个象限的坐标符号特征：第一象限 $(+,+)$、第二象限 $(-,+)$、第三象限 $(-,-)$、第四象限 $(+,-)$，以及坐标轴上点的零特征（$x$ 轴上 $y=0$，$y$ 轴上 $x=0$），用于判定含非负式点所在象限，或由点在坐标轴/等距条件列方程求参数。",
+    "purpose": "掌握象限符号与坐标轴零特征的双向应用，直接支撑九年级反比例函数象限判定（P13）与函数图象绘制（P57）。",
+    "applicability": [
+      "根据具体坐标或含平方/绝对值非负式（如 $(a^2+1, -3)$）判定点所在象限。",
+      "已知含参点在 $x$ 轴上（令纵坐标 $=0$）或在 $y$ 轴上（令横坐标 $=0$），解方程求参数与点坐标。",
+      "结合象限符号与点到两坐标轴距离相等（或和差关系）列方程求参数与点坐标。"
+    ],
+    "conditions": [
+      "涉及四象限符号判断、坐标轴上点求参或象限等距求参",
+      "前置依赖坐标系读写（P178）与解一元一次方程（P22）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "记符号盘：核对四象限正负与坐标轴零特征",
+        "description": "第一 $(+,+)$、第二 $(-,+)$、第三 $(-,-)$、第四 $(+,-)$；$x$ 轴上的点纵坐标 $y = 0$，$y$ 轴上的点横坐标 $x = 0$（坐标轴上的点不属于任何象限）。",
+        "formula": "$x$ 轴：$y = 0$；$y$ 轴：$x = 0$",
+        "example": "点 $P(a^2+1, -3)$ 中 $a^2+1 \\gt 0, -3 \\lt 0$，符号为 $(+,-)$，在第四象限。"
+      },
+      {
+        "step": 2,
+        "title": "列参数方程：坐标轴令 $0$，等距按象限配符号",
+        "description": "点在 $x$ 轴令纵坐标为 $0$，在 $y$ 轴令横坐标为 $0$；点到两轴距离相等时，第一/三象限列 $x = y$，第二/四象限列 $x + y = 0$。",
+        "formula": "第一/三象限等距：$x = y$；第二/四象限等距：$x + y = 0$",
+        "example": "点 $P(m-3, 2+m)$ 在 $x$ 轴上，令纵坐标 $2 + m = 0$，解得 $m = -2$。"
+      },
+      {
+        "step": 3,
+        "title": "回代核验：代回坐标确认象限符号无矛盾",
+        "description": "求出参数后回代横纵坐标表达式，写出完整点坐标并检验是否符合题干给定的象限符号要求。",
+        "formula": "解出参数 $\\implies$ 回代求完整坐标并验符号",
+        "example": "点 $P(2a+7, 3a-2)$ 在第四象限且等距，列 $(2a+7)+(3a-2)=0$ 得 $a=-1$，回代得 $P(5, -5)$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "对照四象限符号与坐标轴零特征",
+        "detail": "判定具体点或含非负式的点所在象限，牢记轴上点不属于象限。"
+      },
+      {
+        "step": 2,
+        "action": "依坐标轴或等距条件列一元一次方程",
+        "detail": "在 $x$ 轴令 $y=0$，在 $y$ 轴令 $x=0$，等距按象限列 $x=y$ 或 $x+y=0$。"
+      },
+      {
+        "step": 3,
+        "action": "解出参数并回代检验坐标符号",
+        "detail": "算出点坐标后核对是否满足题设象限符号。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P22",
+        "name": "利用去括号、移项与合并同类项解一元一次方程",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P178",
+        "name": "在平面直角坐标系中读写点的坐标、描点及由点到坐标轴的距离求坐标",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P172",
+        "name": "求一个数的算术平方根、辨析嵌套根号陷阱及利用算术平方根非负性求值",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P22",
+      "P178",
+      "P172"
+    ],
+    "subsequentProcedureIds": [
+      "P180",
+      "P181",
+      "P13",
+      "P57"
+    ],
+    "relatedProcedureIds": [
+      "P178",
+      "P180"
+    ],
+    "pitfalls": [
+      "把“点在 $x$ 轴上”错令横坐标 $x = 0$（正确应令纵坐标 $y = 0$）。",
+      "忽略“$a^2 \\ge 0$”中 $a = 0$ 的边界情况：当题干未说 $a \\neq 0$ 时，$(-4, a^2)$ 可能落在 $x$ 轴负半轴上而非第二象限。"
+    ],
+    "exampleQuestionId": "ch9_1_1_b_q19",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（匹配 $x$ 轴上点的坐标特征）",
+        "detail": "点 $P(m-3, 2+m)$ 在 $x$ 轴上，故其纵坐标必等于 $0$。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（列方程求解参数 $m$）",
+        "detail": "令 $2 + m = 0$，移项解得 $m = -2$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（回代复核）",
+        "detail": "当 $m = -2$ 时点 $P$ 为 $(-5, 0)$，确在 $x$ 轴上，故 $m = -2$。"
+      }
+    ],
+    "graphNodeId": "cnm_083",
+    "status": "published"
+  },
+  {
+    "id": "P180",
+    "name": "建立适当平面直角坐标系并利用边长平行关系或割补法求图形顶点坐标与面积",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第九章 平面直角坐标系",
+    "chapter": "9.1.2 用坐标描述简单几何图形",
+    "description": "在网格中由已知两点坐标反推原点 $(0, 0)$ 与坐标轴位置，或选特殊顶点建立坐标系；利用长方形/正方形平行于坐标轴的边“横同或纵同”加减边长求其余顶点坐标；求坐标系内多边形面积时，有平行于轴的边直接用 $\\frac{1}{2}ah$，斜放图形则用外接矩形割补法计算。",
+    "purpose": "打通几何图形与坐标系的双向建系、顶点坐标求解与割补面积计算，直接支撑九年级抛物线实际建系（P80）。",
+    "applicability": [
+      "在网格图中由已知两点坐标逆向确定原点与坐标轴，进而读出第三个点的坐标。",
+      "建立适当平面直角坐标系，利用长方形/正方形平行于坐标轴的边长加减求其余顶点坐标。",
+      "在平面直角坐标系中直接用底高法（平行轴边）或外接矩形割补法求三角形与四边形面积。"
+    ],
+    "conditions": [
+      "涉及网格反推建系、规则几何图形顶点坐标求解或坐标系中多边形面积计算",
+      "前置依赖坐标系读写（P178）与象限特征（P179）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定原点建系：由已知点逆推原点或选特殊顶点建系",
+        "description": "已知网格中点 $A(x_0, y_0)$ 时，反向移动确定原点 $(0, 0)$ 并画出 $x, y$ 轴；自主建系时优先选直角顶点或边中点为原点，让更多边落在坐标轴上。",
+        "formula": "由 $A(x_0, y_0)$ 反向推原点 $(0, 0)$ $\\implies$ 画出坐标轴",
+        "example": "网格中 $B(0, 1)$、$C(-1, 2)$，从 $B$ 向下 $1$ 格即原点 $(0, 0)$，进而读出 $A(-2, 0)$。"
+      },
+      {
+        "step": 2,
+        "title": "推顶点：平行轴边按“横同/纵同”加减边长",
+        "description": "边平行于 $x$ 轴时纵坐标相同、横坐标右加左减边长；边平行于 $y$ 轴时横坐标相同、纵坐标上加下减边长。",
+        "formula": "平行 $x$ 轴：$(x \\pm l, y)$；平行 $y$ 轴：$(x, y \\pm l)$",
+        "example": "正方形边长 $3$，$AD \\parallel x$ 轴，$A(-2, 2)$，向下得 $B(-2, 2-3) = (-2, -1)$。"
+      },
+      {
+        "step": 3,
+        "title": "算面积：轴平行边直接底乘高，斜图形用割补法",
+        "description": "若一边落在或平行于坐标轴，用大坐标减小坐标求底长 $a$，用第三顶点到该直线的距离作高 $h$，算 $S = \\frac{1}{2}ah$；斜放图形作外接长方形减去周围直角三角形。",
+        "formula": "$S_{\\triangle} = \\frac{1}{2}ah$；斜图形 $S = S_{\\text{外接矩形}} - \\sum S_{\\text{Rt}\\triangle}$",
+        "example": "已知 $A(-3,0), B(5,0), C(1,4)$，底 $AB = 5 - (-3) = 8$，高 $h = 4$，故 $S = \\frac{1}{2} \\times 8 \\times 4 = 16$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "由已知点反推原点或选特殊顶点建系",
+        "detail": "确定原点 $(0,0)$ 与两坐标轴方向，读出各网格点坐标。"
+      },
+      {
+        "step": 2,
+        "action": "利用平行轴边长加减推出其余顶点坐标",
+        "detail": "平行 $x$ 轴变横坐标，平行 $y$ 轴变纵坐标。"
+      },
+      {
+        "step": 3,
+        "action": "选用底高法或外接矩形割补法算面积",
+        "detail": "轴平行边直接求底和高，斜边图形用外接长方形减直角三角形。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P178",
+        "name": "在平面直角坐标系中读写点的坐标、描点及由点到坐标轴的距离求坐标",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P179",
+        "name": "根据四个象限及坐标轴上点的坐标符号特征判象限与求参数",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P178",
+      "P179"
+    ],
+    "subsequentProcedureIds": [
+      "P181",
+      "P182",
+      "P80"
+    ],
+    "relatedProcedureIds": [
+      "P178",
+      "P179",
+      "P181"
+    ],
+    "pitfalls": [
+      "由已知点反推原点时方向搞反（例如点 $A$ 为 $(-2, 1)$，原点应在 $A$ 右侧 $2$ 格、下方 $1$ 格处）。",
+      "算线段长度时忽略负坐标符号（如 $A(-3, 0)$ 到 $B(5, 0)$ 长度应为 $5 - (-3) = 8$，而非 $5 - 3 = 2$）。"
+    ],
+    "exampleQuestionId": "ch9_1_2_g_q11",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（锁定顶点坐标与底边）",
+        "detail": "四边形 $OABC$ 顶点为 $O(0,0), A(1,2), B(3,3), C(5,0)$，底边 $OC$ 落在 $x$ 轴上。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（作垂线分割为规则图形）",
+        "detail": "过 $A, B$ 分别向 $x$ 轴作垂线，将四边形分割为左直角三角形（底 $1$、高 $2$）、中间直角梯形（上底 $2$、下底 $3$、高 $2$）和右直角三角形（底 $2$、高 $3$）。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（分别求面积并求和）",
+        "detail": "总面积 $S = \\frac{1}{2}\\times 1\\times 2 + \\frac{1}{2}\\times(2+3)\\times 2 + \\frac{1}{2}\\times 2\\times 3 = 1 + 5 + 3 = 9$。"
+      }
+    ],
+    "graphNodeId": "cnm_084",
+    "status": "published"
+  },
+  {
+    "id": "P181",
+    "name": "建立平面直角坐标系（含比例尺换算）或用“方向角＋距离”表示地理位置",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第九章 平面直角坐标系",
+    "chapter": "9.2.1 用坐标表示地理位置",
+    "description": "在地图或平面示意图中，以指定参照点为原点、正东为 $+x$、正北为 $+y$（结合比例尺换算单位长度），或由已知两地坐标反推原点读写第三地坐标；同时掌握以观测中心画十字标，用“北/南偏东/西 $\\alpha^\\circ$＋距离”描述位置及互换参照点时的反向对称规律。",
+    "purpose": "熟练运用坐标法与方向角距离法两种平面定位工具解决地图与航海位置描述问题。",
+    "applicability": [
+      "以指定建筑为原点并按“上北下南、左西右东”及比例尺换算读写地图各点坐标。",
+      "在象棋棋盘或景区示意图中，根据已知两地坐标反推原点位置并求目标地点坐标。",
+      "用“方向角＋距离”描述两地相对位置，及互换观测参照点写出相反方向角。"
+    ],
+    "conditions": [
+      "涉及地图建系（含比例尺）、由两地反推原点或方向角加距离定位",
+      "前置依赖方位角（P155）、坐标系读写（P178）、象限特征（P179）与建系描述图形（P180）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "定原点与比例尺：东正西负、北正南负",
+        "description": "以参照地点为原点，正东为 $x$ 轴正方向，正北为 $y$ 轴正方向；若每格代表 $k$ 米，将实际距离除以 $k$ 换算为格数（或格数乘 $k$ 得坐标）。",
+        "formula": "向东 $+x$、向西 $-x$；向北 $+y$、向南 $-y$",
+        "example": "向西 $400\\text{ m}$、向南 $300\\text{ m}$ 记为 $(-4, -3)$，则 $1$ 格代表 $100\\text{ m}$。"
+      },
+      {
+        "step": 2,
+        "title": "由两地反推原点：画出坐标轴读第三地",
+        "description": "在棋盘或景区网格中，根据已知点 $A(x_1, y_1)$ 反向数格定位原点 $(0, 0)$，用第二个已知点复核无误后读出目标点坐标。",
+        "formula": "先由点 $A$ 定原点 $\\to$ 用点 $B$ 验轴 $\\to$ 读点 $C$ 坐标",
+        "example": "象棋棋盘中“馬”$(1,2)$、“車”$(-2,2)$，反推原点后读出“炮”坐标。"
+      },
+      {
+        "step": 3,
+        "title": "画十字标定方位：互换参照点方向反向、角距不变",
+        "description": "在参照点处画东西南北十字标，规范读出“北/南偏东/西 $\\alpha^\\circ$，距离 $d$”；互换参照点时南北互换、东西互换，角度 $\\alpha^\\circ$ 与距离 $d$ 保持不变。",
+        "formula": "$B$ 在 $A$ 的南偏西 $\\alpha^\\circ$、$d$ 处 $\\iff$ $A$ 在 $B$ 的北偏东 $\\alpha^\\circ$、$d$ 处",
+        "example": "港口 $B$ 相对货船 $A$ 为（南偏西 $40^\\circ$，$35$ 海里），则货船 $A$ 相对港口 $B$ 为（北偏东 $40^\\circ$，$35$ 海里）。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "选参照点建系并换算比例尺单位",
+        "detail": "正东为 $+x$、正北为 $+y$，核对每格对应的实际长度。"
+      },
+      {
+        "step": 2,
+        "action": "由已知两地坐标反推原点并读第三地",
+        "detail": "用一点定原点、另一点验坐标轴，再读取目标坐标。"
+      },
+      {
+        "step": 3,
+        "action": "用方向角加距离定位并掌握互换反向法则",
+        "detail": "互换观测点时方向完全相反（南$\\leftrightarrow$北、东$\\leftrightarrow$西），角度与距离不变。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P155",
+        "name": "度分秒进制换算与方位角识别计算",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P178",
+        "name": "在平面直角坐标系中读写点的坐标、描点及由点到坐标轴的距离求坐标",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P179",
+        "name": "根据四个象限及坐标轴上点的坐标符号特征判象限与求参数",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P180",
+        "name": "建立适当平面直角坐标系并利用边长平行关系或割补法求图形顶点坐标与面积",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P155",
+      "P178",
+      "P179",
+      "P180"
+    ],
+    "subsequentProcedureIds": [
+      "P182"
+    ],
+    "relatedProcedureIds": [
+      "P155",
+      "P180"
+    ],
+    "pitfalls": [
+      "互换观测参照点时只把“南”改成“北”，忘记同时把“西”改成“东”（正确应双方向同时取反）。",
+      "忽略题干比例尺（如每格代表 $100\\text{ m}$），直接把网格格数当作实际米数作答。"
+    ],
+    "exampleQuestionId": "ch9_2_1_b_q17",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（读取原参照点下的方向角与距离）",
+        "detail": "以货船 $A$ 为参照点，港口 $B$ 的位置为（南偏西 $40^\\circ$，$35$ 海里）。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（互换参照点执行双方向取反）",
+        "detail": "切换以港口 $B$ 为参照点，方向“南偏西”变为相反方向“北偏东”。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（保持角度与距离不变写出结果）",
+        "detail": "角度仍为 $40^\\circ$、距离仍为 $35$ 海里，故描述为（北偏东 $40^\\circ$，$35$ 海里）。"
+      }
+    ],
+    "graphNodeId": "cnm_085",
+    "status": "published"
+  },
+  {
+    "id": "P182",
+    "name": "运用平移的坐标变化规律（左减右加、上加下减）求对应点坐标、逆求原坐标与画图",
+    "grade": "七年级",
+    "subject": "数学",
+    "chapterGroup": "第九章 平面直角坐标系",
+    "chapter": "9.2.2 用坐标表示平移",
+    "description": "紧扣“横坐标左减右加、纵坐标上加下减”的坐标平移核心法则：正向直接计算 $(x \\pm a, y \\pm b)$，逆求原坐标则反向运算；图形整体平移时，先由一对已知对应点算出统一平移向量 $(\\Delta x, \\Delta y)$，再同步加到其余顶点求坐标并描点连线完成平移作图。",
+    "purpose": "将几何平移彻底代数化为坐标加减规律，直接支撑九年级抛物线平移规律（P70）。",
+    "applicability": [
+      "已知点坐标与平移方向、单位长度，正向求平移后的对应点坐标，或已知平移后坐标逆求原坐标。",
+      "已知图形平移前后一对对应点坐标，先求平移向量 $(\\Delta x, \\Delta y)$，再求其余对应点坐标或参数。",
+      "在平面直角坐标系中按给定平移规律描出平移后的三角形各顶点、顺次连线并写出顶点坐标。"
+    ],
+    "conditions": [
+      "涉及坐标系中点与图形的平移坐标计算、平移向量反推及平移作图",
+      "前置依赖网格平移作图（P170）、坐标系读写（P178）与几何图形坐标（P180）"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "正逆算点：牢记“左减右加、上加下减”",
+        "description": "正向平移：向右加 $a$、向左减 $a$ 改横坐标，向上加 $b$、向下减 $b$ 改纵坐标；逆求平移前原坐标时反向操作（原左移则加回，原下移则加回）。",
+        "formula": "$(x, y) \\implies (x+a, y-b)$",
+        "example": "点 $(2, -3)$ 向右平移 $3$ 个单位、向下平移 $2$ 个单位得 $(2+3, -3-2) = (5, -5)$。"
+      },
+      {
+        "step": 2,
+        "title": "求向量移群点：由一对对应点算 $(\\Delta x, \\Delta y)$",
+        "description": "图形上所有点的平移规律完全一致：由一对对应点 $A(x_1, y_1) \\to A'(x_2, y_2)$ 算 $\\Delta x = x_2 - x_1, \\Delta y = y_2 - y_1$，再同步加到其余点上。",
+        "formula": "$\\Delta x = x_{A'} - x_A,\\ \\Delta y = y_{A'} - y_A \\implies B'(x_B+\\Delta x, y_B+\\Delta y)$",
+        "example": "$A(2, -1) \\to A'(-2, -1)$ 得左移 $4$ 个单位，故 $B(-1, 2) \\to B'(-5, 2)$。"
+      },
+      {
+        "step": 3,
+        "title": "描点连线：标出平移后各顶点完成作图",
+        "description": "将算出的平移后各顶点 $A_1, B_1, C_1$ 依次描在坐标系中，用直尺顺次连线并标明字母与坐标。",
+        "formula": "算出 $A_1, B_1, C_1$ 坐标 $\\implies$ 描点顺次连线",
+        "example": "$\\triangle ABC$ 向右平移 $5$、向上平移 $3$ 得 $A_1(3, 5), B_1(0, 0), C_1(5, 2)$，描点连成 $\\triangle A_1B_1C_1$。"
+      }
+    ],
+    "procedure": [
+      {
+        "step": 1,
+        "action": "按左减右加、上加下减正逆算点坐标",
+        "detail": "正向直接加减，逆求原坐标执行反向加减运算。"
+      },
+      {
+        "step": 2,
+        "action": "由一对对应点算出平移向量移其余点",
+        "detail": "用对应点坐标差得 $(\\Delta x, \\Delta y)$，同步作用到其他顶点。"
+      },
+      {
+        "step": 3,
+        "action": "描出对应顶点顺次连线完成平移作图",
+        "detail": "在坐标系中准确描点连线并核对对应边平行且相等。"
+      }
+    ],
+    "prerequisites": [
+      {
+        "id": "P170",
+        "name": "在方格纸与平面中确定平移方向距离并画平移后的图形",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P178",
+        "name": "在平面直角坐标系中读写点的坐标、描点及由点到坐标轴的距离求坐标",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P180",
+        "name": "建立适当平面直角坐标系并利用边长平行关系或割补法求图形顶点坐标与面积",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P169",
+        "name": "识别平移变换并运用平移性质求线段长、角度、周长与小路面积",
+        "type": "procedural_knowledge"
+      },
+      {
+        "id": "P181",
+        "name": "建立平面直角坐标系（含比例尺换算）或用“方向角＋距离”表示地理位置",
+        "type": "procedural_knowledge"
+      }
+    ],
+    "prerequisiteProcedureIds": [
+      "P170",
+      "P178",
+      "P180",
+      "P169",
+      "P181"
+    ],
+    "subsequentProcedureIds": [
+      "P70"
+    ],
+    "relatedProcedureIds": [
+      "P170",
+      "P178"
+    ],
+    "pitfalls": [
+      "把“点向右平移”与“坐标系向右平移”混淆，或把纵坐标的“上加下减”错算到横坐标上。",
+      "已知平移后的点 $P'$ 反求平移前的原坐标 $P$ 时，未反向加减而直接正向加减。"
+    ],
+    "exampleQuestionId": "ch9_2_2_b_q3",
+    "exampleStepMapping": [
+      {
+        "step": 1,
+        "title": "步骤 1（读取原点坐标与平移方向格数）",
+        "detail": "原点坐标为 $(2, -3)$，执行“向右平移 $3$ 个单位，再向下平移 $2$ 个单位”。"
+      },
+      {
+        "step": 2,
+        "title": "步骤 2（横坐标右加、纵坐标下减）",
+        "detail": "横坐标 $2 + 3 = 5$，纵坐标 $-3 - 2 = -5$。"
+      },
+      {
+        "step": 3,
+        "title": "步骤 3（写出平移后对应点坐标）",
+        "detail": "平移后得到的点的坐标为 $(5, -5)$。"
+      }
+    ],
+    "graphNodeId": "cnm_086",
     "status": "published"
   }
 ];

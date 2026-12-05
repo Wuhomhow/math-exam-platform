@@ -76,22 +76,131 @@
     return `el_${_strokeIdSeq++}`;
   }
 
-  // Image cache for pinned question diagrams on canvas
+  // Image cache for pinned question diagrams on canvas (supports file:// offline & untainted Base64 upgrade)
   const _imgCache = new Map();
+  const _processedImgCache = new Map();
+  let _base64LoadTriggered = false;
+
+  function lookupOfflineBase64(rawSrc) {
+    if (!rawSrc || rawSrc.startsWith('data:')) return rawSrc || null;
+    const map = (typeof window !== 'undefined' && window.IMAGE_BASE64_MAP) ? window.IMAGE_BASE64_MAP : null;
+    if (!map) return null;
+    const cleanKey = rawSrc.replace(/^\.?\//, '').split('?')[0].split('#')[0];
+    let decodedKey = cleanKey;
+    try { decodedKey = decodeURIComponent(cleanKey); } catch (_) {}
+    const baseName = decodedKey.split('/').pop();
+    return map[cleanKey] || map[decodedKey] || map[rawSrc] || (baseName ? map[`assets/images/${baseName}`] : null) || null;
+  }
+
+  function triggerOfflineBase64Upgrade(onReadyCb) {
+    const isFileProto = typeof location !== 'undefined' && location.protocol === 'file:';
+    if (!isFileProto || _base64LoadTriggered || typeof window === 'undefined') return;
+    _base64LoadTriggered = true;
+    Promise.resolve()
+      .then(() => typeof window.ensureDocxExportLoaded === 'function' ? window.ensureDocxExportLoaded() : null)
+      .then(() => typeof window.ensureImageBase64Loaded === 'function' ? window.ensureImageBase64Loaded() : null)
+      .then(() => {
+        // Clear cached file:// images so next draw upgrades to untainted data: URLs
+        _imgCache.clear();
+        _processedImgCache.clear();
+        if (typeof onReadyCb === 'function') onReadyCb();
+      })
+      .catch(() => {});
+  }
+
+  function isExternalCrossOriginUrl(src) {
+    if (!src || src.startsWith('data:') || src.startsWith('blob:')) return false;
+    if (typeof location === 'undefined' || location.protocol === 'file:') return false;
+    if (!/^https?:\/\//i.test(src)) return false;
+    try {
+      const u = new URL(src, location.href);
+      return u.origin !== location.origin;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function getLoadedImage(src, onLoadCb) {
     if (!src) return null;
-    const cached = _imgCache.get(src);
+    const dataUrl = lookupOfflineBase64(src);
+    const effectiveSrc = dataUrl || src;
+
+    // On file:// protocol, kick off background Base64 map load for untainted pixel processing & screenshots
+    if (!dataUrl) {
+      triggerOfflineBase64Upgrade(onLoadCb);
+    }
+
+    const cached = _imgCache.get(effectiveSrc);
     if (cached) {
       if (cached.complete && cached.naturalWidth > 0) return cached;
       if (onLoadCb) cached.addEventListener('load', onLoadCb, { once: true });
       return null;
     }
     const img = new Image();
-    img.crossOrigin = 'anonymous';
+    // CRITICAL: Never set crossOrigin='anonymous' on file:// or local relative paths (causes CORS load failure!)
+    if (isExternalCrossOriginUrl(effectiveSrc)) {
+      img.crossOrigin = 'anonymous';
+    }
     if (onLoadCb) img.addEventListener('load', onLoadCb, { once: true });
-    img.src = src;
-    _imgCache.set(src, img);
+    img.src = effectiveSrc;
+    _imgCache.set(effectiveSrc, img);
     return img.complete && img.naturalWidth > 0 ? img : null;
+  }
+
+  function invalidateImageCache() {
+    _imgCache.clear();
+    _processedImgCache.clear();
+  }
+
+  function resolveImageBlendMode(blendMode, theme) {
+    if (blendMode === 'normal' || blendMode === 'transparent' || blendMode === 'invert') {
+      return blendMode;
+    }
+    // 'auto' (default): 原图 on light whiteboard, 黑板反色去白底 on dark blackboard
+    return theme === 'dark' ? 'invert' : 'normal';
+  }
+
+  function getProcessedImageCanvas(img, src, effectiveMode) {
+    if (!img || effectiveMode === 'normal') return { source: img, fallbackComposite: false };
+    const key = `${src}::${effectiveMode}::${img.src && img.src.startsWith('data:') ? 'b64' : 'raw'}`;
+    if (_processedImgCache.has(key)) return _processedImgCache.get(key);
+    try {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      if (!w || !h || typeof document === 'undefined') return { source: img, fallbackComposite: false };
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0, w, h);
+      const imgData = octx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      const isInvert = effectiveMode === 'invert';
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+        if (a === 0) continue;
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum >= 242) {
+          data[i + 3] = 0;
+        } else if (lum > 205) {
+          const keep = (242 - lum) / (242 - 205);
+          data[i + 3] = Math.round(a * keep);
+        }
+        if (isInvert && data[i + 3] > 0) {
+          data[i] = Math.min(255, Math.round((255 - r) * 1.08));
+          data[i + 1] = Math.min(255, Math.round((255 - g) * 1.08));
+          data[i + 2] = Math.min(255, Math.round((255 - b) * 1.08));
+        }
+      }
+      octx.putImageData(imgData, 0, 0);
+      const res = { source: off, fallbackComposite: false };
+      _processedImgCache.set(key, res);
+      return res;
+    } catch (_) {
+      // Zero-wait untainted fallback on file:// before Base64 chunk finishes loading
+      return { source: img, fallbackComposite: true };
+    }
   }
 
   function resolveColor(colorKey, theme, isHighlighter) {
@@ -573,6 +682,9 @@
       out.w = roundNum(stroke.w, coordDigits);
       out.h = roundNum(stroke.h, coordDigits);
       if (stroke.rotation) out.rotation = roundNum(stroke.rotation, 4);
+      if (stroke.blendMode && stroke.blendMode !== 'auto') out.blendMode = stroke.blendMode;
+      if (stroke.opacity != null && stroke.opacity < 0.99) out.opacity = roundNum(stroke.opacity, 2);
+      if (stroke.locked) out.locked = true;
       return out;
     }
 
@@ -1149,9 +1261,11 @@
   function drawStrokeOnCtx(ctx, stroke, unitScale, theme, isPreview, onImgLoaded) {
     if (!stroke || unitScale <= 0) return;
 
-    // Pinned Image Element
+    // Pinned Image Element (supports 原图 / 透明去白底 / 黑板反色去底 + 淡化 + 锁定微标)
     if (stroke.kind === 'image') {
-      const img = getLoadedImage(stroke.src, onImgLoaded);
+      const rawImg = getLoadedImage(stroke.src, onImgLoaded);
+      const effectiveMode = resolveImageBlendMode(stroke.blendMode, theme);
+      const proc = rawImg ? getProcessedImageCanvas(rawImg, stroke.src, effectiveMode) : null;
       const x = stroke.x * unitScale;
       const y = stroke.y * unitScale;
       const w = stroke.w * unitScale;
@@ -1164,16 +1278,49 @@
         ctx.rotate(stroke.rotation);
         ctx.translate(-cx, -cy);
       }
-      // White backing on dark blackboard so black geometry lines stay crisp
-      ctx.fillStyle = theme === 'dark' ? 'rgba(255, 255, 255, 0.96)' : '#FFFFFF';
-      ctx.strokeStyle = theme === 'dark' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect ? ctx.roundRect(x - 6, y - 6, w + 12, h + 12, 8) : ctx.rect(x - 6, y - 6, w + 12, h + 12);
-      ctx.fill();
-      ctx.stroke();
-      if (img) {
-        ctx.drawImage(img, x, y, w, h);
+      if (stroke.opacity != null && stroke.opacity < 1) {
+        ctx.globalAlpha = stroke.opacity;
+      }
+      if (effectiveMode === 'normal') {
+        ctx.fillStyle = theme === 'dark' ? 'rgba(255, 255, 255, 0.96)' : '#FFFFFF';
+        ctx.strokeStyle = theme === 'dark' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.09)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(x - 6, y - 6, w + 12, h + 12, 8) : ctx.rect(x - 6, y - 6, w + 12, h + 12);
+        ctx.fill();
+        ctx.stroke();
+      }
+      if (proc && proc.source) {
+        ctx.save();
+        // If file:// canvas is momentarily tainted before Base64 finishes loading, use native blend modes!
+        if (proc.fallbackComposite) {
+          if (effectiveMode === 'transparent') {
+            ctx.globalCompositeOperation = 'multiply';
+          } else if (effectiveMode === 'invert') {
+            ctx.filter = 'invert(1)';
+            ctx.globalCompositeOperation = 'screen';
+          }
+        }
+        ctx.drawImage(proc.source, x, y, w, h);
+        ctx.restore();
+      }
+      // Subtle lock badge at bottom-right corner when locked (click to unlock in lasso mode)
+      if (stroke.locked && !isPreview) {
+        ctx.globalAlpha = 0.72;
+        const bx = x + w - 12;
+        const by = y + h - 12;
+        ctx.fillStyle = theme === 'dark' ? 'rgba(28, 31, 38, 0.82)' : 'rgba(255, 255, 255, 0.9)';
+        ctx.strokeStyle = theme === 'dark' ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(bx, by, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = theme === 'dark' ? '#64D2FF' : '#0071E3';
+        ctx.font = '11px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🔒', bx, by + 0.5);
       }
       ctx.restore();
       return;
@@ -1558,7 +1705,7 @@
   }
 
   function isElementInsideLasso(el, lassoPoly, unitScale) {
-    if (!el || lassoPoly.length < 3) return false;
+    if (!el || el.locked || lassoPoly.length < 3) return false;
     if (el.points && el.points.length > 0) {
       let insideCount = 0;
       const step = Math.max(1, Math.floor(el.points.length / 24));
@@ -1836,12 +1983,14 @@
       if (this.onCameraChange) this.onCameraChange(cam);
     }
 
-    // Pin an image onto the center of the current view
-    addPinnedImage(src, naturalW, naturalH) {
+    // Pin an image onto the canvas (at exact drop screen coords if provided, otherwise viewport center)
+    addPinnedImage(src, naturalW, naturalH, dropScreenPt = null) {
       this.syncSize();
-      const centerW = this.screenToWorld(this.cssWidth * 0.5, this.cssHeight * 0.42);
+      const targetSX = dropScreenPt && Number.isFinite(dropScreenPt.x) ? dropScreenPt.x : this.cssWidth * 0.5;
+      const targetSY = dropScreenPt && Number.isFinite(dropScreenPt.y) ? dropScreenPt.y : this.cssHeight * 0.42;
+      const centerW = this.screenToWorld(targetSX, targetSY);
       const unitScale = this.getUnitScale();
-      const targetScreenW = Math.min(this.cssWidth * 0.62, Math.max(200, naturalW || 320));
+      const targetScreenW = Math.min(this.cssWidth * 0.58, Math.max(200, Math.min(naturalW || 320, 420)));
       const ratio = (naturalH && naturalW) ? (naturalH / naturalW) : 0.7;
       const cam = this.getCamera();
       const worldW = (targetScreenW / cam.zoom) / unitScale;
@@ -1856,7 +2005,10 @@
         y: centerW.y - worldH * 0.5,
         w: worldW,
         h: worldH,
-        rotation: 0
+        rotation: 0,
+        blendMode: 'auto',
+        opacity: 1,
+        locked: false
       };
       this.boardData.strokes.push(el);
       this.selectedIds = new Set([el.id]);
@@ -1865,6 +2017,30 @@
       if (this.onMutated) this.onMutated();
       if (this.onSelectionChange) this.notifySelectionChange();
       return el;
+    }
+
+    // Update properties (blendMode / opacity / locked) on currently selected pinned image(s)
+    updateSelectedImageProps(patch) {
+      const sel = this.getSelectedElements().filter(el => el.kind === 'image');
+      if (!sel.length || !patch) return false;
+      this.pushUndoSnapshot(this.boardData.strokes);
+      let lockedNow = false;
+      for (const el of sel) {
+        if (patch.blendMode !== undefined) el.blendMode = patch.blendMode;
+        if (patch.opacity !== undefined) el.opacity = patch.opacity;
+        if (patch.locked !== undefined) {
+          el.locked = Boolean(patch.locked);
+          if (el.locked) lockedNow = true;
+        }
+      }
+      if (lockedNow) {
+        this.selectedIds.clear();
+      }
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (this.onMutated) this.onMutated();
+      this.notifySelectionChange();
+      return true;
     }
 
     // Add a text / formula block at given world coordinates
@@ -1975,8 +2151,17 @@
       }
       const tl = this.worldToScreen(b.minX, b.minY);
       const br = this.worldToScreen(b.maxX, b.maxY);
+      const isSingleImage = sel.length === 1 && sel[0].kind === 'image';
+      const theme = this.getConfig().theme || 'light';
       this.onSelectionChange({
         count: sel.length,
+        isSingleImage,
+        imageProps: isSingleImage ? {
+          blendMode: sel[0].blendMode || 'auto',
+          effectiveBlendMode: resolveImageBlendMode(sel[0].blendMode, theme),
+          opacity: sel[0].opacity != null ? sel[0].opacity : 1,
+          locked: Boolean(sel[0].locked)
+        } : null,
         screenRect: { left: tl.x, top: tl.y, right: br.x, bottom: br.y }
       });
     }
@@ -1999,8 +2184,13 @@
       }
 
       const onImgLoad = () => this.redrawStatic();
+      // Pass 1: Backdrop image layer (always beneath strokes so annotations stay crisp on top)
       for (const s of this.boardData.strokes) {
-        drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+        if (s.kind === 'image') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+      }
+      // Pass 2: Annotations, shapes & text layer
+      for (const s of this.boardData.strokes) {
+        if (s.kind !== 'image') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
       }
       ctx.restore();
     }
@@ -2172,7 +2362,10 @@
       drawInfinitePattern(ctx, fullW, fullH, { panX: -minX, panY: -minY, zoom: 1 }, cfg.pattern || 'grid', theme);
       ctx.translate(-minX, -minY);
       for (const s of this.boardData.strokes) {
-        drawStrokeOnCtx(ctx, s, 1, theme, false);
+        if (s.kind === 'image') drawStrokeOnCtx(ctx, s, 1, theme, false);
+      }
+      for (const s of this.boardData.strokes) {
+        if (s.kind !== 'image') drawStrokeOnCtx(ctx, s, 1, theme, false);
       }
       ctx.restore();
       return off.toDataURL('image/png');
@@ -2735,14 +2928,49 @@
           }
           this.selectedIds = picked;
         } else if (path.length >= 1) {
-          // Single tap in lasso mode selects topmost element under click!
-          const w = this.screenToWorld(path[0].x, path[0].y);
-          const tol = 14 / this.getCamera().zoom;
+          // Single tap in lasso mode:
+          // 1) Check if tapping a locked image's bottom-right lock badge to unlock & select it
+          const tapSX = path[0].x;
+          const tapSY = path[0].y;
+          let unlockedBadgeId = null;
           for (let i = this.boardData.strokes.length - 1; i >= 0; i--) {
-            if (hitTestStroke(this.boardData.strokes[i], w.x * unitScale, w.y * unitScale, unitScale, tol)) {
-              this.selectedIds = new Set([this.boardData.strokes[i].id]);
-              break;
+            const el = this.boardData.strokes[i];
+            if (el.kind === 'image' && el.locked) {
+              const br = this.worldToScreen(el.x + el.w, el.y + el.h);
+              if (Math.hypot(tapSX - (br.x - 12), tapSY - (br.y - 12)) <= 18) {
+                this.pushUndoSnapshot(this.boardData.strokes);
+                el.locked = false;
+                unlockedBadgeId = el.id;
+                this.redrawStatic();
+                if (this.onMutated) this.onMutated();
+                break;
+              }
             }
+          }
+          if (unlockedBadgeId) {
+            this.selectedIds = new Set([unlockedBadgeId]);
+          } else {
+            // 2) Prefer non-image strokes on top, then unlocked images beneath
+            const w = this.screenToWorld(tapSX, tapSY);
+            const tol = 14 / this.getCamera().zoom;
+            let hitId = null;
+            for (let i = this.boardData.strokes.length - 1; i >= 0; i--) {
+              const el = this.boardData.strokes[i];
+              if (el.kind !== 'image' && !el.locked && hitTestStroke(el, w.x * unitScale, w.y * unitScale, unitScale, tol)) {
+                hitId = el.id;
+                break;
+              }
+            }
+            if (!hitId) {
+              for (let i = this.boardData.strokes.length - 1; i >= 0; i--) {
+                const el = this.boardData.strokes[i];
+                if (el.kind === 'image' && !el.locked && hitTestStroke(el, w.x * unitScale, w.y * unitScale, unitScale, tol)) {
+                  hitId = el.id;
+                  break;
+                }
+              }
+            }
+            if (hitId) this.selectedIds = new Set([hitId]);
           }
         }
         this.redrawActiveOverlay();
@@ -2811,6 +3039,11 @@
         const nextList = [];
         let changedAny = false;
         for (const s of this.boardData.strokes) {
+          // Pinned backdrop images are immune to eraser so erasing auxiliary lines never deletes the diagram
+          if (s.kind === 'image') {
+            nextList.push(s);
+            continue;
+          }
           const res = splitStrokeByEraser(s, px, py, unitScale, erWorld);
           if (res.changed) changedAny = true;
           for (const piece of res.results) nextList.push(piece);
@@ -2826,7 +3059,7 @@
       const before = this.boardData.strokes.length;
       if (before === 0) return;
       const tol = 13 / zoom;
-      const kept = this.boardData.strokes.filter(s => !hitTestStroke(s, px, py, unitScale, tol));
+      const kept = this.boardData.strokes.filter(s => s.kind === 'image' || !hitTestStroke(s, px, py, unitScale, tol));
       if (kept.length !== before) {
         this.boardData.strokes = kept;
         this.eraseDirty = true;
@@ -2949,6 +3182,7 @@
     recognizeInkShape,
     splitStrokeByEraser,
     pointInPolygon,
-    formatInlineMathForCanvas
+    formatInlineMathForCanvas,
+    invalidateImageCache
   };
 })();

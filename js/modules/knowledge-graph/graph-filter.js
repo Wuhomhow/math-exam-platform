@@ -352,7 +352,7 @@
 
       dropdown.innerHTML = matches.map(n => {
         const qCount = window.GraphData.getQuestionsForNode(n.id, true).length;
-        const gradeStr = Array.isArray(n.grade) ? n.grade.join('/') : '';
+        const gradeStr = Array.isArray(n.grade) ? n.grade.map(g => window.GraphData.formatGradeDisplay(g)).join('/') : '';
         const levelLabel = n.level === 1 ? '知识领域' : n.level === 2 ? '章节板块' : '核心考点';
         return `
           <button type="button" class="graph-search-result-item w-full text-left px-3.5 py-2.5 hover:bg-[#F2F7FF] border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-2 transition" data-node-id="${n.id}">

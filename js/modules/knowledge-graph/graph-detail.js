@@ -40,7 +40,7 @@
       });
 
       const levelBadge = node.level === 1 ? '一级知识领域' : node.level === 2 ? '二级教材章节/板块' : '三级核心知识点';
-      const gradeStr = Array.isArray(node.grade) ? node.grade.join(' / ') : '';
+      const gradeStr = Array.isArray(node.grade) ? node.grade.map(g => window.GraphData.formatGradeDisplay(g)).join(' / ') : '';
       const isStudent = window.GraphState.userRoleMode === 'student';
 
       const breadcrumbHtml = [...ancestors, node].map((item, idx, arr) => {

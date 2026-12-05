@@ -23540,7 +23540,7 @@
         "name": "结合开口与距离对称轴远近算最值",
         "tStart": 14.6,
         "tEnd": 22,
-        "explanation": "若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\notin[m,n]$，单调取两端点。"
+        "explanation": "若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\text{不在}[m,n]$，单调取两端点。"
       }
     ],
     "microBeats": [
@@ -23695,7 +23695,7 @@
       {
         "tStart": 14.6,
         "tEnd": 22,
-        "text": "第3步：结合开口与距离对称轴远近算最值——若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\notin[m,n]$，单调取两端点。",
+        "text": "第3步：结合开口与距离对称轴远近算最值——若 $h\\in[m,n]$，顶点取其一，离 $h$ 更远的端点取另一最值；若 $h\\text{不在}[m,n]$，单调取两端点。",
         "focusToken": "p73_r3_t1"
       }
     ],
@@ -42813,19 +42813,19 @@
       {
         "id": "sp1",
         "title": "平角与折半速算",
-        "showStart": 2.0,
+        "showStart": 2,
         "showEnd": 15.5,
         "tokens": [
           {
             "id": "p159_sp1",
             "appearAt": 2.2,
-            "dur": 1.0,
+            "dur": 1,
             "math": "$180^\\circ - 38^\\circ = 142^\\circ$"
           },
           {
             "id": "p159_sp2",
             "appearAt": 10.5,
-            "dur": 1.0,
+            "dur": 1,
             "math": "$142^\\circ \\div 2 = 71^\\circ$"
           }
         ],
@@ -42859,7 +42859,7 @@
         "fromToken": "p159_t2",
         "toToken": "p159_t4",
         "tStart": 9.8,
-        "tDrawEnd": 11.0,
+        "tDrawEnd": 11,
         "tFadeStart": 14.5,
         "tEnd": 15.8,
         "color": "#0071E3",
@@ -43005,7 +43005,7 @@
           },
           {
             "id": "p160_t2",
-            "appearAt": 3.0,
+            "appearAt": 3,
             "dur": 1.2,
             "math": "$\\therefore \\angle A = 180^\\circ - 150^\\circ = 30^\\circ$"
           }
@@ -43049,19 +43049,19 @@
       {
         "id": "sp1",
         "title": "余补角核心公式",
-        "showStart": 1.0,
+        "showStart": 1,
         "showEnd": 21.5,
         "tokens": [
           {
             "id": "p160_sp1",
             "appearAt": 1.2,
-            "dur": 1.0,
+            "dur": 1,
             "math": "补角 $= 180^\\circ - \\alpha$"
           },
           {
             "id": "p160_sp2",
             "appearAt": 8.8,
-            "dur": 1.0,
+            "dur": 1,
             "math": "余角 $= 90^\\circ - \\alpha$"
           }
         ],
@@ -43071,7 +43071,7 @@
     "tokenHighlights": [
       {
         "tokenId": "p160_t2",
-        "tStart": 3.0,
+        "tStart": 3,
         "tEnd": 7.8,
         "color": "teal"
       },
@@ -43095,7 +43095,7 @@
         "fromToken": "p160_t2",
         "toToken": "p160_t4",
         "tStart": 9.8,
-        "tDrawEnd": 11.0,
+        "tDrawEnd": 11,
         "tFadeStart": 14.5,
         "tEnd": 15.8,
         "color": "#0071E3",
@@ -43246,8 +43246,8 @@
           },
           {
             "id": "p161_t2",
-            "appearAt": 3.0,
-            "dur": 1.0,
+            "appearAt": 3,
+            "dur": 1,
             "math": "$\\therefore \\angle 1 = \\angle 2$"
           }
         ]
@@ -43290,19 +43290,19 @@
       {
         "id": "sp1",
         "title": "相交线两大性质",
-        "showStart": 1.0,
-        "showEnd": 23.0,
+        "showStart": 1,
+        "showEnd": 23,
         "tokens": [
           {
             "id": "p161_sp1",
             "appearAt": 1.2,
-            "dur": 1.0,
+            "dur": 1,
             "math": "对顶角相等：$\\angle 1 = \\angle 2$"
           },
           {
             "id": "p161_sp2",
             "appearAt": 16.8,
-            "dur": 1.0,
+            "dur": 1,
             "math": "邻补角互补：$\\angle 1 + \\angle 3 = 180^\\circ$"
           }
         ],
@@ -43312,7 +43312,7 @@
     "tokenHighlights": [
       {
         "tokenId": "p161_t2",
-        "tStart": 3.0,
+        "tStart": 3,
         "tEnd": 7.8,
         "color": "teal"
       },
@@ -43336,9 +43336,9 @@
         "fromToken": "p161_t4",
         "toToken": "p161_t5",
         "tStart": 16.8,
-        "tDrawEnd": 18.0,
+        "tDrawEnd": 18,
         "tFadeStart": 21.5,
-        "tEnd": 23.0,
+        "tEnd": 23,
         "color": "#0071E3",
         "curveOffset": 22,
         "label": "代入互补"
@@ -43422,7 +43422,7 @@
   "P162": {
     "procedureId": "P162",
     "title": "利用垂直定义求角及应用“垂线段最短”判定点到直线的距离",
-    "exampleTitle": "直线 $AB, CD$ 交于点 $O$，$OE \\perp AB$ 于 $O$，若 $\\angle DOB = 43^\\circ$，求 $\\angle DOE$ 与 $\\angle COE$",
+    "exampleTitle": "直线 $AB, CD$ 交于点 $O$，$OE \\perp AB$ 于 $O$，若 $\\angle DOB = 43^\\circ$，求 $\\angle COE$ 的度数",
     "exampleFormula": "$OE \\perp AB,\\ \\angle DOB = 43^\\circ$",
     "totalDuration": 24,
     "scratchpadIdleHint": "垂直与距离要点区（$\\perp \\Rightarrow 90^\\circ$；垂线段的长度即距离）",
@@ -43438,17 +43438,17 @@
       },
       {
         "step": 2,
-        "name": "利用 $90^\\circ$ 减法求 $\\angle DOE$",
+        "name": "由平角与垂直求 $\\angle COE$",
         "tStart": 8,
         "tEnd": 16,
-        "explanation": "因为 $\\angle DOE + \\angle DOB = \\angle BOE = 90^\\circ$，所以 $\\angle DOE = 90^\\circ - 43^\\circ = 47^\\circ$。"
+        "explanation": "因为点 $C, O, D$ 共线且 $\\angle BOE = 90^\\circ$，所以 $\\angle COE = 180^\\circ - \\angle DOB - \\angle BOE = 180^\\circ - 43^\\circ - 90^\\circ = 47^\\circ$。"
       },
       {
         "step": 3,
-        "name": "由平角求 $\\angle COE$ 并强化垂线段最短",
+        "name": "复核 $\\angle DOE$ 并强化垂线段最短",
         "tStart": 16,
         "tEnd": 24,
-        "explanation": "$\\angle COE = 180^\\circ - \\angle DOE = 133^\\circ$；在距离问题中，过直线外一点的垂线段最短。"
+        "explanation": "由邻补角可得 $\\angle DOE = 180^\\circ - 47^\\circ = 133^\\circ$；在距离问题中，过直线外一点的垂线段最短。"
       }
     ],
     "microBeats": [
@@ -43460,7 +43460,7 @@
       {
         "time": 8.4,
         "step": 2,
-        "label": "求余角"
+        "label": "平角求角"
       },
       {
         "time": 16.4,
@@ -43470,8 +43470,8 @@
     ],
     "geometryDiagram": {
       "title": "动态几何图：垂线与 $90^\\circ$ 直角转化",
-      "caption": "播放观察 $OE \\perp AB$ 的直角符号及 $\\angle DOE = 47^\\circ$ 标注",
-      "svgHtml": "<svg viewBox=\"0 0 260 155\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"105\" x2=\"240\" y2=\"105\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"45\" y1=\"140\" x2=\"215\" y2=\"30\" stroke=\"#334155\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"0.6\" data-dur=\"1.0\" data-dash-len=\"100\" x1=\"130\" y1=\"105\" x2=\"130\" y2=\"18\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><polyline class=\"proc-geo-anim\" data-appear-at=\"1.8\" data-dur=\"0.6\" data-dash-len=\"30\" points=\"130,93 142,93 142,105\" fill=\"none\" stroke=\"#0071E3\" stroke-width=\"1.8\"/><text x=\"16\" y=\"120\" font-size=\"12\" fill=\"#334155\">A</text><text x=\"236\" y=\"120\" font-size=\"12\" fill=\"#334155\">B</text><text x=\"126\" y=\"15\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">E</text><text x=\"216\" y=\"30\" font-size=\"12\" fill=\"#334155\">D</text><text x=\"36\" y=\"148\" font-size=\"12\" fill=\"#334155\">C</text><text x=\"126\" y=\"122\" font-size=\"11\" fill=\"#475569\">O</text><text x=\"170\" y=\"97\" font-size=\"11\" fill=\"#334155\">43°</text><text class=\"proc-geo-anim\" data-appear-at=\"9.5\" data-dur=\"0.8\" x=\"136\" y=\"68\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">47°</text></svg>"
+      "caption": "播放观察 $OE \\perp AB$ 的直角符号及 $\\angle COE = 47^\\circ$ 标注",
+      "svgHtml": "<svg viewBox=\"0 0 260 155\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"65\" x2=\"240\" y2=\"65\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"45\" y1=\"117\" x2=\"215\" y2=\"13\" stroke=\"#334155\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"0.6\" data-dur=\"1.0\" data-dash-len=\"80\" x1=\"130\" y1=\"65\" x2=\"130\" y2=\"142\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><polyline class=\"proc-geo-anim\" data-appear-at=\"1.8\" data-dur=\"0.6\" data-dash-len=\"30\" points=\"130,77 142,77 142,65\" fill=\"none\" stroke=\"#0071E3\" stroke-width=\"1.8\"/><text x=\"12\" y=\"60\" font-size=\"12\" fill=\"#334155\">A</text><text x=\"236\" y=\"60\" font-size=\"12\" fill=\"#334155\">B</text><text x=\"216\" y=\"18\" font-size=\"12\" fill=\"#334155\">D</text><text x=\"34\" y=\"128\" font-size=\"12\" fill=\"#334155\">C</text><text x=\"126\" y=\"153\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">E</text><text x=\"117\" y=\"58\" font-size=\"11\" fill=\"#475569\">O</text><text x=\"166\" y=\"59\" font-size=\"11\" fill=\"#334155\">43°</text><text class=\"proc-geo-anim\" data-appear-at=\"9.5\" data-dur=\"0.8\" x=\"98\" y=\"108\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">47°</text></svg>"
     },
     "boardRows": [
       {
@@ -43487,7 +43487,7 @@
           },
           {
             "id": "p162_t2",
-            "appearAt": 3.0,
+            "appearAt": 3,
             "dur": 1.2,
             "math": "$\\therefore \\angle BOE = 90^\\circ$"
           }
@@ -43496,19 +43496,19 @@
       {
         "rowId": "r2",
         "appearAt": 8.4,
-        "stepBadge": "步骤 2 · 算余角",
+        "stepBadge": "步骤 2 · 平角求角",
         "tokens": [
           {
             "id": "p162_t3",
             "appearAt": 8.6,
             "dur": 1.2,
-            "math": "$\\angle DOE = \\angle BOE - \\angle DOB$"
+            "math": "$\\angle COE = 180^\\circ - \\angle DOB - \\angle BOE$"
           },
           {
             "id": "p162_t4",
             "appearAt": 11.2,
             "dur": 1.2,
-            "math": "$= 90^\\circ - 43^\\circ = 47^\\circ$"
+            "math": "$= 180^\\circ - 43^\\circ - 90^\\circ = 47^\\circ$"
           }
         ]
       },
@@ -43522,7 +43522,7 @@
             "id": "p162_t5",
             "appearAt": 16.6,
             "dur": 1.4,
-            "math": "$\\angle COE = 180^\\circ - \\angle DOE = 133^\\circ$"
+            "math": "$\\angle DOE = 180^\\circ - \\angle COE = 133^\\circ$"
           }
         ]
       }
@@ -43531,19 +43531,19 @@
       {
         "id": "sp1",
         "title": "垂直与距离核心结论",
-        "showStart": 1.0,
-        "showEnd": 23.0,
+        "showStart": 1,
+        "showEnd": 23,
         "tokens": [
           {
             "id": "p162_sp1",
             "appearAt": 1.2,
-            "dur": 1.0,
+            "dur": 1,
             "math": "$OE \\perp AB \\Leftrightarrow \\angle BOE = 90^\\circ$"
           },
           {
             "id": "p162_sp2",
-            "appearAt": 17.0,
-            "dur": 1.0,
+            "appearAt": 17,
+            "dur": 1,
             "math": "垂线段最短；距离 $=$ 垂线段长度"
           }
         ],
@@ -43553,7 +43553,7 @@
     "tokenHighlights": [
       {
         "tokenId": "p162_t2",
-        "tStart": 3.0,
+        "tStart": 3,
         "tEnd": 7.8,
         "color": "teal"
       },
@@ -43577,7 +43577,7 @@
         "fromToken": "p162_t2",
         "toToken": "p162_t4",
         "tStart": 9.8,
-        "tDrawEnd": 11.0,
+        "tDrawEnd": 11,
         "tFadeStart": 14.5,
         "tEnd": 15.8,
         "color": "#0071E3",
@@ -43595,13 +43595,13 @@
       {
         "tStart": 8,
         "tEnd": 16,
-        "text": "第二步：用 $90^\\circ$ 减去已知的 $\\angle DOB = 43^\\circ$，得 $\\angle DOE = 47^\\circ$。",
+        "text": "第二步：由平角减去 $\\angle DOB = 43^\\circ$ 与直角 $90^\\circ$，得 $\\angle COE = 47^\\circ$。",
         "focusToken": "p162_t4"
       },
       {
         "tStart": 16,
         "tEnd": 24,
-        "text": "第三步：由直线 $CD$ 的平角得 $\\angle COE = 133^\\circ$；同时牢记“垂线段最短”。",
+        "text": "第三步：由邻补角复核 $\\angle DOE = 133^\\circ$；同时牢记“垂线段最短”。",
         "focusToken": "p162_t5"
       }
     ],
@@ -43728,7 +43728,7 @@
           },
           {
             "id": "p163_t2",
-            "appearAt": 3.0,
+            "appearAt": 3,
             "dur": 1.2,
             "math": "$\\angle 1$ 与 $\\angle 5$ 是同位角"
           }
@@ -43772,25 +43772,25 @@
       {
         "id": "sp1",
         "title": "三线八角口诀卡",
-        "showStart": 1.0,
-        "showEnd": 23.0,
+        "showStart": 1,
+        "showEnd": 23,
         "tokens": [
           {
             "id": "p163_sp1",
             "appearAt": 1.2,
-            "dur": 1.0,
+            "dur": 1,
             "math": "同位角：F 形（共 $4$ 对）"
           },
           {
             "id": "p163_sp2",
-            "appearAt": 9.0,
-            "dur": 1.0,
+            "appearAt": 9,
+            "dur": 1,
             "math": "内错角：Z 形（共 $2$ 对）"
           },
           {
             "id": "p163_sp3",
-            "appearAt": 17.0,
-            "dur": 1.0,
+            "appearAt": 17,
+            "dur": 1,
             "math": "同旁内角：U 形（共 $2$ 对）"
           }
         ],
@@ -43800,7 +43800,7 @@
     "tokenHighlights": [
       {
         "tokenId": "p163_t2",
-        "tStart": 3.0,
+        "tStart": 3,
         "tEnd": 7.8,
         "color": "teal"
       },
@@ -43880,7 +43880,7 @@
         "input1Prefix": "同位角共有",
         "input1Suffix": "对",
         "expectedX": "4",
-        "correctFeedback": "回答正确！",
+        "correctFeedback": "三线八角对数统计完全准确！",
         "correctDetail": "标准三线八角中共有 $4$ 对同位角、$2$ 对内错角、$2$ 对同旁内角。",
         "wrongFeedback": "截线两侧上下各有 $2$ 组同方向位置，共 $4$ 对同位角。",
         "specificWrongHints": [
@@ -43888,6 +43888,4412 @@
             "checkType": "firstVal",
             "val": "2",
             "hint": "$2$ 对是内错角或同旁内角的对数，同位角共有 $4$ 对。"
+          }
+        ]
+      }
+    }
+  },
+  "P164": {
+    "procedureId": "P164",
+    "title": "识别平面内两直线的位置关系、过直线外一点画平行线及应用平行公理推论",
+    "exampleTitle": "直线 $AB, CD$ 相交于直线 $EF$ 外一点 $P$，已知 $AB \\parallel EF$，判断 $CD$ 与 $EF$ 的位置关系",
+    "exampleFormula": "$AB \\parallel EF,\\ AB\\text{ 与 }CD\\text{ 交于 }P \\Rightarrow CD$ 与 $EF$ 相交",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "平行公理与推论草稿区（唯一性与传递性）",
+    "practiceSectionTitle": "平行公理与推论跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固平行公理唯一性与传递性",
+    "steps": [
+      {
+        "step": 1,
+        "name": "明确直线外一点与已知平行线",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "确认在同一平面内，点 $P$ 在直线 $EF$ 外，且直线 $AB, CD$ 都经过点 $P$，已知 $AB \\parallel EF$。"
+      },
+      {
+        "step": 2,
+        "name": "套用平行公理唯一性",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "依据平行公理：经过直线外一点，有且只有一条直线与这条直线平行，故过点 $P$ 与 $EF$ 平行的直线唯一是 $AB$。"
+      },
+      {
+        "step": 3,
+        "name": "得出 $CD$ 与 $EF$ 必相交",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "因为 $CD$ 与 $AB$ 不重合，所以 $CD$ 不能平行于 $EF$；在同一平面内不平行则必相交。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "锁定点与线"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "平行公理"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "判定相交"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：过直线外一点画平行线与平行公理",
+      "caption": "过点 $P$ 与 $EF$ 平行的直线唯一是 $AB$，故另一条过点 $P$ 的直线 $CD$ 必与 $EF$ 相交",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"24\" y1=\"115\" x2=\"236\" y2=\"115\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"215\" y=\"132\" font-size=\"11\" fill=\"#334155\">E — F</text><circle cx=\"120\" cy=\"45\" r=\"3.5\" fill=\"#0071E3\"/><text x=\"116\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">P</text><line class=\"proc-geo-anim\" data-appear-at=\"1.0\" data-dur=\"1.2\" data-dash-len=\"220\" x1=\"24\" y1=\"45\" x2=\"236\" y2=\"45\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><text x=\"215\" y=\"38\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">A — B</text><line class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"1.2\" data-dash-len=\"200\" x1=\"55\" y1=\"18\" x2=\"225\" y2=\"138\" stroke=\"#D97706\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><text x=\"195\" y=\"105\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">C — D</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 定位置",
+        "tokens": [
+          {
+            "id": "p164_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because$ 点 $P$ 在直线 $EF$ 外"
+          },
+          {
+            "id": "p164_t2",
+            "appearAt": 3,
+            "dur": 1.2,
+            "math": "且 $AB \\parallel EF$，$AB$ 与 $CD$ 交于 $P$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 平行公理",
+        "tokens": [
+          {
+            "id": "p164_t3",
+            "appearAt": 8.6,
+            "dur": 1.4,
+            "math": "过直线外一点有且只有一条直线与已知直线平行"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 得结论",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p164_t4",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$\\therefore CD$ 不平行于 $EF$，即 $CD$ 与 $EF$ 相交"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "平行公理及推论",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p164_sp1",
+            "appearAt": 8.8,
+            "dur": 1,
+            "math": "唯一性：过直线外一点，有且只有 $1$ 条平行线"
+          },
+          {
+            "id": "p164_sp2",
+            "appearAt": 14,
+            "dur": 1,
+            "math": "传递性：$a \\parallel b,\\ b \\parallel c \\implies a \\parallel c$"
+          }
+        ],
+        "note": "牢记两个前提：①在同一平面内；②过直线外一点。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p164_t2",
+        "tStart": 3,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p164_t3",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p164_t4",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p164_t3",
+        "toToken": "p164_t4",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "唯一性推出"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：明确同一平面内点 $P$ 在直线 $EF$ 外，且过点 $P$ 的直线 $AB$ 平行于 $EF$。",
+        "focusToken": "p164_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：套用平行公理，过直线外一点有且只有一条直线与已知直线平行。",
+        "focusToken": "p164_t3"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：另一条过点 $P$ 的直线 $CD$ 不可能平行于 $EF$，因此必与 $EF$ 相交。",
+        "focusToken": "p164_t4"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：平行公理推论辨析",
+        "givenLabel": "已知：",
+        "givenFormula": "同一平面内不重合的三条直线 $a, b, c$ 满足 $a \\parallel b$，$b \\parallel c$",
+        "questionText": "则 $a \\parallel c$ 的推理依据是（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 两点确定一条直线",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. 平行于同一条直线的两条直线平行",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. 垂线段最短",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$a \\parallel b$ 且 $b \\parallel c \\implies a \\parallel c$"
+          ],
+          "summary": "这正是平行公理的推论（平行线的传递性）。"
+        },
+        "wrongFeedback": "两条直线都与第三条直线 $b$ 平行，依据的是平行公理的推论。"
+      },
+      "practice2": {
+        "title": "练习二：三条直线的交点个数",
+        "givenLabel": "已知：",
+        "givenFormula": "同一平面内有三条直线，其中有且只有两条直线互相平行",
+        "questionText": "则这三条直线交点的总个数为（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "交点数 $=$",
+        "input1Suffix": "个",
+        "expectedX": "2",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "两条平行线无交点，第三条直线必与这两条平行线分别相交，共有 $2$ 个交点。",
+        "wrongFeedback": "第三条直线与两条平行线各相交于 $1$ 点，共 $2$ 个交点。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "3",
+            "hint": "有两条直线互相平行，不会两两相交出 $3$ 个交点。"
+          }
+        ]
+      }
+    }
+  },
+  "P165": {
+    "procedureId": "P165",
+    "title": "运用“同位角/内错角相等、同旁内角互补”判定两直线平行",
+    "exampleTitle": "直线 $AB, CD$ 被 $AE$ 所截，$CF$ 平分 $\\angle DCE$，$\\angle 1 = 110^\\circ$，$\\angle 2 = 55^\\circ$，证 $AB \\parallel CD$",
+    "exampleFormula": "$\\angle 2 = 55^\\circ \\Rightarrow \\angle DCE = 110^\\circ = \\angle 1 \\Rightarrow AB \\parallel CD$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "平行线判定草稿区（F同位 / Z内错 / U同旁内）",
+    "practiceSectionTitle": "平行线判定跟做练习",
+    "practiceSectionSub": "完成两道练习，掌握由角关系判定两直线平行",
+    "steps": [
+      {
+        "step": 1,
+        "name": "由角平分线求 $\\angle DCE$",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "因为 $CF$ 平分 $\\angle DCE$ 且 $\\angle 2 = 55^\\circ$，所以 $\\angle DCE = 2\\angle 2 = 110^\\circ$。"
+      },
+      {
+        "step": 2,
+        "name": "锁定截线识别同位角相等",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "描出 $\\angle 1$ 与 $\\angle DCE$ 的边，公共边为截线 $AE$，被截线为 $AB$ 和 $CD$，且 $\\angle 1 = \\angle DCE = 110^\\circ$。"
+      },
+      {
+        "step": 3,
+        "name": "套用判定定理证得平行",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "依据“同位角相等，两直线平行”，直接推出 $AB \\parallel CD$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "求倍角"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "锁定同位角"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "判定平行"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：同位角相等判定两直线平行",
+      "caption": "高亮截线 $AE$ 与同位角 $\\angle 1 = \\angle DCE = 110^\\circ$，触发 $AB \\parallel CD$",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"85\" y1=\"12\" x2=\"155\" y2=\"142\" stroke=\"#64748B\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"1.0\" data-dash-len=\"210\" x1=\"28\" y1=\"50\" x2=\"232\" y2=\"50\" stroke=\"#0071E3\" stroke-width=\"2.6\"/><line class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"1.0\" data-dash-len=\"210\" x1=\"28\" y1=\"105\" x2=\"232\" y2=\"105\" stroke=\"#0071E3\" stroke-width=\"2.6\"/><line x1=\"135\" y1=\"105\" x2=\"210\" y2=\"72\" stroke=\"#94A3B8\" stroke-width=\"1.6\" stroke-dasharray=\"4 2\"/><text x=\"32\" y=\"42\" font-size=\"11\" fill=\"#0071E3\">A</text><text x=\"220\" y=\"42\" font-size=\"11\" fill=\"#0071E3\">B</text><text x=\"32\" y=\"122\" font-size=\"11\" fill=\"#0071E3\">C</text><text x=\"220\" y=\"122\" font-size=\"11\" fill=\"#0071E3\">D</text><path class=\"proc-geo-anim\" data-appear-at=\"8.8\" data-dur=\"0.8\" data-dash-len=\"45\" d=\"M 122 50 A 18 18 0 0 0 97 35\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"118\" y=\"36\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">∠1=110°</text><path class=\"proc-geo-anim\" data-appear-at=\"1.0\" data-dur=\"0.8\" data-dash-len=\"45\" d=\"M 152 105 A 18 18 0 0 0 127 90\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.2\"/><text x=\"155\" y=\"96\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">∠DCE=110°</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 角平分线",
+        "tokens": [
+          {
+            "id": "p165_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because CF$ 平分 $\\angle DCE$，$\\angle 2 = 55^\\circ$"
+          },
+          {
+            "id": "p165_t2",
+            "appearAt": 3,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle DCE = 2\\angle 2 = 110^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 等角配对",
+        "tokens": [
+          {
+            "id": "p165_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "又 $\\because \\angle 1 = 110^\\circ$"
+          },
+          {
+            "id": "p165_t4",
+            "appearAt": 11.2,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle 1 = \\angle DCE$（同位角相等）"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 判定平行",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p165_t5",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$\\therefore AB \\parallel CD$（同位角相等，两直线平行）"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "平行线三大判定",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p165_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "同位角相等 / 内错角相等 $\\implies$ 两直线平行"
+          },
+          {
+            "id": "p165_sp2",
+            "appearAt": 12,
+            "dur": 1,
+            "math": "同旁内角互补（和为 $180^\\circ$）$\\implies$ 两直线平行"
+          }
+        ],
+        "note": "先定截线（公共边），再确认被截直线对，防判错边。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p165_t2",
+        "tStart": 3,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p165_t4",
+        "tStart": 11.2,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p165_t5",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p165_t4",
+        "toToken": "p165_t5",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "判定定理"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：由 $CF$ 平分 $\\angle DCE$ 及 $\\angle 2 = 55^\\circ$，算出 $\\angle DCE = 110^\\circ$。",
+        "focusToken": "p165_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：比对 $\\angle 1 = 110^\\circ$，得到同位角 $\\angle 1 = \\angle DCE$。",
+        "focusToken": "p165_t4"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：依据“同位角相等，两直线平行”，证得 $AB \\parallel CD$。",
+        "focusToken": "p165_t5"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：同旁内角判定平行",
+        "givenLabel": "已知：",
+        "givenFormula": "直线 $a, b$ 被直线 $c$ 所截，$\\angle 1$ 与 $\\angle 2$ 是同旁内角且 $\\angle 1 = 65^\\circ$",
+        "questionText": "要使 $a \\parallel b$，则 $\\angle 2$ 应等于（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $65^\\circ$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $115^\\circ$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $125^\\circ$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "非常准确！",
+          "calcLines": [
+            "同旁内角互补：$\\angle 2 = 180^\\circ - 65^\\circ = 115^\\circ$"
+          ],
+          "summary": "同旁内角需互补才能判定两直线平行。"
+        },
+        "wrongFeedback": "同旁内角互补判定平行，故 $\\angle 2 = 180^\\circ - 65^\\circ = 115^\\circ$。"
+      },
+      "practice2": {
+        "title": "练习二：转动木条判定平行",
+        "givenLabel": "已知：",
+        "givenFormula": "木条 $a, b$ 被木条 $c$ 所截，同位角 $\\angle 1 = 70^\\circ$",
+        "questionText": "转动木条 $b$，当 $\\angle 2$ 为多少度时 $a \\parallel b$（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$\\angle 2 =$",
+        "input1Suffix": "$^\\circ$",
+        "expectedX": "70",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "同位角相等，两直线平行，故当 $\\angle 2 = \\angle 1 = 70^\\circ$ 时 $a \\parallel b$。",
+        "wrongFeedback": "$\\angle 1$ 与 $\\angle 2$ 是同位角，相等时两直线平行。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "110",
+            "hint": "这里是同位角，不是同旁内角，应令 $\\angle 2 = \\angle 1 = 70^\\circ$。"
+          }
+        ]
+      }
+    }
+  },
+  "P166": {
+    "procedureId": "P166",
+    "title": "运用平行线的三条性质（同位角/内错角相等、同旁内角互补）求角度",
+    "exampleTitle": "已知 $AB \\parallel CD$，$EG$ 平分 $\\angle BEF$，若 $\\angle 2 = 50^\\circ$，求 $\\angle 1$ 的度数",
+    "exampleFormula": "$AB \\parallel CD \\Rightarrow \\angle BEG = 50^\\circ \\Rightarrow \\angle BEF = 100^\\circ \\Rightarrow \\angle 1 = 80^\\circ$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "平行线性质求角草稿区（先传导，再合角）",
+    "practiceSectionTitle": "平行线性质求角跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固平行线性质与角平分线/邻补角求值",
+    "steps": [
+      {
+        "step": 1,
+        "name": "由平行线性质导内错角相等",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "因为 $AB \\parallel CD$，由“两直线平行，内错角相等”得 $\\angle BEG = \\angle 2 = 50^\\circ$。"
+      },
+      {
+        "step": 2,
+        "name": "由角平分线求 $\\angle BEF$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "因为 $EG$ 平分 $\\angle BEF$，所以 $\\angle BEF = 2\\angle BEG = 2 \\times 50^\\circ = 100^\\circ$。"
+      },
+      {
+        "step": 3,
+        "name": "由邻补角互补求 $\\angle 1$",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "$\\angle 1$ 与 $\\angle BEF$ 互为邻补角，故 $\\angle 1 = 180^\\circ - 100^\\circ = 80^\\circ$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "内错角相等"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "角平分线倍角"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "邻补角求值"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：平行线性质沿 Z 形模型传导角度",
+      "caption": "$AB \\parallel CD$ 导出内错角 $\\angle BEG = 50^\\circ$，结合角平分线与邻补角得 $\\angle 1 = 80^\\circ$",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"25\" y1=\"42\" x2=\"235\" y2=\"42\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><line x1=\"25\" y1=\"112\" x2=\"235\" y2=\"112\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><line x1=\"110\" y1=\"42\" x2=\"82\" y2=\"112\" stroke=\"#334155\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"1.0\" data-dur=\"1.0\" data-dash-len=\"120\" x1=\"110\" y1=\"42\" x2=\"175\" y2=\"112\" stroke=\"#059669\" stroke-width=\"2.2\"/><text x=\"30\" y=\"34\" font-size=\"11\" fill=\"#0071E3\">A</text><text x=\"108\" y=\"34\" font-size=\"11\" fill=\"#334155\">E</text><text x=\"222\" y=\"34\" font-size=\"11\" fill=\"#0071E3\">B</text><text x=\"30\" y=\"128\" font-size=\"11\" fill=\"#0071E3\">C</text><text x=\"75\" y=\"128\" font-size=\"11\" fill=\"#334155\">F</text><text x=\"172\" y=\"128\" font-size=\"11\" fill=\"#059669\">G</text><text x=\"222\" y=\"128\" font-size=\"11\" fill=\"#0071E3\">D</text><text x=\"134\" y=\"104\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">∠2=50°</text><text x=\"136\" y=\"58\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">50°</text><text x=\"68\" y=\"58\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">∠1=80°</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 平行性质",
+        "tokens": [
+          {
+            "id": "p166_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because AB \\parallel CD$，$\\angle 2 = 50^\\circ$"
+          },
+          {
+            "id": "p166_t2",
+            "appearAt": 3,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle BEG = \\angle 2 = 50^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 角平分线",
+        "tokens": [
+          {
+            "id": "p166_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$\\because EG$ 平分 $\\angle BEF$"
+          },
+          {
+            "id": "p166_t4",
+            "appearAt": 11.2,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle BEF = 2\\angle BEG = 100^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 邻补角",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p166_t5",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$\\therefore \\angle 1 = 180^\\circ - \\angle BEF = 80^\\circ$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "平行线三大性质",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p166_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "$AB \\parallel CD \\implies$ 同位角相等，内错角相等"
+          },
+          {
+            "id": "p166_sp2",
+            "appearAt": 16.8,
+            "dur": 1,
+            "math": "$AB \\parallel CD \\implies$ 同旁内角互补（$180^\\circ$）"
+          }
+        ],
+        "note": "已知平行推角，先找 Z/F/U 模型再结合平角或角平分线。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p166_t2",
+        "tStart": 3,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p166_t4",
+        "tStart": 11.2,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p166_t5",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p166_t4",
+        "toToken": "p166_t5",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "邻补角互补"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：由 $AB \\parallel CD$ 及内错角相等，得 $\\angle BEG = \\angle 2 = 50^\\circ$。",
+        "focusToken": "p166_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：由角平分线定义得 $\\angle BEF = 2\\angle BEG = 100^\\circ$。",
+        "focusToken": "p166_t4"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：由邻补角互补得 $\\angle 1 = 180^\\circ - 100^\\circ = 80^\\circ$。",
+        "focusToken": "p166_t5"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：同旁内角互补求角",
+        "givenLabel": "已知：",
+        "givenFormula": "$AB \\parallel CD$，$\\angle C = 80^\\circ$，$\\angle CAD = 60^\\circ$（点 $D$ 在 $\\angle CAB$ 内部）",
+        "questionText": "则 $\\angle BAD$ 的度数为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $20^\\circ$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $40^\\circ$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $60^\\circ$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$\\angle CAB = 180^\\circ - 80^\\circ = 100^\\circ$",
+            "$\\angle BAD = 100^\\circ - 60^\\circ = 40^\\circ$"
+          ],
+          "summary": "先由同旁内角互补求大角，再作差得目标角。"
+        },
+        "wrongFeedback": "先由 $AB \\parallel CD$ 得 $\\angle CAB = 180^\\circ - 80^\\circ = 100^\\circ$，再减 $60^\\circ$ 得 $40^\\circ$。"
+      },
+      "practice2": {
+        "title": "练习二：平行线结合垂直求角",
+        "givenLabel": "已知：",
+        "givenFormula": "$a \\parallel b$，$c \\perp d$，截线所成角 $\\angle 1 = 35^\\circ$，其同位角与 $\\angle 2$ 互余",
+        "questionText": "求 $\\angle 2$ 的度数（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$\\angle 2 =$",
+        "input1Suffix": "$^\\circ$",
+        "expectedX": "55",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "由 $a \\parallel b$ 得同位角为 $35^\\circ$，再由互余得 $\\angle 2 = 90^\\circ - 35^\\circ = 55^\\circ$。",
+        "wrongFeedback": "先用同位角相等传导 $35^\\circ$，再用 $90^\\circ - 35^\\circ$ 计算。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "145",
+            "hint": "垂直对应互余（$90^\\circ$），不是互补（$180^\\circ$）。"
+          }
+        ]
+      }
+    }
+  },
+  "P167": {
+    "procedureId": "P167",
+    "title": "综合运用平行线的判定与性质进行角度计算与规范推理证明",
+    "exampleTitle": "直线 $AB, CD$ 分别被 $AC, BD$ 所截，若 $\\angle 1 = \\angle 2$，$\\angle 3 = 75^\\circ$，求 $\\angle 4$ 的度数",
+    "exampleFormula": "$\\angle 1 = \\angle 2 \\implies AB \\parallel CD \\implies \\angle 4 = \\angle 3 = 75^\\circ$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "判定与性质双步推理草稿区",
+    "practiceSectionTitle": "判定与性质综合跟做练习",
+    "practiceSectionSub": "完成两道练习，掌握“先证平行、再导角度”双步链路",
+    "steps": [
+      {
+        "step": 1,
+        "name": "先判定：由 $\\angle 1 = \\angle 2$ 证 $AB \\parallel CD$",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "沿第一条截线 $AC$ 观察，$\\angle 1$ 与 $\\angle 2$ 相等，依据判定定理推出 $AB \\parallel CD$。"
+      },
+      {
+        "step": 2,
+        "name": "再性质：沿截线 $BD$ 导出 $\\angle 3 = \\angle 4$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "切换到第二条截线 $BD$，由刚证得的 $AB \\parallel CD$，依据平行线性质推出 $\\angle 4 = \\angle 3$。"
+      },
+      {
+        "step": 3,
+        "name": "代值求得 $\\angle 4 = 75^\\circ$",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "将已知 $\\angle 3 = 75^\\circ$ 代入，得出 $\\angle 4 = 75^\\circ$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "判定平行"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "性质导角"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "代值求解"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：双截线“判定 → 平行 → 性质”变色传导",
+      "caption": "先由截线 $AC$ 上 $\\angle 1 = \\angle 2$ 证 $AB \\parallel CD$，再由截线 $BD$ 得 $\\angle 4 = \\angle 3 = 75^\\circ$",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line class=\"proc-geo-anim\" data-appear-at=\"4.0\" data-dur=\"1.0\" data-dash-len=\"210\" x1=\"25\" y1=\"42\" x2=\"235\" y2=\"42\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><line class=\"proc-geo-anim\" data-appear-at=\"4.0\" data-dur=\"1.0\" data-dash-len=\"210\" x1=\"25\" y1=\"108\" x2=\"235\" y2=\"108\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><line x1=\"68\" y1=\"16\" x2=\"104\" y2=\"136\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"188\" y1=\"16\" x2=\"152\" y2=\"136\" stroke=\"#D97706\" stroke-width=\"2\"/><text x=\"30\" y=\"34\" font-size=\"11\" fill=\"#0071E3\">A</text><text x=\"222\" y=\"34\" font-size=\"11\" fill=\"#0071E3\">B</text><text x=\"30\" y=\"124\" font-size=\"11\" fill=\"#0071E3\">C</text><text x=\"222\" y=\"124\" font-size=\"11\" fill=\"#0071E3\">D</text><text x=\"82\" y=\"36\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">∠1</text><text x=\"102\" y=\"100\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">∠2</text><text x=\"184\" y=\"56\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">∠3=75°</text><text x=\"164\" y=\"100\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">∠4=75°</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 判定平行",
+        "tokens": [
+          {
+            "id": "p167_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because \\angle 1 = \\angle 2$"
+          },
+          {
+            "id": "p167_t2",
+            "appearAt": 3.2,
+            "dur": 1.2,
+            "math": "$\\therefore AB \\parallel CD$（判定定理）"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 性质导角",
+        "tokens": [
+          {
+            "id": "p167_t3",
+            "appearAt": 8.6,
+            "dur": 1.4,
+            "math": "$\\therefore \\angle 4 = \\angle 3$（性质定理）"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 代值求解",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p167_t4",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "又 $\\because \\angle 3 = 75^\\circ$，$\\therefore \\angle 4 = 75^\\circ$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "判定与性质区分口诀",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p167_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "判定：由角关系 $\\to$ 证两直线平行"
+          },
+          {
+            "id": "p167_sp2",
+            "appearAt": 8.8,
+            "dur": 1,
+            "math": "性质：由两直线平行 $\\to$ 导角关系"
+          }
+        ],
+        "note": "因果方向切勿写反，两步之间以 $AB \\parallel CD$ 作桥梁。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p167_t2",
+        "tStart": 3.2,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p167_t3",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p167_t4",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p167_t2",
+        "toToken": "p167_t3",
+        "tStart": 8.8,
+        "tDrawEnd": 10,
+        "tFadeStart": 15,
+        "tEnd": 16.2,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "切换截线用性质"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：由截线 $AC$ 上 $\\angle 1 = \\angle 2$，先用判定定理证出 $AB \\parallel CD$。",
+        "focusToken": "p167_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：切换截线 $BD$，由 $AB \\parallel CD$ 用性质定理得出 $\\angle 4 = \\angle 3$。",
+        "focusToken": "p167_t3"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：代入 $\\angle 3 = 75^\\circ$，即得 $\\angle 4 = 75^\\circ$。",
+        "focusToken": "p167_t4"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：推理依据辨析",
+        "givenLabel": "已知：",
+        "givenFormula": "证明过程：$\\because \\angle 1 + \\angle 2 = 180^\\circ$，$\\therefore a \\parallel b$（依据①）；$\\therefore \\angle 3 = \\angle 4$（依据②）",
+        "questionText": "依据①与依据②的顺序分别是（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 判定定理、性质定理",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. 性质定理、判定定理",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. 均为性质定理",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "非常准确！",
+          "calcLines": [
+            "角 $\\to$ 平行用判定；平行 $\\to$ 角用性质"
+          ],
+          "summary": "牢记因果方向即可零失误。"
+        },
+        "wrongFeedback": "先由角推平行是判定定理，再由平行推角是性质定理。"
+      },
+      "practice2": {
+        "title": "练习二：先证平行再求互补角",
+        "givenLabel": "已知：",
+        "givenFormula": "两条直线被另两条直线所截，同旁内角 $\\angle 1 = 80^\\circ$、$\\angle 2 = 100^\\circ$，另一截线同旁内角 $\\angle 3 = 70^\\circ$",
+        "questionText": "求 $\\angle 4$ 的度数（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$\\angle 4 =$",
+        "input1Suffix": "$^\\circ$",
+        "expectedX": "110",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "由 $\\angle 1 + \\angle 2 = 180^\\circ$ 证两直线平行，再由同旁内角互补得 $\\angle 4 = 180^\\circ - 70^\\circ = 110^\\circ$。",
+        "wrongFeedback": "先证平行，再由同旁内角互补计算 $180^\\circ - 70^\\circ$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "70",
+            "hint": "$\\angle 3$ 与 $\\angle 4$ 是同旁内角，应互补得 $110^\\circ$。"
+          }
+        ]
+      }
+    }
+  },
+  "P168": {
+    "procedureId": "P168",
+    "title": "判断命题、改写“如果……那么……”拆题设结论、举反例判真假与填推理依据",
+    "exampleTitle": "将“两直线平行，同旁内角互补”改写为“如果……那么……”并补全证明依据",
+    "exampleFormula": "如果两直线平行 $\\Rightarrow$ 那么同旁内角互补",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "命题结构与反例证伪草稿区",
+    "practiceSectionTitle": "命题结构与反例跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固题设结论拆分与反例构造",
+    "steps": [
+      {
+        "step": 1,
+        "name": "拆分题设与结论并改写",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "“两直线平行”是已知条件（题设），“同旁内角互补”是结果（结论），改写为：如果两直线平行，那么同旁内角互补。"
+      },
+      {
+        "step": 2,
+        "name": "真命题用定理规范推理",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "由 $AB \\parallel CD$，依据“两直线平行，同位角相等”得 $\\angle AME = \\angle CNM$，再结合邻补角等量代换证得互补。"
+      },
+      {
+        "step": 3,
+        "name": "假命题举反例证伪对比",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "对比“相等的角是对顶角”为假命题：可画两个均为 $45^\\circ$ 但边不共线的角作反例（满足题设、违背结论）。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "改写拆结构"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "真命题推理"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "假命题反例"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态对比图：真命题定理证明 vs 假命题几何反例",
+      "caption": "右侧反例中 $\\angle 1 = \\angle 2 = 45^\\circ$ 但两边非反向延长线，推翻“相等的角是对顶角”",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"45\" x2=\"120\" y2=\"45\" stroke=\"#0071E3\" stroke-width=\"2\"/><line x1=\"20\" y1=\"105\" x2=\"120\" y2=\"105\" stroke=\"#0071E3\" stroke-width=\"2\"/><line x1=\"55\" y1=\"18\" x2=\"88\" y2=\"132\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"22\" y=\"142\" font-size=\"10\" font-weight=\"700\" fill=\"#0071E3\">真命题：平行⇒互补</text><line x1=\"138\" y1=\"15\" x2=\"138\" y2=\"135\" stroke=\"#CBD5E1\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"1.0\" data-dash-len=\"140\" d=\"M 155 105 L 155 45 L 215 105 M 155 105 L 235 105\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"17.4\" data-dur=\"0.8\" data-dash-len=\"90\" x1=\"155\" y1=\"105\" x2=\"215\" y2=\"45\" stroke=\"#D97706\" stroke-width=\"2\"/><text x=\"162\" y=\"82\" font-size=\"10\" font-weight=\"700\" fill=\"#D97706\">45°</text><text x=\"186\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#D97706\">45°</text><text x=\"150\" y=\"142\" font-size=\"10\" font-weight=\"700\" fill=\"#D97706\">反例：相等非对顶</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 拆结构",
+        "tokens": [
+          {
+            "id": "p168_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "题设：两直线平行；结论：同旁内角互补"
+          },
+          {
+            "id": "p168_t2",
+            "appearAt": 3.4,
+            "dur": 1.2,
+            "math": "如果两直线平行，那么同旁内角互补"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 证真命题",
+        "tokens": [
+          {
+            "id": "p168_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$\\because AB \\parallel CD \\implies \\angle AME = \\angle CNM$"
+          },
+          {
+            "id": "p168_t4",
+            "appearAt": 11.4,
+            "dur": 1.2,
+            "math": "$\\therefore \\angle AMN + \\angle CNM = 180^\\circ$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 举反例",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p168_t5",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "反例：满足题设但违背结论 $\\implies$ 假命题"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "举反例黄金标准",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p168_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "命题 = 如果（题设），那么（结论）"
+          },
+          {
+            "id": "p168_sp2",
+            "appearAt": 16.8,
+            "dur": 1,
+            "math": "反例必须：符合题设，但不符合结论"
+          }
+        ],
+        "note": "疑问句与作图祈使句不是命题；假命题也是命题。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p168_t2",
+        "tStart": 3.4,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p168_t4",
+        "tStart": 11.4,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p168_t5",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p168_t2",
+        "toToken": "p168_t3",
+        "tStart": 8.8,
+        "tDrawEnd": 10,
+        "tFadeStart": 15,
+        "tEnd": 16.2,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "演绎推理"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：把命题改写为“如果两直线平行，那么同旁内角互补”，明确题设与结论。",
+        "focusToken": "p168_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：真命题用已知定理演绎推理，由同位角相等加邻补角得证。",
+        "focusToken": "p168_t4"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：判断假命题只需举出一个满足题设却违背结论的反例。",
+        "focusToken": "p168_t5"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：选出有效反例",
+        "givenLabel": "已知：",
+        "givenFormula": "命题“若 $|a| \\gt 0$，则 $a \\gt 0$”是假命题",
+        "questionText": "下列可作为说明该命题为假命题的反例是（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $a = -1$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $a = 0$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $a = 2$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "当 $a = -1$ 时，$|{-1}| = 1 \\gt 0$（满足题设），但 $-1 \\lt 0$（违背结论）"
+          ],
+          "summary": "$a = 0$ 不满足题设 $|a| \\gt 0$，不能作反例。"
+        },
+        "wrongFeedback": "反例必须先满足题设 $|a| \\gt 0$，同时不满足 $a \\gt 0$，故取负数 $a = -1$。"
+      },
+      "practice2": {
+        "title": "练习二：构造数值反例",
+        "givenLabel": "已知：",
+        "givenFormula": "命题“对任意实数 $x$，都有 $(x - 3)^2 \\gt 0$”是假命题",
+        "questionText": "写出能推翻该命题的唯一反例 $x$ 的值（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$x =$",
+        "input1Suffix": "",
+        "expectedX": "3",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "当 $x = 3$ 时，$(3 - 3)^2 = 0$，不满足 $(x - 3)^2 \\gt 0$，故 $x = 3$ 是反例。",
+        "wrongFeedback": "令 $(x - 3)^2 = 0$，即可找出不大于 $0$ 的反例 $x = 3$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "0",
+            "hint": "$x = 0$ 时 $(0 - 3)^2 = 9 \\gt 0$，满足结论，不是反例。"
+          }
+        ]
+      }
+    }
+  },
+  "P169": {
+    "procedureId": "P169",
+    "title": "识别平移变换并运用平移性质求线段长、角度、周长与小路面积",
+    "exampleTitle": "将周长为 $8$ 的 $\\triangle ABC$ 沿 $BC$ 方向平移 $1$ 个单位得 $\\triangle DEF$，求四边形 $ABFD$ 的周长",
+    "exampleFormula": "$C_{\\text{四边形}ABFD} = C_{\\triangle ABC} + AD + CF = 8 + 2 = 10$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "平移性质与周长转化草稿区",
+    "practiceSectionTitle": "平移性质与拼合跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固平移周长转化与小路拼合面积",
+    "steps": [
+      {
+        "step": 1,
+        "name": "标出对应点连线等于平移距离",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "$\\triangle ABC$ 沿 $BC$ 方向向右平移 $1$ 个单位得 $\\triangle DEF$，故对应点连线 $AD = BE = CF = 1$。"
+      },
+      {
+        "step": 2,
+        "name": "由平移性质转化对应边 $DF = AC$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "平移前后图形全等，对应边相等，故 $DF = AC$。"
+      },
+      {
+        "step": 3,
+        "name": "整体代换算出四边形 $ABFD$ 周长",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "$C_{\\text{四边形}ABFD} = AB + BC + CF + DF + AD = (AB + BC + AC) + 1 + 1 = 8 + 2 = 10$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "标平移距离"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "等边代换"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "算新周长"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态几何图：$\\triangle ABC$ 平移至 $\\triangle DEF$ 周长转化",
+      "caption": "平移距离 $AD = CF = 1$，对应边 $DF = AC$，四边形 $ABFD$ 周长比原三角形多 $2$ 个平移距离",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><polygon points=\"55,35 35,115 125,115\" fill=\"rgba(0,113,227,0.10)\" stroke=\"#0071E3\" stroke-width=\"2\"/><polygon class=\"proc-geo-anim\" data-appear-at=\"1.0\" data-dur=\"1.2\" data-dash-len=\"300\" points=\"115,35 95,115 185,115\" fill=\"rgba(5,150,105,0.10)\" stroke=\"#059669\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"2.0\" data-dur=\"0.8\" data-dash-len=\"70\" x1=\"55\" y1=\"35\" x2=\"115\" y2=\"35\" stroke=\"#D97706\" stroke-width=\"2.4\"/><line class=\"proc-geo-anim\" data-appear-at=\"2.4\" data-dur=\"0.8\" data-dash-len=\"70\" x1=\"125\" y1=\"115\" x2=\"185\" y2=\"115\" stroke=\"#D97706\" stroke-width=\"2.4\"/><text x=\"48\" y=\"27\" font-size=\"11\" fill=\"#0071E3\">A</text><text x=\"24\" y=\"128\" font-size=\"11\" fill=\"#0071E3\">B</text><text x=\"122\" y=\"130\" font-size=\"11\" fill=\"#0071E3\">C</text><text x=\"115\" y=\"27\" font-size=\"11\" fill=\"#059669\">D</text><text x=\"88\" y=\"130\" font-size=\"11\" fill=\"#059669\">E</text><text x=\"186\" y=\"128\" font-size=\"11\" fill=\"#059669\">F</text><text x=\"78\" y=\"28\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">d=1</text><text x=\"148\" y=\"130\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">d=1</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 平移距离",
+        "tokens": [
+          {
+            "id": "p169_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "平移距离 $d = 1$"
+          },
+          {
+            "id": "p169_t2",
+            "appearAt": 3,
+            "dur": 1.2,
+            "math": "$\\implies AD = CF = 1$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 对应边",
+        "tokens": [
+          {
+            "id": "p169_t3",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "由平移性质得对应边 $DF = AC$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 整体代换",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p169_t4",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$C_{\\text{四边形}ABFD} = C_{\\triangle ABC} + 2d = 8 + 2 = 10$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "平移转化两大模型",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p169_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "周长转化：$C_{\\text{新四边形}} = C_{\\text{原三角形}} + 2d$"
+          },
+          {
+            "id": "p169_sp2",
+            "appearAt": 16.8,
+            "dur": 1,
+            "math": "小路拼合：$S_{\\text{草地}} = (a - w)b$"
+          }
+        ],
+        "note": "切记新四边形周长比原三角形多出上下两条平移距离 $2d$。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p169_t2",
+        "tStart": 3,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p169_t3",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p169_t4",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p169_t2",
+        "toToken": "p169_t4",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#0071E3",
+        "curveOffset": 24,
+        "label": "整体代入"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：平移距离为 $1$，所以对应点连线 $AD = CF = 1$。",
+        "focusToken": "p169_t2"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：由平移后对应边相等，把 $DF$ 替换为 $AC$。",
+        "focusToken": "p169_t3"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：整体代入 $\\triangle ABC$ 周长 $8$，加上 $AD + CF = 2$，得周长 $10$。",
+        "focusToken": "p169_t4"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：平移求新四边形周长",
+        "givenLabel": "已知：",
+        "givenFormula": "将周长为 $14\\text{ cm}$ 的 $\\triangle ABC$ 向右平移 $2\\text{ cm}$ 得 $\\triangle DEF$",
+        "questionText": "则四边形 $ABFD$ 的周长等于（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $16\\text{ cm}$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $18\\text{ cm}$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $20\\text{ cm}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$C = 14 + 2 \\times 2 = 18\\text{ cm}$"
+          ],
+          "summary": "新四边形周长等于原周长加上 $2$ 倍平移距离。"
+        },
+        "wrongFeedback": "新四边形比原三角形多出上下两条平移距离 $AD = CF = 2\\text{ cm}$，共加 $4\\text{ cm}$。"
+      },
+      "practice2": {
+        "title": "练习二：小路平移拼合求花圃面积",
+        "givenLabel": "已知：",
+        "givenFormula": "长 $12\\text{ m}$、宽 $8\\text{ m}$ 的长方形地中间有一条宽 $2\\text{ m}$ 的竖直小路",
+        "questionText": "求剩余花圃的面积（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$S =$",
+        "input1Suffix": "$\\text{m}^2$",
+        "expectedX": "80",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "将两侧花圃平移拼合，长为 $12 - 2 = 10\\text{ m}$，宽为 $8\\text{ m}$，面积为 $10 \\times 8 = 80\\text{ m}^2$。",
+        "wrongFeedback": "拼合后长为 $12 - 2 = 10\\text{ m}$，再乘宽 $8\\text{ m}$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "96",
+            "hint": "$96$ 是整块地面积，别忘了减去宽 $2\\text{ m}$ 的小路。"
+          }
+        ]
+      }
+    }
+  },
+  "P170": {
+    "procedureId": "P170",
+    "title": "在方格纸与平面中确定平移方向距离并画平移后的图形",
+    "exampleTitle": "在方格纸中将 $\\triangle ABC$ 平移使点 $A$ 到达点 $D$（右移 $4$ 格、上移 $2$ 格），画出 $\\triangle DEF$",
+    "exampleFormula": "$A \\to D$（右 $4$、上 $2$）$\\Rightarrow$ $B \\to E,\\ C \\to F$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "网格平移作图草稿区（读格数 → 移顶点 → 连线）",
+    "practiceSectionTitle": "网格平移作图跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固读取平移格数与顶点同步平移",
+    "steps": [
+      {
+        "step": 1,
+        "name": "由 $A \\to D$ 读出平移方向与格数",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "沿网格线数出从顶点 $A$ 到对应点 $D$ 的位移：向右平移 $4$ 格，再向上平移 $2$ 格。"
+      },
+      {
+        "step": 2,
+        "name": "按同规律描出 $B, C$ 的对应点 $E, F$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "将顶点 $B$ 与顶点 $C$ 分别向右平移 $4$ 格、再向上平移 $2$ 格，在格点处标出 $E, F$。"
+      },
+      {
+        "step": 3,
+        "name": "顺次连线得 $\\triangle DEF$ 并复核关系",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "顺次连结 $DE, EF, FD$ 得平移后的 $\\triangle DEF$，复核对应边 $BC$ 与 $EF$ 平行且相等。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "读平移格数"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "描对应顶点"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "连线复核"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态网格图：三顶点同步平移画 $\\triangle DEF$",
+      "caption": "所有顶点严格执行“向右 $4$ 格、向上 $2$ 格”同步平移，顺次连成 $\\triangle DEF$",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><g stroke=\"#E2E8F0\" stroke-width=\"1\"><line x1=\"20\" y1=\"25\" x2=\"240\" y2=\"25\"/><line x1=\"20\" y1=\"50\" x2=\"240\" y2=\"50\"/><line x1=\"20\" y1=\"75\" x2=\"240\" y2=\"75\"/><line x1=\"20\" y1=\"100\" x2=\"240\" y2=\"100\"/><line x1=\"20\" y1=\"125\" x2=\"240\" y2=\"125\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"135\"/><line x1=\"65\" y1=\"15\" x2=\"65\" y2=\"135\"/><line x1=\"90\" y1=\"15\" x2=\"90\" y2=\"135\"/><line x1=\"115\" y1=\"15\" x2=\"115\" y2=\"135\"/><line x1=\"140\" y1=\"15\" x2=\"140\" y2=\"135\"/><line x1=\"165\" y1=\"15\" x2=\"165\" y2=\"135\"/><line x1=\"190\" y1=\"15\" x2=\"190\" y2=\"135\"/><line x1=\"215\" y1=\"15\" x2=\"215\" y2=\"135\"/></g><polygon points=\"65,75 40,125 115,125\" fill=\"rgba(0,113,227,0.12)\" stroke=\"#0071E3\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"1.0\" data-dur=\"1.0\" data-dash-len=\"130\" x1=\"65\" y1=\"75\" x2=\"165\" y2=\"25\" stroke=\"#D97706\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><polygon class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"1.2\" data-dash-len=\"260\" points=\"165,25 140,75 215,75\" fill=\"rgba(5,150,105,0.12)\" stroke=\"#059669\" stroke-width=\"2.2\"/><text x=\"53\" y=\"72\" font-size=\"10\" fill=\"#0071E3\">A</text><text x=\"30\" y=\"136\" font-size=\"10\" fill=\"#0071E3\">B</text><text x=\"117\" y=\"136\" font-size=\"10\" fill=\"#0071E3\">C</text><text x=\"168\" y=\"24\" font-size=\"10\" font-weight=\"700\" fill=\"#059669\">D</text><text x=\"130\" y=\"88\" font-size=\"10\" font-weight=\"700\" fill=\"#059669\">E</text><text x=\"218\" y=\"88\" font-size=\"10\" font-weight=\"700\" fill=\"#059669\">F</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 读规律",
+        "tokens": [
+          {
+            "id": "p170_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "点 $A \\to$ 点 $D$：向右 $4$ 格，向上 $2$ 格"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 移顶点",
+        "tokens": [
+          {
+            "id": "p170_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$B$（右 $4$、上 $2$）$\\to E$"
+          },
+          {
+            "id": "p170_t3",
+            "appearAt": 11.4,
+            "dur": 1.2,
+            "math": "$C$（右 $4$、上 $2$）$\\to F$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 连线复核",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p170_t4",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "顺次连成 $\\triangle DEF$，且 $BC \\parallel EF$、$BC = EF$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "网格平移作图三步法",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p170_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "1. 定方向与格数（水平 + 竖直）"
+          },
+          {
+            "id": "p170_sp2",
+            "appearAt": 8.8,
+            "dur": 1,
+            "math": "2. 各顶点同步平移描点 $\\to$ 3. 顺次连线"
+          }
+        ],
+        "note": "数格数时必须盯紧同一对对应点，切勿数两图形间的空隙。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p170_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p170_t3",
+        "tStart": 11.4,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p170_t4",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p170_t1",
+        "toToken": "p170_t2",
+        "tStart": 8.8,
+        "tDrawEnd": 10,
+        "tFadeStart": 15,
+        "tEnd": 16.2,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "同规平移"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：由对应点 $A \\to D$ 读出网格平移规律为向右 $4$ 格、向上 $2$ 格。",
+        "focusToken": "p170_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：把顶点 $B, C$ 同步向右 $4$ 格、向上 $2$ 格，描出对应格点 $E, F$。",
+        "focusToken": "p170_t3"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：顺次连线成 $\\triangle DEF$，并复核对应边 $BC$ 与 $EF$ 平行且相等。",
+        "focusToken": "p170_t4"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：反推还原平移方向",
+        "givenLabel": "已知：",
+        "givenFormula": "甲图向上平移 $2$ 格得乙，向左平移 $3$ 格得丙，向下平移 $2$ 格得丁",
+        "questionText": "则丁图如何一次平移回到甲图（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 向左平移 $3$ 格",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. 向右平移 $3$ 格",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. 向上平移 $3$ 格",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "上 $2$ 与下 $2$ 抵消，甲 $\\to$ 丁净向左 $3$ 格，故丁 $\\to$ 甲需向右 $3$ 格"
+          ],
+          "summary": "先合并竖直与水平净位移，还原时取反方向。"
+        },
+        "wrongFeedback": "上 $2$ 和下 $2$ 抵消，丁在甲左侧 $3$ 格处，故需向右平移 $3$ 格。"
+      },
+      "practice2": {
+        "title": "练习二：读取平移后边长关系",
+        "givenLabel": "已知：",
+        "givenFormula": "$\\triangle ABC$ 边 $BC = 8\\text{ cm}$，沿直线 $BC$ 向右平移 $3\\text{ cm}$ 得 $\\triangle DEF$（点 $E$ 对应 $B$）",
+        "questionText": "则线段 $EC$ 的长度为（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$EC =$",
+        "input1Suffix": "$\\text{cm}$",
+        "expectedX": "5",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "平移距离 $BE = 3\\text{ cm}$，故 $EC = BC - BE = 8 - 3 = 5\\text{ cm}$。",
+        "wrongFeedback": "由 $BE = 3\\text{ cm}$，$BC = 8\\text{ cm}$，得 $EC = 8 - 3 = 5\\text{ cm}$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "11",
+            "hint": "点 $E$ 落在线段 $BC$ 上，应用减法 $BC - BE$ 而非加法。"
+          }
+        ]
+      }
+    }
+  },
+  "P171": {
+    "procedureId": "P171",
+    "title": "求非负数的平方根、利用正数两平方根互为相反数求值及开平方解方程",
+    "exampleTitle": "已知正数 $m$ 的两个平方根是 $2a+1$ 与 $a-7$，求 $m$ 的值（并对比 $4x^2-25=0$）",
+    "exampleFormula": "$(2a+1)+(a-7)=0 \\Rightarrow a=2 \\Rightarrow m=5^2=25$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "平方根草稿区（正数两平方根互为相反数）",
+    "practiceSectionTitle": "平方根与开平方跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固平方根双解与相反数求参",
+    "steps": [
+      {
+        "step": 1,
+        "name": "由两平方根互为相反数列和为 $0$",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "正数 $m$ 的两个平方根互为相反数，故 $(2a+1)+(a-7)=0$。"
+      },
+      {
+        "step": 2,
+        "name": "解一元一次方程求 $a$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "合并同类项得 $3a - 6 = 0$，解得 $a = 2$。"
+      },
+      {
+        "step": 3,
+        "name": "回代求平方根再平方得原数 $m$",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "代入得两平方根为 $5$ 与 $-5$，平方得 $m = 5^2 = 25$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "列和为0"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "解出参数"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "平方求原数"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态数轴图：正数 $25$ 的两个平方根关于原点对称",
+      "caption": "$+5$ 与 $-5$ 互为相反数，满足 $(+5)+(-5)=0$ 且 $(\\pm 5)^2=25$",
+      "svgHtml": "<svg viewBox=\"0 0 260 130\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"75\" x2=\"240\" y2=\"75\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"240,75 232,71 232,79\" fill=\"#334155\"/><circle cx=\"130\" cy=\"75\" r=\"3\" fill=\"#64748B\"/><text x=\"126\" y=\"95\" font-size=\"11\" fill=\"#64748B\">0</text><circle class=\"proc-geo-anim\" data-appear-at=\"1.0\" data-dur=\"0.8\" data-dash-len=\"30\" cx=\"65\" cy=\"75\" r=\"4.5\" fill=\"#D97706\"/><text x=\"50\" y=\"60\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">a-7=-5</text><circle class=\"proc-geo-anim\" data-appear-at=\"1.6\" data-dur=\"0.8\" data-dash-len=\"30\" cx=\"195\" cy=\"75\" r=\"4.5\" fill=\"#0071E3\"/><text x=\"176\" y=\"60\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">2a+1=5</text><path class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"1.0\" data-dash-len=\"160\" d=\"M 65 82 Q 130 122 195 82\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/><text x=\"92\" y=\"118\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">平方均为 m=25</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 互为相反数",
+        "tokens": [
+          {
+            "id": "p171_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$(2a+1) + (a-7) = 0$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 求参数",
+        "tokens": [
+          {
+            "id": "p171_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$3a - 6 = 0 \\implies a = 2$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 求原数",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p171_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$2a+1 = 5 \\implies m = 5^2 = 25$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "开平方解方程对照",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p171_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "$4x^2 - 25 = 0 \\implies x^2 = \\frac{25}{4}$"
+          },
+          {
+            "id": "p171_sp2",
+            "appearAt": 12,
+            "dur": 1,
+            "math": "开平方得双解：$x = \\pm\\frac{5}{2}$"
+          }
+        ],
+        "note": "正数必有两个互为相反数的平方根，切勿漏掉负根。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p171_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p171_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p171_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p171_t2",
+        "toToken": "p171_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "回代平方"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：正数的两个平方根互为相反数，列出 $(2a+1)+(a-7)=0$。",
+        "focusToken": "p171_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：合并同类项得 $3a=6$，解得 $a=2$。",
+        "focusToken": "p171_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：代回得平方根为 $5$，平方即得原数 $m=25$。",
+        "focusToken": "p171_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：嵌套平方根辨析",
+        "givenLabel": "已知：",
+        "givenFormula": "求 $\\sqrt{16}$ 的平方根",
+        "questionText": "正确的结果是（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $\\pm 4$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $2$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $\\pm 2$",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "非常准确！",
+          "calcLines": [
+            "先化简 $\\sqrt{16} = 4$",
+            "再求 $4$ 的平方根得 $\\pm 2$"
+          ],
+          "summary": "遇嵌套根号务必先化简内层，再按要求求平方根。"
+        },
+        "wrongFeedback": "先算出 $\\sqrt{16} = 4$，再求 $4$ 的平方根得 $\\pm 2$。"
+      },
+      "practice2": {
+        "title": "练习二：由两平方根互为相反数求原数",
+        "givenLabel": "已知：",
+        "givenFormula": "一个正数 $x$ 的两个平方根分别是 $3a - 14$ 与 $a - 2$",
+        "questionText": "求正数 $x$ 的值（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$x =$",
+        "input1Suffix": "",
+        "expectedX": "4",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "由 $(3a-14)+(a-2)=0$ 得 $a=4$，平方根为 $\\pm 2$，故 $x = 2^2 = 4$。",
+        "wrongFeedback": "先列 $(3a-14)+(a-2)=0$ 求出 $a=4$，再算 $(a-2)^2$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "2",
+            "hint": "$2$ 是平方根，题目要求的是原正数 $x = 2^2 = 4$。"
+          }
+        ]
+      }
+    }
+  },
+  "P172": {
+    "procedureId": "P172",
+    "title": "求一个数的算术平方根、辨析嵌套根号陷阱及利用算术平方根非负性求值",
+    "exampleTitle": "已知 $\\sqrt{2x-4} + |y-1| = 0$，求 $xy$ 的值",
+    "exampleFormula": "$\\sqrt{2x-4} + |y-1| = 0 \\Rightarrow 2x-4=0,\\ y-1=0 \\Rightarrow xy=2$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "算术平方根双重非负性草稿区",
+    "practiceSectionTitle": "算术平方根与非负性跟做练习",
+    "practiceSectionSub": "完成两道练习，掌握非负性零和与嵌套根号防错",
+    "steps": [
+      {
+        "step": 1,
+        "name": "识别两项均为非负数",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "算术平方根 $\\sqrt{2x-4} \\ge 0$，绝对值 $|y-1| \\ge 0$，两非负数之和为 $0$。"
+      },
+      {
+        "step": 2,
+        "name": "令各项内部为 $0$ 解出 $x, y$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "必有 $2x - 4 = 0$ 且 $y - 1 = 0$，分别解得 $x = 2$，$y = 1$。"
+      },
+      {
+        "step": 3,
+        "name": "代入目标式求 $xy$",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "将 $x = 2, y = 1$ 代入 $xy$，算得 $2 \\times 1 = 2$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "识别非负项"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "零和拆方程"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "代入求值"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "结构拆解图：双重非负性“$0 + 0 = 0$”模型",
+      "caption": "$\\sqrt{A} \\ge 0$ 与 $|B| \\ge 0$ 相加为 $0$ 时，只能两项同时等于 $0$",
+      "svgHtml": "<svg viewBox=\"0 0 260 130\" class=\"w-full max-w-[260px] h-auto\"><rect x=\"18\" y=\"20\" width=\"96\" height=\"38\" rx=\"8\" fill=\"#EFF6FF\" stroke=\"#0071E3\" stroke-width=\"1.8\"/><text x=\"32\" y=\"44\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">√(2x-4) ≥ 0</text><text x=\"124\" y=\"44\" font-size=\"14\" font-weight=\"700\" fill=\"#334155\">+</text><rect x=\"144\" y=\"20\" width=\"96\" height=\"38\" rx=\"8\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/><text x=\"162\" y=\"44\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">|y-1| ≥ 0</text><line class=\"proc-geo-anim\" data-appear-at=\"8.4\" data-dur=\"0.8\" data-dash-len=\"40\" x1=\"66\" y1=\"58\" x2=\"66\" y2=\"86\" stroke=\"#0071E3\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"8.8\" data-dur=\"0.8\" data-dash-len=\"40\" x1=\"192\" y1=\"58\" x2=\"192\" y2=\"86\" stroke=\"#D97706\" stroke-width=\"2\"/><rect x=\"24\" y=\"88\" width=\"84\" height=\"28\" rx=\"6\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.6\"/><text x=\"46\" y=\"107\" font-size=\"12\" font-weight=\"700\" fill=\"#059669\">x = 2</text><rect x=\"150\" y=\"88\" width=\"84\" height=\"28\" rx=\"6\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.6\"/><text x=\"172\" y=\"107\" font-size=\"12\" font-weight=\"700\" fill=\"#059669\">y = 1</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 判非负",
+        "tokens": [
+          {
+            "id": "p172_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because \\sqrt{2x-4} \\ge 0,\\ |y-1| \\ge 0$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 令为 0",
+        "tokens": [
+          {
+            "id": "p172_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$\\therefore 2x-4 = 0,\\ y-1 = 0$"
+          },
+          {
+            "id": "p172_t3",
+            "appearAt": 11.4,
+            "dur": 1.2,
+            "math": "$\\implies x = 2,\\ y = 1$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 求值",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p172_t4",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$\\therefore xy = 2 \\times 1 = 2$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "三大非负数与嵌套防错",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p172_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "三大非负数：$\\sqrt{A} \\ge 0,\\ |B| \\ge 0,\\ C^2 \\ge 0$"
+          },
+          {
+            "id": "p172_sp2",
+            "appearAt": 14,
+            "dur": 1,
+            "math": "防错：$\\sqrt{16}=4$，其算术平方根为 $2$"
+          }
+        ],
+        "note": "遇到“互为相反数”即两非负数之和为 $0$，同样令各项为 $0$。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p172_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p172_t3",
+        "tStart": 11.4,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p172_t4",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p172_t3",
+        "toToken": "p172_t4",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "代入计算"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：识别算术平方根与绝对值均大于等于 $0$。",
+        "focusToken": "p172_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：非负数之和为 $0$ 则各项为 $0$，解得 $x=2, y=1$。",
+        "focusToken": "p172_t3"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：代入求得 $xy = 2 \\times 1 = 2$。",
+        "focusToken": "p172_t4"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：非负性零和求幂",
+        "givenLabel": "已知：",
+        "givenFormula": "$\\sqrt{a+2} + |b-1| = 0$",
+        "questionText": "则 $(a+b)^{2025}$ 的值为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $1$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $-1$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $-3$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$a = -2,\\ b = 1 \\implies a + b = -1$",
+            "$(-1)^{2025} = -1$"
+          ],
+          "summary": "奇次幂保留负号，得 $-1$。"
+        },
+        "wrongFeedback": "由 $a+2=0, b-1=0$ 得 $a=-2, b=1$，代入得 $(-1)^{2025}=-1$。"
+      },
+      "practice2": {
+        "title": "练习二：嵌套根号算术平方根",
+        "givenLabel": "已知：",
+        "givenFormula": "计算 $\\sqrt{(-16)^2}$ 的算术平方根",
+        "questionText": "请写出最终结果（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "结果 $=$",
+        "input1Suffix": "",
+        "expectedX": "4",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "先化简 $\\sqrt{(-16)^2} = |-16| = 16$，再求 $16$ 的算术平方根得 $4$。",
+        "wrongFeedback": "先算 $\\sqrt{(-16)^2}=16$，再求 $16$ 的算术平方根得 $4$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "16",
+            "hint": "$16$ 是 $\\sqrt{(-16)^2}$ 本身，题目还要求它的算术平方根 $\\sqrt{16}=4$。"
+          }
+        ]
+      }
+    }
+  },
+  "P173": {
+    "procedureId": "P173",
+    "title": "用夹逼法估算算术平方根的取值范围、确定整数与小数部分及小数点移位规律",
+    "exampleTitle": "用夹逼法求 $\\sqrt{10}$ 的整数部分 $a$ 与小数部分 $b$",
+    "exampleFormula": "$9 \\lt 10 \\lt 16 \\Rightarrow 3 \\lt \\sqrt{10} \\lt 4 \\Rightarrow a=3,\\ b=\\sqrt{10}-3$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "夹逼法估算草稿区（找相邻完全平方数）",
+    "practiceSectionTitle": "夹逼估算与移位跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固夹逼法与小数点移位规律",
+    "steps": [
+      {
+        "step": 1,
+        "name": "找相邻完全平方数锚点",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "找到与 $10$ 相邻的两个完全平方数 $9 = 3^2$ 与 $16 = 4^2$，即 $9 \\lt 10 \\lt 16$。"
+      },
+      {
+        "step": 2,
+        "name": "开方得连续整数区间并提整数部分",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "两边取算术平方根得 $3 \\lt \\sqrt{10} \\lt 4$，故整数部分 $a = 3$。"
+      },
+      {
+        "step": 3,
+        "name": "原数减整数部分得小数部分",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "小数部分等于原数减去整数部分，即 $b = \\sqrt{10} - 3$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "找平方锚点"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "提整数部分"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "写小数部分"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态数轴图：完全平方数锚点夹逼 $\\sqrt{10}$",
+      "caption": "$\\sqrt{9}=3$ 与 $\\sqrt{16}=4$ 夹出 $3 \\lt \\sqrt{10} \\lt 4$，余下距离即为小数部分 $\\sqrt{10}-3$",
+      "svgHtml": "<svg viewBox=\"0 0 260 130\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"75\" x2=\"240\" y2=\"75\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"240,75 232,71 232,79\" fill=\"#334155\"/><circle cx=\"75\" cy=\"75\" r=\"4\" fill=\"#0071E3\"/><text x=\"60\" y=\"100\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">√9=3</text><circle cx=\"195\" cy=\"75\" r=\"4\" fill=\"#0071E3\"/><text x=\"176\" y=\"100\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">√16=4</text><circle class=\"proc-geo-anim\" data-appear-at=\"8.6\" data-dur=\"0.8\" data-dash-len=\"30\" cx=\"96\" cy=\"75\" r=\"5\" fill=\"#D97706\"/><text x=\"82\" y=\"56\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">√10</text><line class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"1.0\" data-dash-len=\"40\" x1=\"75\" y1=\"66\" x2=\"96\" y2=\"66\" stroke=\"#059669\" stroke-width=\"3\"/><text x=\"46\" y=\"36\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">小数部分 = √10 - 3</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 平方锚点",
+        "tokens": [
+          {
+            "id": "p173_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because 9 \\lt 10 \\lt 16$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 整数部分",
+        "tokens": [
+          {
+            "id": "p173_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$\\therefore 3 \\lt \\sqrt{10} \\lt 4 \\implies a = 3$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 小数部分",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p173_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$b = \\sqrt{10} - a = \\sqrt{10} - 3$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "小数点移位规律",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p173_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "被开方数移 $2$ 位 $\\implies$ 算术平方根同向移 $1$ 位"
+          },
+          {
+            "id": "p173_sp2",
+            "appearAt": 14,
+            "dur": 1,
+            "math": "$\\sqrt{34.56}\\approx 5.879 \\implies \\sqrt{345600}\\approx 587.9$"
+          }
+        ],
+        "note": "带加减常数的如 $\\sqrt{19}-2$，先对不等式三边同减 $2$ 再提整数部分。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p173_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p173_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p173_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p173_t2",
+        "toToken": "p173_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "原数减整数"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：找到相邻完全平方数 $9$ 和 $16$，列出 $9 \\lt 10 \\lt 16$。",
+        "focusToken": "p173_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：开方得 $3 \\lt \\sqrt{10} \\lt 4$，整数部分 $a = 3$。",
+        "focusToken": "p173_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：用原数减去整数部分，得小数部分 $b = \\sqrt{10} - 3$。",
+        "focusToken": "p173_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：估算平移后的无理数区间",
+        "givenLabel": "已知：",
+        "givenFormula": "估算 $2 + \\sqrt{14}$ 的取值范围",
+        "questionText": "$2 + \\sqrt{14}$ 的值在（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $4$ 和 $5$ 之间",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $5$ 和 $6$ 之间",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $6$ 和 $7$ 之间",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$3 \\lt \\sqrt{14} \\lt 4$",
+            "三边同加 $2$ 得 $5 \\lt 2 + \\sqrt{14} \\lt 6$"
+          ],
+          "summary": "先夹逼 $\\sqrt{14}$，再整体加 $2$。"
+        },
+        "wrongFeedback": "由 $9 \\lt 14 \\lt 16$ 得 $3 \\lt \\sqrt{14} \\lt 4$，同加 $2$ 得 $5$ 到 $6$ 之间。"
+      },
+      "practice2": {
+        "title": "练习二：连续整数之和",
+        "givenLabel": "已知：",
+        "givenFormula": "$a, b$ 为两个连续整数，且 $a \\lt \\sqrt{8} \\lt b$",
+        "questionText": "求 $a + b$ 的值（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$a + b =$",
+        "input1Suffix": "",
+        "expectedX": "5",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "因为 $4 \\lt 8 \\lt 9$，所以 $2 \\lt \\sqrt{8} \\lt 3$，得 $a = 2, b = 3$，故 $a + b = 5$。",
+        "wrongFeedback": "由 $2 \\lt \\sqrt{8} \\lt 3$ 得 $a = 2, b = 3$，相加为 $5$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "7",
+            "hint": "$8$ 介于 $2^2=4$ 和 $3^2=9$ 之间，不是 $3$ 和 $4$ 之间。"
+          }
+        ]
+      }
+    }
+  },
+  "P174": {
+    "procedureId": "P174",
+    "title": "求实数的立方根、运用 $\\sqrt[3]{-a}=-\\sqrt[3]{a}$ 化简及开立方解方程",
+    "exampleTitle": "解方程：$2(x-1)^3 = -16$（并与平方根双解对比）",
+    "exampleFormula": "$2(x-1)^3 = -16 \\Rightarrow (x-1)^3 = -8 \\Rightarrow x - 1 = -2 \\Rightarrow x = -1$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "立方根保号单解草稿区",
+    "practiceSectionTitle": "立方根与开立方跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固立方根保号唯一性与开立方解方程",
+    "steps": [
+      {
+        "step": 1,
+        "name": "系数化 $1$ 整理为标准立方型",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "方程 $2(x-1)^3 = -16$ 两边同除以 $2$，得 $(x-1)^3 = -8$。"
+      },
+      {
+        "step": 2,
+        "name": "保号直接开立方（无正负双解）",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "利用 $\\sqrt[3]{-8} = -\\sqrt[3]{8} = -2$，两边直接开立方得 $x - 1 = -2$。"
+      },
+      {
+        "step": 3,
+        "name": "移项解出唯一实数解",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "移项计算 $x = -2 + 1 = -1$，原方程有唯一解 $x = -1$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "系数化1"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "保号开立方"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "得唯一解"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "对照结构图：平方根双解 vs 立方根保号单解",
+      "caption": "开平方得 $\\pm$ 双解（非负前提），开立方保号唯一单解（任意实数均可）",
+      "svgHtml": "<svg viewBox=\"0 0 260 130\" class=\"w-full max-w-[260px] h-auto\"><rect x=\"14\" y=\"18\" width=\"106\" height=\"94\" rx=\"8\" fill=\"#EFF6FF\" stroke=\"#0071E3\" stroke-width=\"1.6\"/><text x=\"28\" y=\"40\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">平方根（双解）</text><text x=\"24\" y=\"66\" font-size=\"11\" fill=\"#334155\">4x² = 25</text><text x=\"24\" y=\"92\" font-size=\"12\" font-weight=\"700\" fill=\"#0071E3\">x = ±5/2</text><rect class=\"proc-geo-anim\" data-appear-at=\"8.4\" data-dur=\"1.0\" data-dash-len=\"400\" x=\"136\" y=\"18\" width=\"110\" height=\"94\" rx=\"8\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"146\" y=\"40\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">立方根（保号单解）</text><text x=\"146\" y=\"66\" font-size=\"11\" fill=\"#334155\">(x-1)³ = -8</text><text x=\"146\" y=\"92\" font-size=\"12\" font-weight=\"700\" fill=\"#059669\">x-1 = -2 ⇒ x=-1</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 系数化 1",
+        "tokens": [
+          {
+            "id": "p174_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$2(x-1)^3 = -16 \\implies (x-1)^3 = -8$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 开立方",
+        "tokens": [
+          {
+            "id": "p174_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$x - 1 = \\sqrt[3]{-8} = -2$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 得唯一解",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p174_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$x = -2 + 1 = -1$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "立方根核心性质",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p174_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "负号外移：$\\sqrt[3]{-a} = -\\sqrt[3]{a}$"
+          },
+          {
+            "id": "p174_sp2",
+            "appearAt": 12,
+            "dur": 1,
+            "math": "移位规律：内移 $3$ 位 $\\implies$ 外同向移 $1$ 位"
+          }
+        ],
+        "note": "牢记：立方根与原数同号且唯一，绝对不加 $\\pm$ 号。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p174_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p174_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p174_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p174_t1",
+        "toToken": "p174_t2",
+        "tStart": 8.8,
+        "tDrawEnd": 10,
+        "tFadeStart": 15,
+        "tEnd": 16.2,
+        "color": "#059669",
+        "curveOffset": 22,
+        "label": "保号开立方"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：方程两边同除以 $2$，整理为标准立方型 $(x-1)^3 = -8$。",
+        "focusToken": "p174_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：直接开立方且保号，得 $x - 1 = -2$。",
+        "focusToken": "p174_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：移项解得唯一解 $x = -1$。",
+        "focusToken": "p174_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：由立方根反求原数",
+        "givenLabel": "已知：",
+        "givenFormula": "一个数的立方根是 $-\\frac{1}{3}$",
+        "questionText": "则这个数是（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $-\\frac{1}{9}$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $\\frac{1}{27}$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $-\\frac{1}{27}$",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$\\left(-\\frac{1}{3}\\right)^3 = -\\frac{1}{27}$"
+          ],
+          "summary": "负数的奇次幂仍为负数。"
+        },
+        "wrongFeedback": "将立方根三次方：$(-\\frac{1}{3})^3 = -\\frac{1}{27}$。"
+      },
+      "practice2": {
+        "title": "练习二：开立方解一元三次方程",
+        "givenLabel": "已知：",
+        "givenFormula": "解方程 $(x - 1)^3 = 8$",
+        "questionText": "求 $x$ 的值（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$x =$",
+        "input1Suffix": "",
+        "expectedX": "3",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "两边直接开立方得 $x - 1 = 2$，解得 $x = 3$。",
+        "wrongFeedback": "先由 $8 = 2^3$ 开立方得 $x - 1 = 2$，再移项得 $x = 3$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "2",
+            "hint": "$2$ 是 $x - 1$ 的值，别忘了移项加 $1$ 得 $3$。"
+          }
+        ]
+      }
+    }
+  },
+  "P175": {
+    "procedureId": "P175",
+    "title": "识别无理数的三种典型特征并对实数进行标准分类",
+    "exampleTitle": "在 $\\sqrt{3}, \\sqrt[3]{8}, \\pi, 0.1010010001\\dots, 0$ 中识别并统计无理数个数",
+    "exampleFormula": "先化简 $\\sqrt[3]{8}=2$（有理数）$\\Rightarrow$ 无理数有 $3$ 个",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "实数分类去伪装分流草稿区",
+    "practiceSectionTitle": "无理数识别与实数分类跟做练习",
+    "practiceSectionSub": "完成两道练习，做到先化简、再精准识别无理数",
+    "steps": [
+      {
+        "step": 1,
+        "name": "先化简去伪装",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "先检查带根号的数能否开尽方：$\\sqrt[3]{8} = 2$ 是整数（有理数），$0$ 也是有理数。"
+      },
+      {
+        "step": 2,
+        "name": "按三类特征锁定无理数",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "$\\sqrt{3}$（开不尽方）、$\\pi$（含 $\\pi$）、$0.1010010001\\dots$（构造型无限不循环小数）均是无理数。"
+      },
+      {
+        "step": 3,
+        "name": "统计个数完成归仓",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "确认无理数共 $3$ 个，有理数共 $2$ 个，分类无遗漏。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "化简去伪装"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "三类无理数"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "分流归仓"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态分流图：先化简，再按有理数 / 无理数分仓",
+      "caption": "$\\sqrt[3]{8}=2$ 去伪装后归入有理数仓，三类典型无理数归入无理数仓",
+      "svgHtml": "<svg viewBox=\"0 0 260 130\" class=\"w-full max-w-[260px] h-auto\"><rect x=\"14\" y=\"14\" width=\"108\" height=\"102\" rx=\"8\" fill=\"#EFF6FF\" stroke=\"#0071E3\" stroke-width=\"1.8\"/><text x=\"30\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">有理数仓 (2个)</text><text x=\"28\" y=\"62\" font-size=\"12\" fill=\"#334155\">∛8 = 2</text><text x=\"28\" y=\"88\" font-size=\"12\" fill=\"#334155\">0</text><rect class=\"proc-geo-anim\" data-appear-at=\"8.4\" data-dur=\"1.0\" data-dash-len=\"420\" x=\"136\" y=\"14\" width=\"110\" height=\"102\" rx=\"8\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"2\"/><text x=\"150\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">无理数仓 (3个)</text><text x=\"150\" y=\"60\" font-size=\"12\" fill=\"#334155\">√3 (开不尽)</text><text x=\"150\" y=\"82\" font-size=\"12\" fill=\"#334155\">π (含π式)</text><text x=\"150\" y=\"104\" font-size=\"11\" fill=\"#334155\">0.101001...</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 先化简",
+        "tokens": [
+          {
+            "id": "p175_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\sqrt[3]{8} = 2$（整数），$0$（整数）$\\implies$ 有理数"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 识三类",
+        "tokens": [
+          {
+            "id": "p175_t2",
+            "appearAt": 8.6,
+            "dur": 1.4,
+            "math": "$\\sqrt{3}$、$\\pi$、$0.1010010001\\dots$ $\\implies$ 无理数"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 定个数",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p175_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "综上，无理数共有 $3$ 个"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "高频伪装陷阱提醒",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p175_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "有理数伪装：$\\sqrt{4}=2,\\ \\frac{22}{7},\\ 3.14,\\ 0.\\dot{3}$"
+          },
+          {
+            "id": "p175_sp2",
+            "appearAt": 10,
+            "dur": 1,
+            "math": "无理数本质：无限不循环小数"
+          }
+        ],
+        "note": "凡能写成分数 $\\frac{p}{q}$ 的（含循环小数）都是有理数。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p175_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p175_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p175_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p175_t2",
+        "toToken": "p175_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#D97706",
+        "curveOffset": 22,
+        "label": "汇总计数"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：先把 $\\sqrt[3]{8}$ 化简为 $2$，确认它与 $0$ 都是有理数。",
+        "focusToken": "p175_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：对照三类特征锁定 $\\sqrt{3}$、$\\pi$ 和构造小数为无理数。",
+        "focusToken": "p175_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：核对得出无理数共 $3$ 个。",
+        "focusToken": "p175_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：辨别伪装无理数",
+        "givenLabel": "已知：",
+        "givenFormula": "实数 $\\sqrt{4}$、$\\frac{22}{7}$、$3.14$、$\\sqrt{7}$",
+        "questionText": "其中属于无理数的是（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $\\sqrt{4}$ 与 $\\sqrt{7}$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $\\frac{22}{7}$ 与 $\\sqrt{7}$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. 仅有 $\\sqrt{7}$",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$\\sqrt{4}=2$、$\\frac{22}{7}$、$3.14$ 均为有理数，仅 $\\sqrt{7}$ 是无理数"
+          ],
+          "summary": "先化简 $\\sqrt{4}=2$，并牢记分数是有理数。"
+        },
+        "wrongFeedback": "$\\sqrt{4}=2$ 和分数 $\\frac{22}{7}$ 都是有理数，只有 $\\sqrt{7}$ 是无理数。"
+      },
+      "practice2": {
+        "title": "练习二：统计无理数个数",
+        "givenLabel": "已知：",
+        "givenFormula": "实数 $-2$、$\\pi$、$-\\sqrt{25}$、$\\frac{22}{3}$、$3.14$、$\\sqrt{5}$",
+        "questionText": "其中无理数的个数是（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "共",
+        "input1Suffix": "个",
+        "expectedX": "2",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "$-\\sqrt{25} = -5$ 是有理数，只有 $\\pi$ 和 $\\sqrt{5}$ 是无理数，共 $2$ 个。",
+        "wrongFeedback": "先化简 $-\\sqrt{25}=-5$，数一数真正的无理数只有 $\\pi$ 与 $\\sqrt{5}$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "3",
+            "hint": "$-\\sqrt{25}=-5$ 能开尽方，是有理数不是无理数。"
+          }
+        ]
+      }
+    }
+  },
+  "P176": {
+    "procedureId": "P176",
+    "title": "在数轴上表示无理数、求实数点距及利用数轴比较实数大小",
+    "exampleTitle": "面积为 $2$ 的正方形顶点在数轴 $1$ 处，以边长为半径向右画弧交数轴于 $A$，求点 $A$ 表示的数",
+    "exampleFormula": "边长 $r = \\sqrt{2}$，起点 $x_0 = 1$ $\\Rightarrow$ $x_A = 1 + \\sqrt{2}$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "数轴画弧定无理数草稿区（基准点 + 右加左减）",
+    "practiceSectionTitle": "数轴定无理数与点距跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固数轴画弧、滚圆与点距计算",
+    "steps": [
+      {
+        "step": 1,
+        "name": "由正方形面积求出画弧半径",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "正方形面积 $S = 2$，故其边长即画弧半径 $r = \\sqrt{2}$。"
+      },
+      {
+        "step": 2,
+        "name": "锁定圆心基准点与落点方向",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "圆心位于数轴上表示 $1$ 的点处，点 $A$ 在圆心右侧，故采用“基准点 $+$ 半径”。"
+      },
+      {
+        "step": 3,
+        "name": "写出点 $A$ 表示的实数",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "从 $1$ 向右移动 $\\sqrt{2}$ 个单位，得点 $A$ 表示的实数为 $1 + \\sqrt{2}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "求画弧半径"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "锁定基准点"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "右加定坐标"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态数轴图：正方形边长 $\\sqrt{2}$ 从点 $1$ 向右画弧落至 $1+\\sqrt{2}$",
+      "caption": "圆心在 $x_0 = 1$、半径 $r = \\sqrt{2}$，向右画弧交数轴于点 $A(1+\\sqrt{2})$",
+      "svgHtml": "<svg viewBox=\"0 0 260 140\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"18\" y1=\"105\" x2=\"242\" y2=\"105\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"242,105 234,101 234,109\" fill=\"#334155\"/><circle cx=\"45\" cy=\"105\" r=\"3\" fill=\"#64748B\"/><text x=\"42\" y=\"124\" font-size=\"11\" fill=\"#64748B\">0</text><circle cx=\"95\" cy=\"105\" r=\"3.5\" fill=\"#0071E3\"/><text x=\"92\" y=\"124\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">1</text><rect x=\"95\" y=\"35\" width=\"70\" height=\"70\" fill=\"rgba(0,113,227,0.08)\" stroke=\"#0071E3\" stroke-width=\"1.8\"/><text x=\"112\" y=\"74\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">S=2</text><text x=\"72\" y=\"74\" font-size=\"10\" fill=\"#0071E3\">√2</text><path class=\"proc-geo-anim\" data-appear-at=\"8.6\" data-dur=\"1.2\" data-dash-len=\"120\" d=\"M 95 35 A 70 70 0 0 1 165 105\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><circle class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"0.8\" data-dash-len=\"30\" cx=\"165\" cy=\"105\" r=\"4.5\" fill=\"#059669\"/><text x=\"152\" y=\"126\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">A(1+√2)</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 求半径",
+        "tokens": [
+          {
+            "id": "p176_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "正方形面积 $S = 2 \\implies$ 边长 $r = \\sqrt{2}$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 定起点",
+        "tokens": [
+          {
+            "id": "p176_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "圆心基准点 $x_0 = 1$，点 $A$ 在右侧"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 右加定数",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p176_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "点 $A$ 表示的数为 $1 + \\sqrt{2}$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "数轴实数定位速查",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p176_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "右移加、左移减：$x_0 \\pm r$"
+          },
+          {
+            "id": "p176_sp2",
+            "appearAt": 14,
+            "dur": 1,
+            "math": "滚圆 $1$ 周路程 $=$ 圆周长 $\\pi d$"
+          }
+        ],
+        "note": "务必看清圆心起点 $x_0$（是否为 $0$、$1$ 或 $-1$）及落点在左还是在右。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p176_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p176_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p176_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p176_t2",
+        "toToken": "p176_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#059669",
+        "curveOffset": 22,
+        "label": "起点加半径"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：面积为 $2$ 的正方形边长为 $\\sqrt{2}$，即画弧半径 $r = \\sqrt{2}$。",
+        "focusToken": "p176_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：圆心在点 $1$ 处，点 $A$ 落在圆心右侧，应做加法。",
+        "focusToken": "p176_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：从 $1$ 向右加 $\\sqrt{2}$，得点 $A$ 表示的数为 $1 + \\sqrt{2}$。",
+        "focusToken": "p176_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：滚圆在数轴负方向定落点",
+        "givenLabel": "已知：",
+        "givenFormula": "直径为 $1$ 的圆上点 $A$ 与原点重合，沿数轴负方向滚动 $1$ 周到达点 $B$",
+        "questionText": "则点 $B$ 表示的实数为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $\\pi$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $-\\pi$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $-2\\pi$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "周长 $C = \\pi d = \\pi$，向左滚动落点为 $0 - \\pi = -\\pi$"
+          ],
+          "summary": "注意区分直径与半径，且负方向滚动取负号。"
+        },
+        "wrongFeedback": "直径为 $1$ 时周长为 $\\pi$，沿负方向滚 $1$ 周得 $-\\pi$。"
+      },
+      "practice2": {
+        "title": "练习二：数轴上整数点距估算",
+        "givenLabel": "已知：",
+        "givenFormula": "数轴上表示 $-\\sqrt{3}$ 与 $\\sqrt{5}$ 的两点之间",
+        "questionText": "共有多少个表示整数的点（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "共",
+        "input1Suffix": "个",
+        "expectedX": "4",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "因为 $-2 \\lt -\\sqrt{3} \\lt -1$ 且 $2 \\lt \\sqrt{5} \\lt 3$，之间的整数为 $-1, 0, 1, 2$，共 $4$ 个。",
+        "wrongFeedback": "先估算 $-\\sqrt{3} \\approx -1.73$、$\\sqrt{5} \\approx 2.24$，列出之间的整数 $-1, 0, 1, 2$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "3",
+            "hint": "别漏掉整数 $0$，共有 $-1, 0, 1, 2$ 这 $4$ 个整数。"
+          }
+        ]
+      }
+    }
+  },
+  "P177": {
+    "procedureId": "P177",
+    "title": "求实数的相反数与绝对值（定正负去绝对值）及实数简单混合运算",
+    "exampleTitle": "计算：$|2 - \\sqrt{5}| + |\\sqrt{5} - 3|$",
+    "exampleFormula": "$2 \\lt \\sqrt{5} \\lt 3 \\Rightarrow (\\sqrt{5}-2) + (3-\\sqrt{5}) = 1$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "定正负去绝对值草稿区",
+    "practiceSectionTitle": "实数绝对值与混合运算跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固先判正负去绝对值与混合运算",
+    "steps": [
+      {
+        "step": 1,
+        "name": "平方法比大小，判绝对值内部正负",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "因 $2 = \\sqrt{4} \\lt \\sqrt{5} \\lt \\sqrt{9} = 3$，故 $2 - \\sqrt{5} \\lt 0$ 且 $\\sqrt{5} - 3 \\lt 0$。"
+      },
+      {
+        "step": 2,
+        "name": "负数绝对值颠倒相减脱符号",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "内部为负时颠倒相减：$|2 - \\sqrt{5}| = \\sqrt{5} - 2$，$|\\sqrt{5} - 3| = 3 - \\sqrt{5}$。"
+      },
+      {
+        "step": 3,
+        "name": "合并同类项抵消无理数得结果",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "$(\\sqrt{5} - 2) + (3 - \\sqrt{5}) = (-2 + 3) + (\\sqrt{5} - \\sqrt{5}) = 1$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "判内部正负"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "颠倒去绝对值"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "合并化简"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态演算图：先比大小定正负，再脱绝对值合并",
+      "caption": "$\\sqrt{4} \\lt \\sqrt{5} \\lt \\sqrt{9}$ 确定两差式均为负，脱绝对值后 $\\sqrt{5}$ 恰好抵消",
+      "svgHtml": "<svg viewBox=\"0 0 260 130\" class=\"w-full max-w-[260px] h-auto\"><rect x=\"14\" y=\"16\" width=\"104\" height=\"40\" rx=\"8\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/><text x=\"26\" y=\"41\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">2 - √5 &lt; 0</text><rect x=\"140\" y=\"16\" width=\"106\" height=\"40\" rx=\"8\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/><text x=\"152\" y=\"41\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">√5 - 3 &lt; 0</text><line class=\"proc-geo-anim\" data-appear-at=\"8.4\" data-dur=\"0.8\" data-dash-len=\"36\" x1=\"66\" y1=\"56\" x2=\"66\" y2=\"82\" stroke=\"#0071E3\" stroke-width=\"2\"/><line class=\"proc-geo-anim\" data-appear-at=\"8.8\" data-dur=\"0.8\" data-dash-len=\"36\" x1=\"193\" y1=\"56\" x2=\"193\" y2=\"82\" stroke=\"#0071E3\" stroke-width=\"2\"/><rect x=\"20\" y=\"84\" width=\"92\" height=\"30\" rx=\"6\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"36\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#059669\">√5 - 2</text><text x=\"122\" y=\"104\" font-size=\"14\" font-weight=\"700\" fill=\"#334155\">+</text><rect x=\"146\" y=\"84\" width=\"94\" height=\"30\" rx=\"6\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"164\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#059669\">3 - √5</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 判正负",
+        "tokens": [
+          {
+            "id": "p177_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because 2 \\lt \\sqrt{5} \\lt 3 \\implies 2-\\sqrt{5} \\lt 0,\\ \\sqrt{5}-3 \\lt 0$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 去绝对值",
+        "tokens": [
+          {
+            "id": "p177_t2",
+            "appearAt": 8.6,
+            "dur": 1.4,
+            "math": "原式 $= (\\sqrt{5} - 2) + (3 - \\sqrt{5})$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 合并",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p177_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$= 3 - 2 = 1$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "去绝对值与混合运算口诀",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p177_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "$|\\text{大}-\\text{小}| = \\text{大}-\\text{小}$；$|\\text{小}-\\text{大}| = \\text{大}-\\text{小}$"
+          },
+          {
+            "id": "p177_sp2",
+            "appearAt": 14,
+            "dur": 1,
+            "math": "先算乘方、平立根与绝对值，再加减合并"
+          }
+        ],
+        "note": "牢记：绝对值化简结果恒非负，永远写成“大数减小数”。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p177_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p177_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p177_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p177_t2",
+        "toToken": "p177_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#059669",
+        "curveOffset": 22,
+        "label": "抵消无理数"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：由 $2 \\lt \\sqrt{5} \\lt 3$ 判定两个绝对值内部均小于 $0$。",
+        "focusToken": "p177_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：负数去绝对值颠倒相减，写成 $(\\sqrt{5}-2)+(3-\\sqrt{5})$。",
+        "focusToken": "p177_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：合并同类项，$\\sqrt{5}$ 抵消，得出结果 $1$。",
+        "focusToken": "p177_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：求无理数差式的相反数",
+        "givenLabel": "已知：",
+        "givenFormula": "求实数 $2 - \\sqrt{2}$ 的相反数",
+        "questionText": "正确的结果是（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $-2 - \\sqrt{2}$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $\\sqrt{2} - 2$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $2 + \\sqrt{2}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$-(2 - \\sqrt{2}) = -2 + \\sqrt{2} = \\sqrt{2} - 2$"
+          ],
+          "summary": "差式求相反数整体变号，即两项颠倒。"
+        },
+        "wrongFeedback": "给 $2 - \\sqrt{2}$ 整体加负号去括号得 $-2 + \\sqrt{2} = \\sqrt{2} - 2$。"
+      },
+      "practice2": {
+        "title": "练习二：实数简单混合运算",
+        "givenLabel": "已知：",
+        "givenFormula": "计算 $(-1)^{2024} + \\sqrt{16} + \\sqrt[3]{-8}$",
+        "questionText": "请写出计算结果（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "原式 $=$",
+        "input1Suffix": "",
+        "expectedX": "3",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "依次算得 $(-1)^{2024} = 1$、$\\sqrt{16} = 4$、$\\sqrt[3]{-8} = -2$，故 $1 + 4 - 2 = 3$。",
+        "wrongFeedback": "先分别算得 $1$、$4$、$-2$，再相加得 $3$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "7",
+            "hint": "$\\sqrt[3]{-8} = -2$（保负号），不是 $+2$。"
+          }
+        ]
+      }
+    }
+  },
+  "P178": {
+    "procedureId": "P178",
+    "title": "在平面直角坐标系中读写点的坐标、描点及由点到坐标轴的距离求坐标",
+    "exampleTitle": "在坐标系中读取 $P(-4, 3)$ 到 $x$ 轴、$y$ 轴的距离，并求过 $A(-3, 4)$ 垂直于 $y$ 轴的垂足 $B$",
+    "exampleFormula": "$d(P, x\\text{轴}) = |3| = 3,\\ d(P, y\\text{轴}) = |-4| = 4$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "坐标系垂线读写与轴距草稿区",
+    "practiceSectionTitle": "点坐标与轴距跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固先横后纵与点到两轴距离",
+    "steps": [
+      {
+        "step": 1,
+        "name": "作两轴垂线按先横后纵读坐标",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "过点 $P$ 向 $x$ 轴作垂线得横坐标 $-4$，向 $y$ 轴作垂线得纵坐标 $3$，记为 $P(-4, 3)$。"
+      },
+      {
+        "step": 2,
+        "name": "由垂线段长度确定点到两轴距离",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "点 $P(-4, 3)$ 到 $x$ 轴的垂线段长等于 $|y| = 3$，到 $y$ 轴的垂线段长等于 $|x| = 4$。"
+      },
+      {
+        "step": 3,
+        "name": "结合平行轴特征求垂足坐标",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "过 $A(-3, 4)$ 垂直于 $y$ 轴的直线纵坐标恒为 $4$，与 $y$ 轴交点横坐标为 $0$，得 $B(0, 4)$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "先横后纵"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "读两轴距离"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "垂直轴特征"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态坐标系图：点 $P(-4, 3)$ 向两轴作垂线标出距离",
+      "caption": "到 $x$ 轴的竖直垂线段长 $|y|=3$，到 $y$ 轴的水平垂线段长 $|x|=4$",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"105\" x2=\"240\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"240,105 232,101 232,109\" fill=\"#334155\"/><line x1=\"160\" y1=\"138\" x2=\"160\" y2=\"14\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"160,14 156,22 164,22\" fill=\"#334155\"/><text x=\"232\" y=\"122\" font-size=\"11\" fill=\"#334155\">x</text><text x=\"168\" y=\"24\" font-size=\"11\" fill=\"#334155\">y</text><text x=\"164\" y=\"119\" font-size=\"10\" fill=\"#64748B\">O</text><circle cx=\"80\" cy=\"45\" r=\"4.5\" fill=\"#0071E3\"/><text x=\"30\" y=\"36\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">P(-4, 3)</text><line class=\"proc-geo-anim\" data-appear-at=\"8.4\" data-dur=\"0.9\" data-dash-len=\"70\" x1=\"80\" y1=\"45\" x2=\"80\" y2=\"105\" stroke=\"#059669\" stroke-width=\"2.2\" stroke-dasharray=\"4 2\"/><text x=\"46\" y=\"80\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">|y|=3</text><line class=\"proc-geo-anim\" data-appear-at=\"9.4\" data-dur=\"0.9\" data-dash-len=\"90\" x1=\"80\" y1=\"45\" x2=\"160\" y2=\"45\" stroke=\"#D97706\" stroke-width=\"2.2\" stroke-dasharray=\"4 2\"/><text x=\"104\" y=\"38\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">|x|=4</text><text x=\"72\" y=\"120\" font-size=\"10\" fill=\"#475569\">-4</text><text x=\"166\" y=\"50\" font-size=\"10\" fill=\"#475569\">3</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 先横后纵",
+        "tokens": [
+          {
+            "id": "p178_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "点 $P$ 横坐标 $x = -4$，纵坐标 $y = 3 \\implies P(-4, 3)$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 两轴距离",
+        "tokens": [
+          {
+            "id": "p178_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "到 $x$ 轴距离 $= |y| = 3$；到 $y$ 轴距离 $= |x| = 4$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 垂直轴交点",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p178_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "过 $A(-3,4)$ 垂直 $y$ 轴交 $y$ 轴于 $B(0, 4)$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "轴距防混口诀",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p178_sp1",
+            "appearAt": 8.8,
+            "dur": 1,
+            "math": "到 $x$ 轴看纵坐标 $|y|$；到 $y$ 轴看横坐标 $|x|$"
+          },
+          {
+            "id": "p178_sp2",
+            "appearAt": 16.8,
+            "dur": 1,
+            "math": "平行 $x$ 轴纵坐标同；平行 $y$ 轴横坐标同"
+          }
+        ],
+        "note": "由距离反求坐标时，若未限定象限务必分类写全正负解。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p178_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p178_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p178_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p178_t1",
+        "toToken": "p178_t2",
+        "tStart": 8.8,
+        "tDrawEnd": 10,
+        "tFadeStart": 15,
+        "tEnd": 16.2,
+        "color": "#059669",
+        "curveOffset": 22,
+        "label": "交叉取绝对值"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：作两轴垂线按“先横后纵”读出点 $P(-4, 3)$。",
+        "focusToken": "p178_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：到 $x$ 轴距离为 $|3| = 3$，到 $y$ 轴距离为 $|-4| = 4$。",
+        "focusToken": "p178_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：垂直于 $y$ 轴的直线纵坐标不变，与 $y$ 轴交于 $B(0, 4)$。",
+        "focusToken": "p178_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：由位置与轴距定坐标",
+        "givenLabel": "已知：",
+        "givenFormula": "点 $P$ 位于 $y$ 轴左侧、距 $y$ 轴 $3$ 个单位，位于 $x$ 轴上方、距 $x$ 轴 $4$ 个单位",
+        "questionText": "则点 $P$ 的坐标为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $(-4, 3)$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $(-3, 4)$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $(3, -4)$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$y$ 轴左侧且距 $y$ 轴 $3 \\implies x = -3$",
+            "$x$ 轴上方且距 $x$ 轴 $4 \\implies y = 4$"
+          ],
+          "summary": "故点 $P$ 的坐标为 $(-3, 4)$。"
+        },
+        "wrongFeedback": "距 $y$ 轴 $3$ 定 $|x| = 3$（左侧得 $-3$），距 $x$ 轴 $4$ 定 $|y| = 4$（上方得 $4$）。"
+      },
+      "practice2": {
+        "title": "练习二：平行于 $y$ 轴的直线特征",
+        "givenLabel": "已知：",
+        "givenFormula": "$AB \\parallel y$ 轴，点 $A(m, 2m-1)$，点 $B(2, 4)$",
+        "questionText": "求点 $A$ 的纵坐标（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$y_A =$",
+        "input1Suffix": "",
+        "expectedX": "3",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "由 $AB \\parallel y$ 轴得横坐标相等，即 $m = 2$，代入纵坐标得 $2 \\times 2 - 1 = 3$。",
+        "wrongFeedback": "平行于 $y$ 轴则横坐标相同得 $m = 2$，再代入 $2m - 1$ 计算。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "2",
+            "hint": "$2$ 是横坐标 $m$，题目求的是纵坐标 $2m - 1 = 3$。"
+          }
+        ]
+      }
+    }
+  },
+  "P179": {
+    "procedureId": "P179",
+    "title": "根据四个象限及坐标轴上点的坐标符号特征判象限与求参数",
+    "exampleTitle": "已知点 $P(m-3, 2+m)$ 在 $x$ 轴上，求参数 $m$ 的值及点 $P$ 坐标",
+    "exampleFormula": "点 $P$ 在 $x$ 轴上 $\\Rightarrow 2 + m = 0 \\Rightarrow m = -2 \\Rightarrow P(-5, 0)$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "四象限符号盘与坐标轴零特征草稿区",
+    "practiceSectionTitle": "象限符号与求参跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固象限符号判定与坐标轴求参",
+    "steps": [
+      {
+        "step": 1,
+        "name": "匹配 $x$ 轴上点的零特征",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "$x$ 轴上任意一点的纵坐标必为 $0$，故对 $P(m-3, 2+m)$ 锁定纵坐标 $2 + m$。"
+      },
+      {
+        "step": 2,
+        "name": "令纵坐标等于 $0$ 解方程",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "列一元一次方程 $2 + m = 0$，移项解得 $m = -2$。"
+      },
+      {
+        "step": 3,
+        "name": "回代求完整坐标并复核",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "将 $m = -2$ 代回横坐标得 $m - 3 = -5$，即 $P(-5, 0)$，确在 $x$ 轴负半轴。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "锁轴上特征"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "列方程求参"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "回代复核"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态四象限符号盘：$(+,+)/(-,+)/(-,-)/(+,-)$",
+      "caption": "象限符号顺口溜与坐标轴零特征（$x$ 轴 $y=0$，$y$ 轴 $x=0$）",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"75\" x2=\"240\" y2=\"75\" stroke=\"#0071E3\" stroke-width=\"2.2\"/><polygon points=\"240,75 232,71 232,79\" fill=\"#0071E3\"/><line x1=\"130\" y1=\"140\" x2=\"130\" y2=\"12\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"130,12 126,20 134,20\" fill=\"#334155\"/><text x=\"162\" y=\"42\" font-size=\"12\" font-weight=\"700\" fill=\"#059669\">第一 (+, +)</text><text x=\"36\" y=\"42\" font-size=\"12\" font-weight=\"700\" fill=\"#D97706\">第二 (-, +)</text><text x=\"36\" y=\"118\" font-size=\"12\" font-weight=\"700\" fill=\"#64748B\">第三 (-, -)</text><text x=\"162\" y=\"118\" font-size=\"12\" font-weight=\"700\" fill=\"#7C3AED\">第四 (+, -)</text><circle class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"0.8\" data-dash-len=\"30\" cx=\"60\" cy=\"75\" r=\"5\" fill=\"#0071E3\"/><text x=\"36\" y=\"65\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">P(-5, 0)</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 轴特征",
+        "tokens": [
+          {
+            "id": "p179_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$\\because P(m-3, 2+m)$ 在 $x$ 轴上 $\\implies y = 0$"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 解方程",
+        "tokens": [
+          {
+            "id": "p179_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$2 + m = 0 \\implies m = -2$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 回代",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p179_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$m - 3 = -5 \\implies P(-5, 0)$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "坐标轴与等距速查",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p179_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "在 $x$ 轴：$y = 0$；在 $y$ 轴：$x = 0$"
+          },
+          {
+            "id": "p179_sp2",
+            "appearAt": 12,
+            "dur": 1,
+            "math": "等距：一三象限 $x = y$；二四象限 $x + y = 0$"
+          }
+        ],
+        "note": "含 $a^2 + 1$ 恒大于 $0$，可直接定号。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p179_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p179_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p179_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p179_t2",
+        "toToken": "p179_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#0071E3",
+        "curveOffset": 22,
+        "label": "回代求坐标"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：点在 $x$ 轴上，纵坐标必等于 $0$。",
+        "focusToken": "p179_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：令 $2 + m = 0$，解得 $m = -2$。",
+        "focusToken": "p179_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：将 $m = -2$ 回代得 $P(-5, 0)$，复核无误。",
+        "focusToken": "p179_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：含非负式点判象限",
+        "givenLabel": "已知：",
+        "givenFormula": "点 $P(a^2 + 1, -3)$",
+        "questionText": "点 $P$ 一定位于（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 第一象限",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. 第二象限",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. 第四象限",
+            "isCorrect": true
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$a^2 + 1 \\ge 1 \\gt 0$，纵坐标 $-3 \\lt 0$",
+            "符号为 $(+, -)$，在第四象限"
+          ],
+          "summary": "利用偶次方非负性先定横坐标符号。"
+        },
+        "wrongFeedback": "横坐标 $a^2+1 \\gt 0$、纵坐标 $-3 \\lt 0$，$(+,-)$ 对应第四象限。"
+      },
+      "practice2": {
+        "title": "练习二：点在 $y$ 轴上求参数",
+        "givenLabel": "已知：",
+        "givenFormula": "点 $P(2m + 4, m - 1)$ 在 $y$ 轴上",
+        "questionText": "求 $m$ 的值（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$m =$",
+        "input1Suffix": "",
+        "expectedX": "-2",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "点在 $y$ 轴上则横坐标为 $0$，即 $2m + 4 = 0$，解得 $m = -2$。",
+        "wrongFeedback": "点在 $y$ 轴上应令横坐标 $2m + 4 = 0$，解得 $m = -2$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "1",
+            "hint": "$m = 1$ 是令纵坐标为 $0$（在 $x$ 轴上），本题点在 $y$ 轴上应令横坐标为 $0$。"
+          }
+        ]
+      }
+    }
+  },
+  "P180": {
+    "procedureId": "P180",
+    "title": "建立适当平面直角坐标系并利用边长平行关系或割补法求图形顶点坐标与面积",
+    "exampleTitle": "已知 $A(-3, 0), B(5, 0), C(1, 4)$，求线段 $AB$ 的长及 $\\triangle ABC$ 的面积",
+    "exampleFormula": "$AB = 5 - (-3) = 8,\\ h = 4 \\Rightarrow S_{\\triangle ABC} = \\frac{1}{2} \\times 8 \\times 4 = 16$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "坐标系底高法与割补法求面积草稿区",
+    "practiceSectionTitle": "建系求顶点与面积跟做练习",
+    "practiceSectionSub": "完成两道练习，掌握平行轴顶点推算与面积计算",
+    "steps": [
+      {
+        "step": 1,
+        "name": "识别底边落在 $x$ 轴上",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "$A(-3, 0)$ 与 $B(5, 0)$ 纵坐标同为 $0$，底边 $AB$ 落在 $x$ 轴上，可直接用底高法。"
+      },
+      {
+        "step": 2,
+        "name": "右减左求底 $AB$，纵坐标绝对值定高 $h$",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "底 $AB = 5 - (-3) = 8$，点 $C(1, 4)$ 到 $x$ 轴的高 $h = |4| = 4$。"
+      },
+      {
+        "step": 3,
+        "name": "套公式求得面积 $S = 16$",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "代入公式 $S_{\\triangle ABC} = \\frac{1}{2} \\times 8 \\times 4 = 16$（若三边均斜，则用外接矩形减三个直角三角形）。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "锁定水平底"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "算底与高"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "计算面积"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态坐标系图：底在 $x$ 轴上的 $\\triangle ABC$ 面积计算",
+      "caption": "底 $AB = 5 - (-3) = 8$，高 $h = 4$，$S = \\frac{1}{2} \\times 8 \\times 4 = 16$",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"18\" y1=\"115\" x2=\"242\" y2=\"115\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"242,115 234,111 234,119\" fill=\"#334155\"/><line x1=\"110\" y1=\"138\" x2=\"110\" y2=\"14\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"110,14 106,22 114,22\" fill=\"#334155\"/><polygon class=\"proc-geo-anim\" data-appear-at=\"1.0\" data-dur=\"1.2\" data-dash-len=\"420\" points=\"50,115 210,115 130,35\" fill=\"rgba(0,113,227,0.12)\" stroke=\"#0071E3\" stroke-width=\"2.2\"/><line class=\"proc-geo-anim\" data-appear-at=\"8.8\" data-dur=\"0.8\" data-dash-len=\"90\" x1=\"130\" y1=\"35\" x2=\"130\" y2=\"115\" stroke=\"#D97706\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/><text x=\"32\" y=\"132\" font-size=\"10\" fill=\"#0071E3\">A(-3,0)</text><text x=\"192\" y=\"132\" font-size=\"10\" fill=\"#0071E3\">B(5,0)</text><text x=\"134\" y=\"32\" font-size=\"10\" font-weight=\"700\" fill=\"#0071E3\">C(1,4)</text><text x=\"135\" y=\"80\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">h=4</text><text x=\"112\" y=\"132\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">AB=8</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 锁定底边",
+        "tokens": [
+          {
+            "id": "p180_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$A(-3,0),\\ B(5,0)$ 均在 $x$ 轴上"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 算底和高",
+        "tokens": [
+          {
+            "id": "p180_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$AB = 5 - (-3) = 8$，$h = |4| = 4$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 求面积",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p180_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$S_{\\triangle ABC} = \\frac{1}{2} \\times 8 \\times 4 = 16$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "坐标系求面积两大法宝",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p180_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "有平行轴边：直接 $S = \\frac{1}{2} \\times \\text{底} \\times \\text{高}$"
+          },
+          {
+            "id": "p180_sp2",
+            "appearAt": 14,
+            "dur": 1,
+            "math": "斜放三角形：$S = S_{\\text{外接矩形}} - \\sum S_{\\text{Rt}\\triangle}$"
+          }
+        ],
+        "note": "算坐标差求线段长牢记“大坐标减小坐标”，切勿丢掉负号。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p180_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p180_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p180_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p180_t2",
+        "toToken": "p180_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#059669",
+        "curveOffset": 22,
+        "label": "代入面积公式"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：发现 $A, B$ 纵坐标均为 $0$，底边 $AB$ 落在 $x$ 轴上。",
+        "focusToken": "p180_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：右减左算底 $AB = 5 - (-3) = 8$，点 $C$ 纵坐标定高 $h = 4$。",
+        "focusToken": "p180_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：代入面积公式算出 $S_{\\triangle ABC} = 16$。",
+        "focusToken": "p180_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：由正方形边长推顶点坐标",
+        "givenLabel": "已知：",
+        "givenFormula": "正方形 $ABCD$ 边长为 $3$，$AD \\parallel x$ 轴，$A(-2, 2)$，点 $B$ 在点 $A$ 正下方",
+        "questionText": "则点 $B$ 的坐标为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $(-2, -1)$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $(1, 2)$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $(-5, 2)$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "$AB \\parallel y$ 轴且向下移动 $3$ 格",
+            "$B(-2, 2 - 3) = (-2, -1)$"
+          ],
+          "summary": "竖直边横坐标不变，向下减边长。"
+        },
+        "wrongFeedback": "点 $B$ 在 $A(-2, 2)$ 正下方 $3$ 个单位处，横坐标仍为 $-2$，纵坐标 $2-3=-1$。"
+      },
+      "practice2": {
+        "title": "练习二：平行于 $x$ 轴的长方形顶点横坐标",
+        "givenLabel": "已知：",
+        "givenFormula": "长方形 $ABCD$ 中 $BC \\parallel x$ 轴，$BC = AD = 10$，点 $B(-6, 6)$，点 $C$ 在点 $B$ 右侧",
+        "questionText": "求点 $C$ 的横坐标（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$x_C =$",
+        "input1Suffix": "",
+        "expectedX": "4",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "点 $C$ 在 $B(-6, 6)$ 右侧 $10$ 个单位处，横坐标为 $-6 + 10 = 4$，即 $C(4, 6)$。",
+        "wrongFeedback": "向右移动 $10$ 个单位，计算 $-6 + 10 = 4$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "-16",
+            "hint": "点 $C$ 在点 $B$ 右侧应做加法 $-6 + 10 = 4$。"
+          }
+        ]
+      }
+    }
+  },
+  "P181": {
+    "procedureId": "P181",
+    "title": "建立平面直角坐标系（含比例尺换算）或用“方向角＋距离”表示地理位置",
+    "exampleTitle": "港口 $B$ 相对货船 $A$ 的位置为（南偏西 $40^\\circ$，$35$ 海里），求货船 $A$ 相对港口 $B$ 的位置",
+    "exampleFormula": "南偏西 $40^\\circ$、$35$ 海里 $\\implies$ 北偏东 $40^\\circ$、$35$ 海里",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "方向角互换与地图坐标定位草稿区",
+    "practiceSectionTitle": "地理位置与方位角跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固正反方位角互换与地图比例尺坐标",
+    "steps": [
+      {
+        "step": 1,
+        "name": "以原参照点 $A$ 画十字标确认方向",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "以货船 $A$ 为中心画东西南北十字标，港口 $B$ 在 $A$ 的南偏西 $40^\\circ$ 方向、距离 $35$ 海里处。"
+      },
+      {
+        "step": 2,
+        "name": "切换参照点 $B$，方向双取反",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "切换以港口 $B$ 为中心，两十字标南北线平行，由内错角相等得方向变为相反的“北偏东”。"
+      },
+      {
+        "step": 3,
+        "name": "保持角度与距离不变写出结论",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "角度仍为 $40^\\circ$、距离仍为 $35$ 海里，故货船 $A$ 相对港口 $B$ 为（北偏东 $40^\\circ$，$35$ 海里）。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "画原十字标"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "方向双取反"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "角距不变"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态方位图：互换观测点 $A \\leftrightarrow B$ 的正反方位角对照",
+      "caption": "两南北线平行 $\\implies$ 内错角均为 $40^\\circ$，南偏西变北偏东，距离 $35$ 海里不变",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"175\" y1=\"16\" x2=\"175\" y2=\"86\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/><line x1=\"140\" y1=\"46\" x2=\"210\" y2=\"46\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/><line x1=\"85\" y1=\"64\" x2=\"85\" y2=\"134\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/><line x1=\"50\" y1=\"104\" x2=\"120\" y2=\"104\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/><line class=\"proc-geo-anim\" data-appear-at=\"1.0\" data-dur=\"1.0\" data-dash-len=\"120\" x1=\"175\" y1=\"46\" x2=\"85\" y2=\"104\" stroke=\"#0071E3\" stroke-width=\"2.4\"/><circle cx=\"175\" cy=\"46\" r=\"4\" fill=\"#0071E3\"/><text x=\"182\" y=\"42\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">货船A</text><circle cx=\"85\" cy=\"104\" r=\"4\" fill=\"#059669\"/><text x=\"46\" y=\"122\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">港口B</text><text x=\"136\" y=\"78\" font-size=\"10\" font-weight=\"700\" fill=\"#D97706\">南偏西40°</text><text x=\"90\" y=\"84\" font-size=\"10\" font-weight=\"700\" fill=\"#059669\">北偏东40°</text><text x=\"171\" y=\"14\" font-size=\"9\" fill=\"#64748B\">北</text><text x=\"81\" y=\"62\" font-size=\"9\" fill=\"#64748B\">北</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 原方位",
+        "tokens": [
+          {
+            "id": "p181_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "$B$ 相对 $A$：南偏西 $40^\\circ$，距离 $35$ 海里"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 反向转化",
+        "tokens": [
+          {
+            "id": "p181_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "互换参照点：南 $\\leftrightarrow$ 北，西 $\\leftrightarrow$ 东"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 得结论",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p181_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "$A$ 相对 $B$：北偏东 $40^\\circ$，距离 $35$ 海里"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "地理位置两大定位法",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p181_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "坐标法：正东 $+x$、正北 $+y$（注意比例尺）"
+          },
+          {
+            "id": "p181_sp2",
+            "appearAt": 8.8,
+            "dur": 1,
+            "math": "方位法：互换参照点，双方向取反、角距不变"
+          }
+        ],
+        "note": "仅给方向或仅给距离均不能唯一确定平面内点的位置。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p181_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p181_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p181_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p181_t2",
+        "toToken": "p181_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#059669",
+        "curveOffset": 22,
+        "label": "角距不变"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：以货船 $A$ 为参照点，港口 $B$ 在南偏西 $40^\\circ$、$35$ 海里处。",
+        "focusToken": "p181_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：互换参照点以 $B$ 为中心，南偏西完全取反变为北偏东。",
+        "focusToken": "p181_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：角度 $40^\\circ$ 与距离 $35$ 海里保持不变，即北偏东 $40^\\circ$、$35$ 海里。",
+        "focusToken": "p181_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：互换参照点写方位",
+        "givenLabel": "已知：",
+        "givenFormula": "食堂在教室的北偏西 $60^\\circ$、$300\\text{ m}$ 处",
+        "questionText": "则教室在食堂的（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. 南偏西 $60^\\circ$、$300\\text{ m}$ 处",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. 南偏东 $60^\\circ$、$300\\text{ m}$ 处",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. 北偏东 $30^\\circ$、$300\\text{ m}$ 处",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "北偏西 $\\leftrightarrow$ 南偏东，角度 $60^\\circ$ 与距离 $300\\text{ m}$ 不变"
+          ],
+          "summary": "双方向同时取反即可零失误。"
+        },
+        "wrongFeedback": "北变南、西变东，角度 $60^\\circ$ 与距离 $300\\text{ m}$ 不变，应为南偏东 $60^\\circ$、$300\\text{ m}$。"
+      },
+      "practice2": {
+        "title": "练习二：按比例尺确定横坐标",
+        "givenLabel": "已知：",
+        "givenFormula": "从原点 $O$ 向东走 $1000\\text{ m}$、向北走 $1000\\text{ m}$、向西走 $500\\text{ m}$、再向南走 $750\\text{ m}$ 到达 $P$（$1$ 单位 $= 1\\text{ m}$）",
+        "questionText": "求点 $P$ 的横坐标（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$x_P =$",
+        "input1Suffix": "",
+        "expectedX": "500",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "向东为正、向西为负，横坐标为 $1000 - 500 = 500$（纵坐标为 $1000 - 750 = 250$）。",
+        "wrongFeedback": "只看东西方向净位移：向东 $+1000$、向西 $-500$，得 $500$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "250",
+            "hint": "$250$ 是南北方向的纵坐标，题目求的是横坐标 $1000 - 500 = 500$。"
+          }
+        ]
+      }
+    }
+  },
+  "P182": {
+    "procedureId": "P182",
+    "title": "运用平移的坐标变化规律（左减右加、上加下减）求对应点坐标、逆求原坐标与画图",
+    "exampleTitle": "将点 $A(2, -3)$ 先向右平移 $3$ 个单位，再向下平移 $2$ 个单位，求对应点 $A'$ 的坐标",
+    "exampleFormula": "$(2, -3) \\implies (2+3, -3-2) = (5, -5)$",
+    "totalDuration": 24,
+    "scratchpadIdleHint": "坐标平移规律草稿区（左减右加、上加下减）",
+    "practiceSectionTitle": "用坐标表示平移跟做练习",
+    "practiceSectionSub": "完成两道练习，巩固正向平移与逆向还原原坐标",
+    "steps": [
+      {
+        "step": 1,
+        "name": "明确原点坐标与平移方向格数",
+        "tStart": 0,
+        "tEnd": 8,
+        "explanation": "出发点为 $A(2, -3)$，水平方向向右平移 $3$ 个单位，竖直方向向下平移 $2$ 个单位。"
+      },
+      {
+        "step": 2,
+        "name": "横坐标右加、纵坐标下减",
+        "tStart": 8,
+        "tEnd": 16,
+        "explanation": "遵循“左减右加、上加下减”：横坐标 $2 + 3 = 5$，纵坐标 $-3 - 2 = -5$。"
+      },
+      {
+        "step": 3,
+        "name": "写出对应点坐标 $A'(5, -5)$",
+        "tStart": 16,
+        "tEnd": 24,
+        "explanation": "平移后对应点为 $A'(5, -5)$（若平移整个三角形，则所有顶点同步加 $(\\Delta x, \\Delta y)$）。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 0.4,
+        "step": 1,
+        "label": "读平移向量"
+      },
+      {
+        "time": 8.4,
+        "step": 2,
+        "label": "坐标加减"
+      },
+      {
+        "time": 16.4,
+        "step": 3,
+        "label": "定新坐标"
+      }
+    ],
+    "geometryDiagram": {
+      "title": "动态坐标系图：点 $A(2, -3)$ 右移 $3$、下移 $2$ 至 $A'(5, -5)$",
+      "caption": "水平向右横坐标 $+3$，竖直向下纵坐标 $-2$，实时映射 $(x, y) \\to (x+3, y-2)$",
+      "svgHtml": "<svg viewBox=\"0 0 260 150\" class=\"w-full max-w-[260px] h-auto\"><line x1=\"20\" y1=\"36\" x2=\"240\" y2=\"36\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"240,36 232,32 232,40\" fill=\"#334155\"/><line x1=\"55\" y1=\"140\" x2=\"55\" y2=\"12\" stroke=\"#334155\" stroke-width=\"1.8\"/><polygon points=\"55,12 51,20 59,20\" fill=\"#334155\"/><text x=\"232\" y=\"28\" font-size=\"11\" fill=\"#334155\">x</text><text x=\"62\" y=\"22\" font-size=\"11\" fill=\"#334155\">y</text><circle cx=\"105\" cy=\"82\" r=\"4.5\" fill=\"#0071E3\"/><text x=\"68\" y=\"78\" font-size=\"11\" font-weight=\"700\" fill=\"#0071E3\">A(2,-3)</text><line class=\"proc-geo-anim\" data-appear-at=\"8.4\" data-dur=\"0.8\" data-dash-len=\"80\" x1=\"105\" y1=\"82\" x2=\"175\" y2=\"82\" stroke=\"#D97706\" stroke-width=\"2.2\" stroke-dasharray=\"4 2\"/><text x=\"126\" y=\"74\" font-size=\"10\" font-weight=\"700\" fill=\"#D97706\">右移+3</text><line class=\"proc-geo-anim\" data-appear-at=\"9.4\" data-dur=\"0.8\" data-dash-len=\"50\" x1=\"175\" y1=\"82\" x2=\"175\" y2=\"118\" stroke=\"#059669\" stroke-width=\"2.2\" stroke-dasharray=\"4 2\"/><text x=\"182\" y=\"104\" font-size=\"10\" font-weight=\"700\" fill=\"#059669\">下移-2</text><circle class=\"proc-geo-anim\" data-appear-at=\"16.6\" data-dur=\"0.8\" data-dash-len=\"30\" cx=\"175\" cy=\"118\" r=\"5\" fill=\"#059669\"/><text x=\"152\" y=\"138\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">A'(5,-5)</text></svg>"
+    },
+    "boardRows": [
+      {
+        "rowId": "r1",
+        "appearAt": 0.4,
+        "stepBadge": "步骤 1 · 定向量",
+        "tokens": [
+          {
+            "id": "p182_t1",
+            "appearAt": 0.6,
+            "dur": 1.2,
+            "math": "原坐标 $(2, -3)$：右移 $3$（$+3$），下移 $2$（$-2$）"
+          }
+        ]
+      },
+      {
+        "rowId": "r2",
+        "appearAt": 8.4,
+        "stepBadge": "步骤 2 · 算分量",
+        "tokens": [
+          {
+            "id": "p182_t2",
+            "appearAt": 8.6,
+            "dur": 1.2,
+            "math": "$x' = 2 + 3 = 5$，$y' = -3 - 2 = -5$"
+          }
+        ]
+      },
+      {
+        "rowId": "r3",
+        "appearAt": 16.4,
+        "stepBadge": "步骤 3 · 定坐标",
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p182_t3",
+            "appearAt": 16.6,
+            "dur": 1.4,
+            "math": "对应点坐标为 $A'(5, -5)$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "sp1",
+        "title": "坐标平移黄金口诀",
+        "showStart": 1,
+        "showEnd": 23,
+        "tokens": [
+          {
+            "id": "p182_sp1",
+            "appearAt": 1.2,
+            "dur": 1,
+            "math": "横坐标：左减右加（$x \\pm a$）"
+          },
+          {
+            "id": "p182_sp2",
+            "appearAt": 8.8,
+            "dur": 1,
+            "math": "纵坐标：上加下减（$y \\pm b$）"
+          }
+        ],
+        "note": "已知平移后坐标反求原坐标时，方向与加减号全部反向还原。"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p182_t1",
+        "tStart": 0.6,
+        "tEnd": 7.8,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p182_t2",
+        "tStart": 8.6,
+        "tEnd": 15.8,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p182_t3",
+        "tStart": 16.6,
+        "tEnd": 23.8,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "ann1",
+        "type": "arrow",
+        "fromToken": "p182_t2",
+        "toToken": "p182_t3",
+        "tStart": 16.8,
+        "tDrawEnd": 18,
+        "tFadeStart": 21.5,
+        "tEnd": 23,
+        "color": "#059669",
+        "curveOffset": 22,
+        "label": "组合坐标"
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 8,
+        "text": "第一步：读取原坐标 $(2, -3)$ 及平移指令“右移 $3$、下移 $2$”。",
+        "focusToken": "p182_t1"
+      },
+      {
+        "tStart": 8,
+        "tEnd": 16,
+        "text": "第二步：按左减右加、上加下减算出 $x' = 5, y' = -5$。",
+        "focusToken": "p182_t2"
+      },
+      {
+        "tStart": 16,
+        "tEnd": 24,
+        "text": "第三步：得出平移后对应点坐标为 $A'(5, -5)$。",
+        "focusToken": "p182_t3"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一：逆向还原平移前的原坐标",
+        "givenLabel": "已知：",
+        "givenFormula": "点 $P$ 先向左平移 $2$ 个单位，再向下平移 $3$ 个单位得到 $P'(-1, 3)$",
+        "questionText": "则原坐标点 $P$ 为（　　）",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $(-3, 0)$",
+            "isCorrect": false
+          },
+          {
+            "key": "B",
+            "text": "B. $(1, 6)$",
+            "isCorrect": true
+          },
+          {
+            "key": "C",
+            "text": "C. $(1, 0)$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "完全正确！",
+          "calcLines": [
+            "逆向还原：向右加 $2$、向上加 $3$",
+            "$x = -1 + 2 = 1,\\ y = 3 + 3 = 6$"
+          ],
+          "summary": "故原坐标为 $P(1, 6)$。"
+        },
+        "wrongFeedback": "逆求原坐标须反向加减：横坐标 $-1 + 2 = 1$，纵坐标 $3 + 3 = 6$。"
+      },
+      "practice2": {
+        "title": "练习二：由对应点推平移向量求横坐标",
+        "givenLabel": "已知：",
+        "givenFormula": "线段 $AB$ 平移至 $A'B'$，$A(2, -1) \\to A'(-2, -1)$，$B(-1, 2)$",
+        "questionText": "求对应点 $B'$ 的横坐标（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$x_{B'} =$",
+        "input1Suffix": "",
+        "expectedX": "-5",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "由 $A(2,-1) \\to A'(-2,-1)$ 得横坐标左移 $4$ 个单位（$-4$），故 $x_{B'} = -1 - 4 = -5$。",
+        "wrongFeedback": "先由 $2 \\to -2$ 确定横坐标减 $4$，再算 $-1 - 4 = -5$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "3",
+            "hint": "横坐标是从 $2$ 变为 $-2$（向左减 $4$），不是向右加 $4$。"
           }
         ]
       }

@@ -465,29 +465,174 @@
     }
   }
 
-  function pinQuestionImageToScratchpad(q) {
-    if (!q || !q.image) return;
-    if (getEffectiveLayout(q) !== 'split') {
+  function pinImageSrcToScratchpad(src, naturalW, naturalH, dropClientPt, q) {
+    if (!src) return;
+    const activeQ = q || getQuestionById(spState.playlistIds[spState.currentIndex]);
+    if (activeQ && getEffectiveLayout(activeQ) !== 'split') {
       spState.layoutOverride = 'split';
       renderSpotlight();
     }
     if (!spState.scratchSurface) return;
-    const img = new Image();
-    img.onload = () => {
-      spState.scratchSurface.addPinnedImage(q.image, img.naturalWidth, img.naturalHeight);
+
+    let localDropPt = null;
+    if (dropClientPt && spState.scratchSurface.hostEl) {
+      const rect = spState.scratchSurface.hostEl.getBoundingClientRect();
+      if (
+        dropClientPt.clientX >= rect.left &&
+        dropClientPt.clientX <= rect.right &&
+        dropClientPt.clientY >= rect.top &&
+        dropClientPt.clientY <= rect.bottom
+      ) {
+        localDropPt = {
+          x: dropClientPt.clientX - rect.left,
+          y: dropClientPt.clientY - rect.top
+        };
+      }
+    }
+
+    const place = (w, h) => {
+      if (!spState.scratchSurface) return;
+      spState.scratchSurface.addPinnedImage(src, w, h, localDropPt);
       setInkTool('lasso');
       if (typeof showToast === 'function') {
-        showToast('已将题目配图贴入演算板！可拖拽缩放/旋转，或再贴一份分别画不同小问辅助线', 'success');
+        showToast('已贴入演算板！可拖拽四角调整大小，调好后点击书写笔 (P) 即可在图上标注', 'success');
       }
     };
-    img.onerror = () => {
-      spState.scratchSurface.addPinnedImage(q.image, 320, 220);
-      setInkTool('lasso');
-    };
-    img.src = q.image;
+
+    if (naturalW > 0 && naturalH > 0) {
+      place(naturalW, naturalH);
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => place(img.naturalWidth || 320, img.naturalHeight || 220);
+    img.onerror = () => place(320, 220);
+    img.src = src;
   }
 
-  // Floating Lasso Action Bar
+  function pinQuestionImageToScratchpad(q) {
+    if (!q || !q.image) return;
+    pinImageSrcToScratchpad(q.image, 0, 0, null, q);
+  }
+
+  // Pointer-based drag from any left question image onto right scratchpad (works for both mouse & tablet pen)
+  function bindStageImageDrag(modal, q) {
+    const stemCard = modal.querySelector('#spStemStageCard');
+    if (!stemCard) return;
+
+    const imgs = stemCard.querySelectorAll('img:not(.spotlight-ink-export-mirror)');
+    imgs.forEach(img => {
+      img.setAttribute('draggable', 'false');
+      img.classList.add('spotlight-draggable-img');
+      if (!img.getAttribute('title')) {
+        img.setAttribute('title', '点击放大查看；按住拖到右侧演算板可直接贴图缩放与标注');
+      }
+
+      img.addEventListener('pointerdown', (e) => {
+        if (spState.inkTool !== 'cursor') return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        const src = img.getAttribute('src');
+        if (!src) return;
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let isDragging = false;
+        let ghostEl = null;
+        let edgeDropEl = null;
+        const scratchHost = modal.querySelector('#spScratchCanvasHost');
+
+        const cleanup = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+          if (edgeDropEl) { edgeDropEl.remove(); edgeDropEl = null; }
+          if (scratchHost) scratchHost.classList.remove('is-drop-target');
+        };
+
+        const onMove = (me) => {
+          const dist = Math.hypot(me.clientX - startX, me.clientY - startY);
+          if (!isDragging) {
+            if (dist < 8) return;
+            isDragging = true;
+            ghostEl = document.createElement('div');
+            ghostEl.id = 'spImageDragGhost';
+            ghostEl.className = 'spotlight-drag-ghost';
+            ghostEl.innerHTML = `<img src="${escapeHtml(src)}" alt=""><span>拖至右侧演算板松手</span>`;
+            document.body.appendChild(ghostEl);
+
+            // In single-column mode, show right-edge auto-split drop zone
+            if (!scratchHost) {
+              edgeDropEl = document.createElement('div');
+              edgeDropEl.className = 'spotlight-single-drop-edge';
+              edgeDropEl.innerHTML = '<span>拖到此处松手<br>自动分屏并贴入演算板</span>';
+              modal.appendChild(edgeDropEl);
+            }
+          }
+
+          me.preventDefault();
+          if (ghostEl) {
+            ghostEl.style.left = `${me.clientX}px`;
+            ghostEl.style.top = `${me.clientY}px`;
+          }
+
+          if (scratchHost) {
+            const rect = scratchHost.getBoundingClientRect();
+            const over = me.clientX >= rect.left && me.clientX <= rect.right && me.clientY >= rect.top && me.clientY <= rect.bottom;
+            scratchHost.classList.toggle('is-drop-target', over);
+            const labelEl = ghostEl ? ghostEl.querySelector('span') : null;
+            if (labelEl) labelEl.textContent = over ? '松手贴入此处' : '拖至右侧演算板松手';
+          } else if (edgeDropEl) {
+            const overEdge = me.clientX >= window.innerWidth * 0.68;
+            edgeDropEl.classList.toggle('is-over', overEdge);
+            const labelEl = ghostEl ? ghostEl.querySelector('span') : null;
+            if (labelEl) labelEl.textContent = overEdge ? '松手展开演算板并贴图' : '拖到右侧边缘展开演算板';
+          }
+        };
+
+        const onUp = (ue) => {
+          const wasDragging = isDragging;
+          const hadScratch = Boolean(scratchHost);
+          let droppedOnScratch = false;
+          let droppedOnEdge = false;
+
+          if (wasDragging) {
+            if (scratchHost) {
+              const rect = scratchHost.getBoundingClientRect();
+              droppedOnScratch = ue.clientX >= rect.left && ue.clientX <= rect.right && ue.clientY >= rect.top && ue.clientY <= rect.bottom;
+            } else {
+              droppedOnEdge = ue.clientX >= window.innerWidth * 0.68;
+            }
+          }
+
+          cleanup();
+
+          if (wasDragging) {
+            // Suppress trailing click so Image Lightbox doesn't pop up after dragging
+            const suppressClick = (ce) => {
+              ce.stopPropagation();
+              ce.preventDefault();
+            };
+            document.addEventListener('click', suppressClick, true);
+            setTimeout(() => document.removeEventListener('click', suppressClick, true), 140);
+
+            if (droppedOnScratch && hadScratch) {
+              pinImageSrcToScratchpad(src, img.naturalWidth, img.naturalHeight, { clientX: ue.clientX, clientY: ue.clientY }, q);
+            } else if (droppedOnEdge) {
+              pinImageSrcToScratchpad(src, img.naturalWidth, img.naturalHeight, null, q);
+            }
+          }
+        };
+
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+    });
+  }
+
+  // Floating Lasso / Pinned Image Action Bar
   function hideLassoActionBar() {
     const old = document.getElementById('spLassoActionBar');
     if (old) old.remove();
@@ -508,10 +653,52 @@
     bar.setAttribute('data-html2canvas-ignore', 'true');
     bar.className = `absolute z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shadow-xl border text-xs ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}`;
 
-    const left = Math.max(8, Math.min(surface.cssWidth - 260, selInfo.screenRect.left));
+    const estW = selInfo.isSingleImage ? 350 : 260;
+    const left = Math.max(8, Math.min(surface.cssWidth - estW, selInfo.screenRect.left));
     const top = Math.max(8, selInfo.screenRect.top - 48);
     bar.style.left = `${left}px`;
     bar.style.top = `${top}px`;
+
+    if (selInfo.isSingleImage && selInfo.imageProps) {
+      const ip = selInfo.imageProps;
+      const eff = ip.effectiveBlendMode;
+      const isFaded = ip.opacity < 0.8;
+      const pillActive = isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white';
+      const pillIdle = isDark ? 'hover:bg-white/10 text-zinc-200' : 'hover:bg-black/5 text-[#1D1D1F]';
+
+      bar.innerHTML = `
+        <div class="inline-flex items-center rounded-full p-0.5 ${isDark ? 'bg-white/10' : 'bg-black/[0.06]'} text-[11px]">
+          <button type="button" class="sp-img-blend-btn px-2 py-0.5 rounded-full font-semibold transition ${eff === 'normal' ? pillActive : pillIdle}" data-blend="normal" title="保留原始白底图片">原图</button>
+          <button type="button" class="sp-img-blend-btn px-2 py-0.5 rounded-full font-semibold transition ${eff === 'transparent' ? pillActive : pillIdle}" data-blend="transparent" title="去除白底透明，透出方格/点阵纸">去底</button>
+          <button type="button" class="sp-img-blend-btn px-2 py-0.5 rounded-full font-semibold transition ${eff === 'invert' ? pillActive : pillIdle}" data-blend="invert" title="去白底并反色为粉笔白线，适配深色黑板">反色</button>
+        </div>
+        <button type="button" id="spImgFadeBtn" class="px-2 py-0.5 rounded-full text-[11px] font-semibold transition ${isFaded ? pillActive : pillIdle}" title="淡化底图透明度，突出彩色辅助线">淡化</button>
+        <button type="button" id="spImgLockBtn" class="px-2 py-0.5 rounded-full text-[11px] font-semibold transition ${pillIdle}" title="锁定底图防止套索误移动（锁定后点图片右下角 🔒 可随时解锁）">🔒 锁定</button>
+        <span class="sp-ink-sep"></span>
+        <button type="button" id="spLassoDupBtn" class="px-2 py-0.5 rounded-md font-semibold hover:bg-black/10 transition" title="复制一份到旁边（适合多小问分别画辅助线）">复制</button>
+        <button type="button" id="spLassoDelBtn" class="px-2 py-0.5 rounded-md font-semibold text-rose-500 hover:bg-rose-500/10 transition" title="删除该底图 (Delete)">删除</button>
+      `;
+
+      surface.hostEl.appendChild(bar);
+      bar.addEventListener('pointerdown', (e) => e.stopPropagation());
+      bar.querySelectorAll('.sp-img-blend-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          surface.updateSelectedImageProps({ blendMode: btn.getAttribute('data-blend') });
+        });
+      });
+      bar.querySelector('#spImgFadeBtn')?.addEventListener('click', () => {
+        surface.updateSelectedImageProps({ opacity: isFaded ? 1 : 0.52 });
+      });
+      bar.querySelector('#spImgLockBtn')?.addEventListener('click', () => {
+        surface.updateSelectedImageProps({ locked: true });
+        if (typeof showToast === 'function') {
+          showToast('已锁定底图，套索不会误拖（点击图片右下角 🔒 可随时解锁）', 'info');
+        }
+      });
+      bar.querySelector('#spLassoDupBtn')?.addEventListener('click', () => surface.duplicateSelection());
+      bar.querySelector('#spLassoDelBtn')?.addEventListener('click', () => surface.deleteSelection());
+      return;
+    }
 
     bar.innerHTML = `
       <span class="text-[11px] opacity-65 px-1">已选 ${selInfo.count} 项</span>
@@ -762,6 +949,16 @@
 
     const mirrors = [];
     const surfaces = [spState.stemSurface, spState.scratchSurface].filter(Boolean);
+    const hasPinnedImages = surfaces.some(sf => sf.boardData && sf.boardData.strokes.some(s => s.kind === 'image'));
+    if (hasPinnedImages && typeof location !== 'undefined' && location.protocol === 'file:') {
+      try {
+        if (typeof window.ensureDocxExportLoaded === 'function') await window.ensureDocxExportLoaded();
+        if (typeof window.ensureImageBase64Loaded === 'function') await window.ensureImageBase64Loaded();
+        if (window.SpotlightInk && typeof window.SpotlightInk.invalidateImageCache === 'function') {
+          window.SpotlightInk.invalidateImageCache();
+        }
+      } catch (_) {}
+    }
     try {
       for (const surf of surfaces) {
         if (!surf.boardData || (surf.mode === 'anchored' && surf.boardData.strokes.length === 0)) continue;
@@ -1501,13 +1698,14 @@
       }
     });
 
-    // Pin question diagram to infinite scratchpad
+    // Pin question diagram to infinite scratchpad + enable drag from any left question image
     modal.querySelectorAll('.sp-pin-img-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         pinQuestionImageToScratchpad(q);
       });
     });
+    bindStageImageDrag(modal, q);
 
     // Navigator Popover
     modal.querySelector('#spOpenNavBtn')?.addEventListener('click', () => {

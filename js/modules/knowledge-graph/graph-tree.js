@@ -52,7 +52,7 @@
                 const isModOpen = window.GraphState.expandedIds.has(mod.id) || mod.id === window.GraphState.selectedNodeId || window.GraphData.getChildren(mod.id).some(k => k.id === window.GraphState.selectedNodeId);
                 const modSelected = window.GraphState.selectedNodeId === mod.id;
                 const modQCount = window.GraphData.getQuestionsForNode(mod.id, true).length;
-                const gradeBadge = Array.isArray(mod.grade) ? mod.grade[0] : '';
+                const gradeBadge = Array.isArray(mod.grade) && mod.grade[0] ? window.GraphData.formatGradeDisplay(mod.grade[0]) : '';
                 const kps = window.GraphData.getChildren(mod.id).filter(k => window.GraphFilter.nodeMatchesLeafCriteria(k));
 
                 return `
@@ -177,7 +177,7 @@
                 const modSelected = window.GraphState.selectedNodeId === mod.id;
                 const kps = window.GraphData.getChildren(mod.id).filter(k => window.GraphFilter.nodeMatchesLeafCriteria(k));
                 const isModOpen = window.GraphState.expandedIds.has(mod.id) || modSelected || kps.some(k => k.id === window.GraphState.selectedNodeId) || Boolean(window.GraphState.searchQuery);
-                const gradeStr = Array.isArray(mod.grade) ? mod.grade.join('·') : '';
+                const gradeStr = Array.isArray(mod.grade) ? mod.grade.map(g => window.GraphData.formatGradeDisplay(g)).join('·') : '';
 
                 return `
                   <div class="border ${modSelected ? 'border-[#0071E3] ring-1 ring-[#0071E3]' : 'border-slate-200'} rounded-xl bg-white overflow-hidden">

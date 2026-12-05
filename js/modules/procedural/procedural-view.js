@@ -1066,9 +1066,9 @@
       }
 
       const gradeDisplayMap = {
-        '七年级': { title: '初一（七年级）' },
-        '八年级': { title: '初二（八年级）' },
-        '九年级': { title: '初三（九年级）' }
+        '七年级': { title: '初一' },
+        '八年级': { title: '初二' },
+        '九年级': { title: '初三' }
       };
       const gradeOrder = ['七年级', '八年级', '九年级'];
 
@@ -2862,7 +2862,7 @@
                 </button>
               ` : ''}
               <span class="shrink-0 px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">${escapeHtml(curCat.sectionTitle || curAlign.nodeName)}</span>
-              <span class="shrink-0 px-2 py-0.5 rounded bg-[#F2F7FF] text-[#005BB5] border border-[#E8F2FF] text-xs font-semibold">${escapeHtml(p.grade)}</span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-[#F2F7FF] text-[#005BB5] border border-[#E8F2FF] text-xs font-semibold">${escapeHtml(({ '七年级': '初一', '八年级': '初二', '九年级': '初三' })[p.grade] || p.grade)}</span>
               <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate" title="${escapeHtml(p.name)}">${renderMathText(p.name)}</h2>
             </div>
           </div>

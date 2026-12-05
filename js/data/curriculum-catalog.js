@@ -1,5 +1,5 @@
 // 题典网「共享小节级标准目录」配置与查询服务 (curriculum-catalog.js)
-// 已接入章节：七年级 第1–5章 + 八年级 第14–18章 + 九年级 第25、27、29章（全部13个含Pxx核心章）
+// 已接入章节：七年级 第1–9章 + 八年级 第13–18章 + 九年级 第25–30章（全部核心含Pxx章节，P01–P182）
 // 核心原则：
 // 1. 原始题目唯一保存在 questions.js 中（不修改、不复制 questions.js）。
 // 2. 与 question-procedures.js、question-catalog-map.js 联动，动态计算每小节的 3 档定位标签：
@@ -783,21 +783,21 @@
         "id": "g7_c7_s2",
         "code": "7.2",
         "title": "7.2 平行线",
-        "procedureIds": [],
+        "procedureIds": ["P164", "P165", "P166", "P167"],
         "fallback": false
       },
       {
         "id": "g7_c7_s3",
         "code": "7.3",
         "title": "7.3 定义、命题、定理",
-        "procedureIds": [],
+        "procedureIds": ["P168"],
         "fallback": false
       },
       {
         "id": "g7_c7_s4",
         "code": "7.4",
         "title": "7.4 平移",
-        "procedureIds": [],
+        "procedureIds": ["P169", "P170"],
         "fallback": false
       },
       {
@@ -825,21 +825,21 @@
         "id": "g7_c8_s1",
         "code": "8.1",
         "title": "8.1 平方根",
-        "procedureIds": [],
+        "procedureIds": ["P171", "P172", "P173"],
         "fallback": false
       },
       {
         "id": "g7_c8_s2",
         "code": "8.2",
         "title": "8.2 立方根",
-        "procedureIds": [],
+        "procedureIds": ["P174"],
         "fallback": false
       },
       {
         "id": "g7_c8_s3",
         "code": "8.3",
         "title": "8.3 实数及其简单运算",
-        "procedureIds": [],
+        "procedureIds": ["P175", "P176", "P177"],
         "fallback": false
       },
       {
@@ -867,14 +867,14 @@
         "id": "g7_c9_s1",
         "code": "9.1",
         "title": "9.1 用坐标描述平面内点的位置",
-        "procedureIds": [],
+        "procedureIds": ["P178", "P179", "P180"],
         "fallback": false
       },
       {
         "id": "g7_c9_s2",
         "code": "9.2",
         "title": "9.2 坐标方法的简单应用",
-        "procedureIds": [],
+        "procedureIds": ["P181", "P182"],
         "fallback": false
       },
       {

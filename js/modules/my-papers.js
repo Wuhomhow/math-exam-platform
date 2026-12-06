@@ -18,6 +18,7 @@
 
   const mpState = {
     activeTab: 'mine', // 'mine' | 'featured'
+    subjectFilter: 'all', // 'all' | 'math' | 'english'
     activeFolderId: 'all', // 'all' | 'unfiled' | <folderId>
     searchKeyword: '',
     gradeFilter: 'all',
@@ -72,9 +73,15 @@
     return getFolders().find(f => f.id === fid) || null;
   }
 
-  function getActivePaper() {
-    if (!state.activePaperId) return null;
-    return (state.myPapers || []).find(p => p.id === state.activePaperId) || null;
+  function isEnPaperObj(paper) {
+    return Boolean(paper && paper.subject === 'english');
+  }
+
+  function getActivePaper(subjectOverride = null) {
+    const isEn = subjectOverride ? subjectOverride === 'english' : (typeof isEnglishSubject === 'function' && isEnglishSubject());
+    const aid = isEn ? state.englishActivePaperId : state.activePaperId;
+    if (!aid) return null;
+    return (state.myPapers || []).find(p => p.id === aid) || null;
   }
 
   function extractAnswerHeightsForIds(ids) {
@@ -94,26 +101,63 @@
     return true;
   }
 
-  function isCurrentBasketDirty() {
-    const active = getActivePaper();
-    const curIds = [...state.selectedIds];
+  function isCurrentBasketDirty(subjectOverride = null) {
+    const isEn = subjectOverride ? subjectOverride === 'english' : (typeof isEnglishSubject === 'function' && isEnglishSubject());
+    const active = getActivePaper(isEn ? 'english' : 'math');
+    const curIds = [...(isEn ? state.englishSelectedIds : state.selectedIds)];
     if (!active) return curIds.length > 0;
     if (!isSameIdSequence(curIds, active.questionIds || [])) return true;
-    if ((state.paperTitle || '').trim() !== (active.title || '').trim()) return true;
-    if ((state.paperSubtitle || '').trim() !== (active.subtitle || '').trim()) return true;
-    if ((state.paperOrderMode || 'added') !== (active.paperOrderMode || 'added')) return true;
-    if ((state.paperViewMode || 'student') !== (active.paperViewMode || 'student')) return true;
-    if (Boolean(state.isDoubleColumn) !== Boolean(active.isDoubleColumn)) return true;
-    const curHeights = extractAnswerHeightsForIds(curIds);
-    const savedHeights = active.answerSpaceHeights || {};
-    const allKeys = new Set([...Object.keys(curHeights), ...Object.keys(savedHeights)]);
-    for (const k of allKeys) {
-      if (curHeights[k] !== savedHeights[k]) return true;
+    const curTitle = isEn ? state.englishPaperTitle : state.paperTitle;
+    const curSub = isEn ? state.englishPaperSubtitle : state.paperSubtitle;
+    const curOrder = isEn ? state.englishPaperOrderMode : state.paperOrderMode;
+    const curView = isEn ? state.englishPaperViewMode : state.paperViewMode;
+    const curDouble = isEn ? state.englishIsDoubleColumn : state.isDoubleColumn;
+    if ((curTitle || '').trim() !== (active.title || '').trim()) return true;
+    if ((curSub || '').trim() !== (active.subtitle || '').trim()) return true;
+    if ((curOrder || 'added') !== (active.paperOrderMode || 'added')) return true;
+    if ((curView || 'student') !== (active.paperViewMode || 'student')) return true;
+    if (Boolean(curDouble) !== Boolean(active.isDoubleColumn)) return true;
+    if (!isEn) {
+      const curHeights = extractAnswerHeightsForIds(curIds);
+      const savedHeights = active.answerSpaceHeights || {};
+      const allKeys = new Set([...Object.keys(curHeights), ...Object.keys(savedHeights)]);
+      for (const k of allKeys) {
+        if (curHeights[k] !== savedHeights[k]) return true;
+      }
     }
     return false;
   }
 
-  function analyzePaperQuestions(questionIds) {
+  function analyzePaperQuestions(questionIds, subject = 'math') {
+    if (subject === 'english') {
+      const enBank = Array.isArray(window.ENGLISH_QUESTION_BANK) ? window.ENGLISH_QUESTION_BANK : [];
+      const bankLoaded = enBank.length > 0;
+      const enMap = new Map(enBank.map(it => [it.id, it]));
+      const validQuestions = [];
+      let missingCount = 0;
+      let totalSubs = 0;
+      const enTypeMap = new Map();
+      const diffCounts = { easy: 0, medium: 0, hard: 0 };
+      const kpFreq = new Map();
+      (questionIds || []).forEach(id => {
+        const it = enMap.get(id);
+        if (!it) {
+          if (bankLoaded) missingCount++;
+          else validQuestions.push({ id });
+          return;
+        }
+        validQuestions.push(it);
+        totalSubs += Array.isArray(it.qs) ? it.qs.length : 0;
+        enTypeMap.set(it.type, (enTypeMap.get(it.type) || 0) + 1);
+        if (it.difficulty === '易') diffCounts.easy++;
+        else if (it.difficulty === '难') diffCounts.hard++;
+        else diffCounts.medium++;
+        (it.kp || []).filter(k => k && !/^[七八九]年级/.test(k)).forEach(k => kpFreq.set(k, (kpFreq.get(k) || 0) + 1));
+      });
+      const topKps = [...kpFreq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0]);
+      const enTypeParts = [...enTypeMap.entries()].map(([t, c]) => `${t} ${c}`);
+      return { validQuestions, missingCount, totalSubs, enTypeParts, bankLoaded, typeCounts: { choice: 0, blank: 0, judge: 0, calc: 0 }, diffCounts, topKps };
+    }
     const byId = getQuestionByIdMap();
     const validQuestions = [];
     let missingCount = 0;
@@ -151,7 +195,22 @@
     return { validQuestions, missingCount, typeCounts, diffCounts, topKps };
   }
 
-  function inferDefaultPaperMeta(questionIds) {
+  function inferDefaultPaperMeta(questionIds, subject = 'math') {
+    if (subject === 'english') {
+      const gradeFreq = new Map();
+      (questionIds || []).forEach(id => {
+        const it = typeof getEnglishQuestionById === 'function' ? getEnglishQuestionById(id) : null;
+        if (it && it.grade) gradeFreq.set(it.grade, (gradeFreq.get(it.grade) || 0) + 1);
+      });
+      const topGrade = [...gradeFreq.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '初一';
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const dateTag = `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      return {
+        grade: PRESET_GRADES.includes(topGrade) ? topGrade : '综合',
+        title: `${topGrade}英语专项组卷（${dateTag}）`
+      };
+    }
     const byId = getQuestionByIdMap();
     const gradeFreq = new Map();
     const chapterFreq = new Map();
@@ -215,12 +274,53 @@
 
     const drawerSaveBtn = document.getElementById('btnSavePaperDrawer');
     if (drawerSaveBtn) {
-      drawerSaveBtn.disabled = state.selectedIds.size === 0;
+      const activeSet = typeof getActiveSelectedIds === 'function' ? getActiveSelectedIds() : state.selectedIds;
+      drawerSaveBtn.disabled = activeSet.size === 0;
     }
   }
 
-  function applyPaperToWorkspace(paper, options = {}) {
+  async function applyPaperToWorkspace(paper, options = {}) {
     const { targetView = 'paper', merge = false } = options;
+    const isEn = isEnPaperObj(paper);
+
+    if (isEn) {
+      if (typeof window.ensureEnglishBankLoaded === 'function') {
+        await window.ensureEnglishBankLoaded();
+      }
+      if (state.currentSubject !== 'english' && typeof window.switchSubject === 'function') {
+        await window.switchSubject('english', { skipViewRefresh: true, silent: true });
+      }
+      const validIds = (paper.questionIds || []).filter(id => Boolean(getEnglishQuestionById(id)));
+      const missingCount = (paper.questionIds || []).length - validIds.length;
+      if (merge) {
+        validIds.forEach(id => state.englishSelectedIds.add(id));
+      } else {
+        state.englishSelectedIds = new Set(validIds);
+        state.englishActivePaperId = (paper.sourceType === 'featured' || paper.sourceType === 'shared') ? null : paper.id;
+        state.englishPaperTitle = paper.title || '初中英语练习卷';
+        state.englishPaperSubtitle = paper.subtitle || '';
+        if (paper.paperOrderMode === 'added' || paper.paperOrderMode === 'type') state.englishPaperOrderMode = paper.paperOrderMode;
+        if (paper.paperViewMode === 'student' || paper.paperViewMode === 'teacher') state.englishPaperViewMode = paper.paperViewMode;
+        if (typeof paper.isDoubleColumn === 'boolean') state.englishIsDoubleColumn = paper.isDoubleColumn;
+      }
+      saveUiPreferences();
+      if (typeof updateStats === 'function') updateStats();
+      if (typeof syncUiToState === 'function') syncUiToState();
+      if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
+      if (typeof renderQuestionList === 'function') renderQuestionList();
+      syncSaveButtonState();
+      if (missingCount > 0 && typeof showToast === 'function') {
+        showToast(`已载入英语卷「${paper.title}」（有 ${missingCount} 个题组自动跳过）`, 'warn');
+      } else if (typeof showToast === 'function') {
+        showToast(merge ? `已将「${paper.title}」合并至英语试题篮` : `已载入英语组卷「${paper.title}」`, 'success');
+      }
+      if (targetView && typeof switchView === 'function') switchView(targetView);
+      return;
+    }
+
+    if (state.currentSubject !== 'math' && typeof window.switchSubject === 'function') {
+      await window.switchSubject('math', { skipViewRefresh: true, silent: true });
+    }
     const byId = getQuestionByIdMap();
     const validIds = (paper.questionIds || []).filter(id => byId.has(id));
     const missingCount = (paper.questionIds || []).length - validIds.length;
@@ -273,12 +373,15 @@
   }
 
   function loadPaperWithConflictCheck(paper, targetView = 'paper') {
-    const curIds = [...state.selectedIds];
+    const isEn = isEnPaperObj(paper);
+    const curSet = isEn ? state.englishSelectedIds : state.selectedIds;
+    const curIds = [...curSet];
     const targetIds = paper.questionIds || [];
+    const activeId = isEn ? state.englishActivePaperId : state.activePaperId;
 
     const sameAsTarget = isSameIdSequence(curIds, targetIds) &&
-      (paper.sourceType === 'featured' || paper.sourceType === 'shared' || state.activePaperId === paper.id);
-    const hasUnsavedWork = curIds.length > 0 && !sameAsTarget && isCurrentBasketDirty();
+      (paper.sourceType === 'featured' || paper.sourceType === 'shared' || activeId === paper.id);
+    const hasUnsavedWork = curIds.length > 0 && !sameAsTarget && isCurrentBasketDirty(isEn ? 'english' : 'math');
 
     if (!hasUnsavedWork) {
       applyPaperToWorkspace(paper, { targetView, merge: false });
@@ -300,7 +403,7 @@
           <button type="button" class="mp-modal-close text-slate-400 hover:text-slate-600 text-lg leading-none px-1">✕</button>
         </div>
         <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600">
-          <p>当前试题篮中已有 <b class="text-[#0071E3]">${state.selectedIds.size}</b> 道题尚未保存，载入「<b class="text-slate-900">${escapeHtml(paper.title)}</b>」前请选择处理方式：</p>
+          <p>当前${isEnPaperObj(paper) ? "英语" : ""}试题篮中已有 <b class="text-[#0071E3]">${(isEnPaperObj(paper) ? state.englishSelectedIds.size : state.selectedIds.size)}</b> ${isEnPaperObj(paper) ? "个题组" : "道题"}尚未保存，载入「<b class="text-slate-900">${escapeHtml(paper.title)}</b>」前请选择处理方式：</p>
         </div>
         <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-end gap-2">
           <button type="button" id="mpConflictSaveFirst" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold transition">先保存当前再切换</button>
@@ -327,6 +430,7 @@
       close();
       openSavePaperModal({
         mode: 'save',
+        subject: isEnPaperObj(paper) ? 'english' : 'math',
         onSaved: () => applyPaperToWorkspace(paper, { targetView, merge: false })
       });
     });
@@ -588,14 +692,27 @@
   // =========================================================================
   // 保存 / 编辑 / 转存分享试卷弹窗（支持选择所属文件夹）
   // =========================================================================
-  function openSavePaperModal(options = {}) {
+  async function openSavePaperModal(options = {}) {
     const mode = options.mode || 'save'; // 'save' | 'edit' | 'importShared'
     const sharedPaper = mode === 'importShared' ? options.sharedPaper : null;
+    const targetSubject = mode === 'importShared'
+      ? (sharedPaper && sharedPaper.subject === 'english' ? 'english' : 'math')
+      : (mode === 'edit'
+          ? (((state.myPapers || []).find(p => p.id === options.paperId)?.subject === 'english') ? 'english' : 'math')
+          : (options.subject === 'english' || options.subject === 'math'
+              ? options.subject
+              : ((typeof isEnglishSubject === 'function' && isEnglishSubject()) ? 'english' : 'math')));
+    const isEn = targetSubject === 'english';
+    if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
+      await window.ensureEnglishBankLoaded();
+    }
+    const activeBasketSet = isEn ? state.englishSelectedIds : state.selectedIds;
+
     const editingPaper = mode === 'edit'
       ? (state.myPapers || []).find(p => p.id === options.paperId)
-      : (mode === 'save' ? getActivePaper() : null);
+      : (mode === 'save' ? getActivePaper(targetSubject) : null);
 
-    if (mode === 'save' && state.selectedIds.size === 0) {
+    if (mode === 'save' && activeBasketSet.size === 0) {
       if (typeof showToast === 'function') showToast('试题篮为空，请先选择题目后再保存组卷', 'warn');
       return;
     }
@@ -606,20 +723,22 @@
 
     const curIds = mode === 'edit'
       ? (editingPaper.questionIds || [])
-      : (mode === 'importShared' ? (sharedPaper.questionIds || []) : [...state.selectedIds]);
-    const inferred = inferDefaultPaperMeta(curIds);
+      : (mode === 'importShared' ? (sharedPaper.questionIds || []) : [...activeBasketSet]);
+    const inferred = inferDefaultPaperMeta(curIds, targetSubject);
     const canOverwrite = mode === 'save' && Boolean(editingPaper);
 
+    const curStateTitle = isEn ? state.englishPaperTitle : state.paperTitle;
+    const curStateSub = isEn ? state.englishPaperSubtitle : state.paperSubtitle;
     const initialTitle = mode === 'edit'
       ? (editingPaper.title || '')
       : (mode === 'importShared'
           ? (sharedPaper.title || inferred.title)
-          : ((state.paperTitle || '').trim() || (editingPaper ? editingPaper.title : inferred.title)));
+          : ((curStateTitle || '').trim() || (editingPaper ? editingPaper.title : inferred.title)));
     const initialSubtitle = mode === 'edit'
       ? (editingPaper.subtitle || '')
       : (mode === 'importShared'
           ? (sharedPaper.subtitle || '')
-          : ((state.paperSubtitle || '').trim() || (editingPaper ? (editingPaper.subtitle || '') : '')));
+          : ((curStateSub || '').trim() || (editingPaper ? (editingPaper.subtitle || '') : '')));
     const initialGrade = (mode === 'importShared' && sharedPaper.grade)
       ? sharedPaper.grade
       : ((editingPaper && editingPaper.grade) ? editingPaper.grade : inferred.grade);
@@ -779,7 +898,10 @@
         editingPaper.folderId = folderId;
         editingPaper.tags = finalTags;
         editingPaper.updatedAt = now;
-        if (state.activePaperId === editingPaper.id) {
+        if (isEn && state.englishActivePaperId === editingPaper.id) {
+          state.englishPaperTitle = title;
+          state.englishPaperSubtitle = subtitle;
+        } else if (!isEn && state.activePaperId === editingPaper.id) {
           state.paperTitle = title;
           state.paperSubtitle = subtitle;
         }
@@ -796,6 +918,7 @@
       if (mode === 'importShared' && sharedPaper) {
         const newPaper = {
           id: generatePaperId(),
+          subject: targetSubject,
           title,
           subtitle,
           grade,
@@ -822,25 +945,31 @@
         ? (modal.querySelector('input[name="mpSaveAction"]:checked')?.value || 'overwrite')
         : 'new';
 
-      const questionIds = [...state.selectedIds];
-      const answerSpaceHeights = extractAnswerHeightsForIds(questionIds);
+      const questionIds = [...activeBasketSet];
+      const answerSpaceHeights = isEn ? {} : extractAnswerHeightsForIds(questionIds);
+      const curOrder = isEn ? (state.englishPaperOrderMode || 'type') : (state.paperOrderMode || 'added');
+      const curView = isEn ? (state.englishPaperViewMode || 'student') : (state.paperViewMode || 'student');
+      const curDouble = isEn ? Boolean(state.englishIsDoubleColumn) : Boolean(state.isDoubleColumn);
 
       if (saveAction === 'overwrite' && editingPaper) {
+        editingPaper.subject = targetSubject;
         editingPaper.title = title;
         editingPaper.subtitle = subtitle;
         editingPaper.grade = grade;
         editingPaper.folderId = folderId;
         editingPaper.tags = finalTags;
         editingPaper.questionIds = questionIds;
-        editingPaper.paperOrderMode = state.paperOrderMode || 'added';
-        editingPaper.paperViewMode = state.paperViewMode || 'student';
-        editingPaper.isDoubleColumn = Boolean(state.isDoubleColumn);
+        editingPaper.paperOrderMode = curOrder;
+        editingPaper.paperViewMode = curView;
+        editingPaper.isDoubleColumn = curDouble;
         editingPaper.answerSpaceHeights = answerSpaceHeights;
         editingPaper.updatedAt = now;
-        state.activePaperId = editingPaper.id;
+        if (isEn) state.englishActivePaperId = editingPaper.id;
+        else state.activePaperId = editingPaper.id;
       } else {
         const newPaper = {
           id: generatePaperId(),
+          subject: targetSubject,
           title,
           subtitle,
           grade,
@@ -848,19 +977,25 @@
           tags: finalTags,
           pinned: false,
           questionIds,
-          paperOrderMode: state.paperOrderMode || 'added',
-          paperViewMode: state.paperViewMode || 'student',
-          isDoubleColumn: Boolean(state.isDoubleColumn),
+          paperOrderMode: curOrder,
+          paperViewMode: curView,
+          isDoubleColumn: curDouble,
           answerSpaceHeights,
           createdAt: now,
           updatedAt: now
         };
         state.myPapers = [newPaper, ...(state.myPapers || [])];
-        state.activePaperId = newPaper.id;
+        if (isEn) state.englishActivePaperId = newPaper.id;
+        else state.activePaperId = newPaper.id;
       }
 
-      state.paperTitle = title;
-      state.paperSubtitle = subtitle;
+      if (isEn) {
+        state.englishPaperTitle = title;
+        state.englishPaperSubtitle = subtitle;
+      } else {
+        state.paperTitle = title;
+        state.paperSubtitle = subtitle;
+      }
       saveMyPapersToStorage();
       saveUiPreferences();
       close();
@@ -911,6 +1046,9 @@
       if (state.activePaperId && delIds.has(state.activePaperId)) {
         state.activePaperId = null;
       }
+      if (state.englishActivePaperId && delIds.has(state.englishActivePaperId)) {
+        state.englishActivePaperId = null;
+      }
       delIds.forEach(id => mpState.selectedPaperIds.delete(id));
       saveMyPapersToStorage();
       saveUiPreferences();
@@ -933,6 +1071,7 @@
       : [];
     const newPaper = {
       id: generatePaperId(),
+      subject: sourcePaper.subject === 'english' ? 'english' : 'math',
       title: copyTitle,
       subtitle: sourcePaper.subtitle || '',
       grade: sourcePaper.grade || '初一',
@@ -967,11 +1106,15 @@
   // =========================================================================
   // 卷面题目速览抽屉（免载入看题 + 单题挑入试题篮）
   // =========================================================================
-  function openQuickPeekDrawer(paper, isFeatured = false) {
+  async function openQuickPeekDrawer(paper, isFeatured = false) {
     if (!paper) return;
+    const isEn = isEnPaperObj(paper);
+    if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
+      await window.ensureEnglishBankLoaded();
+    }
     document.getElementById('mpQuickPeekDrawerWrap')?.remove();
 
-    const analysis = analyzePaperQuestions(paper.questionIds);
+    const analysis = analyzePaperQuestions(paper.questionIds, isEn ? 'english' : 'math');
     let showAnswers = false;
 
     const wrap = document.createElement('div');
@@ -1033,58 +1176,90 @@
         bodyEl.innerHTML = '<div class="py-12 text-center text-xs text-slate-400">该组卷暂无有效题目</div>';
         return;
       }
-      bodyEl.innerHTML = analysis.validQuestions.map((q, idx) => {
-        const inBasket = state.selectedIds.has(q.id);
-        const qType = typeof normalizeQuestionType === 'function' ? normalizeQuestionType(q) : (q.type || 'calc');
-        const stemHtml = typeof formatMathHtml === 'function' ? formatMathHtml(q.stem) : escapeHtml(q.stem);
-        const optsHtml = (qType === 'choice' && Array.isArray(q.options) && q.options.length > 0)
-          ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2 text-xs text-slate-700">${q.options.map(o => `<div>${typeof formatMathHtml === 'function' ? formatMathHtml(o) : escapeHtml(o)}</div>`).join('')}</div>`
-          : '';
-        const imgHtml = q.image ? `<div class="mt-2"><img src="${escapeHtml(q.image)}" class="max-h-28 max-w-[200px] object-contain rounded border border-slate-100"></div>` : '';
-        const ansHtml = showAnswers ? `
-          <div class="mt-2.5 p-2.5 rounded-lg bg-[#F5F5F7] border border-black/5 text-xs text-slate-700 space-y-1">
-            ${q.answer ? `<div><b>【答案】</b><span class="text-[#0071E3] font-semibold">${typeof formatMathHtml === 'function' ? formatMathHtml(q.answer) : escapeHtml(q.answer)}</span></div>` : ''}
-            ${q.analysis || q.explanation ? `<div class="leading-relaxed text-slate-600"><b>【解析】</b>${typeof formatMathHtml === 'function' ? formatMathHtml(q.analysis || q.explanation) : escapeHtml(q.analysis || q.explanation)}</div>` : ''}
-          </div>
-        ` : '';
-
-        return `
-          <div class="bg-white rounded-xl border border-black/[0.06] p-3.5 shadow-sm space-y-2">
-            <div class="flex items-center justify-between gap-2 text-[11px]">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="px-1.5 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] font-bold">#${idx + 1}</span>
-                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${escapeHtml(q.typeName || '')}</span>
-                <span class="text-slate-400">${escapeHtml(q.difficulty || '')}</span>
+      if (isEn && window.EnglishBank) {
+        let subRun = 1;
+        bodyEl.innerHTML = analysis.validQuestions.map((it, idx) => {
+          const startNo = subRun;
+          subRun += window.EnglishBank.getSubCount(it);
+          const inBasket = state.englishSelectedIds.has(it.id);
+          const bodyHtml = window.EnglishBank.renderPassageHtml(it, startNo) + window.EnglishBank.renderSubQuestionsHtml(it, startNo);
+          const ansHtml = showAnswers ? `<div class="mt-2.5 p-2.5 rounded-lg bg-[#F5F5F7] border border-black/5">${window.EnglishBank.renderAnalysisHtml(it, startNo)}</div>` : '';
+          return `
+            <div class="bg-white rounded-xl border border-black/[0.06] p-3.5 shadow-sm space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">题组 ${idx + 1}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${escapeHtml(it.sectionTitle || it.type || '')}</span>
+                  <span class="text-slate-400">${window.EnglishBank.getSubCount(it)} 小题</span>
+                </div>
+                <button type="button" class="mp-peek-toggle-basket px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${inBasket ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700'}" data-qid="${escapeHtml(it.id)}">
+                  ${inBasket ? '✓ 已在英语篮' : '+ 挑入英语篮'}
+                </button>
               </div>
-              <button type="button" class="mp-peek-toggle-basket px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${inBasket ? 'bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]' : 'bg-slate-100 hover:bg-[#0071E3] hover:text-white text-slate-700'}" data-qid="${escapeHtml(q.id)}">
-                ${inBasket ? '✓ 已在试题篮' : '+ 挑入试题篮'}
-              </button>
+              <div class="en-passage-wrap text-xs sm:text-[13px] text-slate-800 leading-relaxed">${bodyHtml}</div>
+              ${ansHtml}
             </div>
-            <div class="text-xs sm:text-[13px] text-slate-800 leading-relaxed">${stemHtml}${imgHtml}${optsHtml}</div>
-            ${ansHtml}
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      } else {
+        bodyEl.innerHTML = analysis.validQuestions.map((q, idx) => {
+          const inBasket = state.selectedIds.has(q.id);
+          const qType = typeof normalizeQuestionType === 'function' ? normalizeQuestionType(q) : (q.type || 'calc');
+          const stemHtml = typeof formatMathHtml === 'function' ? formatMathHtml(q.stem) : escapeHtml(q.stem);
+          const optsHtml = (qType === 'choice' && Array.isArray(q.options) && q.options.length > 0)
+            ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2 text-xs text-slate-700">${q.options.map(o => `<div>${typeof formatMathHtml === 'function' ? formatMathHtml(o) : escapeHtml(o)}</div>`).join('')}</div>`
+            : '';
+          const imgHtml = q.image ? `<div class="mt-2"><img src="${escapeHtml(q.image)}" class="max-h-28 max-w-[200px] object-contain rounded border border-slate-100"></div>` : '';
+          const ansHtml = showAnswers ? `
+            <div class="mt-2.5 p-2.5 rounded-lg bg-[#F5F5F7] border border-black/5 text-xs text-slate-700 space-y-1">
+              ${q.answer ? `<div><b>【答案】</b><span class="text-[#0071E3] font-semibold">${typeof formatMathHtml === 'function' ? formatMathHtml(q.answer) : escapeHtml(q.answer)}</span></div>` : ''}
+              ${q.analysis || q.explanation ? `<div class="leading-relaxed text-slate-600"><b>【解析】</b>${typeof formatMathHtml === 'function' ? formatMathHtml(q.analysis || q.explanation) : escapeHtml(q.analysis || q.explanation)}</div>` : ''}
+            </div>
+          ` : '';
+
+          return `
+            <div class="bg-white rounded-xl border border-black/[0.06] p-3.5 shadow-sm space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] font-bold">#${idx + 1}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${escapeHtml(q.typeName || '')}</span>
+                  <span class="text-slate-400">${escapeHtml(q.difficulty || '')}</span>
+                </div>
+                <button type="button" class="mp-peek-toggle-basket px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${inBasket ? 'bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]' : 'bg-slate-100 hover:bg-[#0071E3] hover:text-white text-slate-700'}" data-qid="${escapeHtml(q.id)}">
+                  ${inBasket ? '✓ 已在试题篮' : '+ 挑入试题篮'}
+                </button>
+              </div>
+              <div class="text-xs sm:text-[13px] text-slate-800 leading-relaxed">${stemHtml}${imgHtml}${optsHtml}</div>
+              ${ansHtml}
+            </div>
+          `;
+        }).join('');
+      }
 
       bodyEl.querySelectorAll('.mp-peek-toggle-basket').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const qid = btn.getAttribute('data-qid');
           if (!qid) return;
+          const targetSub = isEn ? 'english' : 'math';
+          if (state.currentSubject !== targetSub && typeof window.switchSubject === 'function') {
+            await window.switchSubject(targetSub, { skipViewRefresh: true, silent: true });
+          }
           if (typeof toggleCartItem === 'function') {
             toggleCartItem(qid);
-          } else {
-            if (state.selectedIds.has(qid)) state.selectedIds.delete(qid);
-            else state.selectedIds.add(qid);
-            if (typeof updateStats === 'function') updateStats();
-            if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
           }
-          const nowIn = state.selectedIds.has(qid);
-          btn.className = `mp-peek-toggle-basket px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${nowIn ? 'bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]' : 'bg-slate-100 hover:bg-[#0071E3] hover:text-white text-slate-700'}`;
-          btn.textContent = nowIn ? '✓ 已在试题篮' : '+ 挑入试题篮';
+          const activeSet = isEn ? state.englishSelectedIds : state.selectedIds;
+          const nowIn = activeSet.has(qid);
+          if (isEn) {
+            btn.className = `mp-peek-toggle-basket px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${nowIn ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700'}`;
+            btn.textContent = nowIn ? '✓ 已在英语篮' : '+ 挑入英语篮';
+          } else {
+            btn.className = `mp-peek-toggle-basket px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${nowIn ? 'bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]' : 'bg-slate-100 hover:bg-[#0071E3] hover:text-white text-slate-700'}`;
+            btn.textContent = nowIn ? '✓ 已在试题篮' : '+ 挑入试题篮';
+          }
         });
       });
 
-      if (typeof renderMath === 'function') renderMath();
+      if (!isEn && typeof renderMath === 'function') renderMath();
     };
 
     renderQuestions();
@@ -1104,7 +1279,7 @@
       close();
       if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
         const scopeKey = isFeatured ? `featured:${paper.id}` : `paper:${paper.id}`;
-        window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey });
+        window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey, subject: isEn ? 'english' : 'math' });
       }
     });
     wrap.querySelector('#mpQuickPeekPreviewBtn')?.addEventListener('click', () => {
@@ -1147,7 +1322,7 @@
   function handleImportJsonFile(file) {
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const parsed = JSON.parse(String(reader.result || ''));
         const list = Array.isArray(parsed)
@@ -1173,19 +1348,27 @@
           });
         }
 
+        const hasEnglishPaper = list.some(raw => raw && raw.subject === 'english');
+        if (hasEnglishPaper && typeof window.ensureEnglishBankLoaded === 'function') {
+          await window.ensureEnglishBankLoaded();
+        }
         const byId = getQuestionByIdMap();
+        const enById = new Map((window.ENGLISH_QUESTION_BANK || []).map(it => [it.id, it]));
         const existingIds = new Set((state.myPapers || []).map(p => p.id));
         const imported = [];
         const now = Date.now();
         list.forEach((raw, idx) => {
           if (!raw || !Array.isArray(raw.questionIds)) return;
-          const validIds = raw.questionIds.filter(id => typeof id === 'string' && byId.has(id));
+          const isEn = raw.subject === 'english';
+          const lookupMap = isEn ? enById : byId;
+          const validIds = raw.questionIds.filter(id => typeof id === 'string' && lookupMap.has(id));
           if (!validIds.length) return;
           const newId = (!raw.id || existingIds.has(raw.id)) ? `${generatePaperId()}_${idx}` : String(raw.id);
           existingIds.add(newId);
           const mappedFolderId = raw.folderId ? (folderIdMap.get(raw.folderId) || (getFolderById(raw.folderId) ? raw.folderId : null)) : null;
           imported.push({
             id: newId,
+            subject: isEn ? 'english' : 'math',
             title: String(raw.title || '导入组卷').trim().slice(0, 80),
             subtitle: String(raw.subtitle || '').trim().slice(0, 100),
             grade: String(raw.grade || '综合'),
@@ -1222,17 +1405,26 @@
   // 卡片渲染（精简底部 4 按钮 + 右上角 ⋯ 更多菜单 + 可拖拽归档 + 速览徽章）
   // =========================================================================
   function renderPaperCardHtml(paper, isFeatured) {
-    const analysis = analyzePaperQuestions(paper.questionIds);
-    const isActive = !isFeatured && state.activePaperId === paper.id;
+    const isEn = isEnPaperObj(paper);
+    const analysis = analyzePaperQuestions(paper.questionIds, isEn ? 'english' : 'math');
+    const isActive = !isFeatured && ((isEn ? state.englishActivePaperId : state.activePaperId) === paper.id);
     const isSelected = !isFeatured && mpState.batchMode && mpState.selectedPaperIds.has(paper.id);
     const folder = !isFeatured && paper.folderId ? getFolderById(paper.folderId) : null;
     const isMenuOpen = !isFeatured && mpState.openMenuPaperId === paper.id;
 
-    const typeParts = [];
-    if (analysis.typeCounts.choice) typeParts.push(`单选 ${analysis.typeCounts.choice}`);
-    if (analysis.typeCounts.blank) typeParts.push(`填空 ${analysis.typeCounts.blank}`);
-    if (analysis.typeCounts.judge) typeParts.push(`判断 ${analysis.typeCounts.judge}`);
-    if (analysis.typeCounts.calc) typeParts.push(`解答 ${analysis.typeCounts.calc}`);
+    const typeParts = isEn
+      ? (analysis.enTypeParts && analysis.enTypeParts.length ? analysis.enTypeParts : [`${(paper.questionIds || []).length} 个大题组`])
+      : (() => {
+          const p = [];
+          if (analysis.typeCounts.choice) p.push(`单选 ${analysis.typeCounts.choice}`);
+          if (analysis.typeCounts.blank) p.push(`填空 ${analysis.typeCounts.blank}`);
+          if (analysis.typeCounts.judge) p.push(`判断 ${analysis.typeCounts.judge}`);
+          if (analysis.typeCounts.calc) p.push(`解答 ${analysis.typeCounts.calc}`);
+          return p;
+        })();
+    const subjectBadgeHtml = isEn
+      ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">英语</span>'
+      : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]">数学</span>';
 
     const tags = Array.isArray(paper.tags) ? paper.tags : [];
     const canDrag = !isFeatured && !mpState.batchMode;
@@ -1249,6 +1441,7 @@
                 ${mpState.batchMode && !isFeatured ? `
                   <input type="checkbox" class="mp-batch-checkbox w-4 h-4 rounded border-slate-300 text-[#0071E3] cursor-pointer mr-0.5" data-id="${escapeHtml(paper.id)}" ${isSelected ? 'checked' : ''}>
                 ` : ''}
+                ${subjectBadgeHtml}
                 ${!isFeatured && paper.pinned ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">置顶</span>' : ''}
                 ${isFeatured ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]">平台精选</span>' : ''}
                 ${isActive ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0071E3] text-white">当前编辑中</span>' : ''}
@@ -1267,7 +1460,7 @@
 
             <div class="shrink-0 flex items-center gap-1">
               <button type="button" class="mp-btn-quick-peek px-2.5 py-1 rounded-lg bg-[#F2F7FF] hover:bg-[#E1EFFF] border border-[#E8F2FF] text-xs font-bold text-[#0071E3] whitespace-nowrap transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="点击速览本卷全部题目（不覆盖当前试题篮）">
-                ${analysis.validQuestions.length} 题
+                ${isEn ? `${analysis.validQuestions.length} 题组${analysis.totalSubs ? ` · ${analysis.totalSubs}题` : ''}` : `${analysis.validQuestions.length} 题`}
               </button>
               ${!isFeatured && !mpState.batchMode ? `
                 <button type="button" class="mp-btn-pin p-1.5 rounded-lg border border-transparent hover:border-slate-200 hover:bg-slate-50 transition ${paper.pinned ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}" data-id="${escapeHtml(paper.id)}" title="${paper.pinned ? '取消置顶' : '置顶组卷'}">
@@ -1346,6 +1539,8 @@
   function filterAndSortPapers(list, isFeatured) {
     const kw = (mpState.searchKeyword || '').trim().toLowerCase();
     const filtered = (list || []).filter(p => {
+      const pSub = isEnPaperObj(p) ? 'english' : 'math';
+      if (mpState.subjectFilter !== 'all' && pSub !== mpState.subjectFilter) return false;
       if (!isFeatured) {
         if (mpState.activeFolderId === 'unfiled' && p.folderId && getFolderById(p.folderId)) return false;
         if (mpState.activeFolderId !== 'all' && mpState.activeFolderId !== 'unfiled' && p.folderId !== mpState.activeFolderId) return false;
@@ -1355,7 +1550,7 @@
       if (kw) {
         const inMeta = [p.title, p.subtitle, p.grade, ...(p.tags || [])].join(' ').toLowerCase().includes(kw);
         if (inMeta) return true;
-        const kps = analyzePaperQuestions(p.questionIds).topKps.join(' ').toLowerCase();
+        const kps = analyzePaperQuestions(p.questionIds, pSub).topKps.join(' ').toLowerCase();
         return kps.includes(kw);
       }
       return true;
@@ -1450,13 +1645,20 @@
       <!-- 主分类切换 + 文件夹导航 + 分享/批量/备份工具栏 -->
       <div class="ui-card p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="inline-flex rounded-lg bg-slate-100 border border-slate-200 p-1 text-xs">
-            <button type="button" id="mpTabMine" class="seg-btn px-3.5 py-1.5 rounded-md font-semibold transition ${!isFeaturedTab ? 'is-active' : ''}">
-              我的组卷 (${myPapers.length})
-            </button>
-            <button type="button" id="mpTabFeatured" class="seg-btn px-3.5 py-1.5 rounded-md font-semibold transition ${isFeaturedTab ? 'is-active' : ''}">
-              平台精选 (${featuredPapers.length})
-            </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-lg bg-slate-100 border border-slate-200 p-1 text-xs">
+              <button type="button" id="mpTabMine" class="seg-btn px-3.5 py-1.5 rounded-md font-semibold transition ${!isFeaturedTab ? 'is-active' : ''}">
+                我的组卷 (${myPapers.length})
+              </button>
+              <button type="button" id="mpTabFeatured" class="seg-btn px-3.5 py-1.5 rounded-md font-semibold transition ${isFeaturedTab ? 'is-active' : ''}">
+                平台精选 (${featuredPapers.length})
+              </button>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-100 border border-slate-200 p-0.5 text-xs" role="tablist" aria-label="按学科筛选组卷">
+              <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-md font-medium transition ${mpState.subjectFilter === 'all' ? 'is-active' : ''}" data-mp-subject="all">全部学科</button>
+              <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-md font-medium transition ${mpState.subjectFilter === 'math' ? 'is-active' : ''}" data-mp-subject="math">数学</button>
+              <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-md font-medium transition ${mpState.subjectFilter === 'english' ? 'is-active' : ''}" data-mp-subject="english">英语</button>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -1586,6 +1788,12 @@
 
     root.querySelector('#mpTabMine')?.addEventListener('click', () => setActiveTab('mine'));
     root.querySelector('#mpTabFeatured')?.addEventListener('click', () => setActiveTab('featured'));
+    root.querySelectorAll('.mp-subject-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mpState.subjectFilter = btn.getAttribute('data-mp-subject') || 'all';
+        render();
+      });
+    });
 
     root.querySelector('#mpBtnOpenShareLink')?.addEventListener('click', () => {
       if (window.PaperShareModule) window.PaperShareModule.openReceiveShareModal();
@@ -1839,19 +2047,24 @@
     });
 
     root.querySelectorAll('.mp-btn-spotlight').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const isFeatured = btn.getAttribute('data-featured') === '1';
         const paper = findPaper(btn.getAttribute('data-id'), isFeatured);
         if (!paper || !Array.isArray(paper.questionIds) || paper.questionIds.length === 0) return;
-        const byId = getQuestionByIdMap();
-        const validIds = paper.questionIds.filter(id => byId.has(id));
+        const isEn = isEnPaperObj(paper);
+        if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
+          await window.ensureEnglishBankLoaded();
+        }
+        const validIds = isEn
+          ? paper.questionIds.filter(id => Boolean(getEnglishQuestionById(id)))
+          : paper.questionIds.filter(id => getQuestionByIdMap().has(id));
         if (validIds.length === 0) {
           if (typeof showToast === 'function') showToast('该组卷暂无有效题目可供投屏', 'warn');
           return;
         }
         if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
           const scopeKey = isFeatured ? `featured:${paper.id}` : `paper:${paper.id}`;
-          window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey });
+          window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey, subject: isEn ? 'english' : 'math' });
         }
       });
     });

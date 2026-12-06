@@ -25,3 +25,6 @@ jobs:
 
       - name: Run math quality & schema audit
         run: python3 scripts/check-math-quality.py
+
+      - name: Run English bank quality & schema audit
+        run: python3 scripts/check-english-quality.py

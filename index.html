@@ -24,7 +24,7 @@
   <header class="apple-glass-header sticky top-0 z-40 no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-2 h-14 sm:h-[60px]">
-        <!-- Logo & Brand -->
+        <!-- Logo, Brand & Subject Switcher -->
         <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 shrink-0">
           <div class="w-9 h-9 rounded-[11px] bg-[#0071E3] shadow-sm flex items-center justify-center text-white shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,9 +34,14 @@
           <div class="flex flex-col justify-center min-w-0">
             <div class="flex items-baseline gap-2.5 whitespace-nowrap">
               <span class="text-lg sm:text-[19px] font-semibold tracking-tight text-[#1D1D1F] whitespace-nowrap">题典网</span>
-              <span class="hidden lg:inline-block text-xs font-normal text-[#86868B] border-l border-black/10 pl-2.5 whitespace-nowrap">好题成典，组卷有方</span>
+              <span class="hidden xl:inline-block text-xs font-normal text-[#86868B] border-l border-black/10 pl-2.5 whitespace-nowrap">好题成典，组卷有方</span>
             </div>
-            <span class="md:hidden text-[11px] font-normal text-[#86868B] leading-tight whitespace-nowrap">好题成典，组卷有方</span>
+            <span class="sm:hidden text-[10px] font-normal text-[#86868B] leading-tight whitespace-nowrap">好题成典，组卷有方</span>
+          </div>
+          <!-- Apple Segmented Subject Switcher (数学 | 英语) -->
+          <div id="subjectSwitcher" class="inline-flex items-center gap-0.5 apple-seg-track ml-1 sm:ml-2 shrink-0" role="tablist" aria-label="切换学科">
+            <button type="button" id="btnSubjectMath" class="subject-seg-btn is-active" data-subject="math" role="tab" aria-selected="true">数学</button>
+            <button type="button" id="btnSubjectEnglish" class="subject-seg-btn" data-subject="english" role="tab" aria-selected="false">英语</button>
           </div>
         </div>
 
@@ -194,8 +199,11 @@
               <button type="button" id="btnClearSearchInput" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-[#86868B] hover:text-[#1D1D1F] hover:bg-black/5 flex items-center justify-center text-sm leading-none" aria-label="清空检索词">×</button>
             </div>
 
-            <!-- Batch Buttons (Removed accidental Clear Basket; added Expand All Analysis) -->
-            <div class="flex items-center gap-2">
+            <!-- Batch Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnOpenEnglishAutoPaper" type="button" class="hidden btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold transition" title="按年级、学期、难度和题型题组数智能随机组卷">
+                <span>⚡ 智能组卷</span>
+              </button>
               <button id="btnTogglePageAnalysis" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 font-medium transition">
                 <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                 <span id="togglePageAnalysisText">展开本页解析</span>
@@ -640,6 +648,30 @@
     </div>
   </div>
 
+  <!-- ================== 英语智能随机组卷弹窗 (English Smart Auto-Paper Modal) ================== -->
+  <div id="englishAutoPaperModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/45 backdrop-blur-sm p-3 sm:p-6 no-print">
+    <div class="relative w-full max-w-2xl max-h-[90vh] bg-white rounded-[20px] shadow-2xl border border-black/5 flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-black/5 flex items-center justify-between bg-white shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base">⚡</span>
+          <div>
+            <h3 class="font-semibold text-base text-[#1D1D1F]">英语智能随机组卷</h3>
+            <p class="text-[11px] text-[#86868B]">按年级、学期、难度和各题型题组数随机抽取真题入篮</p>
+          </div>
+        </div>
+        <button id="btnCloseEnglishAutoModal" type="button" class="text-[#86868B] hover:text-[#1D1D1F] p-1.5 rounded-full hover:bg-black/5 transition text-lg leading-none" title="关闭 (Esc)">✕</button>
+      </div>
+      <div id="englishAutoModalBody" class="flex-1 overflow-y-auto p-5 space-y-4 bg-[#F5F5F7]/50"></div>
+      <div class="px-5 py-3.5 bg-white border-t border-black/5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+        <span id="englishAutoModalSummary" class="text-[#6E6E73]">请选择各题型抽取题组数</span>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelEnglishAutoModal" type="button" class="btn-secondary px-4 py-1.5 font-medium transition">取消</button>
+          <button id="btnGenerateEnglishAutoPaper" type="button" class="btn-primary px-4 py-1.5 font-semibold transition">生成试卷并预览</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================== 配图高清放大灯箱 (Image Lightbox) ================== -->
   <div id="imageLightboxModal" class="fixed inset-0 z-[75] hidden items-center justify-center img-lightbox-backdrop p-4 no-print">
     <div class="relative flex flex-col items-center max-w-full max-h-full">
@@ -678,6 +710,7 @@
   <script defer src="js/modules/knowledge-graph/graph-detail.js"></script>
 
   <!-- 5. 业务视图渲染与课堂投屏模块 -->
+  <script defer src="js/modules/english-bank.js"></script>
   <script defer src="js/modules/render.js"></script>
   <script defer src="js/modules/paper-share.js"></script>
   <script defer src="js/modules/my-papers.js"></script>

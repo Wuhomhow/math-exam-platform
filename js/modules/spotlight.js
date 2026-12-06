@@ -84,6 +84,7 @@
 
   const spState = {
     isOpen: false,
+    subject: 'math', // 'math' | 'english'
     theme: 'light', // 'light' | 'dark'
     scaleIdx: DEFAULT_SCALE_IDX,
     scopeKey: 'bank',
@@ -172,9 +173,44 @@
     }[ch]));
   }
 
-  function getQuestionById(qid) {
+  function isEnglishMode() {
+    return spState.subject === 'english';
+  }
+
+  function getQuestionById(qid, subjectOverride = null) {
+    const sub = subjectOverride || spState.subject;
+    if (sub === 'english') {
+      if (!Array.isArray(window.ENGLISH_QUESTION_BANK)) return null;
+      return window.ENGLISH_QUESTION_BANK.find(q => q && q.id === qid) || null;
+    }
     if (!Array.isArray(window.QUESTION_BANK)) return null;
     return window.QUESTION_BANK.find(q => q && q.id === qid) || null;
+  }
+
+  function getEnglishStartNumForIndex(targetIdx) {
+    if (spState.scopeKey === 'en:bank' || spState.scopeKey === 'en_bank') return 1;
+    let n = 1;
+    const getCnt = (it) => (window.EnglishBank && typeof window.EnglishBank.getSubCount === 'function')
+      ? window.EnglishBank.getSubCount(it)
+      : (Array.isArray(it?.qs) ? it.qs.length : 1);
+    for (let i = 0; i < targetIdx && i < spState.playlistIds.length; i++) {
+      const it = getQuestionById(spState.playlistIds[i], 'english');
+      n += getCnt(it);
+    }
+    return n;
+  }
+
+  function getFirstImageSrcForQuestion(q) {
+    if (!q) return '';
+    if (q.image) return q.image;
+    if (isEnglishMode()) {
+      const chunks = [q.passageHtml || '', ...(Array.isArray(q.qs) ? q.qs.flatMap(sub => [sub?.stem || '', ...(Array.isArray(sub?.opts) ? sub.opts : [])]) : [])];
+      for (const html of chunks) {
+        const m = String(html).match(/<img[^>]+src=["']([^"']+)["']/i);
+        if (m && m[1]) return m[1];
+      }
+    }
+    return '';
   }
 
   function isCalcQuestion(q) {
@@ -186,11 +222,24 @@
     if (spState.layoutOverride === 'single' || spState.layoutOverride === 'split') {
       return spState.layoutOverride;
     }
+    if (isEnglishMode()) return 'split';
     return isCalcQuestion(q) ? 'split' : 'single';
   }
 
   function getShortTypeTag(q) {
     if (!q) return '题';
+    if (isEnglishMode()) {
+      const enMap = {
+        '语法选择': '语',
+        '完形填空': '完',
+        '阅读理解': '阅',
+        '配对阅读': '配',
+        '选词填空': '选',
+        '读写综合': '写',
+        '书面表达': '作'
+      };
+      return enMap[q.type] || '英';
+    }
     if (q.type === 'choice' || q.typeName === '单选题') return '选';
     if (q.type === 'blank' || q.typeName === '填空题') return '填';
     if (q.type === 'judge' || q.typeName === '判断题') return '判';
@@ -271,6 +320,12 @@
         const base = sh.id || sh.shareId || `${sh.title || ''}|${ids}`;
         return `shared:${hashScopeString(base)}`;
       }
+      const isEn = typeof window.isEnglishSubject === 'function' && window.isEnglishSubject();
+      if (isEn) {
+        if (state.englishActivePaperId) return `en_paper:${state.englishActivePaperId}`;
+        const enSig = `${state.englishPaperTitle || ''}|${ids}`;
+        return `en_draft:${hashScopeString(enSig)}`;
+      }
       if (state.activePaperId) {
         return `paper:${state.activePaperId}`;
       }
@@ -289,6 +344,18 @@
   }
 
   function open(questionId, contextIds = null, options = null) {
+    let targetSubject = (options && typeof options === 'object' && options.subject === 'english')
+      ? 'english'
+      : ((options && typeof options === 'object' && options.subject === 'math')
+          ? 'math'
+          : (typeof window.isEnglishSubject === 'function' && window.isEnglishSubject() ? 'english' : 'math'));
+    if (targetSubject === 'math' && !getQuestionById(questionId, 'math') && getQuestionById(questionId, 'english')) {
+      targetSubject = 'english';
+    } else if (targetSubject === 'english' && !getQuestionById(questionId, 'english') && getQuestionById(questionId, 'math')) {
+      targetSubject = 'math';
+    }
+    spState.subject = targetSubject;
+
     const q = getQuestionById(questionId);
     if (!q) return;
 
@@ -299,7 +366,7 @@
     const rawScope = typeof options === 'string'
       ? options
       : (options && typeof options.scopeKey === 'string' ? options.scopeKey : '');
-    spState.scopeKey = rawScope.trim() || 'bank';
+    spState.scopeKey = rawScope.trim() || (targetSubject === 'english' ? 'en_bank' : 'bank');
 
     const idx = validList.indexOf(questionId);
     spState.playlistIds = idx >= 0 ? validList : [questionId, ...validList];
@@ -497,8 +564,28 @@
     return merged.filter(Boolean);
   }
 
+  function getEnglishDetailItems(q, startNo) {
+    if (!q || !Array.isArray(q.qs)) return [];
+    const base = Number.isInteger(startNo) ? startNo : getEnglishStartNumForIndex(spState.currentIndex);
+    const out = [];
+    q.qs.forEach((sub, idx) => {
+      if (!sub) return;
+      const num = base + idx;
+      const ans = sub.ans || '';
+      const exp = sub.exp || sub.an || '';
+      if (exp || ans) {
+        out.push({ num, ans, exp });
+      }
+    });
+    return out;
+  }
+
   function getDetailStepsForQuestion(q) {
     if (!q) return [];
+    if (isEnglishMode()) {
+      const items = getEnglishDetailItems(q);
+      return items.length >= 2 ? items : [];
+    }
     const parsed = getParsedExplain(q);
     if (!parsed.detail || !parsed.detail.trim() || parsed.detail.trim() === '略') return [];
     const steps = splitSolutionSteps(parsed.detail);
@@ -510,6 +597,11 @@
   }
 
   function getRevealSequence(q) {
+    if (isEnglishMode()) {
+      const items = getEnglishDetailItems(q);
+      const hasDetail = items.some(it => Boolean(it.exp));
+      return hasDetail ? [0, 1, 3] : [0, 1];
+    }
     const parsed = getParsedExplain(q);
     const hasAnalysis = Boolean(parsed.analysis && parsed.analysis.trim() && parsed.analysis.trim() !== '略');
     const hasDetail = Boolean((parsed.detail && parsed.detail.trim() && parsed.detail.trim() !== '略') || (parsed.point && parsed.point.trim()));
@@ -731,8 +823,9 @@
   }
 
   function pinQuestionImageToScratchpad(q) {
-    if (!q || !q.image) return;
-    pinImageSrcToScratchpad(q.image, 0, 0, null, q);
+    const src = getFirstImageSrcForQuestion(q);
+    if (!src) return;
+    pinImageSrcToScratchpad(src, 0, 0, null, q);
   }
 
   // Pointer-based drag from any left question image onto right scratchpad (works for both mouse & tablet pen)
@@ -1443,9 +1536,9 @@
         await window.SpotlightInk.preloadBoardImages(allStrokesForPreload);
       }
 
-      const paperTitle = (typeof state !== 'undefined' && state && state.paperTitle)
-        ? state.paperTitle
-        : '课堂投屏板书讲义';
+      const paperTitle = isEnglishMode()
+        ? ((typeof state !== 'undefined' && state && state.englishPaperTitle) ? state.englishPaperTitle : '英语课堂板书讲义')
+        : ((typeof state !== 'undefined' && state && state.paperTitle) ? state.paperTitle : '课堂投屏板书讲义');
       const todayStr = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
 
       const cardsHtml = targetIds.map((qid, idx) => {
@@ -1488,6 +1581,27 @@
               `);
             }
           });
+        }
+
+        if (isEnglishMode() && window.EnglishBank) {
+          const enStartNo = getEnglishStartNumForIndex(spState.playlistIds.indexOf(qid));
+          const enBody = window.EnglishBank.renderPassageHtml(q, enStartNo) + window.EnglishBank.renderSubQuestionsHtml(q, enStartNo);
+          const enAns = spState.handoutIncludeAnswer ? `<div class="sp-handout-answer">${window.EnglishBank.renderAnalysisHtml(q, enStartNo)}</div>` : '';
+          return `
+            <article class="sp-handout-q-card">
+              <div class="sp-handout-q-meta">
+                <span class="sp-handout-q-num">题组 ${qNumInPlaylist}</span>
+                <span class="sp-handout-q-tag">${escapeHtml(q.sectionTitle || q.type || '')} · ${escapeHtml(q.difficulty || '')}</span>
+                ${q.fullSemester ? `<span class="sp-handout-q-chap">${escapeHtml(q.fullSemester)}</span>` : ''}
+              </div>
+              <div class="sp-handout-stem-wrap">
+                <div class="sp-handout-stem-body en-passage-wrap">${enBody}</div>
+                ${stemOverlayHtml}
+              </div>
+              ${scratchBlocks.length > 0 ? `<div class="sp-handout-boards">${scratchBlocks.join('')}</div>` : ''}
+              ${enAns}
+            </article>
+          `;
         }
 
         const optionsHtml = (Array.isArray(q.options) && q.options.length > 0) ? `
@@ -1619,6 +1733,7 @@
   const FUNC_CURVE_COLORS = ['blue', 'red', 'green'];
 
   function openFuncPlotEditor(existingFuncProps = null) {
+    if (isEnglishMode()) return;
     const q = getQuestionById(spState.playlistIds[spState.currentIndex]);
     if (q && getEffectiveLayout(q) !== 'split') {
       spState.layoutOverride = 'split';
@@ -1875,7 +1990,7 @@
           isCur
             ? (isDark ? 'bg-[#0A84FF] text-white border-[#64D2FF]' : 'bg-[#0071E3] text-white border-[#0071E3]')
             : (isDark ? 'bg-white/5 text-zinc-200 border-white/10 hover:bg-white/15' : 'bg-[#F5F5F7] text-[#1D1D1F] border-black/5 hover:bg-[#E8F2FF] hover:text-[#0071E3]')
-        }" data-jump-idx="${idx}" title="跳至第 ${idx + 1} 题（${escapeHtml(itemQ?.typeName || '')}）">
+        }" data-jump-idx="${idx}" title="${isEnglishMode() ? `跳至第 ${idx + 1} 题组（${escapeHtml(itemQ?.sectionTitle || itemQ?.type || '')}）` : `跳至第 ${idx + 1} 题（${escapeHtml(itemQ?.typeName || '')}）`}">
           <span class="text-sm leading-tight">${idx + 1}</span>
           <span class="text-[10px] opacity-75 mt-0.5">${tag}</span>
           ${hasInk ? `<span class="absolute top-1 right-1 w-2 h-2 rounded-full ${isCur ? 'bg-amber-300' : 'bg-[#E11D48]'}" title="该题已有本地保存的板书"></span>` : ''}
@@ -1997,12 +2112,12 @@
                 </button>
               `).join('')}
             </div>
-            <div class="pt-1.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+            ${isEnglishMode() ? '' : `<div class="pt-1.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
               <button type="button" id="spShapeOpenFuncBtn" class="w-full py-1.5 px-2.5 rounded-xl text-[11px] font-semibold flex items-center justify-center gap-1.5 transition ${isDark ? 'bg-[#0A84FF]/20 hover:bg-[#0A84FF]/30 text-[#64D2FF]' : 'bg-[#F2F7FF] hover:bg-[#E8F2FF] text-[#0071E3]'}" title="在右侧演算板插入可动态调参的函数图像贴片">
                 ${SVG_ICONS.funcPlot}
                 <span>f(x) 插入动态函数图像</span>
               </button>
-            </div>
+            </div>`}
           </div>
         </div>
 
@@ -2105,19 +2220,26 @@
     modal.classList.toggle('spotlight-theme-dark', isDark);
     modal.classList.toggle('is-drawing-mode', spState.inkTool !== 'cursor');
 
+    const isEn = isEnglishMode();
     const scale = FONT_SCALES[spState.scaleIdx] || FONT_SCALES[DEFAULT_SCALE_IDX];
     const total = spState.playlistIds.length;
     const pos = spState.currentIndex + 1;
-    const isInBasket = typeof state !== 'undefined' && state.selectedIds && state.selectedIds.has(q.id);
-    const kpText = typeof getDisplayKnowledgeName === 'function' ? getDisplayKnowledgeName(q) : (q.knowledge || '');
-    const chapText = typeof getChapterDisplayLabel === 'function' ? getChapterDisplayLabel(q.chapter) : (q.chapter || '');
+    const isInBasket = isEn
+      ? (typeof state !== 'undefined' && state.englishSelectedIds && state.englishSelectedIds.has(q.id))
+      : (typeof state !== 'undefined' && state.selectedIds && state.selectedIds.has(q.id));
+    const kpText = isEn
+      ? (Array.isArray(q.kp) ? q.kp.filter(k => k && !/^[七八九]年级/.test(k)).slice(0, 3).join(' · ') : '')
+      : (typeof getDisplayKnowledgeName === 'function' ? getDisplayKnowledgeName(q) : (q.knowledge || ''));
+    const chapText = isEn
+      ? (q.fullSemester || q.grade || '')
+      : (typeof getChapterDisplayLabel === 'function' ? getChapterDisplayLabel(q.chapter) : (q.chapter || ''));
 
     const inkRec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(q.id, spState.scopeKey) : null;
     const scratchPages = inkRec ? inkRec.scratchPages : [];
     const activeScratchIdx = inkRec ? Math.min(inkRec.activeScratchPage, Math.max(0, scratchPages.length - 1)) : 0;
     const activeScratchZoom = scratchPages[activeScratchIdx]?.camera?.zoom || 1;
 
-    const procRecords = (window.ProceduralKnowledgeService && typeof window.ProceduralKnowledgeService.getProceduresForQuestion === 'function')
+    const procRecords = (!isEn && window.ProceduralKnowledgeService && typeof window.ProceduralKnowledgeService.getProceduresForQuestion === 'function')
       ? window.ProceduralKnowledgeService.getProceduresForQuestion(q.id)
       : [];
     const primaryProc = procRecords && procRecords.length > 0 && procRecords[0].procedure
@@ -2240,18 +2362,109 @@
         nextRevealLevel === 2 ? '展开思路 (Space)' :
         nextRevealLevel === 3 ? '展开详解 (Space)' : '收起解析');
 
-    const stemCardContentHtml = `
-      <div class="relative z-10">
-        <div class="font-normal tracking-normal" style="font-size:${scale.stemPx}px; line-height:1.78;">
-          <span class="font-bold mr-2 ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${pos}.</span>
-          <span>${typeof formatMathHtml === 'function' ? formatMathHtml(q.stem) : escapeHtml(q.stem)}</span>
+    let finalRevealBtnLabel = revealBtnLabel;
+    let stemCardContentHtml = '';
+
+    if (isEn && window.EnglishBank) {
+      const enStartNo = getEnglishStartNumForIndex(spState.currentIndex);
+      const enSubCnt = window.EnglishBank.getSubCount(q);
+      const enEndNo = enStartNo + enSubCnt - 1;
+      const enRangeLabel = enSubCnt > 1 ? `第 ${enStartNo}–${enEndNo} 题` : `第 ${enStartNo} 题`;
+      const enDetailItems = getEnglishDetailItems(q, enStartNo);
+      const enUseStep = enDetailItems.length >= 2;
+      const enShownCnt = enUseStep ? Math.max(1, Math.min(spState.detailRevealCount, enDetailItems.length)) : enDetailItems.length;
+
+      let enRevealHtml = '';
+      if (spState.revealLevel >= 1) {
+        const fmtMultiline = (s) => escapeHtml(s || '').replace(/\n/g, '<br>');
+        const introHtml = q.intro
+          ? `<div class="leading-relaxed ${isDark ? 'text-zinc-200' : 'text-[#424245]'}"><b class="${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">【导语 / 大意】</b>${fmtMultiline(q.intro)}</div>`
+          : '';
+        const ansListHtml = enDetailItems.map(it => {
+          const isLongAns = String(it.ans || '').includes('\n') || String(it.ans || '').length > 48;
+          return `<span class="${isLongAns ? 'block w-full' : 'inline-flex items-baseline'} gap-1 px-2 py-1 rounded-lg ${isDark ? 'bg-white/10 text-zinc-100' : 'bg-white border border-black/8 text-[#1D1D1F]'}"><b>${it.num}.</b> <span class="${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'} font-semibold">${fmtMultiline(it.ans || '略')}</span></span>`;
+        }).join('');
+
+        let enDetailBlock = '';
+        if (spState.revealLevel >= 3 && enDetailItems.some(it => it.exp)) {
+          const vis = enDetailItems.slice(0, enShownCnt);
+          const allShown = enShownCnt >= enDetailItems.length;
+          const itemsMarkup = vis.map((it, idx) => {
+            const isLatest = idx === vis.length - 1;
+            const cls = isLatest
+              ? (isDark ? 'sp-detail-step is-latest bg-[#0A84FF]/15 border-l-2 border-[#64D2FF] text-white' : 'sp-detail-step is-latest bg-[#E8F2FF]/80 border-l-2 border-[#0071E3] text-[#1D1D1F]')
+              : (isDark ? 'sp-detail-step text-zinc-200' : 'sp-detail-step text-[#1D1D1F]');
+            return `<div class="${cls} px-2.5 py-1.5 rounded-lg transition-all"><b>${it.num}.</b> ${it.ans ? `<span class="font-semibold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'} mr-1.5">[${fmtMultiline(it.ans)}]</span>` : ''}${fmtMultiline(it.exp || '')}</div>`;
+          }).join('');
+
+          enDetailBlock = `
+            <div class="pt-3 border-t ${isDark ? 'border-white/10' : 'border-black/5'} space-y-2 leading-relaxed">
+              <div class="flex items-center justify-between gap-2">
+                <b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【逐题详解】</b>
+                <span class="text-[11px] font-mono opacity-65">第 ${enShownCnt} / ${enDetailItems.length} 题</span>
+              </div>
+              <div class="space-y-1.5">${itemsMarkup}</div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1.5 text-xs" data-html2canvas-ignore="true">
+                ${!allShown ? `
+                  <button type="button" id="spDetailNextStepBtn" class="px-3 py-1 rounded-full font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}">
+                    ▼ 下一题详解 (${enShownCnt}/${enDetailItems.length}) · Space / ↓
+                  </button>
+                  <button type="button" id="spDetailExpandAllBtn" class="px-2.5 py-1 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}">
+                    全部展开
+                  </button>
+                ` : ''}
+                <button type="button" id="spDetailCollapseBtn" class="px-2.5 py-1 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-300' : 'bg-black/[0.06] hover:bg-black/10 text-[#6E6E73]'}">
+                  收起
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        enRevealHtml = `
+          <div class="spotlight-reveal-box mt-6 p-5 sm:p-6 rounded-2xl space-y-3 transition-all" style="font-size:${scale.ansPx}px; line-height:1.7;">
+            ${introHtml}
+            <div class="space-y-1.5">
+              <div class="font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${isDark ? 'bg-[#64D2FF]' : 'bg-[#0071E3]'}"></span><span>【参考答案】</span></div>
+              <div class="flex flex-wrap gap-2">${ansListHtml}</div>
+            </div>
+            ${enDetailBlock}
+          </div>
+        `;
+      }
+
+      finalRevealBtnLabel = (spState.revealLevel === 3 && enUseStep && enShownCnt < enDetailItems.length)
+        ? `下一题详解 (${enShownCnt}/${enDetailItems.length})`
+        : (nextRevealLevel === 1 ? '显示导语与答案 (Space)' :
+          nextRevealLevel === 3 ? '逐题展开详解 (Space)' : '收起解析');
+
+      const enBodyHtml = window.EnglishBank.renderPassageHtml(q, enStartNo) + window.EnglishBank.renderSubQuestionsHtml(q, enStartNo);
+      stemCardContentHtml = `
+        <div class="relative z-10 en-passage-wrap" style="font-size:${Math.max(13, scale.stemPx - 2)}px; line-height:1.75;">
+          <div class="flex items-center flex-wrap gap-2 mb-3 pb-2 border-b ${isDark ? 'border-white/10' : 'border-black/8'}">
+            <span class="font-bold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${escapeHtml(q.sectionTitle || q.type)}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}">${enRangeLabel}</span>
+            ${q.source ? `<span class="text-xs opacity-60">${escapeHtml(q.source)}</span>` : ''}
+          </div>
+          ${enBodyHtml}
+          ${enRevealHtml}
         </div>
-        ${imgHtml}
-        ${optionsHtml}
-        ${revealHtml}
-      </div>
-      ${!isSplit && spState.extraDraftPx > 0 ? `<div class="spotlight-draft-extension mt-6 rounded-xl border border-dashed ${isDark ? 'border-white/15 bg-white/[0.02]' : 'border-black/10 bg-[#FAFAFC]'}" style="height:${spState.extraDraftPx}px;"></div>` : ''}
-    `;
+        ${!isSplit && spState.extraDraftPx > 0 ? `<div class="spotlight-draft-extension mt-6 rounded-xl border border-dashed ${isDark ? 'border-white/15 bg-white/[0.02]' : 'border-black/10 bg-[#FAFAFC]'}" style="height:${spState.extraDraftPx}px;"></div>` : ''}
+      `;
+    } else {
+      stemCardContentHtml = `
+        <div class="relative z-10">
+          <div class="font-normal tracking-normal" style="font-size:${scale.stemPx}px; line-height:1.78;">
+            <span class="font-bold mr-2 ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${pos}.</span>
+            <span>${typeof formatMathHtml === 'function' ? formatMathHtml(q.stem) : escapeHtml(q.stem)}</span>
+          </div>
+          ${imgHtml}
+          ${optionsHtml}
+          ${revealHtml}
+        </div>
+        ${!isSplit && spState.extraDraftPx > 0 ? `<div class="spotlight-draft-extension mt-6 rounded-xl border border-dashed ${isDark ? 'border-white/15 bg-white/[0.02]' : 'border-black/10 bg-[#FAFAFC]'}" style="height:${spState.extraDraftPx}px;"></div>` : ''}
+      `;
+    }
 
     const stageMainHtml = isSplit ? `
       <div id="spSplitStageWrap" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden px-3 sm:px-5 py-3 gap-0">
@@ -2278,8 +2491,8 @@
                 `).join('')}
                 <button type="button" id="spAddScratchPage" class="px-2 py-0.5 rounded-md font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="新建一页独立无限画布（如写解法二）">+</button>
               </div>
-              <button type="button" id="spOpenFuncPlotBtn" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="插入动态函数图像贴片（支持一次/反比例/二次函数及参数滑块实时探究）">${SVG_ICONS.funcPlot}<span>f(x) 函数</span></button>
-              ${q.image ? `
+              ${isEn ? '' : `<button type="button" id="spOpenFuncPlotBtn" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="插入动态函数图像贴片（支持一次/反比例/二次函数及参数滑块实时探究）">${SVG_ICONS.funcPlot}<span>f(x) 函数</span></button>`}
+              ${getFirstImageSrcForQuestion(q) ? `
                 <button type="button" class="sp-pin-img-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="把左侧题目配图复制贴入当前演算板">${SVG_ICONS.pinImg}<span>贴入原图</span></button>
               ` : ''}
               <span id="spInkSaveBadge" class="hidden"></span>
@@ -2348,10 +2561,10 @@
       <header class="spotlight-topbar relative border-b px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30">
         <div class="flex items-center flex-wrap gap-2 min-w-0">
           <button type="button" id="spOpenNavBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1 ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="点击展开题号速跳矩阵">
-            <span>第 ${pos} / ${total} 题</span>
+            <span>${isEn ? `第 ${pos} / ${total} 题组` : `第 ${pos} / ${total} 题`}</span>
             <span class="text-[10px] opacity-75">▾</span>
           </button>
-          <span class="px-2.5 py-0.5 rounded-md text-xs font-medium ${isDark ? 'bg-white/5 text-zinc-300' : 'bg-black/5 text-[#6E6E73]'}">${escapeHtml(q.typeName)} · ${escapeHtml(q.difficulty)}</span>
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-medium ${isDark ? 'bg-white/5 text-zinc-300' : 'bg-black/5 text-[#6E6E73]'}">${escapeHtml(isEn ? (q.type || '英语') : (q.typeName || ''))} · ${escapeHtml(q.difficulty || '')}</span>
           <span class="hidden xl:inline text-xs ${isDark ? 'text-zinc-400' : 'text-[#86868B]'} truncate max-w-xs">${escapeHtml(chapText)}${kpText ? ' · ' + escapeHtml(kpText) : ''}</span>
         </div>
 
@@ -2446,12 +2659,12 @@
 
         <div class="flex items-center flex-wrap justify-end gap-1.5">
           <button type="button" id="spRevealBtn" class="btn-primary px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">
-            ${revealBtnLabel}
+            ${finalRevealBtnLabel}
           </button>
 
-          <button type="button" id="spVariantBtn" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition ${spState.variantOpen ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="当堂抽取同考点相似变式题插入讲解">
+          ${isEn ? '' : `<button type="button" id="spVariantBtn" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition ${spState.variantOpen ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="当堂抽取同考点相似变式题插入讲解">
             ✦ 变式
-          </button>
+          </button>`}
 
           ${primaryProc ? `
             <button type="button" id="spOpenProcDemo" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1 ${isDark ? 'bg-[#0A84FF]/20 text-[#64D2FF] border border-[#0A84FF]/40 hover:bg-[#0A84FF]/30' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF] hover:bg-[#E8F2FF]'}" data-proc-id="${escapeHtml(primaryProc.id)}" title="在当前投屏上方弹出全屏动态演示（Esc 0秒返回讲题现场）">
@@ -2536,13 +2749,13 @@
       renderFuncPlotEditorDom();
     }
 
-    if (typeof renderMath === 'function') {
+    if (!isEn && typeof renderMath === 'function') {
       renderMath();
-      requestAnimationFrame(() => {
-        if (spState.stemSurface) spState.stemSurface.syncSize();
-        if (spState.scratchSurface) spState.scratchSurface.syncSize();
-      });
     }
+    requestAnimationFrame(() => {
+      if (spState.stemSurface) spState.stemSurface.syncSize();
+      if (spState.scratchSurface) spState.scratchSurface.syncSize();
+    });
   }
 
   function bindSpotlightEvents(modal, q, inkRec) {
@@ -2660,7 +2873,17 @@
     });
 
     modal.querySelector('#spToggleBasket')?.addEventListener('click', () => {
-      if (typeof toggleCartItem === 'function') {
+      if (isEnglishMode()) {
+        if (typeof state !== 'undefined' && state.englishSelectedIds) {
+          if (state.englishSelectedIds.has(q.id)) state.englishSelectedIds.delete(q.id);
+          else state.englishSelectedIds.add(q.id);
+          if (typeof saveUiPreferences === 'function') saveUiPreferences();
+          if (typeof updateStats === 'function') updateStats();
+          if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
+          if (typeof renderQuestionList === 'function') renderQuestionList();
+          renderSpotlight();
+        }
+      } else if (typeof toggleCartItem === 'function') {
         toggleCartItem(q.id);
         renderSpotlight();
       }

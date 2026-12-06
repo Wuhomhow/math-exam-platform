@@ -2277,3 +2277,268 @@
         margin-top: 4px;
       }
     }
+
+    /* ==========================================================================
+       跨学科切换器与初中英语题库专属排版样式
+       ========================================================================== */
+    .subject-seg-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6E6E73;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    .subject-seg-btn:hover {
+      color: #1D1D1F;
+    }
+    .subject-seg-btn.is-active {
+      background: #FFFFFF;
+      color: #0071E3;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+    }
+    .subject-seg-btn[data-subject="english"].is-active {
+      color: #059669;
+    }
+
+    /* 英语篇章材料与子题排版 */
+    .en-passage-wrap .pass,
+    .paper-sheet .pass {
+      white-space: pre-wrap;
+      padding: 4px 0;
+      margin: 6px 0;
+      font-family: "Times New Roman", Georgia, "Songti SC", "SimSun", serif;
+      font-size: 15px;
+      line-height: 1.78;
+      color: #1D1D1F;
+    }
+    .en-passage-wrap .source-art,
+    .paper-sheet .source-art {
+      padding: 4px 0;
+      margin: 6px 0;
+      font-family: "Times New Roman", Georgia, "Songti SC", "SimSun", serif;
+      font-size: 15px;
+      line-height: 1.78;
+      color: #1D1D1F;
+    }
+    .source-art p {
+      margin: 0.32em 0;
+    }
+    .source-art .bx {
+      border: 1px solid #64748B;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      background: #F8FAFC;
+    }
+    .paper-sheet .source-art .bx {
+      border-color: #111827;
+      border-radius: 2px;
+      background: #FFFFFF;
+    }
+    .source-art .bt {
+      border-top: 1px solid #94A3B8;
+      margin-top: 8px;
+      padding-top: 6px;
+    }
+    .source-art .sec + .sec {
+      margin-top: 8px;
+    }
+    .source-art .ct {
+      text-align: center;
+      font-weight: 700;
+    }
+    .source-art .ct.l {
+      text-align: left;
+    }
+    .source-art .ind {
+      display: inline-block;
+      text-indent: 2em;
+    }
+    .source-art img,
+    .en-q img {
+      vertical-align: middle;
+      background: #FFFFFF;
+      border-radius: 4px;
+      max-width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+    .source-art .g2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #64748B;
+      margin: 8px 0;
+    }
+    .source-art .g2 > div {
+      padding: 8px 10px;
+      border: 0.5px solid #94A3B8;
+    }
+    @media (max-width: 640px) {
+      .source-art .g2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .source-art u {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    /* 配对阅读左右双栏对照表 */
+    .match-intro {
+      margin: 6px 0 10px 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #1D1D1F;
+    }
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #334155;
+      margin: 8px 0 12px 0;
+      table-layout: fixed;
+      font-family: "Times New Roman", Georgia, serif;
+    }
+    .match-table td {
+      vertical-align: top;
+      padding: 10px 12px;
+      border: 1px solid #334155;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+    .match-table .match-left {
+      width: 42%;
+    }
+    .match-table .match-right {
+      width: 58%;
+    }
+    .match-q-item {
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+    .match-q-item:last-child,
+    .match-opt-item:last-child {
+      margin-bottom: 0;
+    }
+    .match-opt-item {
+      margin: 0 0 10px 0;
+      text-align: justify;
+    }
+    .paper-sheet .match-table,
+    .paper-sheet .match-table td {
+      border-color: #000000;
+      color: #000000;
+    }
+
+    /* 英语小题与选项排版 */
+    .en-q {
+      margin: 7px 0;
+      color: #1D1D1F;
+      font-family: "Times New Roman", Georgia, "Songti SC", "SimSun", serif;
+      font-size: 15px;
+      line-height: 1.68;
+    }
+    .en-q.en-grammar-q {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .en-q.en-grammar-q .en-opts {
+      flex: 1;
+      margin-top: 0;
+    }
+    .en-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 4px 14px;
+      margin-top: 4px;
+      color: #1D1D1F;
+      font-family: "Times New Roman", Georgia, "Songti SC", "SimSun", serif;
+      font-size: 15px;
+    }
+    .en-cloze-ans-lines {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px 14px;
+      margin: 12px 0 6px;
+      font-family: "Times New Roman", serif;
+      font-size: 14px;
+      color: #1D1D1F;
+    }
+    @media (max-width: 640px) {
+      .en-cloze-ans-lines {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .en-rw-ans-line {
+      margin: 10px 0 14px 0;
+      border-bottom: 1px solid #94A3B8;
+      height: 18px;
+      width: 100%;
+    }
+    .en-essay-lines {
+      margin: 14px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .en-essay-line {
+      border-bottom: 1px solid #94A3B8;
+      height: 0;
+      width: 100%;
+    }
+    .paper-sheet .en-rw-ans-line,
+    .paper-sheet .en-essay-line {
+      border-bottom-color: #1F2937;
+    }
+
+    /* 课堂投屏深色黑板模式下英语篇章与表格反色适配 */
+    .spotlight-theme-dark .source-art,
+    .spotlight-theme-dark .pass,
+    .spotlight-theme-dark .en-q,
+    .spotlight-theme-dark .en-opts,
+    .spotlight-theme-dark .en-cloze-ans-lines,
+    .spotlight-theme-dark .match-intro,
+    .spotlight-theme-dark .match-table,
+    .spotlight-theme-dark .match-table td {
+      color: #F4F4F5;
+    }
+    .spotlight-theme-dark .source-art .bx {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .spotlight-theme-dark .match-table,
+    .spotlight-theme-dark .match-table td,
+    .spotlight-theme-dark .source-art .g2,
+    .spotlight-theme-dark .source-art .g2 > div {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .spotlight-theme-dark .en-rw-ans-line,
+    .spotlight-theme-dark .en-essay-line {
+      border-bottom-color: rgba(255, 255, 255, 0.32);
+    }
+
+    @media print {
+      .en-rw-ans-line,
+      .en-essay-line {
+        border-bottom-color: #000000 !important;
+      }
+    }
+
+/* 英语投屏字号缩放（50%–150%）继承外层相对字号 */
+#classroomSpotlightModal .en-passage-wrap .source-art,
+#classroomSpotlightModal .en-passage-wrap .pass,
+#classroomSpotlightModal .en-passage-wrap .en-q,
+#classroomSpotlightModal .en-passage-wrap .en-opts {
+  font-size: 1em;
+}
+#classroomSpotlightModal .en-passage-wrap .match-table td,
+#classroomSpotlightModal .en-passage-wrap .en-cloze-ans-lines {
+  font-size: 0.93em;
+}

@@ -737,7 +737,7 @@
             subXml = ommlRun(s[i]);
             i++;
           }
-          const prevAtom = atoms.length > 0 ? atoms.pop() : ommlRun('');
+          const prevAtom = atoms.length > 0 ? atoms.pop() : ommlRun('\u200B', true);
           if (i < s.length && s[i] === '^') {
             i++;
             let supXml = '';
@@ -764,7 +764,7 @@
             supXml = ommlRun(s[i]);
             i++;
           }
-          const prevAtom = atoms.length > 0 ? atoms.pop() : ommlRun('');
+          const prevAtom = atoms.length > 0 ? atoms.pop() : ommlRun('\u200B', true);
           if (i < s.length && s[i] === '_') {
             i++;
             let subXml = '';
@@ -780,6 +780,10 @@
           } else {
             atoms.push(ommlSup(prevAtom, supXml));
           }
+        } else if (/^(?:kWh|km\/h|m\/min|m\/s|cm|dm|mm|km|nm|kg|mg|min|mL|ml|kW|Rt)(?![a-zA-Z])/.test(s.slice(i))) {
+          const unitMatch = s.slice(i).match(/^(?:kWh|km\/h|m\/min|m\/s|cm|dm|mm|km|nm|kg|mg|min|mL|ml|kW|Rt)(?![a-zA-Z])/);
+          atoms.push(ommlRun(unitMatch[0], true));
+          i += unitMatch[0].length;
         } else if (/[0-9a-zA-Z.]/.test(s[i])) {
           let start = i;
           if (/[0-9.]/.test(s[i])) {
@@ -1210,6 +1214,7 @@
         const maxCx = opts.maxCx || defaultMaxCx;
         const maxCy = opts.maxCy || defaultMaxCy;
         const minCx = opts.minCx || 0;
+        const blankToLine = Boolean(opts.blankToLine);
         const rPr = `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="${font}" w:cs="Times New Roman"/>${bold}${color}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
 
         const normalizedText = String(text).replace(/\$\$([^$]+)\$\$/g, (_, inner) => `$${inner}$`);
@@ -1223,9 +1228,14 @@
             const parts = seg.split(/\$([^$]+)\$/g);
             for (let i = 0; i < parts.length; i++) {
               if (i % 2 === 0) {
-                const t = parts[i]
-                  .replace(/（[\s\u3000]+）/g, '（\u00A0\u00A0\u00A0\u00A0）')
-                  .replace(/\([\s\u3000]+\)/g, '(\u00A0\u00A0\u00A0\u00A0)');
+                let t = parts[i];
+                if (blankToLine) {
+                  t = t.replace(/[（(][\s\u00A0\u3000_＿]*[）)]/g, '______');
+                } else {
+                  t = t
+                    .replace(/（[\s\u3000]+）/g, '（\u2060\u00A0\u00A0\u00A0\u00A0\u2060）')
+                    .replace(/\([\s\u3000]+\)/g, '(\u2060\u00A0\u00A0\u00A0\u00A0\u2060)');
+                }
                 if (t) {
                   xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(t)}</w:t></w:r>`;
                 }
@@ -1234,6 +1244,26 @@
                 if (/^[+\-=±]+$/.test(expr)) {
                   xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(expr)}</w:t></w:r>`;
                   continue;
+                }
+                const pureSupM = expr.match(/^\^(?:\{([^{}]+)\}|([0-9a-zA-Z+\-]+))$/);
+                if (pureSupM) {
+                  const supTxt = (pureSupM[1] || pureSupM[2] || '').trim();
+                  const supRPr = rPr.replace('</w:rPr>', '<w:vertAlign w:val="superscript"/></w:rPr>');
+                  xml += `<w:r>${supRPr}<w:t xml:space="preserve">${escXml(supTxt)}</w:t></w:r>`;
+                  continue;
+                }
+                const pureSubM = expr.match(/^_(?:\{([^{}]+)\}|([0-9a-zA-Z]+))$/);
+                if (pureSubM) {
+                  const subTxt = (pureSubM[1] || pureSubM[2] || '').trim();
+                  const subRPr = rPr.replace('</w:rPr>', '<w:vertAlign w:val="subscript"/></w:rPr>');
+                  xml += `<w:r>${subRPr}<w:t xml:space="preserve">${escXml(subTxt)}</w:t></w:r>`;
+                  continue;
+                }
+                const prevPlain = i > 0 ? parts[i - 1] : '';
+                if (/^m\s*\^(?:\{[23]\}|[23])$/.test(expr) && /[）)_＿0-9\s\u00A0\u3000]$/.test(prevPlain)) {
+                  expr = expr.replace(/^m/, '\\mathrm{m}');
+                } else if (/^\d+(?:\.\d+)?\s*m(?:\s*(?:\\times|×)\s*\d+(?:\.\d+)?\s*m)*$/.test(expr)) {
+                  expr = expr.replace(/(\d+(?:\.\d+)?\s*)m/g, '$1\\mathrm{m}');
                 }
                 let prefixText = '';
                 let suffixText = '';
@@ -1355,14 +1385,31 @@
         return outXml;
       }
 
+      function estimateOptionVisualWidth(option) {
+        const plain = String(option || '')
+          .replace(/<img[^>]*>/gi, ' image ')
+          .replace(/<[^>]*>/g, '')
+          .replace(/\$([^$]+)\$/g, (_, tex) => tex
+            .replace(/\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}/g, (__, a, b) => (a.length >= b.length ? a : b))
+            .replace(/\\(?:overset\{\\frown\}|wideparen|overline|text|mathrm|mathbf)\{([^{}]*)\}/g, '$1')
+            .replace(/\\(?:times|div|cdot|pm|mp|leq?|geq?|neq?|approx|circ|pi|angle|triangle|odot|parallel|perp|cong|sim|backsim)(?![a-zA-Z])\s*/g, 'x')
+            .replace(/\\[a-zA-Z]+/g, 'x')
+            .replace(/[{}_^]/g, ''));
+        let width = 0;
+        for (const ch of plain) {
+          width += /[\u2E80-\u9FFF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF]/.test(ch) ? 2 : 1;
+        }
+        return width;
+      }
+
       function makeOptionsTable(options) {
         // 4 columns for short text options, 2 columns for medium options, 1 column for long options.
         const hasImg = options.some(option => /<img/i.test(option));
-        const maxLen = Math.max(...options.map(option => option
-          .replace(/<img[^>]*>/gi, ' image ')
-          .replace(/<[^>]*>/g, '')
-          .replace(/\$([^$]+)\$/g, (_, tex) => tex).length));
-        const cols = (!hasImg && maxLen <= 14) ? 4 : (maxLen > 65 ? 1 : 2);
+        const maxVisualW = Math.max(...options.map(estimateOptionVisualWidth));
+        const fourColLimit = isDouble ? 13 : 18;
+        const oneColLimit = isDouble ? 26 : 38;
+        const rawCols = (!hasImg && maxVisualW <= fourColLimit) ? 4 : (maxVisualW > oneColLimit ? 1 : 2);
+        const cols = Math.max(1, Math.min(rawCols, options.length));
         const totalTblW = isDouble ? 6600 : 9000;
         const tblInd = isDouble ? 240 : 360;
         const colWidth = Math.floor(totalTblW / cols);
@@ -1447,12 +1494,13 @@
           const qType = getNormType(q);
           const qIsChoice = isChoice !== null ? isChoice : qType === 'choice';
           const qIsCalc = isCalc !== null ? isCalc : qType === 'calc';
+          const isBlankSlotToLine = qType === 'blank' && !/^[√×对错✓✗]$/.test(String(q.answer || '').trim());
           const stemImgMinCx = isDouble ? 1050000 : 1235000;
           out += renderRichContentToWordXml(
             q.stem,
             textWithMathAndImgToRuns(`${num}．`, { sz: 21, bold: true }),
             '',
-            { sz: 21, minCx: stemImgMinCx },
+            { sz: 21, minCx: stemImgMinCx, blankToLine: isBlankSlotToLine },
             { before: 120, after: 40 }
           );
 
@@ -1676,6 +1724,7 @@
       const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
   <w:zoom w:percent="100"/>
+  <w:kinsoku/>
   <w:defaultTabStop w:val="420"/>
   <m:mathPr>
     <m:mathFont m:val="Cambria Math"/>

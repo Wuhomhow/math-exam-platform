@@ -1,6 +1,6 @@
 # 题典网（math-exam-platform）
 
-> 好题成典，组卷有方 —— 面向六至九年级数学教学的纯前端题库检索、知识图谱、程序性知识动态演示、课堂投屏无限演算板、组卷管理分享与 Word 导出平台。
+> 好题成典，组卷有方 —— 面向初中数学与英语双学科教学的纯前端题库检索、知识图谱、程序性知识动态演示、课堂投屏无限演算板、组卷管理分享与零依赖原生 Word 导出平台。
 
 ## 核心功能
 
@@ -20,7 +20,8 @@
 | **标准小节目录** | 已接入 **21 个**核心章节、**90 个**正式标准小节（七年级第 1–9 章、八年级第 13–18 章、九年级第 25–30 章，2,586 条目录映射） |
 | **程序性知识** | **182 个**程序性知识卡片（`P01`–`P182`），100% 配备动态黑板分步演示（5,595 条题目关联） |
 | **离线配图索引** | `images-base64-part1~4.js` 共 **6,296 条** Base64 图片映射（与磁盘引用原图 100% 一致） |
-| **公式质检状态** | 7 项回归与 7 项多表同步门禁全部 PASS，题库 150,139 个公式与程序性/演示 26,644 个公式 **0 明确错误、0 疑似项** |
+| **英语题库规模** | **445 个题组**（覆盖初一至初三语法选择/完形填空/阅读理解/配对阅读/选词填空/读写综合，含 **8 套**广东名校真题卷与 **242 张**离线 Base64 配图，按需懒加载零影响数学首屏） |
+| **公式质检状态** | 数学 7 项回归 + 7 项多表同步门禁与英语 5 项结构/配图门禁全部 PASS，**0 明确错误** |
 
 ## 目录结构
 
@@ -43,7 +44,9 @@ math-exam-platform/
 │   │   ├── procedural-knowledge.js     # 程序性知识正文
 │   │   ├── question-procedures.js      # 题目-程序性知识关联
 │   │   ├── procedural-dynamic-demos.js # 动态黑板演示数据（按需加载）
-│   │   └── images-base64-part1~4.js    # 离线 file:// 环境图片兜底分片（按需加载）
+│   │   ├── images-base64-part1~4.js    # 数学离线 file:// 环境图片兜底分片（按需加载）
+│   │   ├── english-questions.js        # 初中英语题库与 8 套广东名校卷（按需懒加载）
+│   │   └── images-base64-en.js         # 英语离线配图增量 Base64 映射（按需懒加载）
 │   ├── modules/
 │   │   ├── state.js                    # 状态管理与本地存储
 │   │   ├── render.js                   # 视图切换、题库渲染、截图与模块按需加载器
@@ -51,13 +54,17 @@ math-exam-platform/
 │   │   ├── paper-share.js              # 零后端 URL 试卷分享、二维码与只读预览
 │   │   ├── spotlight.js                # 课堂全屏投屏讲题模式
 │   │   ├── spotlight-ink.js            # OneNote 级无限画布矢量引擎与 IndexedDB 板书存储
-│   │   ├── docx-export.js              # 原生 OMML 公式与 .docx 导出引擎（按需加载）
+│   │   ├── english-bank.js             # 英语题库渲染、目录树与智能随机组卷模块
+│   │   ├── docx-export.js              # 数学原生 OMML 公式与 .docx 导出引擎（按需加载）
+│   │   ├── docx-export-english.js      # 英语零依赖原生 OOXML .docx 导出引擎（按需加载）
 │   │   ├── onboarding.js               # 新手使用指引模块
 │   │   ├── knowledge-graph/            # 知识图谱索引与视图模块
 │   │   └── procedural/                 # 程序性知识视图模块（按需加载）
 │   └── utils/                          # 数学公式渲染、相似题与提示工具
 ├── scripts/
-│   ├── check-math-quality.py           # 全站公式语法、OMML 转换与多表同步门禁质检脚本
+│   ├── check-math-quality.py           # 数学全站公式语法、OMML 转换与多表同步门禁质检脚本
+│   ├── check-english-quality.py        # 英语题库结构、名校卷与配图完整性 5 项门禁质检脚本
+│   ├── import-english-docx.py          # 英语 Word 试卷批量解析导入脚本
 │   ├── math-quality-report.md          # 自动生成的全站质量检查报告
 │   └── audit-pilot-catalog.py          # 标准小节目录审计脚本
 └── .github/workflows/
@@ -80,6 +87,7 @@ math-exam-platform/
 
 ```bash
 python3 scripts/check-math-quality.py
+python3 scripts/check-english-quality.py
 ```
 
 脚本会自动执行并更新 `scripts/math-quality-report.md`：

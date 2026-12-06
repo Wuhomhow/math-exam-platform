@@ -134,6 +134,134 @@ function getDifficultyBadgeClass(diff) {
     }
     window.ensureDocxExportLoaded = ensureDocxExportLoaded;
 
+    let _englishBankPromise = null;
+    function ensureEnglishBankLoaded() {
+      if (Array.isArray(window.ENGLISH_QUESTION_BANK) && window.ENGLISH_QUESTION_BANK.length > 0) {
+        return Promise.resolve();
+      }
+      if (_englishBankPromise) return _englishBankPromise;
+      _englishBankPromise = loadScriptAssetOnce('js/data/english-questions.js').then(() => {
+        if (typeof restoreEnglishBasketFromStorage === 'function') {
+          restoreEnglishBasketFromStorage();
+        }
+      }).catch((err) => {
+        _englishBankPromise = null;
+        console.error(err);
+        if (typeof showToast === 'function') showToast('英语题库加载失败，请重试', 'warn');
+        throw err;
+      });
+      return _englishBankPromise;
+    }
+    window.ensureEnglishBankLoaded = ensureEnglishBankLoaded;
+
+    let _englishImageBase64Promise = null;
+    function ensureEnglishImageBase64Loaded() {
+      if (window._englishImageBase64Loaded) return Promise.resolve();
+      if (_englishImageBase64Promise) return _englishImageBase64Promise;
+      _englishImageBase64Promise = loadScriptAssetOnce('js/data/images-base64-en.js').then(() => {
+        window._englishImageBase64Loaded = true;
+      }).catch((err) => {
+        _englishImageBase64Promise = null;
+        console.error(err);
+        throw err;
+      });
+      return _englishImageBase64Promise;
+    }
+    window.ensureEnglishImageBase64Loaded = ensureEnglishImageBase64Loaded;
+
+    let _englishDocxExportPromise = null;
+    function ensureEnglishDocxExportLoaded() {
+      if (typeof window.exportEnglishWordDoc === 'function') return Promise.resolve();
+      if (_englishDocxExportPromise) return _englishDocxExportPromise;
+      _englishDocxExportPromise = (async () => {
+        await ensureDocxExportLoaded();
+        await loadScriptAssetOnce('js/modules/docx-export-english.js');
+      })().catch((err) => {
+        _englishDocxExportPromise = null;
+        console.error(err);
+        if (typeof showToast === 'function') showToast('英语 Word 导出模块加载失败，请重试', 'warn');
+        throw err;
+      });
+      return _englishDocxExportPromise;
+    }
+    window.ensureEnglishDocxExportLoaded = ensureEnglishDocxExportLoaded;
+
+    function syncSubjectSwitcherUi() {
+      const isEn = isEnglishSubject();
+      const mathBtn = document.getElementById('btnSubjectMath');
+      const enBtn = document.getElementById('btnSubjectEnglish');
+      if (mathBtn) {
+        mathBtn.classList.toggle('is-active', !isEn);
+        mathBtn.setAttribute('aria-selected', String(!isEn));
+      }
+      if (enBtn) {
+        enBtn.classList.toggle('is-active', isEn);
+        enBtn.setAttribute('aria-selected', String(isEn));
+      }
+      // Hide math-only navigation tabs when English is active
+      document.getElementById('navGraphBtn')?.classList.toggle('hidden', isEn);
+      document.getElementById('navProceduralBtn')?.classList.toggle('hidden', isEn);
+      document.getElementById('mobileNavGraph')?.classList.toggle('hidden', isEn);
+      document.getElementById('mobileNavProcedural')?.classList.toggle('hidden', isEn);
+    }
+    window.syncSubjectSwitcherUi = syncSubjectSwitcherUi;
+
+    let _subjectSwitchToken = 0;
+    async function switchSubject(subject, options = {}) {
+      const next = subject === 'english' ? 'english' : 'math';
+      const token = ++_subjectSwitchToken;
+      const changed = state.currentSubject !== next;
+
+      if (next === 'english') {
+        try {
+          await ensureEnglishBankLoaded();
+        } catch (err) {
+          return;
+        }
+        if (token !== _subjectSwitchToken) return;
+      }
+
+      state.currentSubject = next;
+      syncSubjectSwitcherUi();
+
+      if (next === 'english') {
+        if (state.currentView === 'graph' || state.currentView === 'procedural') {
+          state.currentView = 'bank';
+        }
+        if (window.EnglishBank) {
+          window.EnglishBank.buildCatalogTree();
+        }
+      } else {
+        if (window.EnglishBank && typeof window.EnglishBank.restoreFilterToolbarForMath === 'function') {
+          window.EnglishBank.restoreFilterToolbarForMath();
+        }
+        if (typeof buildChapterNavigation === 'function') {
+          buildChapterNavigation();
+        }
+      }
+
+      if (typeof syncUiToState === 'function') syncUiToState();
+      updateStats();
+      renderBasketDrawer();
+
+      if (!options.skipViewRefresh) {
+        const targetView = options.targetView || state.currentView || 'bank';
+        switchView(targetView, {
+          skipHashSync: Boolean(options.skipHashSync),
+          keepSharedSession: Boolean(options.keepSharedSession)
+        });
+        if (targetView === 'bank') {
+          renderQuestionList();
+        }
+      } else if (state.currentView === 'bank') {
+        renderQuestionList();
+      }
+      if (changed && !options.silent && typeof showToast === 'function') {
+        showToast(next === 'english' ? '已切换至初中英语题库' : '已切换至初中数学题库', 'info');
+      }
+    }
+    window.switchSubject = switchSubject;
+
     // Switch Main Views (题库 / 题目图谱 / 程序性知识 / 我的组卷 / 试卷预览)
     function syncAppUrlHash(viewName, options = {}) {
       if (options.skipHashSync || typeof window === 'undefined' || !window.location) return;
@@ -141,7 +269,14 @@ function getDifficultyBadgeClass(diff) {
       if (viewName === 'paper' && state.sharedPaperSession && state.sharedPaperSession.rawHash) {
         return; // Keep #/share/... while previewing shared paper
       }
-      const routeMap = {
+      const isEn = isEnglishSubject();
+      const routeMap = isEn ? {
+        bank: '#/en/bank',
+        myPapers: (window.MyPapersModule && typeof window.MyPapersModule.getActiveTab === 'function' && window.MyPapersModule.getActiveTab() === 'featured')
+          ? '#/en/papers/featured'
+          : '#/en/papers',
+        paper: '#/en/paper'
+      } : {
         bank: '#/bank',
         graph: '#/graph',
         myPapers: (window.MyPapersModule && typeof window.MyPapersModule.getActiveTab === 'function' && window.MyPapersModule.getActiveTab() === 'featured')
@@ -149,7 +284,7 @@ function getDifficultyBadgeClass(diff) {
           : '#/papers',
         paper: '#/paper'
       };
-      const targetHash = routeMap[viewName] || '#/bank';
+      const targetHash = routeMap[viewName] || (isEn ? '#/en/bank' : '#/bank');
       if (window.location.hash === targetHash) return;
       window._suppressAppHashChange = true;
       try {
@@ -548,6 +683,10 @@ function getDifficultyBadgeClass(diff) {
 
     // Render Question Bank Cards
     function renderQuestionList() {
+      if (isEnglishSubject() && window.EnglishBank) {
+        window.EnglishBank.renderQuestionList();
+        return;
+      }
       const container = document.getElementById('questionList');
       const emptyState = document.getElementById('emptyQuestionState');
 
@@ -1249,11 +1388,29 @@ function getDifficultyBadgeClass(diff) {
 
       // 4. Only load Base64 chunks if some images still could not be inlined (e.g. file:// protocol)
       if (unresolvedImgs.length > 0) {
-        if (typeof window.ensureImageBase64Loaded !== 'function' && typeof window.ensureDocxExportLoaded === 'function') {
-          try { await window.ensureDocxExportLoaded(); } catch (_) {}
+        const loadMathB64 = async () => {
+          if (typeof window.ensureImageBase64Loaded !== 'function' && typeof window.ensureDocxExportLoaded === 'function') {
+            try { await window.ensureDocxExportLoaded(); } catch (_) {}
+          }
+          if (typeof window.ensureImageBase64Loaded === 'function') {
+            try { await window.ensureImageBase64Loaded(); } catch (_) {}
+          }
+        };
+        const loadEnglishB64 = async () => {
+          if (typeof window.ensureEnglishImageBase64Loaded === 'function') {
+            try { await window.ensureEnglishImageBase64Loaded(); } catch (_) {}
+          }
+        };
+        const preferEnglishB64 = isEnglishSubject() || unresolvedImgs.some(u => /(?:^|\/)jr_/.test(u.rawSrc));
+        if (preferEnglishB64) {
+          await loadEnglishB64();
+        } else {
+          await loadMathB64();
         }
-        if (typeof window.ensureImageBase64Loaded === 'function') {
-          try { await window.ensureImageBase64Loaded(); } catch (_) {}
+        const stillMissing = unresolvedImgs.some(u => !lookupBase64Map(u.rawSrc));
+        if (stillMissing) {
+          if (preferEnglishB64) await loadMathB64();
+          else await loadEnglishB64();
         }
         await Promise.all(unresolvedImgs.map(async ({ img, rawSrc }) => {
           const dataUrl = lookupBase64Map(rawSrc);
@@ -1862,7 +2019,8 @@ function getDifficultyBadgeClass(diff) {
 
     function syncQuestionCardCartDom(id) {
       if (!id) return;
-      const isSelected = state.selectedIds.has(id);
+      const activeSet = getActiveSelectedIds();
+      const isSelected = activeSet.has(id);
       const safeSelectorId = (typeof CSS !== 'undefined' && typeof CSS.escape === 'function')
         ? CSS.escape(id)
         : String(id).replace(/["\\]/g, '\\$&');
@@ -1886,17 +2044,21 @@ function getDifficultyBadgeClass(diff) {
     // Toggle Cart Item (In-place DOM update: preserves open analysis panels & scroll position!)
     function toggleCartItem(id) {
       if (!id) return;
-      if (state.selectedIds.has(id)) {
-        const prevIds = [...state.selectedIds];
-        state.selectedIds.delete(id);
+      const isEn = isEnglishSubject();
+      const activeSet = isEn ? state.englishSelectedIds : state.selectedIds;
+      const unitLabel = isEn ? '个题组' : '道题';
+      if (activeSet.has(id)) {
+        const prevIds = [...activeSet];
+        activeSet.delete(id);
         syncQuestionCardCartDom(id);
         updateStats();
         renderBasketDrawer();
         if (state.currentView === 'paper') renderPaper();
-        showToast('已从试题篮移出 1 道题', 'info', {
+        showToast(`已从试题篮移出 1 ${unitLabel}`, 'info', {
           actionText: '撤销',
           onAction: () => {
-            state.selectedIds = new Set(prevIds);
+            if (isEn) state.englishSelectedIds = new Set(prevIds);
+            else state.selectedIds = new Set(prevIds);
             syncQuestionCardCartDom(id);
             updateStats({ bump: true });
             renderBasketDrawer();
@@ -1904,19 +2066,21 @@ function getDifficultyBadgeClass(diff) {
           }
         });
       } else {
-        state.selectedIds.add(id);
+        activeSet.add(id);
         syncQuestionCardCartDom(id);
         updateStats({ bump: true });
         renderBasketDrawer();
         if (state.currentView === 'paper') renderPaper();
-        showToast('已加入试题篮', 'success');
+        showToast(isEn ? '已加入英语试题篮' : '已加入试题篮', 'success');
       }
     }
 
     // Update Basket & Header Badges
     function updateStats(opts = {}) {
       saveBasketToStorage();
-      const count = state.selectedIds.size;
+      if (typeof saveEnglishBasketToStorage === 'function') saveEnglishBasketToStorage();
+      const isEn = isEnglishSubject();
+      const count = (isEn ? state.englishSelectedIds : state.selectedIds).size;
       const badgeEl = document.getElementById('basketBadge');
       if (badgeEl) {
         badgeEl.textContent = count;
@@ -1928,8 +2092,15 @@ function getDifficultyBadgeClass(diff) {
       }
       const dCount = document.getElementById('drawerCount');
       if (dCount) dCount.textContent = count;
-      const sCount = document.getElementById('drawerSummaryCount');
-      if (sCount) sCount.textContent = count;
+      const summaryWrap = document.getElementById('drawerSummaryCount')?.parentElement;
+      if (summaryWrap) {
+        if (isEn && window.EnglishBank) {
+          const subs = window.EnglishBank.getTotalSubCount(getSelectedEnglishQuestions());
+          summaryWrap.innerHTML = `已选 <b id="drawerSummaryCount" class="text-emerald-600">${count}</b> 个题组（共 <b>${subs}</b> 小题）`;
+        } else {
+          summaryWrap.innerHTML = `已选共 <b id="drawerSummaryCount" class="text-[#0071E3]">${count}</b> 题`;
+        }
+      }
       if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
         window.MyPapersModule.syncSaveButtonState();
       }
@@ -1942,6 +2113,10 @@ function getDifficultyBadgeClass(diff) {
     function renderBasketDrawer() {
       const container = document.getElementById('basketItemsList');
       if (!container) return;
+      if (isEnglishSubject() && window.EnglishBank) {
+        window.EnglishBank.renderEnglishBasketDrawer();
+        return;
+      }
 
       if (state.selectedIds.size === 0) {
         container.innerHTML = `
@@ -2123,12 +2298,12 @@ function getDifficultyBadgeClass(diff) {
             <div class="min-w-0">
               <div class="flex items-center flex-wrap gap-1.5">
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#0071E3] text-white">收到分享试卷 · 只读预览</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-[#C7E0FF] text-[#0071E3]">${(shared.questionIds || []).length} 题</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-[#C7E0FF] text-[#0071E3]">${(shared.questionIds || []).length} ${shared.subject === 'english' ? '个题组' : '题'}</span>
                 ${shared.grade ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white border border-slate-200 text-slate-700">${escapeNavText(shared.grade)}</span>` : ''}
                 ${tagsHtml}
               </div>
               <p class="text-xs text-slate-600 mt-1">
-                当前处于独立只读预览态，不会覆盖您本地试题篮（现有 ${state.selectedIds.size} 题）。可直接投屏、导出 Word、打印，或一键存入「我的组卷」。
+                当前处于独立只读预览态，不会覆盖您本地${shared.subject === 'english' ? '英语' : ''}试题篮（现有 ${shared.subject === 'english' ? state.englishSelectedIds.size : state.selectedIds.size} ${shared.subject === 'english' ? '个题组' : '题'}）。可直接投屏、导出 Word、打印，或一键存入「我的组卷」。
               </p>
             </div>
           </div>
@@ -2166,9 +2341,11 @@ function getDifficultyBadgeClass(diff) {
       const headerEl = document.getElementById('paperHeaderSection');
       if (!headerEl) return;
       const isShared = Boolean(sharedPaper);
-      const rawTitle = (isShared ? (sharedPaper.title || '') : (state.paperTitle || '')).trim();
-      const rawSubtitle = (isShared ? (sharedPaper.subtitle || '') : (state.paperSubtitle || '')).trim();
-      const displayTitle = rawTitle || '题典网智能组卷';
+      const isEnPaper = isShared ? (sharedPaper.subject === 'english') : isEnglishSubject();
+      const rawTitle = (isShared ? (sharedPaper.title || '') : (isEnPaper ? (state.englishPaperTitle || '') : (state.paperTitle || ''))).trim();
+      const rawSubtitle = (isShared ? (sharedPaper.subtitle || '') : (isEnPaper ? (state.englishPaperSubtitle || '') : (state.paperSubtitle || ''))).trim();
+      const defaultPaperTitle = isEnPaper ? '初中英语练习卷' : '题典网智能组卷';
+      const displayTitle = rawTitle || defaultPaperTitle;
       const safeTitle = escapeNavText(displayTitle);
       const safeSubtitle = escapeNavText(rawSubtitle);
 
@@ -2190,7 +2367,8 @@ function getDifficultyBadgeClass(diff) {
 
       const syncTitleFromDom = () => {
         const val = (titleEl?.textContent || '').replace(/[\r\n]+/g, ' ').trim();
-        state.paperTitle = val;
+        if (isEnPaper) state.englishPaperTitle = val;
+        else state.paperTitle = val;
         saveUiPreferences();
         if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
           window.MyPapersModule.syncSaveButtonState();
@@ -2198,7 +2376,8 @@ function getDifficultyBadgeClass(diff) {
       };
       const syncSubtitleFromDom = () => {
         const val = (subtitleEl?.textContent || '').replace(/[\r\n]+/g, ' ').trim();
-        state.paperSubtitle = val;
+        if (isEnPaper) state.englishPaperSubtitle = val;
+        else state.paperSubtitle = val;
         if (subtitleEl) {
           subtitleEl.classList.toggle('no-print', !val);
           if (val) subtitleEl.removeAttribute('data-html2canvas-ignore');
@@ -2213,8 +2392,9 @@ function getDifficultyBadgeClass(diff) {
       titleEl?.addEventListener('input', syncTitleFromDom);
       titleEl?.addEventListener('blur', () => {
         if (!(titleEl.textContent || '').trim()) {
-          titleEl.textContent = '题典网智能组卷';
-          state.paperTitle = '';
+          titleEl.textContent = defaultPaperTitle;
+          if (isEnPaper) state.englishPaperTitle = defaultPaperTitle;
+          else state.paperTitle = '';
           saveUiPreferences();
         }
       });
@@ -2229,9 +2409,10 @@ function getDifficultyBadgeClass(diff) {
       const container = document.getElementById('paperContentContainer');
       const shared = state.sharedPaperSession || null;
       const isShared = Boolean(shared);
-      const isTeacher = (isShared ? shared.paperViewMode : state.paperViewMode) === 'teacher';
-      const isDouble = Boolean(isShared ? shared.isDoubleColumn : state.isDoubleColumn);
-      const isAddedOrder = (isShared ? shared.paperOrderMode : state.paperOrderMode) === 'added';
+      const isEnPaper = isShared ? (shared.subject === 'english') : isEnglishSubject();
+      const isTeacher = (isShared ? shared.paperViewMode : (isEnPaper ? state.englishPaperViewMode : state.paperViewMode)) === 'teacher';
+      const isDouble = Boolean(isShared ? shared.isDoubleColumn : (isEnPaper ? state.englishIsDoubleColumn : state.isDoubleColumn));
+      const isAddedOrder = (isShared ? shared.paperOrderMode : (isEnPaper ? state.englishPaperOrderMode : state.paperOrderMode)) === 'added';
       const answerHeights = (isShared ? (shared.answerSpaceHeights || {}) : state.answerSpaceHeights) || {};
 
       renderSharedPaperBanner(shared);
@@ -2257,6 +2438,20 @@ function getDifficultyBadgeClass(diff) {
           activeBadge.classList.remove('hidden');
           activeBadge.innerHTML = `<span class="truncate max-w-[200px]" title="${escapeNavText(shared.title)}">分享预览：${escapeNavText(shared.title)}</span><span class="shrink-0 text-[#0071E3] font-semibold">· 只读</span>`;
         }
+      }
+
+      if (isEnPaper && window.EnglishBank) {
+        const enSelected = isShared
+          ? (shared.questionIds || []).map(id => getEnglishQuestionById(id)).filter(Boolean)
+          : getSelectedEnglishQuestions();
+        window.EnglishBank.renderEnglishPaper(container, {
+          selected: enSelected,
+          isTeacher,
+          isDouble,
+          isAddedOrder,
+          isShared
+        });
+        return;
       }
 
       const selected = isShared
@@ -2626,7 +2821,7 @@ function getDifficultyBadgeClass(diff) {
           ? e.target
           : null;
         if (!clickedImg) return;
-        if (!clickedImg.closest('.question-card, .similar-question-card, .paper-sheet, .spotlight-stage-card')) return;
+        if (!clickedImg.closest('.question-card, .similar-question-card, .paper-sheet, .spotlight-stage-card, #mpQuickPeekDrawerWrap')) return;
         if (clickedImg.classList.contains('spotlight-ink-export-mirror') || clickedImg.closest('#classroomSpotlightModal.is-drawing-mode')) return;
         const src = clickedImg.getAttribute('src');
         if (!src) return;

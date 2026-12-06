@@ -24,6 +24,35 @@ function updateMobileCatalogBadge() {
 }
 
 function syncUiToState(options = {}) {
+  const isEnSub = typeof isEnglishSubject === 'function' && isEnglishSubject();
+  if (isEnSub) {
+    if (window.EnglishBank) {
+      if (typeof window.EnglishBank.buildCatalogTree === 'function') window.EnglishBank.buildCatalogTree();
+      if (typeof window.EnglishBank.syncFilterToolbar === 'function') window.EnglishBank.syncFilterToolbar();
+    }
+    const curPaperViewMode = state.englishPaperViewMode;
+    const curIsDouble = state.englishIsDoubleColumn;
+    const curPaperOrderMode = state.englishPaperOrderMode;
+    const studentBtn = document.getElementById('viewModeStudent');
+    const teacherBtn = document.getElementById('viewModeTeacher');
+    if (studentBtn && teacherBtn) {
+      const isTeacher = curPaperViewMode === 'teacher';
+      studentBtn.classList.toggle('is-active', !isTeacher);
+      teacherBtn.classList.toggle('is-active', isTeacher);
+    }
+    const singleBtn = document.getElementById('colSingleBtn');
+    const doubleBtn = document.getElementById('colDoubleBtn');
+    if (singleBtn && doubleBtn) {
+      singleBtn.classList.toggle('is-active', !curIsDouble);
+      doubleBtn.classList.toggle('is-active', curIsDouble);
+    }
+    document.querySelectorAll('.paper-order-mode-btn').forEach(btn => {
+      const mode = btn.getAttribute('data-order-mode');
+      btn.classList.toggle('is-active', mode === curPaperOrderMode);
+    });
+    return;
+  }
+
   const activeChapter = state.chapterFilter || 'all';
 
   // Auto-align sidebar grade pill only when explicitly requested (e.g. external jump to a chapter/KP)
@@ -97,29 +126,33 @@ function syncUiToState(options = {}) {
     toggleAnalysisTextEl.textContent = state.pageAnalysisExpanded ? '收起本页解析' : '展开本页解析';
   }
 
-  // 5. Paper view mode
+  // 5. Paper view mode (subject-aware)
+  const curPaperViewMode = isEnSub ? state.englishPaperViewMode : state.paperViewMode;
+  const curIsDouble = isEnSub ? state.englishIsDoubleColumn : state.isDoubleColumn;
+  const curPaperOrderMode = isEnSub ? state.englishPaperOrderMode : state.paperOrderMode;
+
   const studentBtn = document.getElementById('viewModeStudent');
   const teacherBtn = document.getElementById('viewModeTeacher');
   if (studentBtn && teacherBtn) {
-    const isTeacher = state.paperViewMode === 'teacher';
+    const isTeacher = curPaperViewMode === 'teacher';
     studentBtn.classList.toggle('is-active', !isTeacher);
     teacherBtn.classList.toggle('is-active', isTeacher);
   }
   const teacherToggle = document.getElementById('toggleTeacherMode');
   if (teacherToggle) {
-    teacherToggle.checked = state.paperViewMode === 'teacher';
+    teacherToggle.checked = curPaperViewMode === 'teacher';
   }
 
   // 6. Paper layout mode
   const layoutSingle = document.getElementById('btnLayoutSingle');
   const layoutDouble = document.getElementById('btnLayoutDouble');
   if (layoutSingle && layoutDouble) {
-    layoutSingle.classList.toggle('is-active', !state.isDoubleColumn);
-    layoutDouble.classList.toggle('is-active', Boolean(state.isDoubleColumn));
+    layoutSingle.classList.toggle('is-active', !curIsDouble);
+    layoutDouble.classList.toggle('is-active', Boolean(curIsDouble));
   }
 
   // 7. Paper order mode
-  const isAddedOrder = state.paperOrderMode !== 'type';
+  const isAddedOrder = curPaperOrderMode !== 'type';
   const orderAddedBtn = document.getElementById('btnOrderByAdded');
   const orderTypeBtn = document.getElementById('btnOrderByType');
   if (orderAddedBtn && orderTypeBtn) {
@@ -155,9 +188,18 @@ class HandInHandTour {
     this.trackingRaf = null;
     this.steps = [
       {
+        target: '#subjectSwitcher',
+        title: '1. 切换数学 / 英语学科',
+        desc: '顶部可一键切换初中数学与初中英语双学科题库，双科试题篮与组卷管理自动隔离。',
+        actionBefore: () => {
+          switchView('bank');
+          closeDrawerGlobal();
+        }
+      },
+      {
         target: '#typeFilters',
-        title: '1. 筛选题目',
-        desc: '按题型、难度或左侧知识点快速找题。',
+        title: '2. 筛选题目',
+        desc: '按题型、难度或左侧目录树快速找题，英语支持一键智能随机组卷。',
         actionBefore: () => {
           switchView('bank');
           closeDrawerGlobal();
@@ -165,7 +207,7 @@ class HandInHandTour {
       },
       {
         target: '#btnSelectAll',
-        title: '2. 加入试卷',
+        title: '3. 加入试卷',
         desc: '点击题目下方的【加入试题篮】或直接【全选入篮】。',
         actionBefore: () => {
           switchView('bank');
@@ -174,7 +216,7 @@ class HandInHandTour {
       },
       {
         target: '#btnOpenBasket',
-        title: '3. 查看试题篮',
+        title: '4. 查看试题篮',
         desc: '点击此处打开抽屉，核对或删减已选题。',
         actionBefore: () => {
           switchView('bank');
@@ -183,7 +225,7 @@ class HandInHandTour {
       },
       {
         target: '#btnDrawerGoPaper',
-        title: '4. 生成试卷',
+        title: '5. 生成试卷',
         desc: '核对好题目后，点此自动完成试卷排版。',
         actionBefore: () => {
           switchView('bank');
@@ -192,8 +234,8 @@ class HandInHandTour {
       },
       {
         target: '#btnPrintPaper',
-        title: '5. 导出与打印',
-        desc: '支持一键打印、另存为 PDF 或导出 Word。',
+        title: '6. 导出与打印',
+        desc: '支持一键打印、另存为 PDF 或零依赖导出原生 Word。',
         actionBefore: () => {
           closeDrawerGlobal();
           switchView('paper');
@@ -495,6 +537,14 @@ function initEvents() {
     }
   });
 
+  // Subject Switcher (数学 | 英语)
+  document.getElementById('btnSubjectMath')?.addEventListener('click', () => {
+    if (typeof window.switchSubject === 'function') window.switchSubject('math');
+  });
+  document.getElementById('btnSubjectEnglish')?.addEventListener('click', () => {
+    if (typeof window.switchSubject === 'function') window.switchSubject('english');
+  });
+
   // Navigation
   document.getElementById('navBankBtn')?.addEventListener('click', () => switchView('bank'));
   document.getElementById('navGraphBtn')?.addEventListener('click', () => switchView('graph'));
@@ -527,28 +577,32 @@ function initEvents() {
     switchView('paper');
   });
 
-  // Clear Basket (with 1-click Undo Toast)
+  // Clear Basket (subject-aware with 1-click Undo Toast)
   const clearBasket = () => {
-    if (state.selectedIds.size === 0) {
+    const isEn = typeof isEnglishSubject === 'function' && isEnglishSubject();
+    const activeSet = isEn ? state.englishSelectedIds : state.selectedIds;
+    const unit = isEn ? '个题组' : '题';
+    if (activeSet.size === 0) {
       showToast('试题篮当前为空', 'info');
       return;
     }
-    const prevIds = [...state.selectedIds];
-    state.selectedIds.clear();
+    const prevIds = [...activeSet];
+    activeSet.clear();
     updateStats();
     renderQuestionList();
     renderBasketDrawer();
     if (state.currentView === 'paper') renderPaper();
-    showToast(`已清空试题篮（共 ${prevIds.length} 题）`, 'info', {
+    showToast(`已清空试题篮（共 ${prevIds.length} ${unit}）`, 'info', {
       actionText: '撤销',
       duration: 5000,
       onAction: () => {
-        state.selectedIds = new Set(prevIds);
+        if (isEn) state.englishSelectedIds = new Set(prevIds);
+        else state.selectedIds = new Set(prevIds);
         updateStats({ bump: true });
         renderQuestionList();
         renderBasketDrawer();
         if (state.currentView === 'paper') renderPaper();
-        showToast(`已恢复 ${prevIds.length} 道题目`, 'success');
+        showToast(`已恢复 ${prevIds.length} ${unit}`, 'success');
       }
     });
   };
@@ -610,10 +664,22 @@ function initEvents() {
         return;
       }
 
-      // 2. Grade switcher pill
+      // 2. Grade switcher pill (subject-aware)
       const gradePill = e.target.closest('.bank-grade-pill');
       if (gradePill) {
         const grade = gradePill.getAttribute('data-bank-grade') || '初一';
+        if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
+          state.englishSidebarGrade = grade;
+          if (state.englishSidebarSearch) {
+            state.englishSidebarSearch = '';
+            const catInp = document.getElementById('bankCatalogSearchInput');
+            if (catInp) catInp.value = '';
+            document.getElementById('btnClearBankCatalogSearch')?.classList.add('hidden');
+          }
+          saveUiPreferences();
+          if (window.EnglishBank) window.EnglishBank.buildCatalogTree();
+          return;
+        }
         state.sidebarGrade = grade;
         if (state.sidebarSearch) {
           state.sidebarSearch = '';
@@ -631,6 +697,17 @@ function initEvents() {
       const chapBtn = e.target.closest('.chapter-tree-btn[data-chapter]');
       if (chapBtn) {
         const chapVal = chapBtn.getAttribute('data-chapter') || 'all';
+        if (typeof isEnglishSubject === 'function' && isEnglishSubject() && chapVal === 'all') {
+          state.englishCatalogFilter = 'all';
+          state.englishTypeFilter = 'all';
+          state.englishCurrentPage = 1;
+          saveUiPreferences();
+          if (window.EnglishBank) {
+            window.EnglishBank.buildCatalogTree();
+            window.EnglishBank.renderQuestionList();
+          }
+          return;
+        }
         if (chapVal.startsWith('chapgroup:')) {
           if (typeof _expandedChapterGroupKeys !== 'undefined') {
             _expandedChapterGroupKeys.add(chapVal);
@@ -651,25 +728,37 @@ function initEvents() {
   const btnClearBankCatalogSearch = document.getElementById('btnClearBankCatalogSearch');
   if (bankCatalogSearchInput) {
     bankCatalogSearchInput.addEventListener('input', (e) => {
-      state.sidebarSearch = e.target.value.trim();
       btnClearBankCatalogSearch?.classList.toggle('hidden', e.target.value.length === 0);
-      buildChapterNavigation();
+      if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
+        state.englishSidebarSearch = e.target.value.trim();
+        if (window.EnglishBank) window.EnglishBank.buildCatalogTree();
+      } else {
+        state.sidebarSearch = e.target.value.trim();
+        buildChapterNavigation();
+      }
     });
   }
   btnClearBankCatalogSearch?.addEventListener('click', () => {
-    state.sidebarSearch = '';
     if (bankCatalogSearchInput) {
       bankCatalogSearchInput.value = '';
       bankCatalogSearchInput.focus();
     }
     btnClearBankCatalogSearch.classList.add('hidden');
-    buildChapterNavigation();
+    if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
+      state.englishSidebarSearch = '';
+      if (window.EnglishBank) window.EnglishBank.buildCatalogTree();
+    } else {
+      state.sidebarSearch = '';
+      buildChapterNavigation();
+    }
   });
 
-  // Batch Expand/Collapse Current Page Analysis (in-place DOM update)
+  // Batch Expand/Collapse Current Page Analysis (subject-aware)
   document.getElementById('btnTogglePageAnalysis')?.addEventListener('click', () => {
-    state.pageAnalysisExpanded = !state.pageAnalysisExpanded;
-    const expand = state.pageAnalysisExpanded;
+    const isEn = typeof isEnglishSubject === 'function' && isEnglishSubject();
+    if (isEn) state.englishPageAnalysisExpanded = !state.englishPageAnalysisExpanded;
+    else state.pageAnalysisExpanded = !state.pageAnalysisExpanded;
+    const expand = isEn ? state.englishPageAnalysisExpanded : state.pageAnalysisExpanded;
     const labelEl = document.getElementById('togglePageAnalysisText');
     if (labelEl) labelEl.textContent = expand ? '收起本页解析' : '展开本页解析';
     document.querySelectorAll('#questionList .question-card').forEach(card => {
@@ -678,11 +767,31 @@ function initEvents() {
       if (panel) panel.classList.toggle('hidden', !expand);
       if (btnText) btnText.textContent = expand ? '收起答案解析' : '查看答案解析';
     });
-    renderMath();
+    if (!isEn) renderMath();
   });
 
-  // Select All (Current Page Only — non-destructive DOM sync)
+  // Select All (Current Page Only — subject-aware)
   document.getElementById('btnSelectAll')?.addEventListener('click', () => {
+    const isEn = typeof isEnglishSubject === 'function' && isEnglishSubject();
+    if (isEn && window.EnglishBank) {
+      const { pageItems } = window.EnglishBank.getPageItems();
+      if (!pageItems.length) {
+        showToast('当前页没有可加入的英语题组', 'info');
+        return;
+      }
+      let added = 0;
+      pageItems.forEach(it => {
+        if (!state.englishSelectedIds.has(it.id)) {
+          state.englishSelectedIds.add(it.id);
+          added++;
+        }
+        if (typeof syncQuestionCardCartDom === 'function') syncQuestionCardCartDom(it.id);
+      });
+      updateStats({ bump: added > 0 });
+      renderBasketDrawer();
+      showToast(added > 0 ? `已将本页 ${added} 个题组加入英语试题篮` : '本页题组已全部在英语试题篮中', added > 0 ? 'success' : 'info');
+      return;
+    }
     const { pageQuestions } = getCurrentPageQuestions();
     if (!pageQuestions.length) {
       showToast('当前页没有可加入的题目', 'info');
@@ -707,25 +816,22 @@ function initEvents() {
     }
   });
 
-  // Filters: Type, Difficulty & Pedagogy
-  document.querySelectorAll('#typeFilters .filter-type-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#typeFilters .filter-type-btn').forEach(b => {
-        b.classList.remove('is-active');
-      });
-      btn.classList.add('is-active');
-      state.typeFilter = btn.getAttribute('data-type');
-      state.currentPage = 1;
-      saveUiPreferences();
-      renderQuestionList();
-    });
+  // Filters: Type, Difficulty & Pedagogy (delegated so Math <-> English toolbar rebuilds keep working)
+  document.getElementById('typeFilters')?.addEventListener('click', (e) => {
+    if (typeof isEnglishSubject === 'function' && isEnglishSubject()) return;
+    const btn = e.target.closest('.filter-type-btn[data-type]');
+    if (!btn) return;
+    document.querySelectorAll('#typeFilters .filter-type-btn').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    state.typeFilter = btn.getAttribute('data-type');
+    state.currentPage = 1;
+    saveUiPreferences();
+    renderQuestionList();
   });
 
   document.querySelectorAll('.filter-pedagogy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-pedagogy-btn').forEach(b => {
-        b.classList.remove('is-active');
-      });
+      document.querySelectorAll('.filter-pedagogy-btn').forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       state.pedagogyFilter = btn.getAttribute('data-pedagogy') || 'all';
       state.currentPage = 1;
@@ -734,17 +840,16 @@ function initEvents() {
     });
   });
 
-  document.querySelectorAll('.filter-diff-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-diff-btn').forEach(b => {
-        b.classList.remove('is-active');
-      });
-      btn.classList.add('is-active');
-      state.diffFilter = btn.getAttribute('data-diff');
-      state.currentPage = 1;
-      saveUiPreferences();
-      renderQuestionList();
-    });
+  document.getElementById('diffFilters')?.addEventListener('click', (e) => {
+    if (typeof isEnglishSubject === 'function' && isEnglishSubject()) return;
+    const btn = e.target.closest('.filter-diff-btn[data-diff]');
+    if (!btn) return;
+    document.querySelectorAll('#diffFilters .filter-diff-btn').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    state.diffFilter = btn.getAttribute('data-diff');
+    state.currentPage = 1;
+    saveUiPreferences();
+    renderQuestionList();
   });
 
   // Search Input, Clear Button & Global "/" Shortcut
@@ -756,8 +861,13 @@ function initEvents() {
       btnClearSearchInput?.classList.toggle('hidden', e.target.value.length === 0);
       clearTimeout(searchDebounceTimer);
       searchDebounceTimer = setTimeout(() => {
-        state.searchKeyword = e.target.value.trim();
-        state.currentPage = 1;
+        if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
+          state.englishSearchKeyword = e.target.value.trim();
+          state.englishCurrentPage = 1;
+        } else {
+          state.searchKeyword = e.target.value.trim();
+          state.currentPage = 1;
+        }
         saveUiPreferences();
         renderQuestionList();
       }, 260);
@@ -769,8 +879,13 @@ function initEvents() {
       searchInputEl.focus();
     }
     btnClearSearchInput.classList.add('hidden');
-    state.searchKeyword = '';
-    state.currentPage = 1;
+    if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
+      state.englishSearchKeyword = '';
+      state.englishCurrentPage = 1;
+    } else {
+      state.searchKeyword = '';
+      state.currentPage = 1;
+    }
     saveUiPreferences();
     renderQuestionList();
   });
@@ -792,7 +907,7 @@ function initEvents() {
     }
   });
 
-  // 教师解析模式（精简复选框交互，兼容分享只读预览态）
+  // 教师解析模式（支持双学科，兼容分享只读预览态）
   const teacherToggle = document.getElementById('toggleTeacherMode');
   if (teacherToggle) {
     teacherToggle.addEventListener('change', (e) => {
@@ -800,14 +915,15 @@ function initEvents() {
       if (state.sharedPaperSession) {
         state.sharedPaperSession.paperViewMode = mode;
       } else {
-        state.paperViewMode = mode;
+        if (typeof isEnglishSubject === 'function' && isEnglishSubject()) state.englishPaperViewMode = mode;
+        else state.paperViewMode = mode;
         saveUiPreferences();
       }
       renderPaper();
     });
   }
 
-  // 单双栏排版切换（兼容分享只读预览态）
+  // 单双栏排版切换（支持双学科，兼容分享只读预览态）
   const layoutSingle = document.getElementById('btnLayoutSingle');
   const layoutDouble = document.getElementById('btnLayoutDouble');
   if (layoutSingle && layoutDouble) {
@@ -815,7 +931,8 @@ function initEvents() {
       if (state.sharedPaperSession) {
         state.sharedPaperSession.isDoubleColumn = false;
       } else {
-        state.isDoubleColumn = false;
+        if (typeof isEnglishSubject === 'function' && isEnglishSubject()) state.englishIsDoubleColumn = false;
+        else state.isDoubleColumn = false;
         saveUiPreferences();
       }
       layoutSingle.classList.add('is-active');
@@ -826,7 +943,8 @@ function initEvents() {
       if (state.sharedPaperSession) {
         state.sharedPaperSession.isDoubleColumn = true;
       } else {
-        state.isDoubleColumn = true;
+        if (typeof isEnglishSubject === 'function' && isEnglishSubject()) state.englishIsDoubleColumn = true;
+        else state.isDoubleColumn = true;
         saveUiPreferences();
       }
       layoutDouble.classList.add('is-active');
@@ -835,7 +953,7 @@ function initEvents() {
     });
   }
 
-  // 题目排列顺序切换（按加入顺序 / 按题型分组）
+  // 题目排列顺序切换（按加入顺序 / 按题型分组，支持双学科）
   function setPaperOrderMode(mode) {
     const nextMode = mode === 'type' ? 'type' : 'added';
     if (state.sharedPaperSession && state.currentView === 'paper') {
@@ -844,21 +962,46 @@ function initEvents() {
       showToast(nextMode === 'added' ? '已切换为：按加入顺序排列' : '已切换为：按题型分组排列', 'info');
       return;
     }
-    state.paperOrderMode = nextMode;
+    if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
+      state.englishPaperOrderMode = nextMode;
+    } else {
+      state.paperOrderMode = nextMode;
+    }
     syncUiToState();
     saveUiPreferences();
     renderBasketDrawer();
     renderPaper();
-    showToast(state.paperOrderMode === 'added' ? '已切换为：按加入顺序排列' : '已切换为：按题型分组排列', 'info');
+    showToast(nextMode === 'added' ? '已切换为：按加入顺序排列' : '已切换为：按题型分组排列', 'info');
   }
   document.getElementById('btnOrderByAdded')?.addEventListener('click', () => setPaperOrderMode('added'));
   document.getElementById('btnOrderByType')?.addEventListener('click', () => setPaperOrderMode('type'));
   document.getElementById('btnDrawerOrderByAdded')?.addEventListener('click', () => setPaperOrderMode('added'));
   document.getElementById('btnDrawerOrderByType')?.addEventListener('click', () => setPaperOrderMode('type'));
 
-  // 课堂投屏讲题（从试卷预览按当前排卷顺序直接进入投屏，兼容分享只读预览态）
+  // 课堂投屏讲题（支持数学与英语双科试卷）
   document.getElementById('btnSpotlightPaper')?.addEventListener('click', () => {
     const shared = state.sharedPaperSession;
+    const isEnPaper = shared ? (shared.subject === 'english') : (typeof isEnglishSubject === 'function' && isEnglishSubject());
+    if (isEnPaper) {
+      const enSelected = shared
+        ? (shared.questionIds || []).map(id => getEnglishQuestionById(id)).filter(Boolean)
+        : (typeof getSelectedEnglishQuestions === 'function' ? getSelectedEnglishQuestions() : []);
+      if (!enSelected.length) {
+        if (typeof showToast === 'function') showToast('当前英语试卷暂无题组，请先选题后再开启课堂投屏', 'warn');
+        return;
+      }
+      const orderMode = shared ? shared.paperOrderMode : state.englishPaperOrderMode;
+      const groups = window.EnglishBank ? window.EnglishBank.getEnglishPaperGroups(enSelected, orderMode) : [['英语', enSelected]];
+      const orderedIds = groups.flatMap(([, list]) => list.map(it => it.id));
+      if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
+        const scopeKey = typeof window.ClassroomSpotlight.resolvePaperScopeKey === 'function'
+          ? window.ClassroomSpotlight.resolvePaperScopeKey(orderedIds)
+          : 'en:draft:paper';
+        window.ClassroomSpotlight.open(orderedIds[0], orderedIds, { scopeKey, subject: 'english' });
+      }
+      return;
+    }
+
     const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
     const selected = shared
       ? (shared.questionIds || []).map(id => byId.get(id)).filter(Boolean)
@@ -885,9 +1028,10 @@ function initEvents() {
     }
   });
 
-  // 整卷截图复制、打印与 Word 导出（Word 导出引擎按需加载，兼容分享只读预览态）
+  // 整卷截图复制、打印与 Word 导出（双科适配，按需加载）
   document.getElementById('btnScreenshotPaper')?.addEventListener('click', () => {
     const shared = state.sharedPaperSession;
+    const isEnPaper = shared ? (shared.subject === 'english') : (typeof isEnglishSubject === 'function' && isEnglishSubject());
     const hasQuestions = shared
       ? (shared.questionIds || []).length > 0
       : (typeof getSelectedQuestions === 'function' && getSelectedQuestions().length > 0);
@@ -897,8 +1041,8 @@ function initEvents() {
     }
     const printArea = document.getElementById('printArea');
     const btn = document.getElementById('btnScreenshotPaper');
-    const isTeacher = (shared ? shared.paperViewMode : state.paperViewMode) === 'teacher';
-    const customTitle = ((shared ? shared.title : state.paperTitle) || '').trim();
+    const isTeacher = (shared ? shared.paperViewMode : (isEnPaper ? state.englishPaperViewMode : state.paperViewMode)) === 'teacher';
+    const customTitle = ((shared ? shared.title : (isEnPaper ? state.englishPaperTitle : state.paperTitle)) || '').trim();
     const baseName = customTitle ? customTitle.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40) : '排版试卷';
     if (printArea && typeof window.captureElementScreenshot === 'function') {
       window.captureElementScreenshot(printArea, btn, {
@@ -913,11 +1057,22 @@ function initEvents() {
   });
   document.getElementById('btnExportWord')?.addEventListener('click', async () => {
     try {
+      const shared = state.sharedPaperSession || null;
+      const isEnPaper = shared ? (shared.subject === 'english') : (typeof isEnglishSubject === 'function' && isEnglishSubject());
+      if (isEnPaper) {
+        if (typeof window.ensureEnglishDocxExportLoaded === 'function') {
+          await window.ensureEnglishDocxExportLoaded();
+        }
+        if (typeof window.exportEnglishWordDoc === 'function') {
+          await window.exportEnglishWordDoc(shared);
+        }
+        return;
+      }
       if (typeof exportWordDoc !== 'function' && typeof window.ensureDocxExportLoaded === 'function') {
         await window.ensureDocxExportLoaded();
       }
       if (typeof exportWordDoc === 'function') {
-        await exportWordDoc(state.sharedPaperSession || null);
+        await exportWordDoc(shared);
       }
     } catch (err) {
       console.error('Failed to run Word export:', err);
@@ -971,34 +1126,71 @@ function bootstrapApp() {
         return true;
       }
     }
+    if (/^#\/en\/papers\/featured(?:\/|$)/.test(h)) {
+      if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {
+        window.MyPapersModule.setActiveTab('featured', { skipRender: true });
+      }
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('english', { targetView: 'myPapers', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    if (/^#\/en\/papers(?:\/|$)/.test(h)) {
+      if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {
+        window.MyPapersModule.setActiveTab('mine', { skipRender: true });
+      }
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('english', { targetView: 'myPapers', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    if (/^#\/en\/paper(?:\/|$)/.test(h)) {
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('english', { targetView: 'paper', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    if (/^#\/en\/bank(?:\/|$)/.test(h) || h === '#/en') {
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('english', { targetView: 'bank', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    const goMathView = (targetView) => {
+      if (typeof isEnglishSubject === 'function' && isEnglishSubject() && typeof window.switchSubject === 'function') {
+        window.switchSubject('math', { targetView, skipHashSync: true, silent: true });
+      } else {
+        switchView(targetView, { skipHashSync: true });
+      }
+    };
     if (/^#\/procedural(?:\/|$)/.test(h)) {
-      switchView('procedural', { skipHashSync: true });
+      goMathView('procedural');
       return true;
     }
     if (/^#\/papers\/featured(?:\/|$)/.test(h)) {
       if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {
         window.MyPapersModule.setActiveTab('featured', { skipRender: true });
       }
-      switchView('myPapers', { skipHashSync: true });
+      goMathView('myPapers');
       return true;
     }
     if (/^#\/papers(?:\/|$)/.test(h)) {
       if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {
         window.MyPapersModule.setActiveTab('mine', { skipRender: true });
       }
-      switchView('myPapers', { skipHashSync: true });
+      goMathView('myPapers');
       return true;
     }
     if (/^#\/paper(?:\/|$)/.test(h)) {
-      switchView('paper', { skipHashSync: true });
+      goMathView('paper');
       return true;
     }
     if (/^#\/graph(?:\/|$)/.test(h)) {
-      switchView('graph', { skipHashSync: true });
+      goMathView('graph');
       return true;
     }
     if (/^#\/bank(?:\/|$)/.test(h)) {
-      switchView('bank', { skipHashSync: true });
+      goMathView('bank');
       return true;
     }
     return false;

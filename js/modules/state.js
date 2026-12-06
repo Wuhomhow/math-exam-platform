@@ -446,23 +446,111 @@
 
     // Restore the basket on this browser; keep the built-in selection for first-time visitors.
     const BASKET_STORAGE_KEY = 'mathQuestionBank:selectedIds:v3';
+    const ENGLISH_BASKET_STORAGE_KEY = 'mathQuestionBank:englishSelectedIds:v1';
+    const ENGLISH_UI_PREFS_STORAGE_KEY = 'mathQuestionBank:englishUiPreferences:v1';
     const ANSWER_SPACE_STORAGE_KEY = 'mathQuestionBank:answerSpaceHeights:v1';
     const LAST_VIEW_STORAGE_KEY = 'mathQuestionBank:lastView:v1';
     const UI_PREFS_STORAGE_KEY = 'mathQuestionBank:uiPreferences:v2';
     const MY_PAPERS_STORAGE_KEY = 'mathQuestionBank:myPapers:v1';
     const MY_FOLDERS_STORAGE_KEY = 'mathQuestionBank:myPaperFolders:v1';
 
+    // Lightweight metadata index of the 8 Guangdong famous English exam papers
+    // so "平台精选卷" can display them immediately without eagerly loading the 2.8MB English bank.
+    window.ENGLISH_FAMOUS_PAPERS_META = [
+      {
+        id: 'paper_zs_yz_7a',
+        title: '广东中山市第一中学2026-2027学年第一学期中段抽查调研七年级英语试题',
+        shortTitle: '中山市第一中学 2026-2027 七上中段抽查调研',
+        school: '中山市第一中学', city: '中山市', year: '2026-2027学年',
+        grade: '初一', gradeLabel: '七年级', semester: '上册', fullSemester: '七年级上册',
+        paperType: '期中考试', subject: 'english',
+        itemIds: ['paper_zs_yz_7a_1','paper_zs_yz_7a_2','paper_zs_yz_7a_3','paper_zs_yz_7a_4','paper_zs_yz_7a_5','paper_zs_yz_7a_6','paper_zs_yz_7a_7','paper_zs_yz_7a_8','paper_zs_yz_7a_9']
+      },
+      {
+        id: 'paper_hy_gm_7a',
+        title: '广东河源市源城区光明学校2026-2027学年第一学期第一次学情调研七年级英语试题',
+        shortTitle: '河源光明学校 2026-2027 七上第一次学情调研',
+        school: '河源市源城区光明学校', city: '河源市', year: '2026-2027学年',
+        grade: '初一', gradeLabel: '七年级', semester: '上册', fullSemester: '七年级上册',
+        paperType: '月考', subject: 'english',
+        itemIds: ['paper_hy_gm_7a_1','paper_hy_gm_7a_2','paper_hy_gm_7a_3','paper_hy_gm_7a_4','paper_hy_gm_7a_5','paper_hy_gm_7a_6','paper_hy_gm_7a_7','paper_hy_gm_7a_8']
+      },
+      {
+        id: 'paper_zh_wy_8a',
+        title: '广东珠海市文园中学（集团）2026-2027年度第一学期阶段学情自测八年级英语试卷',
+        shortTitle: '珠海文园中学 2026-2027 八上阶段学情自测',
+        school: '珠海市文园中学（集团）', city: '珠海市', year: '2026-2027学年',
+        grade: '初二', gradeLabel: '八年级', semester: '上册', fullSemester: '八年级上册',
+        paperType: '阶段检测', subject: 'english',
+        itemIds: ['paper_zh_wy_8a_1','paper_zh_wy_8a_2','paper_zh_wy_8a_3','paper_zh_wy_8a_4','paper_zh_wy_8a_5','paper_zh_wy_8a_6','paper_zh_wy_8a_7','paper_zh_wy_8a_8','paper_zh_wy_8a_9']
+      },
+      {
+        id: 'paper_st_lh_8a',
+        title: '广东汕头市龙湖实验中学2026-2027学年上学期阶段质量检测卷初二英语',
+        shortTitle: '汕头龙湖实验中学 2026-2027 八上阶段质量检测',
+        school: '汕头市龙湖实验中学', city: '汕头市', year: '2026-2027学年',
+        grade: '初二', gradeLabel: '八年级', semester: '上册', fullSemester: '八年级上册',
+        paperType: '阶段检测', subject: 'english',
+        itemIds: ['paper_st_lh_8a_1','paper_st_lh_8a_2','paper_st_lh_8a_3','paper_st_lh_8a_4','paper_st_lh_8a_5','paper_st_lh_8a_6','paper_st_lh_8a_7']
+      },
+      {
+        id: 'paper_zh_jz_8a',
+        title: '广东珠海市九洲中学教育集团2026-2027学年第一学期阶段学情自测八年级英语试卷',
+        shortTitle: '珠海九洲中学 2026-2027 八上阶段学情自测',
+        school: '珠海市九洲中学教育集团', city: '珠海市', year: '2026-2027学年',
+        grade: '初二', gradeLabel: '八年级', semester: '上册', fullSemester: '八年级上册',
+        paperType: '阶段检测', subject: 'english',
+        itemIds: ['paper_zh_jz_8a_1','paper_zh_jz_8a_2','paper_zh_jz_8a_3','paper_zh_jz_8a_4','paper_zh_jz_8a_5','paper_zh_jz_8a_6','paper_zh_jz_8a_7','paper_zh_jz_8a_8']
+      },
+      {
+        id: 'paper_dg_hm_8a',
+        title: '广东东莞市虎门第三中学等校2026-2027学年第一学期阶段学情质量自查八年级英语科目',
+        shortTitle: '东莞虎门三中等校 2026-2027 八上阶段质量自查',
+        school: '东莞市虎门第三中学等校', city: '东莞市', year: '2026-2027学年',
+        grade: '初二', gradeLabel: '八年级', semester: '上册', fullSemester: '八年级上册',
+        paperType: '阶段检测', subject: 'english',
+        itemIds: ['paper_dg_hm_8a_1','paper_dg_hm_8a_2','paper_dg_hm_8a_3','paper_dg_hm_8a_4','paper_dg_hm_8a_5','paper_dg_hm_8a_6','paper_dg_hm_8a_7','paper_dg_hm_8a_8']
+      },
+      {
+        id: 'paper_dg_zx_8a',
+        title: '广东东莞市竹溪中学2026-2027学年第一学期八年级英语阶段学情自测',
+        shortTitle: '东莞竹溪中学 2026-2027 八上阶段学情自测',
+        school: '东莞市竹溪中学', city: '东莞市', year: '2026-2027学年',
+        grade: '初二', gradeLabel: '八年级', semester: '上册', fullSemester: '八年级上册',
+        paperType: '阶段检测', subject: 'english',
+        itemIds: ['paper_dg_zx_8a_1','paper_dg_zx_8a_2','paper_dg_zx_8a_3','paper_dg_zx_8a_4','paper_dg_zx_8a_5','paper_dg_zx_8a_6','paper_dg_zx_8a_7','paper_dg_zx_8a_8']
+      },
+      {
+        id: 'paper_jm_gk_9a',
+        title: '广东省江门市港口中学2026-2027学年九年级上学期第一次月考英语试题',
+        shortTitle: '江门港口中学 2026-2027 九上第一次月考',
+        school: '江门市港口中学', city: '江门市', year: '2026-2027学年',
+        grade: '初三', gradeLabel: '九年级', semester: '上册', fullSemester: '九年级上册',
+        paperType: '月考', subject: 'english',
+        itemIds: ['paper_jm_gk_9a_1','paper_jm_gk_9a_2','paper_jm_gk_9a_3','paper_jm_gk_9a_4','paper_jm_gk_9a_5','paper_jm_gk_9a_6','paper_jm_gk_9a_7','paper_jm_gk_9a_8']
+      }
+    ];
+
+    function getEnglishFamousPapers() {
+      if (Array.isArray(window.ENGLISH_FAMOUS_PAPERS) && window.ENGLISH_FAMOUS_PAPERS.length > 0) {
+        return window.ENGLISH_FAMOUS_PAPERS;
+      }
+      return window.ENGLISH_FAMOUS_PAPERS_META || [];
+    }
+    window.getEnglishFamousPapers = getEnglishFamousPapers;
+
     function getAllFeaturedPapers() {
       const result = [];
       const seenIds = new Set();
 
-      // 1. 内置索引型成品卷 (CUSTOM_FINISHED_PAPERS)
+      // 1. 内置索引型成品卷 (CUSTOM_FINISHED_PAPERS - 数学)
       (window.CUSTOM_FINISHED_PAPERS || []).forEach((p, idx) => {
         const fid = `featured_custom_${p.id}`;
         if (seenIds.has(fid)) return;
         seenIds.add(fid);
         result.push({
           id: fid,
+          subject: 'math',
           sourceType: 'featured',
           title: p.title,
           subtitle: `${p.grade || ''}${p.semester || ''} · 平台精选专题卷`.trim(),
@@ -478,7 +566,7 @@
         });
       });
 
-      // 2. 题库章节型成品卷 (FINISHED_PAPER_CHAPTERS)
+      // 2. 题库章节型成品卷 (FINISHED_PAPER_CHAPTERS - 数学)
       const chapterMap = new Map();
       (Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : []).forEach((q, idx) => {
         const ch = String(q.chapter || '').trim();
@@ -490,6 +578,7 @@
           const isUnit = /单元测试|测试卷/.test(cleanLabel);
           chapterMap.set(ch, {
             id: `featured_ch_${chapterMap.size + 1}_${encodeURIComponent(ch).slice(0, 24)}`,
+            subject: 'math',
             sourceType: 'featured',
             chapterKey: ch,
             title: cleanLabel,
@@ -506,6 +595,34 @@
           });
         }
         chapterMap.get(ch).questionIds.push(q.id);
+      });
+
+      // 3. 广东英语名校真题卷 (ENGLISH_FAMOUS_PAPERS - 英语)
+      getEnglishFamousPapers().forEach((p, idx) => {
+        const fid = p.id;
+        if (seenIds.has(fid)) return;
+        seenIds.add(fid);
+        result.push({
+          id: fid,
+          subject: 'english',
+          sourceType: 'featured',
+          title: p.title,
+          shortTitle: p.shortTitle || p.title,
+          subtitle: `${p.city || ''}${p.school ? ' · ' + p.school : ''} · ${p.year || ''}`.replace(/^ · | · $/g, ''),
+          school: p.school || '',
+          city: p.city || '',
+          year: p.year || '',
+          paperType: p.paperType || '真题卷',
+          grade: p.grade || '初一',
+          semester: p.semester || '上册',
+          tags: ['平台精选', '名校真题', p.paperType || '阶段检测', p.city || '广东'].filter(Boolean),
+          questionIds: Array.isArray(p.itemIds) ? p.itemIds.slice() : [],
+          paperOrderMode: 'type',
+          paperViewMode: 'student',
+          isDoubleColumn: false,
+          answerSpaceHeights: {},
+          order: 300 + idx
+        });
       });
 
       const gradeOrder = ['六年级', '初一', '初二', '初三', '高一', '高二', '高三', '其他年级'];
@@ -527,7 +644,9 @@
         if (!saved) return [];
         const parsed = JSON.parse(saved);
         if (!Array.isArray(parsed)) return [];
-        return parsed.filter(p => p && typeof p === 'object' && typeof p.id === 'string' && Array.isArray(p.questionIds));
+        return parsed
+          .filter(p => p && typeof p === 'object' && typeof p.id === 'string' && Array.isArray(p.questionIds))
+          .map(p => ({ ...p, subject: p.subject === 'english' ? 'english' : 'math' }));
       } catch (error) {
         return [];
       }
@@ -587,8 +706,54 @@
         };
         localStorage.setItem(UI_PREFS_STORAGE_KEY, JSON.stringify(prefs));
         localStorage.setItem(LAST_VIEW_STORAGE_KEY, state.currentView);
+        saveEnglishUiPreferences();
       } catch (error) {
         // Continue if storage is restricted
+      }
+    }
+
+    function saveEnglishUiPreferences() {
+      try {
+        const enPrefs = {
+          englishSidebarGrade: state.englishSidebarGrade || '初一',
+          englishCatalogFilter: state.englishCatalogFilter || 'all',
+          englishTypeFilter: state.englishTypeFilter || 'all',
+          englishDiffFilter: state.englishDiffFilter || 'all',
+          englishSearchKeyword: state.englishSearchKeyword || '',
+          englishCurrentPage: state.englishCurrentPage || 1,
+          englishPaperViewMode: state.englishPaperViewMode || 'student',
+          englishPaperOrderMode: state.englishPaperOrderMode || 'type',
+          englishIsDoubleColumn: Boolean(state.englishIsDoubleColumn),
+          englishActivePaperId: state.englishActivePaperId || null,
+          englishPaperTitle: state.englishPaperTitle || '初中英语练习卷',
+          englishPaperSubtitle: state.englishPaperSubtitle || ''
+        };
+        localStorage.setItem(ENGLISH_UI_PREFS_STORAGE_KEY, JSON.stringify(enPrefs));
+      } catch (error) {
+        // Ignore storage errors
+      }
+    }
+
+    function restoreEnglishUiPreferences() {
+      try {
+        const saved = localStorage.getItem(ENGLISH_UI_PREFS_STORAGE_KEY);
+        if (!saved) return;
+        const p = JSON.parse(saved);
+        if (!p || typeof p !== 'object') return;
+        if (['all', '初一', '初二', '初三'].includes(p.englishSidebarGrade)) state.englishSidebarGrade = p.englishSidebarGrade;
+        if (typeof p.englishCatalogFilter === 'string') state.englishCatalogFilter = p.englishCatalogFilter;
+        if (typeof p.englishTypeFilter === 'string') state.englishTypeFilter = p.englishTypeFilter;
+        if (typeof p.englishDiffFilter === 'string') state.englishDiffFilter = p.englishDiffFilter;
+        if (typeof p.englishSearchKeyword === 'string') state.englishSearchKeyword = p.englishSearchKeyword;
+        if (Number.isInteger(p.englishCurrentPage) && p.englishCurrentPage >= 1) state.englishCurrentPage = p.englishCurrentPage;
+        if (p.englishPaperViewMode === 'student' || p.englishPaperViewMode === 'teacher') state.englishPaperViewMode = p.englishPaperViewMode;
+        if (p.englishPaperOrderMode === 'added' || p.englishPaperOrderMode === 'type') state.englishPaperOrderMode = p.englishPaperOrderMode;
+        if (typeof p.englishIsDoubleColumn === 'boolean') state.englishIsDoubleColumn = p.englishIsDoubleColumn;
+        if (typeof p.englishActivePaperId === 'string' && p.englishActivePaperId) state.englishActivePaperId = p.englishActivePaperId;
+        if (typeof p.englishPaperTitle === 'string' && p.englishPaperTitle.trim()) state.englishPaperTitle = p.englishPaperTitle;
+        if (typeof p.englishPaperSubtitle === 'string') state.englishPaperSubtitle = p.englishPaperSubtitle;
+      } catch (error) {
+        // Keep defaults
       }
     }
 
@@ -657,6 +822,31 @@
       }
     }
 
+    function restoreEnglishBasketFromStorage() {
+      try {
+        const saved = localStorage.getItem(ENGLISH_BASKET_STORAGE_KEY);
+        if (saved === null) return;
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return;
+        if (Array.isArray(window.ENGLISH_QUESTION_BANK) && window.ENGLISH_QUESTION_BANK.length > 0) {
+          const validIds = new Set(window.ENGLISH_QUESTION_BANK.map(item => item.id));
+          state.englishSelectedIds = new Set(parsed.filter(id => typeof id === 'string' && validIds.has(id)));
+        } else {
+          state.englishSelectedIds = new Set(parsed.filter(id => typeof id === 'string' && id.trim()));
+        }
+      } catch (error) {
+        // Keep in-memory English basket
+      }
+    }
+
+    function saveEnglishBasketToStorage() {
+      try {
+        localStorage.setItem(ENGLISH_BASKET_STORAGE_KEY, JSON.stringify([...state.englishSelectedIds]));
+      } catch (error) {
+        // Keep in-memory English basket
+      }
+    }
+
     function restoreAnswerSpaceHeights() {
       try {
         const saved = localStorage.getItem(ANSWER_SPACE_STORAGE_KEY);
@@ -681,14 +871,19 @@
 
     // Application State (Cold-start empty basket; featured papers live in 我的组卷 -> 平台精选)
     const state = {
+      currentSubject: 'math', // 'math' | 'english' (always defaults to math on cold start)
       currentView: 'bank', // 'bank' | 'myPapers' | 'paper' | 'graph' | 'procedural'
       selectedIds: new Set(),
+      englishSelectedIds: new Set(),
       myPapers: [],
       paperFolders: [],
       sharedPaperSession: null,
       activePaperId: null,
+      englishActivePaperId: null,
       paperTitle: '',
       paperSubtitle: '',
+      englishPaperTitle: '初中英语练习卷',
+      englishPaperSubtitle: '',
       answerSpaceHeights: {},
       sidebarGrade: '初一',
       sidebarSearch: '',
@@ -703,6 +898,19 @@
       isDoubleColumn: false,
       currentPage: 1,
       pageSize: 15,
+      // English subject independent state
+      englishSidebarGrade: '初一',
+      englishSidebarSearch: '',
+      englishCatalogFilter: 'all', // 'all' | 'sem:初一|上册' | 'type:初一|上册|语法选择' | 'famous:paper_id'
+      englishTypeFilter: 'all',
+      englishDiffFilter: 'all',
+      englishSearchKeyword: '',
+      englishPageAnalysisExpanded: false,
+      englishPaperViewMode: 'student',
+      englishPaperOrderMode: 'type',
+      englishIsDoubleColumn: false,
+      englishCurrentPage: 1,
+      englishPageSize: 10,
       quizAnswers: {},
       quizSubmitted: false,
       quizStartTime: null,
@@ -711,10 +919,15 @@
     state.myPapers = restoreMyPapersFromStorage();
     state.paperFolders = restorePaperFoldersFromStorage();
     restoreBasketFromStorage();
+    restoreEnglishBasketFromStorage();
     restoreAnswerSpaceHeights();
     restoreUiPreferences();
+    restoreEnglishUiPreferences();
     if (state.activePaperId && !state.myPapers.some(p => p.id === state.activePaperId)) {
       state.activePaperId = null;
+    }
+    if (state.englishActivePaperId && !state.myPapers.some(p => p.id === state.englishActivePaperId)) {
+      state.englishActivePaperId = null;
     }
     try {
       const lastView = localStorage.getItem(LAST_VIEW_STORAGE_KEY);
@@ -723,7 +936,42 @@
       // Open the default question bank when browser storage is unavailable.
     }
 
+    function isEnglishSubject() {
+      return state.currentSubject === 'english';
+    }
+    window.isEnglishSubject = isEnglishSubject;
+
+    function getActiveSelectedIds() {
+      return isEnglishSubject() ? state.englishSelectedIds : state.selectedIds;
+    }
+    window.getActiveSelectedIds = getActiveSelectedIds;
+
+    function getEnglishBank() {
+      return Array.isArray(window.ENGLISH_QUESTION_BANK) ? window.ENGLISH_QUESTION_BANK : [];
+    }
+    window.getEnglishBank = getEnglishBank;
+
+    let _englishByIdCache = null;
+    let _englishByIdCacheLen = -1;
+    function getEnglishQuestionById(id) {
+      const bank = getEnglishBank();
+      if (!_englishByIdCache || _englishByIdCacheLen !== bank.length) {
+        _englishByIdCache = new Map(bank.map(item => [item.id, item]));
+        _englishByIdCacheLen = bank.length;
+      }
+      return _englishByIdCache.get(id) || null;
+    }
+    window.getEnglishQuestionById = getEnglishQuestionById;
+
+    function getSelectedEnglishQuestions() {
+      return [...state.englishSelectedIds].map(id => getEnglishQuestionById(id)).filter(Boolean);
+    }
+    window.getSelectedEnglishQuestions = getSelectedEnglishQuestions;
+
     function getSelectedQuestions() {
+      if (isEnglishSubject()) {
+        return getSelectedEnglishQuestions();
+      }
       const byId = new Map(QUESTION_BANK.map(question => [question.id, question]));
       return [...state.selectedIds].map(id => byId.get(id)).filter(Boolean);
     }
@@ -739,6 +987,45 @@
     }
 
     function moveSelectedQuestion(id, offset) {
+      if (isEnglishSubject()) {
+        const orderedIds = [...state.englishSelectedIds];
+        const index = orderedIds.indexOf(id);
+        if (index < 0) return;
+        let targetIndex = -1;
+        if (state.englishPaperOrderMode === 'added') {
+          targetIndex = index + offset;
+          if (targetIndex < 0 || targetIndex >= orderedIds.length) return;
+        } else {
+          if (window.EnglishBank && typeof window.EnglishBank.getEnglishPaperGroups === 'function') {
+            const groups = window.EnglishBank.getEnglishPaperGroups(getSelectedEnglishQuestions(), state.englishPaperOrderMode);
+            const grp = groups.find(g => g.items.some(it => it.id === id));
+            if (!grp) return;
+            const posInGrp = grp.items.findIndex(it => it.id === id);
+            const targetInGrp = posInGrp + offset;
+            if (targetInGrp < 0 || targetInGrp >= grp.items.length) return;
+            targetIndex = orderedIds.indexOf(grp.items[targetInGrp].id);
+            if (targetIndex < 0) return;
+          } else {
+            const movingItem = getEnglishQuestionById(id);
+            const movingType = movingItem ? movingItem.type : '';
+            if (!movingType) return;
+            const sameTypePositions = orderedIds
+              .map((qid, pos) => (getEnglishQuestionById(qid)?.type === movingType ? pos : -1))
+              .filter(pos => pos >= 0);
+            const typePos = sameTypePositions.indexOf(index);
+            const targetTypePos = typePos + offset;
+            if (targetTypePos < 0 || targetTypePos >= sameTypePositions.length) return;
+            targetIndex = sameTypePositions[targetTypePos];
+          }
+        }
+        [orderedIds[index], orderedIds[targetIndex]] = [orderedIds[targetIndex], orderedIds[index]];
+        state.englishSelectedIds = new Set(orderedIds);
+        updateStats();
+        renderBasketDrawer();
+        if (state.currentView === 'paper') renderPaper();
+        return;
+      }
+
       const orderedIds = [...state.selectedIds];
       const index = orderedIds.indexOf(id);
       if (index < 0) return;
@@ -767,14 +1054,19 @@
 
     function reorderSelectedQuestion(draggedId, targetId, placeAfter = false) {
       if (!draggedId || !targetId || draggedId === targetId) return;
-      const orderedIds = [...state.selectedIds];
+      const targetSet = isEnglishSubject() ? state.englishSelectedIds : state.selectedIds;
+      const orderedIds = [...targetSet];
       const fromIdx = orderedIds.indexOf(draggedId);
       if (fromIdx < 0) return;
       orderedIds.splice(fromIdx, 1);
       const toIdx = orderedIds.indexOf(targetId);
       if (toIdx < 0) return;
       orderedIds.splice(placeAfter ? toIdx + 1 : toIdx, 0, draggedId);
-      state.selectedIds = new Set(orderedIds);
+      if (isEnglishSubject()) {
+        state.englishSelectedIds = new Set(orderedIds);
+      } else {
+        state.selectedIds = new Set(orderedIds);
+      }
       updateStats();
       renderBasketDrawer();
       if (state.currentView === 'paper') renderPaper();

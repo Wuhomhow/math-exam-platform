@@ -133,7 +133,6 @@
     .btn-primary,
     #btnOpenBasket,
     #btnDrawerGoPaper,
-    #btnPrintPaper,
     #btnExportWord,
     .btn-toggle-cart:not(.is-remove),
     .btn-sim-toggle-cart:not(.is-remove) {
@@ -145,7 +144,6 @@
     .btn-primary:hover,
     #btnOpenBasket:hover,
     #btnDrawerGoPaper:hover,
-    #btnPrintPaper:hover,
     #btnExportWord:hover,
     .btn-toggle-cart:not(.is-remove):hover,
     .btn-sim-toggle-cart:not(.is-remove):hover {
@@ -181,7 +179,6 @@
     #btnOpenGuide,
     #btnSelectAll,
     #btnTogglePageAnalysis,
-    #btnBackToBank,
     .page-nav-btn:not(.is-active) {
       background-color: var(--color-card-bg);
       color: var(--color-text-main);
@@ -192,11 +189,122 @@
     #btnOpenGuide:hover,
     #btnSelectAll:hover,
     #btnTogglePageAnalysis:hover,
-    #btnBackToBank:hover,
     .page-nav-btn:not(.is-active):hover {
       background-color: var(--color-primary-bg);
       border-color: var(--color-primary-border);
       color: var(--color-primary);
+    }
+
+    /* 试卷预览工具栏：单行极简布局、无框导航、组合主按钮与下拉浮层 */
+    .paper-nav-ghost {
+      background-color: transparent;
+      color: var(--color-text-secondary);
+      border: 1px solid transparent;
+      border-radius: 8px;
+    }
+    .paper-nav-ghost:hover {
+      background-color: rgba(0, 0, 0, 0.045);
+      color: var(--color-text-main);
+    }
+    #btnBackToMyPapers.paper-nav-ghost {
+      color: var(--color-text-main);
+    }
+    .paper-toolbar-sep {
+      width: 1px;
+      height: 15px;
+      background-color: rgba(0, 0, 0, 0.10);
+      flex-shrink: 0;
+    }
+    .paper-meta-pill {
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-secondary);
+      border-radius: 8px;
+    }
+    .paper-util-btn {
+      background-color: transparent;
+      color: var(--color-text-secondary);
+      border: 1px solid transparent;
+      border-radius: 8px;
+    }
+    .paper-util-btn:hover {
+      background-color: var(--color-primary-bg);
+      color: var(--color-primary);
+    }
+    .paper-util-btn.is-dirty {
+      background-color: var(--color-primary-bg);
+      color: var(--color-primary);
+      border-color: var(--color-primary-border);
+      font-weight: 600;
+    }
+    .paper-util-btn.is-synced {
+      color: var(--color-text-muted);
+    }
+    .paper-util-btn.is-synced:hover {
+      color: var(--color-primary);
+    }
+
+    /* 导出 Word | ▾ 组合主按钮（Apple Split CTA） */
+    .paper-split-primary {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: var(--radius-btn);
+      background-color: var(--color-primary);
+      box-shadow: 0 1px 2px rgba(0, 113, 227, 0.20);
+      overflow: hidden;
+    }
+    .paper-split-primary > #btnExportWord {
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .paper-split-divider {
+      width: 1px;
+      background-color: rgba(255, 255, 255, 0.24);
+      margin: 5px 0;
+      flex-shrink: 0;
+    }
+    .paper-split-caret {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      color: #FFFFFF;
+      background-color: var(--color-primary);
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+    }
+    .paper-split-caret:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    /* 工具栏下拉浮层（排版设置 / 更多导出） */
+    .paper-toolbar-popover {
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    .paper-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-align: left;
+      color: var(--color-text-main);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+    .paper-menu-item:hover {
+      background-color: var(--color-primary-bg);
+      color: var(--color-primary);
+    }
+    .paper-menu-item:disabled {
+      opacity: 0.55;
+      pointer-events: none;
     }
 
     /* 清空等语义危险次级按钮 */
@@ -2541,4 +2649,548 @@
 #classroomSpotlightModal .en-passage-wrap .match-table td,
 #classroomSpotlightModal .en-passage-wrap .en-cloze-ans-lines {
   font-size: 0.93em;
+}
+
+
+/* ==========================================================================
+   Word 页面视图多页排版样式（A4 纵向单栏 / A4 横向双栏 / 页眉页脚 / 装订线 / 状态栏）
+   ========================================================================== */
+.paper-word-viewport {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px 36px;
+  border-radius: 18px;
+  background-color: #E8E9ED;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow-x: auto;
+}
+
+.paper-source-staging {
+  position: fixed;
+  left: -99999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+  font-family: "Times New Roman", "SimSun", "Songti SC", "Noto Serif SC", serif;
+  font-size: 14px;
+  line-height: 1.56;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.paper-zoom-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.word-pages-stack.paper-sheet {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  transform-origin: top center;
+}
+
+/* 单张模拟 Word 纸张（10.5pt 五号宋体 + Times New Roman，精确对齐 docx-export.js） */
+.word-page {
+  position: relative;
+  box-sizing: border-box;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  color: #111111;
+  font-family: "Times New Roman", "SimSun", "Songti SC", "Noto Serif SC", serif;
+  font-size: 14px;
+  line-height: 1.56;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+/* 对齐 Word 公式字号（10.5pt）并还原 Word <m:smallFrac val=0/> 行内分式高度 */
+.word-page .katex,
+.paper-source-staging .katex {
+  font-size: 1.02em !important;
+}
+.word-page .katex .mfrac,
+.paper-source-staging .katex .mfrac {
+  font-size: 1.16em;
+}
+/* 消除题干表格后多余的空行与连续双换行 */
+.word-page .question-item br + br,
+.paper-source-staging .question-item br + br,
+.word-page .question-item table + br,
+.paper-source-staging .question-item table + br {
+  display: none;
+}
+
+/* 卷首标题区：对齐 Word 导出（16pt 黑体居中无下横线，10pt 考生信息栏） */
+.word-page #paperHeaderSection,
+.paper-source-staging #paperHeaderSection {
+  border-bottom: none !important;
+  padding-bottom: 2px !important;
+  margin-bottom: 10px !important;
+}
+.word-page #paperEditableTitle,
+.paper-source-staging #paperEditableTitle {
+  font-family: "SimHei", "PingFang SC", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-size: 21.3px !important;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #000000;
+}
+.word-page .paper-student-info-row,
+.paper-source-staging .paper-student-info-row {
+  font-family: "SimSun", "Songti SC", serif !important;
+  font-size: 13.3px !important;
+  color: #111111 !important;
+  letter-spacing: 0.02em !important;
+  padding-top: 4px !important;
+}
+
+/* Word 经典四角页边距微标（L 形裁切线，打印与截图自动隐藏） */
+.word-crop-mark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.word-crop-mark.is-tl {
+  top: calc(var(--word-pad-top, 76px) - 12px);
+  left: calc(var(--word-pad-left, 76px) - 12px);
+  border-right: 1px solid #94A3B8;
+  border-bottom: 1px solid #94A3B8;
+}
+.word-crop-mark.is-tr {
+  top: calc(var(--word-pad-top, 76px) - 12px);
+  right: calc(var(--word-pad-right, 76px) - 12px);
+  border-left: 1px solid #94A3B8;
+  border-bottom: 1px solid #94A3B8;
+}
+.word-crop-mark.is-bl {
+  bottom: calc(var(--word-pad-bottom, 76px) - 12px);
+  left: calc(var(--word-pad-left, 76px) - 12px);
+  border-right: 1px solid #94A3B8;
+  border-top: 1px solid #94A3B8;
+}
+.word-crop-mark.is-br {
+  bottom: calc(var(--word-pad-bottom, 76px) - 12px);
+  right: calc(var(--word-pad-right, 76px) - 12px);
+  border-left: 1px solid #94A3B8;
+  border-top: 1px solid #94A3B8;
+}
+
+/* 页眉与页脚（对齐 docx-export.js 的 9pt = 12px 灰字居中样式） */
+.word-page-header {
+  position: absolute;
+  top: 34px;
+  left: var(--word-pad-left, 76px);
+  right: var(--word-pad-right, 76px);
+  padding-bottom: 4px;
+  border-bottom: 1px solid #CCCCCC;
+  text-align: center;
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.word-page-footer {
+  position: absolute;
+  bottom: 32px;
+  left: var(--word-pad-left, 76px);
+  right: var(--word-pad-right, 76px);
+  text-align: center;
+  font-size: 12px;
+  color: #666666;
+  font-family: "Times New Roman", "SimSun", "Songti SC", serif;
+  letter-spacing: 0.02em;
+}
+
+/* 左侧传统试卷装订线 / 密封线 */
+.word-binding-gutter {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 14px;
+  width: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  color: #475569;
+  font-family: "Songti SC", "SimSun", serif;
+}
+.word-binding-fields {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 11.5px;
+  color: #334155;
+  letter-spacing: 0.06em;
+  height: 88%;
+}
+.word-binding-line-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.word-binding-dash {
+  flex: 1;
+  width: 0;
+  border-left: 1.25px dashed #94A3B8;
+}
+.word-binding-text {
+  writing-mode: vertical-rl;
+  font-size: 10.5px;
+  color: #64748B;
+  letter-spacing: 0.35em;
+  white-space: nowrap;
+}
+
+/* 纸张正文区与真双栏布局 */
+.word-page-body {
+  flex: 1;
+  min-width: 0;
+}
+.word-col-single {
+  display: flex;
+  flex-direction: column;
+}
+.word-cols-double {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  position: relative;
+}
+.word-cols-double::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background-color: rgba(148, 163, 184, 0.25);
+  pointer-events: none;
+}
+.word-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 纸张内大题标题、题目块与 4/2/1 列选项（精确对齐 Word 导出） */
+.word-section-heading {
+  font-family: "SimHei", "PingFang SC", "Heiti SC", "Microsoft YaHei", sans-serif !important;
+  font-size: 14.7px !important;
+  line-height: 1.45 !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-top: 10px !important;
+  margin-bottom: 5px !important;
+}
+.word-section-heading.is-subsequent-part {
+  margin-top: 14px !important;
+}
+.word-question-block {
+  margin: 0 !important;
+  padding: 5px 0 3px 0 !important;
+  line-height: 1.56 !important;
+  font-size: 14px !important;
+}
+/* 题干分段缩进与图片尺寸（严格对齐 docx-export.js：次行缩进 24px、单栏图 262×220px、双栏图 173×152px） */
+.word-stem-line.is-sub {
+  padding-left: 24px;
+  margin-top: 2px;
+}
+.word-stem-table-wrap {
+  margin: 4px 0;
+}
+.word-stem-img-wrap {
+  padding-left: 24px;
+  margin: 4px 0;
+}
+.word-page .question-item img.word-stem-img,
+.paper-source-staging .question-item img.word-stem-img,
+.word-page:not(.is-english-paper) .word-stem-line img,
+.paper-source-staging:not(.is-english-paper) .word-stem-line img,
+.word-page:not(.is-english-paper) .word-stem-img-wrap img,
+.paper-source-staging:not(.is-english-paper) .word-stem-img-wrap img,
+.word-page:not(.is-english-paper) .word-teacher-line img,
+.paper-source-staging:not(.is-english-paper) .word-teacher-line img {
+  max-width: 262px !important;
+  max-height: 220px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+.word-page.is-double-col .question-item img.word-stem-img,
+.paper-source-staging.is-double-col .question-item img.word-stem-img,
+.word-page.is-double-col:not(.is-english-paper) .word-stem-line img,
+.paper-source-staging.is-double-col:not(.is-english-paper) .word-stem-line img,
+.word-page.is-double-col:not(.is-english-paper) .word-stem-img-wrap img,
+.paper-source-staging.is-double-col:not(.is-english-paper) .word-stem-img-wrap img,
+.word-page.is-double-col:not(.is-english-paper) .word-teacher-line img,
+.paper-source-staging.is-double-col:not(.is-english-paper) .word-teacher-line img {
+  max-width: 173px !important;
+  max-height: 152px !important;
+}
+/* 选项内插图尺寸：与 docx-export.js makeOptionsTable (2列 162×131 / 136×131，1列 220×152 / 173×152) 保持一致，测量与挂载同款 */
+.word-page:not(.is-english-paper) .word-options-grid .answer-option img,
+.paper-source-staging:not(.is-english-paper) .word-options-grid .answer-option img {
+  max-width: 162px !important;
+  max-height: 131px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+.word-page.is-double-col:not(.is-english-paper) .word-options-grid .answer-option img,
+.paper-source-staging.is-double-col:not(.is-english-paper) .word-options-grid .answer-option img {
+  max-width: 136px !important;
+  max-height: 131px !important;
+}
+.word-page:not(.is-english-paper) .word-options-grid.is-cols-1 .answer-option img,
+.paper-source-staging:not(.is-english-paper) .word-options-grid.is-cols-1 .answer-option img {
+  max-width: 220px !important;
+  max-height: 152px !important;
+}
+.word-page.is-double-col:not(.is-english-paper) .word-options-grid.is-cols-1 .answer-option img,
+.paper-source-staging.is-double-col:not(.is-english-paper) .word-options-grid.is-cols-1 .answer-option img {
+  max-width: 173px !important;
+  max-height: 152px !important;
+}
+/* 英语纸张与测量宿主内图片统一约束 */
+.word-page.is-english-paper .question-item img,
+.paper-source-staging.is-english-paper .question-item img {
+  max-width: 100% !important;
+  max-height: 220px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+}
+.word-page.is-english-paper .pass-para,
+.paper-source-staging.is-english-paper .pass-para {
+  text-indent: 2em;
+  margin-bottom: 3px;
+  line-height: 1.5;
+}
+.word-page.is-english-paper .pass-para.is-heading,
+.paper-source-staging.is-english-paper .pass-para.is-heading {
+  text-indent: 0;
+  font-weight: 600;
+}
+
+/* 选择题 4/2/1 列定宽等分表格（对齐 Word 9000 dxa = 600px，双栏 6600 dxa = 440px） */
+.word-options-grid {
+  display: grid;
+  box-sizing: border-box;
+  width: 600px;
+  max-width: 100%;
+  gap: 2px 8px;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.46;
+}
+.word-page.is-double-col .word-options-grid,
+.paper-source-staging.is-double-col .word-options-grid {
+  width: 440px;
+  max-width: 100%;
+}
+.word-options-grid.is-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.word-options-grid.is-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.word-options-grid.is-cols-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.word-options-grid .answer-option {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 教师版无底框五段式解析（对齐 Word 9.5pt = 12.7px、左缩进 24px） */
+.word-teacher-line {
+  padding-left: 24px;
+  margin-top: 2px;
+  font-size: 12.7px;
+  line-height: 1.5;
+  color: #475569;
+}
+.word-teacher-line.is-answer {
+  margin-top: 4px;
+}
+.word-teacher-line.is-detail {
+  color: #334155;
+}
+.word-t-label {
+  font-weight: 700;
+  color: #475569;
+}
+.word-t-label.is-teal,
+.word-t-val-teal {
+  color: #0F766E;
+}
+/* 纸张内题目表格（如统计表/应用题表格）与 Word 导出一致满宽居中 */
+.word-page table:not(.match-table),
+.paper-source-staging table:not(.match-table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.word-page table:not(.match-table) th,
+.word-page table:not(.match-table) td,
+.paper-source-staging table:not(.match-table) th,
+.paper-source-staging table:not(.match-table) td {
+  border: 1px solid #94A3B8;
+  padding: 5px 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+.word-page .answer-space-resizable,
+.paper-source-staging .answer-space-resizable {
+  margin-top: 6px !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+  border-radius: 4px !important;
+}
+
+/* 底部 Word 风格悬浮状态栏 */
+.paper-word-statusbar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 14px;
+  max-width: min(94vw, 640px);
+  width: max-content;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.word-zoom-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: transparent;
+}
+.word-zoom-btn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--color-text-main);
+}
+.word-zoom-pct {
+  min-width: 44px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-main);
+  background: transparent;
+}
+.word-zoom-pct:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.word-zoom-fit-btn {
+  margin-left: 2px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: var(--color-subtle-bg);
+}
+.word-zoom-fit-btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-bg);
+}
+.word-zoom-fit-btn.is-active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* 打印时精确还原 1:1 多页 A4 纸张 */
+@media print {
+  .paper-word-viewport {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .paper-zoom-stage {
+    height: auto !important;
+    width: auto !important;
+  }
+  #printArea.word-pages-stack {
+    transform: none !important;
+    gap: 0 !important;
+    width: auto !important;
+  }
+  .word-page {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .word-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .word-crop-mark,
+  .paper-word-statusbar,
+  .paper-source-staging {
+    display: none !important;
+  }
 }

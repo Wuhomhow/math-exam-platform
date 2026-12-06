@@ -173,6 +173,23 @@
     if (orderMode === 'added') {
       return [['英语综合试题', list]];
     }
+    if (orderMode === 'kp') {
+      const diffRank = (it) => (it && it.difficulty === '易') ? 1 : ((it && it.difficulty === '难') ? 3 : 2);
+      const manualKeys = (state.englishKpManualOrderKeys instanceof Set) ? state.englishKpManualOrderKeys : new Set();
+      const map = new Map();
+      list.forEach((it, idx) => {
+        const tags = (it.kp || []).filter(k => k && !/^[六七八九]年级/.test(k));
+        const key = (tags[0] || it.type || '综合考点').trim();
+        if (!map.has(key)) map.set(key, { key, entries: [], firstIdx: idx });
+        map.get(key).entries.push({ it, idx, rank: diffRank(it) });
+      });
+      return [...map.values()].map(g => {
+        const sorted = manualKeys.has(g.key)
+          ? g.entries
+          : g.entries.slice().sort((a, b) => (a.rank - b.rank) || (a.idx - b.idx));
+        return [g.key, sorted.map(e => e.it)];
+      });
+    }
     const pids = new Set(list.map(i => i.paperId).filter(Boolean));
     if (pids.size === 1 && list.every(i => i.paperId)) {
       const groups = [];
@@ -856,7 +873,11 @@
       return;
     }
 
-    const isAddedOrder = state.englishPaperOrderMode === 'added';
+    const orderMode = (state.englishPaperOrderMode === 'added' || state.englishPaperOrderMode === 'kp') ? state.englishPaperOrderMode : 'type';
+    const isAddedOrder = orderMode === 'added';
+    document.getElementById('btnDrawerOrderByAdded')?.classList.toggle('is-active', orderMode === 'added');
+    document.getElementById('btnDrawerOrderByType')?.classList.toggle('is-active', orderMode === 'type');
+    document.getElementById('btnDrawerOrderByKp')?.classList.toggle('is-active', orderMode === 'kp');
     let draggedId = null;
     let draggedType = null;
 
@@ -889,16 +910,17 @@
     if (isAddedOrder) {
       container.innerHTML = selected.map((it, idx) => renderItemCard(it, idx + 1, idx === 0, idx === selected.length - 1, 'all')).join('');
     } else {
-      const groups = getEnglishPaperGroups(selected, 'type');
+      const groups = getEnglishPaperGroups(selected, orderMode);
       let runningIdx = 1;
       container.innerHTML = groups.map(([secName, list], gi) => {
         const cn = CN_NUMS[gi] || String(gi + 1);
         const cards = list.map((it, i) => renderItemCard(it, runningIdx++, i === 0, i === list.length - 1, secName)).join('');
+        const heading = orderMode === 'kp' ? `考点${cn}：${esc(secName)}` : `${cn}、${esc(secName)}`;
         return `
           <details class="basket-type-group" open>
             <summary>
-              <span>${cn}、${esc(secName)}</span>
-              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full mr-1">${list.length} 组 · ${getTotalSubCount(list)} 小题</span>
+              <span class="truncate pr-2">${heading}</span>
+              <span class="shrink-0 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full mr-1">${list.length} 组 · ${getTotalSubCount(list)} 小题</span>
             </summary>
             <div class="p-2 pt-0 space-y-2">${cards}</div>
           </details>
@@ -953,8 +975,10 @@
   }
 
   // Render English A4 Exam Paper Preview
-  function renderEnglishPaper(container, { selected, isTeacher, isDouble, isAddedOrder, isShared }) {
+  function renderEnglishPaper(container, { selected, isTeacher, isDouble, orderMode = 'type', showPaperKp = false, isAddedOrder, isShared }) {
     if (!container) return;
+    const effOrderMode = (orderMode === 'added' || orderMode === 'kp') ? orderMode : (isAddedOrder ? 'added' : 'type');
+    const effShowKp = typeof showPaperKp === 'boolean' ? showPaperKp : (effOrderMode === 'kp');
     if (!selected || !selected.length) {
       container.innerHTML = `
         <div class="py-16 text-center space-y-3 font-sans">
@@ -970,17 +994,17 @@
       return;
     }
 
-    const groups = getEnglishPaperGroups(selected, isAddedOrder ? 'added' : 'type');
+    const groups = getEnglishPaperGroups(selected, effOrderMode);
     const orderedIds = groups.flatMap(([, list]) => list.map(it => it.id));
     let runningSubNum = 1;
 
     const renderActionBar = (qid, label, isFirst, isLast) => isShared ? `
-      <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity absolute -top-2.5 right-0 z-10 inline-flex items-center gap-0.5">
+      <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto transition-opacity absolute -top-6 right-0 z-20 inline-flex items-center gap-0.5">
         <button type="button" class="paper-q-act-btn btn-en-paper-spotlight" data-id="${esc(qid)}" title="课堂投屏讲解本题组">投屏</button>
         <button type="button" class="paper-q-act-btn btn-en-paper-screenshot" data-label="${esc(label)}" title="截图复制本题组"><span class="screenshot-btn-text">截图</span></button>
       </div>
     ` : `
-      <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity absolute -top-2.5 right-0 z-10 inline-flex items-center gap-0.5">
+      <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto transition-opacity absolute -top-6 right-0 z-20 inline-flex items-center gap-0.5">
         <button type="button" class="paper-q-act-btn btn-en-paper-move" data-id="${esc(qid)}" data-offset="-1" title="上移" ${isFirst ? 'disabled' : ''}>↑</button>
         <button type="button" class="paper-q-act-btn btn-en-paper-move" data-id="${esc(qid)}" data-offset="1" title="下移" ${isLast ? 'disabled' : ''}>↓</button>
         <button type="button" class="paper-q-act-btn btn-en-paper-spotlight" data-id="${esc(qid)}" title="课堂投屏讲解本题组">投屏</button>
@@ -989,35 +1013,88 @@
       </div>
     `;
 
+    const renderWordEnglishPassageBlocks = (it, start) => {
+      if (!it) return '';
+      if (it.passageHtml) {
+        return `<div class="source-art">${shiftBlanks(it.passageHtml, start, true)}</div>`;
+      }
+      if (it.passage) {
+        const shifted = shiftBlanks(it.passage, start, false);
+        return shifted.split('\n').filter(l => l.trim()).map(line => {
+          const isHeading = /^(A．|B．|Dear |Yours,|\||【)/.test(line);
+          return `<div class="pass-para${isHeading ? ' is-heading' : ''}">${esc(line)}</div>`;
+        }).join('');
+      }
+      return '';
+    };
+
+    const renderWordEnglishAnalysisBlocks = (it, start) => {
+      if (!it || !Array.isArray(it.qs)) return '';
+      const multi = it.qs.length > 1;
+      const isLong = it.type === '读写综合' || it.type === '书面表达';
+      const out = [];
+      if (isLong) {
+        out.push('<div class="word-teacher-line is-answer"><span class="word-t-label is-teal">【答案】</span></div>');
+        it.qs.forEach((q, i) => {
+          String(q.ans || '').split('\n').filter(Boolean).forEach((ln, li) => {
+            const prefix = (li === 0 && multi) ? `【小题${start + i}】` : '';
+            out.push(`<div class="word-teacher-line">${esc(prefix + ln)}</div>`);
+          });
+        });
+      } else {
+        const ansJoined = it.qs.map((q, i) => `${multi ? `【小题${start + i}】` : ''}${q.ans || ''}`).join('  ');
+        out.push(`<div class="word-teacher-line is-answer"><span class="word-t-label is-teal">【答案】</span><span class="word-t-val-teal">${esc(ansJoined)}</span></div>`);
+      }
+      if (it.intro) {
+        out.push(`<div class="word-teacher-line"><span class="word-t-label">【导语】</span><span>${esc(it.intro)}</span></div>`);
+      }
+      if (isLong) {
+        out.push('<div class="word-teacher-line is-detail"><span class="word-t-label">【详解】</span></div>');
+        it.qs.forEach((q, i) => {
+          String(q.exp || '').split('\n').filter(Boolean).forEach((ln, li) => {
+            const prefix = (li === 0 && multi) ? `【小题${start + i}】` : '';
+            out.push(`<div class="word-teacher-line is-detail">${esc(prefix + ln)}</div>`);
+          });
+        });
+      } else {
+        const expJoined = it.qs.map((q, i) => `${multi ? `【小题${start + i}】` : ''}${q.exp || ''}`).join(' ');
+        out.push(`<div class="word-teacher-line is-detail"><span class="word-t-label">【详解】</span><span>${esc(expJoined)}</span></div>`);
+      }
+      return out.join('');
+    };
+
     const partsHtml = groups.map(([secName, items], gi) => {
       const partNo = CN_NUMS[gi] || String(gi + 1);
-      const secSubTotal = getTotalSubCount(items);
       const itemsHtml = items.map((it, idx) => {
         const startNo = runningSubNum;
         const subCnt = getSubCount(it);
         runningSubNum += subCnt;
         const rangeLabel = subCnt > 1 ? `${startNo}-${startNo + subCnt - 1}题` : `第${startNo}题`;
-        const ansHtml = isTeacher
-          ? `<div class="mt-3 p-3 bg-[#F5F5F7] border border-black/5 rounded-xl font-sans">${renderAnalysisHtml(it, startNo)}</div>`
-          : '';
+        const ansHtml = isTeacher ? renderWordEnglishAnalysisBlocks(it, startNo) : '';
         return `
-          <div class="question-item en-paper-group group relative rounded-lg hover:bg-black/[0.015] -mx-2 px-2 py-2 transition-colors">
+          <div class="question-item en-paper-group group relative rounded hover:bg-black/[0.015] transition-colors" data-paper-qid="${esc(it.id)}">
             ${renderActionBar(it.id, `${secName}_${rangeLabel}`, idx === 0, idx === items.length - 1)}
-            ${renderPassageHtml(it, startNo)}
-            ${renderSubQuestionsHtml(it, startNo)}
-            ${ansHtml}
+            <div class="word-q-flow">
+              ${renderWordEnglishPassageBlocks(it, startNo)}
+              ${renderSubQuestionsHtml(it, startNo)}
+              ${ansHtml}
+            </div>
           </div>
         `;
       }).join('');
 
+      const showSectionHeader = effOrderMode === 'type' || (effOrderMode === 'kp' && effShowKp);
+      const secHeadingText = effOrderMode === 'kp'
+        ? `考点${partNo}：${esc(secName)}`
+        : `${partNo}、${esc(secName)}`;
       return `
-        <div class="question-part ${gi === 0 ? '' : 'mt-6 pt-4 border-t border-slate-300'}">
-          ${isAddedOrder ? '' : `
-            <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>${partNo}、${esc(secName)}（共 ${items.length} 个题组，${secSubTotal} 小题）</span>
+        <div class="question-part">
+          ${showSectionHeader ? `
+            <h3 class="word-section-heading">
+              <span>${secHeadingText}</span>
             </h3>
-          `}
-          <div class="${isDouble ? 'grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5' : 'space-y-5'}">
+          ` : ''}
+          <div>
             ${itemsHtml}
           </div>
         </div>
@@ -1051,18 +1128,44 @@
       });
     });
     container.querySelectorAll('.btn-en-paper-screenshot').forEach(btn => {
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener('click', async (e) => {
         e.stopPropagation();
         const itemEl = btn.closest('.question-item');
         const label = btn.getAttribute('data-label') || '英语题组';
-        if (itemEl && typeof window.captureElementScreenshot === 'function') {
-          window.captureElementScreenshot(itemEl, btn, {
-            label,
-            modeLabel: isTeacher ? '（教师解析版）' : '',
-            fileName: `${label}${isTeacher ? '_教师版' : ''}.png`,
-            padding: '14px 18px',
-            backgroundColor: '#ffffff'
-          });
+        if (!itemEl || typeof window.captureElementScreenshot !== 'function') return;
+        const shotOpts = {
+          label,
+          modeLabel: isTeacher ? '（教师解析版）' : '',
+          fileName: `${label}${isTeacher ? '_教师版' : ''}.png`,
+          padding: '14px 18px',
+          backgroundColor: '#ffffff'
+        };
+        const qid = itemEl.getAttribute('data-paper-qid') || '';
+        const contEls = qid
+          ? Array.from(document.querySelectorAll(`#printArea .word-question-cont[data-cont-of="${qid}"]`))
+          : [];
+        if (contEls.length === 0) {
+          window.captureElementScreenshot(itemEl, btn, shotOpts);
+          return;
+        }
+        const pageEl = itemEl.closest('.word-page');
+        const host = document.createElement('div');
+        host.className = pageEl ? pageEl.className : 'word-page is-english-paper font-serif-sc text-[#111111]';
+        host.style.cssText = `position:fixed;left:-99999px;top:0;width:${Math.ceil(itemEl.offsetWidth || 674)}px;min-height:0;height:auto;padding:0;border:none;box-shadow:none;background:#ffffff;`;
+        const mergedItem = itemEl.cloneNode(true);
+        const mergedFlow = mergedItem.querySelector(':scope > .word-q-flow') || mergedItem;
+        contEls.forEach(cEl => {
+          const cFlow = cEl.querySelector(':scope > .word-q-flow');
+          if (cFlow) {
+            Array.from(cFlow.children).forEach(ch => mergedFlow.appendChild(ch.cloneNode(true)));
+          }
+        });
+        host.appendChild(mergedItem);
+        document.body.appendChild(host);
+        try {
+          await window.captureElementScreenshot(mergedItem, btn, shotOpts);
+        } finally {
+          host.remove();
         }
       });
     });

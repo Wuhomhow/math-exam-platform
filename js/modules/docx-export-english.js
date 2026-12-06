@@ -175,9 +175,18 @@
     const isTeacher = (isShared ? shared.paperViewMode : state.englishPaperViewMode) === 'teacher';
     const isDouble = Boolean(isShared ? shared.isDoubleColumn : state.englishIsDoubleColumn);
     const orderMode = isShared ? (shared.paperOrderMode || 'type') : (state.englishPaperOrderMode || 'type');
-    const paperTitle = ((isShared ? shared.title : state.englishPaperTitle) || '').trim() || '初中英语练习卷';
+    const rawEnTitle = ((isShared ? shared.title : state.englishPaperTitle) || '').trim();
+    const autoEnTitle = typeof window.generatePaperTitleFromKps === 'function'
+      ? window.generatePaperTitleFromKps(items.map(it => it.id), 'english')
+      : '';
+    const paperTitle = rawEnTitle || autoEnTitle || '初中英语练习卷';
     const paperSubtitle = ((isShared ? shared.subtitle : state.englishPaperSubtitle) || '').trim();
-    const colWidthDxa = isDouble ? Math.floor((CONTENT_W_DXA - 425) / 2) : CONTENT_W_DXA;
+    const showBindingLine = (isShared && typeof shared.showBindingLine === 'boolean')
+      ? shared.showBindingLine
+      : Boolean(typeof state !== 'undefined' && state.showBindingLine);
+    const leftMarginDxa = showBindingLine ? 1440 : MARGIN_DXA;
+    const effectiveContentW = PAGE_W_DXA - leftMarginDxa - MARGIN_DXA;
+    const colWidthDxa = isDouble ? Math.floor((effectiveContentW - 425) / 2) : effectiveContentW;
 
     // Collect all image srcs used in selected English items
     const imgSrcSet = new Set();
@@ -492,24 +501,40 @@
     const groups = EB.getEnglishPaperGroups(items, orderMode);
     const bodyParts = [];
 
+    const firstHeaderRefXml = showBindingLine
+      ? '<w:headerReference w:type="first" r:id="rIdHeaderFirst"/><w:footerReference w:type="first" r:id="rIdFooter1"/>'
+      : '';
+    const titlePgXml = showBindingLine ? '<w:titlePg/>' : '';
+
     // Title, Subtitle & Student Info
     bodyParts.push(makePara(makeRun(paperTitle, { bold: true, sz: 32 }), { align: 'center', after: paperSubtitle ? 80 : 120, line: 300 }));
     if (paperSubtitle) {
       bodyParts.push(makePara(makeRun(paperSubtitle, { sz: 20, color: '555555' }), { align: 'center', after: 100 }));
     }
-    bodyParts.push(makePara(makeRun('学校：___________   姓名：___________   班级：___________   考号：___________', { sz: 20 }), { align: 'center', after: 140 }));
+    if (!showBindingLine) {
+      bodyParts.push(makePara(makeRun('学校：___________   姓名：___________   班级：___________   考号：___________', { sz: 20 }), { align: 'center', after: 140 }));
+    }
     if (isTeacher) {
       bodyParts.push(makePara(makeRun('（教师解析版）', { bold: true, sz: 21, color: '1F6FB5' }), { align: 'center', after: 120 }));
+    }
+    // 双栏模式下在卷头后插入连续分节符，确保主标题通栏居中、正文双栏排布
+    if (isDouble) {
+      bodyParts.push(`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:sectPr><w:headerReference w:type="default" r:id="rIdHeader1"/><w:footerReference w:type="default" r:id="rIdFooter1"/>${firstHeaderRefXml}<w:pgSz w:w="${PAGE_W_DXA}" w:h="${PAGE_H_DXA}"/><w:pgMar w:top="${MARGIN_DXA}" w:right="${MARGIN_DXA}" w:bottom="${MARGIN_DXA}" w:left="${leftMarginDxa}" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="425"/>${titlePgXml}</w:sectPr></w:pPr></w:p>`);
     }
 
     const fullLine = '_'.repeat(isDouble ? 42 : 84);
     let runningNum = 1;
 
+    const showPaperKp = typeof window.isPaperKpVisible === 'function'
+      ? window.isPaperKpVisible(orderMode, 'english', shared)
+      : (orderMode === 'kp');
+
     for (let gi = 0; gi < groups.length; gi++) {
       const [secName, list] = groups[gi];
-      if (orderMode !== 'added') {
+      if (orderMode === 'type' || (orderMode === 'kp' && showPaperKp)) {
         const cn = EB.CN_NUMS[gi] || String(gi + 1);
-        bodyParts.push(makePara(makeRun(`${cn}、${secName}`, { bold: true, sz: 24 }), { before: 160, after: 80, keepNext: true }));
+        const secHeading = orderMode === 'kp' ? `考点${cn}：${secName}` : `${cn}、${secName}`;
+        bodyParts.push(makePara(makeRun(secHeading, { bold: true, sz: 24 }), { before: 160, after: 80, keepNext: true }));
       }
 
       for (const it of list) {
@@ -598,18 +623,48 @@
       }
     }
 
-    const colsXml = isDouble ? '<w:cols w:num="2" w:space="425"/>' : '<w:cols w:space="425"/>';
-    const sectPr = `<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader1"/><w:footerReference w:type="default" r:id="rIdFooter1"/><w:pgSz w:w="${PAGE_W_DXA}" w:h="${PAGE_H_DXA}"/><w:pgMar w:top="${MARGIN_DXA}" w:right="${MARGIN_DXA}" w:bottom="${MARGIN_DXA}" w:left="${MARGIN_DXA}" w:header="720" w:footer="720" w:gutter="0"/>${colsXml}</w:sectPr>`;
+    const colsXml = isDouble ? '<w:type w:val="continuous"/><w:cols w:num="2" w:sep="1" w:space="425"/>' : '<w:cols w:space="425"/>';
+    const finalFirstRef = (!isDouble && showBindingLine) ? firstHeaderRefXml : '';
+    const finalTitlePg = (!isDouble && showBindingLine) ? titlePgXml : '';
+    const sectPr = `<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader1"/><w:footerReference w:type="default" r:id="rIdFooter1"/>${finalFirstRef}<w:pgSz w:w="${PAGE_W_DXA}" w:h="${PAGE_H_DXA}"/><w:pgMar w:top="${MARGIN_DXA}" w:right="${MARGIN_DXA}" w:bottom="${MARGIN_DXA}" w:left="${leftMarginDxa}" w:header="720" w:footer="720" w:gutter="0"/>${colsXml}${finalTitlePg}</w:sectPr>`;
 
     const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
   <w:body>${bodyParts.join('')}${sectPr}</w:body>
 </w:document>`;
 
-    const headerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  ${makePara(makeRun(paperTitle, { sz: 18, color: '666666' }), { align: 'center', after: 0 })}
+    const buildEnBindingPictXml = (includeFields) => {
+      if (!showBindingLine) return '';
+      const midY = 421;
+      const labelLen = 190;
+      const labelLeft = Math.round(58 - labelLen / 2);
+      const labelTop = Math.round(midY - 10);
+      let shapes = `
+        <v:line id="_x0000_s_en_bind_line" style="position:absolute;left:0;top:0;z-index:251658240;mso-position-horizontal-relative:page;mso-position-vertical-relative:page" from="58pt,28pt" to="58pt,814pt" strokecolor="#94A3B8" strokeweight="0.9pt">
+          <v:stroke dashstyle="dash"/>
+        </v:line>
+        <v:rect id="_x0000_s_en_bind_label" style="position:absolute;left:${labelLeft}pt;top:${labelTop}pt;width:${labelLen}pt;height:20pt;rotation:270;z-index:251659264;mso-position-horizontal-relative:page;mso-position-vertical-relative:page" fillcolor="#FFFFFF" stroked="f">
+          <v:textbox inset="0,0,0,0"><w:txbxContent><w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:eastAsia="宋体"/><w:sz w:val="18"/><w:color w:val="64748B"/></w:rPr><w:t>密 封 线 内 不 要 答 题</w:t></w:r></w:p></w:txbxContent></v:textbox>
+        </v:rect>`;
+      if (includeFields) {
+        const fieldLen = 720;
+        const fieldLeft = Math.round(30 - fieldLen / 2);
+        const fieldTop = Math.round(midY - 12);
+        shapes += `
+        <v:rect id="_x0000_s_en_bind_fields" style="position:absolute;left:${fieldLeft}pt;top:${fieldTop}pt;width:${fieldLen}pt;height:24pt;rotation:270;z-index:251660288;mso-position-horizontal-relative:page;mso-position-vertical-relative:page" filled="f" stroked="f">
+          <v:textbox inset="0,0,0,0"><w:txbxContent><w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体"/><w:sz w:val="20"/><w:color w:val="334155"/></w:rPr><w:t xml:space="preserve">学校：___________　班级：_________　姓名：_________　考号：___________</w:t></w:r></w:p></w:txbxContent></v:textbox>
+        </v:rect>`;
+      }
+      return `<w:r><w:pict>${shapes}</w:pict></w:r>`;
+    };
+
+    const buildEnHeaderXml = (includeFields) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr>${buildEnBindingPictXml(includeFields)}${makeRun(paperTitle, { sz: 18, color: '666666' })}</w:p>
 </w:hdr>`;
+
+    const headerXml = buildEnHeaderXml(false);
+    const headerFirstXml = showBindingLine ? buildEnHeaderXml(true) : '';
 
     const footerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -640,12 +695,16 @@
     if (usedExts.has('gif')) extDefaults.push('<Default Extension="gif" ContentType="image/gif"/>');
     if (usedExts.has('webp')) extDefaults.push('<Default Extension="webp" ContentType="image/webp"/>');
 
+    const headerFirstOverrideXml = showBindingLine
+      ? '<Override PartName="/word/headerFirst.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>'
+      : '';
     const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   ${extDefaults.join('')}
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
   <Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+  ${headerFirstOverrideXml}
   <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
 </Types>`;
 
@@ -654,10 +713,14 @@
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
 </Relationships>`;
 
+    const headerFirstRelXml = showBindingLine
+      ? '<Relationship Id="rIdHeaderFirst" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headerFirst.xml"/>'
+      : '';
     const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
   <Relationship Id="rIdHeader1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
+  ${headerFirstRelXml}
   <Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
   ${mediaRels.join('')}
 </Relationships>`;
@@ -669,6 +732,7 @@
       { name: 'word/_rels/document.xml.rels', data: enc.encode(docRelsXml) },
       { name: 'word/styles.xml', data: enc.encode(stylesXml) },
       { name: 'word/header1.xml', data: enc.encode(headerXml) },
+      ...(showBindingLine ? [{ name: 'word/headerFirst.xml', data: enc.encode(headerFirstXml) }] : []),
       { name: 'word/footer1.xml', data: enc.encode(footerXml) },
       { name: 'word/document.xml', data: enc.encode(documentXml) },
       ...mediaFiles.map(m => ({ name: m.path, data: m.bytes }))

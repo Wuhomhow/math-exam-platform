@@ -117,6 +117,9 @@
     if ((curOrder || 'added') !== (active.paperOrderMode || 'added')) return true;
     if ((curView || 'student') !== (active.paperViewMode || 'student')) return true;
     if (Boolean(curDouble) !== Boolean(active.isDoubleColumn)) return true;
+    if (typeof active.showPaperKp === 'boolean' && typeof window.isPaperKpVisible === 'function') {
+      if (window.isPaperKpVisible(curOrder, isEn ? 'english' : 'math') !== active.showPaperKp) return true;
+    }
     if (!isEn) {
       const curHeights = extractAnswerHeightsForIds(curIds);
       const savedHeights = active.answerSpaceHeights || {};
@@ -203,17 +206,16 @@
         if (it && it.grade) gradeFreq.set(it.grade, (gradeFreq.get(it.grade) || 0) + 1);
       });
       const topGrade = [...gradeFreq.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '初一';
-      const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      const dateTag = `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const autoTitle = typeof window.generatePaperTitleFromKps === 'function'
+        ? window.generatePaperTitleFromKps(questionIds, 'english')
+        : `${topGrade}英语专项组卷`;
       return {
         grade: PRESET_GRADES.includes(topGrade) ? topGrade : '综合',
-        title: `${topGrade}英语专项组卷（${dateTag}）`
+        title: autoTitle
       };
     }
     const byId = getQuestionByIdMap();
     const gradeFreq = new Map();
-    const chapterFreq = new Map();
     (questionIds || []).forEach(id => {
       const q = byId.get(id);
       if (!q) return;
@@ -221,21 +223,12 @@
       if (loc.grade && loc.grade !== '其他年级') {
         gradeFreq.set(loc.grade, (gradeFreq.get(loc.grade) || 0) + 1);
       }
-      const chLabel = String(loc.label || q.chapter || '').replace(/^[0-9.]+\s*/, '').trim();
-      if (chLabel) {
-        chapterFreq.set(chLabel, (chapterFreq.get(chLabel) || 0) + 1);
-      }
     });
 
     const topGrade = [...gradeFreq.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '初一';
-    const topChapter = [...chapterFreq.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
-    const now = new Date();
-    const pad = n => String(n).padStart(2, '0');
-    const dateTag = `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-
-    const suggestedTitle = topChapter
-      ? `${topGrade}${topChapter.slice(0, 14)}专项组卷（${dateTag}）`
-      : `${topGrade}数学智能组卷（${dateTag}）`;
+    const suggestedTitle = typeof window.generatePaperTitleFromKps === 'function'
+      ? window.generatePaperTitleFromKps(questionIds, 'math')
+      : `${topGrade}数学智能组卷`;
 
     return {
       grade: PRESET_GRADES.includes(topGrade) ? topGrade : '综合',
@@ -251,25 +244,26 @@
     if (saveBtn) {
       const textEl = saveBtn.querySelector('.save-paper-btn-text');
       const dotEl = saveBtn.querySelector('.save-paper-dirty-dot');
+      const syncedDotEl = saveBtn.querySelector('.save-paper-synced-dot');
       if (textEl) {
         textEl.textContent = active ? (dirty ? '保存更新' : '已保存') : '保存组卷';
       }
       if (dotEl) {
         dotEl.classList.toggle('hidden', !(active && dirty));
       }
+      if (syncedDotEl) {
+        syncedDotEl.classList.toggle('hidden', !(active && !dirty));
+      }
+      saveBtn.classList.toggle('is-dirty', Boolean(active && dirty));
+      saveBtn.classList.toggle('is-synced', Boolean(active && !dirty));
+      saveBtn.title = active
+        ? `当前卷：${active.title}（${dirty ? '有未保存修改，点击更新' : '已同步保存'}）`
+        : '将当前试卷保存到我的组卷';
     }
 
     const activeBadge = document.getElementById('paperActiveMetaBadge');
     if (activeBadge && !state.sharedPaperSession) {
-      if (active) {
-        activeBadge.classList.remove('hidden');
-        activeBadge.innerHTML = `
-          <span class="truncate max-w-[180px] sm:max-w-[260px]" title="${escapeHtml(active.title)}">当前卷：${escapeHtml(active.title)}</span>
-          ${dirty ? '<span class="shrink-0 text-amber-600 font-semibold">· 未保存</span>' : '<span class="shrink-0 text-[#0071E3]">· 已同步</span>'}
-        `;
-      } else {
-        activeBadge.classList.add('hidden');
-      }
+      activeBadge.classList.add('hidden');
     }
 
     const drawerSaveBtn = document.getElementById('btnSavePaperDrawer');
@@ -299,7 +293,10 @@
         state.englishActivePaperId = (paper.sourceType === 'featured' || paper.sourceType === 'shared') ? null : paper.id;
         state.englishPaperTitle = paper.title || '初中英语练习卷';
         state.englishPaperSubtitle = paper.subtitle || '';
-        if (paper.paperOrderMode === 'added' || paper.paperOrderMode === 'type') state.englishPaperOrderMode = paper.paperOrderMode;
+        if (paper.paperOrderMode === 'added' || paper.paperOrderMode === 'type' || paper.paperOrderMode === 'kp') state.englishPaperOrderMode = paper.paperOrderMode;
+        if (typeof paper.showPaperKp === 'boolean' && typeof window.setPaperKpVisible === 'function') {
+          window.setPaperKpVisible(paper.showPaperKp, state.englishPaperOrderMode, 'english');
+        }
         if (paper.paperViewMode === 'student' || paper.paperViewMode === 'teacher') state.englishPaperViewMode = paper.paperViewMode;
         if (typeof paper.isDoubleColumn === 'boolean') state.englishIsDoubleColumn = paper.isDoubleColumn;
       }
@@ -337,8 +334,11 @@
       state.activePaperId = (paper.sourceType === 'featured' || paper.sourceType === 'shared') ? null : paper.id;
       state.paperTitle = paper.title || '';
       state.paperSubtitle = paper.subtitle || '';
-      if (paper.paperOrderMode === 'added' || paper.paperOrderMode === 'type') {
+      if (paper.paperOrderMode === 'added' || paper.paperOrderMode === 'type' || paper.paperOrderMode === 'kp') {
         state.paperOrderMode = paper.paperOrderMode;
+      }
+      if (typeof paper.showPaperKp === 'boolean' && typeof window.setPaperKpVisible === 'function') {
+        window.setPaperKpVisible(paper.showPaperKp, state.paperOrderMode, 'math');
       }
       if (paper.paperViewMode === 'student' || paper.paperViewMode === 'teacher') {
         state.paperViewMode = paper.paperViewMode;
@@ -780,19 +780,22 @@
           ${canOverwrite ? `
             <div class="p-2.5 rounded-lg bg-[#F2F7FF] border border-[#E8F2FF] flex flex-wrap items-center gap-4 text-xs">
               <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-[#005BB5]">
-                <input type="radio" name="mpSaveAction" value="overwrite" checked>
-                <span>覆盖更新「${escapeHtml(editingPaper.title)}」</span>
+                <input type="radio" name="mpSaveAction" value="new" checked>
+                <span>另存为新组卷（默认）</span>
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-700">
-                <input type="radio" name="mpSaveAction" value="new">
-                <span>另存为新组卷</span>
+                <input type="radio" name="mpSaveAction" value="overwrite">
+                <span>覆盖更新「${escapeHtml(editingPaper.title)}」</span>
               </label>
             </div>
           ` : ''}
 
           <div class="space-y-1.5">
-            <label class="block text-xs font-semibold text-slate-700">试卷主标题 <span class="text-red-500">*</span></label>
-            <input type="text" id="mpInputTitle" required maxlength="80" value="${escapeHtml(initialTitle)}" placeholder="例如：八年级上册整式乘法周测卷（A卷）" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-[#0071E3]">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-semibold text-slate-700">试卷主标题 <span class="text-red-500">*</span></label>
+              <button type="button" id="mpBtnAutoNameByKp" class="text-[11px] font-semibold text-[#0071E3] hover:underline">✨ 按考点自动命名</button>
+            </div>
+            <input type="text" id="mpInputTitle" required maxlength="80" value="${escapeHtml(initialTitle)}" placeholder="例如：圆的周长（20261206）" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-[#0071E3]">
           </div>
 
           <div class="space-y-1.5">
@@ -876,6 +879,14 @@
     const titleInput = modal.querySelector('#mpInputTitle');
     setTimeout(() => { titleInput?.focus(); titleInput?.select(); }, 30);
 
+    modal.querySelector('#mpBtnAutoNameByKp')?.addEventListener('click', () => {
+      if (!titleInput || typeof window.generatePaperTitleFromKps !== 'function') return;
+      const generated = window.generatePaperTitleFromKps(curIds, targetSubject);
+      titleInput.value = generated;
+      titleInput.focus();
+      titleInput.select();
+    });
+
     modal.querySelector('#mpSavePaperForm')?.addEventListener('submit', e => {
       e.preventDefault();
       const title = (modal.querySelector('#mpInputTitle')?.value || '').trim();
@@ -942,7 +953,7 @@
       }
 
       const saveAction = canOverwrite
-        ? (modal.querySelector('input[name="mpSaveAction"]:checked')?.value || 'overwrite')
+        ? (modal.querySelector('input[name="mpSaveAction"]:checked')?.value || 'new')
         : 'new';
 
       const questionIds = [...activeBasketSet];
@@ -950,6 +961,9 @@
       const curOrder = isEn ? (state.englishPaperOrderMode || 'type') : (state.paperOrderMode || 'added');
       const curView = isEn ? (state.englishPaperViewMode || 'student') : (state.paperViewMode || 'student');
       const curDouble = isEn ? Boolean(state.englishIsDoubleColumn) : Boolean(state.isDoubleColumn);
+      const curShowKp = typeof window.isPaperKpVisible === 'function'
+        ? window.isPaperKpVisible(curOrder, targetSubject)
+        : (curOrder === 'kp');
 
       if (saveAction === 'overwrite' && editingPaper) {
         editingPaper.subject = targetSubject;
@@ -962,6 +976,7 @@
         editingPaper.paperOrderMode = curOrder;
         editingPaper.paperViewMode = curView;
         editingPaper.isDoubleColumn = curDouble;
+        editingPaper.showPaperKp = curShowKp;
         editingPaper.answerSpaceHeights = answerSpaceHeights;
         editingPaper.updatedAt = now;
         if (isEn) state.englishActivePaperId = editingPaper.id;
@@ -980,6 +995,7 @@
           paperOrderMode: curOrder,
           paperViewMode: curView,
           isDoubleColumn: curDouble,
+          showPaperKp: curShowKp,
           answerSpaceHeights,
           createdAt: now,
           updatedAt: now
@@ -1376,9 +1392,10 @@
             tags: Array.isArray(raw.tags) ? raw.tags.map(t => String(t).trim()).filter(Boolean).slice(0, 8) : [],
             pinned: Boolean(raw.pinned),
             questionIds: validIds,
-            paperOrderMode: raw.paperOrderMode === 'type' ? 'type' : 'added',
+            paperOrderMode: (raw.paperOrderMode === 'type' || raw.paperOrderMode === 'kp') ? raw.paperOrderMode : 'added',
             paperViewMode: raw.paperViewMode === 'teacher' ? 'teacher' : 'student',
             isDoubleColumn: Boolean(raw.isDoubleColumn),
+            showPaperKp: typeof raw.showPaperKp === 'boolean' ? raw.showPaperKp : (raw.paperOrderMode === 'kp'),
             answerSpaceHeights: (raw.answerSpaceHeights && typeof raw.answerSpaceHeights === 'object') ? raw.answerSpaceHeights : {},
             createdAt: Number(raw.createdAt) || now,
             updatedAt: Number(raw.updatedAt) || now

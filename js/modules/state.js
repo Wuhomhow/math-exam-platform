@@ -698,7 +698,10 @@
           currentPage: state.currentPage || 1,
           paperViewMode: state.paperViewMode,
           paperOrderMode: state.paperOrderMode || 'added',
+          paperShowKpInKpMode: state.paperShowKpInKpMode !== false,
+          paperShowKpInOtherMode: Boolean(state.paperShowKpInOtherMode),
           isDoubleColumn: Boolean(state.isDoubleColumn),
+          showBindingLine: Boolean(state.showBindingLine),
           activePaperId: state.activePaperId || null,
           paperTitle: state.paperTitle || '',
           paperSubtitle: state.paperSubtitle || '',
@@ -723,9 +726,11 @@
           englishCurrentPage: state.englishCurrentPage || 1,
           englishPaperViewMode: state.englishPaperViewMode || 'student',
           englishPaperOrderMode: state.englishPaperOrderMode || 'type',
+          englishShowKpInKpMode: state.englishShowKpInKpMode !== false,
+          englishShowKpInOtherMode: Boolean(state.englishShowKpInOtherMode),
           englishIsDoubleColumn: Boolean(state.englishIsDoubleColumn),
           englishActivePaperId: state.englishActivePaperId || null,
-          englishPaperTitle: state.englishPaperTitle || '初中英语练习卷',
+          englishPaperTitle: state.englishPaperTitle || '',
           englishPaperSubtitle: state.englishPaperSubtitle || ''
         };
         localStorage.setItem(ENGLISH_UI_PREFS_STORAGE_KEY, JSON.stringify(enPrefs));
@@ -747,10 +752,12 @@
         if (typeof p.englishSearchKeyword === 'string') state.englishSearchKeyword = p.englishSearchKeyword;
         if (Number.isInteger(p.englishCurrentPage) && p.englishCurrentPage >= 1) state.englishCurrentPage = p.englishCurrentPage;
         if (p.englishPaperViewMode === 'student' || p.englishPaperViewMode === 'teacher') state.englishPaperViewMode = p.englishPaperViewMode;
-        if (p.englishPaperOrderMode === 'added' || p.englishPaperOrderMode === 'type') state.englishPaperOrderMode = p.englishPaperOrderMode;
+        if (p.englishPaperOrderMode === 'added' || p.englishPaperOrderMode === 'type' || p.englishPaperOrderMode === 'kp') state.englishPaperOrderMode = p.englishPaperOrderMode;
+        if (typeof p.englishShowKpInKpMode === 'boolean') state.englishShowKpInKpMode = p.englishShowKpInKpMode;
+        if (typeof p.englishShowKpInOtherMode === 'boolean') state.englishShowKpInOtherMode = p.englishShowKpInOtherMode;
         if (typeof p.englishIsDoubleColumn === 'boolean') state.englishIsDoubleColumn = p.englishIsDoubleColumn;
         if (typeof p.englishActivePaperId === 'string' && p.englishActivePaperId) state.englishActivePaperId = p.englishActivePaperId;
-        if (typeof p.englishPaperTitle === 'string' && p.englishPaperTitle.trim()) state.englishPaperTitle = p.englishPaperTitle;
+        if (typeof p.englishPaperTitle === 'string') state.englishPaperTitle = p.englishPaperTitle === '初中英语练习卷' ? '' : p.englishPaperTitle;
         if (typeof p.englishPaperSubtitle === 'string') state.englishPaperSubtitle = p.englishPaperSubtitle;
       } catch (error) {
         // Keep defaults
@@ -790,8 +797,11 @@
         if (typeof p.searchKeyword === 'string') state.searchKeyword = p.searchKeyword;
         if (Number.isInteger(p.currentPage) && p.currentPage >= 1) state.currentPage = p.currentPage;
         if (p.paperViewMode === 'student' || p.paperViewMode === 'teacher') state.paperViewMode = p.paperViewMode;
-        if (p.paperOrderMode === 'added' || p.paperOrderMode === 'type') state.paperOrderMode = p.paperOrderMode;
+        if (p.paperOrderMode === 'added' || p.paperOrderMode === 'type' || p.paperOrderMode === 'kp') state.paperOrderMode = p.paperOrderMode;
+        if (typeof p.paperShowKpInKpMode === 'boolean') state.paperShowKpInKpMode = p.paperShowKpInKpMode;
+        if (typeof p.paperShowKpInOtherMode === 'boolean') state.paperShowKpInOtherMode = p.paperShowKpInOtherMode;
         if (typeof p.isDoubleColumn === 'boolean') state.isDoubleColumn = p.isDoubleColumn;
+        if (typeof p.showBindingLine === 'boolean') state.showBindingLine = p.showBindingLine;
         if (typeof p.activePaperId === 'string' && p.activePaperId) state.activePaperId = p.activePaperId;
         if (typeof p.paperTitle === 'string') state.paperTitle = p.paperTitle;
         if (typeof p.paperSubtitle === 'string') state.paperSubtitle = p.paperSubtitle;
@@ -882,7 +892,7 @@
       englishActivePaperId: null,
       paperTitle: '',
       paperSubtitle: '',
-      englishPaperTitle: '初中英语练习卷',
+      englishPaperTitle: '',
       englishPaperSubtitle: '',
       answerSpaceHeights: {},
       sidebarGrade: '初一',
@@ -894,8 +904,12 @@
       searchKeyword: '',
       pageAnalysisExpanded: false,
       paperViewMode: 'student', // 'student' | 'teacher'
-      paperOrderMode: 'added', // 'added' | 'type'
+      paperOrderMode: 'added', // 'added' | 'type' | 'kp'
+      paperShowKpInKpMode: true,
+      paperShowKpInOtherMode: false,
+      kpManualOrderKeys: new Set(),
       isDoubleColumn: false,
+      showBindingLine: false,
       currentPage: 1,
       pageSize: 15,
       // English subject independent state
@@ -908,6 +922,9 @@
       englishPageAnalysisExpanded: false,
       englishPaperViewMode: 'student',
       englishPaperOrderMode: 'type',
+      englishShowKpInKpMode: true,
+      englishShowKpInOtherMode: false,
+      englishKpManualOrderKeys: new Set(),
       englishIsDoubleColumn: false,
       englishCurrentPage: 1,
       englishPageSize: 10,
@@ -986,6 +1003,287 @@
       return 'calc';
     }
 
+    // 转换正整数为中文序号（一..九十九，超出回退阿拉伯数字）
+    function toChineseSectionNum(num) {
+      const n = Number(num);
+      if (!Number.isInteger(n) || n <= 0) return String(num);
+      const digits = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+      if (n < 10) return digits[n];
+      if (n < 20) return '十' + digits[n % 10];
+      if (n < 100) return digits[Math.floor(n / 10)] + '十' + digits[n % 10];
+      return String(n);
+    }
+    window.toChineseSectionNum = toChineseSectionNum;
+
+    // 题目难度顺序（由易到难：容易 < 较易 < 中等/适中 < 较难 < 困难）
+    function getQuestionDifficultyRank(q) {
+      if (!q) return 3;
+      const d = String(q.difficulty || '').trim();
+      if (d === '容易' || d === '易') return 1;
+      if (d === '较易') return 2;
+      if (d === '中等' || d === '适中') return 3;
+      if (d === '较难') return 4;
+      if (d === '困难' || d === '难') return 5;
+      return 3;
+    }
+    window.getQuestionDifficultyRank = getQuestionDifficultyRank;
+
+    let _kpNodeOrderCache = null;
+    function _getKpNodeOrderMap() {
+      if (_kpNodeOrderCache) return _kpNodeOrderCache;
+      _kpNodeOrderCache = new Map();
+      const rawNodes = Array.isArray(window.KNOWLEDGE_NODES) ? window.KNOWLEDGE_NODES : [];
+      rawNodes.forEach((node, idx) => {
+        if (node && node.id) _kpNodeOrderCache.set(node.id, idx);
+      });
+      return _kpNodeOrderCache;
+    }
+
+    // 获取数学单题的主考点元数据（优先取知识图谱教材顺序节点，回退取 q.knowledge 首个考点）
+    function getQuestionPrimaryKpMeta(q) {
+      if (!q) return { kpKey: 'raw:综合考点', kpName: '综合考点', kpSortOrder: 999999 };
+      if (window.GraphData && typeof window.GraphData.getPrimaryKnowledgeNode === 'function') {
+        const node = window.GraphData.getPrimaryKnowledgeNode(q.id);
+        if (node && node.id && node.name) {
+          const orderMap = _getKpNodeOrderMap();
+          const rank = orderMap.has(node.id) ? orderMap.get(node.id) : 500000;
+          return {
+            kpKey: `node:${node.id}`,
+            kpName: String(node.name).trim(),
+            kpSortOrder: rank
+          };
+        }
+      }
+      const rawKp = String(q.knowledge || '').trim();
+      if (rawKp) {
+        const firstKp = rawKp.split(/[、；;，,]/).map(s => s.trim()).filter(Boolean)[0];
+        if (firstKp) {
+          return {
+            kpKey: `raw:${firstKp}`,
+            kpName: firstKp,
+            kpSortOrder: 800000
+          };
+        }
+      }
+      const fallbackChap = String(q.chapter || '').replace(/^(?:六年级|小学六年级|初一|初二|初三|七年级|八年级|九年级)?\s*(?:上册|下册)?\s*[0-9.]*\s*/, '').trim();
+      const fallbackName = fallbackChap || '综合考点';
+      return {
+        kpKey: `raw:${fallbackName}`,
+        kpName: fallbackName,
+        kpSortOrder: 900000
+      };
+    }
+    window.getQuestionPrimaryKpMeta = getQuestionPrimaryKpMeta;
+
+    // 按考点教材顺序分组，同考点内默认按难度由易到难排列（手动在考点内微调过的组保留手动顺序）
+    function getMathKnowledgePaperGroups(questions, options = {}) {
+      const list = Array.isArray(questions) ? questions.filter(Boolean) : [];
+      if (list.length === 0) return [];
+      const manualKeys = (options.ignoreManualOrder || !(state.kpManualOrderKeys instanceof Set))
+        ? new Set()
+        : state.kpManualOrderKeys;
+      const groupMap = new Map();
+      list.forEach((q, origIdx) => {
+        const meta = getQuestionPrimaryKpMeta(q);
+        if (!groupMap.has(meta.kpKey)) {
+          groupMap.set(meta.kpKey, {
+            kpKey: meta.kpKey,
+            kpName: meta.kpName,
+            kpSortOrder: meta.kpSortOrder,
+            firstSeenIdx: origIdx,
+            entries: []
+          });
+        }
+        groupMap.get(meta.kpKey).entries.push({
+          q,
+          origIdx,
+          diffRank: getQuestionDifficultyRank(q)
+        });
+      });
+
+      return [...groupMap.values()]
+        .sort((a, b) => (a.kpSortOrder - b.kpSortOrder) || (a.firstSeenIdx - b.firstSeenIdx))
+        .map(grp => {
+          const sortedEntries = manualKeys.has(grp.kpKey)
+            ? grp.entries
+            : grp.entries.slice().sort((a, b) => (a.diffRank - b.diffRank) || (a.origIdx - b.origIdx));
+          return {
+            kpKey: grp.kpKey,
+            kpName: grp.kpName,
+            kpSortOrder: grp.kpSortOrder,
+            questions: sortedEntries.map(e => e.q)
+          };
+        });
+    }
+    window.getMathKnowledgePaperGroups = getMathKnowledgePaperGroups;
+
+    // 根据排列模式返回数学试卷最终顺序题目数组
+    function getOrderedMathPaperQuestions(questions, orderMode = 'added') {
+      const list = Array.isArray(questions) ? questions.filter(Boolean) : [];
+      if (orderMode === 'kp') {
+        return getMathKnowledgePaperGroups(list).flatMap(g => g.questions);
+      }
+      if (orderMode === 'type') {
+        return [
+          ...list.filter(q => _getNormQType(q) === 'choice'),
+          ...list.filter(q => _getNormQType(q) === 'blank'),
+          ...list.filter(q => _getNormQType(q) === 'judge'),
+          ...list.filter(q => _getNormQType(q) === 'calc')
+        ];
+      }
+      return list.slice();
+    }
+    window.getOrderedMathPaperQuestions = getOrderedMathPaperQuestions;
+
+    // 当前模式是否显示试卷考点标注（按考点顺序默认开启，其他模式默认关闭但可手动勾选）
+    function isPaperKpVisible(orderMode, subject = null, overrideObj = null) {
+      if (overrideObj && typeof overrideObj.showPaperKp === 'boolean') {
+        return overrideObj.showPaperKp;
+      }
+      const isEn = subject ? subject === 'english' : isEnglishSubject();
+      const mode = orderMode || (isEn ? state.englishPaperOrderMode : state.paperOrderMode) || 'added';
+      if (isEn) {
+        return mode === 'kp' ? (state.englishShowKpInKpMode !== false) : Boolean(state.englishShowKpInOtherMode);
+      }
+      return mode === 'kp' ? (state.paperShowKpInKpMode !== false) : Boolean(state.paperShowKpInOtherMode);
+    }
+    window.isPaperKpVisible = isPaperKpVisible;
+
+    function setPaperKpVisible(visible, orderMode = null, subject = null) {
+      const flag = Boolean(visible);
+      if (state.sharedPaperSession && state.currentView === 'paper') {
+        state.sharedPaperSession.showPaperKp = flag;
+        return;
+      }
+      const isEn = subject ? subject === 'english' : isEnglishSubject();
+      const mode = orderMode || (isEn ? state.englishPaperOrderMode : state.paperOrderMode) || 'added';
+      if (isEn) {
+        if (mode === 'kp') state.englishShowKpInKpMode = flag;
+        else state.englishShowKpInOtherMode = flag;
+      } else {
+        if (mode === 'kp') state.paperShowKpInKpMode = flag;
+        else state.paperShowKpInOtherMode = flag;
+      }
+      saveUiPreferences();
+    }
+    window.setPaperKpVisible = setPaperKpVisible;
+
+    function _shortenKpForPaperTitle(name) {
+      let s = String(name || '').trim()
+        .replace(/^综合与实践[：:\s]*/, '')
+        .replace(/（(?:补充课题|拓展|选学)）$/g, '')
+        .replace(/\((?:补充课题|拓展|选学)\)$/g, '')
+        .trim();
+      if (s.length > 14 && s.includes('——')) {
+        const afterDash = s.split('——')[1]?.trim();
+        if (afterDash && afterDash.length >= 3 && afterDash.length <= 14) {
+          s = afterDash;
+        }
+      }
+      return s;
+    }
+
+    // 根据所选题目考点自动生成试卷名称（如「圆的周长（20261206）」或「圆的周长、圆的面积等（20261206）」）
+    function generatePaperTitleFromKps(questionIds, subject = null, dateObj = null) {
+      const targetSubject = subject || (isEnglishSubject() ? 'english' : 'math');
+      const d = dateObj instanceof Date ? dateObj : new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const dateStamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+
+      if (targetSubject === 'english') {
+        const ids = Array.isArray(questionIds) ? questionIds : [...state.englishSelectedIds];
+        const kpStats = new Map();
+        ids.forEach((id, idx) => {
+          const it = getEnglishQuestionById(id);
+          if (!it) return;
+          const tags = (it.kp || []).filter(k => k && !/^[六七八九]年级/.test(k));
+          const primary = (tags[0] || it.type || '').trim();
+          if (!primary) return;
+          if (!kpStats.has(primary)) kpStats.set(primary, { name: primary, count: 0, order: idx });
+          kpStats.get(primary).count++;
+        });
+        if (kpStats.size === 0) return `英语专项练习（${dateStamp}）`;
+        const ranked = [...kpStats.values()].sort((a, b) => (b.count - a.count) || (a.order - b.order));
+        if (ranked.length === 1) return `${ranked[0].name}（${dateStamp}）`;
+        const top2 = ranked.slice(0, 2).sort((a, b) => a.order - b.order).map(x => x.name);
+        if (ranked.length === 2 && `${top2[0]}、${top2[1]}`.length <= 18) {
+          return `${top2[0]}、${top2[1]}（${dateStamp}）`;
+        }
+        if (`${top2[0]}、${top2[1]}`.length <= 16) {
+          return `${top2[0]}、${top2[1]}等（${dateStamp}）`;
+        }
+        return `${ranked[0].name}等（${dateStamp}）`;
+      }
+
+      const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+      const ids = Array.isArray(questionIds) ? questionIds : [...state.selectedIds];
+      const kpStats = new Map();
+      let totalValid = 0;
+
+      ids.forEach((id, idx) => {
+        const q = byId.get(id);
+        if (!q) return;
+        totalValid++;
+        const meta = getQuestionPrimaryKpMeta(q);
+        const cleanName = _shortenKpForPaperTitle(meta.kpName);
+        if (!cleanName) return;
+        if (!kpStats.has(meta.kpKey)) {
+          kpStats.set(meta.kpKey, {
+            key: meta.kpKey,
+            name: cleanName,
+            count: 0,
+            sortOrder: meta.kpSortOrder,
+            firstIdx: idx
+          });
+        }
+        kpStats.get(meta.kpKey).count++;
+      });
+
+      if (kpStats.size === 0 || totalValid === 0) {
+        return `数学智能组卷（${dateStamp}）`;
+      }
+
+      const ranked = [...kpStats.values()].sort((a, b) => (b.count - a.count) || (a.sortOrder - b.sortOrder) || (a.firstIdx - b.firstIdx));
+      if (ranked.length === 1) {
+        return `${ranked[0].name}（${dateStamp}）`;
+      }
+
+      if (ranked[0].count / totalValid >= 0.7) {
+        return `${ranked[0].name}等（${dateStamp}）`;
+      }
+
+      const topTwoOrdered = ranked.slice(0, 2).sort((a, b) => (a.sortOrder - b.sortOrder) || (a.firstIdx - b.firstIdx));
+      const pairStr = `${topTwoOrdered[0].name}、${topTwoOrdered[1].name}`;
+
+      if (ranked.length === 2) {
+        return pairStr.length <= 20
+          ? `${pairStr}（${dateStamp}）`
+          : `${ranked[0].name}等（${dateStamp}）`;
+      }
+
+      return pairStr.length <= 18
+        ? `${pairStr}等（${dateStamp}）`
+        : `${ranked[0].name}等（${dateStamp}）`;
+    }
+    window.generatePaperTitleFromKps = generatePaperTitleFromKps;
+
+    // 获取当前试卷有效标题（若有自定义/载入标题则优先，否则按当前试题考点自动命名）
+    function resolveEffectivePaperTitle(options = {}) {
+      const shared = options.sharedPaper || null;
+      if (shared && (shared.title || '').trim()) return shared.title.trim();
+      const isEn = options.subject ? options.subject === 'english' : (shared ? shared.subject === 'english' : isEnglishSubject());
+      const custom = (isEn ? (state.englishPaperTitle || '') : (state.paperTitle || '')).trim();
+      if (custom) return custom;
+      const qIds = Array.isArray(options.questionIds)
+        ? options.questionIds
+        : (shared ? (shared.questionIds || []) : [...(isEn ? state.englishSelectedIds : state.selectedIds)]);
+      if (qIds.length > 0) {
+        return generatePaperTitleFromKps(qIds, isEn ? 'english' : 'math');
+      }
+      return isEn ? '初中英语练习卷' : '题典网智能组卷';
+    }
+    window.resolveEffectivePaperTitle = resolveEffectivePaperTitle;
+
     function moveSelectedQuestion(id, offset) {
       if (isEnglishSubject()) {
         const orderedIds = [...state.englishSelectedIds];
@@ -995,30 +1293,36 @@
         if (state.englishPaperOrderMode === 'added') {
           targetIndex = index + offset;
           if (targetIndex < 0 || targetIndex >= orderedIds.length) return;
-        } else {
-          if (window.EnglishBank && typeof window.EnglishBank.getEnglishPaperGroups === 'function') {
-            const groups = window.EnglishBank.getEnglishPaperGroups(getSelectedEnglishQuestions(), state.englishPaperOrderMode);
-            const grp = groups.find(g => g.items.some(it => it.id === id));
-            if (!grp) return;
-            const posInGrp = grp.items.findIndex(it => it.id === id);
-            const targetInGrp = posInGrp + offset;
-            if (targetInGrp < 0 || targetInGrp >= grp.items.length) return;
-            targetIndex = orderedIds.indexOf(grp.items[targetInGrp].id);
-            if (targetIndex < 0) return;
-          } else {
-            const movingItem = getEnglishQuestionById(id);
-            const movingType = movingItem ? movingItem.type : '';
-            if (!movingType) return;
-            const sameTypePositions = orderedIds
-              .map((qid, pos) => (getEnglishQuestionById(qid)?.type === movingType ? pos : -1))
-              .filter(pos => pos >= 0);
-            const typePos = sameTypePositions.indexOf(index);
-            const targetTypePos = typePos + offset;
-            if (targetTypePos < 0 || targetTypePos >= sameTypePositions.length) return;
-            targetIndex = sameTypePositions[targetTypePos];
+          [orderedIds[index], orderedIds[targetIndex]] = [orderedIds[targetIndex], orderedIds[index]];
+        } else if (window.EnglishBank && typeof window.EnglishBank.getEnglishPaperGroups === 'function') {
+          const groups = window.EnglishBank.getEnglishPaperGroups(getSelectedEnglishQuestions(), state.englishPaperOrderMode);
+          const grpTuple = groups.find(([, list]) => Array.isArray(list) && list.some(it => it.id === id));
+          if (!grpTuple) return;
+          const [secName, grpItems] = grpTuple;
+          const posInGrp = grpItems.findIndex(it => it.id === id);
+          const targetInGrp = posInGrp + offset;
+          if (targetInGrp < 0 || targetInGrp >= grpItems.length) return;
+          const grpIdSet = new Set(grpItems.map(it => it.id));
+          const slots = orderedIds.map((qid, pos) => grpIdSet.has(qid) ? pos : -1).filter(pos => pos >= 0);
+          const reorderedGrpIds = grpItems.map(it => it.id);
+          [reorderedGrpIds[posInGrp], reorderedGrpIds[targetInGrp]] = [reorderedGrpIds[targetInGrp], reorderedGrpIds[posInGrp]];
+          slots.forEach((slotPos, i) => { orderedIds[slotPos] = reorderedGrpIds[i]; });
+          if (state.englishPaperOrderMode === 'kp' && state.englishKpManualOrderKeys instanceof Set) {
+            state.englishKpManualOrderKeys.add(secName);
           }
+        } else {
+          const movingItem = getEnglishQuestionById(id);
+          const movingType = movingItem ? movingItem.type : '';
+          if (!movingType) return;
+          const sameTypePositions = orderedIds
+            .map((qid, pos) => (getEnglishQuestionById(qid)?.type === movingType ? pos : -1))
+            .filter(pos => pos >= 0);
+          const typePos = sameTypePositions.indexOf(index);
+          const targetTypePos = typePos + offset;
+          if (targetTypePos < 0 || targetTypePos >= sameTypePositions.length) return;
+          targetIndex = sameTypePositions[targetTypePos];
+          [orderedIds[index], orderedIds[targetIndex]] = [orderedIds[targetIndex], orderedIds[index]];
         }
-        [orderedIds[index], orderedIds[targetIndex]] = [orderedIds[targetIndex], orderedIds[index]];
         state.englishSelectedIds = new Set(orderedIds);
         updateStats();
         renderBasketDrawer();
@@ -1029,10 +1333,27 @@
       const orderedIds = [...state.selectedIds];
       const index = orderedIds.indexOf(id);
       if (index < 0) return;
-      let targetIndex = -1;
       if (state.paperOrderMode === 'added') {
-        targetIndex = index + offset;
+        const targetIndex = index + offset;
         if (targetIndex < 0 || targetIndex >= orderedIds.length) return;
+        [orderedIds[index], orderedIds[targetIndex]] = [orderedIds[targetIndex], orderedIds[index]];
+      } else if (state.paperOrderMode === 'kp') {
+        const questionById = new Map(QUESTION_BANK.map(question => [question.id, question]));
+        const selectedQs = orderedIds.map(qid => questionById.get(qid)).filter(Boolean);
+        const groups = getMathKnowledgePaperGroups(selectedQs);
+        const grp = groups.find(g => g.questions.some(q => q.id === id));
+        if (!grp) return;
+        const posInGrp = grp.questions.findIndex(q => q.id === id);
+        const targetInGrp = posInGrp + offset;
+        if (targetInGrp < 0 || targetInGrp >= grp.questions.length) return;
+        const grpIdSet = new Set(grp.questions.map(q => q.id));
+        const slots = orderedIds.map((qid, pos) => grpIdSet.has(qid) ? pos : -1).filter(pos => pos >= 0);
+        const reorderedGrpIds = grp.questions.map(q => q.id);
+        [reorderedGrpIds[posInGrp], reorderedGrpIds[targetInGrp]] = [reorderedGrpIds[targetInGrp], reorderedGrpIds[posInGrp]];
+        slots.forEach((slotPos, i) => { orderedIds[slotPos] = reorderedGrpIds[i]; });
+        if (state.kpManualOrderKeys instanceof Set) {
+          state.kpManualOrderKeys.add(grp.kpKey);
+        }
       } else {
         const questionById = new Map(QUESTION_BANK.map(question => [question.id, question]));
         const movingType = _getNormQType(questionById.get(id));
@@ -1043,9 +1364,9 @@
         const typePosition = sameTypePositions.indexOf(index);
         const targetTypePosition = typePosition + offset;
         if (targetTypePosition < 0 || targetTypePosition >= sameTypePositions.length) return;
-        targetIndex = sameTypePositions[targetTypePosition];
+        const targetIndex = sameTypePositions[targetTypePosition];
+        [orderedIds[index], orderedIds[targetIndex]] = [orderedIds[targetIndex], orderedIds[index]];
       }
-      [orderedIds[index], orderedIds[targetIndex]] = [orderedIds[targetIndex], orderedIds[index]];
       state.selectedIds = new Set(orderedIds);
       updateStats();
       renderBasketDrawer();
@@ -1054,15 +1375,66 @@
 
     function reorderSelectedQuestion(draggedId, targetId, placeAfter = false) {
       if (!draggedId || !targetId || draggedId === targetId) return;
-      const targetSet = isEnglishSubject() ? state.englishSelectedIds : state.selectedIds;
+      const isEn = isEnglishSubject();
+      const targetSet = isEn ? state.englishSelectedIds : state.selectedIds;
       const orderedIds = [...targetSet];
+
+      if (!isEn && state.paperOrderMode === 'kp') {
+        const questionById = new Map(QUESTION_BANK.map(question => [question.id, question]));
+        const selectedQs = orderedIds.map(qid => questionById.get(qid)).filter(Boolean);
+        const groups = getMathKnowledgePaperGroups(selectedQs);
+        const grp = groups.find(g => g.questions.some(q => q.id === draggedId));
+        if (grp && grp.questions.some(q => q.id === targetId)) {
+          const grpIds = grp.questions.map(q => q.id);
+          const grpSet = new Set(grpIds);
+          const slots = orderedIds.map((qid, pos) => grpSet.has(qid) ? pos : -1).filter(pos => pos >= 0);
+          const fromInGrp = grpIds.indexOf(draggedId);
+          grpIds.splice(fromInGrp, 1);
+          const toInGrp = grpIds.indexOf(targetId);
+          grpIds.splice(placeAfter ? toInGrp + 1 : toInGrp, 0, draggedId);
+          slots.forEach((slotPos, i) => { orderedIds[slotPos] = grpIds[i]; });
+          if (state.kpManualOrderKeys instanceof Set) {
+            state.kpManualOrderKeys.add(grp.kpKey);
+          }
+          state.selectedIds = new Set(orderedIds);
+          updateStats();
+          renderBasketDrawer();
+          if (state.currentView === 'paper') renderPaper();
+          return;
+        }
+      }
+
+      if (isEn && state.englishPaperOrderMode === 'kp' && window.EnglishBank && typeof window.EnglishBank.getEnglishPaperGroups === 'function') {
+        const groups = window.EnglishBank.getEnglishPaperGroups(getSelectedEnglishQuestions(), 'kp');
+        const grpTuple = groups.find(([, list]) => list.some(it => it.id === draggedId));
+        if (grpTuple && grpTuple[1].some(it => it.id === targetId)) {
+          const [secName, list] = grpTuple;
+          const grpIds = list.map(it => it.id);
+          const grpSet = new Set(grpIds);
+          const slots = orderedIds.map((qid, pos) => grpSet.has(qid) ? pos : -1).filter(pos => pos >= 0);
+          const fromInGrp = grpIds.indexOf(draggedId);
+          grpIds.splice(fromInGrp, 1);
+          const toInGrp = grpIds.indexOf(targetId);
+          grpIds.splice(placeAfter ? toInGrp + 1 : toInGrp, 0, draggedId);
+          slots.forEach((slotPos, i) => { orderedIds[slotPos] = grpIds[i]; });
+          if (state.englishKpManualOrderKeys instanceof Set) {
+            state.englishKpManualOrderKeys.add(secName);
+          }
+          state.englishSelectedIds = new Set(orderedIds);
+          updateStats();
+          renderBasketDrawer();
+          if (state.currentView === 'paper') renderPaper();
+          return;
+        }
+      }
+
       const fromIdx = orderedIds.indexOf(draggedId);
       if (fromIdx < 0) return;
       orderedIds.splice(fromIdx, 1);
       const toIdx = orderedIds.indexOf(targetId);
       if (toIdx < 0) return;
       orderedIds.splice(placeAfter ? toIdx + 1 : toIdx, 0, draggedId);
-      if (isEnglishSubject()) {
+      if (isEn) {
         state.englishSelectedIds = new Set(orderedIds);
       } else {
         state.selectedIds = new Set(orderedIds);

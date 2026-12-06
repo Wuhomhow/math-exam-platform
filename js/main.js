@@ -151,19 +151,23 @@ function syncUiToState(options = {}) {
     layoutDouble.classList.toggle('is-active', Boolean(curIsDouble));
   }
 
-  // 7. Paper order mode
-  const isAddedOrder = curPaperOrderMode !== 'type';
-  const orderAddedBtn = document.getElementById('btnOrderByAdded');
-  const orderTypeBtn = document.getElementById('btnOrderByType');
-  if (orderAddedBtn && orderTypeBtn) {
-    orderAddedBtn.classList.toggle('is-active', isAddedOrder);
-    orderTypeBtn.classList.toggle('is-active', !isAddedOrder);
+  // 7. Paper order mode & KP visibility toggle
+  const normOrderMode = (curPaperOrderMode === 'type' || curPaperOrderMode === 'kp') ? curPaperOrderMode : 'added';
+  document.getElementById('btnOrderByAdded')?.classList.toggle('is-active', normOrderMode === 'added');
+  document.getElementById('btnOrderByType')?.classList.toggle('is-active', normOrderMode === 'type');
+  document.getElementById('btnOrderByKp')?.classList.toggle('is-active', normOrderMode === 'kp');
+
+  document.getElementById('btnDrawerOrderByAdded')?.classList.toggle('is-active', normOrderMode === 'added');
+  document.getElementById('btnDrawerOrderByType')?.classList.toggle('is-active', normOrderMode === 'type');
+  document.getElementById('btnDrawerOrderByKp')?.classList.toggle('is-active', normOrderMode === 'kp');
+
+  const showKpToggle = document.getElementById('toggleShowPaperKp');
+  if (showKpToggle && typeof window.isPaperKpVisible === 'function') {
+    showKpToggle.checked = window.isPaperKpVisible(normOrderMode, isEnSub ? 'english' : 'math');
   }
-  const drawerOrderAddedBtn = document.getElementById('btnDrawerOrderByAdded');
-  const drawerOrderTypeBtn = document.getElementById('btnDrawerOrderByType');
-  if (drawerOrderAddedBtn && drawerOrderTypeBtn) {
-    drawerOrderAddedBtn.classList.toggle('is-active', isAddedOrder);
-    drawerOrderTypeBtn.classList.toggle('is-active', !isAddedOrder);
+  const bindingToggle = document.getElementById('togglePaperBindingLine');
+  if (bindingToggle) {
+    bindingToggle.checked = Boolean(state.showBindingLine);
   }
 }
 
@@ -233,9 +237,9 @@ class HandInHandTour {
         }
       },
       {
-        target: '#btnPrintPaper',
+        target: '#paperExportSplitGroup',
         title: '6. 导出与打印',
-        desc: '支持一键打印、另存为 PDF 或零依赖导出原生 Word。',
+        desc: '支持一键导出原生 Word，点右侧箭头可打印 / 另存 PDF 或截图整卷。',
         actionBefore: () => {
           closeDrawerGlobal();
           switchView('paper');
@@ -519,20 +523,48 @@ function initEvents() {
       }
     });
   }
+  // 仅当用户实际按住并拖拽解答题答题框时，才按未缩放的真实高度保存，避免缩放/点击/跨页拆分污染高度
+  let activeResizeAnswerBox = null;
+  let activeResizeStartH = 0;
+  document.addEventListener('pointerdown', (e) => {
+    const box = e.target && e.target.closest ? e.target.closest('.answer-space-resizable') : null;
+    if (box) {
+      activeResizeAnswerBox = box;
+      activeResizeStartH = box.offsetHeight;
+    } else {
+      activeResizeAnswerBox = null;
+    }
+  });
   document.addEventListener('pointerup', () => {
-    let changed = false;
-    document.querySelectorAll('.answer-space-resizable').forEach(element => {
-      const id = element.getAttribute('data-question-id');
-      const height = Math.round(element.getBoundingClientRect().height);
-      if (id && height >= 56 && height <= 600 && state.answerSpaceHeights[id] !== height) {
-        state.answerSpaceHeights[id] = height;
-        changed = true;
+    if (!activeResizeAnswerBox) return;
+    const box = activeResizeAnswerBox;
+    const startH = activeResizeStartH;
+    activeResizeAnswerBox = null;
+
+    const endH = box.offsetHeight;
+    if (Math.abs(endH - startH) < 2) return;
+
+    const id = box.getAttribute('data-question-id');
+    const splitLeftover = parseFloat(box.dataset.splitLeftover || '0') || 0;
+    const rawTotalPx = Math.round(endH + splitLeftover);
+    // 按 Word 空行（每行 340 twips ≈ 22.7px，存储基准 24px/行）整行吸附，避免重渲染时 5.5% 高度跳变
+    const blankLines = Math.max(3, Math.min(25, Math.round(rawTotalPx / 22.7)));
+    const snappedPx = Math.round(blankLines * 22.7);
+    const storedRaw = Math.min(600, Math.max(72, blankLines * 24));
+    if (id) {
+      box.dataset.fullHeight = String(snappedPx);
+      if (splitLeftover <= 0) {
+        box.style.height = `${snappedPx}px`;
       }
-    });
-    if (changed) {
-      saveAnswerSpaceHeights();
-      if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
-        window.MyPapersModule.syncSaveButtonState();
+      if (state.answerSpaceHeights[id] !== storedRaw) {
+        state.answerSpaceHeights[id] = storedRaw;
+        saveAnswerSpaceHeights();
+        if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+          window.MyPapersModule.syncSaveButtonState();
+        }
+      }
+      if (window.PaperWordPaginator && typeof window.PaperWordPaginator.scheduleRepaginate === 'function') {
+        window.PaperWordPaginator.scheduleRepaginate(60);
       }
     }
   });
@@ -577,7 +609,7 @@ function initEvents() {
     switchView('paper');
   });
 
-  // Clear Basket (subject-aware with 1-click Undo Toast)
+  // Clear Basket (subject-aware with 1-click Undo Toast, also resets stale paper title/active paper)
   const clearBasket = () => {
     const isEn = typeof isEnglishSubject === 'function' && isEnglishSubject();
     const activeSet = isEn ? state.englishSelectedIds : state.selectedIds;
@@ -587,20 +619,63 @@ function initEvents() {
       return;
     }
     const prevIds = [...activeSet];
+    const prevMeta = isEn
+      ? {
+          activePaperId: state.englishActivePaperId,
+          title: state.englishPaperTitle,
+          subtitle: state.englishPaperSubtitle,
+          manualKeys: state.englishKpManualOrderKeys instanceof Set ? [...state.englishKpManualOrderKeys] : []
+        }
+      : {
+          activePaperId: state.activePaperId,
+          title: state.paperTitle,
+          subtitle: state.paperSubtitle,
+          manualKeys: state.kpManualOrderKeys instanceof Set ? [...state.kpManualOrderKeys] : []
+        };
     activeSet.clear();
+    if (isEn) {
+      state.englishActivePaperId = null;
+      state.englishPaperTitle = '';
+      state.englishPaperSubtitle = '';
+      if (state.englishKpManualOrderKeys instanceof Set) state.englishKpManualOrderKeys.clear();
+    } else {
+      state.activePaperId = null;
+      state.paperTitle = '';
+      state.paperSubtitle = '';
+      if (state.kpManualOrderKeys instanceof Set) state.kpManualOrderKeys.clear();
+    }
+    saveUiPreferences();
     updateStats();
     renderQuestionList();
     renderBasketDrawer();
+    if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+      window.MyPapersModule.syncSaveButtonState();
+    }
     if (state.currentView === 'paper') renderPaper();
     showToast(`已清空试题篮（共 ${prevIds.length} ${unit}）`, 'info', {
       actionText: '撤销',
       duration: 5000,
       onAction: () => {
-        if (isEn) state.englishSelectedIds = new Set(prevIds);
-        else state.selectedIds = new Set(prevIds);
+        if (isEn) {
+          state.englishSelectedIds = new Set(prevIds);
+          state.englishActivePaperId = prevMeta.activePaperId;
+          state.englishPaperTitle = prevMeta.title;
+          state.englishPaperSubtitle = prevMeta.subtitle;
+          state.englishKpManualOrderKeys = new Set(prevMeta.manualKeys);
+        } else {
+          state.selectedIds = new Set(prevIds);
+          state.activePaperId = prevMeta.activePaperId;
+          state.paperTitle = prevMeta.title;
+          state.paperSubtitle = prevMeta.subtitle;
+          state.kpManualOrderKeys = new Set(prevMeta.manualKeys);
+        }
+        saveUiPreferences();
         updateStats({ bump: true });
         renderQuestionList();
         renderBasketDrawer();
+        if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+          window.MyPapersModule.syncSaveButtonState();
+        }
         if (state.currentView === 'paper') renderPaper();
         showToast(`已恢复 ${prevIds.length} ${unit}`, 'success');
       }
@@ -953,30 +1028,65 @@ function initEvents() {
     });
   }
 
-  // 题目排列顺序切换（按加入顺序 / 按题型分组，支持双学科）
+  // 题目排列顺序切换（按加入顺序 / 按题型分组 / 按考点顺序，支持双学科）
   function setPaperOrderMode(mode) {
-    const nextMode = mode === 'type' ? 'type' : 'added';
+    const nextMode = (mode === 'type' || mode === 'kp') ? mode : 'added';
+    const modeMsgMap = {
+      added: '已切换为：按加入顺序排列',
+      type: '已切换为：按题型分组排列',
+      kp: '已切换为：按考点顺序排列（同考点由易到难）'
+    };
     if (state.sharedPaperSession && state.currentView === 'paper') {
       state.sharedPaperSession.paperOrderMode = nextMode;
       renderPaper();
-      showToast(nextMode === 'added' ? '已切换为：按加入顺序排列' : '已切换为：按题型分组排列', 'info');
+      showToast(modeMsgMap[nextMode], 'info');
       return;
     }
     if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
       state.englishPaperOrderMode = nextMode;
+      if (nextMode === 'kp' && state.englishKpManualOrderKeys instanceof Set) {
+        state.englishKpManualOrderKeys.clear();
+      }
     } else {
       state.paperOrderMode = nextMode;
+      if (nextMode === 'kp' && state.kpManualOrderKeys instanceof Set) {
+        state.kpManualOrderKeys.clear();
+      }
     }
     syncUiToState();
     saveUiPreferences();
     renderBasketDrawer();
     renderPaper();
-    showToast(nextMode === 'added' ? '已切换为：按加入顺序排列' : '已切换为：按题型分组排列', 'info');
+    showToast(modeMsgMap[nextMode], 'info');
   }
   document.getElementById('btnOrderByAdded')?.addEventListener('click', () => setPaperOrderMode('added'));
   document.getElementById('btnOrderByType')?.addEventListener('click', () => setPaperOrderMode('type'));
+  document.getElementById('btnOrderByKp')?.addEventListener('click', () => setPaperOrderMode('kp'));
   document.getElementById('btnDrawerOrderByAdded')?.addEventListener('click', () => setPaperOrderMode('added'));
   document.getElementById('btnDrawerOrderByType')?.addEventListener('click', () => setPaperOrderMode('type'));
+  document.getElementById('btnDrawerOrderByKp')?.addEventListener('click', () => setPaperOrderMode('kp'));
+
+  // 显示考点开关（在试卷预览、打印与导出 Word 中同步控制显隐）
+  document.getElementById('toggleShowPaperKp')?.addEventListener('change', (e) => {
+    const checked = Boolean(e.target.checked);
+    if (typeof window.setPaperKpVisible === 'function') {
+      window.setPaperKpVisible(checked);
+    }
+    renderPaper();
+    if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+      window.MyPapersModule.syncSaveButtonState();
+    }
+    showToast(checked ? '已在试卷上显示考点标注' : '已隐藏试卷考点标注', 'info');
+  });
+
+  // 左侧装订线 / 密封线开关
+  document.getElementById('togglePaperBindingLine')?.addEventListener('change', (e) => {
+    const checked = Boolean(e.target.checked);
+    state.showBindingLine = checked;
+    saveUiPreferences();
+    renderPaper();
+    showToast(checked ? '已开启左侧装订线（密封线）' : '已关闭左侧装订线', 'info');
+  });
 
   // 课堂投屏讲题（支持数学与英语双科试卷）
   document.getElementById('btnSpotlightPaper')?.addEventListener('click', () => {
@@ -1011,13 +1121,8 @@ function initEvents() {
       return;
     }
     const orderMode = shared ? shared.paperOrderMode : state.paperOrderMode;
-    const ordered = orderMode === 'type'
-      ? [
-          ...selected.filter(q => normalizeQuestionType(q) === 'choice'),
-          ...selected.filter(q => normalizeQuestionType(q) === 'blank'),
-          ...selected.filter(q => normalizeQuestionType(q) === 'judge'),
-          ...selected.filter(q => normalizeQuestionType(q) === 'calc')
-        ]
+    const ordered = typeof window.getOrderedMathPaperQuestions === 'function'
+      ? window.getOrderedMathPaperQuestions(selected, orderMode)
       : selected;
     if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
       const orderedIds = ordered.map(q => q.id);
@@ -1028,8 +1133,49 @@ function initEvents() {
     }
   });
 
+  // 预览页工具栏下拉浮层：排版设置 & 导出/打印/截图更多菜单
+  const paperLayoutMenuBtn = document.getElementById('btnPaperLayoutMenu');
+  const paperLayoutPopover = document.getElementById('paperLayoutPopover');
+  const paperExportMenuBtn = document.getElementById('btnPaperExportMenu');
+  const paperExportPopover = document.getElementById('paperExportPopover');
+
+  function closePaperToolPopovers() {
+    paperLayoutPopover?.classList.add('hidden');
+    paperExportPopover?.classList.add('hidden');
+    paperLayoutMenuBtn?.setAttribute('aria-expanded', 'false');
+    paperExportMenuBtn?.setAttribute('aria-expanded', 'false');
+  }
+
+  paperLayoutMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = paperLayoutPopover?.classList.contains('hidden');
+    closePaperToolPopovers();
+    if (willOpen && paperLayoutPopover) {
+      paperLayoutPopover.classList.remove('hidden');
+      paperLayoutMenuBtn.setAttribute('aria-expanded', 'true');
+    }
+  });
+  paperLayoutPopover?.addEventListener('click', (e) => e.stopPropagation());
+
+  paperExportMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = paperExportPopover?.classList.contains('hidden');
+    closePaperToolPopovers();
+    if (willOpen && paperExportPopover) {
+      paperExportPopover.classList.remove('hidden');
+      paperExportMenuBtn.setAttribute('aria-expanded', 'true');
+    }
+  });
+  paperExportPopover?.addEventListener('click', (e) => e.stopPropagation());
+
+  document.addEventListener('click', closePaperToolPopovers);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePaperToolPopovers();
+  });
+
   // 整卷截图复制、打印与 Word 导出（双科适配，按需加载）
   document.getElementById('btnScreenshotPaper')?.addEventListener('click', () => {
+    closePaperToolPopovers();
     const shared = state.sharedPaperSession;
     const isEnPaper = shared ? (shared.subject === 'english') : (typeof isEnglishSubject === 'function' && isEnglishSubject());
     const hasQuestions = shared
@@ -1042,20 +1188,24 @@ function initEvents() {
     const printArea = document.getElementById('printArea');
     const btn = document.getElementById('btnScreenshotPaper');
     const isTeacher = (shared ? shared.paperViewMode : (isEnPaper ? state.englishPaperViewMode : state.paperViewMode)) === 'teacher';
-    const customTitle = ((shared ? shared.title : (isEnPaper ? state.englishPaperTitle : state.paperTitle)) || '').trim();
-    const baseName = customTitle ? customTitle.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40) : '排版试卷';
+    const effectiveTitle = typeof window.resolveEffectivePaperTitle === 'function'
+      ? window.resolveEffectivePaperTitle({ sharedPaper: shared, subject: isEnPaper ? 'english' : 'math' })
+      : (((shared ? shared.title : (isEnPaper ? state.englishPaperTitle : state.paperTitle)) || '').trim());
+    const baseName = effectiveTitle ? effectiveTitle.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40) : '排版试卷';
     if (printArea && typeof window.captureElementScreenshot === 'function') {
       window.captureElementScreenshot(printArea, btn, {
-        label: customTitle || '排版试卷',
+        label: effectiveTitle || '排版试卷',
         modeLabel: isTeacher ? '（教师解析版）' : '（学生版）',
         fileName: `${baseName}_${isTeacher ? '教师版' : '学生版'}.png`
       });
     }
   });
   document.getElementById('btnPrintPaper')?.addEventListener('click', () => {
+    closePaperToolPopovers();
     window.print();
   });
   document.getElementById('btnExportWord')?.addEventListener('click', async () => {
+    closePaperToolPopovers();
     try {
       const shared = state.sharedPaperSession || null;
       const isEnPaper = shared ? (shared.subject === 'english') : (typeof isEnglishSubject === 'function' && isEnglishSubject());

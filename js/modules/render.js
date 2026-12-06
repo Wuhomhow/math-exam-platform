@@ -1435,7 +1435,8 @@ function getDifficultyBadgeClass(diff) {
     // so the screenshot wraps tightly around actual content with no bottom blank space
     function createCleanScreenshotClone(targetEl, options = {}) {
       const origRect = targetEl.getBoundingClientRect();
-      const width = Math.ceil(origRect.width);
+      // 使用 offsetWidth 避免祖先元素（如 #printArea 的缩放 transform: scale(...)）导致截图宽度缩水或左右裁切
+      const width = Math.ceil(targetEl.offsetWidth || origRect.width);
       const extraSelectors = Array.isArray(options.extraIgnoreSelectors) ? options.extraIgnoreSelectors : [];
       const ignoreSelector = [SCREENSHOT_IGNORE_SELECTOR, ...extraSelectors].filter(Boolean).join(', ');
 
@@ -1814,11 +1815,15 @@ function getDifficultyBadgeClass(diff) {
               imageTimeout: 8000,
               onclone: (clonedDoc, clonedTarget) => {
                 clonedDoc.querySelectorAll('[data-screenshot-clone-host]').forEach(el => el.remove());
+                const clonedPrintArea = clonedDoc.getElementById('printArea');
+                if (clonedPrintArea) clonedPrintArea.style.transform = 'none';
                 if (clonedTarget) {
                   clonedTarget.querySelectorAll(ignoreSelector).forEach(el => el.remove());
+                  clonedTarget.style.width = `${width}px`;
                   clonedTarget.style.height = 'auto';
                   clonedTarget.style.minHeight = '0';
                   clonedTarget.style.maxHeight = 'none';
+                  clonedTarget.style.transform = 'none';
                   clonedTarget.style.boxShadow = 'none';
                   if (options.padding) clonedTarget.style.padding = options.padding;
                 }
@@ -2344,17 +2349,29 @@ function getDifficultyBadgeClass(diff) {
       const isEnPaper = isShared ? (sharedPaper.subject === 'english') : isEnglishSubject();
       const rawTitle = (isShared ? (sharedPaper.title || '') : (isEnPaper ? (state.englishPaperTitle || '') : (state.paperTitle || ''))).trim();
       const rawSubtitle = (isShared ? (sharedPaper.subtitle || '') : (isEnPaper ? (state.englishPaperSubtitle || '') : (state.paperSubtitle || ''))).trim();
-      const defaultPaperTitle = isEnPaper ? '初中英语练习卷' : '题典网智能组卷';
-      const displayTitle = rawTitle || defaultPaperTitle;
+      const autoTitle = typeof window.resolveEffectivePaperTitle === 'function'
+        ? window.resolveEffectivePaperTitle({ sharedPaper, subject: isEnPaper ? 'english' : 'math' })
+        : (isEnPaper ? '初中英语练习卷' : '题典网智能组卷');
+      const displayTitle = rawTitle || autoTitle;
       const safeTitle = escapeNavText(displayTitle);
       const safeSubtitle = escapeNavText(rawSubtitle);
+      const hasAnyQuestions = isShared
+        ? ((sharedPaper.questionIds || []).length > 0)
+        : ((isEnPaper ? state.englishSelectedIds.size : state.selectedIds.size) > 0);
 
       headerEl.innerHTML = `
         <div class="relative group">
-          <h1 id="paperEditableTitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" title="${isShared ? '分享试卷只读预览（存入我的组卷后可自由编辑）' : '点击可直接修改试卷主标题（同步应用于打印和 Word 导出）'}" class="text-xl sm:text-2xl font-bold text-[#1D1D1F] tracking-wide outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'}">${safeTitle}</h1>
+          <div class="inline-flex items-center justify-center gap-2 max-w-full flex-wrap">
+            <h1 id="paperEditableTitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" title="${isShared ? '分享试卷只读预览（存入我的组卷后可自由编辑）' : '点击可直接修改试卷主标题（同步应用于打印和 Word 导出）'}" class="text-xl sm:text-2xl font-bold text-[#1D1D1F] tracking-wide outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'}">${safeTitle}</h1>
+            ${(!isShared && hasAnyQuestions) ? `
+              <button type="button" id="btnAutoNamePaperByKp" data-html2canvas-ignore="true" class="no-print inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-sans font-medium bg-[#F2F7FF] hover:bg-[#E1EFFF] text-[#0071E3] border border-[#D8E8FF] transition opacity-75 group-hover:opacity-100" title="根据当前试题的考点自动生成试卷名称">
+                <span>✨ 按考点命名</span>
+              </button>
+            ` : ''}
+          </div>
           <p id="paperEditableSubtitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" data-placeholder="点击添加副标题或考试说明（如：满分100分 · 45分钟，留空则不打印）" title="${isShared ? '' : '点击可直接修改副标题'}" class="mt-1 text-xs sm:text-sm text-[#6E6E73] outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'} empty:before:content-[attr(data-placeholder)] empty:before:text-slate-300 ${rawSubtitle ? '' : 'no-print'}" ${rawSubtitle ? '' : 'data-html2canvas-ignore="true"'}>${safeSubtitle}</p>
         </div>
-        <div class="pt-1.5 text-xs sm:text-sm text-slate-700 tracking-wider font-sans">
+        <div class="paper-student-info-row pt-1.5 text-xs sm:text-sm text-slate-700 tracking-wider font-sans">
           学校：___________　姓名：___________　班级：___________　考号：___________
         </div>
         ${isTeacher ? '<div class="text-xs font-bold text-[#0071E3] font-sans">（教师解析版）</div>' : ''}
@@ -2372,6 +2389,9 @@ function getDifficultyBadgeClass(diff) {
         saveUiPreferences();
         if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
           window.MyPapersModule.syncSaveButtonState();
+        }
+        if (window.PaperWordPaginator && typeof window.PaperWordPaginator.syncHeaderTitles === 'function') {
+          window.PaperWordPaginator.syncHeaderTitles(val || autoTitle);
         }
       };
       const syncSubtitleFromDom = () => {
@@ -2392,13 +2412,40 @@ function getDifficultyBadgeClass(diff) {
       titleEl?.addEventListener('input', syncTitleFromDom);
       titleEl?.addEventListener('blur', () => {
         if (!(titleEl.textContent || '').trim()) {
-          titleEl.textContent = defaultPaperTitle;
-          if (isEnPaper) state.englishPaperTitle = defaultPaperTitle;
+          if (isEnPaper) state.englishPaperTitle = '';
           else state.paperTitle = '';
+          const fallback = typeof window.resolveEffectivePaperTitle === 'function'
+            ? window.resolveEffectivePaperTitle({ subject: isEnPaper ? 'english' : 'math' })
+            : autoTitle;
+          titleEl.textContent = fallback;
           saveUiPreferences();
+          if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+            window.MyPapersModule.syncSaveButtonState();
+          }
+          if (window.PaperWordPaginator && typeof window.PaperWordPaginator.syncHeaderTitles === 'function') {
+            window.PaperWordPaginator.syncHeaderTitles(fallback);
+          }
         }
       });
       titleEl?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); titleEl.blur(); } });
+
+      headerEl.querySelector('#btnAutoNamePaperByKp')?.addEventListener('click', () => {
+        if (typeof window.generatePaperTitleFromKps !== 'function') return;
+        const generated = window.generatePaperTitleFromKps(null, isEnPaper ? 'english' : 'math');
+        if (isEnPaper) state.englishPaperTitle = generated;
+        else state.paperTitle = generated;
+        if (titleEl) titleEl.textContent = generated;
+        saveUiPreferences();
+        if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+          window.MyPapersModule.syncSaveButtonState();
+        }
+        if (window.PaperWordPaginator && typeof window.PaperWordPaginator.syncHeaderTitles === 'function') {
+          window.PaperWordPaginator.syncHeaderTitles(generated);
+        }
+        if (typeof showToast === 'function') {
+          showToast(`已按考点命名为「${generated}」`, 'success');
+        }
+      });
 
       subtitleEl?.addEventListener('input', syncSubtitleFromDom);
       subtitleEl?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); subtitleEl.blur(); } });
@@ -2406,14 +2453,36 @@ function getDifficultyBadgeClass(diff) {
 
     // Render Paper View (with Inline Floating Glass Action Pill: ↑ / ↓ / 换一题 / 投屏 / 截图 / 移出)
     function renderPaper() {
+      if (window.PaperWordPaginator && typeof window.PaperWordPaginator.prepareForRender === 'function') {
+        window.PaperWordPaginator.prepareForRender();
+      }
       const container = document.getElementById('paperContentContainer');
       const shared = state.sharedPaperSession || null;
       const isShared = Boolean(shared);
       const isEnPaper = isShared ? (shared.subject === 'english') : isEnglishSubject();
       const isTeacher = (isShared ? shared.paperViewMode : (isEnPaper ? state.englishPaperViewMode : state.paperViewMode)) === 'teacher';
       const isDouble = Boolean(isShared ? shared.isDoubleColumn : (isEnPaper ? state.englishIsDoubleColumn : state.isDoubleColumn));
-      const isAddedOrder = (isShared ? shared.paperOrderMode : (isEnPaper ? state.englishPaperOrderMode : state.paperOrderMode)) === 'added';
+      const rawOrderMode = isShared ? shared.paperOrderMode : (isEnPaper ? state.englishPaperOrderMode : state.paperOrderMode);
+      const orderMode = (rawOrderMode === 'type' || rawOrderMode === 'kp') ? rawOrderMode : 'added';
+      const showPaperKp = typeof window.isPaperKpVisible === 'function'
+        ? window.isPaperKpVisible(orderMode, isEnPaper ? 'english' : 'math', shared)
+        : (orderMode === 'kp');
       const answerHeights = (isShared ? (shared.answerSpaceHeights || {}) : state.answerSpaceHeights) || {};
+      const effectiveHeaderTitle = typeof window.resolveEffectivePaperTitle === 'function'
+        ? window.resolveEffectivePaperTitle({ sharedPaper: shared, subject: isEnPaper ? 'english' : 'math' })
+        : (((isShared ? shared.title : (isEnPaper ? state.englishPaperTitle : state.paperTitle)) || '').trim() || (isEnPaper ? '初中英语练习卷' : '题典网智能组卷'));
+      const runWordPaginate = (questionCount, isEmpty = false) => {
+        if (window.PaperWordPaginator && typeof window.PaperWordPaginator.paginate === 'function') {
+          window.PaperWordPaginator.paginate({
+            isDouble,
+            showBindingLine: Boolean(state.showBindingLine),
+            paperTitle: effectiveHeaderTitle,
+            questionCount,
+            isEnglish: isEnPaper,
+            isEmpty
+          });
+        }
+      };
 
       renderSharedPaperBanner(shared);
       renderPaperHeader(isTeacher, shared);
@@ -2421,13 +2490,20 @@ function getDifficultyBadgeClass(diff) {
       // Sync toolbar toggles to active session (shared or local)
       document.getElementById('btnLayoutSingle')?.classList.toggle('is-active', !isDouble);
       document.getElementById('btnLayoutDouble')?.classList.toggle('is-active', isDouble);
-      document.getElementById('btnOrderByAdded')?.classList.toggle('is-active', isAddedOrder);
-      document.getElementById('btnOrderByType')?.classList.toggle('is-active', !isAddedOrder);
+      document.getElementById('btnOrderByAdded')?.classList.toggle('is-active', orderMode === 'added');
+      document.getElementById('btnOrderByType')?.classList.toggle('is-active', orderMode === 'type');
+      document.getElementById('btnOrderByKp')?.classList.toggle('is-active', orderMode === 'kp');
+      const showKpToggle = document.getElementById('toggleShowPaperKp');
+      if (showKpToggle) showKpToggle.checked = showPaperKp;
       const teacherToggle = document.getElementById('toggleTeacherMode');
       if (teacherToggle) teacherToggle.checked = isTeacher;
+      const bindingToggle = document.getElementById('togglePaperBindingLine');
+      if (bindingToggle) bindingToggle.checked = Boolean(state.showBindingLine);
+      document.getElementById('paperLayoutTeacherBadge')?.classList.toggle('hidden', !isTeacher);
 
       const saveToolbarBtn = document.getElementById('btnSavePaperToolbar');
       if (saveToolbarBtn) saveToolbarBtn.classList.toggle('hidden', isShared);
+      document.getElementById('paperSaveNavSep')?.classList.toggle('hidden', isShared);
 
       if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
         window.MyPapersModule.syncSaveButtonState();
@@ -2448,9 +2524,12 @@ function getDifficultyBadgeClass(diff) {
           selected: enSelected,
           isTeacher,
           isDouble,
-          isAddedOrder,
+          orderMode,
+          showPaperKp,
+          isAddedOrder: orderMode === 'added',
           isShared
         });
+        runWordPaginate(enSelected.length, enSelected.length === 0);
         return;
       }
 
@@ -2476,16 +2555,17 @@ function getDifficultyBadgeClass(diff) {
           switchView('myPapers');
           setTimeout(() => document.getElementById('mpTabFeatured')?.click(), 30);
         });
+        runWordPaginate(0, true);
         return;
       }
 
       const renderPaperQActionBar = (qid, idx, isFirst, isLast) => isShared ? `
-        <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity absolute -top-2.5 right-0 z-10 inline-flex items-center gap-0.5">
+        <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto transition-opacity absolute -top-6 right-0 z-20 inline-flex items-center gap-0.5">
           <button type="button" class="paper-q-act-btn btn-paper-q-spotlight" data-id="${qid}" title="全屏投屏讲解第 ${idx} 题">投屏</button>
           <button type="button" class="paper-q-act-btn btn-paper-q-screenshot" data-paper-q-idx="${idx}" title="截图复制第 ${idx} 题"><span class="screenshot-btn-text">截图</span></button>
         </div>
       ` : `
-        <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity absolute -top-2.5 right-0 z-10 inline-flex items-center gap-0.5">
+        <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto transition-opacity absolute -top-6 right-0 z-20 inline-flex items-center gap-0.5">
           <button type="button" class="paper-q-act-btn btn-paper-q-move" data-id="${qid}" data-offset="-1" title="上移" ${isFirst ? 'disabled' : ''}>↑</button>
           <button type="button" class="paper-q-act-btn btn-paper-q-move" data-id="${qid}" data-offset="1" title="下移" ${isLast ? 'disabled' : ''}>↓</button>
           <button type="button" class="paper-q-act-btn btn-paper-q-replace text-[#0071E3]" data-id="${qid}" data-paper-q-idx="${idx}" title="用相似变式题原位替换本题">⇄ 换一题</button>
@@ -2495,56 +2575,183 @@ function getDifficultyBadgeClass(diff) {
         </div>
       `;
 
-      let html = '';
+      const renderInlineKpBadge = (q) => {
+        if (!showPaperKp) return '';
+        const kpName = (typeof window.getQuestionPrimaryKpMeta === 'function')
+          ? window.getQuestionPrimaryKpMeta(q).kpName
+          : (getDisplayKnowledgeName(q) || '');
+        if (!kpName) return '';
+        return `<span class="inline-block text-[11px] font-sans font-medium text-[#0071E3] bg-[#F2F7FF] border border-[#D8E8FF] px-1.5 py-0 rounded mr-1.5 align-baseline">考点：${escapeNavText(kpName)}</span>`;
+      };
 
-      if (isAddedOrder) {
+      // 与 js/modules/docx-export.js 完全一致的选项列数估算（4 列 / 2 列 / 1 列）
+      const estimateWordOptionWidth = (raw) => {
+        const plain = String(raw || '')
+          .replace(/<img[^>]*>/gi, ' image ')
+          .replace(/<[^>]*>/g, '')
+          .replace(/\$([^$]+)\$/g, (_, tex) => tex
+            .replace(/\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}/g, (__, a, b) => (a.length >= b.length ? a : b))
+            .replace(/\\(?:overset\{\\frown\}|wideparen|overline|text|mathrm|mathbf)\{([^{}]*)\}/g, '$1')
+            .replace(/\\(?:times|div|cdot|pm|mp|leq?|geq?|neq?|approx|circ|pi|angle|triangle|odot|parallel|perp|cong|sim|backsim)(?![a-zA-Z])\s*/g, 'x')
+            .replace(/\\[a-zA-Z]+/g, 'x')
+            .replace(/[{}_^]/g, ''));
+        let width = 0;
+        for (const ch of plain) {
+          width += /[\u2E80-\u9FFF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF]/.test(ch) ? 2 : 1;
+        }
+        return width;
+      };
+
+      const renderWordOptionsHtml = (options) => {
+        if (!Array.isArray(options) || options.length === 0) return '';
+        const hasImg = options.some(o => /<img/i.test(o));
+        const maxVisualW = Math.max(...options.map(estimateWordOptionWidth));
+        const fourColLimit = isDouble ? 13 : 18;
+        const oneColLimit = isDouble ? 26 : 38;
+        const rawCols = (!hasImg && maxVisualW <= fourColLimit) ? 4 : (maxVisualW > oneColLimit ? 1 : 2);
+        const cols = Math.max(1, Math.min(rawCols, options.length));
+        const indentPx = isDouble ? 16 : 24;
+        return `
+          <div class="word-options-grid is-cols-${cols}" style="padding-left:${indentPx}px">
+            ${options.map(opt => `<div class="answer-option">${formatMathHtml(opt)}</div>`).join('')}
+          </div>
+        `;
+      };
+
+      // 与 docx-export.js 完全一致的解答题留白高度换算（默认 168 -> 7 行 × 22.7px ≈ 159px）
+      const getWordCalcHeightPx = (qid) => {
+        const raw = answerHeights[qid] || 168;
+        const blankLines = Math.max(3, Math.round((raw * 15) / 360));
+        return Math.round(blankLines * 22.7);
+      };
+
+      // 与 docx-export.js 一致的题干文本规范化：填空题括号转下划线，选择题括号防折行
+      const normalizeWordStemChunk = (rawChunk, blankToLine) => {
+        const parts = String(rawChunk || "").split(/\$([^$]+)\$/g);
+        return parts.map((part, idx) => {
+          if (idx % 2 === 1) return "$" + part + "$";
+          if (blankToLine) {
+            return part.replace(/[（(][\s\u00A0\u3000_＿]*[）)]/g, "______");
+          }
+          return part
+            .replace(/（[\s\u3000]+）/g, "（\u2060\u00A0\u00A0\u00A0\u00A0\u2060）")
+            .replace(/\([\s\u3000]+\)/g, "(\u2060\u00A0\u00A0\u00A0\u00A0\u2060)");
+        }).join("");
+      };
+
+      // 与 docx-export.js 一致的题干按 <br> / <table> 拆段，次行（如 (1)(2) 小问）强制左缩进 24px (360 dxa)
+      const renderWordStemBlocksHtml = (rawStem, prefixHtml, blankToLine) => {
+        const src = String(rawStem || "").trim();
+        const tokens = [];
+        const tableRe = /<table\b[\s\S]*?<\/table>/gi;
+        let lastIdx = 0;
+        let m;
+        while ((m = tableRe.exec(src)) !== null) {
+          const before = src.slice(lastIdx, m.index);
+          if (before) tokens.push({ type: "text", val: before });
+          tokens.push({ type: "table", val: m[0] });
+          lastIdx = tableRe.lastIndex;
+        }
+        if (lastIdx < src.length) tokens.push({ type: "text", val: src.slice(lastIdx) });
+
+        const blocks = [];
+        let firstLineDone = false;
+        tokens.forEach(tok => {
+          if (tok.type === "table") {
+            if (!firstLineDone && prefixHtml) {
+              blocks.push(`<div class="word-stem-line is-first">${prefixHtml}</div>`);
+              firstLineDone = true;
+            }
+            blocks.push(`<div class="word-stem-table-wrap">${tok.val}</div>`);
+            return;
+          }
+          const subLines = tok.val.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
+          subLines.forEach(line => {
+            const formatted = formatMathHtml(normalizeWordStemChunk(line, blankToLine));
+            if (!firstLineDone) {
+              blocks.push(`<div class="word-stem-line is-first">${prefixHtml}${formatted}</div>`);
+              firstLineDone = true;
+            } else {
+              blocks.push(`<div class="word-stem-line is-sub">${formatted}</div>`);
+            }
+          });
+        });
+        if (!firstLineDone) {
+          blocks.push(`<div class="word-stem-line is-first">${prefixHtml}</div>`);
+        }
+        return blocks.join("");
+      };
+
+      // 与 docx-export.js 完全一致的教师版无底框五段式输出（【答案】【难度】【知识点】【分析】【详解】）
+      const renderWordTeacherLinesHtml = (q) => {
+        const out = [];
+        const ans = String(q.answer || "").trim();
+        if (ans) {
+          out.push(`<div class="word-teacher-line is-answer"><span class="word-t-label is-teal">【答案】</span><span class="word-t-val-teal">${formatMathHtml(ans)}</span></div>`);
+        }
+        if (q.difficulty) {
+          out.push(`<div class="word-teacher-line"><span class="word-t-label">【难度】</span><span>${escapeNavText(q.difficulty)}</span></div>`);
+        }
+        if (q.knowledge) {
+          out.push(`<div class="word-teacher-line"><span class="word-t-label">【知识点】</span><span>${escapeNavText(q.knowledge)}</span></div>`);
+        }
+        const analysis = String(q.analysis || "").trim();
+        if (analysis && analysis !== "略") {
+          const aLines = analysis.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
+          aLines.forEach((ln, li) => {
+            out.push(`<div class="word-teacher-line">${li === 0 ? `<span class="word-t-label">【分析】</span>` : ""}${formatMathHtml(ln)}</div>`);
+          });
+        }
+        const detail = String(q.detail || "").trim();
+        if (detail && detail !== "略") {
+          const dLines = detail.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
+          dLines.forEach((ln, li) => {
+            out.push(`<div class="word-teacher-line is-detail">${li === 0 ? `<span class="word-t-label">【详解】</span>` : ""}${formatMathHtml(ln)}</div>`);
+          });
+        }
+        return out.join("");
+      };
+
+      const renderFlatPaperItem = (q, idx, isFirst, isLast) => {
+        const qType = normalizeQuestionType(q);
+        const isBlankSlotToLine = qType === "blank" && !/^[√×对错✓✗]$/.test(String(q.answer || "").trim());
+        const prefixHtml = `<span class="font-bold mr-1">${idx}．</span>${orderMode !== "kp" ? renderInlineKpBadge(q) : ""}`;
+        const stemBlocksHtml = renderWordStemBlocksHtml(q.stem, prefixHtml, isBlankSlotToLine);
+        const imgHtml = q.image ? `<div class="word-stem-img-wrap"><img src="${q.image}" class="word-stem-img"></div>` : "";
+        const optsHtml = (qType === "choice" && q.options && q.options.length > 0) ? renderWordOptionsHtml(q.options) : "";
+
+        let bottomHtml = "";
+        if (isTeacher) {
+          bottomHtml = renderWordTeacherLinesHtml(q);
+        } else if (qType === "calc") {
+          bottomHtml = `
+            <div class="answer-space-resizable border border-dashed border-slate-200 rounded mt-1.5 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${getWordCalcHeightPx(q.id)}px">
+              请在此空白区域内书写解题过程与答案
+            </div>
+          `;
+        }
+
+        return `
+          <div class="question-item group relative rounded hover:bg-black/[0.015] transition-colors" data-paper-q-idx="${idx}" data-paper-qid="${q.id}">
+            ${renderPaperQActionBar(q.id, idx, isFirst, isLast)}
+            <div class="word-q-flow">
+              ${stemBlocksHtml}
+              ${imgHtml}
+              ${optsHtml}
+              ${bottomHtml}
+            </div>
+          </div>
+        `;
+      };
+
+      let html = "";
+
+      if (orderMode === "added") {
         const paperIds = selected.map(q => q.id);
         html += `
           <div class="question-part">
-            <div class="${isDouble ? 'grid grid-cols-2 gap-x-8 gap-y-4' : 'space-y-5'}">
-              ${selected.map((q, index) => {
-                const idx = index + 1;
-                const qType = normalizeQuestionType(q);
-                const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
-                const optsHtml = (qType === 'choice' && q.options && q.options.length > 0) ? `
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 mt-3 text-sm">
-                    ${q.options.map(opt => `<div class="answer-option ${getOptionLayoutClass(opt)}">${formatMathHtml(opt)}</div>`).join('')}
-                  </div>
-                ` : '';
-
-                let bottomHtml = '';
-                if (qType === 'calc') {
-                  bottomHtml = isTeacher ? `
-                    <div class="mt-3 p-3 bg-[#F5F5F7] border border-black/5 rounded-xl text-xs text-slate-700 font-sans space-y-1.5">
-                      <div><b>【参考答案与解析】</b></div>
-                      <div class="leading-relaxed pl-2 border-l-2 border-[#0071E3]">${formatMathHtml(getPreviewExplanation(q) || q.answer || '')}</div>
-                    </div>
-                  ` : `
-                    <div class="answer-space-resizable border border-dashed border-slate-200 rounded-lg mt-3 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${answerHeights[q.id] || 112}px">
-                      请在此空白区域内书写解题过程与答案
-                    </div>
-                  `;
-                } else if (isTeacher) {
-                  bottomHtml = `
-                    <div class="mt-2 p-2.5 bg-[#F5F5F7] border border-black/5 rounded-xl text-xs text-slate-700 font-sans space-y-1">
-                      <div><b>【答案】</b><span class="text-[#0071E3] font-bold">${formatMathHtml(q.answer)}</span></div>
-                      ${renderPreviewExplanationLine(q)}
-                    </div>
-                  `;
-                }
-
-                return `
-                  <div class="question-item group relative text-sm leading-relaxed mb-4 rounded-lg hover:bg-black/[0.015] -mx-2 px-2 py-1 transition-colors" data-paper-q-idx="${idx}">
-                    ${renderPaperQActionBar(q.id, idx, index === 0, index === selected.length - 1)}
-                    <div>
-                      <span class="font-bold mr-1">${idx}.</span><span>${formatMathHtml(q.stem)}</span>
-                      ${imgHtml}
-                      ${optsHtml}
-                      ${bottomHtml}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
+            <div>
+              ${selected.map((q, index) => renderFlatPaperItem(q, index + 1, index === 0, index === selected.length - 1)).join("")}
             </div>
           </div>
         `;
@@ -2552,179 +2759,95 @@ function getDifficultyBadgeClass(diff) {
         container.innerHTML = html;
         bindPaperQuestionActions(container, isTeacher, paperIds);
         renderMath();
+        runWordPaginate(selected.length, false);
         return;
       }
 
-      // Group by Part (normalized type + dynamic Chinese section numerals)
-      const choices = selected.filter(q => normalizeQuestionType(q) === 'choice');
-      const blanks = selected.filter(q => normalizeQuestionType(q) === 'blank');
-      const judges = selected.filter(q => normalizeQuestionType(q) === 'judge');
-      const calcs = selected.filter(q => normalizeQuestionType(q) === 'calc');
+      if (orderMode === "kp") {
+        const kpGroups = typeof window.getMathKnowledgePaperGroups === "function"
+          ? window.getMathKnowledgePaperGroups(selected)
+          : [{ kpKey: "raw:综合考点", kpName: "综合考点", questions: selected }];
+        const paperOrderedIds = kpGroups.flatMap(g => g.questions.map(q => q.id));
+
+        if (!showPaperKp) {
+          const orderedList = kpGroups.flatMap(g => g.questions);
+          html += `
+            <div class="question-part">
+              <div>
+                ${orderedList.map((q, index) => renderFlatPaperItem(q, index + 1, index === 0, index === orderedList.length - 1)).join("")}
+              </div>
+            </div>
+          `;
+        } else {
+          let runningIdx = 1;
+          html += kpGroups.map((grp, grpIdx) => {
+            const cn = typeof window.toChineseSectionNum === "function"
+              ? window.toChineseSectionNum(grpIdx + 1)
+              : String(grpIdx + 1);
+            const itemsHtml = grp.questions.map((q, gIdx) => {
+              const idx = runningIdx++;
+              return renderFlatPaperItem(q, idx, gIdx === 0, gIdx === grp.questions.length - 1);
+            }).join("");
+            return `
+              <div class="question-part">
+                <h3 class="word-section-heading">
+                  <span>考点${cn}：${escapeNavText(grp.kpName)}（共 ${grp.questions.length} 题）</span>
+                </h3>
+                <div>
+                  ${itemsHtml}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        container.innerHTML = html;
+        bindPaperQuestionActions(container, isTeacher, paperOrderedIds);
+        renderMath();
+        runWordPaginate(selected.length, false);
+        return;
+      }
+
+      // Group by Part (与 docx-export.js 完全一致的题型大题标题与统一题块渲染)
+      const choices = selected.filter(q => normalizeQuestionType(q) === "choice");
+      const blanks = selected.filter(q => normalizeQuestionType(q) === "blank");
+      const judges = selected.filter(q => normalizeQuestionType(q) === "judge");
+      const calcs = selected.filter(q => normalizeQuestionType(q) === "calc");
       const paperOrderedIds = [...choices, ...blanks, ...judges, ...calcs].map(q => q.id);
-      const cnPartNums = ['一', '二', '三', '四'];
+      const cnPartNums = ["一", "二", "三", "四"];
       let partCounter = 0;
+      let runningQIdx = 1;
 
-      // Part: Choice
-      if (choices.length > 0) {
+      const typeSections = [
+        { list: choices, title: "单选题" },
+        { list: blanks, title: "填空题" },
+        { list: judges, title: "判断题" },
+        { list: calcs, title: "解答题" }
+      ];
+
+      typeSections.forEach(sec => {
+        if (!sec.list.length) return;
         const partNo = cnPartNums[partCounter++] || String(partCounter);
-        const isFirstPart = partCounter === 1;
-        let questionIndex = 1;
+        const itemsHtml = sec.list.map((q, gIdx) => {
+          const idx = runningQIdx++;
+          return renderFlatPaperItem(q, idx, gIdx === 0, gIdx === sec.list.length - 1);
+        }).join("");
         html += `
-          <div class="question-part${isFirstPart ? '' : ' mt-6 pt-4 border-t border-slate-300'}">
-            <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>${partNo}、选择题（本大题共 ${choices.length} 小题，在每小题列出的选项中，选出符合题目的一项）</span>
+          <div class="question-part">
+            <h3 class="word-section-heading">
+              <span>${partNo}、${sec.title}</span>
             </h3>
-            <div class="${isDouble ? 'grid grid-cols-2 gap-x-8 gap-y-4' : 'space-y-4'}">
-              ${choices.map((q, gIdx) => {
-                const idx = questionIndex++;
-                const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
-                const optsHtml = q.options ? `
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 mt-3 text-sm">
-                    ${q.options.map(opt => `<div class="answer-option ${getOptionLayoutClass(opt)}">${formatMathHtml(opt)}</div>`).join('')}
-                  </div>
-                ` : '';
-                const teacherHtml = isTeacher ? `
-                  <div class="mt-2 p-2.5 bg-[#F5F5F7] border border-black/5 rounded-xl text-xs text-slate-700 font-sans space-y-1">
-                    <div><b>【答案】</b><span class="text-[#0071E3] font-bold">${formatMathHtml(q.answer)}</span></div>
-                    ${renderPreviewExplanationLine(q)}
-                  </div>
-                ` : '';
-
-                return `
-                  <div class="question-item group relative text-sm leading-relaxed mb-4 rounded-lg hover:bg-black/[0.015] -mx-2 px-2 py-1 transition-colors" data-paper-q-idx="${idx}">
-                    ${renderPaperQActionBar(q.id, idx, gIdx === 0, gIdx === choices.length - 1)}
-                    <div>
-                      <span class="font-bold mr-1">${idx}.</span><span>${formatMathHtml(q.stem)}</span>
-                      ${imgHtml}
-                      ${optsHtml}
-                      ${teacherHtml}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
+            <div>
+              ${itemsHtml}
             </div>
           </div>
         `;
-      }
-
-      // Part: Blank
-      if (blanks.length > 0) {
-        const partNo = cnPartNums[partCounter++] || String(partCounter);
-        const isFirstPart = partCounter === 1;
-        let questionIndex = choices.length + 1;
-        html += `
-          <div class="question-part${isFirstPart ? '' : ' mt-6 pt-4 border-t border-slate-300'}">
-            <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>${partNo}、填空题（本大题共 ${blanks.length} 小题）</span>
-            </h3>
-            <div class="${isDouble ? 'grid grid-cols-2 gap-x-8 gap-y-4' : 'space-y-4'}">
-              ${blanks.map((q, gIdx) => {
-                const idx = questionIndex++;
-                const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
-                const teacherHtml = isTeacher ? `
-                  <div class="mt-2 p-2.5 bg-[#F5F5F7] border border-black/5 rounded-xl text-xs text-slate-700 font-sans space-y-1">
-                    <div><b>【答案】</b><span class="text-[#0071E3] font-bold">${formatMathHtml(q.answer)}</span></div>
-                    ${renderPreviewExplanationLine(q)}
-                  </div>
-                ` : '';
-
-                return `
-                  <div class="question-item group relative text-sm leading-relaxed mb-4 rounded-lg hover:bg-black/[0.015] -mx-2 px-2 py-1 transition-colors" data-paper-q-idx="${idx}">
-                    ${renderPaperQActionBar(q.id, idx, gIdx === 0, gIdx === blanks.length - 1)}
-                    <div>
-                      <span class="font-bold mr-1">${idx}.</span><span>${formatMathHtml(q.stem)}</span>
-                      ${imgHtml}
-                      ${teacherHtml}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      // Part: Judge
-      if (judges.length > 0) {
-        const partNo = cnPartNums[partCounter++] || String(partCounter);
-        const isFirstPart = partCounter === 1;
-        let questionIndex = choices.length + blanks.length + 1;
-        html += `
-          <div class="question-part${isFirstPart ? '' : ' mt-6 pt-4 border-t border-slate-300'}">
-            <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>${partNo}、判断题（本大题共 ${judges.length} 小题，请判断正误）</span>
-            </h3>
-            <div class="${isDouble ? 'grid grid-cols-2 gap-x-8 gap-y-4' : 'space-y-4'}">
-              ${judges.map((q, gIdx) => {
-                const idx = questionIndex++;
-                const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
-                const teacherHtml = isTeacher ? `
-                  <div class="mt-2 p-2.5 bg-[#F5F5F7] border border-black/5 rounded-xl text-xs text-slate-700 font-sans space-y-1">
-                    <div><b>【答案】</b><span class="text-[#0071E3] font-bold">${formatMathHtml(q.answer)}</span></div>
-                    ${renderPreviewExplanationLine(q)}
-                  </div>
-                ` : '';
-
-                return `
-                  <div class="question-item group relative text-sm leading-relaxed mb-4 rounded-lg hover:bg-black/[0.015] -mx-2 px-2 py-1 transition-colors" data-paper-q-idx="${idx}">
-                    ${renderPaperQActionBar(q.id, idx, gIdx === 0, gIdx === judges.length - 1)}
-                    <div>
-                      <span class="font-bold mr-1">${idx}.</span><span>${formatMathHtml(q.stem)}</span>
-                      ${imgHtml}
-                      ${teacherHtml}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      // Part: Calc / Answer
-      if (calcs.length > 0) {
-        const partNo = cnPartNums[partCounter++] || String(partCounter);
-        const isFirstPart = partCounter === 1;
-        let questionIndex = choices.length + blanks.length + judges.length + 1;
-        html += `
-          <div class="question-part${isFirstPart ? '' : ' mt-6 pt-4 border-t border-slate-300'}">
-            <h3 class="font-bold text-base border-b border-slate-900 pb-1 mb-4 flex items-center justify-between">
-              <span>${partNo}、解答题（本大题共 ${calcs.length} 小题。解答应写出文字说明、演算步骤或推证过程）</span>
-            </h3>
-            <div class="space-y-6">
-              ${calcs.map((q, gIdx) => {
-                const idx = questionIndex++;
-                const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-32 max-w-[200px] h-auto object-contain"></div>` : '';
-                const teacherHtml = isTeacher ? `
-                  <div class="mt-3 p-3 bg-[#F5F5F7] border border-black/5 rounded-xl text-xs text-slate-700 font-sans space-y-1.5">
-                    <div><b>【参考答案与解析】</b></div>
-                    <div class="leading-relaxed pl-2 border-l-2 border-[#0071E3]">${formatMathHtml(getPreviewExplanation(q) || q.answer || '')}</div>
-                  </div>
-                ` : `
-                  <div class="answer-space-resizable border border-dashed border-slate-200 rounded-lg mt-3 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${answerHeights[q.id] || 112}px">
-                    请在此空白区域内书写解题过程与答案
-                  </div>
-                `;
-
-                return `
-                  <div class="question-item group relative text-sm leading-relaxed rounded-lg hover:bg-black/[0.015] -mx-2 px-2 py-1 transition-colors" data-paper-q-idx="${idx}">
-                    ${renderPaperQActionBar(q.id, idx, gIdx === 0, gIdx === calcs.length - 1)}
-                    <div>
-                      <span class="font-bold mr-1">${idx}.</span><span>${formatMathHtml(q.stem)}</span>
-                      ${imgHtml}
-                      ${teacherHtml}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }
+      });
 
       container.innerHTML = html;
       bindPaperQuestionActions(container, isTeacher, paperOrderedIds);
       renderMath();
+      runWordPaginate(selected.length, false);
     }
 
     function bindPaperQuestionActions(container, isTeacher, paperOrderedIds = []) {
@@ -2767,18 +2890,50 @@ function getDifficultyBadgeClass(diff) {
       });
 
       container.querySelectorAll('.btn-paper-q-screenshot').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', async (e) => {
           e.stopPropagation();
           const itemEl = btn.closest('.question-item');
           const idx = btn.getAttribute('data-paper-q-idx') || '';
           if (!itemEl) return;
-          captureElementScreenshot(itemEl, btn, {
+          const qid = itemEl.getAttribute('data-paper-qid') || '';
+          const contEls = qid
+            ? Array.from(document.querySelectorAll(`#printArea .word-question-cont[data-cont-of="${qid}"]`))
+            : [];
+          const splitAns = itemEl.querySelector('.answer-space-resizable[data-full-height]');
+          const shotOpts = {
             label: idx ? `试卷第 ${idx} 题` : '试卷题目',
             modeLabel: isTeacher ? '（含答案解析）' : '',
             fileName: `试卷第${idx || ''}题截图${isTeacher ? '_含解析' : ''}.png`,
             padding: '14px 18px',
             backgroundColor: '#ffffff'
+          };
+          if (contEls.length === 0 && !splitAns) {
+            captureElementScreenshot(itemEl, btn, shotOpts);
+            return;
+          }
+          // 若该题被跨页拆分，合并首段与所有续页段落到临时同宽容器中完整截图
+          const pageEl = itemEl.closest('.word-page');
+          const host = document.createElement('div');
+          host.className = pageEl ? pageEl.className : 'word-page font-serif-sc text-[#111111]';
+          host.style.cssText = `position:fixed;left:-99999px;top:0;width:${Math.ceil(itemEl.offsetWidth || 642)}px;min-height:0;height:auto;padding:0;border:none;box-shadow:none;background:#ffffff;`;
+          const mergedItem = itemEl.cloneNode(true);
+          const mergedFlow = mergedItem.querySelector(':scope > .word-q-flow') || mergedItem;
+          mergedItem.querySelectorAll('.answer-space-resizable[data-full-height]').forEach(box => {
+            box.style.height = `${box.dataset.fullHeight}px`;
           });
+          contEls.forEach(cEl => {
+            const cFlow = cEl.querySelector(':scope > .word-q-flow');
+            if (cFlow) {
+              Array.from(cFlow.children).forEach(ch => mergedFlow.appendChild(ch.cloneNode(true)));
+            }
+          });
+          host.appendChild(mergedItem);
+          document.body.appendChild(host);
+          try {
+            await captureElementScreenshot(mergedItem, btn, shotOpts);
+          } finally {
+            host.remove();
+          }
         });
       });
     }

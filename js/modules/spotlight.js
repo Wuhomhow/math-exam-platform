@@ -37,6 +37,9 @@
     rect: '<svg class="sp-svg" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg>',
     circle: '<svg class="sp-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></svg>',
     axes: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M12 20V4m0 0l-2.2 2.2M12 4l2.2 2.2M4 12h16m0 0l-2.2-2.2M20 12l-2.2 2.2"/></svg>',
+    perp: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M6 18V6M6 18h12" opacity="0.35"/><path d="M6 12h6v6"/></svg>',
+    angle_arc: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M5 19L19 19M5 19L15 6" opacity="0.35"/><path d="M13.2 19a8.2 8.2 0 0 0-3.3-6.6"/></svg>',
+    tick_mark: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M4 17L20 7" opacity="0.35"/><path d="M9.5 8.5l5 7"/></svg>',
     laser: '<svg class="sp-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6.2 6.2l2.1 2.1M15.7 15.7l2.1 2.1M17.8 6.2l-2.1 2.1M8.3 15.7l-2.1 2.1"/></svg>',
     eraser: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M16.2 4.8l4 4a1.5 1.5 0 0 1 0 2.1L11.6 19.5H7.2l-3.4-3.4a1.5 1.5 0 0 1 0-2.1l10.3-9.2a1.5 1.5 0 0 1 2.1 0z"/><path d="M9.5 9.2l6.2 6.2M11.6 19.5h8.4"/></svg>',
     undo: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
@@ -44,6 +47,8 @@
     clear: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg>',
     paper: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
     pinImg: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-4.5-4.5L7 20"/></svg>',
+    funcPlot: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M4 19h16M5 20V4" opacity="0.45"/><path d="M6 17c2.5-9 5.5-9 8 0s5-9 6-11"/></svg>',
+    doc: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>',
     sun: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     camera: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
@@ -56,7 +61,18 @@
     { id: 'arrow', label: '箭头', title: '单向箭头 / 射线' },
     { id: 'rect', label: '矩形', title: '矩形（按住 Shift 画正方形）' },
     { id: 'circle', label: '圆', title: '圆（圆心拖出半径）' },
-    { id: 'axes', label: '坐标系', title: '平面直角坐标系快贴' }
+    { id: 'axes', label: '坐标系', title: '平面直角坐标系快贴' },
+    { id: 'perp', label: '直角 ∟', title: '在垂足点向角内轻拖画出直角框（按住 Shift 对齐水平/竖直）' },
+    { id: 'angle_arc', label: '等角 ⌒', title: '在角顶点向角内拖动画出测角弧线（按住 Shift 画双层等角弧）' },
+    { id: 'tick_mark', label: '等边 ‖', title: '在线段中点沿线段方向轻拖画等长短截线（按住 Shift 画双短线）' }
+  ];
+
+  const FUNC_PLOT_PRESETS = [
+    { id: 'linear', label: '一次', curves: ['k*x + b'], params: { k: 1, b: 1 } },
+    { id: 'inverse', label: '反比例', curves: ['k/x'], params: { k: 2 } },
+    { id: 'quadratic', label: '二次', curves: ['a*x^2 + b*x + c'], params: { a: 1, b: -2, c: -1 } },
+    { id: 'lin_inv', label: '一次+反比例', curves: ['k*x + b', 'm/x'], params: { k: 1, b: 1, m: 2 } },
+    { id: 'lin_quad', label: '一次+二次', curves: ['a*x^2 + b*x + c', 'k*x + m'], params: { a: 0.5, b: 0, c: -2, k: 1, m: 0 } }
   ];
 
   const BOARD_PATTERNS = [
@@ -74,7 +90,9 @@
     playlistIds: [],
     currentIndex: 0,
     revealLevel: 0,
+    detailRevealCount: 1,
     pickedOptionIdx: -1,
+    demoOverlayActive: false,
     // Layout & stage
     layoutOverride: null, // null (auto: 解答题 split, 选填 single) | 'single' | 'split'
     splitLeftPct: 44,
@@ -93,14 +111,28 @@
     eraserSizeIdx: 1,
     spacePanning: false,
     spaceUsedForPan: false,
-    // Popovers
+    // Popovers & overlays
     navOpen: false,
     fontMenuOpen: false,
+    exportMenuOpen: false,
     shapeMenuOpen: false,
     eraserMenuOpen: false,
     styleMenuOpen: false,
     paperMenuOpen: false,
     variantOpen: false,
+    // Handout PDF export modal
+    handoutModalOpen: false,
+    handoutScope: 'annotated', // 'annotated' | 'all'
+    handoutInkSaving: true,
+    handoutIncludeAnswer: true,
+    // Dynamic function plot editor
+    funcPlotEditorOpen: false,
+    funcPlotTargetId: null,
+    funcPlotDraft: {
+      curves: ['k*x + b', '', ''],
+      params: { k: 1, b: 1 },
+      range: 6
+    },
     // Active surfaces
     stemSurface: null,
     scratchSurface: null,
@@ -273,13 +305,19 @@
     spState.playlistIds = idx >= 0 ? validList : [questionId, ...validList];
     spState.currentIndex = Math.max(0, spState.playlistIds.indexOf(questionId));
     spState.revealLevel = 0;
+    spState.detailRevealCount = 1;
     spState.pickedOptionIdx = -1;
+    spState.demoOverlayActive = false;
     spState.layoutOverride = null;
     spState.extraDraftPx = 0;
     spState.imageZoom = 1;
     spState.inkTool = 'cursor';
     spState.spacePanning = false;
     spState.navOpen = false;
+    spState.exportMenuOpen = false;
+    spState.handoutModalOpen = false;
+    spState.funcPlotEditorOpen = false;
+    spState.funcPlotTargetId = null;
     spState.shapeMenuOpen = false;
     spState.eraserMenuOpen = false;
     spState.variantOpen = false;
@@ -293,6 +331,10 @@
   }
 
   function close() {
+    if (spState.demoOverlayActive && window.ProceduralView && typeof window.ProceduralView.closeFullscreenDemoOverlay === 'function') {
+      window.ProceduralView.closeFullscreenDemoOverlay(true);
+    }
+    spState.demoOverlayActive = false;
     if (window.SpotlightInk && typeof window.SpotlightInk.flushPendingSaves === 'function') {
       window.SpotlightInk.flushPendingSaves(false);
     }
@@ -303,6 +345,10 @@
     spState.isOpen = false;
     spState.spacePanning = false;
     spState.navOpen = false;
+    spState.exportMenuOpen = false;
+    spState.handoutModalOpen = false;
+    spState.funcPlotEditorOpen = false;
+    spState.funcPlotTargetId = null;
     spState.shapeMenuOpen = false;
     spState.eraserMenuOpen = false;
     spState.variantOpen = false;
@@ -321,11 +367,15 @@
     }
     spState.currentIndex = targetIdx;
     spState.revealLevel = 0;
+    spState.detailRevealCount = 1;
     spState.pickedOptionIdx = -1;
     spState.layoutOverride = null;
     spState.extraDraftPx = 0;
     spState.imageZoom = 1;
     spState.navOpen = false;
+    spState.exportMenuOpen = false;
+    spState.funcPlotEditorOpen = false;
+    spState.funcPlotTargetId = null;
     spState.variantOpen = false;
     spState.shapeMenuOpen = false;
     spState.eraserMenuOpen = false;
@@ -342,6 +392,123 @@
       : { analysis: q.analysis || '', detail: q.detail || '', point: '' };
   }
 
+  // 公式与 HTML 表格安全分词器：严格避开 $...$ / $$...$$ 及 <table>...</table> 内部，按换行、<br>、小问号及关键推导句末切分
+  function splitSolutionSteps(rawDetail) {
+    const src = String(rawDetail || '').trim();
+    if (!src || src === '略') return [];
+
+    // 1. 先保护 <table>...</table> 块中的换行与 <br>，避免将同一张数据表拆散成残缺行
+    const protectedSrc = src.replace(/<table\b[\s\S]*?<\/table>/gi, (tbl) => {
+      return tbl.replace(/\r?\n/g, ' ');
+    });
+
+    // 2. 将非表格内的 <br> 转为换行符（用占位保护表格内的 <br>）
+    let tableDepth = 0;
+    const chunks = [];
+    let buf = '';
+    let inMath = false;
+    let mathDelim = '';
+
+    const normalized = protectedSrc.replace(/<(\/?table)\b[^>]*>|<br\s*\/?>/gi, (match, tblTag) => {
+      if (tblTag) {
+        if (tblTag.toLowerCase() === 'table') tableDepth++;
+        else tableDepth = Math.max(0, tableDepth - 1);
+        return match;
+      }
+      return tableDepth > 0 ? match : '\n';
+    });
+
+    tableDepth = 0;
+    for (let i = 0; i < normalized.length; i++) {
+      const ch = normalized[i];
+      if (!inMath) {
+        if (ch === '<') {
+          const restSlice = normalized.slice(i, i + 12);
+          if (/^<table\b/i.test(restSlice)) tableDepth++;
+          else if (/^<\/table\s*>/i.test(restSlice)) tableDepth = Math.max(0, tableDepth - 1);
+        }
+        if (ch === '$' && normalized[i - 1] !== '\\') {
+          if (normalized[i + 1] === '$') {
+            inMath = true;
+            mathDelim = '$$';
+            buf += '$$';
+            i++;
+            continue;
+          }
+          inMath = true;
+          mathDelim = '$';
+          buf += '$';
+          continue;
+        }
+        if (ch === '\n' && tableDepth === 0) {
+          if (buf.trim()) chunks.push(buf.trim());
+          buf = '';
+          continue;
+        }
+        buf += ch;
+        // 句号或分号后（不在公式或表格内）若后续是新推导句或小问，自然切分
+        if (tableDepth === 0 && (ch === '。' || ch === '；' || ch === ';')) {
+          // 排除 HTML 实体分号（如 &gt; &lt; &nbsp; &#39;）
+          if (ch === ';' && /&[a-zA-Z0-9#]{2,8};$/.test(buf)) {
+            continue;
+          }
+          const rest = normalized.slice(i + 1).trimStart();
+          if (
+            rest &&
+            /^(?:（[1-9一二三四]）|\([1-9]\)|[①②③④⑤]|解：|证明：|答：|∵|∴|由|设|连接|过点|作|当|若|综上|解得|整理|代入|化简|同理|又|故|则|所以|因此|即)/.test(rest) &&
+            buf.trim().length >= 8
+          ) {
+            chunks.push(buf.trim());
+            buf = '';
+          }
+        }
+      } else {
+        if (mathDelim === '$$' && ch === '$' && normalized[i + 1] === '$' && normalized[i - 1] !== '\\') {
+          inMath = false;
+          mathDelim = '';
+          buf += '$$';
+          i++;
+          continue;
+        }
+        if (mathDelim === '$' && ch === '$' && normalized[i - 1] !== '\\') {
+          inMath = false;
+          mathDelim = '';
+          buf += '$';
+          continue;
+        }
+        buf += ch;
+      }
+    }
+    if (buf.trim()) chunks.push(buf.trim());
+
+    // 2. 合并过短的孤立前导标签（如单独的 "解：" / "(1)"）到下一行
+    const merged = [];
+    for (let i = 0; i < chunks.length; i++) {
+      const cur = chunks[i];
+      if (
+        merged.length > 0 &&
+        /^(?:解[:：]?|证明[:：]?|答[:：]?|（[1-9]）|\([1-9]\)|[①②③④])$/.test(merged[merged.length - 1])
+      ) {
+        merged[merged.length - 1] = `${merged[merged.length - 1]} ${cur}`;
+      } else {
+        merged.push(cur);
+      }
+    }
+    return merged.filter(Boolean);
+  }
+
+  function getDetailStepsForQuestion(q) {
+    if (!q) return [];
+    const parsed = getParsedExplain(q);
+    if (!parsed.detail || !parsed.detail.trim() || parsed.detail.trim() === '略') return [];
+    const steps = splitSolutionSteps(parsed.detail);
+    // 解答题 >= 2 步，或其他长解析题 >= 3 步时启用逐行卷帘揭晓
+    if (steps.length >= 2 && (isCalcQuestion(q) || steps.length >= 3)) {
+      return steps;
+    }
+    return [];
+  }
+
   function getRevealSequence(q) {
     const parsed = getParsedExplain(q);
     const hasAnalysis = Boolean(parsed.analysis && parsed.analysis.trim() && parsed.analysis.trim() !== '略');
@@ -352,12 +519,64 @@
     return seq;
   }
 
+  function scrollLatestDetailStepIntoView() {
+    requestAnimationFrame(() => {
+      const latest = document.querySelector('#classroomSpotlightModal .sp-detail-step.is-latest');
+      if (latest && typeof latest.scrollIntoView === 'function') {
+        latest.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  }
+
   function cycleReveal() {
     const q = getQuestionById(spState.playlistIds[spState.currentIndex]);
     if (!q) return;
     const seq = getRevealSequence(q);
+
+    // 若当前已在【规范详解】且存在多步未揭晓，按 Space 逐行揭晓下一步
+    if (spState.revealLevel === 3) {
+      const detailSteps = getDetailStepsForQuestion(q);
+      if (detailSteps.length >= 2 && spState.detailRevealCount < detailSteps.length) {
+        spState.detailRevealCount++;
+        renderSpotlight();
+        scrollLatestDetailStepIntoView();
+        return;
+      }
+    }
+
     const curPos = seq.indexOf(spState.revealLevel);
-    spState.revealLevel = seq[(curPos + 1) % seq.length];
+    const nextLevel = seq[(curPos + 1) % seq.length];
+    spState.revealLevel = nextLevel;
+    if (nextLevel === 3 || nextLevel === 0) {
+      spState.detailRevealCount = 1;
+    }
+    renderSpotlight();
+    if (nextLevel === 3) scrollLatestDetailStepIntoView();
+  }
+
+  function stepDetailReveal() {
+    const q = getQuestionById(spState.playlistIds[spState.currentIndex]);
+    if (!q) return false;
+    if (spState.revealLevel !== 3) return false;
+    const detailSteps = getDetailStepsForQuestion(q);
+    if (detailSteps.length < 2 || spState.detailRevealCount >= detailSteps.length) return false;
+    spState.detailRevealCount++;
+    renderSpotlight();
+    scrollLatestDetailStepIntoView();
+    return true;
+  }
+
+  function expandAllDetailSteps() {
+    const q = getQuestionById(spState.playlistIds[spState.currentIndex]);
+    if (!q) return;
+    const detailSteps = getDetailStepsForQuestion(q);
+    spState.detailRevealCount = Math.max(1, detailSteps.length);
+    renderSpotlight();
+  }
+
+  function collapseReveal() {
+    spState.revealLevel = 0;
+    spState.detailRevealCount = 1;
     renderSpotlight();
   }
 
@@ -387,9 +606,9 @@
   }
 
   function toggleFullscreen() {
-    const modal = ensureModalElement();
+    const root = document.documentElement || ensureModalElement();
     if (!document.fullscreenElement) {
-      if (modal.requestFullscreen) modal.requestFullscreen().catch(() => {});
+      if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
     } else if (document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
@@ -397,6 +616,7 @@
 
   function closeAllFloatingMenus() {
     spState.fontMenuOpen = false;
+    spState.exportMenuOpen = false;
     spState.shapeMenuOpen = false;
     spState.eraserMenuOpen = false;
     spState.styleMenuOpen = false;
@@ -653,11 +873,37 @@
     bar.setAttribute('data-html2canvas-ignore', 'true');
     bar.className = `absolute z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shadow-xl border text-xs ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}`;
 
-    const estW = selInfo.isSingleImage ? 350 : 260;
+    const estW = selInfo.isSingleImage ? 350 : (selInfo.isSingleFuncPlot ? 280 : 260);
     const left = Math.max(8, Math.min(surface.cssWidth - estW, selInfo.screenRect.left));
     const top = Math.max(8, selInfo.screenRect.top - 48);
     bar.style.left = `${left}px`;
     bar.style.top = `${top}px`;
+
+    if (selInfo.isSingleFuncPlot && selInfo.funcPlotProps) {
+      const fp = selInfo.funcPlotProps;
+      const pillIdle = isDark ? 'hover:bg-white/10 text-zinc-200' : 'hover:bg-black/5 text-[#1D1D1F]';
+      bar.innerHTML = `
+        <button type="button" id="spFuncTuneBtn" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0071E3] text-white hover:bg-[#0077ED] transition" title="打开函数解析式与参数滑块面板实时动态探究">⚙ 调参</button>
+        <button type="button" id="spFuncLockBtn" class="px-2 py-0.5 rounded-full text-[11px] font-semibold transition ${pillIdle}" title="锁定函数图防止套索误移动（锁定后点右下角 🔒 可随时解锁）">🔒 锁定</button>
+        <span class="sp-ink-sep"></span>
+        <button type="button" id="spLassoDupBtn" class="px-2 py-0.5 rounded-md font-semibold hover:bg-black/10 transition" title="复制一份函数图像">复制</button>
+        <button type="button" id="spLassoDelBtn" class="px-2 py-0.5 rounded-md font-semibold text-rose-500 hover:bg-rose-500/10 transition" title="删除该函数图像 (Delete)">删除</button>
+      `;
+      surface.hostEl.appendChild(bar);
+      bar.addEventListener('pointerdown', (e) => e.stopPropagation());
+      bar.querySelector('#spFuncTuneBtn')?.addEventListener('click', () => {
+        openFuncPlotEditor(fp);
+      });
+      bar.querySelector('#spFuncLockBtn')?.addEventListener('click', () => {
+        surface.updateFuncPlot(fp.id, { locked: true }, true);
+        if (typeof showToast === 'function') {
+          showToast('已锁定函数图像，套索不会误拖（点击右下角 🔒 可随时解锁）', 'info');
+        }
+      });
+      bar.querySelector('#spLassoDupBtn')?.addEventListener('click', () => surface.duplicateSelection());
+      bar.querySelector('#spLassoDelBtn')?.addEventListener('click', () => surface.deleteSelection());
+      return;
+    }
 
     if (selInfo.isSingleImage && selInfo.imageProps) {
       const ip = selInfo.imageProps;
@@ -796,14 +1042,32 @@
     return primary || secondary;
   }
 
+  function reconcileFuncPlotEditor() {
+    if (!spState.funcPlotEditorOpen || !spState.funcPlotTargetId) return;
+    const exists = Boolean(
+      spState.scratchSurface &&
+      Array.isArray(spState.scratchSurface.boardData?.strokes) &&
+      spState.scratchSurface.boardData.strokes.some(s => s && s.id === spState.funcPlotTargetId && s.kind === 'funcplot')
+    );
+    if (!exists) {
+      closeFuncPlotEditor();
+    }
+  }
+
   function performUndo() {
     const s = getActiveSurfaceForHistory('undo');
-    if (s && s.undo()) syncInkToolbarUi();
+    if (s && s.undo()) {
+      reconcileFuncPlotEditor();
+      syncInkToolbarUi();
+    }
   }
 
   function performRedo() {
     const s = getActiveSurfaceForHistory('redo');
-    if (s && s.redo()) syncInkToolbarUi();
+    if (s && s.redo()) {
+      reconcileFuncPlotEditor();
+      syncInkToolbarUi();
+    }
   }
 
   function performClear(targetName) {
@@ -813,6 +1077,7 @@
     else s = getActiveSurfaceForHistory('clear');
 
     if (s && s.clearAll()) {
+      reconcileFuncPlotEditor();
       syncInkToolbarUi();
       if (typeof showToast === 'function') {
         showToast('已清空当前画板（按 Ctrl+Z 可一键撤回）', 'info');
@@ -889,6 +1154,11 @@
     const fontMenu = modal.querySelector('#spFontPopover');
     if (fontMenu) {
       fontMenu.classList.toggle('hidden', !spState.fontMenuOpen);
+    }
+
+    const exportMenu = modal.querySelector('#spExportMenuPopover');
+    if (exportMenu) {
+      exportMenu.classList.toggle('hidden', !spState.exportMenuOpen);
     }
 
     const paperMenu = modal.querySelector('#spPaperPopover');
@@ -1022,6 +1292,574 @@
     badge.innerHTML = '';
   }
 
+  // ==========================================================================
+  // 功能一：整堂课已批注题目一键导出多页板书讲义（PDF / 打印）
+  // ==========================================================================
+  function getAnnotatedQuestionIdsInPlaylist() {
+    if (!window.SpotlightInk || typeof window.SpotlightInk.hasAnyInkForQuestion !== 'function') return [];
+    return spState.playlistIds.filter(id => window.SpotlightInk.hasAnyInkForQuestion(id, spState.scopeKey));
+  }
+
+  function openHandoutModal() {
+    closeAllFloatingMenus();
+    spState.navOpen = false;
+    spState.variantOpen = false;
+    const annotatedCount = getAnnotatedQuestionIdsInPlaylist().length;
+    spState.handoutScope = annotatedCount > 0 ? 'annotated' : 'all';
+    spState.handoutModalOpen = true;
+    renderSpotlight();
+  }
+
+  function closeHandoutModal() {
+    if (!spState.handoutModalOpen) return;
+    spState.handoutModalOpen = false;
+    renderSpotlight();
+  }
+
+  function renderHandoutModalHtml(isDark) {
+    if (!spState.handoutModalOpen) return '';
+    const annotatedIds = getAnnotatedQuestionIdsInPlaylist();
+    const annotatedCount = annotatedIds.length;
+    const totalCount = spState.playlistIds.length;
+    const scopeAnnotated = spState.handoutScope === 'annotated' && annotatedCount > 0;
+    const cardCls = isDark
+      ? 'bg-[#1F232B] border-white/15 text-zinc-100'
+      : 'bg-white border-black/10 text-[#1D1D1F]';
+    const optCls = (active) => active
+      ? (isDark ? 'bg-[#0A84FF]/20 border-[#0A84FF] text-white' : 'bg-[#F2F7FF] border-[#0071E3] text-[#1D1D1F]')
+      : (isDark ? 'bg-white/5 border-white/10 text-zinc-300 hover:bg-white/10' : 'bg-[#F8F8FA] border-black/8 text-[#424245] hover:bg-black/[0.04]');
+
+    return `
+      <div id="spHandoutModalBackdrop" class="fixed inset-0 z-[85] bg-black/45 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div id="spHandoutModal" class="w-[min(94vw,460px)] rounded-2xl border shadow-2xl p-5 space-y-4 ${cardCls}">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${SVG_ICONS.doc}</span>
+              <div>
+                <h3 class="text-sm font-bold leading-tight">导出整课板书讲义（PDF / 打印）</h3>
+                <p class="text-[11px] opacity-65 mt-0.5">题目与公式采用 KaTeX 矢量排版，演算板自动按包围盒 2× 高清裁切</p>
+              </div>
+            </div>
+            <button type="button" id="spCloseHandoutModal" class="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5">✕</button>
+          </div>
+
+          <!-- 导出范围 -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold opacity-75">导出范围</div>
+            <div class="space-y-1.5">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${optCls(scopeAnnotated)} ${annotatedCount === 0 ? 'opacity-50 pointer-events-none' : ''}">
+                <input type="radio" name="spHandoutScope" value="annotated" ${scopeAnnotated ? 'checked' : ''} ${annotatedCount === 0 ? 'disabled' : ''}>
+                <div class="text-xs">
+                  <div class="font-semibold">（推荐）仅导出本场有手写板书的题目（共 ${annotatedCount} 题）</div>
+                  ${annotatedCount === 0 ? '<div class="text-[11px] opacity-70">当前队列尚无手写板书，将默认导出全部题目</div>' : ''}
+                </div>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${optCls(!scopeAnnotated)}">
+                <input type="radio" name="spHandoutScope" value="all" ${!scopeAnnotated ? 'checked' : ''}>
+                <div class="text-xs font-semibold">导出当前队列全部题目（共 ${totalCount} 题）</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 底色模式 -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold opacity-75">底色模式</div>
+            <div class="space-y-1.5">
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${optCls(spState.handoutInkSaving)}">
+                <input type="radio" name="spHandoutTheme" value="inkSaving" class="mt-0.5" ${spState.handoutInkSaving ? 'checked' : ''}>
+                <div class="text-xs">
+                  <div class="font-semibold">（推荐）自动转白底省墨印刷版</div>
+                  <div class="text-[11px] opacity-70 mt-0.5">深色黑板自动转白底浅灰格、粉笔白字转深黑墨迹，反色几何图自动还原白底黑线</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${optCls(!spState.handoutInkSaving)}">
+                <input type="radio" name="spHandoutTheme" value="original" class="mt-0.5" ${!spState.handoutInkSaving ? 'checked' : ''}>
+                <div class="text-xs">
+                  <div class="font-semibold">保持深色黑板原貌（适合平板电子版阅读）</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 解析附带 -->
+          <label class="flex items-center gap-2 text-xs font-medium cursor-pointer select-none pt-1">
+            <input type="checkbox" id="spHandoutIncludeAnswer" ${spState.handoutIncludeAnswer ? 'checked' : ''}>
+            <span>附带标准答案与规范解析</span>
+          </label>
+
+          <div class="flex items-center justify-end gap-2 pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+            <button type="button" id="spCancelHandoutBtn" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} transition">取消</button>
+            <button type="button" id="spConfirmHandoutBtn" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">生成讲义并打印 / 存 PDF</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  async function generateAndPrintSpotlightHandout(triggerBtn) {
+    if (window.SpotlightInk && typeof window.SpotlightInk.flushPendingSaves === 'function') {
+      window.SpotlightInk.flushPendingSaves(false);
+    }
+
+    const annotatedIds = getAnnotatedQuestionIdsInPlaylist();
+    const targetIds = (spState.handoutScope === 'annotated' && annotatedIds.length > 0)
+      ? annotatedIds
+      : spState.playlistIds.slice();
+    if (targetIds.length === 0) {
+      if (typeof showToast === 'function') showToast('没有可导出的题目', 'warn');
+      return;
+    }
+
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = '正在渲染板书讲义…';
+    }
+
+    try {
+      const inkSaving = Boolean(spState.handoutInkSaving);
+      const exportTheme = inkSaving ? 'light' : (spState.theme === 'dark' ? 'dark' : 'light');
+
+      // 若在 file:// 协议且存在贴图，尝试预加载 Base64 映射防止 Canvas 污染
+      const allStrokesForPreload = [];
+      for (const qid of targetIds) {
+        const rec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(qid, spState.scopeKey) : null;
+        if (!rec) continue;
+        if (rec.stem?.strokes?.length) allStrokesForPreload.push(...rec.stem.strokes);
+        for (const pg of (rec.scratchPages || [])) {
+          if (pg?.strokes?.length) allStrokesForPreload.push(...pg.strokes);
+        }
+      }
+      const hasPinnedImages = allStrokesForPreload.some(s => s && s.kind === 'image');
+      if (hasPinnedImages && typeof location !== 'undefined' && location.protocol === 'file:') {
+        try {
+          if (typeof window.ensureDocxExportLoaded === 'function') await window.ensureDocxExportLoaded();
+          if (typeof window.ensureImageBase64Loaded === 'function') await window.ensureImageBase64Loaded();
+          if (window.SpotlightInk && typeof window.SpotlightInk.invalidateImageCache === 'function') {
+            window.SpotlightInk.invalidateImageCache();
+          }
+        } catch (_) {}
+      }
+      if (hasPinnedImages && window.SpotlightInk && typeof window.SpotlightInk.preloadBoardImages === 'function') {
+        await window.SpotlightInk.preloadBoardImages(allStrokesForPreload);
+      }
+
+      const paperTitle = (typeof state !== 'undefined' && state && state.paperTitle)
+        ? state.paperTitle
+        : '课堂投屏板书讲义';
+      const todayStr = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+      const cardsHtml = targetIds.map((qid, idx) => {
+        const q = getQuestionById(qid);
+        if (!q) return '';
+        const qNumInPlaylist = spState.playlistIds.indexOf(qid) + 1;
+        const rec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(qid, spState.scopeKey) : null;
+
+        // 题干圈画层导出
+        let stemOverlayHtml = '';
+        if (rec && rec.stem && rec.stem.strokes && rec.stem.strokes.length > 0 && window.SpotlightInk && typeof window.SpotlightInk.exportBoardDataUrlForHandout === 'function') {
+          const stemExport = window.SpotlightInk.exportBoardDataUrlForHandout(rec.stem, {
+            mode: 'anchored',
+            theme: exportTheme,
+            inkSaving,
+            baseWidth: 760
+          });
+          if (stemExport && stemExport.dataUrl) {
+            stemOverlayHtml = `<img src="${stemExport.dataUrl}" class="sp-handout-stem-ink" alt="题干手写批注">`;
+          }
+        }
+
+        // 多页无限演算板导出
+        const scratchBlocks = [];
+        if (rec && Array.isArray(rec.scratchPages) && window.SpotlightInk && typeof window.SpotlightInk.exportBoardDataUrlForHandout === 'function') {
+          rec.scratchPages.forEach((pg, pIdx) => {
+            if (!pg || !Array.isArray(pg.strokes) || pg.strokes.length === 0) return;
+            const pgExport = window.SpotlightInk.exportBoardDataUrlForHandout(pg, {
+              mode: 'infinite',
+              theme: exportTheme,
+              inkSaving,
+              pattern: spState.scratchPattern || 'grid'
+            });
+            if (pgExport && pgExport.dataUrl) {
+              scratchBlocks.push(`
+                <div class="sp-handout-board-page">
+                  <div class="sp-handout-board-label">板书演算 · P${pIdx + 1}</div>
+                  <img src="${pgExport.dataUrl}" class="sp-handout-board-img" alt="第${qNumInPlaylist}题演算板P${pIdx + 1}">
+                </div>
+              `);
+            }
+          });
+        }
+
+        const optionsHtml = (Array.isArray(q.options) && q.options.length > 0) ? `
+          <div class="sp-handout-options">
+            ${q.options.map(opt => `<div class="sp-handout-opt">${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}</div>`).join('')}
+          </div>
+        ` : '';
+
+        const imgHtml = q.image ? `<div class="sp-handout-q-img"><img src="${escapeHtml(q.image)}" alt="题目配图"></div>` : '';
+
+        let answerHtml = '';
+        if (spState.handoutIncludeAnswer) {
+          const parsed = getParsedExplain(q);
+          answerHtml = `
+            <div class="sp-handout-answer">
+              <div class="sp-handout-ans-line"><b>【参考答案】</b>${typeof formatMathHtml === 'function' ? formatMathHtml(q.answer) : escapeHtml(q.answer)}</div>
+              ${parsed.analysis && parsed.analysis !== '略' ? `<div class="sp-handout-ans-line"><b>【思路分析】</b>${formatMathHtml(parsed.analysis)}</div>` : ''}
+              ${parsed.detail && parsed.detail !== '略' ? `<div class="sp-handout-ans-line"><b>【规范详解】</b>${formatMathHtml(parsed.detail)}</div>` : ''}
+              ${parsed.point ? `<div class="sp-handout-ans-line"><b>【方法点睛】</b>${formatMathHtml(parsed.point)}</div>` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="sp-handout-q-card">
+            <div class="sp-handout-q-meta">
+              <span class="sp-handout-q-num">第 ${qNumInPlaylist} 题</span>
+              <span class="sp-handout-q-tag">${escapeHtml(q.typeName || '')} · ${escapeHtml(q.difficulty || '')}</span>
+              ${q.chapter ? `<span class="sp-handout-q-chap">${escapeHtml(q.chapter)}</span>` : ''}
+            </div>
+            <div class="sp-handout-stem-wrap">
+              <div class="sp-handout-stem-body">
+                <div class="sp-handout-stem-text">
+                  ${typeof formatMathHtml === 'function' ? formatMathHtml(q.stem) : escapeHtml(q.stem)}
+                </div>
+                ${imgHtml}
+                ${optionsHtml}
+              </div>
+              ${stemOverlayHtml}
+            </div>
+            ${scratchBlocks.length > 0 ? `<div class="sp-handout-boards">${scratchBlocks.join('')}</div>` : ''}
+            ${answerHtml}
+          </article>
+        `;
+      }).join('');
+
+      let printHost = document.getElementById('spotlightHandoutPrintArea');
+      if (printHost) printHost.remove();
+      printHost = document.createElement('div');
+      printHost.id = 'spotlightHandoutPrintArea';
+      printHost.className = inkSaving ? 'sp-handout-light' : 'sp-handout-dark';
+      printHost.innerHTML = `
+        <div class="sp-handout-header">
+          <h1>${escapeHtml(paperTitle)} · 板书讲义</h1>
+          <div class="sp-handout-sub">共 ${targetIds.length} 题 · ${inkSaving ? '白底省墨印刷版' : '深色黑板原貌版'} · 生成日期：${todayStr}</div>
+        </div>
+        <div class="sp-handout-list">${cardsHtml}</div>
+      `;
+      document.body.appendChild(printHost);
+
+      if (typeof renderMath === 'function') {
+        renderMath();
+      }
+
+      spState.handoutModalOpen = false;
+      renderSpotlight();
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try { await document.exitFullscreen(); } catch (_) {}
+      }
+
+      const cleanupPrint = () => {
+        document.body.classList.remove('is-printing-spotlight');
+        const host = document.getElementById('spotlightHandoutPrintArea');
+        if (host) host.remove();
+      };
+
+      document.body.classList.add('is-printing-spotlight');
+      window.addEventListener('afterprint', cleanupPrint, { once: true });
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          window.print();
+          // 兜底：部分浏览器取消打印时 afterprint 可能延迟，确保关闭弹窗后恢复正常
+          setTimeout(() => {
+            if (document.body.classList.contains('is-printing-spotlight')) {
+              cleanupPrint();
+            }
+          }, 1200);
+        }, 120);
+      });
+    } catch (err) {
+      console.error(err);
+      if (typeof showToast === 'function') showToast('板书讲义生成失败，请重试', 'warn');
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.textContent = '生成讲义并打印 / 存 PDF';
+      }
+    }
+  }
+
+  // ==========================================================================
+  // 功能二：内嵌「⚡ 动态演示」全屏浮层（零销毁投屏，0 秒返回讲题现场）
+  // ==========================================================================
+  async function openEmbeddedProcDemo(procedureId) {
+    if (!procedureId) return;
+    spState.demoOverlayActive = true;
+    try {
+      if ((!window.ProceduralView || !window._proceduralModulesInitialized) && typeof window.ensureProceduralModulesLoaded === 'function') {
+        await window.ensureProceduralModulesLoaded();
+      }
+      if (window.ProceduralView && typeof window.ProceduralView.openFullscreenDemoOverlay === 'function') {
+        const opened = window.ProceduralView.openFullscreenDemoOverlay(procedureId, () => {
+          spState.demoOverlayActive = false;
+        });
+        if (opened) return;
+      }
+      // 兜底：若该知识点暂无动态演示数据，恢复状态并提示
+      spState.demoOverlayActive = false;
+      if (typeof showToast === 'function') showToast('该考点暂未配置互动白板演示', 'info');
+    } catch (_) {
+      spState.demoOverlayActive = false;
+    }
+  }
+
+  // ==========================================================================
+  // 功能三：动态函数图像贴片编辑器（多曲线同屏 + 参数滑块 60fps 实时联动）
+  // ==========================================================================
+  const FUNC_CURVE_COLORS = ['blue', 'red', 'green'];
+
+  function openFuncPlotEditor(existingFuncProps = null) {
+    const q = getQuestionById(spState.playlistIds[spState.currentIndex]);
+    if (q && getEffectiveLayout(q) !== 'split') {
+      spState.layoutOverride = 'split';
+      renderSpotlight();
+    }
+    if (!spState.scratchSurface) return;
+
+    closeAllFloatingMenus();
+    if (existingFuncProps && existingFuncProps.id) {
+      const cArr = Array.isArray(existingFuncProps.curves) ? existingFuncProps.curves : [];
+      spState.funcPlotTargetId = existingFuncProps.id;
+      spState.funcPlotDraft = {
+        curves: [
+          cArr[0]?.expr || '',
+          cArr[1]?.expr || '',
+          cArr[2]?.expr || ''
+        ],
+        params: Object.assign({}, existingFuncProps.params || {}),
+        range: Math.round(Math.max(4, Math.abs(existingFuncProps.xMax || 6)))
+      };
+    } else {
+      // 新建一个默认一次函数贴片直接落到画布上，滑块即拖即动
+      const defaultCurves = [
+        { expr: 'k*x + b', colorKey: FUNC_CURVE_COLORS[0] }
+      ];
+      const defaultParams = { k: 1, b: 1 };
+      const created = spState.scratchSurface.addFuncPlot({
+        curves: defaultCurves,
+        params: defaultParams,
+        xMin: -6, xMax: 6, yMin: -5, yMax: 5
+      });
+      spState.funcPlotTargetId = created ? created.id : null;
+      spState.funcPlotDraft = {
+        curves: ['k*x + b', '', ''],
+        params: { k: 1, b: 1 },
+        range: 6
+      };
+    }
+
+    spState.funcPlotEditorOpen = true;
+    renderFuncPlotEditorDom();
+  }
+
+  function closeFuncPlotEditor() {
+    spState.funcPlotEditorOpen = false;
+    spState.funcPlotTargetId = null;
+    const old = document.getElementById('spFuncPlotPopover');
+    if (old) old.remove();
+  }
+
+  function applyFuncPlotDraftToSurface(recordUndo = false) {
+    if (!spState.scratchSurface || !spState.funcPlotTargetId) return;
+    const draft = spState.funcPlotDraft;
+    const curves = draft.curves
+      .map((expr, idx) => ({ expr: String(expr || '').trim(), colorKey: FUNC_CURVE_COLORS[idx] || 'blue' }))
+      .filter(c => c.expr.length > 0);
+    const r = draft.range || 6;
+    const yR = Math.max(4, Math.round(r * 0.85));
+    spState.scratchSurface.updateFuncPlot(spState.funcPlotTargetId, {
+      curves,
+      params: Object.assign({}, draft.params),
+      xMin: -r, xMax: r, yMin: -yR, yMax: yR
+    }, recordUndo);
+  }
+
+  function renderFuncPlotEditorDom() {
+    const old = document.getElementById('spFuncPlotPopover');
+    if (old) old.remove();
+    if (!spState.funcPlotEditorOpen || !spState.scratchSurface) return;
+
+    const host = document.getElementById('spScratchCanvasHost');
+    if (!host) return;
+    const isDark = spState.theme === 'dark';
+    const draft = spState.funcPlotDraft;
+    const extractedParams = window.SpotlightInk && typeof window.SpotlightInk.extractExprParams === 'function'
+      ? window.SpotlightInk.extractExprParams(draft.curves)
+      : [];
+    // 确保每个提取出的参数都有默认初值
+    for (const p of extractedParams) {
+      if (typeof draft.params[p] !== 'number' || !Number.isFinite(draft.params[p])) {
+        draft.params[p] = (p === 'b' || p === 'c') ? 0 : 1;
+      }
+    }
+
+    const colorHexes = [
+      isDark ? '#64D2FF' : '#0071E3',
+      isDark ? '#FF5C77' : '#E11D48',
+      isDark ? '#4ADE80' : '#15803D'
+    ];
+
+    const box = document.createElement('div');
+    box.id = 'spFuncPlotPopover';
+    box.setAttribute('data-html2canvas-ignore', 'true');
+    box.className = `absolute top-3 right-3 z-40 w-[min(92%,310px)] rounded-2xl border shadow-2xl p-3.5 space-y-2.5 text-xs ${isDark ? 'bg-[#1F232B]/96 border-white/15 text-zinc-100' : 'bg-white/96 border-black/10 text-[#1D1D1F]'} backdrop-blur-md`;
+
+    const slidersHtml = extractedParams.length > 0 ? `
+      <div class="space-y-1.5 pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+        <div class="flex items-center justify-between text-[11px] opacity-65">
+          <span>动态参数滑块（拖动实时变换）</span>
+          <span>−5 ~ +5</span>
+        </div>
+        ${extractedParams.map(p => {
+          const val = draft.params[p];
+          return `
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold w-5 text-center ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${escapeHtml(p)}</span>
+              <input type="range" class="sp-func-param-slider flex-1 min-w-0 accent-[#0071E3] cursor-pointer h-1.5" data-param="${escapeHtml(p)}" min="-5" max="5" step="0.1" value="${val}">
+              <span class="sp-func-param-val font-mono tabular-nums w-9 text-right opacity-85" data-param-val="${escapeHtml(p)}">${Number(val).toFixed(1)}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    ` : `
+      <div class="text-[11px] opacity-55 pt-1.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">提示：在解析式中加入字母参数（如 k, b, a, c）将自动生成动态滑块</div>
+    `;
+
+    box.innerHTML = `
+      <div class="flex items-center justify-between">
+        <div class="font-bold flex items-center gap-1.5">
+          <span class="${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">f(x)</span>
+          <span>动态函数图像贴片</span>
+        </div>
+        <button type="button" id="spCloseFuncPlotBtn" class="opacity-60 hover:opacity-100 px-1.5 py-0.5">✕</button>
+      </div>
+
+      <!-- 快捷模板 -->
+      <div class="flex flex-wrap gap-1">
+        ${FUNC_PLOT_PRESETS.map(pr => `
+          <button type="button" class="sp-func-preset-btn px-2 py-0.5 rounded-full text-[11px] font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-200' : 'bg-[#F2F7FF] hover:bg-[#E8F2FF] text-[#0071E3]'}" data-preset-id="${pr.id}">${pr.label}</button>
+        `).join('')}
+      </div>
+
+      <!-- 最多 3 条函数解析式 -->
+      <div class="space-y-1.5">
+        ${[0, 1, 2].map(i => `
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colorHexes[i]};"></span>
+            <span class="font-mono text-[11px] opacity-60 shrink-0">y=</span>
+            <input type="text" class="sp-func-expr-input flex-1 min-w-0 px-2 py-1 text-xs font-mono rounded-lg border ${isDark ? 'bg-black/25 border-white/15 text-white placeholder-zinc-500' : 'bg-[#F8F8FA] border-black/10 text-[#1D1D1F] placeholder-slate-400'}" data-curve-idx="${i}" value="${escapeHtml(draft.curves[i] || '')}" placeholder="${i === 0 ? '如 k*x + b' : (i === 1 ? '第二条函数（可选，如 k/x）' : '第三条函数（可选）')}">
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- 动态参数滑块区 -->
+      ${slidersHtml}
+
+      <!-- 视野范围 + 完成 -->
+      <div class="flex items-center justify-between pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+        <div class="inline-flex items-center gap-1 text-[11px]">
+          <span class="opacity-65">坐标范围:</span>
+          ${[6, 10].map(r => `
+            <button type="button" class="sp-func-range-btn px-2 py-0.5 rounded-md font-mono font-semibold transition ${draft.range === r ? 'bg-[#0071E3] text-white' : (isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.06] text-[#1D1D1F]')}" data-range="${r}">±${r}</button>
+          `).join('')}
+        </div>
+        <button type="button" id="spFuncDoneBtn" class="px-3 py-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[11px] font-semibold transition">完成</button>
+      </div>
+    `;
+
+    host.appendChild(box);
+    box.addEventListener('pointerdown', (e) => e.stopPropagation());
+    box.addEventListener('click', (e) => e.stopPropagation());
+
+    box.querySelector('#spCloseFuncPlotBtn')?.addEventListener('click', closeFuncPlotEditor);
+    box.querySelector('#spFuncDoneBtn')?.addEventListener('click', () => {
+      const targetId = spState.funcPlotTargetId;
+      applyFuncPlotDraftToSurface(true);
+      closeFuncPlotEditor();
+      setInkTool('lasso');
+      if (targetId && spState.scratchSurface) {
+        spState.scratchSurface.selectedIds = new Set([targetId]);
+        spState.scratchSurface.redrawActiveOverlay();
+        spState.scratchSurface.notifySelectionChange();
+      }
+    });
+
+    const syncExprInputValidity = (inp) => {
+      const raw = String(inp.value || '').trim();
+      const valid = !raw || !(window.SpotlightInk && typeof window.SpotlightInk.compileMathExpression === 'function')
+        || window.SpotlightInk.compileMathExpression(raw).ok;
+      inp.classList.toggle('border-rose-500', !valid);
+      inp.title = valid ? '' : '表达式语法未完成或格式有误（示例：k*x + b、x^2 - 2x、|x - 1|）';
+    };
+
+    box.querySelectorAll('.sp-func-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.getAttribute('data-preset-id');
+        const preset = FUNC_PLOT_PRESETS.find(p => p.id === pid);
+        if (!preset) return;
+        spState.funcPlotDraft.curves = [
+          preset.curves[0] || '',
+          preset.curves[1] || '',
+          preset.curves[2] || ''
+        ];
+        spState.funcPlotDraft.params = Object.assign({}, preset.params);
+        applyFuncPlotDraftToSurface(true);
+        renderFuncPlotEditorDom();
+      });
+    });
+
+    box.querySelectorAll('.sp-func-expr-input').forEach(inp => {
+      syncExprInputValidity(inp);
+      inp.addEventListener('keydown', (e) => e.stopPropagation());
+      inp.addEventListener('input', () => {
+        syncExprInputValidity(inp);
+        const idx = parseInt(inp.getAttribute('data-curve-idx'), 10);
+        if (!Number.isInteger(idx)) return;
+        spState.funcPlotDraft.curves[idx] = inp.value;
+        applyFuncPlotDraftToSurface(false);
+      });
+      inp.addEventListener('change', () => {
+        applyFuncPlotDraftToSurface(true);
+        renderFuncPlotEditorDom();
+      });
+    });
+
+    box.querySelectorAll('.sp-func-param-slider').forEach(sl => {
+      sl.addEventListener('input', () => {
+        const pName = sl.getAttribute('data-param');
+        const val = parseFloat(sl.value);
+        if (!pName || !Number.isFinite(val)) return;
+        spState.funcPlotDraft.params[pName] = val;
+        const valEl = box.querySelector(`[data-param-val="${pName}"]`);
+        if (valEl) valEl.textContent = val.toFixed(1);
+        applyFuncPlotDraftToSurface(false);
+      });
+      sl.addEventListener('change', () => {
+        applyFuncPlotDraftToSurface(true);
+      });
+    });
+
+    box.querySelectorAll('.sp-func-range-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const r = parseInt(btn.getAttribute('data-range'), 10);
+        if (!r) return;
+        spState.funcPlotDraft.range = r;
+        applyFuncPlotDraftToSurface(true);
+        renderFuncPlotEditorDom();
+      });
+    });
+  }
+
   function renderNavigatorPopoverHtml(isDark) {
     if (!spState.navOpen) return '';
     const savedInPlaylist = window.SpotlightInk && typeof window.SpotlightInk.getSavedQuestionCount === 'function'
@@ -1046,13 +1884,19 @@
     }).join('');
 
     return `
-      <div id="spNavPopover" class="spotlight-popover absolute left-4 sm:left-8 top-[56px] z-40 w-[min(92vw,420px)] rounded-2xl p-4 shadow-2xl border ${isDark ? 'bg-[#1F232B] border-white/15 text-white' : 'bg-white border-black/10 text-[#1D1D1F]'}">
-        <div class="flex items-center justify-between mb-3">
-          <div class="text-xs font-bold flex items-center gap-2">
+      <div id="spNavPopover" class="spotlight-popover absolute left-4 sm:left-8 top-[56px] z-40 w-[min(92vw,440px)] rounded-2xl p-4 shadow-2xl border ${isDark ? 'bg-[#1F232B] border-white/15 text-white' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="text-xs font-bold flex items-center gap-2 min-w-0">
             <span>题目速跳矩阵（共 ${spState.playlistIds.length} 题）</span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-normal opacity-70"><span class="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>红点表示已存本地板书</span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-normal opacity-70"><span class="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>红点=有板书</span>
           </div>
-          <button type="button" id="spCloseNavPopover" class="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5">✕</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="spNavExportHandoutBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${isDark ? 'bg-[#0A84FF]/25 hover:bg-[#0A84FF]/35 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="将已批注或全部题目合成为多页矢量板书讲义 PDF / 打印">
+              ${SVG_ICONS.doc}
+              <span>导出板书讲义${savedInPlaylist > 0 ? ` (${savedInPlaylist}题)` : ''}</span>
+            </button>
+            <button type="button" id="spCloseNavPopover" class="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5">✕</button>
+          </div>
         </div>
         <div class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-[52vh] overflow-y-auto pr-1">
           ${itemsHtml}
@@ -1138,19 +1982,27 @@
         <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'pen' ? 'is-active' : ''}" data-ink-tool="pen" title="数位板书写笔 (P)：再次点击调色与粗细，按住 Shift 拉直线">${SVG_ICONS.pen}</button>
         <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'highlighter' ? 'is-active' : ''}" data-ink-tool="highlighter" title="荧光马克笔 (H)：半透明标出关键条件">${SVG_ICONS.highlighter}</button>
 
-        <!-- 几何图形尺规 -->
+        <!-- 几何图形尺规（3×3 九宫格含直角/等角弧线/等边短截线 + 函数图像快捷入口） -->
         <div class="relative">
-          <button type="button" class="sp-ink-icon-btn has-caret ${isShapeActive ? 'is-active' : ''}" data-ink-tool="shape-trigger" id="spShapeTriggerBtn" title="几何作图工具 (L)：实线/虚线/箭头/矩形/圆/坐标系">
+          <button type="button" class="sp-ink-icon-btn has-caret ${isShapeActive ? 'is-active' : ''}" data-ink-tool="shape-trigger" id="spShapeTriggerBtn" title="几何作图工具 (L)：实线/虚线/箭头/矩形/圆/坐标系/直角/等角/等边">
             <span id="spShapeTriggerIcon" class="inline-flex">${SVG_ICONS[curShapeId] || SVG_ICONS.dashed}</span>
             ${SVG_ICONS.chevron}
           </button>
-          <div id="spShapePopover" class="${spState.shapeMenuOpen ? '' : 'hidden'} absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 p-2 rounded-2xl border shadow-2xl grid grid-cols-3 gap-1.5 w-[216px] z-50 ${popoverCls}">
-            ${SHAPE_LIST.map(sh => `
-              <button type="button" class="sp-shape-opt px-2 py-2 rounded-xl text-xs font-medium flex flex-col items-center gap-1 transition ${spState.inkTool === sh.id ? 'is-active' : ''}" data-shape-id="${sh.id}" title="${escapeHtml(sh.title)}">
-                ${SVG_ICONS[sh.id]}
-                <span class="text-[11px]">${sh.label}</span>
+          <div id="spShapePopover" class="${spState.shapeMenuOpen ? '' : 'hidden'} absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 p-2 rounded-2xl border shadow-2xl w-[228px] z-50 space-y-2 ${popoverCls}">
+            <div class="grid grid-cols-3 gap-1.5">
+              ${SHAPE_LIST.map(sh => `
+                <button type="button" class="sp-shape-opt px-1.5 py-2 rounded-xl text-xs font-medium flex flex-col items-center gap-1 transition ${spState.inkTool === sh.id ? 'is-active' : ''}" data-shape-id="${sh.id}" title="${escapeHtml(sh.title)}">
+                  ${SVG_ICONS[sh.id]}
+                  <span class="text-[11px] whitespace-nowrap">${sh.label}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="pt-1.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+              <button type="button" id="spShapeOpenFuncBtn" class="w-full py-1.5 px-2.5 rounded-xl text-[11px] font-semibold flex items-center justify-center gap-1.5 transition ${isDark ? 'bg-[#0A84FF]/20 hover:bg-[#0A84FF]/30 text-[#64D2FF]' : 'bg-[#F2F7FF] hover:bg-[#E8F2FF] text-[#0071E3]'}" title="在右侧演算板插入可动态调参的函数图像贴片">
+                ${SVG_ICONS.funcPlot}
+                <span>f(x) 插入动态函数图像</span>
               </button>
-            `).join('')}
+            </div>
           </div>
         </div>
 
@@ -1312,14 +2164,60 @@
     const hasDetail = Boolean((parsed.detail && parsed.detail.trim() && parsed.detail.trim() !== '略') || (parsed.point && parsed.point.trim()));
 
     let revealHtml = '';
+    const detailSteps = getDetailStepsForQuestion(q);
+    const useStepReveal = detailSteps.length >= 2;
+    const shownDetailCount = useStepReveal
+      ? Math.max(1, Math.min(spState.detailRevealCount, detailSteps.length))
+      : detailSteps.length;
+
     if (spState.revealLevel >= 1) {
       const analysisBlock = (spState.revealLevel >= 2 && hasAnalysis)
         ? `<div class="pt-3 border-t ${isDark ? 'border-white/10 text-zinc-300' : 'border-black/5 text-[#424245]'}"><b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【思路分析】</b>${formatMathHtml(parsed.analysis)}</div>`
         : '';
-      const detailBlock = (spState.revealLevel >= 3 && hasDetail) ? `
-        ${parsed.detail && parsed.detail !== '略' ? `<div class="pt-3 border-t ${isDark ? 'border-white/10 text-zinc-200' : 'border-black/5 text-[#1D1D1F]'} leading-relaxed"><b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【规范详解】</b>${formatMathHtml(parsed.detail)}</div>` : ''}
-        ${parsed.point ? `<div class="pt-3 border-t ${isDark ? 'border-white/10 text-zinc-300' : 'border-black/5 text-[#6E6E73]'}"><b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【方法点睛】</b>${formatMathHtml(parsed.point)}</div>` : ''}
-      ` : '';
+
+      let detailBlock = '';
+      if (spState.revealLevel >= 3 && hasDetail) {
+        if (useStepReveal) {
+          const visibleSteps = detailSteps.slice(0, shownDetailCount);
+          const allShown = shownDetailCount >= detailSteps.length;
+          const stepsMarkup = visibleSteps.map((stepStr, idx) => {
+            const isLatest = idx === visibleSteps.length - 1;
+            const stepCls = isLatest
+              ? (isDark ? 'sp-detail-step is-latest bg-[#0A84FF]/15 border-l-2 border-[#64D2FF] text-white' : 'sp-detail-step is-latest bg-[#E8F2FF]/80 border-l-2 border-[#0071E3] text-[#1D1D1F]')
+              : (isDark ? 'sp-detail-step text-zinc-200' : 'sp-detail-step text-[#1D1D1F]');
+            return `<div class="${stepCls} px-2.5 py-1.5 rounded-lg transition-all">${typeof formatMathHtml === 'function' ? formatMathHtml(stepStr) : escapeHtml(stepStr)}</div>`;
+          }).join('');
+
+          detailBlock = `
+            <div class="pt-3 border-t ${isDark ? 'border-white/10' : 'border-black/5'} space-y-2 leading-relaxed">
+              <div class="flex items-center justify-between gap-2">
+                <b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【规范详解】</b>
+                <span class="text-[11px] font-mono opacity-65">第 ${shownDetailCount} / ${detailSteps.length} 步</span>
+              </div>
+              <div class="space-y-1.5">${stepsMarkup}</div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1.5 text-xs" data-html2canvas-ignore="true">
+                ${!allShown ? `
+                  <button type="button" id="spDetailNextStepBtn" class="px-3 py-1 rounded-full font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}">
+                    ▼ 下一行推导 (${shownDetailCount}/${detailSteps.length}) · Space / ↓
+                  </button>
+                  <button type="button" id="spDetailExpandAllBtn" class="px-2.5 py-1 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}">
+                    全部展开
+                  </button>
+                ` : ''}
+                <button type="button" id="spDetailCollapseBtn" class="px-2.5 py-1 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-300' : 'bg-black/[0.06] hover:bg-black/10 text-[#6E6E73]'}">
+                  收起
+                </button>
+              </div>
+            </div>
+            ${allShown && parsed.point ? `<div class="pt-3 border-t ${isDark ? 'border-white/10 text-zinc-300' : 'border-black/5 text-[#6E6E73]'}"><b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【方法点睛】</b>${formatMathHtml(parsed.point)}</div>` : ''}
+          `;
+        } else {
+          detailBlock = `
+            ${parsed.detail && parsed.detail !== '略' ? `<div class="pt-3 border-t ${isDark ? 'border-white/10 text-zinc-200' : 'border-black/5 text-[#1D1D1F]'} leading-relaxed"><b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【规范详解】</b>${formatMathHtml(parsed.detail)}</div>` : ''}
+            ${parsed.point ? `<div class="pt-3 border-t ${isDark ? 'border-white/10 text-zinc-300' : 'border-black/5 text-[#6E6E73]'}"><b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【方法点睛】</b>${formatMathHtml(parsed.point)}</div>` : ''}
+          `;
+        }
+      }
 
       revealHtml = `
         <div class="spotlight-reveal-box mt-6 p-5 sm:p-6 rounded-2xl space-y-3 transition-all" style="font-size:${scale.ansPx}px; line-height:1.7;">
@@ -1336,10 +2234,11 @@
 
     const seq = getRevealSequence(q);
     const nextRevealLevel = seq[(seq.indexOf(spState.revealLevel) + 1) % seq.length];
-    const revealBtnLabel =
-      nextRevealLevel === 1 ? '显示答案 (Space)' :
-      nextRevealLevel === 2 ? '展开思路 (Space)' :
-      nextRevealLevel === 3 ? '展开详解 (Space)' : '收起解析';
+    const revealBtnLabel = (spState.revealLevel === 3 && useStepReveal && shownDetailCount < detailSteps.length)
+      ? `下一行推导 (${shownDetailCount}/${detailSteps.length})`
+      : (nextRevealLevel === 1 ? '显示答案 (Space)' :
+        nextRevealLevel === 2 ? '展开思路 (Space)' :
+        nextRevealLevel === 3 ? '展开详解 (Space)' : '收起解析');
 
     const stemCardContentHtml = `
       <div class="relative z-10">
@@ -1379,6 +2278,7 @@
                 `).join('')}
                 <button type="button" id="spAddScratchPage" class="px-2 py-0.5 rounded-md font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="新建一页独立无限画布（如写解法二）">+</button>
               </div>
+              <button type="button" id="spOpenFuncPlotBtn" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="插入动态函数图像贴片（支持一次/反比例/二次函数及参数滑块实时探究）">${SVG_ICONS.funcPlot}<span>f(x) 函数</span></button>
               ${q.image ? `
                 <button type="button" class="sp-pin-img-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="把左侧题目配图复制贴入当前演算板">${SVG_ICONS.pinImg}<span>贴入原图</span></button>
               ` : ''}
@@ -1441,6 +2341,8 @@
       </div>
     `;
 
+    const annotatedInPlaylist = getAnnotatedQuestionIdsInPlaylist().length;
+
     modal.innerHTML = `
       <!-- Top Floating Control Bar -->
       <header class="spotlight-topbar relative border-b px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30">
@@ -1489,10 +2391,24 @@
             </div>
           </div>
 
-          <button type="button" id="spBoardScreenshotBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将题目与完整手写板书合成为高清图片并复制">
-            ${SVG_ICONS.camera}
-            <span class="screenshot-btn-text">板书截图</span>
-          </button>
+          <!-- 板书截图 / 整课导出讲义 轻量组合菜单（顶栏 0 新增按钮） -->
+          <div class="relative inline-flex items-center">
+            <button type="button" id="spExportMenuTrigger" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="单题板书截图或导出整课多页板书讲义 PDF">
+              ${SVG_ICONS.camera}
+              <span class="screenshot-btn-text">板书截图</span>
+              ${SVG_ICONS.chevron}
+            </button>
+            <div id="spExportMenuPopover" class="${spState.exportMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-1.5 rounded-2xl border shadow-2xl w-[216px] z-50 space-y-1 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+              <button type="button" id="spBoardScreenshotBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
+                ${SVG_ICONS.camera}
+                <span class="screenshot-btn-text">单题板书截图（复制图片）</span>
+              </button>
+              <button type="button" id="spOpenHandoutBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
+                <span class="inline-flex items-center gap-2">${SVG_ICONS.doc}<span>导出整课板书讲义</span></span>
+                ${annotatedInPlaylist > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${annotatedInPlaylist}题</span>` : ''}
+              </button>
+            </div>
+          </div>
 
           <button type="button" id="spFullscreenBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="浏览器原生全屏 (F)">
             ${isFs ? '退出全屏' : '⛶ 全屏'}
@@ -1510,6 +2426,7 @@
 
       ${renderNavigatorPopoverHtml(isDark)}
       ${renderVariantDrawerHtml(q, isDark)}
+      ${renderHandoutModalHtml(isDark)}
 
       <!-- Center Presentation Stage -->
       ${stageMainHtml}
@@ -1537,7 +2454,7 @@
           </button>
 
           ${primaryProc ? `
-            <button type="button" id="spOpenProcDemo" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1 ${isDark ? 'bg-[#0A84FF]/20 text-[#64D2FF] border border-[#0A84FF]/40 hover:bg-[#0A84FF]/30' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF] hover:bg-[#E8F2FF]'}" data-proc-id="${escapeHtml(primaryProc.id)}" title="跳转动态演算白板演示">
+            <button type="button" id="spOpenProcDemo" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1 ${isDark ? 'bg-[#0A84FF]/20 text-[#64D2FF] border border-[#0A84FF]/40 hover:bg-[#0A84FF]/30' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF] hover:bg-[#E8F2FF]'}" data-proc-id="${escapeHtml(primaryProc.id)}" title="在当前投屏上方弹出全屏动态演示（Esc 0秒返回讲题现场）">
               <span>⚡ 演示</span>
             </button>
           ` : ''}
@@ -1615,6 +2532,9 @@
     bindSpotlightEvents(modal, q, inkRec);
     syncInkToolbarUi();
     syncInkSaveBadge();
+    if (spState.funcPlotEditorOpen && spState.scratchSurface) {
+      renderFuncPlotEditorDom();
+    }
 
     if (typeof renderMath === 'function') {
       renderMath();
@@ -1679,8 +2599,64 @@
     modal.querySelector('#spNextBtn')?.addEventListener('click', () => stepQuestion(1));
     modal.querySelector('#spRevealBtn')?.addEventListener('click', cycleReveal);
 
+    // 规范详解逐行卷帘揭晓控制条
+    modal.querySelector('#spDetailNextStepBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepDetailReveal();
+    });
+    modal.querySelector('#spDetailExpandAllBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      expandAllDetailSteps();
+    });
+    modal.querySelector('#spDetailCollapseBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      collapseReveal();
+    });
+
+    // 顶栏「板书截图 ▾」组合菜单（单题截图 / 导出整课讲义）
+    modal.querySelector('#spExportMenuTrigger')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !spState.exportMenuOpen;
+      closeAllFloatingMenus();
+      spState.exportMenuOpen = next;
+      syncInkToolbarUi();
+    });
+    modal.querySelector('#spExportMenuPopover')?.addEventListener('click', (e) => e.stopPropagation());
     modal.querySelector('#spBoardScreenshotBtn')?.addEventListener('click', (e) => {
-      captureSpotlightBoard(e.currentTarget);
+      e.stopPropagation();
+      spState.exportMenuOpen = false;
+      syncInkToolbarUi();
+      const triggerBtn = modal.querySelector('#spExportMenuTrigger') || e.currentTarget;
+      captureSpotlightBoard(triggerBtn);
+    });
+    modal.querySelector('#spOpenHandoutBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openHandoutModal();
+    });
+
+    // 导出讲义配置弹窗事件
+    modal.querySelector('#spHandoutModalBackdrop')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'spHandoutModalBackdrop') closeHandoutModal();
+    });
+    modal.querySelector('#spCloseHandoutModal')?.addEventListener('click', closeHandoutModal);
+    modal.querySelector('#spCancelHandoutBtn')?.addEventListener('click', closeHandoutModal);
+    modal.querySelectorAll('input[name="spHandoutScope"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        spState.handoutScope = radio.value === 'all' ? 'all' : 'annotated';
+        renderSpotlight();
+      });
+    });
+    modal.querySelectorAll('input[name="spHandoutTheme"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        spState.handoutInkSaving = radio.value !== 'original';
+        renderSpotlight();
+      });
+    });
+    modal.querySelector('#spHandoutIncludeAnswer')?.addEventListener('change', (e) => {
+      spState.handoutIncludeAnswer = Boolean(e.target.checked);
+    });
+    modal.querySelector('#spConfirmHandoutBtn')?.addEventListener('click', (e) => {
+      generateAndPrintSpotlightHandout(e.currentTarget);
     });
 
     modal.querySelector('#spToggleBasket')?.addEventListener('click', () => {
@@ -1690,12 +2666,22 @@
       }
     });
 
+    // 内嵌「⚡ 动态演示」全屏浮层（不关闭投屏、不丢失板书与位置）
     modal.querySelector('#spOpenProcDemo')?.addEventListener('click', (e) => {
       const pid = e.currentTarget.getAttribute('data-proc-id');
-      close();
-      if (pid && typeof window.jumpToProceduralCollection === 'function') {
-        window.jumpToProceduralCollection(pid);
-      }
+      if (pid) openEmbeddedProcDemo(pid);
+    });
+
+    // 动态函数图像贴片入口（演算板顶栏 & 几何图形面板底部）
+    modal.querySelector('#spOpenFuncPlotBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openFuncPlotEditor();
+    });
+    modal.querySelector('#spShapeOpenFuncBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spState.shapeMenuOpen = false;
+      syncInkToolbarUi();
+      openFuncPlotEditor();
     });
 
     // Pin question diagram to infinite scratchpad + enable drag from any left question image
@@ -1714,6 +2700,10 @@
       spState.shapeMenuOpen = false;
       spState.eraserMenuOpen = false;
       renderSpotlight();
+    });
+    modal.querySelector('#spNavExportHandoutBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openHandoutModal();
     });
     modal.querySelector('#spCloseNavPopover')?.addEventListener('click', () => {
       spState.navOpen = false;
@@ -1985,7 +2975,7 @@
     if (!modal.dataset.popoverDismissBound) {
       modal.dataset.popoverDismissBound = '1';
       modal.addEventListener('click', () => {
-        if (spState.fontMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
+        if (spState.fontMenuOpen || spState.exportMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
           closeAllFloatingMenus();
           syncInkToolbarUi();
         }
@@ -2007,7 +2997,7 @@
     });
 
     document.addEventListener('keyup', (e) => {
-      if (!spState.isOpen) return;
+      if (!spState.isOpen || spState.demoOverlayActive) return;
       if (e.key === ' ' && spState.spacePanning) {
         const wasPan = spState.spaceUsedForPan;
         spState.spacePanning = false;
@@ -2021,14 +3011,22 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (!spState.isOpen) return;
+      if (!spState.isOpen || spState.demoOverlayActive) return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
       const lb = document.getElementById('imageLightboxModal');
       if (lb && !lb.classList.contains('hidden')) return;
 
-      // Space: hold to pan infinite canvas, short tap (handled on keyup) to reveal answer
+      if (spState.handoutModalOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeHandoutModal();
+        }
+        return;
+      }
+
+      // Space: hold to pan infinite canvas, short tap (handled on keyup) to reveal answer / next derivation step
       if (e.key === ' ') {
         e.preventDefault();
         if (!e.repeat && !spState.spacePanning) {
@@ -2069,11 +3067,15 @@
           hideTextInputPopover();
           return;
         }
+        if (spState.funcPlotEditorOpen) {
+          closeFuncPlotEditor();
+          return;
+        }
         if (spState.activeSelectionSurface && spState.activeSelectionSurface.selectedIds.size > 0) {
           spState.activeSelectionSurface.clearSelection();
           return;
         }
-        if (spState.navOpen || spState.variantOpen || spState.fontMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
+        if (spState.navOpen || spState.variantOpen || spState.fontMenuOpen || spState.exportMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
           spState.navOpen = false;
           spState.variantOpen = false;
           closeAllFloatingMenus();
@@ -2081,6 +3083,10 @@
           return;
         }
         close();
+      } else if (e.key === 'ArrowDown') {
+        if (spState.revealLevel === 3 && stepDetailReveal()) {
+          e.preventDefault();
+        }
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         stepQuestion(-1);
@@ -2163,6 +3169,7 @@
     open,
     close,
     resolvePaperScopeKey,
+    splitSolutionSteps,
     isOpen: () => spState.isOpen
   };
 })();

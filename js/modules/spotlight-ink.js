@@ -65,7 +65,7 @@
     { id: 'lg', label: '大', radius: 34 }
   ];
 
-  const SHAPE_TOOLS = ['line', 'dashed', 'arrow', 'rect', 'circle', 'axes'];
+  const SHAPE_TOOLS = ['line', 'dashed', 'arrow', 'rect', 'circle', 'axes', 'perp', 'angle_arc', 'tick_mark'];
   const GRID_STEP = 28;
   const MAX_HISTORY = 70;
   const MIN_ZOOM = 0.25;
@@ -443,10 +443,281 @@
     return null;
   }
 
+  // ========================================================================
+  // 纯前端安全数学表达式解析器（零 eval / Function，支持隐式乘法、乘方、内置函数与动态参数）
+  // ========================================================================
+  const MATH_BUILTINS = {
+    abs: Math.abs,
+    sqrt: Math.sqrt,
+    sin: Math.sin,
+    cos: Math.cos,
+    tan: Math.tan,
+    ln: Math.log,
+    log: (v) => (Math.log10 ? Math.log10(v) : Math.log(v) / Math.LN10),
+    floor: Math.floor,
+    ceil: Math.ceil,
+    round: Math.round
+  };
+  const PARAM_SORT_ORDER = ['a', 'b', 'c', 'k', 'm', 'n', 'p', 'q', 'h', 'd', 'r', 't'];
+
+  function normalizeMathExprInput(raw) {
+    let s = String(raw || '').trim();
+    if (!s) return '';
+    s = s.replace(/^(?:[yfgh]\s*(?:\(\s*x\s*\))?)\s*[:=]\s*/i, '');
+    s = s
+      .replace(/[−﹣－]/g, '-')
+      .replace(/[＋]/g, '+')
+      .replace(/[×·]/g, '*')
+      .replace(/[÷／]/g, '/')
+      .replace(/[（]/g, '(')
+      .replace(/[）]/g, ')')
+      .replace(/²/g, '^2')
+      .replace(/³/g, '^3')
+      .replace(/π/g, 'pi')
+      .replace(/√\s*\(/g, 'sqrt(')
+      .replace(/√\s*([a-zA-Z0-9.]+)/g, 'sqrt($1)');
+    // Support |...| absolute value bars (handles nested/sequential bars iteratively)
+    let prev = '';
+    while (s !== prev && /\|[^|]+\|/.test(s)) {
+      prev = s;
+      s = s.replace(/\|([^|]+)\|/g, 'abs($1)');
+    }
+    return s.trim();
+  }
+
+  function tokenizeMathExpr(raw) {
+    const s = normalizeMathExprInput(raw);
+    if (!s) return [];
+    const rawTokens = [];
+    let i = 0;
+    while (i < s.length) {
+      const ch = s[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (/[0-9.]/.test(ch)) {
+        let j = i;
+        while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        const num = parseFloat(s.slice(i, j));
+        if (!Number.isFinite(num)) return null;
+        rawTokens.push({ type: 'num', value: num });
+        i = j;
+        continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) {
+        let j = i;
+        while (j < s.length && /[a-zA-Z]/.test(s[j])) j++;
+        const word = s.slice(i, j);
+        const lower = word.toLowerCase();
+        if (MATH_BUILTINS[lower]) {
+          rawTokens.push({ type: 'fn', value: lower });
+        } else if (lower === 'pi') {
+          rawTokens.push({ type: 'num', value: Math.PI });
+        } else if (lower === 'e') {
+          rawTokens.push({ type: 'num', value: Math.E });
+        } else {
+          for (let k = 0; k < word.length; k++) {
+            rawTokens.push({ type: 'id', value: word[k].toLowerCase() });
+          }
+        }
+        i = j;
+        continue;
+      }
+      if ('+-*/^()'.includes(ch)) {
+        rawTokens.push({ type: ch === '(' || ch === ')' ? ch : 'op', value: ch });
+        i++;
+        continue;
+      }
+      return null;
+    }
+    const tokens = [];
+    for (let k = 0; k < rawTokens.length; k++) {
+      const cur = rawTokens[k];
+      if (tokens.length > 0) {
+        const prev = tokens[tokens.length - 1];
+        const prevIsVal = prev.type === 'num' || prev.type === 'id' || prev.type === ')';
+        const curStartsVal = cur.type === 'num' || cur.type === 'id' || cur.type === 'fn' || cur.type === '(';
+        if (prevIsVal && curStartsVal) {
+          tokens.push({ type: 'op', value: '*' });
+        }
+      }
+      tokens.push(cur);
+    }
+    return tokens;
+  }
+
+  function compileMathExpression(raw) {
+    const normalized = normalizeMathExprInput(raw);
+    if (!normalized) return { ok: false, normalized: '', params: [], evalAt: () => NaN };
+    const tokens = tokenizeMathExpr(normalized);
+    if (!tokens || tokens.length === 0) return { ok: false, normalized, params: [], evalAt: () => NaN };
+
+    let pos = 0;
+    const paramSet = new Set();
+    const peek = () => tokens[pos] || null;
+    const consume = () => tokens[pos++];
+
+    function parseExpr() {
+      let left = parseTerm();
+      while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+        const op = consume().value;
+        const right = parseTerm();
+        left = { type: 'bin', op, left, right };
+      }
+      return left;
+    }
+
+    function parseTerm() {
+      let left = parseUnary();
+      while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+        const op = consume().value;
+        const right = parseUnary();
+        left = { type: 'bin', op, left, right };
+      }
+      return left;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+        const op = consume().value;
+        const arg = parseUnary();
+        return op === '-' ? { type: 'neg', arg } : arg;
+      }
+      return parsePower();
+    }
+
+    function parsePower() {
+      const base = parsePrimary();
+      if (peek() && peek().type === 'op' && peek().value === '^') {
+        consume();
+        const exp = parseUnary();
+        return { type: 'bin', op: '^', left: base, right: exp };
+      }
+      return base;
+    }
+
+    function parsePrimary() {
+      const tk = peek();
+      if (!tk) throw new Error('Unexpected EOF');
+      if (tk.type === 'num') { consume(); return { type: 'num', value: tk.value }; }
+      if (tk.type === 'id') {
+        consume();
+        if (tk.value !== 'x') paramSet.add(tk.value);
+        return { type: 'id', name: tk.value };
+      }
+      if (tk.type === 'fn') {
+        consume();
+        if (!peek() || peek().type !== '(') throw new Error('Expected (');
+        consume();
+        const arg = parseExpr();
+        if (!peek() || peek().type !== ')') throw new Error('Expected )');
+        consume();
+        return { type: 'call', fn: MATH_BUILTINS[tk.value], arg };
+      }
+      if (tk.type === '(') {
+        consume();
+        const inner = parseExpr();
+        if (!peek() || peek().type !== ')') throw new Error('Expected )');
+        consume();
+        return inner;
+      }
+      throw new Error('Unexpected token');
+    }
+
+    let ast = null;
+    try {
+      ast = parseExpr();
+      if (pos !== tokens.length) return { ok: false, normalized, params: [], evalAt: () => NaN };
+    } catch (_) {
+      return { ok: false, normalized, params: [], evalAt: () => NaN };
+    }
+
+    function evalNode(node, x, params) {
+      switch (node.type) {
+        case 'num': return node.value;
+        case 'id': return node.name === 'x' ? x : (params && typeof params[node.name] === 'number' ? params[node.name] : 1);
+        case 'neg': return -evalNode(node.arg, x, params);
+        case 'call': return node.fn(evalNode(node.arg, x, params));
+        case 'bin': {
+          const a = evalNode(node.left, x, params);
+          const b = evalNode(node.right, x, params);
+          if (node.op === '+') return a + b;
+          if (node.op === '-') return a - b;
+          if (node.op === '*') return a * b;
+          if (node.op === '/') return Math.abs(b) < 1e-12 ? NaN : a / b;
+          if (node.op === '^') return Math.pow(a, b);
+          return NaN;
+        }
+        default: return NaN;
+      }
+    }
+
+    const sortedParams = Array.from(paramSet).sort((a, b) => {
+      const ia = PARAM_SORT_ORDER.indexOf(a);
+      const ib = PARAM_SORT_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+
+    return {
+      ok: true,
+      normalized,
+      params: sortedParams,
+      evalAt: (x, params) => evalNode(ast, x, params || {})
+    };
+  }
+
+  function extractExprParams(exprList) {
+    const all = new Set();
+    for (const raw of (exprList || [])) {
+      const res = compileMathExpression(raw);
+      if (res.ok) res.params.forEach(p => all.add(p));
+    }
+    return Array.from(all).sort((a, b) => {
+      const ia = PARAM_SORT_ORDER.indexOf(a);
+      const ib = PARAM_SORT_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+  }
+
+  const _compiledExprCache = new Map();
+  function getCompiledMathExpression(raw) {
+    const key = String(raw || '');
+    if (_compiledExprCache.has(key)) return _compiledExprCache.get(key);
+    const compiled = compileMathExpression(key);
+    if (_compiledExprCache.size > 120) _compiledExprCache.clear();
+    _compiledExprCache.set(key, compiled);
+    return compiled;
+  }
+
+  function computePerpVertices(x1, y1, x2, y2, unitScale = 1) {
+    const scale = unitScale > 0 ? unitScale : 1;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const diag = Math.hypot(dx, dy);
+    const s = Math.max(8 / scale, Math.min(48 / scale, diag / Math.SQRT2));
+    const ang = Math.atan2(dy, dx);
+    const a1 = ang - Math.PI / 4;
+    const a2 = ang + Math.PI / 4;
+    const p1 = { x: x1 + s * Math.cos(a1), y: y1 + s * Math.sin(a1) };
+    const p2 = { x: x1 + s * Math.cos(a2), y: y1 + s * Math.sin(a2) };
+    const pc = { x: p1.x + s * Math.cos(a2), y: p1.y + s * Math.sin(a2) };
+    return { p1, pc, p2 };
+  }
+
   function cloneElement(el) {
     if (el.points) {
       return Object.assign({}, el, {
         points: el.points.map(pt => (pt.p !== undefined ? { x: pt.x, y: pt.y, p: pt.p } : { x: pt.x, y: pt.y }))
+      });
+    }
+    if (el.kind === 'funcplot') {
+      return Object.assign({}, el, {
+        curves: Array.isArray(el.curves) ? el.curves.map(c => Object.assign({}, c)) : [],
+        params: el.params ? Object.assign({}, el.params) : {}
       });
     }
     return Object.assign({}, el);
@@ -456,9 +727,10 @@
     return strokes.map(cloneElement);
   }
 
-  // Compute world-space bounding box of any canvas element
-  function getElementBounds(el) {
+  // Compute world-space bounding box of any canvas element (`unitScale` = 1 for infinite, cssWidth for anchored)
+  function getElementBounds(el, unitScale = 1) {
     if (!el) return null;
+    const uScale = unitScale > 0 ? unitScale : 1;
     if (el.kind === 'pen' || el.kind === 'highlighter' || el.kind === 'polygon') {
       const pts = el.points || [];
       if (!pts.length) return null;
@@ -475,7 +747,24 @@
       const r = Math.hypot(el.x2 - el.x1, el.y2 - el.y1);
       return { minX: el.x1 - r, minY: el.y1 - r, maxX: el.x1 + r, maxY: el.y1 + r };
     }
-    if (el.kind === 'image' || el.kind === 'text') {
+    if (el.kind === 'perp') {
+      const { p1, pc, p2 } = computePerpVertices(el.x1, el.y1, el.x2, el.y2, uScale);
+      return {
+        minX: Math.min(el.x1, p1.x, pc.x, p2.x),
+        minY: Math.min(el.y1, p1.y, pc.y, p2.y),
+        maxX: Math.max(el.x1, p1.x, pc.x, p2.x),
+        maxY: Math.max(el.y1, p1.y, pc.y, p2.y)
+      };
+    }
+    if (el.kind === 'angle_arc') {
+      const r = Math.max(12 / uScale, Math.hypot(el.x2 - el.x1, el.y2 - el.y1)) + (el.doubleMark ? 8 / uScale : 2 / uScale);
+      return { minX: el.x1 - r, minY: el.y1 - r, maxX: el.x1 + r, maxY: el.y1 + r };
+    }
+    if (el.kind === 'tick_mark') {
+      const half = Math.max(10 / uScale, Math.hypot(el.x2 - el.x1, el.y2 - el.y1) * 0.55) + 6 / uScale;
+      return { minX: el.x1 - half, minY: el.y1 - half, maxX: el.x1 + half, maxY: el.y1 + half };
+    }
+    if (el.kind === 'image' || el.kind === 'text' || el.kind === 'funcplot') {
       const cx = el.x + el.w * 0.5;
       const cy = el.y + el.h * 0.5;
       const rot = el.rotation || 0;
@@ -505,11 +794,11 @@
     };
   }
 
-  function getSelectionBounds(elements) {
+  function getSelectionBounds(elements, unitScale = 1) {
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     let found = false;
     for (const el of elements) {
-      const b = getElementBounds(el);
+      const b = getElementBounds(el, unitScale);
       if (!b) continue;
       found = true;
       if (b.minX < minX) minX = b.minX;
@@ -526,7 +815,7 @@
         p.x += dx;
         p.y += dy;
       }
-    } else if (el.kind === 'image' || el.kind === 'text') {
+    } else if (el.kind === 'image' || el.kind === 'text' || el.kind === 'funcplot') {
       el.x += dx;
       el.y += dy;
     } else {
@@ -541,13 +830,13 @@
         p.x = ox + (p.x - ox) * sx;
         p.y = oy + (p.y - oy) * sy;
       }
-    } else if (el.kind === 'image' || el.kind === 'text') {
+    } else if (el.kind === 'image' || el.kind === 'text' || el.kind === 'funcplot') {
       const cx = el.x + el.w * 0.5;
       const cy = el.y + el.h * 0.5;
       const ncx = ox + (cx - ox) * sx;
       const ncy = oy + (cy - oy) * sy;
-      el.w = Math.max(24, el.w * Math.abs(sx));
-      el.h = Math.max(20, el.h * Math.abs(sy));
+      el.w = Math.max(el.kind === 'funcplot' ? 180 : 24, el.w * Math.abs(sx));
+      el.h = Math.max(el.kind === 'funcplot' ? 150 : 20, el.h * Math.abs(sy));
       el.x = ncx - el.w * 0.5;
       el.y = ncy - el.h * 0.5;
       if (el.kind === 'text' && el.fontSize) {
@@ -593,7 +882,7 @@
         p.x = rp.x;
         p.y = rp.y;
       }
-    } else if (el.kind === 'image' || el.kind === 'text') {
+    } else if (el.kind === 'image' || el.kind === 'text' || el.kind === 'funcplot') {
       const ecx = el.x + el.w * 0.5;
       const ecy = el.y + el.h * 0.5;
       const rp = rotatePoint(ecx, ecy, cx, cy, angle);
@@ -699,10 +988,34 @@
       return out;
     }
 
+    if (stroke.kind === 'funcplot') {
+      out.x = roundNum(stroke.x, coordDigits);
+      out.y = roundNum(stroke.y, coordDigits);
+      out.w = roundNum(stroke.w, coordDigits);
+      out.h = roundNum(stroke.h, coordDigits);
+      out.xMin = roundNum(stroke.xMin != null ? stroke.xMin : -6, 2);
+      out.xMax = roundNum(stroke.xMax != null ? stroke.xMax : 6, 2);
+      out.yMin = roundNum(stroke.yMin != null ? stroke.yMin : -5, 2);
+      out.yMax = roundNum(stroke.yMax != null ? stroke.yMax : 5, 2);
+      out.curves = Array.isArray(stroke.curves)
+        ? stroke.curves.map(c => ({ expr: String(c.expr || ''), colorKey: c.colorKey || 'blue' }))
+        : [];
+      out.params = {};
+      if (stroke.params && typeof stroke.params === 'object') {
+        for (const [k, v] of Object.entries(stroke.params)) {
+          if (typeof v === 'number' && Number.isFinite(v)) out.params[k] = roundNum(v, 2);
+        }
+      }
+      if (stroke.rotation) out.rotation = roundNum(stroke.rotation, 4);
+      if (stroke.locked) out.locked = true;
+      return out;
+    }
+
     out.x1 = roundNum(stroke.x1, coordDigits);
     out.y1 = roundNum(stroke.y1, coordDigits);
     out.x2 = roundNum(stroke.x2, coordDigits);
     out.y2 = roundNum(stroke.y2, coordDigits);
+    if (stroke.doubleMark) out.doubleMark = true;
     return out;
   }
 
@@ -1258,13 +1571,265 @@
   }
 
   // Draw a single vector element on ctx given `unitScale` (cssWidth for anchored, 1 for infinite)
-  function drawStrokeOnCtx(ctx, stroke, unitScale, theme, isPreview, onImgLoaded) {
+  function drawStrokeOnCtx(ctx, stroke, unitScale, theme, isPreview, onImgLoaded, renderOpts) {
     if (!stroke || unitScale <= 0) return;
+    const isInkSaving = Boolean(renderOpts && renderOpts.inkSaving);
+
+    // Dynamic Function Plot Element (immune to eraser, backdrop layer)
+    if (stroke.kind === 'funcplot') {
+      const x = stroke.x * unitScale;
+      const y = stroke.y * unitScale;
+      const w = stroke.w * unitScale;
+      const h = stroke.h * unitScale;
+      if (w < 20 || h < 20) return;
+
+      const isDark = theme === 'dark' && !isInkSaving;
+      const xMin = Number.isFinite(stroke.xMin) ? stroke.xMin : -6;
+      const xMax = Number.isFinite(stroke.xMax) ? stroke.xMax : 6;
+      const yMin = Number.isFinite(stroke.yMin) ? stroke.yMin : -5;
+      const yMax = Number.isFinite(stroke.yMax) ? stroke.yMax : 5;
+      const xSpan = Math.max(0.5, xMax - xMin);
+      const ySpan = Math.max(0.5, yMax - yMin);
+
+      const padL = 22, padR = 16, padT = 18, padB = 20;
+      const plotX = x + padL;
+      const plotY = y + padT;
+      const plotW = Math.max(20, w - padL - padR);
+      const plotH = Math.max(20, h - padT - padB);
+      const toPxX = (mx) => plotX + ((mx - xMin) / xSpan) * plotW;
+      const toPxY = (my) => plotY + ((yMax - my) / ySpan) * plotH;
+
+      ctx.save();
+      const cx = x + w * 0.5;
+      const cy = y + h * 0.5;
+      if (stroke.rotation) {
+        ctx.translate(cx, cy);
+        ctx.rotate(stroke.rotation);
+        ctx.translate(-cx, -cy);
+      }
+
+      // Card background
+      ctx.fillStyle = isDark ? 'rgba(25, 29, 36, 0.94)' : 'rgba(255, 255, 255, 0.96)';
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.12)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, w, h, 10);
+      else ctx.rect(x, y, w, h);
+      ctx.fill();
+      ctx.stroke();
+
+      // Clip to plot area for grid, axes & curves
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(plotX - 2, plotY - 2, plotW + 4, plotH + 4);
+      ctx.clip();
+
+      // Integer grid lines
+      const gridStepX = xSpan > 14 ? 2 : 1;
+      const gridStepY = ySpan > 12 ? 2 : 1;
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 113, 227, 0.09)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let gx = Math.ceil(xMin / gridStepX) * gridStepX; gx <= xMax; gx += gridStepX) {
+        const px = Math.round(toPxX(gx)) + 0.5;
+        ctx.moveTo(px, plotY);
+        ctx.lineTo(px, plotY + plotH);
+      }
+      for (let gy = Math.ceil(yMin / gridStepY) * gridStepY; gy <= yMax; gy += gridStepY) {
+        const py = Math.round(toPxY(gy)) + 0.5;
+        ctx.moveTo(plotX, py);
+        ctx.lineTo(plotX + plotW, py);
+      }
+      ctx.stroke();
+
+      // Coordinate axes
+      const axisColor = isDark ? 'rgba(245, 245, 247, 0.85)' : '#1D1D1F';
+      const ox = toPxX(0);
+      const oy = toPxY(0);
+      const head = 7;
+      ctx.strokeStyle = axisColor;
+      ctx.fillStyle = axisColor;
+      ctx.lineWidth = 1.5;
+
+      if (oy >= plotY && oy <= plotY + plotH) {
+        ctx.beginPath();
+        ctx.moveTo(plotX, oy);
+        ctx.lineTo(plotX + plotW, oy);
+        ctx.lineTo(plotX + plotW - head, oy - head * 0.5);
+        ctx.moveTo(plotX + plotW, oy);
+        ctx.lineTo(plotX + plotW - head, oy + head * 0.5);
+        ctx.stroke();
+      }
+      if (ox >= plotX && ox <= plotX + plotW) {
+        ctx.beginPath();
+        ctx.moveTo(ox, plotY + plotH);
+        ctx.lineTo(ox, plotY);
+        ctx.lineTo(ox - head * 0.5, plotY + head);
+        ctx.moveTo(ox, plotY);
+        ctx.lineTo(ox + head * 0.5, plotY + head);
+        ctx.stroke();
+      }
+
+      // Tick labels
+      ctx.font = '500 10px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillStyle = isDark ? 'rgba(229, 229, 234, 0.72)' : 'rgba(66, 66, 69, 0.78)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      if (oy >= plotY && oy <= plotY + plotH) {
+        for (let gx = Math.ceil(xMin / gridStepX) * gridStepX; gx <= xMax; gx += gridStepX) {
+          if (gx === 0) continue;
+          const px = toPxX(gx);
+          if (px > plotX + 12 && px < plotX + plotW - 14) {
+            ctx.fillText(String(gx), px, Math.min(plotY + plotH - 12, oy + 4));
+          }
+        }
+      }
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      if (ox >= plotX && ox <= plotX + plotW) {
+        for (let gy = Math.ceil(yMin / gridStepY) * gridStepY; gy <= yMax; gy += gridStepY) {
+          if (gy === 0) continue;
+          const py = toPxY(gy);
+          if (py > plotY + 12 && py < plotY + plotH - 10) {
+            ctx.fillText(String(gy), Math.max(plotX + 16, ox - 5), py);
+          }
+        }
+      }
+      if (ox >= plotX && ox <= plotX + plotW && oy >= plotY && oy <= plotY + plotH) {
+        ctx.font = 'italic 600 11px Georgia, serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText('O', ox - 4, oy + 3);
+      }
+      ctx.font = 'italic 600 12px Georgia, serif';
+      ctx.fillStyle = axisColor;
+      if (oy >= plotY && oy <= plotY + plotH) {
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('x', plotX + plotW - 2, oy - 6);
+      }
+      if (ox >= plotX && ox <= plotX + plotW) {
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('y', ox + 7, plotY + 2);
+      }
+
+      // Plot curves with asymptote-safe discontinuity breaking
+      const curves = Array.isArray(stroke.curves) ? stroke.curves : [];
+      const params = stroke.params || {};
+      const samples = Math.max(180, Math.min(720, Math.round(plotW * 1.2)));
+      const maxJumpY = ySpan * 1.15;
+      const clampYLo = yMin - ySpan * 2.5;
+      const clampYHi = yMax + ySpan * 2.5;
+
+      for (const curve of curves) {
+        if (!curve || !curve.expr || !curve.expr.trim()) continue;
+        const compiled = getCompiledMathExpression(curve.expr);
+        if (!compiled.ok) continue;
+
+        const curveColor = resolveColor(curve.colorKey || 'blue', isDark ? 'dark' : 'light', false);
+        ctx.strokeStyle = curveColor;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+
+        let penDown = false;
+        let prevY = NaN;
+        for (let i = 0; i <= samples; i++) {
+          const mx = xMin + (i / samples) * xSpan;
+          const my = compiled.evalAt(mx, params);
+          if (!Number.isFinite(my) || my < clampYLo || my > clampYHi) {
+            penDown = false;
+            prevY = NaN;
+            continue;
+          }
+          if (penDown && Number.isFinite(prevY) && Math.abs(my - prevY) > maxJumpY) {
+            // Discontinuity / vertical asymptote (e.g. y = k/x at x = 0)
+            penDown = false;
+          }
+          const px = toPxX(mx);
+          const py = toPxY(my);
+          if (!penDown) {
+            ctx.moveTo(px, py);
+            penDown = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+          prevY = my;
+        }
+        ctx.stroke();
+      }
+      ctx.restore(); // end plot clip
+
+      // Top-right legend chip showing active equations
+      const validCurves = curves.filter(c => c && c.expr && c.expr.trim() && getCompiledMathExpression(c.expr).ok);
+      if (validCurves.length > 0 && w >= 200) {
+        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+        const lineH = 16;
+        const legendLines = validCurves.map(c => ({
+          text: `y = ${normalizeMathExprInput(c.expr)}`,
+          color: resolveColor(c.colorKey || 'blue', isDark ? 'dark' : 'light', false)
+        }));
+        let maxTextW = 0;
+        for (const item of legendLines) {
+          maxTextW = Math.max(maxTextW, ctx.measureText(item.text).width);
+        }
+        const legW = Math.min(w * 0.56, maxTextW + 24);
+        const legH = legendLines.length * lineH + 8;
+        const legX = x + w - legW - 8;
+        const legY = y + 8;
+        ctx.fillStyle = isDark ? 'rgba(20, 23, 29, 0.84)' : 'rgba(255, 255, 255, 0.88)';
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 0, 0, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(legX, legY, legW, legH, 6);
+        else ctx.rect(legX, legY, legW, legH);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        legendLines.forEach((item, idx) => {
+          const ly = legY + 4 + idx * lineH + lineH * 0.5;
+          ctx.fillStyle = item.color;
+          ctx.beginPath();
+          ctx.arc(legX + 9, ly, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = isDark ? '#F5F5F7' : '#1D1D1F';
+          ctx.fillText(item.text, legX + 17, ly, legW - 22);
+        });
+      }
+
+      // Lock badge when locked
+      if (stroke.locked && !isPreview) {
+        ctx.globalAlpha = 0.72;
+        const bx = x + w - 12;
+        const by = y + h - 12;
+        ctx.fillStyle = isDark ? 'rgba(28, 31, 38, 0.82)' : 'rgba(255, 255, 255, 0.9)';
+        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(bx, by, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = isDark ? '#64D2FF' : '#0071E3';
+        ctx.font = '11px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🔒', bx, by + 0.5);
+      }
+
+      ctx.restore();
+      return;
+    }
 
     // Pinned Image Element (supports 原图 / 透明去白底 / 黑板反色去底 + 淡化 + 锁定微标)
     if (stroke.kind === 'image') {
       const rawImg = getLoadedImage(stroke.src, onImgLoaded);
-      const effectiveMode = resolveImageBlendMode(stroke.blendMode, theme);
+      const effectiveMode = isInkSaving
+        ? (stroke.blendMode === 'transparent' ? 'transparent' : 'normal')
+        : resolveImageBlendMode(stroke.blendMode, theme);
       const proc = rawImg ? getProcessedImageCanvas(rawImg, stroke.src, effectiveMode) : null;
       const x = stroke.x * unitScale;
       const y = stroke.y * unitScale;
@@ -1565,6 +2130,75 @@
         ctx.fillText('O', cx - 16, cy + 15);
         ctx.restore();
       }
+    } else if (stroke.kind === 'perp') {
+      const { p1, pc, p2 } = computePerpVertices(x1, y1, x2, y2);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(pc.x, pc.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+      if (isPreview) {
+        ctx.save();
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        ctx.globalAlpha = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else if (stroke.kind === 'angle_arc') {
+      const r = Math.max(12, Math.hypot(x2 - x1, y2 - y1));
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const halfSpread = Math.PI / 6;
+      ctx.beginPath();
+      ctx.arc(x1, y1, r, ang - halfSpread, ang + halfSpread);
+      ctx.stroke();
+      if (stroke.doubleMark) {
+        const r2 = r + Math.max(5.5, baseW * 1.9);
+        ctx.beginPath();
+        ctx.arc(x1, y1, r2, ang - halfSpread, ang + halfSpread);
+        ctx.stroke();
+      }
+      if (isPreview) {
+        ctx.save();
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        ctx.globalAlpha = 0.48;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 + (r + 12) * Math.cos(ang - halfSpread), y1 + (r + 12) * Math.sin(ang - halfSpread));
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 + (r + 12) * Math.cos(ang + halfSpread), y1 + (r + 12) * Math.sin(ang + halfSpread));
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else if (stroke.kind === 'tick_mark') {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      const ang = dist > 1 ? Math.atan2(dy, dx) : 0;
+      const halfLen = Math.max(7, Math.min(20, dist * 0.45));
+      const perpX = -Math.sin(ang);
+      const perpY = Math.cos(ang);
+      const dirX = Math.cos(ang);
+      const dirY = Math.sin(ang);
+      const drawOneTick = (cx0, cy0) => {
+        ctx.beginPath();
+        ctx.moveTo(cx0 - perpX * halfLen, cy0 - perpY * halfLen);
+        ctx.lineTo(cx0 + perpX * halfLen, cy0 + perpY * halfLen);
+        ctx.stroke();
+      };
+      if (stroke.doubleMark) {
+        const gap = Math.max(3.8, baseW * 1.25);
+        drawOneTick(x1 - dirX * gap, y1 - dirY * gap);
+        drawOneTick(x1 + dirX * gap, y1 + dirY * gap);
+      } else {
+        drawOneTick(x1, y1);
+      }
     }
 
     ctx.restore();
@@ -1574,8 +2208,8 @@
     if (!stroke || unitScale <= 0) return false;
     const tol = Math.max(radius, (stroke.width || 3.5) * (stroke.kind === 'highlighter' ? 2.5 : 1.4));
 
-    if (stroke.kind === 'image' || stroke.kind === 'text') {
-      const b = getElementBounds(stroke);
+    if (stroke.kind === 'image' || stroke.kind === 'text' || stroke.kind === 'funcplot') {
+      const b = getElementBounds(stroke, unitScale);
       if (!b) return false;
       return px >= b.minX * unitScale - tol && px <= b.maxX * unitScale + tol &&
              py >= b.minY * unitScale - tol && py <= b.maxY * unitScale + tol;
@@ -1631,6 +2265,30 @@
       const t = Math.min(y1, y2), b = Math.max(y1, y2);
       const cx = (l + r) * 0.5, cy = (t + b) * 0.5;
       return distToSegment(px, py, l, cy, r, cy) <= tol || distToSegment(px, py, cx, t, cx, b) <= tol;
+    }
+    if (stroke.kind === 'perp') {
+      const { p1, pc, p2 } = computePerpVertices(x1, y1, x2, y2);
+      return distToSegment(px, py, p1.x, p1.y, pc.x, pc.y) <= tol ||
+             distToSegment(px, py, pc.x, pc.y, p2.x, p2.y) <= tol;
+    }
+    if (stroke.kind === 'angle_arc') {
+      const r = Math.max(12, Math.hypot(x2 - x1, y2 - y1));
+      const distC = Math.hypot(px - x1, py - y1);
+      const r2 = stroke.doubleMark ? r + Math.max(5.5, (stroke.width || 3.5) * 1.9) : r;
+      if (Math.abs(distC - r) > tol && Math.abs(distC - r2) > tol) return false;
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      let diff = Math.atan2(py - y1, px - x1) - ang;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      return Math.abs(diff) <= Math.PI / 6 + 0.25;
+    }
+    if (stroke.kind === 'tick_mark') {
+      const dx = x2 - x1, dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      const ang = dist > 1 ? Math.atan2(dy, dx) : 0;
+      const halfLen = Math.max(7, Math.min(20, dist * 0.45));
+      const perpX = -Math.sin(ang), perpY = Math.cos(ang);
+      return distToSegment(px, py, x1 - perpX * halfLen, y1 - perpY * halfLen, x1 + perpX * halfLen, y1 + perpY * halfLen) <= tol + (stroke.doubleMark ? 5 : 0);
     }
     return false;
   }
@@ -1718,7 +2376,7 @@
       }
       return insideCount > 0 && insideCount >= sampled * 0.4;
     }
-    const b = getElementBounds(el);
+    const b = getElementBounds(el, unitScale);
     if (!b) return false;
     const cx = ((b.minX + b.maxX) * 0.5) * unitScale;
     const cy = ((b.minY + b.maxY) * 0.5) * unitScale;
@@ -2043,6 +2701,74 @@
       return true;
     }
 
+    // Add a dynamic function plot element onto the canvas (backdrop layer, immune to eraser)
+    addFuncPlot(config = {}) {
+      this.syncSize();
+      const centerW = this.screenToWorld(this.cssWidth * 0.5, this.cssHeight * 0.45);
+      const unitScale = this.getUnitScale();
+      const cam = this.getCamera();
+      const targetScreenW = Math.min(this.cssWidth * 0.68, 420);
+      const targetScreenH = Math.round(targetScreenW * 0.78);
+      const worldW = (targetScreenW / cam.zoom) / unitScale;
+      const worldH = (targetScreenH / cam.zoom) / unitScale;
+
+      const curves = Array.isArray(config.curves) && config.curves.length > 0
+        ? config.curves.map(c => ({ expr: String(c.expr || ''), colorKey: c.colorKey || 'blue' }))
+        : [{ expr: 'k*x + b', colorKey: 'blue' }];
+      const params = Object.assign({}, config.params || {});
+
+      this.pushUndoSnapshot(this.boardData.strokes);
+      const el = {
+        id: nextStrokeId(),
+        kind: 'funcplot',
+        x: centerW.x - worldW * 0.5,
+        y: centerW.y - worldH * 0.5,
+        w: worldW,
+        h: worldH,
+        rotation: 0,
+        locked: false,
+        xMin: Number.isFinite(config.xMin) ? config.xMin : -6,
+        xMax: Number.isFinite(config.xMax) ? config.xMax : 6,
+        yMin: Number.isFinite(config.yMin) ? config.yMin : -5,
+        yMax: Number.isFinite(config.yMax) ? config.yMax : 5,
+        curves,
+        params
+      };
+      this.boardData.strokes.push(el);
+      this.selectedIds = new Set([el.id]);
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (this.onMutated) this.onMutated();
+      this.notifySelectionChange();
+      return el;
+    }
+
+    // Update a function plot element (supports 60fps parameter slider scrubbing with recordUndo=false)
+    updateFuncPlot(id, patch, recordUndo = false) {
+      const el = this.boardData.strokes.find(s => s && s.id === id && s.kind === 'funcplot');
+      if (!el || !patch) return false;
+      if (recordUndo) this.pushUndoSnapshot(this.boardData.strokes);
+      if (Array.isArray(patch.curves)) {
+        el.curves = patch.curves.map(c => ({ expr: String(c.expr || ''), colorKey: c.colorKey || 'blue' }));
+      }
+      if (patch.params && typeof patch.params === 'object') {
+        el.params = Object.assign({}, patch.params);
+      }
+      if (Number.isFinite(patch.xMin)) el.xMin = patch.xMin;
+      if (Number.isFinite(patch.xMax)) el.xMax = patch.xMax;
+      if (Number.isFinite(patch.yMin)) el.yMin = patch.yMin;
+      if (Number.isFinite(patch.yMax)) el.yMax = patch.yMax;
+      if (patch.locked !== undefined) {
+        el.locked = Boolean(patch.locked);
+        if (el.locked) this.selectedIds.delete(el.id);
+      }
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (recordUndo && this.onMutated) this.onMutated();
+      if (patch.locked !== undefined) this.notifySelectionChange();
+      return true;
+    }
+
     // Add a text / formula block at given world coordinates
     addTextElement(worldX, worldY, text, colorKey, fontSize) {
       const clean = String(text || '').trim();
@@ -2100,7 +2826,7 @@
       if (!sel.length) return;
       this.pushUndoSnapshot(this.boardData.strokes);
       for (const el of sel) {
-        if (el.kind !== 'image') el.colorKey = colorKey;
+        if (el.kind !== 'image' && el.kind !== 'funcplot') el.colorKey = colorKey;
       }
       this.redrawStatic();
       if (this.onMutated) this.onMutated();
@@ -2144,7 +2870,7 @@
         this.onSelectionChange(null);
         return;
       }
-      const b = getSelectionBounds(sel);
+      const b = getSelectionBounds(sel, this.getUnitScale());
       if (!b) {
         this.onSelectionChange(null);
         return;
@@ -2152,14 +2878,26 @@
       const tl = this.worldToScreen(b.minX, b.minY);
       const br = this.worldToScreen(b.maxX, b.maxY);
       const isSingleImage = sel.length === 1 && sel[0].kind === 'image';
+      const isSingleFuncPlot = sel.length === 1 && sel[0].kind === 'funcplot';
       const theme = this.getConfig().theme || 'light';
       this.onSelectionChange({
         count: sel.length,
         isSingleImage,
+        isSingleFuncPlot,
         imageProps: isSingleImage ? {
           blendMode: sel[0].blendMode || 'auto',
           effectiveBlendMode: resolveImageBlendMode(sel[0].blendMode, theme),
           opacity: sel[0].opacity != null ? sel[0].opacity : 1,
+          locked: Boolean(sel[0].locked)
+        } : null,
+        funcPlotProps: isSingleFuncPlot ? {
+          id: sel[0].id,
+          curves: Array.isArray(sel[0].curves) ? sel[0].curves.map(c => Object.assign({}, c)) : [],
+          params: sel[0].params ? Object.assign({}, sel[0].params) : {},
+          xMin: sel[0].xMin,
+          xMax: sel[0].xMax,
+          yMin: sel[0].yMin,
+          yMax: sel[0].yMax,
           locked: Boolean(sel[0].locked)
         } : null,
         screenRect: { left: tl.x, top: tl.y, right: br.x, bottom: br.y }
@@ -2184,13 +2922,13 @@
       }
 
       const onImgLoad = () => this.redrawStatic();
-      // Pass 1: Backdrop image layer (always beneath strokes so annotations stay crisp on top)
+      // Pass 1: Backdrop image & function plot layer (always beneath strokes so annotations stay crisp on top)
       for (const s of this.boardData.strokes) {
-        if (s.kind === 'image') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+        if (s.kind === 'image' || s.kind === 'funcplot') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
       }
       // Pass 2: Annotations, shapes & text layer
       for (const s of this.boardData.strokes) {
-        if (s.kind !== 'image') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+        if (s.kind !== 'image' && s.kind !== 'funcplot') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
       }
       ctx.restore();
     }
@@ -2248,7 +2986,7 @@
       // 3. Selection Bounding Box + 8 Scale Handles + Top Rotate Handle
       if (this.selectedIds.size > 0) {
         const sel = this.getSelectedElements();
-        const b = getSelectionBounds(sel);
+        const b = getSelectionBounds(sel, unitScale);
         if (b) {
           const tl = this.worldToScreen(b.minX, b.minY);
           const br = this.worldToScreen(b.maxX, b.maxY);
@@ -2362,10 +3100,10 @@
       drawInfinitePattern(ctx, fullW, fullH, { panX: -minX, panY: -minY, zoom: 1 }, cfg.pattern || 'grid', theme);
       ctx.translate(-minX, -minY);
       for (const s of this.boardData.strokes) {
-        if (s.kind === 'image') drawStrokeOnCtx(ctx, s, 1, theme, false);
+        if (s.kind === 'image' || s.kind === 'funcplot') drawStrokeOnCtx(ctx, s, 1, theme, false);
       }
       for (const s of this.boardData.strokes) {
-        if (s.kind !== 'image') drawStrokeOnCtx(ctx, s, 1, theme, false);
+        if (s.kind !== 'image' && s.kind !== 'funcplot') drawStrokeOnCtx(ctx, s, 1, theme, false);
       }
       ctx.restore();
       return off.toDataURL('image/png');
@@ -2441,7 +3179,7 @@
     hitTestSelectionHandle(sx, sy) {
       if (this.selectedIds.size === 0) return null;
       const sel = this.getSelectedElements();
-      const b = getSelectionBounds(sel);
+      const b = getSelectionBounds(sel, this.getUnitScale());
       if (!b) return null;
       const tl = this.worldToScreen(b.minX, b.minY);
       const br = this.worldToScreen(b.maxX, b.maxY);
@@ -2724,10 +3462,11 @@
         this.spaceInsertOp.deltaWorldY = deltaY;
 
         // Live preview shifted elements
+        const unitScale = this.getUnitScale();
         const shifted = cloneStrokes(this.spaceInsertOp.origElements);
         for (const el of shifted) {
-          const b = getElementBounds(el);
-          if (b && b.minY >= this.spaceInsertOp.splitWorldY - 2) {
+          const b = getElementBounds(el, unitScale);
+          if (b && b.minY >= this.spaceInsertOp.splitWorldY - (2 / unitScale)) {
             translateElement(el, 0, deltaY);
           }
         }
@@ -2822,11 +3561,25 @@
         let wPt = this.applyGridSnap(this.screenToWorld(pt.x, pt.y));
         const x1 = this.currentStroke.x1;
         const y1 = this.currentStroke.y1;
+        const sk = this.currentStroke.kind;
+        if (sk === 'angle_arc' || sk === 'tick_mark') {
+          this.currentStroke.doubleMark = Boolean(e.shiftKey);
+        }
         if (e.shiftKey) {
-          if (this.currentStroke.kind === 'rect') {
+          if (sk === 'rect') {
             const side = Math.max(Math.abs(wPt.x - x1), Math.abs(wPt.y - y1));
             wPt = { x: x1 + (wPt.x >= x1 ? side : -side), y: y1 + (wPt.y >= y1 ? side : -side) };
-          } else if (this.currentStroke.kind !== 'circle' && this.currentStroke.kind !== 'axes') {
+          } else if (sk === 'perp') {
+            // Snap right-angle diagonal to odd multiples of 45deg (standard horizontal/vertical legs)
+            const dx = wPt.x - x1, dy = wPt.y - y1;
+            const len = Math.hypot(dx, dy);
+            if (len > 1) {
+              const ang = Math.atan2(dy, dx);
+              const qIdx = Math.floor(ang / (Math.PI / 2));
+              const snapped = qIdx * (Math.PI / 2) + Math.PI / 4;
+              wPt = { x: x1 + Math.cos(snapped) * len, y: y1 + Math.sin(snapped) * len };
+            }
+          } else if (sk !== 'circle' && sk !== 'axes' && sk !== 'angle_arc' && sk !== 'tick_mark') {
             wPt = snapEndpoint(x1, y1, wPt.x, wPt.y, 15);
           }
         }
@@ -2929,13 +3682,13 @@
           this.selectedIds = picked;
         } else if (path.length >= 1) {
           // Single tap in lasso mode:
-          // 1) Check if tapping a locked image's bottom-right lock badge to unlock & select it
+          // 1) Check if tapping a locked image/funcplot's bottom-right lock badge to unlock & select it
           const tapSX = path[0].x;
           const tapSY = path[0].y;
           let unlockedBadgeId = null;
           for (let i = this.boardData.strokes.length - 1; i >= 0; i--) {
             const el = this.boardData.strokes[i];
-            if (el.kind === 'image' && el.locked) {
+            if ((el.kind === 'image' || el.kind === 'funcplot') && el.locked) {
               const br = this.worldToScreen(el.x + el.w, el.y + el.h);
               if (Math.hypot(tapSX - (br.x - 12), tapSY - (br.y - 12)) <= 18) {
                 this.pushUndoSnapshot(this.boardData.strokes);
@@ -2950,13 +3703,13 @@
           if (unlockedBadgeId) {
             this.selectedIds = new Set([unlockedBadgeId]);
           } else {
-            // 2) Prefer non-image strokes on top, then unlocked images beneath
+            // 2) Prefer non-backdrop strokes on top, then unlocked images/funcplots beneath
             const w = this.screenToWorld(tapSX, tapSY);
             const tol = 14 / this.getCamera().zoom;
             let hitId = null;
             for (let i = this.boardData.strokes.length - 1; i >= 0; i--) {
               const el = this.boardData.strokes[i];
-              if (el.kind !== 'image' && !el.locked && hitTestStroke(el, w.x * unitScale, w.y * unitScale, unitScale, tol)) {
+              if (el.kind !== 'image' && el.kind !== 'funcplot' && !el.locked && hitTestStroke(el, w.x * unitScale, w.y * unitScale, unitScale, tol)) {
                 hitId = el.id;
                 break;
               }
@@ -2964,7 +3717,7 @@
             if (!hitId) {
               for (let i = this.boardData.strokes.length - 1; i >= 0; i--) {
                 const el = this.boardData.strokes[i];
-                if (el.kind === 'image' && !el.locked && hitTestStroke(el, w.x * unitScale, w.y * unitScale, unitScale, tol)) {
+                if ((el.kind === 'image' || el.kind === 'funcplot') && !el.locked && hitTestStroke(el, w.x * unitScale, w.y * unitScale, unitScale, tol)) {
                   hitId = el.id;
                   break;
                 }
@@ -3005,8 +3758,25 @@
 
       if (committed) {
         if (SHAPE_TOOLS.includes(committed.kind)) {
-          const dist = Math.hypot(committed.x2 - committed.x1, committed.y2 - committed.y1) * this.getUnitScale() * this.getCamera().zoom;
-          if (dist < 4) return;
+          const uScale = this.getUnitScale();
+          const zoom = this.getCamera().zoom;
+          const dist = Math.hypot(committed.x2 - committed.x1, committed.y2 - committed.y1) * uScale * zoom;
+          if (dist < 4) {
+            // Allow single stylus tap for micro-marks (perp / angle_arc / tick_mark) with neat default size
+            if (committed.kind === 'perp') {
+              const d = 14 / (uScale * zoom);
+              committed.x2 = committed.x1 + d;
+              committed.y2 = committed.y1 - d;
+            } else if (committed.kind === 'angle_arc') {
+              committed.x2 = committed.x1 + 18 / (uScale * zoom);
+              committed.y2 = committed.y1 - 8 / (uScale * zoom);
+            } else if (committed.kind === 'tick_mark') {
+              committed.x2 = committed.x1 + 18 / (uScale * zoom);
+              committed.y2 = committed.y1;
+            } else {
+              return;
+            }
+          }
         }
         this.pushUndoSnapshot(this.boardData.strokes);
         this.boardData.strokes.push(committed);
@@ -3039,8 +3809,8 @@
         const nextList = [];
         let changedAny = false;
         for (const s of this.boardData.strokes) {
-          // Pinned backdrop images are immune to eraser so erasing auxiliary lines never deletes the diagram
-          if (s.kind === 'image') {
+          // Pinned backdrop images & function plots are immune to eraser
+          if (s.kind === 'image' || s.kind === 'funcplot') {
             nextList.push(s);
             continue;
           }
@@ -3059,7 +3829,7 @@
       const before = this.boardData.strokes.length;
       if (before === 0) return;
       const tol = 13 / zoom;
-      const kept = this.boardData.strokes.filter(s => s.kind === 'image' || !hitTestStroke(s, px, py, unitScale, tol));
+      const kept = this.boardData.strokes.filter(s => s.kind === 'image' || s.kind === 'funcplot' || !hitTestStroke(s, px, py, unitScale, tol));
       if (kept.length !== before) {
         this.boardData.strokes = kept;
         this.eraseDirty = true;
@@ -3159,6 +3929,105 @@
     }
   }
 
+  // Preload all pinned images on a list of strokes before offscreen handout rendering
+  function preloadBoardImages(strokes) {
+    if (!Array.isArray(strokes) || typeof Image === 'undefined') return Promise.resolve();
+    const tasks = [];
+    for (const s of strokes) {
+      if (!s || s.kind !== 'image' || !s.src) continue;
+      tasks.push(new Promise((resolve) => {
+        const img = getLoadedImage(s.src, () => resolve());
+        if (img) resolve();
+        else setTimeout(resolve, 1800);
+      }));
+    }
+    return Promise.all(tasks);
+  }
+
+  // Export a board (infinite scratch page or anchored stem annotation layer) as high-res PNG for PDF handout
+  // Supports `inkSaving: true` (auto converts dark blackboard -> white print-friendly light theme + non-inverted diagrams)
+  function exportBoardDataUrlForHandout(boardData, options = {}) {
+    if (!boardData || !Array.isArray(boardData.strokes) || boardData.strokes.length === 0) {
+      return null;
+    }
+    const mode = options.mode === 'anchored' ? 'anchored' : 'infinite';
+    const inkSaving = options.inkSaving !== false;
+    const effectiveTheme = inkSaving ? 'light' : (options.theme === 'dark' ? 'dark' : 'light');
+    const pattern = options.pattern || 'grid';
+    const renderOpts = { inkSaving };
+
+    if (typeof document === 'undefined') {
+      const uScale = mode === 'anchored' ? Math.max(320, Math.round(options.baseWidth || 860)) : 1;
+      return {
+        effectiveTheme,
+        inkSaving,
+        mode,
+        bounds: getSelectionBounds(boardData.strokes, uScale),
+        strokeCount: boardData.strokes.length
+      };
+    }
+
+    if (mode === 'anchored') {
+      const baseW = Math.max(320, Math.round(options.baseWidth || 860));
+      const bounds = getSelectionBounds(boardData.strokes, baseW);
+      const maxYNorm = bounds ? Math.max(0.35, bounds.maxY + 0.04) : 0.6;
+      const baseH = Math.max(160, Math.round(options.baseHeight || (baseW * maxYNorm)));
+      const scale = Math.min(2, 2200 / Math.max(baseW, baseH, 1));
+      const off = document.createElement('canvas');
+      off.width = Math.round(baseW * scale);
+      off.height = Math.round(baseH * scale);
+      const ctx = off.getContext('2d');
+      ctx.save();
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      for (const s of boardData.strokes) {
+        if (s.kind === 'image' || s.kind === 'funcplot') drawStrokeOnCtx(ctx, s, baseW, effectiveTheme, false, null, renderOpts);
+      }
+      for (const s of boardData.strokes) {
+        if (s.kind !== 'image' && s.kind !== 'funcplot') drawStrokeOnCtx(ctx, s, baseW, effectiveTheme, false, null, renderOpts);
+      }
+      ctx.restore();
+      return {
+        dataUrl: off.toDataURL('image/png'),
+        width: baseW,
+        height: baseH,
+        effectiveTheme
+      };
+    }
+
+    // Infinite board: tightly crop to true bounding box of all strokes + padding
+    const bounds = getSelectionBounds(boardData.strokes);
+    if (!bounds) return null;
+    const pad = Number.isFinite(options.pad) ? options.pad : 36;
+    const minX = bounds.minX - pad;
+    const minY = bounds.minY - pad;
+    const rawW = Math.max(260, Math.ceil((bounds.maxX + pad) - minX));
+    const rawH = Math.max(160, Math.ceil((bounds.maxY + pad) - minY));
+    const maxDim = Math.max(800, options.maxDim || 2400);
+    const scale = Math.min(2, maxDim / Math.max(rawW, rawH, 1));
+
+    const off = document.createElement('canvas');
+    off.width = Math.round(rawW * scale);
+    off.height = Math.round(rawH * scale);
+    const ctx = off.getContext('2d');
+    ctx.save();
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    drawInfinitePattern(ctx, rawW, rawH, { panX: -minX, panY: -minY, zoom: 1 }, pattern, effectiveTheme);
+    ctx.translate(-minX, -minY);
+    for (const s of boardData.strokes) {
+      if (s.kind === 'image' || s.kind === 'funcplot') drawStrokeOnCtx(ctx, s, 1, effectiveTheme, false, null, renderOpts);
+    }
+    for (const s of boardData.strokes) {
+      if (s.kind !== 'image' && s.kind !== 'funcplot') drawStrokeOnCtx(ctx, s, 1, effectiveTheme, false, null, renderOpts);
+    }
+    ctx.restore();
+    return {
+      dataUrl: off.toDataURL('image/png'),
+      width: rawW,
+      height: rawH,
+      effectiveTheme
+    };
+  }
+
   window.SpotlightInk = {
     COLOR_META,
     WIDTH_PRESETS,
@@ -3183,6 +4052,15 @@
     splitStrokeByEraser,
     pointInPolygon,
     formatInlineMathForCanvas,
-    invalidateImageCache
+    invalidateImageCache,
+    normalizeMathExprInput,
+    compileMathExpression,
+    extractExprParams,
+    computePerpVertices,
+    getElementBounds,
+    hitTestStroke,
+    serializeStroke,
+    preloadBoardImages,
+    exportBoardDataUrlForHandout
   };
 })();

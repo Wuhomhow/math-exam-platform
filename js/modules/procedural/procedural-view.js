@@ -451,6 +451,12 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (document.getElementById('spProcDemoOverlayHost')) {
+          e.preventDefault();
+          e.stopPropagation();
+          ProceduralView.closeFullscreenDemoOverlay();
+          return;
+        }
         const wbStage = document.getElementById('procWhiteboardStage');
         if (wbStage && wbStage.classList.contains('is-fullscreen')) {
           wbStage.classList.remove('is-fullscreen');
@@ -470,33 +476,35 @@
         return;
       }
 
-      // 仅在程序性知识视图且未聚焦输入框时响应白板快捷键
-      const isProcView = !document.getElementById('viewProceduralKnowledge')?.classList.contains('hidden');
+      // 仅在程序性知识视图或投屏内嵌动态演示浮层且未聚焦输入框时响应白板快捷键
+      const overlayHost = document.getElementById('spProcDemoOverlayHost');
+      const isProcView = Boolean(overlayHost) || !document.getElementById('viewProceduralKnowledge')?.classList.contains('hidden');
       if (!isProcView) return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
+      const scopeRoot = overlayHost || document;
       if (e.code === 'Space') {
-        const playBtn = document.getElementById('btnProcDynPlayPause');
+        const playBtn = scopeRoot.querySelector('#btnProcDynPlayPause');
         if (playBtn) {
           e.preventDefault();
           playBtn.click();
         }
       } else if (e.key === 'ArrowLeft') {
-        const prevBtn = document.getElementById('btnProcDynPrev');
+        const prevBtn = scopeRoot.querySelector('#btnProcDynPrev');
         if (prevBtn && !prevBtn.disabled) {
           e.preventDefault();
           prevBtn.click();
         }
       } else if (e.key === 'ArrowRight') {
-        const nextBtn = document.getElementById('btnProcDynNext');
+        const nextBtn = scopeRoot.querySelector('#btnProcDynNext');
         if (nextBtn && !nextBtn.disabled) {
           e.preventDefault();
           nextBtn.click();
         }
       } else if (e.key === 'r' || e.key === 'R') {
-        const replayBtn = document.getElementById('btnProcDynReplayStep');
+        const replayBtn = scopeRoot.querySelector('#btnProcDynReplayStep');
         if (replayBtn) {
           e.preventDefault();
           replayBtn.click();
@@ -2957,6 +2965,98 @@
           if (targetId) this.openDetail(targetId, true, { recordHistory: true });
         });
       });
+    },
+
+    // =========================================================================
+    // 投屏讲题内嵌「动态演示」全屏浮层（零销毁投屏现场、100% 复用原 60fps 引擎）
+    // =========================================================================
+    _overlayPrevState: null,
+    _overlayOnClose: null,
+
+    openFullscreenDemoOverlay(procedureId, onClose) {
+      const demoData = window.PROCEDURAL_DYNAMIC_DEMOS ? window.PROCEDURAL_DYNAMIC_DEMOS[procedureId] : null;
+      if (!demoData) return false;
+
+      // 若已有打开的浮层，先清理
+      if (document.getElementById('spProcDemoOverlayHost')) {
+        this.closeFullscreenDemoOverlay(true);
+      }
+
+      stopDynamicPlayback();
+      this._overlayPrevState = {
+        dynamicStep: ProceduralState.dynamicStep,
+        currentTime: ProceduralState.currentTime,
+        targetStopTime: ProceduralState.targetStopTime,
+        playbackRate: ProceduralState.playbackRate,
+        isContinuousMode: ProceduralState.isContinuousMode,
+        activeTimelineRenderFn: ProceduralState.activeTimelineRenderFn
+      };
+      this._overlayOnClose = typeof onClose === 'function' ? onClose : null;
+
+      ProceduralState.dynamicStep = 1;
+      ProceduralState.currentTime = 0.0;
+      ProceduralState.targetStopTime = demoData.steps?.[0]?.tEnd || 6.5;
+      ProceduralState.isContinuousMode = false;
+
+      const host = document.createElement('div');
+      host.id = 'spProcDemoOverlayHost';
+      host.className = 'fixed inset-0 z-[9999] no-print';
+      host.innerHTML = this.buildDynamicTeachingModuleHtml(demoData);
+      // Prepend so getElementById resolves overlay's controls before any hidden #procDetailSection instance
+      document.body.prepend(host);
+
+      if (typeof renderMath === 'function') {
+        renderMath();
+      }
+      this.bindDynamicTeachingEvents(host, demoData);
+
+      const wbStage = host.querySelector('#procWhiteboardStage');
+      if (wbStage) {
+        wbStage.classList.add('is-fullscreen', 'is-spotlight-overlay');
+      }
+
+      // 替换右上角按钮为醒目的「← 返回讲题现场（Esc）」
+      const fsBtn = host.querySelector('#btnProcWbFullscreen');
+      if (fsBtn) {
+        const cloned = fsBtn.cloneNode(false);
+        cloned.id = 'btnProcWbFullscreen';
+        cloned.className = 'px-3 py-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1';
+        cloned.title = '返回投屏讲题现场（快捷键 Esc）';
+        cloned.innerHTML = '<span id="procWbFullscreenText">← 返回讲题现场（Esc）</span>';
+        fsBtn.replaceWith(cloned);
+        cloned.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          this.closeFullscreenDemoOverlay();
+        });
+      }
+
+      if (typeof ProceduralState.activeTimelineRenderFn === 'function') {
+        requestAnimationFrame(() => ProceduralState.activeTimelineRenderFn(ProceduralState.currentTime, true));
+      }
+      return true;
+    },
+
+    closeFullscreenDemoOverlay(silent = false) {
+      stopDynamicPlayback();
+      const host = document.getElementById('spProcDemoOverlayHost');
+      if (host) host.remove();
+
+      if (this._overlayPrevState) {
+        ProceduralState.dynamicStep = this._overlayPrevState.dynamicStep;
+        ProceduralState.currentTime = this._overlayPrevState.currentTime;
+        ProceduralState.targetStopTime = this._overlayPrevState.targetStopTime;
+        ProceduralState.playbackRate = this._overlayPrevState.playbackRate;
+        ProceduralState.isContinuousMode = this._overlayPrevState.isContinuousMode;
+        ProceduralState.activeTimelineRenderFn = this._overlayPrevState.activeTimelineRenderFn;
+        this._overlayPrevState = null;
+      }
+
+      const cb = this._overlayOnClose;
+      this._overlayOnClose = null;
+      if (!silent && typeof cb === 'function') {
+        cb();
+      }
     }
   };
 

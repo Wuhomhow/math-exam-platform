@@ -1172,7 +1172,10 @@
     .spotlight-ink-active[data-tool="arrow"],
     .spotlight-ink-active[data-tool="rect"],
     .spotlight-ink-active[data-tool="circle"],
-    .spotlight-ink-active[data-tool="axes"] {
+    .spotlight-ink-active[data-tool="axes"],
+    .spotlight-ink-active[data-tool="perp"],
+    .spotlight-ink-active[data-tool="angle_arc"],
+    .spotlight-ink-active[data-tool="tick_mark"] {
       cursor: crosshair;
     }
     .spotlight-ink-active[data-tool="eraser"] {
@@ -2066,5 +2069,211 @@
     @media (prefers-reduced-motion: reduce) {
       .proc-stream-cursor {
         animation: none;
+      }
+    }
+
+    /* ==========================================================================
+       投屏讲题进阶功能：内嵌动态演示全屏浮层 + 详解逐行揭晓 + 多页板书讲义 PDF 打印
+       ========================================================================== */
+    #spProcDemoOverlayHost {
+      background-color: #FFFFFF;
+      overflow: hidden;
+    }
+    #spProcDemoOverlayHost #procDynPracticeSection {
+      display: none !important;
+    }
+    #spProcDemoOverlayHost .proc-wb-stage.is-spotlight-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      border-radius: 0;
+    }
+
+    .sp-detail-step.is-latest {
+      animation: spStepRevealFade 220ms ease-out;
+    }
+    @keyframes spStepRevealFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 平时在屏幕上隐藏专用讲义打印宿主 */
+    #spotlightHandoutPrintArea {
+      display: none;
+    }
+
+    @media print {
+      body.is-printing-spotlight * {
+        visibility: hidden !important;
+      }
+      body.is-printing-spotlight #printArea,
+      body.is-printing-spotlight #classroomSpotlightModal {
+        display: none !important;
+      }
+      body.is-printing-spotlight #spotlightHandoutPrintArea,
+      body.is-printing-spotlight #spotlightHandoutPrintArea * {
+        visibility: visible !important;
+      }
+      body.is-printing-spotlight #spotlightHandoutPrintArea {
+        display: block !important;
+        position: static !important;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Songti SC', sans-serif;
+        color: #1D1D1F;
+        background: #FFFFFF;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body.is-printing-spotlight #spotlightHandoutPrintArea.sp-handout-dark {
+        background: #111317;
+        color: #F5F5F7;
+        padding: 16px 20px;
+      }
+      .sp-handout-header {
+        border-bottom: 2px solid #0071E3;
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+      }
+      .sp-handout-header h1 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+      }
+      .sp-handout-sub {
+        font-size: 11px;
+        color: #6E6E73;
+      }
+      .sp-handout-dark .sp-handout-sub {
+        color: #A1A1AA;
+      }
+      .sp-handout-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .sp-handout-q-card {
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #FFFFFF;
+        break-inside: avoid-page;
+      }
+      .sp-handout-dark .sp-handout-q-card {
+        background: #191C22;
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+      .sp-handout-q-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 11.5px;
+      }
+      .sp-handout-q-num {
+        font-weight: 700;
+        color: #0071E3;
+        font-size: 13px;
+      }
+      .sp-handout-dark .sp-handout-q-num {
+        color: #64D2FF;
+      }
+      .sp-handout-q-tag,
+      .sp-handout-q-chap {
+        color: #6E6E73;
+      }
+      .sp-handout-dark .sp-handout-q-tag,
+      .sp-handout-dark .sp-handout-q-chap {
+        color: #A1A1AA;
+      }
+      .sp-handout-stem-wrap {
+        display: grid;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .sp-handout-stem-body {
+        grid-area: 1 / 1;
+        min-width: 0;
+      }
+      .sp-handout-q-img {
+        margin: 8px 0;
+      }
+      .sp-handout-q-img img {
+        max-width: 260px;
+        max-height: 170px;
+        height: auto;
+        object-fit: contain;
+      }
+      .sp-handout-dark .sp-handout-q-img img {
+        background: #FFFFFF;
+        padding: 6px;
+        border-radius: 6px;
+      }
+      .sp-handout-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 14px;
+        margin-top: 8px;
+        font-size: 12.5px;
+      }
+      .sp-handout-stem-ink {
+        grid-area: 1 / 1;
+        width: 100%;
+        height: auto;
+        align-self: start;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .sp-handout-boards {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sp-handout-board-page {
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        overflow: hidden;
+        break-inside: avoid;
+      }
+      .sp-handout-dark .sp-handout-board-page {
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+      .sp-handout-board-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #6E6E73;
+        background: #F5F5F7;
+        padding: 3px 8px;
+        border-bottom: 1px solid #E5E7EB;
+      }
+      .sp-handout-dark .sp-handout-board-label {
+        background: #222630;
+        color: #D4D4D8;
+        border-bottom-color: rgba(255, 255, 255, 0.10);
+      }
+      .sp-handout-board-img {
+        display: block;
+        width: 100%;
+        max-height: 560px;
+        object-fit: contain;
+      }
+      .sp-handout-answer {
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #F8F9FB;
+        border: 1px solid #E5E7EB;
+        font-size: 12px;
+        line-height: 1.65;
+      }
+      .sp-handout-dark .sp-handout-answer {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .sp-handout-ans-line + .sp-handout-ans-line {
+        margin-top: 4px;
       }
     }

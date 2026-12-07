@@ -869,6 +869,41 @@ def run_python_integrity_gates(question_briefs):
         'detail': f'0 exact duplicates across {actual_cnt} questions' if not dup_groups else f'{len(dup_groups)} 组重复: ' + '; '.join('=='.join(g) for g in dup_groups[:5])
     })
 
+    # Gate 8: Deep text & formula hygiene (split LaTeX cmds, superscript operators, PUA garbled chars, collapsible-space blanks, double 解：解：, Unicode Δ for triangle)
+    hygiene_errors = []
+    split_cmd_re = re.compile(r'\\(?:ne\s+q|le\s+q|ge\s+q|fr\s+ac|sq\s+rt|ti\s+mes|cd\s+ot|an\s+gle|tr\s+iangle)\b')
+    weird_sup_re = re.compile(r'\^\{\\(?:div|times|pm|mp|cdot|le|ge|neq|approx)\}')
+    pua_re = re.compile(r'[\ufffd¿\ue000-\uf8ff]')
+    delta_tri_re = re.compile(r'Δ[A-Z]{2,3}')
+    double_jie_re = re.compile(r'解[：:]\s*解[：:]')
+    visible_blank_re = re.compile(r'_{2,}|＿{2,}|（[\s\u3000]*）|\([\s\u3000]*\)|\\underline')
+    for qb in question_briefs:
+        qid = qb['id']
+        full_txt = qb.get('allImgText') or ''
+        if pua_re.search(full_txt):
+            hygiene_errors.append(f'pua_garbled:{qid}')
+        if double_jie_re.search(full_txt):
+            hygiene_errors.append(f'double_jie:{qid}')
+        for seg in re.findall(r'\$([^$]+)\$', full_txt):
+            if split_cmd_re.search(seg):
+                hygiene_errors.append(f'split_latex:{qid}')
+            if weird_sup_re.search(seg):
+                hygiene_errors.append(f'weird_sup_op:{qid}')
+            if delta_tri_re.search(seg):
+                hygiene_errors.append(f'unicode_delta_tri:{qid}')
+        if qb.get('type') == 'blank':
+            stem = qb.get('stem') or ''
+            stem_no_tags = re.sub(r'<[^>]+>', '', stem)
+            if not visible_blank_re.search(stem_no_tags) and re.search(r' {4,}', stem_no_tags):
+                hygiene_errors.append(f'collapsible_space_blank:{qid}')
+
+    gates.append({
+        'name': '门禁 8: 深度文本与公式洁净度（断词命令/上标除号/PUA乱码/空格填空/重复解/Δ三角形）',
+        'passed': len(hygiene_errors) == 0,
+        'count': len(hygiene_errors),
+        'detail': f'0 hygiene issues across {actual_cnt} questions' if not hygiene_errors else f'{len(hygiene_errors)} 项异常: ' + '; '.join(hygiene_errors[:5])
+    })
+
     return gates
 
 

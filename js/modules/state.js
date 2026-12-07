@@ -34,6 +34,9 @@
       if (/^(13|14|15|16|17|18)\./.test(value) || /^第十[三四五六七八]章/.test(value)) {
         return { grade: '初二', semester: '上册', label: value };
       }
+      if (/^(19|20|21|22|23|24)\./.test(value) || /^(第十九章|第二十[一二三四]?章)/.test(value)) {
+        return { grade: '初二', semester: '下册', label: value };
+      }
       if (/^(25|26|27|28|29|30)\./.test(value) || /^(第二十[五六七八九]章|第三十章)/.test(value)) {
         return { grade: '初三', semester: '上册', label: value };
       }
@@ -181,6 +184,9 @@
         if (ch.startsWith('7.') || ch.includes('第七章')) return '第七章 相交线与平行线';
         if (ch.startsWith('8.') || ch.includes('第八章')) return '第八章 实数';
         if (ch.startsWith('9.') || ch.includes('第九章')) return '第九章 平面直角坐标系';
+        if (ch.startsWith('10.') || ch.includes('第十章')) return '第十章 二元一次方程组';
+        if (ch.startsWith('11.') || ch.includes('第十一章')) return '第十一章 不等式与不等式组';
+        if (ch.startsWith('12.') || ch.includes('第十二章')) return '第十二章 数据的收集、整理与描述';
       } else if (grade === '初二') {
         if (ch.startsWith('13.') || ch.includes('第十三')) return '第十三章 三角形';
         if (ch.startsWith('14.') || ch.includes('第十四')) return '第十四章 全等三角形';
@@ -188,6 +194,8 @@
         if (ch.startsWith('16.') || ch.includes('第十六')) return '第十六章 整式的乘法';
         if (ch.startsWith('17.') || ch.includes('第十七')) return '第十七章 因式分解';
         if (ch.startsWith('18.') || ch.includes('第十八')) return '第十八章 分式';
+        if (ch.startsWith('19.') || ch.includes('第十九')) return '第十九章 二次根式';
+        if (ch.startsWith('20.') || ch.includes('第二十')) return '第二十章 勾股定理';
       } else if (grade === '初三') {
         if (ch.startsWith('25.') || ch.includes('第二十五')) return '第二十五章 一元二次方程';
         if (ch.startsWith('26.') || ch.includes('第二十六')) return '第二十六章 二次函数';

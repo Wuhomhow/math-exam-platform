@@ -887,6 +887,209 @@
     ]
   },
   {
+    "id": "g7_c10",
+    "grade": "初一",
+    "procGrade": "七年级",
+    "semester": "下册",
+    "chapterGroup": "第十章 二元一次方程组",
+    "aliases": [
+      "第十章 二元一次方程组",
+      "第10章 二元一次方程组"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g7_c10_s1",
+        "code": "10.1",
+        "title": "10.1 二元一次方程组的概念",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c10_s2",
+        "code": "10.2",
+        "title": "10.2 消元——解二元一次方程组",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c10_s3",
+        "code": "10.3",
+        "title": "10.3 实际问题与二元一次方程组",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c10_s4",
+        "code": "10.4",
+        "title": "10.4 三元一次方程组的解法",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c10_fallback",
+        "code": "10.综合",
+        "title": "第十章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g7_c11",
+    "grade": "初一",
+    "procGrade": "七年级",
+    "semester": "下册",
+    "chapterGroup": "第十一章 不等式与不等式组",
+    "aliases": [
+      "第十一章 不等式与不等式组",
+      "第11章 不等式与不等式组"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g7_c11_s1",
+        "code": "11.1",
+        "title": "11.1 不等式",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c11_s2",
+        "code": "11.2",
+        "title": "11.2 一元一次不等式",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c11_s3",
+        "code": "11.3",
+        "title": "11.3 一元一次不等式组",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c11_fallback",
+        "code": "11.综合",
+        "title": "第十一章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g7_c12",
+    "grade": "初一",
+    "procGrade": "七年级",
+    "semester": "下册",
+    "chapterGroup": "第十二章 数据的收集、整理与描述",
+    "aliases": [
+      "第十二章 数据的收集、整理与描述",
+      "第12章 数据的收集、整理与描述"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g7_c12_s1",
+        "code": "12.1",
+        "title": "12.1 统计调查",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c12_s2",
+        "code": "12.2",
+        "title": "12.2 用统计图描述数据",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g7_c12_fallback",
+        "code": "12.综合",
+        "title": "第十二章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g8_c19",
+    "grade": "初二",
+    "procGrade": "八年级",
+    "semester": "下册",
+    "chapterGroup": "第十九章 二次根式",
+    "aliases": [
+      "第十九章 二次根式",
+      "第19章 二次根式"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g8_c19_s1",
+        "code": "19.1",
+        "title": "19.1 二次根式及其性质",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c19_s2",
+        "code": "19.2",
+        "title": "19.2 二次根式的乘法与除法",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c19_s3",
+        "code": "19.3",
+        "title": "19.3 二次根式的加法与减法",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c19_fallback",
+        "code": "19.综合",
+        "title": "第十九章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g8_c20",
+    "grade": "初二",
+    "procGrade": "八年级",
+    "semester": "下册",
+    "chapterGroup": "第二十章 勾股定理",
+    "aliases": [
+      "第二十章 勾股定理",
+      "第20章 勾股定理"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g8_c20_s1",
+        "code": "20.1",
+        "title": "20.1 勾股定理及其应用",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c20_s2",
+        "code": "20.2",
+        "title": "20.2 勾股定理的逆定理及其应用",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c20_fallback",
+        "code": "20.综合",
+        "title": "第二十章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
     "id": "g9_c25",
     "grade": "初三",
     "procGrade": "九年级",

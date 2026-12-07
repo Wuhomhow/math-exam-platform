@@ -219,7 +219,7 @@
       if (!container) return;
 
       const gradeOrder = ['六年级', '初一', '初二', '初三', '高一', '高二', '高三', '其他年级'];
-      const semesterOrder = ['上册', '下册', '未分类'];
+      const semesterOrder = ['上册', '下册', '全一册', '未分类'];
       const graphGradeToNav = { '六年级': '六年级', '七年级': '初一', '八年级': '初二', '九年级': '初三' };
       const gradeMap = new Map();
       window._bankChapterGroupMap.clear();
@@ -454,6 +454,8 @@
 
     // Restore the basket on this browser; keep the built-in selection for first-time visitors.
     const BASKET_STORAGE_KEY = 'mathQuestionBank:selectedIds:v3';
+    const PHYSICS_BASKET_STORAGE_KEY = 'mathQuestionBank:physicsSelectedIds:v1';
+    const PHYSICS_UI_PREFS_STORAGE_KEY = 'mathQuestionBank:physicsUiPreferences:v1';
     const ENGLISH_BASKET_STORAGE_KEY = 'mathQuestionBank:englishSelectedIds:v1';
     const ENGLISH_UI_PREFS_STORAGE_KEY = 'mathQuestionBank:englishUiPreferences:v1';
     const ANSWER_SPACE_STORAGE_KEY = 'mathQuestionBank:answerSpaceHeights:v1';
@@ -654,7 +656,7 @@
         if (!Array.isArray(parsed)) return [];
         return parsed
           .filter(p => p && typeof p === 'object' && typeof p.id === 'string' && Array.isArray(p.questionIds))
-          .map(p => ({ ...p, subject: p.subject === 'english' ? 'english' : 'math' }));
+          .map(p => ({ ...p, subject: p.subject === 'english' ? 'english' : (p.subject === 'physics' ? 'physics' : 'math') }));
       } catch (error) {
         return [];
       }
@@ -697,7 +699,7 @@
       try {
         const prefs = {
           currentView: state.currentView,
-          sidebarGrade: state.sidebarGrade || '初一',
+          sidebarGrade: state.sidebarGrade || (isPhysicsSubject() ? '初二' : '初一'),
           chapterFilter: state.chapterFilter,
           pedagogyFilter: state.pedagogyFilter || 'all',
           typeFilter: state.typeFilter,
@@ -715,7 +717,11 @@
           paperSubtitle: state.paperSubtitle || '',
           scrollY: Math.round(window.scrollY || 0)
         };
-        localStorage.setItem(UI_PREFS_STORAGE_KEY, JSON.stringify(prefs));
+        if (isPhysicsSubject()) {
+          localStorage.setItem(PHYSICS_UI_PREFS_STORAGE_KEY, JSON.stringify(prefs));
+        } else {
+          localStorage.setItem(UI_PREFS_STORAGE_KEY, JSON.stringify(prefs));
+        }
         localStorage.setItem(LAST_VIEW_STORAGE_KEY, state.currentView);
         saveEnglishUiPreferences();
       } catch (error) {
@@ -834,7 +840,8 @@
 
     function saveBasketToStorage() {
       try {
-        localStorage.setItem(BASKET_STORAGE_KEY, JSON.stringify([...state.selectedIds]));
+        const key = isPhysicsSubject() ? PHYSICS_BASKET_STORAGE_KEY : BASKET_STORAGE_KEY;
+        localStorage.setItem(key, JSON.stringify([...state.selectedIds]));
       } catch (error) {
         // The basket remains usable for this session if browser storage is blocked or full.
       }
@@ -966,6 +973,97 @@
     }
     window.isEnglishSubject = isEnglishSubject;
 
+    function isPhysicsSubject() {
+      return state.currentSubject === 'physics';
+    }
+    window.isPhysicsSubject = isPhysicsSubject;
+
+    const _subjectCtxCache = { math: null, physics: null };
+    function _captureWorkingCtx() {
+      return {
+        selectedIds: new Set([...state.selectedIds]),
+        activePaperId: state.activePaperId,
+        paperTitle: state.paperTitle,
+        paperSubtitle: state.paperSubtitle,
+        sidebarGrade: state.sidebarGrade,
+        sidebarSearch: state.sidebarSearch,
+        chapterFilter: state.chapterFilter,
+        pedagogyFilter: state.pedagogyFilter,
+        typeFilter: state.typeFilter,
+        diffFilter: state.diffFilter,
+        searchKeyword: state.searchKeyword,
+        pageAnalysisExpanded: state.pageAnalysisExpanded,
+        paperViewMode: state.paperViewMode,
+        paperOrderMode: state.paperOrderMode,
+        paperShowKpInKpMode: state.paperShowKpInKpMode,
+        paperShowKpInOtherMode: state.paperShowKpInOtherMode,
+        kpManualOrderKeys: new Set([...(state.kpManualOrderKeys || [])]),
+        isDoubleColumn: state.isDoubleColumn,
+        currentPage: state.currentPage
+      };
+    }
+    function _loadInitialPhysicsCtx() {
+      const ctx = {
+        selectedIds: new Set(),
+        activePaperId: null,
+        paperTitle: '',
+        paperSubtitle: '',
+        sidebarGrade: '初二',
+        sidebarSearch: '',
+        chapterFilter: 'all',
+        pedagogyFilter: 'all',
+        typeFilter: 'all',
+        diffFilter: 'all',
+        searchKeyword: '',
+        pageAnalysisExpanded: false,
+        paperViewMode: 'student',
+        paperOrderMode: 'added',
+        paperShowKpInKpMode: true,
+        paperShowKpInOtherMode: false,
+        kpManualOrderKeys: new Set(),
+        isDoubleColumn: false,
+        currentPage: 1
+      };
+      try {
+        const rawBasket = localStorage.getItem(PHYSICS_BASKET_STORAGE_KEY);
+        if (rawBasket) {
+          const parsed = JSON.parse(rawBasket);
+          const validIds = new Set((window.PHYSICS_QUESTION_BANK || []).map(q => q.id));
+          if (Array.isArray(parsed)) {
+            ctx.selectedIds = new Set(parsed.filter(id => typeof id === 'string' && (validIds.size === 0 || validIds.has(id))));
+          }
+        }
+        const rawPrefs = localStorage.getItem(PHYSICS_UI_PREFS_STORAGE_KEY);
+        if (rawPrefs) {
+          const p = JSON.parse(rawPrefs);
+          if (p && typeof p === 'object') {
+            if (['all', '初二', '初三'].includes(p.sidebarGrade)) ctx.sidebarGrade = p.sidebarGrade;
+            if (typeof p.chapterFilter === 'string') ctx.chapterFilter = p.chapterFilter;
+            if (typeof p.typeFilter === 'string') ctx.typeFilter = p.typeFilter;
+            if (typeof p.diffFilter === 'string') ctx.diffFilter = p.diffFilter;
+            if (typeof p.searchKeyword === 'string') ctx.searchKeyword = p.searchKeyword;
+            if (p.paperViewMode === 'student' || p.paperViewMode === 'teacher') ctx.paperViewMode = p.paperViewMode;
+            if (p.paperOrderMode === 'added' || p.paperOrderMode === 'type' || p.paperOrderMode === 'kp') ctx.paperOrderMode = p.paperOrderMode;
+            if (typeof p.isDoubleColumn === 'boolean') ctx.isDoubleColumn = p.isDoubleColumn;
+            if (typeof p.paperTitle === 'string') ctx.paperTitle = p.paperTitle;
+            if (typeof p.paperSubtitle === 'string') ctx.paperSubtitle = p.paperSubtitle;
+            if (typeof p.activePaperId === 'string' && (state.myPapers || []).some(mp => mp.id === p.activePaperId)) ctx.activePaperId = p.activePaperId;
+          }
+        }
+      } catch (_) {}
+      return ctx;
+    }
+    function swapMathPhysicsState(fromSubject, toSubject) {
+      const fromKey = fromSubject === 'physics' ? 'physics' : 'math';
+      const toKey = toSubject === 'physics' ? 'physics' : 'math';
+      if (fromKey === toKey) return;
+      _subjectCtxCache[fromKey] = _captureWorkingCtx();
+      const nextCtx = _subjectCtxCache[toKey] || (toKey === 'physics' ? _loadInitialPhysicsCtx() : _captureWorkingCtx());
+      Object.assign(state, nextCtx);
+      _kpNodeOrderCache = null;
+    }
+    window.swapMathPhysicsState = swapMathPhysicsState;
+
     function getActiveSelectedIds() {
       return isEnglishSubject() ? state.englishSelectedIds : state.selectedIds;
     }
@@ -1004,10 +1102,13 @@
     function _getNormQType(q) {
       if (typeof normalizeQuestionType === 'function') return normalizeQuestionType(q);
       if (!q) return 'calc';
-      if (q.type === 'choice' || q.type === 'blank' || q.type === 'judge' || q.type === 'calc') return q.type;
+      if (['choice', 'blank', 'judge', 'draw', 'experiment', 'calc', 'comprehensive'].includes(q.type)) return q.type;
       if (q.typeName === '单选题') return 'choice';
       if (q.typeName === '填空题') return 'blank';
       if (q.typeName === '判断题') return 'judge';
+      if (q.typeName === '作图题') return 'draw';
+      if (q.typeName === '实验探究题') return 'experiment';
+      if (q.typeName === '综合能力题') return 'comprehensive';
       return 'calc';
     }
 
@@ -1136,7 +1237,10 @@
           ...list.filter(q => _getNormQType(q) === 'choice'),
           ...list.filter(q => _getNormQType(q) === 'blank'),
           ...list.filter(q => _getNormQType(q) === 'judge'),
-          ...list.filter(q => _getNormQType(q) === 'calc')
+          ...list.filter(q => _getNormQType(q) === 'draw'),
+          ...list.filter(q => _getNormQType(q) === 'experiment'),
+          ...list.filter(q => _getNormQType(q) === 'calc'),
+          ...list.filter(q => _getNormQType(q) === 'comprehensive')
         ];
       }
       return list.slice();
@@ -1248,7 +1352,7 @@
       });
 
       if (kpStats.size === 0 || totalValid === 0) {
-        return `数学智能组卷（${dateStamp}）`;
+        return `${isPhysicsSubject() || targetSubject === 'physics' ? '物理' : '数学'}智能组卷（${dateStamp}）`;
       }
 
       const ranked = [...kpStats.values()].sort((a, b) => (b.count - a.count) || (a.sortOrder - b.sortOrder) || (a.firstIdx - b.firstIdx));

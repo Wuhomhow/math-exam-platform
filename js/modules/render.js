@@ -104,7 +104,14 @@ function getDifficultyBadgeClass(diff) {
       if (window.ProceduralView && window._proceduralModulesInitialized) return Promise.resolve();
       if (_proceduralModulesPromise) return _proceduralModulesPromise;
       _proceduralModulesPromise = (async () => {
+        const wasPhysics = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
         await loadScriptAssetOnce('js/data/procedural-dynamic-demos.js');
+        if (window.__MATH_DATA_SNAPSHOT__ && window.PROCEDURAL_DYNAMIC_DEMOS) {
+          window.__MATH_DATA_SNAPSHOT__.PROCEDURAL_DYNAMIC_DEMOS = window.PROCEDURAL_DYNAMIC_DEMOS;
+        }
+        if (wasPhysics && window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS) {
+          window.PROCEDURAL_DYNAMIC_DEMOS = window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS;
+        }
         await loadScriptAssetOnce('js/modules/procedural/procedural-view.js');
         if (!window._proceduralModulesInitialized && window.ProceduralView) {
           window.ProceduralView.init();
@@ -186,19 +193,179 @@ function getDifficultyBadgeClass(diff) {
     }
     window.ensureEnglishDocxExportLoaded = ensureEnglishDocxExportLoaded;
 
+    let _physicsDataPromise = null;
+    function ensurePhysicsDataLoaded() {
+      if (window._physicsDataLoaded && Array.isArray(window.PHYSICS_QUESTION_BANK)) {
+        return Promise.resolve();
+      }
+      if (_physicsDataPromise) return _physicsDataPromise;
+      const assets = [
+        'js/data/physics-questions.js',
+        'js/data/physics-knowledge-nodes.js',
+        'js/data/physics-knowledge-relations.js',
+        'js/data/physics-question-knowledge.js',
+        'js/data/physics-curriculum-catalog.js',
+        'js/data/physics-question-catalog-map.js',
+        'js/data/physics-procedural-knowledge.js',
+        'js/data/physics-question-procedures.js',
+        'js/data/physics-procedural-dynamic-demos.js',
+        'js/data/images-base64-phy.js'
+      ];
+      _physicsDataPromise = Promise.all(assets.map(src => loadScriptAssetOnce(src))).then(() => {
+        window._physicsDataLoaded = true;
+      }).catch((err) => {
+        _physicsDataPromise = null;
+        console.error(err);
+        if (typeof showToast === 'function') showToast('物理题库数据加载失败，请重试', 'warn');
+        throw err;
+      });
+      return _physicsDataPromise;
+    }
+    window.ensurePhysicsDataLoaded = ensurePhysicsDataLoaded;
+
+    let _activeDataSubject = 'math';
+    function _ensureMathDataSnapshot() {
+      if (window.__MATH_DATA_SNAPSHOT__) return;
+      window.__MATH_DATA_SNAPSHOT__ = {
+        QUESTION_BANK: window.QUESTION_BANK,
+        KNOWLEDGE_NODES: window.KNOWLEDGE_NODES,
+        KNOWLEDGE_RELATIONS: window.KNOWLEDGE_RELATIONS,
+        QUESTION_KNOWLEDGE: window.QUESTION_KNOWLEDGE,
+        QUESTION_KNOWLEDGE_MAP: window.QUESTION_KNOWLEDGE_MAP,
+        CURRICULUM_CATALOG: window.CURRICULUM_CATALOG,
+        QUESTION_CATALOG_MAP: window.QUESTION_CATALOG_MAP,
+        PROCEDURAL_KNOWLEDGE: window.PROCEDURAL_KNOWLEDGE,
+        QUESTION_PROCEDURES: window.QUESTION_PROCEDURES,
+        PROCEDURAL_DYNAMIC_DEMOS: window.PROCEDURAL_DYNAMIC_DEMOS
+      };
+    }
+
+    function activateSubjectDataContext(subject) {
+      const target = subject === 'physics' ? 'physics' : 'math';
+      _ensureMathDataSnapshot();
+      if (_activeDataSubject === target) return;
+      if (typeof window.swapMathPhysicsState === 'function') {
+        window.swapMathPhysicsState(_activeDataSubject, target);
+      }
+      if (target === 'physics') {
+        window.QUESTION_BANK = window.PHYSICS_QUESTION_BANK || [];
+        window.KNOWLEDGE_NODES = window.PHYSICS_KNOWLEDGE_NODES || [];
+        window.KNOWLEDGE_RELATIONS = window.PHYSICS_KNOWLEDGE_RELATIONS || [];
+        window.QUESTION_KNOWLEDGE = window.PHYSICS_QUESTION_KNOWLEDGE || [];
+        window.QUESTION_KNOWLEDGE_MAP = window.PHYSICS_QUESTION_KNOWLEDGE_MAP || window.QUESTION_KNOWLEDGE;
+        window.CURRICULUM_CATALOG = window.PHYSICS_CURRICULUM_CATALOG || [];
+        window.QUESTION_CATALOG_MAP = window.PHYSICS_QUESTION_CATALOG_MAP || {};
+        window.PROCEDURAL_KNOWLEDGE = window.PHYSICS_PROCEDURAL_KNOWLEDGE || [];
+        window.QUESTION_PROCEDURES = window.PHYSICS_QUESTION_PROCEDURES || [];
+        window.PROCEDURAL_DYNAMIC_DEMOS = window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS || {};
+      } else {
+        const snap = window.__MATH_DATA_SNAPSHOT__;
+        window.QUESTION_BANK = snap.QUESTION_BANK;
+        window.KNOWLEDGE_NODES = snap.KNOWLEDGE_NODES;
+        window.KNOWLEDGE_RELATIONS = snap.KNOWLEDGE_RELATIONS;
+        window.QUESTION_KNOWLEDGE = snap.QUESTION_KNOWLEDGE;
+        window.QUESTION_KNOWLEDGE_MAP = snap.QUESTION_KNOWLEDGE_MAP;
+        window.CURRICULUM_CATALOG = snap.CURRICULUM_CATALOG;
+        window.QUESTION_CATALOG_MAP = snap.QUESTION_CATALOG_MAP;
+        window.PROCEDURAL_KNOWLEDGE = snap.PROCEDURAL_KNOWLEDGE;
+        window.QUESTION_PROCEDURES = snap.QUESTION_PROCEDURES;
+        if (snap.PROCEDURAL_DYNAMIC_DEMOS) {
+          window.PROCEDURAL_DYNAMIC_DEMOS = snap.PROCEDURAL_DYNAMIC_DEMOS;
+        }
+      }
+      _activeDataSubject = target;
+      _pedagogyTagCache = null;
+      if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.clearCache === 'function') {
+        window.CurriculumCatalogService.clearCache();
+      }
+      if (window.GraphData) {
+        window.GraphData.initialized = false;
+        window.GraphData.init();
+      }
+      if (window.GraphState) {
+        window.GraphState.gradeFilter = 'all';
+        window.GraphState.semesterFilter = 'all';
+        window.GraphState.domainFilter = 'all';
+        window.GraphState.searchQuery = '';
+        window.GraphState.qTypeFilter = 'all';
+        window.GraphState.qDiffFilter = 'all';
+        window.GraphState.qSelectedKpIds = [];
+        window.GraphState.qPage = 1;
+        const roots = window.GraphData ? window.GraphData.getChildren(null) : [];
+        window.GraphState.expandedIds = new Set(roots.map(r => r.id));
+        if (window.GraphFilter && typeof window.GraphFilter.ensureSelectedNodeVisible === 'function') {
+          window.GraphFilter.ensureSelectedNodeVisible();
+        }
+      }
+    }
+    window.activateSubjectDataContext = activateSubjectDataContext;
+
+    function applySubjectFilterToolbar(subject) {
+      const isPhy = subject === 'physics';
+      const gradePillsEl = document.getElementById('bankGradePills');
+      if (gradePillsEl) {
+        gradePillsEl.classList.remove('grid-cols-3', 'grid-cols-4', 'grid-cols-5');
+        gradePillsEl.classList.add(isPhy ? 'grid-cols-3' : 'grid-cols-5');
+        gradePillsEl.innerHTML = isPhy
+          ? '<button type="button" class="bank-grade-pill is-active" data-bank-grade="初二">初二</button><button type="button" class="bank-grade-pill" data-bank-grade="初三">初三</button><button type="button" class="bank-grade-pill" data-bank-grade="all">全部</button>'
+          : '<button type="button" class="bank-grade-pill" data-bank-grade="六年级">六年级</button><button type="button" class="bank-grade-pill is-active" data-bank-grade="初一">初一</button><button type="button" class="bank-grade-pill" data-bank-grade="初二">初二</button><button type="button" class="bank-grade-pill" data-bank-grade="初三">初三</button><button type="button" class="bank-grade-pill" data-bank-grade="all">全部</button>';
+      }
+      const typeFiltersEl = document.getElementById('typeFilters');
+      if (typeFiltersEl) {
+        typeFiltersEl.innerHTML = isPhy
+          ? '<button class="filter-type-btn is-active" data-type="all">全部</button><button class="filter-type-btn" data-type="choice">单选题</button><button class="filter-type-btn" data-type="blank">填空题</button><button class="filter-type-btn" data-type="draw">作图题</button><button class="filter-type-btn" data-type="experiment">实验探究题</button><button class="filter-type-btn" data-type="calc">计算题</button><button class="filter-type-btn" data-type="comprehensive">综合能力题</button>'
+          : '<button class="filter-type-btn is-active" data-type="all">全部</button><button class="filter-type-btn" data-type="choice">单选题</button><button class="filter-type-btn" data-type="blank">填空题</button><button class="filter-type-btn" data-type="judge">判断题</button><button class="filter-type-btn" data-type="calc">解答题</button>';
+      }
+      const gTitle = document.getElementById('graphHeaderTitle');
+      const gSub = document.getElementById('graphHeaderSubtitle');
+      if (gTitle) gTitle.textContent = isPhy ? '物理题目知识图谱' : '数学题目知识图谱';
+      if (gSub) {
+        gSub.textContent = isPhy
+          ? '覆盖人教版八至九年级 5 大领域 · 全 22 章 · 核心考点先修网络与题目双向关联'
+          : '覆盖六至九年级 432 个知识节点（363 个核心考点）· 637 条先修关系 · 6,160 道题目双向关联';
+      }
+      const gGrade = document.getElementById('graphFilterGrade');
+      if (gGrade) {
+        gGrade.innerHTML = isPhy
+          ? '<option value="all">全部年级</option><option value="八年级">初二</option><option value="九年级">初三</option>'
+          : '<option value="all">全部年级</option><option value="六年级">六年级</option><option value="七年级">初一</option><option value="八年级">初二</option><option value="九年级">初三</option>';
+      }
+      const gSem = document.getElementById('graphFilterSemester');
+      if (gSem) {
+        gSem.innerHTML = isPhy
+          ? '<option value="all">全部册次</option><option value="上册">上册</option><option value="下册">下册</option><option value="全一册">全一册</option>'
+          : '<option value="all">全部学期</option><option value="上册">上册</option><option value="下册">下册</option>';
+      }
+      const gDom = document.getElementById('graphFilterDomain');
+      if (gDom) {
+        gDom.innerHTML = isPhy
+          ? '<option value="all">全部领域</option><option value="声学与光学">声学与光学</option><option value="热学与物态">热学与物态</option><option value="力学与机械">力学与机械</option><option value="电磁学">电磁学</option><option value="信息、能源与实验综合">信息、能源与实验综合</option>'
+          : '<option value="all">全部领域</option><option value="数与代数">数与代数</option><option value="图形与几何">图形与几何</option><option value="统计与概率">统计与概率</option><option value="综合与实践">综合与实践</option>';
+      }
+      const procGrade7 = document.querySelector('#procGradePills [data-grade="七年级"]');
+      if (procGrade7) procGrade7.classList.toggle('hidden', isPhy);
+    }
+    window.applySubjectFilterToolbar = applySubjectFilterToolbar;
+
     function syncSubjectSwitcherUi() {
-      const isEn = isEnglishSubject();
+      const sub = state.currentSubject || 'math';
+      const isEn = sub === 'english';
+      const isPhy = sub === 'physics';
       const mathBtn = document.getElementById('btnSubjectMath');
+      const phyBtn = document.getElementById('btnSubjectPhysics');
       const enBtn = document.getElementById('btnSubjectEnglish');
       if (mathBtn) {
-        mathBtn.classList.toggle('is-active', !isEn);
-        mathBtn.setAttribute('aria-selected', String(!isEn));
+        mathBtn.classList.toggle('is-active', !isEn && !isPhy);
+        mathBtn.setAttribute('aria-selected', String(!isEn && !isPhy));
+      }
+      if (phyBtn) {
+        phyBtn.classList.toggle('is-active', isPhy);
+        phyBtn.setAttribute('aria-selected', String(isPhy));
       }
       if (enBtn) {
         enBtn.classList.toggle('is-active', isEn);
         enBtn.setAttribute('aria-selected', String(isEn));
       }
-      // Hide math-only navigation tabs when English is active
       document.getElementById('navGraphBtn')?.classList.toggle('hidden', isEn);
       document.getElementById('navProceduralBtn')?.classList.toggle('hidden', isEn);
       document.getElementById('mobileNavGraph')?.classList.toggle('hidden', isEn);
@@ -208,7 +375,7 @@ function getDifficultyBadgeClass(diff) {
 
     let _subjectSwitchToken = 0;
     async function switchSubject(subject, options = {}) {
-      const next = subject === 'english' ? 'english' : 'math';
+      const next = subject === 'english' ? 'english' : (subject === 'physics' ? 'physics' : 'math');
       const token = ++_subjectSwitchToken;
       const changed = state.currentSubject !== next;
 
@@ -219,6 +386,17 @@ function getDifficultyBadgeClass(diff) {
           return;
         }
         if (token !== _subjectSwitchToken) return;
+      } else if (next === 'physics') {
+        try {
+          await ensurePhysicsDataLoaded();
+        } catch (err) {
+          return;
+        }
+        if (token !== _subjectSwitchToken) return;
+      }
+
+      if (next === 'math' || next === 'physics') {
+        activateSubjectDataContext(next);
       }
 
       state.currentSubject = next;
@@ -235,6 +413,7 @@ function getDifficultyBadgeClass(diff) {
         if (window.EnglishBank && typeof window.EnglishBank.restoreFilterToolbarForMath === 'function') {
           window.EnglishBank.restoreFilterToolbarForMath();
         }
+        applySubjectFilterToolbar(next);
         if (typeof buildChapterNavigation === 'function') {
           buildChapterNavigation();
         }
@@ -257,7 +436,8 @@ function getDifficultyBadgeClass(diff) {
         renderQuestionList();
       }
       if (changed && !options.silent && typeof showToast === 'function') {
-        showToast(next === 'english' ? '已切换至初中英语题库' : '已切换至初中数学题库', 'info');
+        const msgMap = { english: '已切换至初中英语题库', physics: '已切换至初中物理题库', math: '已切换至初中数学题库' };
+        showToast(msgMap[next] || '已切换学科', 'info');
       }
     }
     window.switchSubject = switchSubject;
@@ -270,21 +450,24 @@ function getDifficultyBadgeClass(diff) {
         return; // Keep #/share/... while previewing shared paper
       }
       const isEn = isEnglishSubject();
+      const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      const isFeat = window.MyPapersModule && typeof window.MyPapersModule.getActiveTab === 'function' && window.MyPapersModule.getActiveTab() === 'featured';
       const routeMap = isEn ? {
         bank: '#/en/bank',
-        myPapers: (window.MyPapersModule && typeof window.MyPapersModule.getActiveTab === 'function' && window.MyPapersModule.getActiveTab() === 'featured')
-          ? '#/en/papers/featured'
-          : '#/en/papers',
+        myPapers: isFeat ? '#/en/papers/featured' : '#/en/papers',
         paper: '#/en/paper'
+      } : isPhy ? {
+        bank: '#/phy/bank',
+        graph: '#/phy/graph',
+        myPapers: isFeat ? '#/phy/papers/featured' : '#/phy/papers',
+        paper: '#/phy/paper'
       } : {
         bank: '#/bank',
         graph: '#/graph',
-        myPapers: (window.MyPapersModule && typeof window.MyPapersModule.getActiveTab === 'function' && window.MyPapersModule.getActiveTab() === 'featured')
-          ? '#/papers/featured'
-          : '#/papers',
+        myPapers: isFeat ? '#/papers/featured' : '#/papers',
         paper: '#/paper'
       };
-      const targetHash = routeMap[viewName] || (isEn ? '#/en/bank' : '#/bank');
+      const targetHash = routeMap[viewName] || (isEn ? '#/en/bank' : (isPhy ? '#/phy/bank' : '#/bank'));
       if (window.location.hash === targetHash) return;
       window._suppressAppHashChange = true;
       try {
@@ -383,11 +566,14 @@ function getDifficultyBadgeClass(diff) {
 
     function normalizeQuestionType(q) {
       if (!q) return 'calc';
-      if (q.type === 'choice' || q.type === 'blank' || q.type === 'judge' || q.type === 'calc') return q.type;
+      if (['choice', 'blank', 'judge', 'draw', 'experiment', 'calc', 'comprehensive'].includes(q.type)) return q.type;
       if (q.type === 'answer' || q.type === 'solution') return 'calc';
       if (q.typeName === '单选题') return 'choice';
       if (q.typeName === '填空题') return 'blank';
       if (q.typeName === '判断题') return 'judge';
+      if (q.typeName === '作图题') return 'draw';
+      if (q.typeName === '实验探究题') return 'experiment';
+      if (q.typeName === '综合能力题') return 'comprehensive';
       return 'calc';
     }
 
@@ -757,7 +943,8 @@ function getDifficultyBadgeClass(diff) {
                 }
                 return q.chapter === state.chapterFilter;
               });
-      const typeMap = { all: chapPool.length, choice: 0, blank: 0, judge: 0, calc: 0 };
+      const isPhySub = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      const typeMap = { all: chapPool.length, choice: 0, blank: 0, judge: 0, draw: 0, experiment: 0, calc: 0, comprehensive: 0 };
       const diffMap = { all: chapPool.length, '容易': 0, '较易': 0, '中等': 0, '较难': 0 };
       chapPool.forEach(q => {
         const qt = normalizeQuestionType(q);
@@ -766,7 +953,9 @@ function getDifficultyBadgeClass(diff) {
         const d = normalizeDifficulty(q.difficulty);
         if (diffMap[d] !== undefined) diffMap[d]++;
       });
-      const typeLabels = { all: '全部', choice: '单选题', blank: '填空题', judge: '判断题', calc: '解答题' };
+      const typeLabels = isPhySub
+        ? { all: '全部', choice: '单选题', blank: '填空题', draw: '作图题', experiment: '实验探究题', calc: '计算题', comprehensive: '综合能力题' }
+        : { all: '全部', choice: '单选题', blank: '填空题', judge: '判断题', calc: '解答题' };
       document.querySelectorAll('.filter-type-btn').forEach(b => {
         const t = b.getAttribute('data-type');
         if (typeLabels[t]) b.textContent = `${typeLabels[t]} (${typeMap[t]})`;
@@ -2183,13 +2372,23 @@ function getDifficultyBadgeClass(diff) {
           renderDrawerItemCard(q, index + 1, index === 0, index === selectedQuestions.length - 1, 'all')
         ).join('');
       } else {
-        const typeDefs = [
-          { key: 'choice', label: '单选题' },
-          { key: 'blank', label: '填空题' },
-          { key: 'judge', label: '判断题' },
-          { key: 'calc', label: '解答题' }
-        ];
-        const cnNums = ['一', '二', '三', '四'];
+        const isPhySub = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+        const typeDefs = isPhySub
+          ? [
+              { key: 'choice', label: '单选题' },
+              { key: 'blank', label: '填空题' },
+              { key: 'draw', label: '作图题' },
+              { key: 'experiment', label: '实验探究题' },
+              { key: 'calc', label: '计算题' },
+              { key: 'comprehensive', label: '综合能力题' }
+            ]
+          : [
+              { key: 'choice', label: '单选题' },
+              { key: 'blank', label: '填空题' },
+              { key: 'judge', label: '判断题' },
+              { key: 'calc', label: '解答题' }
+            ];
+        const cnNums = ['一', '二', '三', '四', '五', '六'];
         let secCounter = 0;
         let runningQNum = 1;
 
@@ -2723,10 +2922,10 @@ function getDifficultyBadgeClass(diff) {
         let bottomHtml = "";
         if (isTeacher) {
           bottomHtml = renderWordTeacherLinesHtml(q);
-        } else if (qType === "calc") {
+        } else if (qType === "calc" || qType === "draw" || qType === "comprehensive") {
           bottomHtml = `
             <div class="answer-space-resizable border border-dashed border-slate-200 rounded mt-1.5 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${getWordCalcHeightPx(q.id)}px">
-              请在此空白区域内书写解题过程与答案
+              ${qType === "draw" ? "请在此空白区域或原图中规范作图" : "请在此空白区域内书写解题过程与答案"}
             </div>
           `;
         }
@@ -2809,21 +3008,34 @@ function getDifficultyBadgeClass(diff) {
       }
 
       // Group by Part (与 docx-export.js 完全一致的题型大题标题与统一题块渲染)
+      const isPhySub = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
       const choices = selected.filter(q => normalizeQuestionType(q) === "choice");
       const blanks = selected.filter(q => normalizeQuestionType(q) === "blank");
       const judges = selected.filter(q => normalizeQuestionType(q) === "judge");
+      const draws = selected.filter(q => normalizeQuestionType(q) === "draw");
+      const exps = selected.filter(q => normalizeQuestionType(q) === "experiment");
       const calcs = selected.filter(q => normalizeQuestionType(q) === "calc");
-      const paperOrderedIds = [...choices, ...blanks, ...judges, ...calcs].map(q => q.id);
-      const cnPartNums = ["一", "二", "三", "四"];
+      const comps = selected.filter(q => normalizeQuestionType(q) === "comprehensive");
+      const paperOrderedIds = [...choices, ...blanks, ...judges, ...draws, ...exps, ...calcs, ...comps].map(q => q.id);
+      const cnPartNums = ["一", "二", "三", "四", "五", "六"];
       let partCounter = 0;
       let runningQIdx = 1;
 
-      const typeSections = [
-        { list: choices, title: "单选题" },
-        { list: blanks, title: "填空题" },
-        { list: judges, title: "判断题" },
-        { list: calcs, title: "解答题" }
-      ];
+      const typeSections = isPhySub
+        ? [
+            { list: choices, title: "单选题" },
+            { list: blanks, title: "填空题" },
+            { list: draws, title: "作图题" },
+            { list: exps, title: "实验探究题" },
+            { list: calcs, title: "计算题" },
+            { list: comps, title: "综合能力题" }
+          ]
+        : [
+            { list: choices, title: "单选题" },
+            { list: blanks, title: "填空题" },
+            { list: judges, title: "判断题" },
+            { list: calcs, title: "解答题" }
+          ];
 
       typeSections.forEach(sec => {
         if (!sec.list.length) return;

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 255" width="460" height="255">
+<style>
+  .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1e293b; }
+  .math { font-family: "Times New Roman", Georgia, serif; font-style: italic; fill: #0f172a; }
+  .num { font-family: "Times New Roman", "PingFang SC", sans-serif; fill: #0f172a; }
+  .cap { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #64748b; }
+</style><defs>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+  </marker>
+</defs>
+<rect x="0.5" y="0.5" width="459" height="254" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="80" y="48" width="300" height="146" fill="none" stroke="#1e293b" stroke-width="2"/>
+<line x1="80" y1="120" x2="380" y2="120" stroke="#1e293b" stroke-width="2"/>
+<circle cx="80" cy="120" r="3.5" fill="#1e293b"/>
+<circle cx="380" cy="120" r="3.5" fill="#1e293b"/>
+<!-- R1 & R2 -->
+<rect x="202" y="37" width="56" height="22" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+<text x="230" y="27" class="num" font-size="13" font-weight="bold" text-anchor="middle">R₁ = 12 Ω</text>
+<rect x="202" y="109" width="56" height="22" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+<text x="230" y="99" class="num" font-size="13" font-weight="bold" text-anchor="middle">R₂ = 24 Ω</text>
+<!-- Ammeter A on main wire -->
+<circle cx="145" cy="194" r="15" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="145" y="200" class="num" font-size="16" font-weight="bold" fill="#dc2626" text-anchor="middle">A</text>
+<!-- Battery -->
+<rect x="224" y="178" width="22" height="32" fill="#ffffff"/>
+<line x1="229" y1="179" x2="229" y2="209" stroke="#1e293b" stroke-width="2"/>
+<line x1="241" y1="185" x2="241" y2="203" stroke="#1e293b" stroke-width="3.6"/>
+<text x="235" y="224" class="num" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">U = 6 V</text>
+<!-- Switch S -->
+<rect x="308" y="187" width="32" height="14" fill="#ffffff"/>
+<circle cx="310" cy="194" r="3" fill="#1e293b"/>
+<circle cx="338" cy="194" r="3" fill="#1e293b"/>
+<line x1="310" y1="194" x2="335" y2="181" stroke="#1e293b" stroke-width="2"/>
+<text x="324" y="218" class="math" font-size="15" text-anchor="middle">S</text>
+<text x="230" y="244" class="cap" text-anchor="middle">并联电路示意图</text>
+</svg>

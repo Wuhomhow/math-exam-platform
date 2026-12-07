@@ -193,8 +193,8 @@ class HandInHandTour {
     this.steps = [
       {
         target: '#subjectSwitcher',
-        title: '1. 切换数学 / 英语学科',
-        desc: '顶部可一键切换初中数学与初中英语双学科题库，双科试题篮与组卷管理自动隔离。',
+        title: '1. 切换数学 / 物理 / 英语学科',
+        desc: '顶部可一键切换初中数学、物理与英语多学科题库，各科试题篮与组卷管理自动隔离。',
         actionBefore: () => {
           switchView('bank');
           closeDrawerGlobal();
@@ -569,9 +569,12 @@ function initEvents() {
     }
   });
 
-  // Subject Switcher (数学 | 英语)
+  // Subject Switcher (数学 | 物理 | 英语)
   document.getElementById('btnSubjectMath')?.addEventListener('click', () => {
     if (typeof window.switchSubject === 'function') window.switchSubject('math');
+  });
+  document.getElementById('btnSubjectPhysics')?.addEventListener('click', () => {
+    if (typeof window.switchSubject === 'function') window.switchSubject('physics');
   });
   document.getElementById('btnSubjectEnglish')?.addEventListener('click', () => {
     if (typeof window.switchSubject === 'function') window.switchSubject('english');
@@ -1306,8 +1309,50 @@ function bootstrapApp() {
       }
       return true;
     }
+    if (/^#\/phy\/papers\/featured(?:\/|$)/.test(h)) {
+      if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {
+        window.MyPapersModule.setActiveTab('featured', { skipRender: true });
+      }
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('physics', { targetView: 'myPapers', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    if (/^#\/phy\/papers(?:\/|$)/.test(h)) {
+      if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {
+        window.MyPapersModule.setActiveTab('mine', { skipRender: true });
+      }
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('physics', { targetView: 'myPapers', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    if (/^#\/phy\/paper(?:\/|$)/.test(h)) {
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('physics', { targetView: 'paper', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    if (/^#\/phy\/graph(?:\/|$)/.test(h)) {
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('physics', { targetView: 'graph', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    if (/^#\/phy\/procedural(?:\/|$)/.test(h)) {
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('physics', { targetView: 'procedural', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
+    if (/^#\/phy\/bank(?:\/|$)/.test(h) || h === '#/phy') {
+      if (typeof window.switchSubject === 'function') {
+        window.switchSubject('physics', { targetView: 'bank', skipHashSync: true, silent: true });
+      }
+      return true;
+    }
     const goMathView = (targetView) => {
-      if (typeof isEnglishSubject === 'function' && isEnglishSubject() && typeof window.switchSubject === 'function') {
+      if (state.currentSubject !== 'math' && typeof window.switchSubject === 'function') {
         window.switchSubject('math', { targetView, skipHashSync: true, silent: true });
       } else {
         switchView(targetView, { skipHashSync: true });

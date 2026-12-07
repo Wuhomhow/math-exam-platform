@@ -315,9 +315,11 @@
       return;
     }
 
-    if (state.currentSubject !== 'math' && typeof window.switchSubject === 'function') {
-      await window.switchSubject('math', { skipViewRefresh: true, silent: true });
+    const nonEnTargetSub = paper && paper.subject === 'physics' ? 'physics' : 'math';
+    if (state.currentSubject !== nonEnTargetSub && typeof window.switchSubject === 'function') {
+      await window.switchSubject(nonEnTargetSub, { skipViewRefresh: true, silent: true });
     }
+    _questionByIdCache = null;
     const byId = getQuestionByIdMap();
     const validIds = (paper.questionIds || []).filter(id => byId.has(id));
     const missingCount = (paper.questionIds || []).length - validIds.length;
@@ -695,13 +697,12 @@
   async function openSavePaperModal(options = {}) {
     const mode = options.mode || 'save'; // 'save' | 'edit' | 'importShared'
     const sharedPaper = mode === 'importShared' ? options.sharedPaper : null;
+    const _normSub = (s) => (s === 'english' ? 'english' : (s === 'physics' ? 'physics' : 'math'));
     const targetSubject = mode === 'importShared'
-      ? (sharedPaper && sharedPaper.subject === 'english' ? 'english' : 'math')
+      ? _normSub(sharedPaper && sharedPaper.subject)
       : (mode === 'edit'
-          ? (((state.myPapers || []).find(p => p.id === options.paperId)?.subject === 'english') ? 'english' : 'math')
-          : (options.subject === 'english' || options.subject === 'math'
-              ? options.subject
-              : ((typeof isEnglishSubject === 'function' && isEnglishSubject()) ? 'english' : 'math')));
+          ? _normSub((state.myPapers || []).find(p => p.id === options.paperId)?.subject)
+          : (options.subject ? _normSub(options.subject) : _normSub(state.currentSubject)));
     const isEn = targetSubject === 'english';
     if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
       await window.ensureEnglishBankLoaded();
@@ -1441,7 +1442,9 @@
         })();
     const subjectBadgeHtml = isEn
       ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">英语</span>'
-      : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]">数学</span>';
+      : (paper && paper.subject === 'physics'
+          ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">物理</span>'
+          : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]">数学</span>');
 
     const tags = Array.isArray(paper.tags) ? paper.tags : [];
     const canDrag = !isFeatured && !mpState.batchMode;
@@ -1556,7 +1559,7 @@
   function filterAndSortPapers(list, isFeatured) {
     const kw = (mpState.searchKeyword || '').trim().toLowerCase();
     const filtered = (list || []).filter(p => {
-      const pSub = isEnPaperObj(p) ? 'english' : 'math';
+      const pSub = isEnPaperObj(p) ? 'english' : (p && p.subject === 'physics' ? 'physics' : 'math');
       if (mpState.subjectFilter !== 'all' && pSub !== mpState.subjectFilter) return false;
       if (!isFeatured) {
         if (mpState.activeFolderId === 'unfiled' && p.folderId && getFolderById(p.folderId)) return false;
@@ -1674,6 +1677,7 @@
             <div class="inline-flex rounded-lg bg-slate-100 border border-slate-200 p-0.5 text-xs" role="tablist" aria-label="按学科筛选组卷">
               <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-md font-medium transition ${mpState.subjectFilter === 'all' ? 'is-active' : ''}" data-mp-subject="all">全部学科</button>
               <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-md font-medium transition ${mpState.subjectFilter === 'math' ? 'is-active' : ''}" data-mp-subject="math">数学</button>
+              <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-md font-medium transition ${mpState.subjectFilter === 'physics' ? 'is-active' : ''}" data-mp-subject="physics">物理</button>
               <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-md font-medium transition ${mpState.subjectFilter === 'english' ? 'is-active' : ''}" data-mp-subject="english">英语</button>
             </div>
           </div>

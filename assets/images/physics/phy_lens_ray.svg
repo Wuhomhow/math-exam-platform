@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230">
+<style>
+  .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1e293b; }
+  .math { font-family: "Times New Roman", Georgia, serif; font-style: italic; fill: #0f172a; }
+  .num { font-family: "Times New Roman", "PingFang SC", sans-serif; fill: #0f172a; }
+  .cap { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #64748b; }
+</style><defs>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+  </marker>
+</defs>
+<rect x="0.5" y="0.5" width="479" height="229" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<line x1="24" y1="120" x2="456" y2="120" stroke="#64748b" stroke-width="1.3" stroke-dasharray="10,4,2,4"/>
+<text x="428" y="112" class="cap" text-anchor="middle">主光轴</text>
+<!-- Convex lens symbol -->
+<line x1="240" y1="34" x2="240" y2="206" stroke="#2563eb" stroke-width="2.4"/>
+<polyline points="231,44 240,32 249,44" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="231,196 240,208 249,196" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- F, O, F -->
+<circle cx="155" cy="120" r="3" fill="#0f172a"/><text x="155" y="140" class="math" font-size="16" text-anchor="middle">F</text>
+<circle cx="240" cy="120" r="3" fill="#0f172a"/><text x="252" y="138" class="math" font-size="16" text-anchor="middle">O</text>
+<circle cx="325" cy="120" r="3" fill="#0f172a"/><text x="325" y="140" class="math" font-size="16" text-anchor="middle">F</text>
+<!-- Point source S and two incident rays -->
+<line x1="68" y1="68" x2="236" y2="68" stroke="#dc2626" stroke-width="2.1" marker-end="url(#arr-red)"/>
+<line x1="68" y1="68" x2="236" y2="119" stroke="#0d9488" stroke-width="2.1" marker-end="url(#arr-teal)"/>
+<circle cx="68" cy="68" r="3.6" fill="#0f172a"/>
+<text x="55" y="72" class="math" font-size="16" text-anchor="middle">S</text>
+<text x="240" y="218" class="cap" text-anchor="middle">画出两条入射光线经凸透镜折射后的光线</text>
+</svg>

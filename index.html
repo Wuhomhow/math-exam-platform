@@ -38,9 +38,10 @@
             </div>
             <span class="sm:hidden text-[10px] font-normal text-[#86868B] leading-tight whitespace-nowrap">好题成典，组卷有方</span>
           </div>
-          <!-- Apple Segmented Subject Switcher (数学 | 英语) -->
+          <!-- Apple Segmented Subject Switcher (数学 | 物理 | 英语) -->
           <div id="subjectSwitcher" class="inline-flex items-center gap-0.5 apple-seg-track ml-1 sm:ml-2 shrink-0" role="tablist" aria-label="切换学科">
             <button type="button" id="btnSubjectMath" class="subject-seg-btn is-active" data-subject="math" role="tab" aria-selected="true">数学</button>
+            <button type="button" id="btnSubjectPhysics" class="subject-seg-btn" data-subject="physics" role="tab" aria-selected="false">物理</button>
             <button type="button" id="btnSubjectEnglish" class="subject-seg-btn" data-subject="english" role="tab" aria-selected="false">英语</button>
           </div>
         </div>
@@ -251,8 +252,8 @@
           <div class="flex items-center gap-2">
             <span class="w-8 h-8 rounded-lg bg-[#F2F7FF] border border-[#C7E0FF] text-[#0071E3] flex items-center justify-center font-bold text-sm">🕸️</span>
             <div>
-              <h2 class="text-sm sm:text-base font-bold text-[#1D1D1F]">数学题目知识图谱</h2>
-              <p class="text-[11px] text-[#86868B]">覆盖六至九年级 432 个知识节点（363 个核心考点）· 637 条先修关系 · 6,160 道题目双向关联</p>
+              <h2 id="graphHeaderTitle" class="text-sm sm:text-base font-bold text-[#1D1D1F]">数学题目知识图谱</h2>
+              <p id="graphHeaderSubtitle" class="text-[11px] text-[#86868B]">覆盖六至九年级 432 个知识节点（363 个核心考点）· 637 条先修关系 · 6,160 道题目双向关联</p>
             </div>
           </div>
           <div id="graphSearchBoxWrapper" class="relative flex-1 max-w-xs ml-auto sm:ml-2">

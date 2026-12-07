@@ -1693,19 +1693,23 @@
     return result;
   }
 
+  function getCatalogSource() {
+    return Array.isArray(window.CURRICULUM_CATALOG) ? window.CURRICULUM_CATALOG : CURRICULUM_CATALOG;
+  }
+
   const CurriculumCatalogService = {
     getPilotChapters() {
-      return CURRICULUM_CATALOG;
+      return getCatalogSource();
     },
 
     getPilotChapter(grade, chapterGroup) {
-      return CURRICULUM_CATALOG.find(c =>
+      return getCatalogSource().find(c =>
         c.grade === grade && (c.chapterGroup === chapterGroup || (c.aliases || []).includes(chapterGroup))
       ) || null;
     },
 
     getSectionById(sectionId) {
-      for (const ch of CURRICULUM_CATALOG) {
+      for (const ch of getCatalogSource()) {
         const sec = ch.sections.find(s => s.id === sectionId);
         if (sec) return { section: sec, chapter: ch };
       }

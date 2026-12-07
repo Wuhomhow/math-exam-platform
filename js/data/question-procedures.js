@@ -63191,13 +63191,18 @@
     return parseProcedureNumericId(a.id) - parseProcedureNumericId(b.id);
   }
 
+  function getQuestionProceduresSource() {
+    return Array.isArray(window.QUESTION_PROCEDURES) ? window.QUESTION_PROCEDURES : QUESTION_PROCEDURES;
+  }
+
   const ProceduralKnowledgeService = {
     getAllProcedures() {
       const list = Array.isArray(window.PROCEDURAL_KNOWLEDGE) ? window.PROCEDURAL_KNOWLEDGE : [];
+      const qpList = getQuestionProceduresSource();
       // Dynamically attach ordered questionIds from QUESTION_PROCEDURES and sort strictly by textbook curriculum order
       return list.map(proc => {
         const seen = new Set();
-        const orderedRecords = QUESTION_PROCEDURES
+        const orderedRecords = qpList
           .filter(r => r.procedureId === proc.id)
           .slice()
           .sort((a, b) => ((a.sortOrder ?? a.order ?? 0) - (b.sortOrder ?? b.order ?? 0)) || a.questionId.localeCompare(b.questionId, 'en'));
@@ -63218,7 +63223,7 @@
     },
 
     getProceduresForQuestion(questionId, partId = undefined) {
-      const records = QUESTION_PROCEDURES.filter(r => {
+      const records = getQuestionProceduresSource().filter(r => {
         if (r.questionId !== questionId) return false;
         if (partId !== undefined && r.partId !== partId) return false;
         return true;
@@ -63240,7 +63245,7 @@
       const bank = getQuestionBankSource();
       const questionMap = new Map(bank.map(q => [q.id, q]));
 
-      const rawRecords = QUESTION_PROCEDURES.filter(r =>
+      const rawRecords = getQuestionProceduresSource().filter(r =>
         r && r.procedureId === procedureId && (includeBankOnly || r.visibility !== 'bank_only')
       );
 

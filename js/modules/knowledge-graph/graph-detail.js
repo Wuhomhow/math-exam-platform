@@ -632,22 +632,25 @@
     },
 
     bindQuestionFilterBar() {
-      document.querySelectorAll('.graph-q-type-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          window.GraphState.qTypeFilter = btn.getAttribute('data-q-type');
+      const sec = document.getElementById('graphRelatedQuestionsSection');
+      if (!sec || sec.dataset.graphFilterDelegated === '1') return;
+      sec.dataset.graphFilterDelegated = '1';
+      sec.addEventListener('click', (e) => {
+        const typeBtn = e.target.closest('.graph-q-type-btn[data-q-type]');
+        if (typeBtn) {
+          window.GraphState.qTypeFilter = typeBtn.getAttribute('data-q-type');
           window.GraphState.qPage = 1;
           const node = window.GraphData.getNode(window.GraphState.selectedNodeId);
           if (node) this.renderQuestionListSection(node);
-        });
-      });
-
-      document.querySelectorAll('.graph-q-diff-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          window.GraphState.qDiffFilter = btn.getAttribute('data-q-diff');
+          return;
+        }
+        const diffBtn = e.target.closest('.graph-q-diff-btn[data-q-diff]');
+        if (diffBtn) {
+          window.GraphState.qDiffFilter = diffBtn.getAttribute('data-q-diff');
           window.GraphState.qPage = 1;
           const node = window.GraphData.getNode(window.GraphState.selectedNodeId);
           if (node) this.renderQuestionListSection(node);
-        });
+        }
       });
     }
   };

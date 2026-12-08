@@ -4,8 +4,17 @@
 // 2. 右侧直达工作台：吸顶工具条（教材小节号、返回上一知识点、锚点）+ 同小节多知识点 Tab + 前置知识（已做可跳/未做置灰）+ 默认展开 60fps 互动演算白板 + 跟着操作 + 关联题目（题型筛选、分批展开、右侧原题抽屉预览）
 // 3. URL Hash 路由（#/procedural/<id>）与 localStorage 上次浏览记忆
 (function () {
-  const LAST_PROC_STORAGE_KEY = 'math_exam_last_procedural_id';
+  const MATH_LAST_PROC_STORAGE_KEY = 'math_exam_last_procedural_id';
+  const PHYSICS_LAST_PROC_STORAGE_KEY = 'physics_exam_last_procedural_id';
   const RELATED_PAGE_SIZE = 8;
+
+  function isPhyProcMode() {
+    return typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+  }
+
+  function getLastProcStorageKey() {
+    return isPhyProcMode() ? PHYSICS_LAST_PROC_STORAGE_KEY : MATH_LAST_PROC_STORAGE_KEY;
+  }
 
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -186,11 +195,14 @@
 
   function normalizeQuestionType(q) {
     if (!q) return 'calc';
-    if (q.type === 'choice' || q.type === 'blank' || q.type === 'judge' || q.type === 'calc') return q.type;
+    if (['choice', 'blank', 'judge', 'draw', 'experiment', 'calc', 'comprehensive'].includes(q.type)) return q.type;
     if (q.type === 'answer' || q.type === 'solution') return 'calc';
     if (q.typeName === '单选题') return 'choice';
     if (q.typeName === '填空题') return 'blank';
     if (q.typeName === '判断题') return 'judge';
+    if (q.typeName === '作图题') return 'draw';
+    if (q.typeName === '实验探究题') return 'experiment';
+    if (q.typeName === '综合能力题') return 'comprehensive';
     return 'calc';
   }
 
@@ -227,9 +239,11 @@
 
   function parseProceduralHash() {
     const h = String(window.location.hash || '');
+    const phyM = h.match(/^#\/phy\/procedural(?:\/([^/?#]+))?$/);
+    if (phyM) return { matched: true, subject: 'physics', procedureId: phyM[1] ? decodeURIComponent(phyM[1]) : null };
     const m = h.match(/^#\/procedural(?:\/([^/?#]+))?$/);
     if (!m) return null;
-    return { matched: true, procedureId: m[1] ? decodeURIComponent(m[1]) : null };
+    return { matched: true, subject: 'math', procedureId: m[1] ? decodeURIComponent(m[1]) : null };
   }
 
   const ProceduralState = {
@@ -270,13 +284,13 @@
   function saveLastProcedureId(pid) {
     if (!pid) return;
     try {
-      localStorage.setItem(LAST_PROC_STORAGE_KEY, pid);
+      localStorage.setItem(getLastProcStorageKey(), pid);
     } catch (_) {}
   }
 
   function loadLastProcedureId() {
     try {
-      return localStorage.getItem(LAST_PROC_STORAGE_KEY) || '';
+      return localStorage.getItem(getLastProcStorageKey()) || '';
     } catch (_) {
       return '';
     }
@@ -285,7 +299,8 @@
   function syncHashToProcedure(pid) {
     if (!pid) return;
     if (window.state && window.state.currentView !== 'procedural') return;
-    const targetHash = `#/procedural/${encodeURIComponent(pid)}`;
+    const prefix = isPhyProcMode() ? '#/phy/procedural/' : '#/procedural/';
+    const targetHash = `${prefix}${encodeURIComponent(pid)}`;
     if (window.location.hash === targetHash) return;
     ProceduralState._suppressHashChange = true;
     window._suppressAppHashChange = true;
@@ -542,6 +557,8 @@
         if (ProceduralState._suppressHashChange) return;
         const hashInfo = parseProceduralHash();
         if (!hashInfo) return;
+        const curSub = isPhyProcMode() ? 'physics' : 'math';
+        if (hashInfo.subject && hashInfo.subject !== curSub) return;
         const targetId = (hashInfo.procedureId && getPublishedProcedureById(hashInfo.procedureId))
           ? hashInfo.procedureId
           : resolveInitialProcedureId();
@@ -626,6 +643,25 @@
       document.getElementById('btnProcMobileDrawerOpen')?.addEventListener('click', () => this.openMobileSidebar());
       document.getElementById('btnProcMobileDrawerClose')?.addEventListener('click', () => this.closeMobileSidebar());
       document.getElementById('procSidebarDrawerOverlay')?.addEventListener('click', () => this.closeMobileSidebar());
+    },
+
+    onSubjectChange(subject) {
+      stopDynamicPlayback();
+      _graphNodeOrderCache = null;
+      _catalogProcMapCache = null;
+      ProceduralState.detailHistoryStack = [];
+      ProceduralState.suspendedDetailSnapshot = null;
+      ProceduralState.relatedTypeFilter = 'all';
+      ProceduralState.relatedSubTypeFilter = 'all';
+      ProceduralState.relatedExpanded = false;
+      ProceduralState.expandedAnalysisIds = [];
+      if (subject === 'physics' && ProceduralState.gradeFilter === '七年级') {
+        ProceduralState.gradeFilter = 'all';
+      }
+      document.querySelectorAll('#procGradePills .proc-grade-pill').forEach(b => {
+        b.classList.toggle('is-active', (b.getAttribute('data-grade') || 'all') === ProceduralState.gradeFilter);
+      });
+      ProceduralState.selectedProcedureId = resolveInitialProcedureId();
     },
 
     resetFilters() {
@@ -1123,7 +1159,8 @@
 
           const orderedChapters = Array.from(byChapter.values()).sort((a, b) => a.order - b.order);
           const gradeHasActive = gCols.some(c => getCatalogAlignment(c.procedure).sectionId === currentSectionId);
-          const shouldOpenGrade = isSearching || ProceduralState.gradeFilter !== 'all' || gradeHasActive || g === '七年级';
+          const defaultOpenGrade = isPhyProcMode() ? '八年级' : '七年级';
+          const shouldOpenGrade = isSearching || ProceduralState.gradeFilter !== 'all' || gradeHasActive || g === defaultOpenGrade;
 
           const groupCardsHtml = orderedChapters.map(chObj => {
             const orderedSections = Array.from(chObj.sections.values()).sort((a, b) => a.order - b.order);
@@ -2471,7 +2508,7 @@
       if (!col) return;
 
       const allItems = col.items || [];
-      const typeCounts = { all: allItems.length, choice: 0, blank: 0, judge: 0, calc: 0 };
+      const typeCounts = { all: allItems.length, choice: 0, blank: 0, judge: 0, draw: 0, experiment: 0, calc: 0, comprehensive: 0 };
       const subTypeGroups = [];
       const subTypeMap = new Map();
       allItems.forEach(it => {
@@ -2503,13 +2540,23 @@
         ? filteredItems
         : filteredItems.slice(0, RELATED_PAGE_SIZE);
 
-      const typeLabelMap = [
-        { key: 'all', label: '全部' },
-        { key: 'choice', label: '单选题' },
-        { key: 'blank', label: '填空题' },
-        { key: 'judge', label: '判断题' },
-        { key: 'calc', label: '解答题' }
-      ];
+      const typeLabelMap = isPhyProcMode()
+        ? [
+            { key: 'all', label: '全部' },
+            { key: 'choice', label: '单选题' },
+            { key: 'blank', label: '填空题' },
+            { key: 'draw', label: '作图题' },
+            { key: 'experiment', label: '实验探究题' },
+            { key: 'calc', label: '计算题' },
+            { key: 'comprehensive', label: '综合能力题' }
+          ]
+        : [
+            { key: 'all', label: '全部' },
+            { key: 'choice', label: '单选题' },
+            { key: 'blank', label: '填空题' },
+            { key: 'judge', label: '判断题' },
+            { key: 'calc', label: '解答题' }
+          ];
 
       const filterPillsHtml = typeLabelMap
         .filter(t => t.key === 'all' || typeCounts[t.key] > 0)

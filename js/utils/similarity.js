@@ -7,6 +7,14 @@
   // 1. 学科大领域划分（防止跨学段不合理串题，同时允许同领域跨章节深度关联）
   function getQuestionDomain(q) {
     const ch = String(q.chapter || '').trim();
+    const qid = String(q.id || '');
+    if (qid.startsWith('phy_') || q.subject === 'physics') {
+      if (/第(?:二|四|五)章|^(?:2|4|5)\.|声现象|光现象|透镜/.test(ch)) return 'phy_optics_sound';
+      if (/第(?:三|十三|十四)章|^(?:3|13|14)\.|物态变化|内能/.test(ch)) return 'phy_heat';
+      if (/第(?:一|六|七|八|九|十|十一|十二)章|^(?:1|6|7|8|9|10|11|12)\.|机械运动|质量与密度|力|压强|浮力|功和机械能|简单机械/.test(ch)) return 'phy_mechanics';
+      if (/第(?:十五|十六|十七|十八|十九|二十)章|^(?:15|16|17|18|19|20)\.|电流|电路|电压|电阻|欧姆定律|电功率|生活用电|电与磁/.test(ch)) return 'phy_electromagnetism';
+      return 'phy_info_energy';
+    }
     if (ch.startsWith('六年级') || ch.startsWith('小学六年级')) {
       if (ch.includes('圆') || (ch.includes('扇形') && !ch.includes('统计图'))) return 'g6_circle';
       if (ch.includes('负数') || /(?:^|\s)7\.|第七章/.test(ch)) return 'g6_negative';
@@ -122,6 +130,42 @@
       name: '单位“1”与分数/百分率建模',
       triggerDesc: '识别分率、比多比少或按比分配情境 → 触发锁定单位“1”建立乘除量率对应或份数转化',
       pattern: /单位“1”|几分之几|百分率|出勤率|增长率|合格率|按比分配/
+    },
+    {
+      id: 'phy_graph_slope_area',
+      name: '图像读取与斜率面积物理意义',
+      triggerDesc: '识别 s-t / v-t / m-V / I-U 图像情境 → 触发读取坐标点并由斜率或面积反推物理量',
+      pattern: /图像|图象|I-U|U-I|s-t|v-t|m-V|斜率|图线/
+    },
+    {
+      id: 'phy_dynamic_circuit',
+      name: '动态电路与滑片移动判断',
+      triggerDesc: '识别滑动变阻器滑片移动或开关通断情境 → 触发串并联判断并沿电阻→电流→电压顺序推导',
+      pattern: /滑片|滑动变阻器|动态电路|开关.{0,6}闭合|电阻变大|电阻变小/
+    },
+    {
+      id: 'phy_circuit_fault',
+      name: '电路故障分析（电流表/电压表示数异常）',
+      triggerDesc: '识别灯泡不亮、电表无示数或接近电源电压情境 → 触发断路与短路逐项排查',
+      pattern: /电路故障|断路|短路|示数为零|接近电源电压|灯不亮/
+    },
+    {
+      id: 'phy_control_variable',
+      name: '控制变量法实验结论归纳',
+      triggerDesc: '识别多因素物理探究实验情境 → 触发锁定不变量、比较自变量与因变量并规范表述正反比结论',
+      pattern: /控制变量|实验探究|转换法|多次测量|实验结论|分析表中数据/
+    },
+    {
+      id: 'phy_buoyancy_pressure',
+      name: '浮力压强极值与液面变化',
+      triggerDesc: '识别物体浸没、漂浮、沉底或容器液面升降情境 → 触发阿基米德原理与液体压强联立分析',
+      pattern: /浮力|阿基米德|漂浮|悬浮|沉底|液面|液体压强|浸没/
+    },
+    {
+      id: 'phy_multi_gear_heater',
+      name: '挡位电热器多状态切换',
+      triggerDesc: '识别高温挡/低温挡/保温挡加热电路情境 → 触发由 P=U²/R 比较总电阻大小并区分串并联挡位',
+      pattern: /高温挡|低温挡|保温挡|加热挡|电热器|电饭锅|电热水壶|挡位/
     }
   ];
 
@@ -138,7 +182,12 @@
     { id: 'congruence_proof', name: '全等三角形判定与对应边角转化', pattern: /在\\triangle.*和\\triangle|≌|\\cong/ },
     { id: 'complete_square', name: '配方转化为完全平方式', pattern: /配方|完全平方式|\\ge 0/ },
     { id: 'rational_mixed', name: '有理数符号判定与混合运算', pattern: /有理数.*加法|有理数.*减法|有理数.*乘法|有理数.*乘方/ },
-    { id: 'fraction_ratio_calc', name: '分率乘除与比值化简运算', pattern: /分数乘|分数除|化简比|比值/ }
+    { id: 'fraction_ratio_calc', name: '分率乘除与比值化简运算', pattern: /分数乘|分数除|化简比|比值/ },
+    { id: 'phy_formula_unit_subst', name: '选定物理公式并统一国际单位代入计算', pattern: /欧姆定律|焦耳定律|电功率|密度|压强|浮力|机械效率|热值|比热容/ },
+    { id: 'phy_ray_diagram', name: '按光路规律作图并标注箭头与虚实线', pattern: /主光轴|光心|焦点|折射光线|反射光线|平面镜成像|凸透镜/ },
+    { id: 'phy_lever_arm_draw', name: '找支点画力的作用线并作垂线标力臂', pattern: /支点|力臂|力的作用线|垂线段|杠杆/ },
+    { id: 'phy_circuit_equiv', name: '识别串并联电路结构并列关系式', pattern: /串联|并联|总电阻|电源电压|分压|分流/ },
+    { id: 'phy_force_balance', name: '受力分析并应用二力平衡列式', pattern: /受力分析|二力平衡|重力|摩擦力|支持力|拉力/ }
   ];
 
   // 缓存每道题的认知特征画像、领域分组索引与相似题结果
@@ -509,7 +558,15 @@
     };
   }
 
+  function clearSimilarityCache() {
+    profileMap = null;
+    domainMap = null;
+    similarCache.clear();
+    procIndexBuilt = false;
+  }
+
   // 暴露全局接口
   window.getSimilarQuestionsFor = getSimilarQuestionsFor;
   window.getQuestionCognitiveProfile = getQuestionCognitiveProfile;
+  window.clearSimilarityCache = clearSimilarityCache;
 })();

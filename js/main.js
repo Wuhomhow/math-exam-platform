@@ -194,7 +194,7 @@ class HandInHandTour {
       {
         target: '#subjectSwitcher',
         title: '1. 切换数学 / 物理 / 英语学科',
-        desc: '顶部可一键切换初中数学、物理与英语多学科题库，各科试题篮与组卷管理自动隔离。',
+        desc: '顶部可一键切换初中数学、物理与英语多学科题库（英语学科内置「高频词句」学习模块），各科试题篮与组卷管理自动隔离。',
         actionBefore: () => {
           switchView('bank');
           closeDrawerGlobal();
@@ -491,6 +491,9 @@ function openDrawerGlobal() {
   const drawer = document.getElementById('basketDrawer');
   const overlay = document.getElementById('basketDrawerOverlay');
   if (drawer && overlay) {
+    if (state.currentView === 'vocab' && 'speechSynthesis' in window) {
+      try { speechSynthesis.cancel(); } catch (e) {}
+    }
     drawer.classList.remove('translate-x-full');
     overlay.classList.remove('hidden');
     renderBasketDrawer();
@@ -584,11 +587,13 @@ function initEvents() {
   document.getElementById('navBankBtn')?.addEventListener('click', () => switchView('bank'));
   document.getElementById('navGraphBtn')?.addEventListener('click', () => switchView('graph'));
   document.getElementById('navProceduralBtn')?.addEventListener('click', () => switchView('procedural'));
+  document.getElementById('navVocabBtn')?.addEventListener('click', () => switchView('vocab'));
   document.getElementById('navPaperBtn')?.addEventListener('click', () => switchView('myPapers'));
 
   document.getElementById('mobileNavBank')?.addEventListener('click', () => switchView('bank'));
   document.getElementById('mobileNavGraph')?.addEventListener('click', () => switchView('graph'));
   document.getElementById('mobileNavProcedural')?.addEventListener('click', () => switchView('procedural'));
+  document.getElementById('mobileNavVocab')?.addEventListener('click', () => switchView('vocab'));
   document.getElementById('mobileNavPaper')?.addEventListener('click', () => switchView('myPapers'));
 
   // 返回按钮 & 保存组卷按钮
@@ -1115,7 +1120,17 @@ function initEvents() {
       return;
     }
 
-    const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+    const isPhyPaper = shared
+      ? (shared.subject === 'physics')
+      : (typeof isPhysicsSubject === 'function' && isPhysicsSubject());
+    const srcBank = shared
+      ? (isPhyPaper
+          ? (window.PHYSICS_QUESTION_BANK || window.QUESTION_BANK || [])
+          : ((window.__MATH_DATA_SNAPSHOT__ && Array.isArray(window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK))
+              ? window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK
+              : (window.QUESTION_BANK || [])))
+      : (window.QUESTION_BANK || []);
+    const byId = new Map(srcBank.map(q => [q.id, q]));
     const selected = shared
       ? (shared.questionIds || []).map(id => byId.get(id)).filter(Boolean)
       : (typeof getSelectedQuestions === 'function' ? getSelectedQuestions() : []);
@@ -1131,8 +1146,8 @@ function initEvents() {
       const orderedIds = ordered.map(q => q.id);
       const scopeKey = typeof window.ClassroomSpotlight.resolvePaperScopeKey === 'function'
         ? window.ClassroomSpotlight.resolvePaperScopeKey(orderedIds)
-        : 'draft:paper';
-      window.ClassroomSpotlight.open(orderedIds[0], orderedIds, { scopeKey });
+        : (isPhyPaper ? 'phy_draft:paper' : 'draft:paper');
+      window.ClassroomSpotlight.open(orderedIds[0], orderedIds, { scopeKey, subject: isPhyPaper ? 'physics' : 'math' });
     }
   });
 
@@ -1191,8 +1206,9 @@ function initEvents() {
     const printArea = document.getElementById('printArea');
     const btn = document.getElementById('btnScreenshotPaper');
     const isTeacher = (shared ? shared.paperViewMode : (isEnPaper ? state.englishPaperViewMode : state.paperViewMode)) === 'teacher';
+    const isPhyPaper = shared ? (shared.subject === 'physics') : (typeof isPhysicsSubject === 'function' && isPhysicsSubject());
     const effectiveTitle = typeof window.resolveEffectivePaperTitle === 'function'
-      ? window.resolveEffectivePaperTitle({ sharedPaper: shared, subject: isEnPaper ? 'english' : 'math' })
+      ? window.resolveEffectivePaperTitle({ sharedPaper: shared, subject: isEnPaper ? 'english' : (isPhyPaper ? 'physics' : 'math') })
       : (((shared ? shared.title : (isEnPaper ? state.englishPaperTitle : state.paperTitle)) || '').trim());
     const baseName = effectiveTitle ? effectiveTitle.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40) : '排版试卷';
     if (printArea && typeof window.captureElementScreenshot === 'function') {
@@ -1278,6 +1294,16 @@ function bootstrapApp() {
         window.PaperShareModule.openSharedHash(h, { skipHashWrite: true, silent: Boolean(opts.silent) });
         return true;
       }
+    }
+    const vocabMatch = h.match(/^#\/en\/vocab(?:\/(\d+))?(?:\/|$)/);
+    if (vocabMatch) {
+      const vocabWordId = vocabMatch[1] ? parseInt(vocabMatch[1], 10) : null;
+      if (state.currentSubject !== 'english' && typeof window.switchSubject === 'function') {
+        window.switchSubject('english', { targetView: 'vocab', vocabWordId, skipHashSync: true, silent: true });
+      } else {
+        switchView('vocab', { vocabWordId, skipHashSync: true });
+      }
+      return true;
     }
     if (/^#\/en\/papers\/featured(?:\/|$)/.test(h)) {
       if (window.MyPapersModule && typeof window.MyPapersModule.setActiveTab === 'function') {

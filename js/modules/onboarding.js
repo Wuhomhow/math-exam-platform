@@ -5,14 +5,14 @@ const guideSteps = [
   {
     step: 1,
     title: "第一步：多学科切换与精准筛题",
-    desc: "顶部可一键切换「数学 | 英语」双学科工作台。数学按年级、章节、知识点与题型筛选；英语支持按 7 大题型、年级册次、广东名校真题卷与关键词快速筛题。",
+    desc: "顶部可一键切换「数学 | 英语 | 物理」三学科工作台。数学与物理按年级、章节、考点图谱、程序性知识与题型精准筛选；英语支持按 7 大题型、年级册次、广东名校真题卷与关键词快速筛题。",
     icon: `<div class="w-16 h-16 rounded-full bg-[#F0FDFA] text-[#0F766E] border border-[#CCFBF1] flex items-center justify-center text-3xl mb-4">🔍</div>`,
     tip: "💡 提示：支持输入关键字搜索题干或语篇内容。"
   },
   {
     step: 2,
-    title: "第二步：公式/语篇预览与加入试卷",
-    desc: "数学题支持 KaTeX 实时排版，英语题支持语篇/表格/词库框原貌预览与智能随机组卷。浏览满意后点击【加入试题篮】（双学科试题篮完全独立）。",
+    title: "第二步：公式/插图/语篇预览与加入试卷",
+    desc: "数理题支持 KaTeX 实时排版与高清电路/光路/几何插图，英语题支持语篇/表格/词库框原貌预览。浏览满意后点击【加入试题篮】（数、英、物三科试题篮完全独立）。",
     icon: `<div class="w-16 h-16 rounded-full bg-[#F0FDFA] text-[#0F766E] border border-[#CCFBF1] flex items-center justify-center text-3xl mb-4">➕</div>`,
     tip: "💡 提示：右上角试题篮会实时更新已选总题数。"
   },

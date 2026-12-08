@@ -284,6 +284,8 @@
         .replace(/\\theta(?![a-zA-Z])/g, '&theta;')
         .replace(/\\lambda(?![a-zA-Z])/g, '&lambda;')
         .replace(/\\mu(?![a-zA-Z])/g, '&mu;')
+        .replace(/\\rho(?![a-zA-Z])/g, '&rho;')
+        .replace(/\\eta(?![a-zA-Z])/g, '&eta;')
         .replace(/\\sigma(?![a-zA-Z])/g, '&sigma;')
         .replace(/\\omega(?![a-zA-Z])/g, '&omega;')
         .replace(/\\pi(?![a-zA-Z])/g, '&pi;')

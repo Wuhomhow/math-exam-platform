@@ -8,6 +8,7 @@
 3. 题型、年级、学期、难度枚举合法性，子题列表与答案非空
 4. 语法选择 / 完形填空正文空位数量与 qs.length 一致性及 shiftBlanks 重排验证
 5. 英语题组引用的全部 assets/images/* 原图文件存在且 images-base64-en.js 100% 覆盖
+6. 英语高频词句词库 js/data/english-vocab-words.js 存在性与结构完整性校验
 """
 
 import os
@@ -17,6 +18,7 @@ import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EN_DATA_PATH = os.path.join(ROOT, 'js', 'data', 'english-questions.js')
+EN_VOCAB_PATH = os.path.join(ROOT, 'js', 'data', 'english-vocab-words.js')
 MATH_DATA_PATH = os.path.join(ROOT, 'js', 'data', 'questions.js')
 EN_B64_PATH = os.path.join(ROOT, 'js', 'data', 'images-base64-en.js')
 
@@ -182,6 +184,84 @@ def main():
         errors.append(f'images-base64-en.js 缺失英语配图 ({len(missing_b64)} 张): {missing_b64[:10]}')
 
     print(f'[INFO] 英语配图引用总数: {len(all_img_refs)}，磁盘缺失: {len(missing_disk)}，Base64 缺失: {len(missing_b64)}')
+
+    # 6. 英语高频词句数据完整性校验
+    vocab_count = 0
+    if not os.path.isfile(EN_VOCAB_PATH):
+        errors.append('缺失高频词句数据文件: js/data/english-vocab-words.js')
+    else:
+        with open(EN_VOCAB_PATH, 'r', encoding='utf-8') as vf:
+            v_text = vf.read()
+        marker_idx = v_text.find('window.ENGLISH_VOCAB_WORDS =')
+        if marker_idx == -1:
+            errors.append('english-vocab-words.js 缺少 window.ENGLISH_VOCAB_WORDS 定义')
+        else:
+            v_start = v_text.find('[', marker_idx)
+            v_end = v_text.rfind(']')
+            try:
+                vocab_words = json.loads(v_text[v_start:v_end + 1])
+            except Exception as exc:
+                errors.append(f'english-vocab-words.js JSON 解析失败: {exc}')
+                vocab_words = []
+            if not isinstance(vocab_words, list) or len(vocab_words) == 0:
+                errors.append('english-vocab-words.js 词库为空或非数组')
+            else:
+                vocab_count = len(vocab_words)
+                vocab_errs = 0
+                for idx, item in enumerate(vocab_words, start=1):
+                    if not isinstance(item, dict):
+                        errors.append(f'高频词 #{idx} 不是对象')
+                        vocab_errs += 1
+                    else:
+                        if item.get('id') != idx:
+                            errors.append(f'高频词 #{idx} id 不连续（实际: {item.get("id")!r}）')
+                            vocab_errs += 1
+                        w_val = item.get('w')
+                        p_val = item.get('p')
+                        e_val = item.get('e')
+                        m_val = item.get('m')
+                        if not isinstance(w_val, str) or not w_val.strip():
+                            errors.append(f'高频词 #{idx} 缺少有效 w 字段')
+                            vocab_errs += 1
+                        if not isinstance(p_val, str) or not p_val.strip():
+                            errors.append(f'高频词 #{idx} ({w_val!r}) 缺少有效 p 字段')
+                            vocab_errs += 1
+                        if not isinstance(e_val, list) or len(e_val) == 0:
+                            errors.append(f'高频词 #{idx} ({w_val!r}) 例句数组 e 为空')
+                            vocab_errs += 1
+                        else:
+                            for sent in e_val:
+                                if not isinstance(sent, str) or not sent.strip():
+                                    errors.append(f'高频词 #{idx} ({w_val!r}) 存在空例句')
+                                    vocab_errs += 1
+                                    break
+                                depth = 0
+                                unbalanced = False
+                                for ch in sent:
+                                    if ch == '(':
+                                        depth += 1
+                                    elif ch == ')':
+                                        depth -= 1
+                                        if depth < 0:
+                                            unbalanced = True
+                                            break
+                                if unbalanced or depth != 0:
+                                    errors.append(f'高频词 #{idx} ({w_val!r}) 例句括号未闭合: {sent[:60]}')
+                                    vocab_errs += 1
+                                    break
+                        if not isinstance(m_val, list) or len(m_val) == 0:
+                            errors.append(f'高频词 #{idx} ({w_val!r}) 释义数组 m 为空')
+                            vocab_errs += 1
+                        else:
+                            for pair in m_val:
+                                if not isinstance(pair, list) or len(pair) != 2 or not isinstance(pair[0], str) or not isinstance(pair[1], str) or not pair[1].strip():
+                                    errors.append(f'高频词 #{idx} ({w_val!r}) 释义格式非法: {pair!r}')
+                                    vocab_errs += 1
+                                    break
+                    if vocab_errs >= 10:
+                        break
+    print(f'[INFO] 英语高频词句词条总数: {vocab_count}')
+
     if warnings:
         print(f'[WARN] 发现 {len(warnings)} 条非阻断提示（空位数量差异: {blank_mismatch_count} 条），前 5 条:')
         for w in warnings[:5]:
@@ -193,7 +273,7 @@ def main():
             print('  ✗', e)
         sys.exit(1)
 
-    print('\n[PASS] 英语题库 5 项质量门禁全部通过！')
+    print('\n[PASS] 英语题库 6 项质量门禁全部通过！')
 
 
 if __name__ == '__main__':

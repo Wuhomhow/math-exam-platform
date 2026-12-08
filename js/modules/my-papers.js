@@ -30,12 +30,39 @@
     backupMenuOpen: false
   };
 
+  function normSubject(s) {
+    return s === 'english' ? 'english' : (s === 'physics' ? 'physics' : 'math');
+  }
+
   let _questionByIdCache = null;
+  let _questionByIdCacheSrc = null;
+  let _physicsByIdCache = null;
+  let _physicsByIdCacheLen = -1;
+
   function getQuestionByIdMap() {
-    if (!_questionByIdCache || _questionByIdCache.size !== (window.QUESTION_BANK || []).length) {
-      _questionByIdCache = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+    const src = (window.__MATH_DATA_SNAPSHOT__ && Array.isArray(window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK))
+      ? window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK
+      : (Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : []);
+    if (!_questionByIdCache || _questionByIdCacheSrc !== src || _questionByIdCache.size !== src.length) {
+      _questionByIdCache = new Map(src.map(q => [q.id, q]));
+      _questionByIdCacheSrc = src;
     }
     return _questionByIdCache;
+  }
+
+  function getPhysicsByIdMap() {
+    const src = Array.isArray(window.PHYSICS_QUESTION_BANK) ? window.PHYSICS_QUESTION_BANK : [];
+    if (!_physicsByIdCache || _physicsByIdCacheLen !== src.length) {
+      _physicsByIdCache = new Map(src.map(q => [q.id, q]));
+      _physicsByIdCacheLen = src.length;
+    }
+    return _physicsByIdCache;
+  }
+
+  function getByIdMapForSubject(subject) {
+    const sub = normSubject(subject);
+    if (sub === 'physics') return getPhysicsByIdMap();
+    return getQuestionByIdMap();
   }
 
   function escapeHtml(str) {
@@ -161,17 +188,20 @@
       const enTypeParts = [...enTypeMap.entries()].map(([t, c]) => `${t} ${c}`);
       return { validQuestions, missingCount, totalSubs, enTypeParts, bankLoaded, typeCounts: { choice: 0, blank: 0, judge: 0, calc: 0 }, diffCounts, topKps };
     }
-    const byId = getQuestionByIdMap();
+    const sub = normSubject(subject);
+    const byId = getByIdMapForSubject(sub);
+    const bankLoaded = sub === 'physics' ? byId.size > 0 : true;
     const validQuestions = [];
     let missingCount = 0;
-    const typeCounts = { choice: 0, blank: 0, judge: 0, calc: 0 };
+    const typeCounts = { choice: 0, blank: 0, judge: 0, draw: 0, experiment: 0, calc: 0, comprehensive: 0 };
     const diffCounts = { easy: 0, medium: 0, hard: 0 };
     const kpFreq = new Map();
 
     (questionIds || []).forEach(id => {
       const q = byId.get(id);
       if (!q) {
-        missingCount++;
+        if (bankLoaded) missingCount++;
+        else validQuestions.push({ id });
         return;
       }
       validQuestions.push(q);
@@ -195,11 +225,12 @@
       .slice(0, 3)
       .map(entry => entry[0]);
 
-    return { validQuestions, missingCount, typeCounts, diffCounts, topKps };
+    return { validQuestions, missingCount, bankLoaded, typeCounts, diffCounts, topKps };
   }
 
   function inferDefaultPaperMeta(questionIds, subject = 'math') {
-    if (subject === 'english') {
+    const sub = normSubject(subject);
+    if (sub === 'english') {
       const gradeFreq = new Map();
       (questionIds || []).forEach(id => {
         const it = typeof getEnglishQuestionById === 'function' ? getEnglishQuestionById(id) : null;
@@ -214,21 +245,21 @@
         title: autoTitle
       };
     }
-    const byId = getQuestionByIdMap();
+    const byId = getByIdMapForSubject(sub);
     const gradeFreq = new Map();
     (questionIds || []).forEach(id => {
       const q = byId.get(id);
       if (!q) return;
-      const loc = typeof inferAcademicLocation === 'function' ? inferAcademicLocation(q.chapter) : { grade: '初一', label: q.chapter || '' };
+      const loc = typeof inferAcademicLocation === 'function' ? inferAcademicLocation(q.chapter) : { grade: sub === 'physics' ? '初二' : '初一', label: q.chapter || '' };
       if (loc.grade && loc.grade !== '其他年级') {
         gradeFreq.set(loc.grade, (gradeFreq.get(loc.grade) || 0) + 1);
       }
     });
 
-    const topGrade = [...gradeFreq.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '初一';
+    const topGrade = [...gradeFreq.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || (sub === 'physics' ? '初二' : '初一');
     const suggestedTitle = typeof window.generatePaperTitleFromKps === 'function'
-      ? window.generatePaperTitleFromKps(questionIds, 'math')
-      : `${topGrade}数学智能组卷`;
+      ? window.generatePaperTitleFromKps(questionIds, sub)
+      : `${topGrade}${sub === 'physics' ? '物理' : '数学'}智能组卷`;
 
     return {
       grade: PRESET_GRADES.includes(topGrade) ? topGrade : '综合',
@@ -319,8 +350,7 @@
     if (state.currentSubject !== nonEnTargetSub && typeof window.switchSubject === 'function') {
       await window.switchSubject(nonEnTargetSub, { skipViewRefresh: true, silent: true });
     }
-    _questionByIdCache = null;
-    const byId = getQuestionByIdMap();
+    const byId = getByIdMapForSubject(nonEnTargetSub);
     const validIds = (paper.questionIds || []).filter(id => byId.has(id));
     const missingCount = (paper.questionIds || []).length - validIds.length;
 
@@ -706,6 +736,8 @@
     const isEn = targetSubject === 'english';
     if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
       await window.ensureEnglishBankLoaded();
+    } else if (targetSubject === 'physics' && typeof window.ensurePhysicsDataLoaded === 'function') {
+      await window.ensurePhysicsDataLoaded();
     }
     const activeBasketSet = isEn ? state.englishSelectedIds : state.selectedIds;
 
@@ -1088,7 +1120,7 @@
       : [];
     const newPaper = {
       id: generatePaperId(),
-      subject: sourcePaper.subject === 'english' ? 'english' : 'math',
+      subject: normSubject(sourcePaper.subject),
       title: copyTitle,
       subtitle: sourcePaper.subtitle || '',
       grade: sourcePaper.grade || '初一',
@@ -1125,13 +1157,16 @@
   // =========================================================================
   async function openQuickPeekDrawer(paper, isFeatured = false) {
     if (!paper) return;
-    const isEn = isEnPaperObj(paper);
+    const pSub = normSubject(paper.subject);
+    const isEn = pSub === 'english';
     if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
       await window.ensureEnglishBankLoaded();
+    } else if (pSub === 'physics' && typeof window.ensurePhysicsDataLoaded === 'function') {
+      await window.ensurePhysicsDataLoaded();
     }
     document.getElementById('mpQuickPeekDrawerWrap')?.remove();
 
-    const analysis = analyzePaperQuestions(paper.questionIds, isEn ? 'english' : 'math');
+    const analysis = analyzePaperQuestions(paper.questionIds, pSub);
     let showAnswers = false;
 
     const wrap = document.createElement('div');
@@ -1257,7 +1292,7 @@
         btn.addEventListener('click', async () => {
           const qid = btn.getAttribute('data-qid');
           if (!qid) return;
-          const targetSub = isEn ? 'english' : 'math';
+          const targetSub = pSub;
           if (state.currentSubject !== targetSub && typeof window.switchSubject === 'function') {
             await window.switchSubject(targetSub, { skipViewRefresh: true, silent: true });
           }
@@ -1296,7 +1331,7 @@
       close();
       if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
         const scopeKey = isFeatured ? `featured:${paper.id}` : `paper:${paper.id}`;
-        window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey, subject: isEn ? 'english' : 'math' });
+        window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey, subject: pSub });
       }
     });
     wrap.querySelector('#mpQuickPeekPreviewBtn')?.addEventListener('click', () => {
@@ -1366,18 +1401,23 @@
         }
 
         const hasEnglishPaper = list.some(raw => raw && raw.subject === 'english');
+        const hasPhysicsPaper = list.some(raw => raw && raw.subject === 'physics');
         if (hasEnglishPaper && typeof window.ensureEnglishBankLoaded === 'function') {
           await window.ensureEnglishBankLoaded();
         }
+        if (hasPhysicsPaper && typeof window.ensurePhysicsDataLoaded === 'function') {
+          await window.ensurePhysicsDataLoaded();
+        }
         const byId = getQuestionByIdMap();
+        const phyById = getPhysicsByIdMap();
         const enById = new Map((window.ENGLISH_QUESTION_BANK || []).map(it => [it.id, it]));
         const existingIds = new Set((state.myPapers || []).map(p => p.id));
         const imported = [];
         const now = Date.now();
         list.forEach((raw, idx) => {
           if (!raw || !Array.isArray(raw.questionIds)) return;
-          const isEn = raw.subject === 'english';
-          const lookupMap = isEn ? enById : byId;
+          const pSub = normSubject(raw.subject);
+          const lookupMap = pSub === 'english' ? enById : (pSub === 'physics' ? phyById : byId);
           const validIds = raw.questionIds.filter(id => typeof id === 'string' && lookupMap.has(id));
           if (!validIds.length) return;
           const newId = (!raw.id || existingIds.has(raw.id)) ? `${generatePaperId()}_${idx}` : String(raw.id);
@@ -1385,7 +1425,7 @@
           const mappedFolderId = raw.folderId ? (folderIdMap.get(raw.folderId) || (getFolderById(raw.folderId) ? raw.folderId : null)) : null;
           imported.push({
             id: newId,
-            subject: isEn ? 'english' : 'math',
+            subject: pSub,
             title: String(raw.title || '导入组卷').trim().slice(0, 80),
             subtitle: String(raw.subtitle || '').trim().slice(0, 100),
             grade: String(raw.grade || '综合'),
@@ -1423,23 +1463,30 @@
   // 卡片渲染（精简底部 4 按钮 + 右上角 ⋯ 更多菜单 + 可拖拽归档 + 速览徽章）
   // =========================================================================
   function renderPaperCardHtml(paper, isFeatured) {
-    const isEn = isEnPaperObj(paper);
-    const analysis = analyzePaperQuestions(paper.questionIds, isEn ? 'english' : 'math');
-    const isActive = !isFeatured && ((isEn ? state.englishActivePaperId : state.activePaperId) === paper.id);
+    const pSub = normSubject(paper && paper.subject);
+    const isEn = pSub === 'english';
+    const isPhy = pSub === 'physics';
+    const analysis = analyzePaperQuestions(paper.questionIds, pSub);
+    const isActive = !isFeatured && (pSub === state.currentSubject) && ((isEn ? state.englishActivePaperId : state.activePaperId) === paper.id);
     const isSelected = !isFeatured && mpState.batchMode && mpState.selectedPaperIds.has(paper.id);
     const folder = !isFeatured && paper.folderId ? getFolderById(paper.folderId) : null;
     const isMenuOpen = !isFeatured && mpState.openMenuPaperId === paper.id;
 
     const typeParts = isEn
       ? (analysis.enTypeParts && analysis.enTypeParts.length ? analysis.enTypeParts : [`${(paper.questionIds || []).length} 个大题组`])
-      : (() => {
-          const p = [];
-          if (analysis.typeCounts.choice) p.push(`单选 ${analysis.typeCounts.choice}`);
-          if (analysis.typeCounts.blank) p.push(`填空 ${analysis.typeCounts.blank}`);
-          if (analysis.typeCounts.judge) p.push(`判断 ${analysis.typeCounts.judge}`);
-          if (analysis.typeCounts.calc) p.push(`解答 ${analysis.typeCounts.calc}`);
-          return p;
-        })();
+      : (!analysis.bankLoaded
+          ? [`共 ${(paper.questionIds || []).length} 题（加载详情中...）`]
+          : (() => {
+              const p = [];
+              if (analysis.typeCounts.choice) p.push(`单选 ${analysis.typeCounts.choice}`);
+              if (analysis.typeCounts.blank) p.push(`填空 ${analysis.typeCounts.blank}`);
+              if (analysis.typeCounts.judge) p.push(`判断 ${analysis.typeCounts.judge}`);
+              if (analysis.typeCounts.draw) p.push(`作图 ${analysis.typeCounts.draw}`);
+              if (analysis.typeCounts.experiment) p.push(`实验探究 ${analysis.typeCounts.experiment}`);
+              if (analysis.typeCounts.calc) p.push(`${isPhy ? '计算' : '解答'} ${analysis.typeCounts.calc}`);
+              if (analysis.typeCounts.comprehensive) p.push(`综合能力 ${analysis.typeCounts.comprehensive}`);
+              return p;
+            })());
     const subjectBadgeHtml = isEn
       ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">英语</span>'
       : (paper && paper.subject === 'physics'
@@ -1656,6 +1703,12 @@
 
     const sourceList = isFeaturedTab ? featuredPapers : myPapers;
     const displayed = filterAndSortPapers(sourceList, isFeaturedTab);
+
+    if (displayed.some(p => p && p.subject === 'physics') && !window._physicsDataLoaded && typeof window.ensurePhysicsDataLoaded === 'function') {
+      window.ensurePhysicsDataLoaded().then(() => {
+        if (state.currentView === 'myPapers') render();
+      }).catch(() => {});
+    }
 
     const allGrades = [...new Set(sourceList.map(p => p.grade).filter(Boolean))];
     const allTags = [...new Set(sourceList.flatMap(p => (p.tags || []).filter(t => t !== '平台精选')))];
@@ -2072,20 +2125,23 @@
         const isFeatured = btn.getAttribute('data-featured') === '1';
         const paper = findPaper(btn.getAttribute('data-id'), isFeatured);
         if (!paper || !Array.isArray(paper.questionIds) || paper.questionIds.length === 0) return;
-        const isEn = isEnPaperObj(paper);
+        const pSub = normSubject(paper.subject);
+        const isEn = pSub === 'english';
         if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
           await window.ensureEnglishBankLoaded();
+        } else if (pSub === 'physics' && typeof window.ensurePhysicsDataLoaded === 'function') {
+          await window.ensurePhysicsDataLoaded();
         }
         const validIds = isEn
           ? paper.questionIds.filter(id => Boolean(getEnglishQuestionById(id)))
-          : paper.questionIds.filter(id => getQuestionByIdMap().has(id));
+          : paper.questionIds.filter(id => getByIdMapForSubject(pSub).has(id));
         if (validIds.length === 0) {
           if (typeof showToast === 'function') showToast('该组卷暂无有效题目可供投屏', 'warn');
           return;
         }
         if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
           const scopeKey = isFeatured ? `featured:${paper.id}` : `paper:${paper.id}`;
-          window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey, subject: isEn ? 'english' : 'math' });
+          window.ClassroomSpotlight.open(validIds[0], validIds, { scopeKey, subject: pSub });
         }
       });
     });

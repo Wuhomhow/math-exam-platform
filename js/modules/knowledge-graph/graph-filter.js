@@ -1,6 +1,23 @@
 // 题典网「题目图谱」全局状态、搜索与多维筛选模块 (graph-filter.js)
 (function () {
-  const GRAPH_STATE_KEY = 'mathQuestionBank:graphState:v1';
+  const MATH_GRAPH_STATE_KEY = 'mathQuestionBank:graphState:v1';
+  const PHYSICS_GRAPH_STATE_KEY = 'mathQuestionBank:physicsGraphState:v1';
+
+  function getActiveGraphStateKey(subjectOverride) {
+    const isPhy = subjectOverride
+      ? subjectOverride === 'physics'
+      : (typeof isPhysicsSubject === 'function' && isPhysicsSubject());
+    return isPhy ? PHYSICS_GRAPH_STATE_KEY : MATH_GRAPH_STATE_KEY;
+  }
+
+  function getDefaultRootExpandedIds() {
+    const roots = window.GraphData ? window.GraphData.getChildren(null) : [];
+    if (roots.length > 0) return new Set(roots.map(r => r.id));
+    const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+    return isPhy
+      ? new Set(['domain_phy_optics_sound', 'domain_phy_heat', 'domain_phy_mechanics', 'domain_phy_em', 'domain_phy_info_energy'])
+      : new Set(['domain_algebra', 'domain_geometry', 'domain_stats', 'domain_synthesis']);
+  }
 
   const GraphState = {
     viewMode: 'tree',         // 'tree' | 'network'
@@ -9,22 +26,39 @@
     expandedIds: new Set(['domain_algebra', 'domain_geometry', 'domain_stats', 'domain_synthesis']),
     searchQuery: '',
     gradeFilter: 'all',       // 'all' | '六年级' | '七年级' | '八年级' | '九年级'
-    semesterFilter: 'all',    // 'all' | '上册' | '下册'
-    domainFilter: 'all',      // 'all' | '数与代数' | '图形与几何' | '统计与概率' | '综合与实践'
+    semesterFilter: 'all',    // 'all' | '上册' | '下册' | '全一册'
+    domainFilter: 'all',      // 'all' | 学科知识领域
     onlyReviewedQuestions: false,
     networkHopDepth: 1,       // 1 = direct neighbors, 2 = extended 2-hop neighbors
     activeRelationEdge: null, // { source, target, relation, description }
     // Detail panel question filters
-    qTypeFilter: 'all',       // 'all' | 'choice' | 'blank' | 'calc'
+    qTypeFilter: 'all',       // 'all' | 'choice' | 'blank' | 'draw' | 'experiment' | 'calc' | 'comprehensive'
     qDiffFilter: 'all',       // 'all' | '容易' | '较易' | '中等' | '较难'
     qRoleFilter: 'all',       // legacy fallback
     qSelectedKpIds: [],       // Multi-select knowledge point IDs ([] = all)
     qPage: 1,
     qPageSize: 8,
 
-    loadPersisted() {
+    resetDefaultsForActiveSubject() {
+      this.searchQuery = '';
+      this.gradeFilter = 'all';
+      this.semesterFilter = 'all';
+      this.domainFilter = 'all';
+      this.onlyReviewedQuestions = false;
+      this.activeRelationEdge = null;
+      this.qTypeFilter = 'all';
+      this.qDiffFilter = 'all';
+      this.qSelectedKpIds = [];
+      this.qPage = 1;
+      this.expandedIds = getDefaultRootExpandedIds();
+      const firstLeaf = (window.GraphData?.allNodes || []).find(n => n.level === 3);
+      this.selectedNodeId = firstLeaf ? firstLeaf.id : ((typeof isPhysicsSubject === 'function' && isPhysicsSubject()) ? 'cnp_001' : 'cnm_232');
+    },
+
+    loadPersisted(subjectOverride) {
+      this.resetDefaultsForActiveSubject();
       try {
-        const raw = localStorage.getItem(GRAPH_STATE_KEY);
+        const raw = localStorage.getItem(getActiveGraphStateKey(subjectOverride));
         if (!raw) return;
         const p = JSON.parse(raw);
         if (!p || typeof p !== 'object') return;
@@ -79,7 +113,7 @@
       } catch (_) {}
     },
 
-    savePersisted() {
+    savePersisted(subjectOverride) {
       try {
         const payload = {
           viewMode: this.viewMode,
@@ -91,7 +125,7 @@
           domainFilter: this.domainFilter,
           onlyReviewedQuestions: this.onlyReviewedQuestions
         };
-        localStorage.setItem(GRAPH_STATE_KEY, JSON.stringify(payload));
+        localStorage.setItem(getActiveGraphStateKey(subjectOverride), JSON.stringify(payload));
       } catch (_) {}
     }
   };

@@ -8,7 +8,7 @@
       "procedureId": "PP01",
       "title": "欧姆定律与串并联电路规范计算",
       "exampleTitle": "典型例题：串联电路求电流与分压",
-      "exampleFormula": "U = 6\\ \\text{V},\\quad R_1 = 10\\ \\Omega,\\quad R_2 = 20\\ \\Omega\\ \\text{串联，求 } I \\text{ 与 } U_1",
+      "exampleFormula": "$U = 6\\ \\text{V}$，$R_1 = 10\\ \\Omega$，$R_2 = 20\\ \\Omega$ 串联，求 $I$ 与 $U_1$",
       "totalDuration": 16,
       "scratchpadIdleHint": "点击播放，观察“识结构 → 算总阻 → 求电流 → 算分压”规范板书推演",
       "practiceSectionTitle": "趁热打铁 · 跟练两题",
@@ -36,7 +36,7 @@
           "stepBadge": "步骤 1",
           "appearAt": 0.4,
           "tokens": [
-            { "id": "pp01_t1", "math": "R_1 \\text{ 与 } R_2 \\text{ 串联，} I_1 = I_2 = I", "appearAt": 0.4, "dur": 1.2 }
+            { "id": "pp01_t1", "math": "$R_1$ 与 $R_2$ 串联，$I_1 = I_2 = I$", "appearAt": 0.4, "dur": 1.2 }
           ]
         },
         {
@@ -44,8 +44,8 @@
           "stepBadge": "步骤 2",
           "appearAt": 3.8,
           "tokens": [
-            { "id": "pp01_t2", "math": "R_{\\text{总}} = R_1 + R_2", "appearAt": 3.8, "dur": 1.0 },
-            { "id": "pp01_t3", "math": "= 10\\ \\Omega + 20\\ \\Omega = 30\\ \\Omega", "appearAt": 5.0, "dur": 1.1 }
+            { "id": "pp01_t2", "math": "$R_{\\text{总}} = R_1 + R_2$", "appearAt": 3.8, "dur": 1.0 },
+            { "id": "pp01_t3", "math": "$= 10\\ \\Omega + 20\\ \\Omega = 30\\ \\Omega$", "appearAt": 5.0, "dur": 1.1 }
           ]
         },
         {
@@ -53,8 +53,8 @@
           "stepBadge": "步骤 3",
           "appearAt": 7.8,
           "tokens": [
-            { "id": "pp01_t4", "math": "I = \\frac{U}{R_{\\text{总}}}", "appearAt": 7.8, "dur": 1.0 },
-            { "id": "pp01_t5", "math": "= \\frac{6\\ \\text{V}}{30\\ \\Omega} = 0.2\\ \\text{A}", "appearAt": 9.0, "dur": 1.2 }
+            { "id": "pp01_t4", "math": "$I = \\frac{U}{R_{\\text{总}}}$", "appearAt": 7.8, "dur": 1.0 },
+            { "id": "pp01_t5", "math": "$= \\frac{6\\ \\text{V}}{30\\ \\Omega} = 0.2\\ \\text{A}$", "appearAt": 9.0, "dur": 1.2 }
           ]
         },
         {
@@ -63,7 +63,7 @@
           "appearAt": 12.2,
           "isConclusion": true,
           "tokens": [
-            { "id": "pp01_t6", "math": "U_1 = IR_1 = 0.2\\ \\text{A} \\times 10\\ \\Omega = 2\\ \\text{V},\\quad U_2 = 4\\ \\text{V}", "appearAt": 12.2, "dur": 1.5 }
+            { "id": "pp01_t6", "math": "$U_1 = IR_1 = 0.2\\ \\text{A} \\times 10\\ \\Omega = 2\\ \\text{V}$，$U_2 = 4\\ \\text{V}$", "appearAt": 12.2, "dur": 1.5 }
           ]
         }
       ],
@@ -74,7 +74,7 @@
           "showStart": 7.5,
           "showEnd": 12.0,
           "tokens": [
-            { "id": "pp01_s1", "math": "I = \\frac{U_{\\text{总}}}{R_{\\text{总}}} \\neq \\frac{U_{\\text{总}}}{R_1}", "appearAt": 8.0, "dur": 1.0 }
+            { "id": "pp01_s1", "math": "$I = \\frac{U_{\\text{总}}}{R_{\\text{总}}} \\neq \\frac{U_{\\text{总}}}{R_1}$", "appearAt": 8.0, "dur": 1.0 }
           ],
           "note": "总电压必须除以总电阻，不能直接除以单个串联电阻！"
         }
@@ -94,10 +94,10 @@
       "practices": {
         "practice1": {
           "title": "第 1 关 · 概念与同体性辨析",
-          "givenLabel": "已知电路",
-          "givenFormula": "U = 9\\ \\text{V},\\quad R_1 = 15\\ \\Omega,\\quad R_2 = 30\\ \\Omega\\ \\text{串联}",
-          "extractedLabel": "求电路电流",
-          "extractedFormula": "I = \\text{？}",
+          "givenLabel": "已知电路：",
+          "givenFormula": "$U = 9\\ \\text{V}$，$R_1 = 15\\ \\Omega$，$R_2 = 30\\ \\Omega$ 串联",
+          "extractedLabel": "求电路电流：",
+          "extractedFormula": "$I = ?$",
           "questionText": "计算该串联电路的电流 $I$ 时，下列列式正确的是（　　）",
           "options": [
             { "key": "A", "text": "$I = \\frac{9\\ \\text{V}}{15\\ \\Omega} = 0.6\\ \\text{A}$", "isCorrect": false },
@@ -107,8 +107,8 @@
           "correctFeedback": {
             "title": "判断精准！牢记同体性原则",
             "calcLines": [
-              "R_{\\text{总}} = R_1 + R_2 = 15\\ \\Omega + 30\\ \\Omega = 45\\ \\Omega",
-              "I = \\frac{U}{R_{\\text{总}}} = \\frac{9\\ \\text{V}}{45\\ \\Omega} = 0.2\\ \\text{A}"
+              "$R_{\\text{总}} = R_1 + R_2 = 15\\ \\Omega + 30\\ \\Omega = 45\\ \\Omega$",
+              "$I = \\frac{U}{R_{\\text{总}}} = \\frac{9\\ \\text{V}}{45\\ \\Omega} = 0.2\\ \\text{A}$"
             ],
             "summary": "总电压必须对应总电阻，不能拿电源电压直接除单个串联电阻。"
           },
@@ -117,8 +117,8 @@
         },
         "practice2": {
           "title": "第 2 关 · 独立计算填答",
-          "givenLabel": "已知并联电路",
-          "givenFormula": "U = 6\\ \\text{V},\\quad R_1 = 12\\ \\Omega,\\quad R_2 = 24\\ \\Omega\\ \\text{并联}",
+          "givenLabel": "已知并联电路：",
+          "givenFormula": "$U = 6\\ \\text{V}$，$R_1 = 12\\ \\Omega$，$R_2 = 24\\ \\Omega$ 并联",
           "questionText": "请依次填出干路总电流 $I$（单位 $\\text{A}$）和等效总电阻 $R_{\\text{总}}$（单位 $\\Omega$）：",
           "singleInput": false,
           "input1Prefix": "I = ",
@@ -147,7 +147,7 @@
       "procedureId": "PP02",
       "title": "凸透镜三条特殊光线规范作图",
       "exampleTitle": "典型例题：平行主光轴与过光心光线折射作图",
-      "exampleFormula": "\\text{平进焦出，过心不变，实线加箭头}",
+      "exampleFormula": "平进焦出，过心不变，实线加箭头",
       "totalDuration": 14,
       "scratchpadIdleHint": "点击播放，观察凸透镜特殊光线的逐条规范绘制与防错校验",
       "practiceSectionTitle": "趁热打铁 · 光路作图检验",
@@ -173,7 +173,7 @@
           "stepBadge": "步骤 1",
           "appearAt": 0.5,
           "tokens": [
-            { "id": "pp02_t1", "math": "\\text{光线①：平行主光轴；光线②：过光心 } O", "appearAt": 0.5, "dur": 1.3 }
+            { "id": "pp02_t1", "math": "光线①：平行主光轴；光线②：过光心 $O$", "appearAt": 0.5, "dur": 1.3 }
           ]
         },
         {
@@ -181,8 +181,8 @@
           "stepBadge": "步骤 2",
           "appearAt": 4.5,
           "tokens": [
-            { "id": "pp02_t2", "math": "\\text{光线①折射} \\to \\text{过右焦点 } F", "appearAt": 4.5, "dur": 1.2 },
-            { "id": "pp02_t3", "math": "\\text{光线②折射} \\to \\text{方向不变}", "appearAt": 6.6, "dur": 1.2 }
+            { "id": "pp02_t2", "math": "光线①折射 $\\to$ 过右焦点 $F$", "appearAt": 4.5, "dur": 1.2 },
+            { "id": "pp02_t3", "math": "光线②折射 $\\to$ 方向不变", "appearAt": 6.6, "dur": 1.2 }
           ]
         },
         {
@@ -191,7 +191,7 @@
           "appearAt": 10.2,
           "isConclusion": true,
           "tokens": [
-            { "id": "pp02_t4", "math": "\\text{均画实线 + 标向右箭头} \\Rightarrow \\text{交点为实像点 } S'", "appearAt": 10.2, "dur": 1.4 }
+            { "id": "pp02_t4", "math": "均画实线 + 标向右箭头 $\\Rightarrow$ 交点为实像点 $S'$", "appearAt": 10.2, "dur": 1.4 }
           ]
         }
       ],
@@ -202,7 +202,7 @@
           "showStart": 9.8,
           "showEnd": 14.0,
           "tokens": [
-            { "id": "pp02_s1", "math": "\\text{实线} + \\text{直尺} + \\text{箭头} = \\text{满分}", "appearAt": 10.4, "dur": 1.0 }
+            { "id": "pp02_s1", "math": "实线 + 直尺 + 箭头 = 满分", "appearAt": 10.4, "dur": 1.0 }
           ],
           "note": "漏画光线箭头或把实际光线画成虚线是最常见的失分点。"
         }
@@ -221,10 +221,10 @@
       "practices": {
         "practice1": {
           "title": "第 1 关 · 特殊光线口诀辨析",
-          "givenLabel": "已知入射",
-          "givenFormula": "\\text{光线通过凸透镜左侧焦点 } F \\text{ 射向透镜}",
-          "extractedLabel": "折射特征",
-          "extractedFormula": "\\text{折射光线走向} = \\text{？}",
+          "givenLabel": "已知入射：",
+          "givenFormula": "光线通过凸透镜左侧焦点 $F$ 射向透镜",
+          "extractedLabel": "折射特征：",
+          "extractedFormula": "折射光线走向 = ？",
           "questionText": "该入射光线经凸透镜折射后的传播方向为（　　）",
           "options": [
             { "key": "A", "text": "平行于主光轴射出", "isCorrect": true },
@@ -234,7 +234,7 @@
           "correctFeedback": {
             "title": "答对了！光路可逆性掌握很扎实",
             "calcLines": [
-              "\\text{过焦点入射} \\xrightarrow{\\text{凸透镜折射}} \\text{平行于主光轴}"
+              "过焦点入射 $\\xrightarrow{\\text{凸透镜折射}}$ 平行于主光轴"
             ],
             "summary": "口诀“平进焦出，焦进平出，过心不变”三条要烂熟于心。"
           },
@@ -243,8 +243,8 @@
         },
         "practice2": {
           "title": "第 2 关 · 焦距与光路自检",
-          "givenLabel": "光路条件",
-          "givenFormula": "\\text{一束平行于主光轴的光经凸透镜后会聚在距光心 } 10\\ \\text{cm} \\text{ 处}",
+          "givenLabel": "光路条件：",
+          "givenFormula": "一束平行于主光轴的光经凸透镜后会聚在距光心 $10\\ \\text{cm}$ 处",
           "questionText": "该凸透镜的焦距 $f$ 为多少厘米？（仅填数字）",
           "singleInput": true,
           "input1Prefix": "f = ",
@@ -270,7 +270,7 @@
       "procedureId": "PP03",
       "title": "杠杆力臂规范作图",
       "exampleTitle": "典型例题：画杠杆拉力 F₁ 的动力臂 l₁",
-      "exampleFormula": "\\text{找支点 } O \\to \\text{虚线延力线} \\to \\text{过 } O \\text{ 作垂线} \\to \\text{标 } \\perp \\text{ 与 } l_1",
+      "exampleFormula": "找支点 $O$ $\\to$ 虚线延力线 $\\to$ 过 $O$ 作垂线 $\\to$ 标 $\\perp$ 与 $l_1$",
       "totalDuration": 14,
       "scratchpadIdleHint": "点击播放，观察力臂作图如何彻底避开“把杆长当力臂”的误区",
       "practiceSectionTitle": "趁热打铁 · 力臂与平衡检验",
@@ -296,7 +296,7 @@
           "stepBadge": "步骤 1",
           "appearAt": 0.5,
           "tokens": [
-            { "id": "pp03_t1", "math": "\\text{定位支点 } O\\text{，虚线反向延长 } F_1 \\text{ 作用线}", "appearAt": 0.5, "dur": 1.3 }
+            { "id": "pp03_t1", "math": "定位支点 $O$，虚线反向延长 $F_1$ 作用线", "appearAt": 0.5, "dur": 1.3 }
           ]
         },
         {
@@ -304,7 +304,7 @@
           "stepBadge": "步骤 2",
           "appearAt": 4.8,
           "tokens": [
-            { "id": "pp03_t2", "math": "\\text{过 } O \\text{ 作 } F_1 \\text{ 作用线的垂线段}", "appearAt": 4.8, "dur": 1.4 }
+            { "id": "pp03_t2", "math": "过 $O$ 作 $F_1$ 作用线的垂线段", "appearAt": 4.8, "dur": 1.4 }
           ]
         },
         {
@@ -313,7 +313,7 @@
           "appearAt": 9.8,
           "isConclusion": true,
           "tokens": [
-            { "id": "pp03_t3", "math": "\\text{标垂足直角符号 } \\perp \\text{ 与大括号 } l_1", "appearAt": 9.8, "dur": 1.4 }
+            { "id": "pp03_t3", "math": "标垂足直角符号 $\\perp$ 与大括号 $l_1$", "appearAt": 9.8, "dur": 1.4 }
           ]
         }
       ],
@@ -324,7 +324,7 @@
           "showStart": 4.5,
           "showEnd": 9.5,
           "tokens": [
-            { "id": "pp03_s1", "math": "l_1 = d(O,\\ \\text{力线}) \\neq OB", "appearAt": 5.2, "dur": 1.0 }
+            { "id": "pp03_s1", "math": "$l_1 = d(O,\\ \\text{力线}) \\neq OB$", "appearAt": 5.2, "dur": 1.0 }
           ],
           "note": "只有当力垂直于杠杆 $OB$ 时，力臂才等于 $OB$（即最大力臂）。"
         }
@@ -343,10 +343,10 @@
       "practices": {
         "practice1": {
           "title": "第 1 关 · 最小动力作图辨析",
-          "givenLabel": "已知条件",
-          "givenFormula": "\\text{杠杆 } OAB \\text{ 绕 } O \\text{ 转动，在 } B \\text{ 端施加最小动力 } F_{\\min}",
-          "extractedLabel": "作图关键",
-          "extractedFormula": "l_{\\max} = \\text{？}",
+          "givenLabel": "已知条件：",
+          "givenFormula": "杠杆 $OAB$ 绕 $O$ 转动，在 $B$ 端施加最小动力 $F_{\\min}$",
+          "extractedLabel": "作图关键：",
+          "extractedFormula": "$l_{\\max} = ?$",
           "questionText": "为使施加在 $B$ 端的动力最小，最大动力臂 $l_{\\max}$ 应取（　　）",
           "options": [
             { "key": "A", "text": "连接支点 $O$ 与作用点 $B$ 的线段 $OB$", "isCorrect": true },
@@ -356,7 +356,7 @@
           "correctFeedback": {
             "title": "准确无误！",
             "calcLines": [
-              "F_1 l_1 = F_2 l_2 \\implies l_1 \\text{ 最大（即 } OB\\text{）时，} F_1 \\text{ 最小}"
+              "$F_1 l_1 = F_2 l_2 \\implies l_1$ 最大（即 $OB$）时，$F_1$ 最小"
             ],
             "summary": "连 $OB$ 得最大力臂，再过 $B$ 作 $OB$ 垂线即可定最小动力方向。"
           },
@@ -365,8 +365,8 @@
         },
         "practice2": {
           "title": "第 2 关 · 杠杆平衡定量计算",
-          "givenLabel": "平衡杠杆",
-          "givenFormula": "F_2 = 60\\ \\text{N},\\quad l_2 = 20\\ \\text{cm},\\quad l_1 = 30\\ \\text{cm}",
+          "givenLabel": "平衡杠杆：",
+          "givenFormula": "$F_2 = 60\\ \\text{N}$，$l_2 = 20\\ \\text{cm}$，$l_1 = 30\\ \\text{cm}$",
           "questionText": "根据杠杆平衡条件 $F_1 l_1 = F_2 l_2$，使杠杆平衡所需的动力 $F_1$ 为多少牛？（仅填数字）",
           "singleInput": true,
           "input1Prefix": "F₁ = ",

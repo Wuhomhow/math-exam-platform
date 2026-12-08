@@ -18,10 +18,12 @@
       return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
+    const PHYSICS_CHAPTER_TITLE_RE = /机械运动|声现象|物态变化|光现象|透镜|质量与密度|运动和力|压强|浮力|功和机械能|简单机械|内能|电流和电路|电压\s*电阻|欧姆定律|电功率|生活用电|电与磁|电磁波|信息的传递|能源与可持续发展/;
+
     function inferAcademicLocation(chapter) {
       const value = String(chapter || '').trim();
 
-      const m = value.match(/^(六年级|小学六年级|初一|初二|初三|高一|高二|高三|七年级|八年级|九年级)\s*(上册|下册)?\s*(.*)$/);
+      const m = value.match(/^(六年级|小学六年级|初一|初二|初三|高一|高二|高三|七年级|八年级|九年级)\s*(上册|下册|全一册)?\s*(.*)$/);
       if (m) {
         const gradeMap = { '小学六年级': '六年级', '七年级': '初一', '八年级': '初二', '九年级': '初三' };
         return {
@@ -29,6 +31,19 @@
           semester: m[2] || '上册',
           label: (m[3] || value).trim()
         };
+      }
+
+      const isPhyCtx = (typeof isPhysicsSubject === 'function' && isPhysicsSubject()) || PHYSICS_CHAPTER_TITLE_RE.test(value);
+      if (isPhyCtx) {
+        if (/^[1-6]\./.test(value) || /^第[一二三四五六]章/.test(value)) {
+          return { grade: '初二', semester: '上册', label: value };
+        }
+        if (/^(?:7|8|9|10|11|12)\./.test(value) || /^第(?:七|八|九|十|十一|十二)章/.test(value)) {
+          return { grade: '初二', semester: '下册', label: value };
+        }
+        if (/^(?:1[3-9]|2[0-2])\./.test(value) || /^第(?:十[三四五六七八九]|二十[一二]?)章/.test(value)) {
+          return { grade: '初三', semester: '全一册', label: value };
+        }
       }
 
       if (/^(13|14|15|16|17|18)\./.test(value) || /^第十[三四五六七八]章/.test(value)) {
@@ -59,7 +74,7 @@
         '六年级': { '上册': 'bg-amber-50/80 text-amber-800 border border-amber-200/70', '下册': 'bg-amber-50/80 text-amber-800 border border-amber-200/70' },
         '初一': { '上册': 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]', '下册': 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]' },
         '初二': { '上册': 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/70', '下册': 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/70' },
-        '初三': { '上册': 'bg-purple-50/80 text-purple-700 border border-purple-200/70', '下册': 'bg-purple-50/80 text-purple-700 border border-purple-200/70' },
+        '初三': { '上册': 'bg-purple-50/80 text-purple-700 border border-purple-200/70', '下册': 'bg-purple-50/80 text-purple-700 border border-purple-200/70', '全一册': 'bg-purple-50/80 text-purple-700 border border-purple-200/70' },
         '高一': { '上册': 'bg-rose-50 text-rose-800 border border-rose-200', '下册': 'bg-pink-50 text-pink-800 border border-pink-200' },
         '高二': { '上册': 'bg-emerald-50 text-emerald-800 border border-emerald-200', '下册': 'bg-green-50 text-green-800 border border-green-200' },
         '高三': { '上册': 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]', '下册': 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]' }
@@ -156,6 +171,37 @@
 
     function getChapterGroup(grade, chapter) {
       const ch = String(chapter || '').trim();
+      const isPhyCtx = (typeof isPhysicsSubject === 'function' && isPhysicsSubject()) || PHYSICS_CHAPTER_TITLE_RE.test(ch);
+      if (isPhyCtx) {
+        const phyMap = [
+          [/^1\.|第一章|机械运动/, '第一章 机械运动'],
+          [/^2\.|第二章|声现象/, '第二章 声现象'],
+          [/^3\.|第三章|物态变化/, '第三章 物态变化'],
+          [/^4\.|第四章|光现象/, '第四章 光现象'],
+          [/^5\.|第五章|透镜/, '第五章 透镜及其应用'],
+          [/^6\.|第六章|质量与密度/, '第六章 质量与密度'],
+          [/^7\.|第七章(?!.*运动)/, '第七章 力'],
+          [/^8\.|第八章|运动和力/, '第八章 运动和力'],
+          [/^9\.|第九章|压强/, '第九章 压强'],
+          [/^10\.|第十章|浮力/, '第十章 浮力'],
+          [/^11\.|第十一章|功和机械能/, '第十一章 功和机械能'],
+          [/^12\.|第十二章|简单机械/, '第十二章 简单机械'],
+          [/^13\.|第十三章|内能(?!的利用)/, '第十三章 内能'],
+          [/^14\.|第十四章|内能的利用/, '第十四章 内能的利用'],
+          [/^15\.|第十五章|电流和电路/, '第十五章 电流和电路'],
+          [/^16\.|第十六章|电压\s*电阻/, '第十六章 电压 电阻'],
+          [/^17\.|第十七章|欧姆定律/, '第十七章 欧姆定律'],
+          [/^18\.|第十八章|电功率/, '第十八章 电功率'],
+          [/^19\.|第十九章|生活用电/, '第十九章 生活用电'],
+          [/^20\.|第二十章|电与磁/, '第二十章 电与磁'],
+          [/^21\.|第二十一章|电磁波|信息的传递/, '第二十一章 电磁波及其应用'],
+          [/^22\.|第二十二章|能源与可持续发展/, '第二十二章 能源与可持续发展']
+        ];
+        for (const [re, name] of phyMap) {
+          if (re.test(ch)) return name;
+        }
+        return null;
+      }
       if (grade === '六年级') {
         const loc = inferAcademicLocation(ch);
         const label = String(loc.label || ch).trim();
@@ -195,7 +241,11 @@
         if (ch.startsWith('17.') || ch.includes('第十七')) return '第十七章 因式分解';
         if (ch.startsWith('18.') || ch.includes('第十八')) return '第十八章 分式';
         if (ch.startsWith('19.') || ch.includes('第十九')) return '第十九章 二次根式';
-        if (ch.startsWith('20.') || ch.includes('第二十')) return '第二十章 勾股定理';
+        if (ch.startsWith('20.') || ch.includes('第二十章')) return '第二十章 勾股定理';
+        if (ch.startsWith('21.') || ch.includes('第二十一章')) return '第二十一章 四边形';
+        if (ch.startsWith('22.') || ch.includes('第二十二章')) return '第二十二章 函数';
+        if (ch.startsWith('23.') || ch.includes('第二十三章')) return '第二十三章 一次函数';
+        if (ch.startsWith('24.') || ch.includes('第二十四章')) return '第二十四章 数据的分析';
       } else if (grade === '初三') {
         if (ch.startsWith('25.') || ch.includes('第二十五')) return '第二十五章 一元二次方程';
         if (ch.startsWith('26.') || ch.includes('第二十六')) return '第二十六章 二次函数';
@@ -635,6 +685,67 @@
         });
       });
 
+      // 4. 初中物理平台精选示范卷 (PHYSICS_FEATURED_PAPERS - 物理)
+      const physicsFeaturedDemos = [
+        {
+          id: 'featured_phy_g8_optics_mech',
+          subject: 'physics',
+          sourceType: 'featured',
+          title: '八年级物理 · 声光热与力学核心专题示范卷',
+          subtitle: '初二全学年 · 覆盖单选/填空/作图/实验探究/综合能力题',
+          grade: '初二',
+          semester: '下册',
+          tags: ['平台精选', '物理示范', '广东中考题型'],
+          questionIds: [
+            'phy_g8a_c1_choice_01',
+            'phy_g8a_c2_choice_01',
+            'phy_g8a_c3_choice_01',
+            'phy_g8a_c4_blank_01',
+            'phy_g8a_c6_blank_01',
+            'phy_g8a_c5_draw_01',
+            'phy_g8b_c12_draw_01',
+            'phy_g8b_c10_exp_01',
+            'phy_g8b_c12_comp_01'
+          ],
+          paperOrderMode: 'type',
+          paperViewMode: 'student',
+          isDoubleColumn: false,
+          answerSpaceHeights: {},
+          order: 400
+        },
+        {
+          id: 'featured_phy_g9_electricity_std',
+          subject: 'physics',
+          sourceType: 'featured',
+          title: '九年级物理 · 欧姆定律与电学综合达标卷',
+          subtitle: '初三全一册 · 广东中考六大题型标准示范',
+          grade: '初三',
+          semester: '全一册',
+          tags: ['平台精选', '电学专题', '广东中考题型'],
+          questionIds: [
+            'phy_g9_c13_choice_01',
+            'phy_g9_c20_choice_01',
+            'phy_g9_c21_choice_01',
+            'phy_g9_c17_blank_01',
+            'phy_g9_c17_exp_01',
+            'phy_g9_c17_calc_01',
+            'phy_g9_c17_calc_02',
+            'phy_g9_c17_calc_03',
+            'phy_g9_c18_comp_01'
+          ],
+          paperOrderMode: 'type',
+          paperViewMode: 'student',
+          isDoubleColumn: false,
+          answerSpaceHeights: {},
+          order: 401
+        }
+      ];
+      physicsFeaturedDemos.forEach(p => {
+        if (seenIds.has(p.id)) return;
+        seenIds.add(p.id);
+        result.push(p);
+      });
+
       const gradeOrder = ['六年级', '初一', '初二', '初三', '高一', '高二', '高三', '其他年级'];
       const chapterPapers = [...chapterMap.values()].filter(p => p.questionIds.length > 0);
       result.push(...chapterPapers);
@@ -896,8 +1007,8 @@
 
     // Application State (Cold-start empty basket; featured papers live in 我的组卷 -> 平台精选)
     const state = {
-      currentSubject: 'math', // 'math' | 'english' (always defaults to math on cold start)
-      currentView: 'bank', // 'bank' | 'myPapers' | 'paper' | 'graph' | 'procedural'
+      currentSubject: 'math', // 'math' | 'physics' | 'english' (always defaults to math on cold start)
+      currentView: 'bank', // 'bank' | 'myPapers' | 'paper' | 'graph' | 'procedural' | 'vocab'
       selectedIds: new Set(),
       englishSelectedIds: new Set(),
       myPapers: [],
@@ -963,7 +1074,12 @@
     }
     try {
       const lastView = localStorage.getItem(LAST_VIEW_STORAGE_KEY);
-      if (lastView === 'bank' || lastView === 'paper' || lastView === 'myPapers' || lastView === 'graph' || lastView === 'procedural') state.currentView = lastView;
+      if (lastView === 'bank' || lastView === 'paper' || lastView === 'myPapers' || lastView === 'graph' || lastView === 'procedural') {
+        state.currentView = lastView;
+      } else if (lastView === 'vocab') {
+        const isVocabHash = typeof location !== 'undefined' && /^#\/en\/vocab(?:\/|$)/.test(location.hash || '');
+        state.currentView = isVocabHash ? 'vocab' : 'bank';
+      }
     } catch (error) {
       // Open the default question bank when browser storage is unavailable.
     }
@@ -1063,6 +1179,36 @@
       _kpNodeOrderCache = null;
     }
     window.swapMathPhysicsState = swapMathPhysicsState;
+
+    function getPhysicsBasketCount() {
+      if (isPhysicsSubject()) return state.selectedIds.size;
+      if (_subjectCtxCache.physics && _subjectCtxCache.physics.selectedIds instanceof Set) {
+        return _subjectCtxCache.physics.selectedIds.size;
+      }
+      try {
+        const raw = localStorage.getItem(PHYSICS_BASKET_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.length : 0;
+      } catch (_) {
+        return 0;
+      }
+    }
+    window.getPhysicsBasketCount = getPhysicsBasketCount;
+
+    function getMathBasketCount() {
+      if (state.currentSubject === 'math') return state.selectedIds.size;
+      if (_subjectCtxCache.math && _subjectCtxCache.math.selectedIds instanceof Set) {
+        return _subjectCtxCache.math.selectedIds.size;
+      }
+      try {
+        const raw = localStorage.getItem(BASKET_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.length : 0;
+      } catch (_) {
+        return 0;
+      }
+    }
+    window.getMathBasketCount = getMathBasketCount;
 
     function getActiveSelectedIds() {
       return isEnglishSubject() ? state.englishSelectedIds : state.selectedIds;
@@ -1297,7 +1443,7 @@
 
     // 根据所选题目考点自动生成试卷名称（如「圆的周长（20261206）」或「圆的周长、圆的面积等（20261206）」）
     function generatePaperTitleFromKps(questionIds, subject = null, dateObj = null) {
-      const targetSubject = subject || (isEnglishSubject() ? 'english' : 'math');
+      const targetSubject = subject || (isEnglishSubject() ? 'english' : (isPhysicsSubject() ? 'physics' : 'math'));
       const d = dateObj instanceof Date ? dateObj : new Date();
       const pad = n => String(n).padStart(2, '0');
       const dateStamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
@@ -1327,7 +1473,12 @@
         return `${ranked[0].name}等（${dateStamp}）`;
       }
 
-      const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+      const srcBank = targetSubject === 'physics'
+        ? (window.PHYSICS_QUESTION_BANK || (isPhysicsSubject() ? window.QUESTION_BANK : []) || [])
+        : ((window.__MATH_DATA_SNAPSHOT__ && Array.isArray(window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK))
+            ? window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK
+            : (window.QUESTION_BANK || []));
+      const byId = new Map(srcBank.map(q => [q.id, q]));
       const ids = Array.isArray(questionIds) ? questionIds : [...state.selectedIds];
       const kpStats = new Map();
       let totalValid = 0;
@@ -1383,16 +1534,21 @@
     function resolveEffectivePaperTitle(options = {}) {
       const shared = options.sharedPaper || null;
       if (shared && (shared.title || '').trim()) return shared.title.trim();
-      const isEn = options.subject ? options.subject === 'english' : (shared ? shared.subject === 'english' : isEnglishSubject());
+      const targetSub = options.subject
+        || (shared ? shared.subject : null)
+        || state.currentSubject
+        || 'math';
+      const isEn = targetSub === 'english';
+      const isPhy = targetSub === 'physics';
       const custom = (isEn ? (state.englishPaperTitle || '') : (state.paperTitle || '')).trim();
       if (custom) return custom;
       const qIds = Array.isArray(options.questionIds)
         ? options.questionIds
         : (shared ? (shared.questionIds || []) : [...(isEn ? state.englishSelectedIds : state.selectedIds)]);
       if (qIds.length > 0) {
-        return generatePaperTitleFromKps(qIds, isEn ? 'english' : 'math');
+        return generatePaperTitleFromKps(qIds, isEn ? 'english' : (isPhy ? 'physics' : 'math'));
       }
-      return isEn ? '初中英语练习卷' : '题典网智能组卷';
+      return isEn ? '初中英语练习卷' : (isPhy ? '初中物理练习卷' : '题典网智能组卷');
     }
     window.resolveEffectivePaperTitle = resolveEffectivePaperTitle;
 

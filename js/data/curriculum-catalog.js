@@ -1090,6 +1090,167 @@
     ]
   },
   {
+    "id": "g8_c21",
+    "grade": "初二",
+    "procGrade": "八年级",
+    "semester": "下册",
+    "chapterGroup": "第二十一章 四边形",
+    "aliases": [
+      "第二十一章 四边形",
+      "第21章 四边形"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g8_c21_s1",
+        "code": "21.1",
+        "title": "21.1 四边形及多边形",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c21_s2",
+        "code": "21.2",
+        "title": "21.2 平行四边形",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c21_s3",
+        "code": "21.3",
+        "title": "21.3 特殊的平行四边形",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c21_fallback",
+        "code": "21.综合",
+        "title": "第二十一章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g8_c22",
+    "grade": "初二",
+    "procGrade": "八年级",
+    "semester": "下册",
+    "chapterGroup": "第二十二章 函数",
+    "aliases": [
+      "第二十二章 函数",
+      "第22章 函数"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g8_c22_s1",
+        "code": "22.1",
+        "title": "22.1 函数的概念",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c22_s2",
+        "code": "22.2",
+        "title": "22.2 函数的表示",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c22_fallback",
+        "code": "22.综合",
+        "title": "第二十二章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g8_c23",
+    "grade": "初二",
+    "procGrade": "八年级",
+    "semester": "下册",
+    "chapterGroup": "第二十三章 一次函数",
+    "aliases": [
+      "第二十三章 一次函数",
+      "第23章 一次函数"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g8_c23_s1",
+        "code": "23.1",
+        "title": "23.1 一次函数的概念",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c23_s2",
+        "code": "23.2",
+        "title": "23.2 一次函数的图象和性质",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c23_s3",
+        "code": "23.3",
+        "title": "23.3 一次函数与方程（组）、不等式",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c23_s4",
+        "code": "23.4",
+        "title": "23.4 实际问题与一次函数",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c23_fallback",
+        "code": "23.综合",
+        "title": "第二十三章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g8_c24",
+    "grade": "初二",
+    "procGrade": "八年级",
+    "semester": "下册",
+    "chapterGroup": "第二十四章 数据的分析",
+    "aliases": [
+      "第二十四章 数据的分析",
+      "第24章 数据的分析"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g8_c24_s1",
+        "code": "24.1",
+        "title": "24.1 数据的集中趋势",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c24_s2",
+        "code": "24.2",
+        "title": "24.2 数据的离散程度",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c24_fallback",
+        "code": "24.综合",
+        "title": "第二十四章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
     "id": "g9_c25",
     "grade": "初三",
     "procGrade": "九年级",

@@ -28,3 +28,6 @@ jobs:
 
       - name: Run English bank quality & schema audit
         run: python3 scripts/check-english-quality.py
+
+      - name: Run physics bank quality & schema audit
+        run: python3 scripts/check-physics-quality.py

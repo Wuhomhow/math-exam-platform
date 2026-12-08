@@ -177,11 +177,19 @@
     return spState.subject === 'english';
   }
 
+  function isPhysicsMode() {
+    return spState.subject === 'physics';
+  }
+
   function getQuestionById(qid, subjectOverride = null) {
     const sub = subjectOverride || spState.subject;
     if (sub === 'english') {
       if (!Array.isArray(window.ENGLISH_QUESTION_BANK)) return null;
       return window.ENGLISH_QUESTION_BANK.find(q => q && q.id === qid) || null;
+    }
+    if (sub === 'physics' && Array.isArray(window.PHYSICS_QUESTION_BANK)) {
+      const hit = window.PHYSICS_QUESTION_BANK.find(q => q && q.id === qid);
+      if (hit) return hit;
     }
     if (!Array.isArray(window.QUESTION_BANK)) return null;
     return window.QUESTION_BANK.find(q => q && q.id === qid) || null;
@@ -215,7 +223,8 @@
 
   function isCalcQuestion(q) {
     if (!q) return false;
-    return q.type === 'calc' || q.type === 'answer' || q.type === 'solution' || q.typeName === '解答题';
+    return ['calc', 'answer', 'solution', 'draw', 'experiment', 'comprehensive'].includes(q.type)
+      || ['解答题', '计算题', '作图题', '实验探究题', '综合能力题'].includes(q.typeName);
   }
 
   function getEffectiveLayout(q) {
@@ -243,7 +252,10 @@
     if (q.type === 'choice' || q.typeName === '单选题') return '选';
     if (q.type === 'blank' || q.typeName === '填空题') return '填';
     if (q.type === 'judge' || q.typeName === '判断题') return '判';
-    return '解';
+    if (q.type === 'draw' || q.typeName === '作图题') return '图';
+    if (q.type === 'experiment' || q.typeName === '实验探究题') return '实';
+    if (q.type === 'comprehensive' || q.typeName === '综合能力题') return '综';
+    return isPhysicsMode() ? '算' : '解';
   }
 
   function getInkConfig() {
@@ -321,10 +333,16 @@
         return `shared:${hashScopeString(base)}`;
       }
       const isEn = typeof window.isEnglishSubject === 'function' && window.isEnglishSubject();
+      const isPhy = typeof window.isPhysicsSubject === 'function' && window.isPhysicsSubject();
       if (isEn) {
         if (state.englishActivePaperId) return `en_paper:${state.englishActivePaperId}`;
         const enSig = `${state.englishPaperTitle || ''}|${ids}`;
         return `en_draft:${hashScopeString(enSig)}`;
+      }
+      if (isPhy) {
+        if (state.activePaperId) return `phy_paper:${state.activePaperId}`;
+        const phySig = `${state.paperTitle || ''}|${ids}`;
+        return `phy_draft:${hashScopeString(phySig)}`;
       }
       if (state.activePaperId) {
         return `paper:${state.activePaperId}`;
@@ -344,13 +362,13 @@
   }
 
   function open(questionId, contextIds = null, options = null) {
-    let targetSubject = (options && typeof options === 'object' && options.subject === 'english')
-      ? 'english'
-      : ((options && typeof options === 'object' && options.subject === 'math')
-          ? 'math'
-          : (typeof window.isEnglishSubject === 'function' && window.isEnglishSubject() ? 'english' : 'math'));
-    if (targetSubject === 'math' && !getQuestionById(questionId, 'math') && getQuestionById(questionId, 'english')) {
-      targetSubject = 'english';
+    const optSub = options && typeof options === 'object' ? options.subject : '';
+    let targetSubject = (optSub === 'english' || optSub === 'physics' || optSub === 'math')
+      ? optSub
+      : (String(questionId || '').startsWith('phy_') ? 'physics' : (typeof window.isEnglishSubject === 'function' && window.isEnglishSubject() ? 'english' : (typeof window.isPhysicsSubject === 'function' && window.isPhysicsSubject() ? 'physics' : 'math')));
+    if (targetSubject === 'math' && !getQuestionById(questionId, 'math')) {
+      if (getQuestionById(questionId, 'physics')) targetSubject = 'physics';
+      else if (getQuestionById(questionId, 'english')) targetSubject = 'english';
     } else if (targetSubject === 'english' && !getQuestionById(questionId, 'english') && getQuestionById(questionId, 'math')) {
       targetSubject = 'math';
     }
@@ -366,7 +384,10 @@
     const rawScope = typeof options === 'string'
       ? options
       : (options && typeof options.scopeKey === 'string' ? options.scopeKey : '');
-    spState.scopeKey = rawScope.trim() || (targetSubject === 'english' ? 'en_bank' : 'bank');
+    const trimmedScope = rawScope.trim();
+    spState.scopeKey = targetSubject === 'physics'
+      ? (trimmedScope && trimmedScope !== 'bank' ? (trimmedScope.startsWith('phy_') || trimmedScope.startsWith('shared:') ? trimmedScope : `phy_${trimmedScope}`) : 'phy_bank')
+      : (trimmedScope || (targetSubject === 'english' ? 'en_bank' : 'bank'));
 
     const idx = validList.indexOf(questionId);
     spState.playlistIds = idx >= 0 ? validList : [questionId, ...validList];

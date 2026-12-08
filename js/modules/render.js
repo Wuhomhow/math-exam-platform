@@ -161,6 +161,56 @@ function getDifficultyBadgeClass(diff) {
     }
     window.ensureEnglishBankLoaded = ensureEnglishBankLoaded;
 
+    const _lazyStylesheetCache = new Map();
+    function loadStylesheetAssetOnce(href) {
+      if (_lazyStylesheetCache.has(href)) return _lazyStylesheetCache.get(href);
+      const existing = document.querySelector(`link[rel="stylesheet"][href="${href}"]`);
+      if (existing && existing.dataset.loaded === 'true') {
+        const done = Promise.resolve();
+        _lazyStylesheetCache.set(href, done);
+        return done;
+      }
+      const promise = new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.onload = () => {
+          link.dataset.loaded = 'true';
+          resolve();
+        };
+        link.onerror = () => {
+          _lazyStylesheetCache.delete(href);
+          if (link.parentNode) link.parentNode.removeChild(link);
+          reject(new Error(`Failed to load stylesheet: ${href}`));
+        };
+        document.head.appendChild(link);
+      });
+      _lazyStylesheetCache.set(href, promise);
+      return promise;
+    }
+
+    let _englishVocabPromise = null;
+    function ensureEnglishVocabLoaded() {
+      if (window.EnglishVocabModule && Array.isArray(window.ENGLISH_VOCAB_WORDS) && window.ENGLISH_VOCAB_WORDS.length > 0) {
+        return Promise.resolve();
+      }
+      if (_englishVocabPromise) return _englishVocabPromise;
+      _englishVocabPromise = (async () => {
+        await Promise.all([
+          loadStylesheetAssetOnce('css/english-vocab.css'),
+          loadScriptAssetOnce('js/data/english-vocab-words.js')
+        ]);
+        await loadScriptAssetOnce('js/modules/english-vocab.js');
+      })().catch((err) => {
+        _englishVocabPromise = null;
+        console.error(err);
+        if (typeof showToast === 'function') showToast('高频词句模块加载失败，请重试', 'warn');
+        throw err;
+      });
+      return _englishVocabPromise;
+    }
+    window.ensureEnglishVocabLoaded = ensureEnglishVocabLoaded;
+
     let _englishImageBase64Promise = null;
     function ensureEnglishImageBase64Loaded() {
       if (window._englishImageBase64Loaded) return Promise.resolve();
@@ -208,8 +258,7 @@ function getDifficultyBadgeClass(diff) {
         'js/data/physics-question-catalog-map.js',
         'js/data/physics-procedural-knowledge.js',
         'js/data/physics-question-procedures.js',
-        'js/data/physics-procedural-dynamic-demos.js',
-        'js/data/images-base64-phy.js'
+        'js/data/physics-procedural-dynamic-demos.js'
       ];
       _physicsDataPromise = Promise.all(assets.map(src => loadScriptAssetOnce(src))).then(() => {
         window._physicsDataLoaded = true;
@@ -222,6 +271,21 @@ function getDifficultyBadgeClass(diff) {
       return _physicsDataPromise;
     }
     window.ensurePhysicsDataLoaded = ensurePhysicsDataLoaded;
+
+    let _physicsImageBase64Promise = null;
+    function ensurePhysicsImageBase64Loaded() {
+      if (window._physicsImageBase64Loaded) return Promise.resolve();
+      if (_physicsImageBase64Promise) return _physicsImageBase64Promise;
+      _physicsImageBase64Promise = loadScriptAssetOnce('js/data/images-base64-phy.js').then(() => {
+        window._physicsImageBase64Loaded = true;
+      }).catch((err) => {
+        _physicsImageBase64Promise = null;
+        console.error(err);
+        throw err;
+      });
+      return _physicsImageBase64Promise;
+    }
+    window.ensurePhysicsImageBase64Loaded = ensurePhysicsImageBase64Loaded;
 
     let _activeDataSubject = 'math';
     function _ensureMathDataSnapshot() {
@@ -244,6 +308,9 @@ function getDifficultyBadgeClass(diff) {
       const target = subject === 'physics' ? 'physics' : 'math';
       _ensureMathDataSnapshot();
       if (_activeDataSubject === target) return;
+      if (window.GraphState && typeof window.GraphState.savePersisted === 'function') {
+        window.GraphState.savePersisted(_activeDataSubject);
+      }
       if (typeof window.swapMathPhysicsState === 'function') {
         window.swapMathPhysicsState(_activeDataSubject, target);
       }
@@ -275,6 +342,9 @@ function getDifficultyBadgeClass(diff) {
       }
       _activeDataSubject = target;
       _pedagogyTagCache = null;
+      if (typeof window.clearSimilarityCache === 'function') {
+        window.clearSimilarityCache();
+      }
       if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.clearCache === 'function') {
         window.CurriculumCatalogService.clearCache();
       }
@@ -283,19 +353,15 @@ function getDifficultyBadgeClass(diff) {
         window.GraphData.init();
       }
       if (window.GraphState) {
-        window.GraphState.gradeFilter = 'all';
-        window.GraphState.semesterFilter = 'all';
-        window.GraphState.domainFilter = 'all';
-        window.GraphState.searchQuery = '';
-        window.GraphState.qTypeFilter = 'all';
-        window.GraphState.qDiffFilter = 'all';
-        window.GraphState.qSelectedKpIds = [];
-        window.GraphState.qPage = 1;
-        const roots = window.GraphData ? window.GraphData.getChildren(null) : [];
-        window.GraphState.expandedIds = new Set(roots.map(r => r.id));
+        if (typeof window.GraphState.loadPersisted === 'function') {
+          window.GraphState.loadPersisted(target);
+        }
         if (window.GraphFilter && typeof window.GraphFilter.ensureSelectedNodeVisible === 'function') {
           window.GraphFilter.ensureSelectedNodeVisible();
         }
+      }
+      if (window.ProceduralView && typeof window.ProceduralView.onSubjectChange === 'function') {
+        window.ProceduralView.onSubjectChange(target);
       }
     }
     window.activateSubjectDataContext = activateSubjectDataContext;
@@ -344,6 +410,13 @@ function getDifficultyBadgeClass(diff) {
       }
       const procGrade7 = document.querySelector('#procGradePills [data-grade="七年级"]');
       if (procGrade7) procGrade7.classList.toggle('hidden', isPhy);
+      const firstGraphTypeBtn = document.querySelector('#graphRelatedQuestionsSection .graph-q-type-btn');
+      const graphTypeWrap = firstGraphTypeBtn ? firstGraphTypeBtn.parentElement : null;
+      if (graphTypeWrap) {
+        graphTypeWrap.innerHTML = isPhy
+          ? '<span class="text-slate-500 font-medium">题型：</span><button type="button" class="graph-q-type-btn filter-type-btn is-active" data-q-type="all">全部</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="choice">单选题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="blank">填空题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="draw">作图题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="experiment">实验探究题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="calc">计算题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="comprehensive">综合能力题</button>'
+          : '<span class="text-slate-500 font-medium">题型：</span><button type="button" class="graph-q-type-btn filter-type-btn is-active" data-q-type="all">全部</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="choice">单选题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="blank">填空题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="calc">解答题</button>';
+      }
     }
     window.applySubjectFilterToolbar = applySubjectFilterToolbar;
 
@@ -368,8 +441,10 @@ function getDifficultyBadgeClass(diff) {
       }
       document.getElementById('navGraphBtn')?.classList.toggle('hidden', isEn);
       document.getElementById('navProceduralBtn')?.classList.toggle('hidden', isEn);
+      document.getElementById('navVocabBtn')?.classList.toggle('hidden', !isEn);
       document.getElementById('mobileNavGraph')?.classList.toggle('hidden', isEn);
       document.getElementById('mobileNavProcedural')?.classList.toggle('hidden', isEn);
+      document.getElementById('mobileNavVocab')?.classList.toggle('hidden', !isEn);
     }
     window.syncSubjectSwitcherUi = syncSubjectSwitcherUi;
 
@@ -378,14 +453,24 @@ function getDifficultyBadgeClass(diff) {
       const next = subject === 'english' ? 'english' : (subject === 'physics' ? 'physics' : 'math');
       const token = ++_subjectSwitchToken;
       const changed = state.currentSubject !== next;
+      const isDirectEnglishVocab = next === 'english' && options.targetView === 'vocab';
+
+      if (state.currentSubject === 'english' && next !== 'english' && state.currentView === 'vocab') {
+        if (window.EnglishVocabModule && typeof window.EnglishVocabModule.onLeaveView === 'function') {
+          window.EnglishVocabModule.onLeaveView();
+        }
+        state.currentView = 'bank';
+      }
 
       if (next === 'english') {
-        try {
-          await ensureEnglishBankLoaded();
-        } catch (err) {
-          return;
+        if (!isDirectEnglishVocab) {
+          try {
+            await ensureEnglishBankLoaded();
+          } catch (err) {
+            return;
+          }
+          if (token !== _subjectSwitchToken) return;
         }
-        if (token !== _subjectSwitchToken) return;
       } else if (next === 'physics') {
         try {
           await ensurePhysicsDataLoaded();
@@ -406,7 +491,7 @@ function getDifficultyBadgeClass(diff) {
         if (state.currentView === 'graph' || state.currentView === 'procedural') {
           state.currentView = 'bank';
         }
-        if (window.EnglishBank) {
+        if (window.EnglishBank && Array.isArray(window.ENGLISH_QUESTION_BANK) && window.ENGLISH_QUESTION_BANK.length > 0) {
           window.EnglishBank.buildCatalogTree();
         }
       } else {
@@ -427,7 +512,8 @@ function getDifficultyBadgeClass(diff) {
         const targetView = options.targetView || state.currentView || 'bank';
         switchView(targetView, {
           skipHashSync: Boolean(options.skipHashSync),
-          keepSharedSession: Boolean(options.keepSharedSession)
+          keepSharedSession: Boolean(options.keepSharedSession),
+          vocabWordId: options.vocabWordId
         });
         if (targetView === 'bank') {
           renderQuestionList();
@@ -452,8 +538,12 @@ function getDifficultyBadgeClass(diff) {
       const isEn = isEnglishSubject();
       const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
       const isFeat = window.MyPapersModule && typeof window.MyPapersModule.getActiveTab === 'function' && window.MyPapersModule.getActiveTab() === 'featured';
+      const vocabWordId = window.EnglishVocabModule && typeof window.EnglishVocabModule.getCurrentWordId === 'function'
+        ? window.EnglishVocabModule.getCurrentWordId()
+        : null;
       const routeMap = isEn ? {
         bank: '#/en/bank',
+        vocab: vocabWordId ? `#/en/vocab/${vocabWordId}` : '#/en/vocab',
         myPapers: isFeat ? '#/en/papers/featured' : '#/en/papers',
         paper: '#/en/paper'
       } : isPhy ? {
@@ -479,10 +569,14 @@ function getDifficultyBadgeClass(diff) {
     window.syncAppUrlHash = syncAppUrlHash;
 
     function switchView(viewName, options = {}) {
-      if (viewName !== 'paper' && viewName !== 'myPapers' && viewName !== 'graph' && viewName !== 'procedural') viewName = 'bank';
+      if (viewName !== 'paper' && viewName !== 'myPapers' && viewName !== 'graph' && viewName !== 'procedural' && viewName !== 'vocab') viewName = 'bank';
+      if (viewName === 'vocab' && !isEnglishSubject()) viewName = 'bank';
       const prevView = state.currentView;
       if (prevView === 'procedural' && viewName !== 'procedural' && window.ProceduralView && typeof window.ProceduralView.suspendCurrentDetailState === 'function') {
         window.ProceduralView.suspendCurrentDetailState();
+      }
+      if (prevView === 'vocab' && viewName !== 'vocab' && window.EnglishVocabModule && typeof window.EnglishVocabModule.onLeaveView === 'function') {
+        window.EnglishVocabModule.onLeaveView();
       }
       if (viewName !== 'paper' || !options.keepSharedSession) {
         state.sharedPaperSession = null;
@@ -496,6 +590,7 @@ function getDifficultyBadgeClass(diff) {
       document.getElementById('viewQuestionBank')?.classList.toggle('hidden', viewName !== 'bank');
       document.getElementById('viewKnowledgeGraph')?.classList.toggle('hidden', viewName !== 'graph');
       document.getElementById('viewProceduralKnowledge')?.classList.toggle('hidden', viewName !== 'procedural');
+      document.getElementById('viewEnglishVocab')?.classList.toggle('hidden', viewName !== 'vocab');
       document.getElementById('viewMyPapers')?.classList.toggle('hidden', viewName !== 'myPapers');
       document.getElementById('viewPaperPreview')?.classList.toggle('hidden', viewName !== 'paper');
 
@@ -503,23 +598,47 @@ function getDifficultyBadgeClass(diff) {
       const bankBtn = document.getElementById('navBankBtn');
       const graphBtn = document.getElementById('navGraphBtn');
       const procBtn = document.getElementById('navProceduralBtn');
+      const vocabBtn = document.getElementById('navVocabBtn');
       const paperBtn = document.getElementById('navPaperBtn');
       if (bankBtn) bankBtn.classList.toggle('is-active', viewName === 'bank');
       if (graphBtn) graphBtn.classList.toggle('is-active', viewName === 'graph');
       if (procBtn) procBtn.classList.toggle('is-active', viewName === 'procedural');
+      if (vocabBtn) vocabBtn.classList.toggle('is-active', viewName === 'vocab');
       if (paperBtn) paperBtn.classList.toggle('is-active', isPaperFamily);
 
       const mobileBankBtn = document.getElementById('mobileNavBank');
       const mobileGraphBtn = document.getElementById('mobileNavGraph');
       const mobileProcBtn = document.getElementById('mobileNavProcedural');
+      const mobileVocabBtn = document.getElementById('mobileNavVocab');
       const mobilePaperBtn = document.getElementById('mobileNavPaper');
       if (mobileBankBtn) mobileBankBtn.classList.toggle('is-active', viewName === 'bank');
       if (mobileGraphBtn) mobileGraphBtn.classList.toggle('is-active', viewName === 'graph');
       if (mobileProcBtn) mobileProcBtn.classList.toggle('is-active', viewName === 'procedural');
+      if (mobileVocabBtn) mobileVocabBtn.classList.toggle('is-active', viewName === 'vocab');
       if (mobilePaperBtn) mobilePaperBtn.classList.toggle('is-active', isPaperFamily);
 
       saveUiPreferences();
       syncAppUrlHash(viewName, options);
+      if (viewName === 'vocab') {
+        ensureEnglishVocabLoaded().then(() => {
+          if (state.currentView === 'vocab' && window.EnglishVocabModule && typeof window.EnglishVocabModule.onEnterView === 'function') {
+            window.EnglishVocabModule.onEnterView(options.vocabWordId);
+          }
+        }).catch(() => {});
+      }
+      if (isEnglishSubject() && (viewName === 'bank' || viewName === 'paper') && !(Array.isArray(window.ENGLISH_QUESTION_BANK) && window.ENGLISH_QUESTION_BANK.length > 0)) {
+        ensureEnglishBankLoaded().then(() => {
+          if (!isEnglishSubject()) return;
+          if (window.EnglishBank && typeof window.EnglishBank.buildCatalogTree === 'function') {
+            window.EnglishBank.buildCatalogTree();
+          }
+          if (typeof syncUiToState === 'function') syncUiToState();
+          updateStats();
+          renderBasketDrawer();
+          if (state.currentView === 'bank') renderQuestionList();
+          if (state.currentView === 'paper') renderPaper();
+        }).catch(() => {});
+      }
       if (viewName === 'myPapers' && window.MyPapersModule && typeof window.MyPapersModule.render === 'function') {
         window.MyPapersModule.render();
       }
@@ -1590,15 +1709,26 @@ function getDifficultyBadgeClass(diff) {
             try { await window.ensureEnglishImageBase64Loaded(); } catch (_) {}
           }
         };
+        const loadPhysicsB64 = async () => {
+          if (typeof window.ensurePhysicsImageBase64Loaded === 'function') {
+            try { await window.ensurePhysicsImageBase64Loaded(); } catch (_) {}
+          }
+        };
         const preferEnglishB64 = isEnglishSubject() || unresolvedImgs.some(u => /(?:^|\/)jr_/.test(u.rawSrc));
-        if (preferEnglishB64) {
+        const preferPhysicsB64 = (typeof isPhysicsSubject === 'function' && isPhysicsSubject())
+          || unresolvedImgs.some(u => /(?:^|\/)physics\/|(?:^|\/)phy_/.test(u.rawSrc));
+        if (preferPhysicsB64) {
+          await loadPhysicsB64();
+        } else if (preferEnglishB64) {
           await loadEnglishB64();
         } else {
           await loadMathB64();
         }
-        const stillMissing = unresolvedImgs.some(u => !lookupBase64Map(u.rawSrc));
-        if (stillMissing) {
-          if (preferEnglishB64) await loadMathB64();
+        if (unresolvedImgs.some(u => !lookupBase64Map(u.rawSrc))) {
+          if (!preferPhysicsB64) await loadPhysicsB64();
+        }
+        if (unresolvedImgs.some(u => !lookupBase64Map(u.rawSrc))) {
+          if (preferEnglishB64 || preferPhysicsB64) await loadMathB64();
           else await loadEnglishB64();
         }
         await Promise.all(unresolvedImgs.map(async ({ img, rawSrc }) => {
@@ -2507,7 +2637,7 @@ function getDifficultyBadgeClass(diff) {
                 ${tagsHtml}
               </div>
               <p class="text-xs text-slate-600 mt-1">
-                当前处于独立只读预览态，不会覆盖您本地${shared.subject === 'english' ? '英语' : ''}试题篮（现有 ${shared.subject === 'english' ? state.englishSelectedIds.size : state.selectedIds.size} ${shared.subject === 'english' ? '个题组' : '题'}）。可直接投屏、导出 Word、打印，或一键存入「我的组卷」。
+                当前处于独立只读预览态，不会覆盖您本地${shared.subject === 'english' ? '英语' : (shared.subject === 'physics' ? '物理' : '')}试题篮（现有 ${shared.subject === 'english' ? state.englishSelectedIds.size : (shared.subject === 'physics' ? (typeof window.getPhysicsBasketCount === 'function' ? window.getPhysicsBasketCount() : 0) : (typeof window.getMathBasketCount === 'function' ? window.getMathBasketCount() : state.selectedIds.size))} ${shared.subject === 'english' ? '个题组' : '题'}）。可直接投屏、导出 Word、打印，或一键存入「我的组卷」。
               </p>
             </div>
           </div>
@@ -2546,11 +2676,13 @@ function getDifficultyBadgeClass(diff) {
       if (!headerEl) return;
       const isShared = Boolean(sharedPaper);
       const isEnPaper = isShared ? (sharedPaper.subject === 'english') : isEnglishSubject();
+      const isPhyPaper = isShared ? (sharedPaper.subject === 'physics') : (typeof isPhysicsSubject === 'function' && isPhysicsSubject());
+      const paperSub = isEnPaper ? 'english' : (isPhyPaper ? 'physics' : 'math');
       const rawTitle = (isShared ? (sharedPaper.title || '') : (isEnPaper ? (state.englishPaperTitle || '') : (state.paperTitle || ''))).trim();
       const rawSubtitle = (isShared ? (sharedPaper.subtitle || '') : (isEnPaper ? (state.englishPaperSubtitle || '') : (state.paperSubtitle || ''))).trim();
       const autoTitle = typeof window.resolveEffectivePaperTitle === 'function'
-        ? window.resolveEffectivePaperTitle({ sharedPaper, subject: isEnPaper ? 'english' : 'math' })
-        : (isEnPaper ? '初中英语练习卷' : '题典网智能组卷');
+        ? window.resolveEffectivePaperTitle({ sharedPaper, subject: paperSub })
+        : (isEnPaper ? '初中英语练习卷' : (isPhyPaper ? '初中物理练习卷' : '题典网智能组卷'));
       const displayTitle = rawTitle || autoTitle;
       const safeTitle = escapeNavText(displayTitle);
       const safeSubtitle = escapeNavText(rawSubtitle);
@@ -2614,7 +2746,7 @@ function getDifficultyBadgeClass(diff) {
           if (isEnPaper) state.englishPaperTitle = '';
           else state.paperTitle = '';
           const fallback = typeof window.resolveEffectivePaperTitle === 'function'
-            ? window.resolveEffectivePaperTitle({ subject: isEnPaper ? 'english' : 'math' })
+            ? window.resolveEffectivePaperTitle({ subject: paperSub })
             : autoTitle;
           titleEl.textContent = fallback;
           saveUiPreferences();
@@ -2734,7 +2866,12 @@ function getDifficultyBadgeClass(diff) {
 
       const selected = isShared
         ? (() => {
-            const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+            const srcBank = shared.subject === 'physics'
+              ? (window.PHYSICS_QUESTION_BANK || window.QUESTION_BANK || [])
+              : ((window.__MATH_DATA_SNAPSHOT__ && Array.isArray(window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK))
+                  ? window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK
+                  : (window.QUESTION_BANK || []));
+            const byId = new Map(srcBank.map(q => [q.id, q]));
             return (shared.questionIds || []).map(id => byId.get(id)).filter(Boolean);
           })()
         : getSelectedQuestions();
@@ -2920,12 +3057,14 @@ function getDifficultyBadgeClass(diff) {
         const optsHtml = (qType === "choice" && q.options && q.options.length > 0) ? renderWordOptionsHtml(q.options) : "";
 
         let bottomHtml = "";
+        const hasStemImg = Boolean(q.image || /<img\b/i.test(String(q.stem || "")));
+        const needDrawBox = qType === "draw" && (!hasStemImg || Boolean(answerHeights[q.id]));
         if (isTeacher) {
           bottomHtml = renderWordTeacherLinesHtml(q);
-        } else if (qType === "calc" || qType === "draw" || qType === "comprehensive") {
+        } else if (qType === "calc" || qType === "comprehensive" || needDrawBox) {
           bottomHtml = `
             <div class="answer-space-resizable border border-dashed border-slate-200 rounded mt-1.5 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${getWordCalcHeightPx(q.id)}px">
-              ${qType === "draw" ? "请在此空白区域或原图中规范作图" : "请在此空白区域内书写解题过程与答案"}
+              ${qType === "draw" ? "请在此空白区域内规范作图" : "请在此空白区域内书写解题过程与答案"}
             </div>
           `;
         }
@@ -3008,7 +3147,7 @@ function getDifficultyBadgeClass(diff) {
       }
 
       // Group by Part (与 docx-export.js 完全一致的题型大题标题与统一题块渲染)
-      const isPhySub = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      const isPhySub = isShared ? (shared.subject === 'physics') : (typeof isPhysicsSubject === 'function' && isPhysicsSubject());
       const choices = selected.filter(q => normalizeQuestionType(q) === "choice");
       const blanks = selected.filter(q => normalizeQuestionType(q) === "blank");
       const judges = selected.filter(q => normalizeQuestionType(q) === "judge");

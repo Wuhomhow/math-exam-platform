@@ -103,6 +103,7 @@
       q: qIds
     };
     if (paper.subject === 'english') payload.sub = 'en';
+    else if (paper.subject === 'physics') payload.sub = 'phy';
     if (Object.keys(heights).length > 0) payload.h = heights;
     const token = await compressString(JSON.stringify(payload));
     return `#/share/${token}`;
@@ -139,16 +140,19 @@
         throw new Error('未找到对应的平台精选试卷，可能链接已失效');
       }
       const isEn = found.subject === 'english';
+      const isPhy = found.subject === 'physics';
       if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
         await window.ensureEnglishBankLoaded();
+      } else if (isPhy && typeof window.ensurePhysicsDataLoaded === 'function') {
+        await window.ensurePhysicsDataLoaded();
       }
       const idSet = isEn
         ? new Set((window.ENGLISH_QUESTION_BANK || []).map(it => it.id))
-        : mathById;
+        : (isPhy ? new Set((window.PHYSICS_QUESTION_BANK || []).map(it => it.id)) : mathById);
       const validIds = (found.questionIds || []).filter(id => idSet.has(id));
       return {
         id: found.id,
-        subject: isEn ? 'english' : 'math',
+        subject: isEn ? 'english' : (isPhy ? 'physics' : 'math'),
         sourceType: 'featured',
         title: found.title,
         subtitle: found.subtitle || '',
@@ -172,12 +176,15 @@
       throw new Error('分享链接内容不完整，无法解析试卷');
     }
     const isEn = data.sub === 'en';
+    const isPhy = data.sub === 'phy';
     if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
       await window.ensureEnglishBankLoaded();
+    } else if (isPhy && typeof window.ensurePhysicsDataLoaded === 'function') {
+      await window.ensurePhysicsDataLoaded();
     }
     const idSet = isEn
       ? new Set((window.ENGLISH_QUESTION_BANK || []).map(it => it.id))
-      : mathById;
+      : (isPhy ? new Set((window.PHYSICS_QUESTION_BANK || []).map(it => it.id)) : mathById);
     const validIds = data.q.filter(id => typeof id === 'string' && idSet.has(id));
     if (validIds.length === 0) {
       throw new Error('分享试卷中的题目均不在当前题库中');
@@ -191,7 +198,7 @@
     }
     return {
       id: `shared_${Date.now().toString(36)}`,
-      subject: isEn ? 'english' : 'math',
+      subject: isEn ? 'english' : (isPhy ? 'physics' : 'math'),
       sourceType: 'shared',
       title: String(data.t || '好友分享的组卷').trim().slice(0, 80),
       subtitle: String(data.s || '').trim().slice(0, 100),
@@ -256,8 +263,10 @@
       const subText = totalSubs > 0 ? `共 ${totalSubs} 小题` : '';
       return { total: totalGroups, unit: '个题组', summary: [subText, parts.join('·')].filter(Boolean).join(' / ') };
     }
-    const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
-    const counts = { choice: 0, blank: 0, judge: 0, calc: 0 };
+    const isPhy = subject === 'physics';
+    const bank = isPhy ? (window.PHYSICS_QUESTION_BANK || window.QUESTION_BANK || []) : (window.QUESTION_BANK || []);
+    const byId = new Map(bank.map(q => [q.id, q]));
+    const counts = { choice: 0, blank: 0, judge: 0, draw: 0, experiment: 0, calc: 0, comprehensive: 0 };
     let total = 0;
     (questionIds || []).forEach(id => {
       const q = byId.get(id);
@@ -270,7 +279,10 @@
     if (counts.choice) parts.push(`单选${counts.choice}`);
     if (counts.blank) parts.push(`填空${counts.blank}`);
     if (counts.judge) parts.push(`判断${counts.judge}`);
-    if (counts.calc) parts.push(`解答${counts.calc}`);
+    if (counts.draw) parts.push(`作图${counts.draw}`);
+    if (counts.experiment) parts.push(`实验探究${counts.experiment}`);
+    if (counts.calc) parts.push(`${isPhy ? '计算' : '解答'}${counts.calc}`);
+    if (counts.comprehensive) parts.push(`综合能力${counts.comprehensive}`);
     return { total, unit: '题', summary: parts.join('·') };
   }
 
@@ -301,11 +313,13 @@
 
     if (paper.subject === 'english' && typeof window.ensureEnglishBankLoaded === 'function') {
       try { await window.ensureEnglishBankLoaded(); } catch (_) {}
+    } else if (paper.subject === 'physics' && typeof window.ensurePhysicsDataLoaded === 'function') {
+      try { await window.ensurePhysicsDataLoaded(); } catch (_) {}
     }
     const shareUrl = await buildShareUrl(paper, isFeatured);
     const { total, unit, summary } = summarizePaperTypes(paper.questionIds, paper.subject || 'math');
     const gradePrefix = paper.grade && paper.grade !== '综合' ? `${paper.grade} ` : '';
-    const subTag = paper.subject === 'english' ? '[英语] ' : '';
+    const subTag = paper.subject === 'english' ? '[英语] ' : (paper.subject === 'physics' ? '[物理] ' : '');
     const wechatText = `【题典网组卷分享】${subTag}${gradePrefix}《${paper.title}》（共 ${total} ${unit || '题'}${summary ? `：${summary}` : ''}）\n点击链接免登录直达预览 / 课堂投屏 / 导出 Word：\n${shareUrl}`;
 
     const modal = document.createElement('div');

@@ -1,0 +1,786 @@
+/* 题典网 · 英语高频词句独立作用域样式表 (css/english-vocab.css)
+ * 所有配色变量与选择器严格限定在 #viewEnglishVocab 内，绝不污染全局顶栏与试题篮抽屉。
+ */
+
+#viewEnglishVocab {
+  --ev-bg: #e8eeea;
+  --ev-card: #fbfcfb;
+  --ev-ink: #15231f;
+  --ev-mute: #5d6f69;
+  --ev-acc: #0e5d57;
+  --ev-accink: #fff;
+  --ev-hl: #ffe36e;
+  --ev-hlink: #15231f;
+  --ev-line: #cfd9d4;
+  --ev-star: #c98a00;
+  --ev-fs: 1;
+  --ev-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --ev-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  position: relative;
+  background: var(--ev-bg);
+  color: var(--ev-ink);
+  font-family: var(--ev-sans);
+  min-height: calc(100dvh - 60px);
+  padding: 0 0 env(safe-area-inset-bottom);
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  #viewEnglishVocab {
+    min-height: calc(100dvh - 101px);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #viewEnglishVocab:not([data-vocab-theme="light"]) {
+    --ev-bg: #101a18;
+    --ev-card: #17241f;
+    --ev-ink: #e6efeb;
+    --ev-mute: #8fa39c;
+    --ev-acc: #5fc7ba;
+    --ev-accink: #08201c;
+    --ev-hl: #6b5a10;
+    --ev-hlink: #fff3b8;
+    --ev-line: #2a3c36;
+    --ev-star: #f0b429;
+  }
+}
+
+#viewEnglishVocab[data-vocab-theme="dark"] {
+  --ev-bg: #101a18;
+  --ev-card: #17241f;
+  --ev-ink: #e6efeb;
+  --ev-mute: #8fa39c;
+  --ev-acc: #5fc7ba;
+  --ev-accink: #08201c;
+  --ev-hl: #6b5a10;
+  --ev-hlink: #fff3b8;
+  --ev-line: #2a3c36;
+  --ev-star: #f0b429;
+}
+
+#viewEnglishVocab *,
+#viewEnglishVocab *::before,
+#viewEnglishVocab *::after {
+  box-sizing: border-box;
+}
+
+/* 按钮基础样式（限定在高频词容器内） */
+#viewEnglishVocab button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--ev-line);
+  border-radius: 8px;
+  padding: 0.5em 0.9em;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+#viewEnglishVocab button:hover {
+  border-color: var(--ev-acc);
+}
+
+#viewEnglishVocab button:focus-visible,
+#viewEnglishVocab input:focus-visible,
+#viewEnglishVocab select:focus-visible {
+  outline: 2px solid var(--ev-acc);
+  outline-offset: 2px;
+}
+
+/* 抵消题典网全局 css/style.css 对 input/select 的 !important 白底与蓝框覆盖 */
+#viewEnglishVocab input[type="search"],
+#viewEnglishVocab input[type="number"],
+#viewEnglishVocab select {
+  background-color: var(--ev-bg) !important;
+  color: var(--ev-ink) !important;
+  border: 1px solid var(--ev-line) !important;
+  box-shadow: none !important;
+}
+
+#viewEnglishVocab input[type="search"]:focus,
+#viewEnglishVocab input[type="number"]:focus,
+#viewEnglishVocab select:focus {
+  background-color: var(--ev-bg) !important;
+  border-color: var(--ev-acc) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ev-acc) 26%, transparent) !important;
+  outline: none !important;
+}
+
+#viewEnglishVocab input[type="checkbox"] {
+  accent-color: var(--ev-acc);
+}
+
+/* 顶部阅读进度条：贴合 #viewEnglishVocab 顶边，不被 z-40 全局顶栏遮挡 */
+#viewEnglishVocab #evBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--ev-acc);
+  width: 0;
+  transition: width 0.25s;
+  z-index: 5;
+}
+
+/* 视图顶部工具条（目录 / 设置） */
+#viewEnglishVocab .ev-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+/* 主工作区与词频位置指示 */
+#viewEnglishVocab #evMain {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px 20px;
+  overflow: auto;
+  touch-action: pan-y;
+}
+
+#viewEnglishVocab #evPos {
+  font-variant-numeric: tabular-nums;
+  color: var(--ev-mute);
+  margin: 12px 0 auto;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+#viewEnglishVocab #evPos b {
+  color: var(--ev-ink);
+  font-size: 1.15em;
+}
+
+/* 悬浮书页词卡 */
+#viewEnglishVocab #evCard {
+  width: max-content;
+  max-width: calc(100vw - 160px);
+  margin-top: auto;
+  flex-shrink: 0;
+  background: var(--ev-card);
+  border-radius: 14px;
+  border-top: 5px solid var(--ev-acc);
+  padding: 22px clamp(18px, 5vw, 44px) 26px;
+  box-shadow: 0 1px 0 var(--ev-line), 0 12px 30px -18px rgba(0, 0, 0, 0.35);
+}
+
+#viewEnglishVocab .ev-acts {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+#viewEnglishVocab .ev-acts button {
+  padding: 0.3em 0.75em;
+  font-size: 0.88rem;
+}
+
+#viewEnglishVocab .ev-acts button.on {
+  background: var(--ev-acc);
+  color: var(--ev-accink);
+  border-color: var(--ev-acc);
+}
+
+#viewEnglishVocab .ev-acts button.on.s {
+  background: var(--ev-star);
+  border-color: var(--ev-star);
+  color: #fff;
+}
+
+#viewEnglishVocab .ev-hd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1em 22px;
+  margin: 0.35em 0 1em;
+}
+
+#viewEnglishVocab .ev-w {
+  font-family: var(--ev-serif);
+  font-weight: 600;
+  font-size: calc(clamp(42px, 11vw, 88px) * var(--ev-fs));
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  border-radius: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#viewEnglishVocab .ev-w:hover {
+  color: var(--ev-acc);
+}
+
+#viewEnglishVocab .ev-ph {
+  color: var(--ev-mute);
+  font-size: calc(1.3rem * var(--ev-fs));
+}
+
+#viewEnglishVocab ol.ev-ex {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ev-line);
+}
+
+#viewEnglishVocab ol.ev-ex li {
+  display: flex;
+  gap: 14px;
+  padding: 0.85em 0;
+  border-bottom: 1px solid var(--ev-line);
+  font-family: var(--ev-serif);
+  font-size: calc(1.18rem * var(--ev-fs));
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+#viewEnglishVocab ol.ev-ex li i {
+  font-style: normal;
+  font-family: var(--ev-sans);
+  color: var(--ev-acc);
+  font-size: 0.8em;
+  padding-top: 0.28em;
+  min-width: 1.2em;
+}
+
+#viewEnglishVocab ol.ev-ex li:hover {
+  background: color-mix(in srgb, var(--ev-acc) 6%, transparent);
+}
+
+/* 词频序号悬停浮窗 */
+#viewEnglishVocab #evTip {
+  position: fixed;
+  z-index: 48;
+  background: var(--ev-ink);
+  color: var(--ev-bg);
+  padding: 0.25em 0.65em;
+  border-radius: 6px;
+  font: 600 0.85rem var(--ev-sans);
+  pointer-events: none;
+  opacity: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#viewEnglishVocab #evTip.on {
+  opacity: 0.96;
+}
+
+#viewEnglishVocab .ev-t:hover {
+  background: color-mix(in srgb, var(--ev-acc) 16%, transparent);
+  border-radius: 3px;
+}
+
+#viewEnglishVocab mark {
+  background: var(--ev-hl);
+  color: var(--ev-hlink);
+  border-radius: 3px;
+  padding: 0 0.12em;
+}
+
+#viewEnglishVocab .ev-g {
+  font-family: var(--ev-sans);
+  font-size: 0.74em;
+  color: var(--ev-mute);
+}
+
+#viewEnglishVocab.ev-nog .ev-g {
+  display: none;
+}
+
+/* 左右切词浮动箭头 */
+#viewEnglishVocab .ev-arr {
+  position: fixed;
+  z-index: 25;
+  top: calc(50% + 28px);
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ev-acc) 48%, transparent);
+  color: var(--ev-ink);
+  border-color: color-mix(in srgb, var(--ev-acc) 45%, transparent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+#viewEnglishVocab #evPrev {
+  left: 18px;
+}
+
+#viewEnglishVocab #evNext {
+  right: 18px;
+}
+
+#viewEnglishVocab .ev-arr svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.4;
+}
+
+#viewEnglishVocab .ev-arr:hover {
+  background: color-mix(in srgb, var(--ev-acc) 68%, transparent);
+}
+
+@media (max-width: 700px) {
+  #viewEnglishVocab #evCard {
+    max-width: calc(100vw - 32px);
+  }
+}
+
+@media (max-width: 600px) {
+  #viewEnglishVocab .ev-arr {
+    width: 42px;
+    height: 42px;
+  }
+  #viewEnglishVocab #evPrev {
+    left: 8px;
+  }
+  #viewEnglishVocab #evNext {
+    right: 8px;
+  }
+}
+
+/* 释义答案区 */
+#viewEnglishVocab .ev-ans {
+  margin: 0 0 1.1em;
+}
+
+#viewEnglishVocab .ev-ansbtn {
+  width: 100%;
+  padding: 0.75em;
+  border: 1px dashed var(--ev-acc);
+  color: var(--ev-acc);
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+#viewEnglishVocab .ev-ansbtn.hide {
+  width: auto;
+  padding: 0.25em 0.7em;
+  font-size: 0.82rem;
+  font-weight: 400;
+  border: 1px solid var(--ev-line);
+  color: var(--ev-mute);
+}
+
+#viewEnglishVocab .ev-mean {
+  list-style: none;
+  margin: 0 0 0.6em;
+  padding: 0.8em 1em;
+  background: color-mix(in srgb, var(--ev-acc) 9%, var(--ev-card));
+  border-radius: 10px;
+  display: grid;
+  gap: 0.45em;
+}
+
+#viewEnglishVocab .ev-mean li {
+  display: flex;
+  gap: 0.8em;
+  align-items: baseline;
+  font-size: calc(1.15rem * var(--ev-fs));
+  line-height: 1.55;
+}
+
+#viewEnglishVocab .ev-mean b {
+  font-family: var(--ev-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ev-acc);
+  min-width: 3.4em;
+  flex: none;
+}
+
+/* 遮罩、目录抽屉与设置弹窗（z-index: 45~46，高于 z-40 顶栏、低于 z-50 试题篮与 z-[80] 全局 Toast） */
+#viewEnglishVocab #evMask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 45;
+}
+
+#viewEnglishVocab #evMask.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#viewEnglishVocab #evDrawer,
+#viewEnglishVocab #evSheet {
+  position: fixed;
+  background: var(--ev-card);
+  color: var(--ev-ink);
+  z-index: 46;
+  transition: transform 0.25s;
+}
+
+#viewEnglishVocab #evDrawer {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(380px, 92vw);
+  transform: translateX(-102%);
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+}
+
+#viewEnglishVocab #evDrawer.on {
+  transform: none;
+}
+
+#viewEnglishVocab .ev-dh {
+  padding: 16px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#viewEnglishVocab .ev-dh input {
+  font: inherit;
+  width: 100%;
+  padding: 0.6em 0.8em;
+  border-radius: 8px;
+}
+
+#viewEnglishVocab .ev-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#viewEnglishVocab .ev-chips button {
+  padding: 0.25em 0.7em;
+  font-size: 0.85rem;
+  border-radius: 99px;
+}
+
+#viewEnglishVocab .ev-chips button.on {
+  background: var(--ev-acc);
+  color: var(--ev-accink);
+  border-color: var(--ev-acc);
+}
+
+#viewEnglishVocab #evToc {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 10px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: max-content;
+  gap: 4px;
+  align-content: start;
+}
+
+#viewEnglishVocab #evToc button[hidden] {
+  display: none;
+}
+
+#viewEnglishVocab #evToc button {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  border-color: transparent;
+  padding: 0.4em 0.55em;
+  font-size: 0.92rem;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+#viewEnglishVocab #evToc button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#viewEnglishVocab #evToc button em {
+  font-style: normal;
+  color: var(--ev-mute);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.4em;
+}
+
+#viewEnglishVocab #evToc button.cur {
+  background: var(--ev-acc);
+  color: var(--ev-accink);
+}
+
+#viewEnglishVocab #evToc button.cur em {
+  color: inherit;
+}
+
+#viewEnglishVocab #evToc button.d {
+  opacity: 0.5;
+}
+
+#viewEnglishVocab #evToc .ev-none {
+  grid-column: 1 / -1;
+  color: var(--ev-mute);
+  padding: 1em;
+}
+
+/* 设置弹窗 */
+#viewEnglishVocab #evSheet {
+  left: 50%;
+  top: 50%;
+  width: min(420px, 92vw);
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  transform: translate(-50%, -46%) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 14px;
+  padding: 16px 20px 20px;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+#viewEnglishVocab #evSheet.on {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#viewEnglishVocab #evSheet::-webkit-scrollbar {
+  width: 8px;
+}
+
+#viewEnglishVocab #evSheet::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 10px 0;
+}
+
+#viewEnglishVocab #evSheet::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ev-mute) 45%, transparent);
+  border-radius: 99px;
+  border: 2px solid var(--ev-card);
+}
+
+#viewEnglishVocab #evSheet {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ev-mute) 45%, transparent) transparent;
+}
+
+#viewEnglishVocab .ev-sheetHead {
+  position: sticky;
+  top: -16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -16px -20px 8px;
+  padding: 14px 16px 10px 20px;
+  background: var(--ev-card);
+  border-bottom: 1px solid var(--ev-line);
+}
+
+#viewEnglishVocab #evSheet h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+#viewEnglishVocab #evCloseSheet {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ev-mute);
+}
+
+#viewEnglishVocab #evCloseSheet:hover {
+  background: color-mix(in srgb, var(--ev-acc) 12%, transparent);
+  color: var(--ev-acc);
+}
+
+#viewEnglishVocab .ev-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0.6em 0;
+  border-bottom: 1px solid var(--ev-line);
+}
+
+#viewEnglishVocab .ev-row select {
+  font: inherit;
+  padding: 0.3em 0.5em;
+  border-radius: 6px;
+}
+
+#viewEnglishVocab .ev-rng {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#viewEnglishVocab .ev-rng input {
+  width: 4.6em;
+  font: inherit;
+  text-align: center;
+  padding: 0.3em;
+  border-radius: 6px;
+}
+
+#viewEnglishVocab .ev-keys {
+  color: var(--ev-mute);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+#viewEnglishVocab #evToast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  background: var(--ev-ink);
+  color: var(--ev-bg);
+  padding: 0.45em 1em;
+  border-radius: 99px;
+  font-size: 0.88rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 47;
+}
+
+#viewEnglishVocab #evToast.on {
+  opacity: 0.95;
+}
+
+/* 语音调节 */
+#viewEnglishVocab .ev-setTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ev-acc);
+  margin: 16px 0 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ev-line);
+}
+
+#viewEnglishVocab .ev-voiceRow {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#viewEnglishVocab .ev-voiceRow > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+#viewEnglishVocab .ev-voiceRow output {
+  color: var(--ev-acc);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+#viewEnglishVocab .ev-voiceRow select {
+  max-width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+
+#viewEnglishVocab .ev-voiceRow input[type="range"],
+#viewEnglishVocab #evOSize {
+  accent-color: var(--ev-acc);
+}
+
+#viewEnglishVocab .ev-voiceRow input[type="range"] {
+  width: 100%;
+  margin: 4px 0;
+}
+
+/* 例句单词双击跳转转场 */
+#viewEnglishVocab .ev-wordToken.jump-target {
+  position: relative;
+  z-index: 1;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ev-acc) 22%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ev-acc) 22%, transparent);
+  animation: ev-example-word-target 0.16s ease-out both;
+}
+
+#viewEnglishVocab #evCard.jump-pending {
+  pointer-events: none;
+}
+
+#viewEnglishVocab #evCard.jump-out {
+  animation: ev-card-jump-out 0.1s ease-in both;
+}
+
+#viewEnglishVocab #evCard.jump-in {
+  animation: ev-card-jump-in 0.18s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes ev-example-word-target {
+  from {
+    background: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  to {
+    background: color-mix(in srgb, var(--ev-acc) 22%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ev-acc) 22%, transparent);
+  }
+}
+
+@keyframes ev-card-jump-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ev-card-jump-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #viewEnglishVocab *,
+  #viewEnglishVocab .ev-wordToken.jump-target,
+  #viewEnglishVocab #evCard.jump-out,
+  #viewEnglishVocab #evCard.jump-in {
+    transition: none !important;
+    animation: none !important;
+  }
+}

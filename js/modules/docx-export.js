@@ -477,6 +477,8 @@
         .replace(/\\theta(?![a-zA-Z])\s*/g, 'θ')
         .replace(/\\lambda(?![a-zA-Z])\s*/g, 'λ')
         .replace(/\\mu(?![a-zA-Z])\s*/g, 'μ')
+        .replace(/\\rho(?![a-zA-Z])\s*/g, 'ρ')
+        .replace(/\\eta(?![a-zA-Z])\s*/g, 'η')
         .replace(/\\sigma(?![a-zA-Z])\s*/g, 'σ')
         .replace(/\\omega(?![a-zA-Z])\s*/g, 'ω')
         .replace(/\\pi(?![a-zA-Z])\s*/g, 'π')
@@ -1027,9 +1029,18 @@
 
     async function exportWordDoc(paperOverride = null) {
       const hasOverride = Boolean(paperOverride && Array.isArray(paperOverride.questionIds));
+      const isOverridePhysics = hasOverride && paperOverride.subject === 'physics';
+      if (isOverridePhysics && typeof window.ensurePhysicsDataLoaded === 'function') {
+        try { await window.ensurePhysicsDataLoaded(); } catch (_) {}
+      }
       let selected = [];
       if (hasOverride) {
-        const byId = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
+        const srcBank = isOverridePhysics
+          ? (window.PHYSICS_QUESTION_BANK || window.QUESTION_BANK || [])
+          : ((window.__MATH_DATA_SNAPSHOT__ && Array.isArray(window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK))
+              ? window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK
+              : (window.QUESTION_BANK || []));
+        const byId = new Map(srcBank.map(q => [q.id, q]));
         selected = paperOverride.questionIds.map(id => byId.get(id)).filter(Boolean);
       } else {
         selected = getSelectedQuestions();
@@ -1081,10 +1092,44 @@
         }
       }
 
-      function resolveImageBytesFromDataUriOrMap(src) {
+      async function rasterizeSvgDataUriToPngBytes(svgDataUri) {
+        return new Promise((resolve) => {
+          try {
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const scale = 2;
+                const w = Math.max(120, Math.round((img.naturalWidth || img.width || 460) * scale));
+                const h = Math.max(80, Math.round((img.naturalHeight || img.height || 240) * scale));
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                const pngDataUri = canvas.toDataURL('image/png');
+                const m = pngDataUri.match(/base64,([A-Za-z0-9+/=]+)/);
+                resolve(m ? base64ToUint8Array(m[1]) : null);
+              } catch (_) {
+                resolve(null);
+              }
+            };
+            img.onerror = () => resolve(null);
+            img.src = svgDataUri;
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function resolveImageBytesFromDataUriOrMap(src) {
         const cleanKey = src.replace(/^\.?\//, '');
         const mapped = window.IMAGE_BASE64_MAP && (window.IMAGE_BASE64_MAP[cleanKey] || window.IMAGE_BASE64_MAP[src]);
         const dataUri = mapped || (src.startsWith('data:image/') ? src : null);
+        if (dataUri && dataUri.startsWith('data:image/svg+xml')) {
+          return await rasterizeSvgDataUriToPngBytes(dataUri);
+        }
         if (dataUri && dataUri.startsWith('data:image/')) {
           const m = dataUri.match(/data:image\/[^;]+;base64,([A-Za-z0-9+/=]+)/);
           if (m) return base64ToUint8Array(m[1]);
@@ -1103,7 +1148,7 @@
             return;
           }
 
-          const fromMap = resolveImageBytesFromDataUriOrMap(src);
+          const fromMap = await resolveImageBytesFromDataUriOrMap(src);
           if (fromMap) {
             window._wordImageBytesCache.set(src, fromMap);
             imageBufferCache.set(src, fromMap);
@@ -1114,11 +1159,23 @@
             try {
               const res = await fetch(src);
               if (res.ok) {
-                const buf = await res.arrayBuffer();
-                const bytes = new Uint8Array(buf);
-                window._wordImageBytesCache.set(src, bytes);
-                imageBufferCache.set(src, bytes);
-                return;
+                const ct = (res.headers && res.headers.get('content-type')) || '';
+                if (ct.includes('svg') || src.toLowerCase().endsWith('.svg')) {
+                  const svgTxt = await res.text();
+                  const svgUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgTxt);
+                  const pngBytes = await rasterizeSvgDataUriToPngBytes(svgUri);
+                  if (pngBytes) {
+                    window._wordImageBytesCache.set(src, pngBytes);
+                    imageBufferCache.set(src, pngBytes);
+                    return;
+                  }
+                } else {
+                  const buf = await res.arrayBuffer();
+                  const bytes = new Uint8Array(buf);
+                  window._wordImageBytesCache.set(src, bytes);
+                  imageBufferCache.set(src, bytes);
+                  return;
+                }
               }
             } catch (err) {
               console.warn('Word export: direct fetch failed, will try Base64 fallback:', src, err);
@@ -1130,10 +1187,22 @@
 
         // 3. Fallback to Base64 chunks only when some images could not be fetched directly (e.g. file:// mode)
         if (unresolvedSrcs.length > 0) {
-          await ensureImageBase64Loaded();
+          const needsPhyB64 = isOverridePhysics
+            || (typeof isPhysicsSubject === 'function' && isPhysicsSubject())
+            || unresolvedSrcs.some(s => /(?:^|\/)physics\/|(?:^|\/)phy_/.test(s));
+          if (needsPhyB64 && typeof window.ensurePhysicsImageBase64Loaded === 'function') {
+            try { await window.ensurePhysicsImageBase64Loaded(); } catch (_) {}
+          }
+          const needsMathB64 = unresolvedSrcs.some(s => {
+            const k = s.replace(/^\.?\//, '');
+            return !(window.IMAGE_BASE64_MAP && (window.IMAGE_BASE64_MAP[k] || window.IMAGE_BASE64_MAP[s]));
+          });
+          if (needsMathB64) {
+            await ensureImageBase64Loaded();
+          }
           let stillMissing = 0;
           for (const src of unresolvedSrcs) {
-            const fromMap = resolveImageBytesFromDataUriOrMap(src);
+            const fromMap = await resolveImageBytesFromDataUriOrMap(src);
             if (fromMap) {
               window._wordImageBytesCache.set(src, fromMap);
               imageBufferCache.set(src, fromMap);
@@ -1448,12 +1517,13 @@
       const timeStr = `${year}年${month}月${date}日 ${hours}:${minutes}`;
       const customTitle = (hasOverride ? (paperOverride.title || '') : (state.paperTitle || '')).trim();
       const customSubtitle = (hasOverride ? (paperOverride.subtitle || '') : (state.paperSubtitle || '')).trim();
+      const isPhyExport = (hasOverride && paperOverride.subject === 'physics') || (typeof isPhysicsSubject === 'function' && isPhysicsSubject());
       const autoKpTitle = typeof window.generatePaperTitleFromKps === 'function'
-        ? window.generatePaperTitleFromKps(selected.map(q => q.id), 'math')
+        ? window.generatePaperTitleFromKps(selected.map(q => q.id), isPhyExport ? 'physics' : 'math')
         : '';
       const paperTitle = customTitle || autoKpTitle || `题典网_${timeStr}`;
       const showPaperKp = typeof window.isPaperKpVisible === 'function'
-        ? window.isPaperKpVisible(orderMode, 'math', hasOverride ? paperOverride : null)
+        ? window.isPaperKpVisible(orderMode, isPhyExport ? 'physics' : 'math', hasOverride ? paperOverride : null)
         : (orderMode === 'kp');
 
       const showBindingLine = (hasOverride && typeof paperOverride.showBindingLine === 'boolean')
@@ -1498,17 +1568,23 @@
       const getNormType = (q) => {
         if (typeof normalizeQuestionType === 'function') return normalizeQuestionType(q);
         if (!q) return 'calc';
-        if (q.type === 'choice' || q.type === 'blank' || q.type === 'judge' || q.type === 'calc') return q.type;
+        if (['choice', 'blank', 'judge', 'draw', 'experiment', 'calc', 'comprehensive'].includes(q.type)) return q.type;
         if (q.typeName === '单选题') return 'choice';
         if (q.typeName === '填空题') return 'blank';
         if (q.typeName === '判断题') return 'judge';
+        if (q.typeName === '作图题') return 'draw';
+        if (q.typeName === '实验探究题') return 'experiment';
+        if (q.typeName === '综合能力题') return 'comprehensive';
         return 'calc';
       };
 
       const choices = selected.filter(q => getNormType(q) === 'choice');
       const blanks = selected.filter(q => getNormType(q) === 'blank');
       const judges = selected.filter(q => getNormType(q) === 'judge');
+      const draws = selected.filter(q => getNormType(q) === 'draw');
+      const exps = selected.filter(q => getNormType(q) === 'experiment');
       const calcs = selected.filter(q => getNormType(q) === 'calc');
+      const comps = selected.filter(q => getNormType(q) === 'comprehensive');
 
       function renderQuestionListXml(list, isChoice, isCalc, startAt = 1) {
         let out = '';
@@ -1517,7 +1593,11 @@
           const num = questionIndex++;
           const qType = getNormType(q);
           const qIsChoice = isChoice !== null ? isChoice : qType === 'choice';
-          const qIsCalc = isCalc !== null ? isCalc : qType === 'calc';
+          const hasCustomH = Boolean(answerHeightsMap && answerHeightsMap[q.id]);
+          const hasStemImg = Boolean(q.image || /<img\b/i.test(String(q.stem || '')));
+          const qIsCalc = isCalc !== null
+            ? isCalc
+            : (qType === 'calc' || qType === 'comprehensive' || (qType === 'draw' && (!hasStemImg || hasCustomH)));
           const isBlankSlotToLine = qType === 'blank' && !/^[√×对错✓✗]$/.test(String(q.answer || '').trim());
           const stemImgMinCx = isDouble ? 1050000 : 1235000;
           const inlineKpRuns = (orderMode !== 'kp' && showPaperKp)
@@ -1618,43 +1698,33 @@
           });
         }
       } else {
-        const cnSectionNums = ['一', '二', '三', '四'];
+        const cnSectionNums = ['一', '二', '三', '四', '五', '六'];
         let sectionIdx = 0;
-
-        if (choices.length > 0) {
+        let runningQNum = 1;
+        const sections = isPhyExport
+          ? [
+              { list: choices, title: '单选题', isChoice: true, isCalc: false },
+              { list: blanks, title: '填空题', isChoice: false, isCalc: false },
+              { list: draws, title: '作图题', isChoice: false, isCalc: null },
+              { list: exps, title: '实验探究题', isChoice: false, isCalc: false },
+              { list: calcs, title: '计算题', isChoice: false, isCalc: true },
+              { list: comps, title: '综合能力题', isChoice: false, isCalc: true }
+            ]
+          : [
+              { list: choices, title: '单选题', isChoice: true, isCalc: false },
+              { list: blanks, title: '填空题', isChoice: false, isCalc: false },
+              { list: judges, title: '判断题', isChoice: false, isCalc: false },
+              { list: calcs, title: '解答题', isChoice: false, isCalc: true }
+            ];
+        for (const sec of sections) {
+          if (!sec.list.length) continue;
           const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
           bodyXml += makeParagraph(
-            textWithMathAndImgToRuns(`${secNo}、单选题`, { sz: 22, bold: true, font: '黑体' }),
-            { before: 180, after: 80 }
+            textWithMathAndImgToRuns(`${secNo}、${sec.title}`, { sz: 22, bold: true, font: '黑体' }),
+            { before: sectionIdx === 1 ? 180 : 200, after: 80 }
           );
-          bodyXml += renderQuestionListXml(choices, true, false);
-        }
-
-        if (blanks.length > 0) {
-          const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
-          bodyXml += makeParagraph(
-            textWithMathAndImgToRuns(`${secNo}、填空题`, { sz: 22, bold: true, font: '黑体' }),
-            { before: 200, after: 80 }
-          );
-          bodyXml += renderQuestionListXml(blanks, false, false, choices.length + 1);
-        }
-
-        if (judges.length > 0) {
-          const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
-          bodyXml += makeParagraph(
-            textWithMathAndImgToRuns(`${secNo}、判断题`, { sz: 22, bold: true, font: '黑体' }),
-            { before: 200, after: 80 }
-          );
-          bodyXml += renderQuestionListXml(judges, false, false, choices.length + blanks.length + 1);
-        }
-
-        if (calcs.length > 0) {
-          const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
-          bodyXml += makeParagraph(
-            textWithMathAndImgToRuns(`${secNo}、解答题`, { sz: 22, bold: true, font: '黑体' }),
-            { before: 200, after: 80 }
-          );
-          bodyXml += renderQuestionListXml(calcs, false, true, choices.length + blanks.length + judges.length + 1);
+          bodyXml += renderQuestionListXml(sec.list, sec.isChoice, sec.isCalc, runningQNum);
+          runningQNum += sec.list.length;
         }
       }
 

@@ -1242,6 +1242,20 @@
         "fallback": false
       },
       {
+        "id": "g8_c24_s3",
+        "code": "24.3",
+        "title": "24.3 数据的四分位数",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
+        "id": "g8_c24_s4",
+        "code": "24.4",
+        "title": "24.4 数据的分组",
+        "procedureIds": [],
+        "fallback": false
+      },
+      {
         "id": "g8_c24_fallback",
         "code": "24.综合",
         "title": "第二十四章 综合与待细化",

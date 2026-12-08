@@ -16,24 +16,24 @@
 
 | 数据源 | 存储文件 | 公式总数 | 命令种类 | KaTeX 异常 | 备用渲染不足 | Word 转换异常 | 缺失定界符(明确) | 括号/环境错误 | HTML 混排异常 | 字段规范异常 | 疑似未加 `$` (纯文本提示) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1. 数学题库主数据 | `js/data/questions.js` | 201728 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1. 数学题库主数据 | `js/data/questions.js` | 202859 | 75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2. 程序性知识正文 | `js/data/procedural-knowledge.js & question-procedures.js` | 13823 | 55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3. 程序性知识动态演示数据 | `js/data/procedural-dynamic-demos.js` | 12821 | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4. 数学知识图谱数据 | `js/data/knowledge-nodes.js & knowledge-relations.js & question-knowledge.js` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 5. Word 组卷及导出内容 | `js/modules/docx-export.js (window.QUESTION_BANK 导出字段)` | 200910 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5. Word 组卷及导出内容 | `js/modules/docx-export.js (window.QUESTION_BANK 导出字段)` | 202041 | 75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## 三、题库结构与多表同步门禁
 
 | 门禁项 | 状态 | 详情 |
 |---|---|---|
-| 门禁 1: question-knowledge.js 100% 同步与侧边栏可达性 | **PASS** | `covered 11781/11781 questions` |
+| 门禁 1: question-knowledge.js 100% 同步与侧边栏可达性 | **PASS** | `covered 11871/11871 questions` |
 | 门禁 2: 程序性知识与动态演示 100% 匹配及先修链双向对称 | **PASS** | `verified 182 procedures & 182 demos` |
 | 门禁 3: question-procedures.js 引用完整、单类精选≤3、防倒挂 | **PASS** | `verified 5595 procedure links` |
-| 门禁 4: curriculum-catalog 与 question-catalog-map 小节防倒挂 | **PASS** | `verified 5997 catalog mappings` |
-| 门禁 5: index.html 总题数角标与题库一致 | **PASS** | `index.html=11781, QUESTION_BANK=11781` |
-| 门禁 6: 配图磁盘原图与 Base64 离线分片 100% 完整 | **PASS** | `verified 8388 referenced images & 8388 Base64 keys` |
-| 门禁 7: 全库完全重复题检测（题干+选项+配图 MD5 联合指纹） | **PASS** | `0 exact duplicates across 11781 questions` |
-| 门禁 8: 深度文本与公式洁净度（断词命令/上标除号/PUA乱码/空格填空/重复解/Δ三角形） | **PASS** | `0 hygiene issues across 11781 questions` |
+| 门禁 4: curriculum-catalog 与 question-catalog-map 小节防倒挂 | **PASS** | `verified 6087 catalog mappings` |
+| 门禁 5: index.html 总题数角标与题库一致 | **PASS** | `index.html=11871, QUESTION_BANK=11871` |
+| 门禁 6: 配图磁盘原图与 Base64 离线分片 100% 完整 | **PASS** | `verified 8428 referenced images & 8428 Base64 keys` |
+| 门禁 7: 全库完全重复题检测（题干+选项+配图 MD5 联合指纹） | **PASS** | `0 exact duplicates across 11871 questions` |
+| 门禁 8: 深度文本与公式洁净度（断词命令/上标除号/PUA乱码/空格填空/重复解/Δ三角形） | **PASS** | `0 hygiene issues across 11871 questions` |
 
 ## 四、错误与疑似项明细定位
 

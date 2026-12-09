@@ -52,6 +52,9 @@
     sun: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     camera: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+    packExport: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    packImport: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+    play: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
     chevron: '<svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
   };
 
@@ -84,7 +87,7 @@
 
   const spState = {
     isOpen: false,
-    subject: 'math', // 'math' | 'english'
+    subject: 'math', // 'math' | 'physics' | 'english'
     theme: 'light', // 'light' | 'dark'
     scaleIdx: DEFAULT_SCALE_IDX,
     scopeKey: 'bank',
@@ -126,6 +129,19 @@
     handoutScope: 'annotated', // 'annotated' | 'all'
     handoutInkSaving: true,
     handoutIncludeAnswer: true,
+    // Prep pack (.json) import conflict modal
+    packImportPending: null,
+    packImportMode: 'restore', // 'restore' | 'merge'
+    packImportOverwrite: true,
+    // Stroke-by-stroke replay (Plan A)
+    replayTarget: null, // null | 'scratch' | 'stem'
+    replaySpeed: 1,
+    // Mother & Variant side-by-side compare
+    compareQuestionId: null,
+    compareSplitTopPct: 50,
+    compareRevealLevel: 0,
+    compareDetailRevealCount: 1,
+    comparePickedOptionIdx: -1,
     // Dynamic function plot editor
     funcPlotEditorOpen: false,
     funcPlotTargetId: null,
@@ -136,6 +152,7 @@
     },
     // Active surfaces
     stemSurface: null,
+    compareStemSurface: null,
     scratchSurface: null,
     lastActiveSurface: 'stem',
     activeSelectionSurface: null
@@ -279,9 +296,15 @@
   function destroySurfaces() {
     hideTextInputPopover();
     hideLassoActionBar();
+    removeReplayCapsuleDom();
+    spState.replayTarget = null;
     if (spState.stemSurface) {
       spState.stemSurface.destroy();
       spState.stemSurface = null;
+    }
+    if (spState.compareStemSurface) {
+      spState.compareStemSurface.destroy();
+      spState.compareStemSurface = null;
     }
     if (spState.scratchSurface) {
       spState.scratchSurface.destroy();
@@ -404,6 +427,12 @@
     spState.navOpen = false;
     spState.exportMenuOpen = false;
     spState.handoutModalOpen = false;
+    spState.packImportPending = null;
+    spState.replayTarget = null;
+    spState.compareQuestionId = null;
+    spState.compareRevealLevel = 0;
+    spState.compareDetailRevealCount = 1;
+    spState.comparePickedOptionIdx = -1;
     spState.funcPlotEditorOpen = false;
     spState.funcPlotTargetId = null;
     spState.shapeMenuOpen = false;
@@ -435,6 +464,12 @@
     spState.navOpen = false;
     spState.exportMenuOpen = false;
     spState.handoutModalOpen = false;
+    spState.packImportPending = null;
+    spState.replayTarget = null;
+    spState.compareQuestionId = null;
+    spState.compareRevealLevel = 0;
+    spState.compareDetailRevealCount = 1;
+    spState.comparePickedOptionIdx = -1;
     spState.funcPlotEditorOpen = false;
     spState.funcPlotTargetId = null;
     spState.shapeMenuOpen = false;
@@ -450,6 +485,7 @@
 
   function jumpToIndex(targetIdx) {
     if (targetIdx < 0 || targetIdx >= spState.playlistIds.length) return;
+    stopBoardReplay();
     if (window.SpotlightInk && typeof window.SpotlightInk.flushPendingSaves === 'function') {
       window.SpotlightInk.flushPendingSaves(false);
     }
@@ -457,6 +493,10 @@
     spState.revealLevel = 0;
     spState.detailRevealCount = 1;
     spState.pickedOptionIdx = -1;
+    spState.compareQuestionId = null;
+    spState.compareRevealLevel = 0;
+    spState.compareDetailRevealCount = 1;
+    spState.comparePickedOptionIdx = -1;
     spState.layoutOverride = null;
     spState.extraDraftPx = 0;
     spState.imageZoom = 1;
@@ -747,6 +787,7 @@
     spState.styleMenuOpen = false;
     spState.paperMenuOpen = false;
     if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+    if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
     if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
     syncInkToolbarUi();
   }
@@ -761,6 +802,7 @@
     if (['cursor', 'hand', 'eraser', 'laser', 'space'].includes(spState.inkTool)) {
       spState.inkTool = 'pen';
       if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+      if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
       if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
     }
     syncInkToolbarUi();
@@ -849,12 +891,18 @@
     pinImageSrcToScratchpad(src, 0, 0, null, q);
   }
 
-  // Pointer-based drag from any left question image onto right scratchpad (works for both mouse & tablet pen)
+  // Pointer-based drag from any left question image (mother or compare variant) onto right scratchpad
   function bindStageImageDrag(modal, q) {
-    const stemCard = modal.querySelector('#spStemStageCard');
-    if (!stemCard) return;
+    const cards = [
+      modal.querySelector('#spStemStageCard'),
+      modal.querySelector('#spCompareStemCard')
+    ].filter(Boolean);
+    if (!cards.length) return;
 
-    const imgs = stemCard.querySelectorAll('img:not(.spotlight-ink-export-mirror)');
+    const imgs = [];
+    cards.forEach(card => {
+      card.querySelectorAll('img:not(.spotlight-ink-export-mirror)').forEach(img => imgs.push(img));
+    });
     imgs.forEach(img => {
       img.setAttribute('draggable', 'false');
       img.classList.add('spotlight-draggable-img');
@@ -1138,22 +1186,39 @@
   }
 
   function getActiveSurfaceForHistory(action) {
-    const primary = spState.lastActiveSurface === 'scratch' && spState.scratchSurface
-      ? spState.scratchSurface
-      : spState.stemSurface;
-    const secondary = primary === spState.scratchSurface ? spState.stemSurface : spState.scratchSurface;
+    const map = {
+      stem: spState.stemSurface,
+      compareStem: spState.compareStemSurface,
+      scratch: spState.scratchSurface
+    };
+    const order = [
+      spState.lastActiveSurface,
+      'scratch',
+      'compareStem',
+      'stem'
+    ];
+    const seen = new Set();
+    const candidates = [];
+    for (const key of order) {
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (map[key]) candidates.push(map[key]);
+    }
 
     if (action === 'undo') {
-      if (primary && primary.boardData.undoStack.length > 0) return primary;
-      if (secondary && secondary.boardData.undoStack.length > 0) return secondary;
+      for (const s of candidates) {
+        if (s.boardData.undoStack.length > 0) return s;
+      }
     } else if (action === 'redo') {
-      if (primary && primary.boardData.redoStack.length > 0) return primary;
-      if (secondary && secondary.boardData.redoStack.length > 0) return secondary;
+      for (const s of candidates) {
+        if (s.boardData.redoStack.length > 0) return s;
+      }
     } else if (action === 'clear') {
-      if (primary && primary.boardData.strokes.length > 0) return primary;
-      if (secondary && secondary.boardData.strokes.length > 0) return secondary;
+      for (const s of candidates) {
+        if (s.boardData.strokes.length > 0) return s;
+      }
     }
-    return primary || secondary;
+    return candidates[0] || null;
   }
 
   function reconcileFuncPlotEditor() {
@@ -1299,14 +1364,17 @@
 
     const canUndo = Boolean(
       (spState.stemSurface && spState.stemSurface.boardData.undoStack.length > 0) ||
+      (spState.compareStemSurface && spState.compareStemSurface.boardData.undoStack.length > 0) ||
       (spState.scratchSurface && spState.scratchSurface.boardData.undoStack.length > 0)
     );
     const canRedo = Boolean(
       (spState.stemSurface && spState.stemSurface.boardData.redoStack.length > 0) ||
+      (spState.compareStemSurface && spState.compareStemSurface.boardData.redoStack.length > 0) ||
       (spState.scratchSurface && spState.scratchSurface.boardData.redoStack.length > 0)
     );
     const canClear = Boolean(
       (spState.stemSurface && spState.stemSurface.boardData.strokes.length > 0) ||
+      (spState.compareStemSurface && spState.compareStemSurface.boardData.strokes.length > 0) ||
       (spState.scratchSurface && spState.scratchSurface.boardData.strokes.length > 0)
     );
 
@@ -1316,6 +1384,19 @@
     if (undoBtn) undoBtn.disabled = !canUndo;
     if (redoBtn) redoBtn.disabled = !canRedo;
     if (clearBtn) clearBtn.disabled = !canClear;
+
+    // 同步板书回放按钮可用状态
+    const replayScratchBtn = modal.querySelector('#spReplayScratchBtn');
+    if (replayScratchBtn) {
+      const hasScratchStrokes = Boolean(spState.scratchSurface && spState.scratchSurface.boardData.strokes.length > 0);
+      replayScratchBtn.disabled = !hasScratchStrokes;
+    }
+    const replayStemBtn = modal.querySelector('#spReplayStemBtn');
+    if (replayStemBtn) {
+      const hasStemStrokes = Boolean(spState.stemSurface && spState.stemSurface.boardData.strokes.length > 0);
+      replayStemBtn.classList.toggle('hidden', !hasStemStrokes);
+      replayStemBtn.classList.toggle('inline-flex', hasStemStrokes);
+    }
 
     modal.classList.toggle('is-drawing-mode', spState.inkTool !== 'cursor');
   }
@@ -1328,11 +1409,11 @@
     const layout = getEffectiveLayout(q);
     const targetEl = layout === 'split'
       ? modal.querySelector('#spSplitStageWrap')
-      : modal.querySelector('#spStemStageCard');
+      : (modal.querySelector('#spCompareSingleStageWrap') || modal.querySelector('#spStemStageCard'));
     if (!targetEl) return;
 
     const mirrors = [];
-    const surfaces = [spState.stemSurface, spState.scratchSurface].filter(Boolean);
+    const surfaces = [spState.stemSurface, spState.compareStemSurface, spState.scratchSurface].filter(Boolean);
     const hasPinnedImages = surfaces.some(sf => sf.boardData && sf.boardData.strokes.some(s => s.kind === 'image'));
     if (hasPinnedImages && typeof location !== 'undefined' && location.protocol === 'file:') {
       try {
@@ -2037,12 +2118,14 @@
         <div class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-[52vh] overflow-y-auto pr-1">
           ${itemsHtml}
         </div>
-        ${savedInPlaylist > 0 ? `
-          <div class="mt-3 pt-2.5 border-t flex items-center justify-between text-[11px] ${isDark ? 'border-white/10 text-zinc-400' : 'border-black/5 text-[#6E6E73]'}">
-            <span>本组已自动保存 <b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">${savedInPlaylist}</b> 题板书到本地</span>
-            <button type="button" id="spClearPlaylistInkBtn" class="px-2 py-0.5 rounded-md font-semibold text-rose-500 hover:bg-rose-500/10 transition" title="清除当前队列所有题目的本地保存板书">清空本组板书</button>
+        <div class="mt-3 pt-2.5 border-t flex items-center justify-between gap-2 flex-wrap text-[11px] ${isDark ? 'border-white/10 text-zinc-400' : 'border-black/5 text-[#6E6E73]'}">
+          <span>${savedInPlaylist > 0 ? `本组已保存 <b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">${savedInPlaylist}</b> 题板书` : '暂未保存本组板书'}</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="spNavExportPackBtn" class="px-2 py-0.5 rounded-md font-semibold transition ${isDark ? 'text-[#64D2FF] hover:bg-[#0A84FF]/20' : 'text-[#0071E3] hover:bg-[#E8F2FF]'}" title="将本组队列与全部板书打包导出为离线 .json 文件">导出备课包</button>
+            <button type="button" id="spNavImportPackBtn" class="px-2 py-0.5 rounded-md font-semibold transition ${isDark ? 'text-zinc-200 hover:bg-white/10' : 'text-[#1D1D1F] hover:bg-black/5'}" title="从离线 .json 备课板书包恢复课堂队列与板书">导入备课包</button>
+            ${savedInPlaylist > 0 ? `<button type="button" id="spClearPlaylistInkBtn" class="px-2 py-0.5 rounded-md font-semibold text-rose-500 hover:bg-rose-500/10 transition" title="清除当前队列所有题目的本地保存板书">清空本组板书</button>` : ''}
           </div>
-        ` : ''}
+        </div>
       </div>
     `;
   }
@@ -2053,21 +2136,55 @@
       ? window.getSimilarQuestionsFor(q.id, 4)
       : [];
 
+    const otherPlaylistChips = spState.playlistIds
+      .map((id, idx) => ({ id, idx }))
+      .filter(item => item.id !== q.id);
+
+    const playlistCompareBarHtml = otherPlaylistChips.length > 0 ? `
+      <div class="mb-3 pb-2.5 border-b ${isDark ? 'border-white/10' : 'border-black/8'}">
+        <div class="text-[11px] font-medium opacity-70 mb-1.5">与本卷题目对比：</div>
+        <div class="flex items-center gap-1.5 flex-wrap max-h-[68px] overflow-y-auto pr-0.5">
+          ${otherPlaylistChips.map(({ id, idx }) => {
+            const isActiveCmp = spState.compareQuestionId === id;
+            return `
+              <button type="button" class="sp-compare-playlist-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition ${
+                isActiveCmp
+                  ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white')
+                  : (isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-200' : 'bg-[#F5F5F7] hover:bg-[#E8F2FF] hover:text-[#0071E3] text-[#1D1D1F]')
+              }" data-compare-id="${escapeHtml(id)}" title="与本卷第 ${idx + 1} 题同屏对比">
+                第 ${idx + 1} 题
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : '';
+
     const cardsHtml = similarItems.length === 0
       ? `<div class="py-8 text-center text-xs opacity-60">暂未检索到同考点相似变式题</div>`
       : similarItems.map((item, idx) => {
           const sq = item.question || item;
           const alreadyInList = spState.playlistIds.includes(sq.id);
+          const isComparingThis = spState.compareQuestionId === sq.id;
           return `
             <div class="p-3.5 rounded-xl border space-y-2 ${isDark ? 'bg-white/5 border-white/10' : 'bg-[#F8F8FA] border-black/5'}">
-              <div class="flex items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center justify-between gap-2 text-[11px] flex-wrap">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-full font-semibold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">变式 ${idx + 1}</span>
                   <span class="opacity-75">${escapeHtml(sq.typeName || '')} · ${escapeHtml(sq.difficulty || '')}</span>
                 </div>
-                <button type="button" class="sp-insert-variant-btn px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}" data-variant-id="${escapeHtml(sq.id)}">
-                  ${alreadyInList ? '立即跳转讲解' : '+ 插入并讲解'}
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" class="sp-compare-variant-btn px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
+                    isComparingThis
+                      ? (isDark ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-emerald-50 text-emerald-700 border border-emerald-200')
+                      : (isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]')
+                  }" data-compare-id="${escapeHtml(sq.id)}" title="与当前母题同屏对比讲评">
+                    ${isComparingThis ? '✓ 对比中' : '◫ 同屏对比'}
+                  </button>
+                  <button type="button" class="sp-insert-variant-btn px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}" data-variant-id="${escapeHtml(sq.id)}">
+                    ${alreadyInList ? '立即跳转讲解' : '+ 插入单讲'}
+                  </button>
+                </div>
               </div>
               <div class="text-xs leading-relaxed line-clamp-3 ${isDark ? 'text-zinc-200' : 'text-[#1D1D1F]'}">
                 ${typeof formatMathHtml === 'function' ? formatMathHtml(sq.stem) : escapeHtml(sq.stem)}
@@ -2077,16 +2194,586 @@
         }).join('');
 
     return `
-      <div id="spVariantDrawer" class="spotlight-popover absolute right-4 sm:right-8 bottom-[74px] z-40 w-[min(94vw,460px)] rounded-2xl p-4 shadow-2xl border ${isDark ? 'bg-[#1F232B] border-white/15 text-white' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+      <div id="spVariantDrawer" class="spotlight-popover absolute right-4 sm:right-8 bottom-[74px] z-40 w-[min(94vw,480px)] rounded-2xl p-4 shadow-2xl border ${isDark ? 'bg-[#1F232B] border-white/15 text-white' : 'bg-white border-black/10 text-[#1D1D1F]'}">
         <div class="flex items-center justify-between mb-3">
           <div class="text-xs font-bold flex items-center gap-1.5">
             <span class="${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">✦</span>
-            <span>当堂变式训练 · 举一反三</span>
+            <span>当堂变式训练 · 同屏对比 / 举一反三</span>
           </div>
           <button type="button" id="spCloseVariantDrawer" class="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5">✕</button>
         </div>
-        <div class="space-y-2.5 max-h-[52vh] overflow-y-auto pr-1">
+        ${playlistCompareBarHtml}
+        <div class="space-y-2.5 max-h-[50vh] overflow-y-auto pr-1">
           ${cardsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  // ========================================================================
+  // 1. 课前备课板书包（.json 跨设备离线导入 / 导出）
+  // ========================================================================
+  function getPrepPackTitle() {
+    const titleEl = typeof document !== 'undefined' ? document.getElementById('paperEditableTitle') : null;
+    const raw = titleEl && titleEl.textContent ? titleEl.textContent.trim() : '';
+    if (raw) return raw;
+    if (spState.subject === 'english') return '初中英语课堂备课';
+    if (spState.subject === 'physics') return '初中物理课堂备课';
+    return '初中数学课堂备课';
+  }
+
+  function exportPrepPack() {
+    if (!window.SpotlightInk || typeof window.SpotlightInk.exportInkPackPayload !== 'function') return;
+    if (typeof window.SpotlightInk.flushPendingSaves === 'function') {
+      window.SpotlightInk.flushPendingSaves(false);
+    }
+    const title = getPrepPackTitle();
+    const payload = window.SpotlightInk.exportInkPackPayload({
+      questionIds: spState.playlistIds,
+      scopeKey: spState.scopeKey,
+      subject: spState.subject,
+      title,
+      currentIndex: spState.currentIndex,
+      boardPrefs: {
+        theme: spState.theme,
+        scratchPattern: spState.scratchPattern,
+        splitLeftPct: spState.splitLeftPct
+      }
+    });
+    const boardCount = payload._meta ? payload._meta.boardCount : Object.keys(payload.records || {}).length;
+    const cleanPayload = Object.assign({}, payload);
+    delete cleanPayload._meta;
+
+    const jsonText = JSON.stringify(cleanPayload, null, 2);
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+    const safeTitle = title.replace(/[\\/:*?"<>|]/g, '_').slice(0, 48) || '课堂备课';
+    const fileName = `${safeTitle}_备课板书包_${dateStr}.json`;
+
+    try {
+      const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      if (typeof showToast === 'function') {
+        showToast(
+          boardCount > 0
+            ? `已导出备课板书包（含 ${boardCount} 题板书，共 ${spState.playlistIds.length} 题队列）`
+            : `已导出备课队列包（共 ${spState.playlistIds.length} 题，当前暂无手写板书）`,
+          'success'
+        );
+      }
+    } catch (_) {
+      if (typeof showToast === 'function') showToast('导出备课板书包失败，请重试', 'error');
+    }
+  }
+
+  function triggerPrepPackFilePicker() {
+    const input = document.getElementById('spPackFileInput');
+    if (input) input.click();
+  }
+
+  function readPrepPackFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      handlePrepPackFileText(String(reader.result || ''));
+    };
+    reader.onerror = () => {
+      if (typeof showToast === 'function') showToast('读取备课板书包文件失败', 'error');
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  async function handlePrepPackFileText(rawText) {
+    if (!window.SpotlightInk || typeof window.SpotlightInk.validateInkPackPayload !== 'function') return;
+    const validation = window.SpotlightInk.validateInkPackPayload(rawText);
+    if (!validation.ok) {
+      if (typeof showToast === 'function') showToast(validation.error || '无效的备课板书包文件', 'error');
+      return;
+    }
+
+    const { pack, boardCount } = validation;
+    const isExactMatch = (
+      pack.subject === spState.subject &&
+      pack.playlistIds.length === spState.playlistIds.length &&
+      pack.playlistIds.every((id, idx) => id === spState.playlistIds[idx])
+    );
+
+    if (isExactMatch) {
+      try {
+        const res = await window.SpotlightInk.importInkPackPayload(pack, {
+          targetScopeKey: spState.scopeKey,
+          overwriteExisting: true
+        });
+        renderSpotlight();
+        if (typeof showToast === 'function') {
+          showToast(`已导入 ${res.importedCount} 题备课板书`, 'success');
+        }
+      } catch (err) {
+        if (typeof showToast === 'function') showToast(`导入失败：${err?.message || '未知错误'}`, 'error');
+      }
+      return;
+    }
+
+    const currentSet = new Set(spState.playlistIds);
+    const matchingCount = Object.keys(pack.records || {}).filter(id => currentSet.has(id)).length;
+    spState.packImportPending = { pack, boardCount, matchingCount };
+    spState.packImportMode = 'restore';
+    spState.packImportOverwrite = true;
+    renderSpotlight();
+  }
+
+  function closePackImportModal() {
+    if (!spState.packImportPending) return;
+    spState.packImportPending = null;
+    renderSpotlight();
+  }
+
+  async function confirmPendingPackImport() {
+    const pending = spState.packImportPending;
+    if (!pending || !pending.pack || !window.SpotlightInk) return;
+    const { pack } = pending;
+
+    try {
+      if (spState.packImportMode === 'restore') {
+        spState.subject = pack.subject || 'math';
+        const validIds = pack.playlistIds.filter(id => Boolean(getQuestionById(id)));
+        const nextPlaylist = validIds.length > 0 ? validIds : pack.playlistIds.slice();
+        const packScope = `pack:${hashScopeString(`${nextPlaylist.join(',')}|${pack.exportedAt || Date.now()}`)}`;
+
+        const res = await window.SpotlightInk.importInkPackPayload(pack, {
+          targetScopeKey: packScope,
+          overwriteExisting: true
+        });
+
+        spState.scopeKey = packScope;
+        spState.playlistIds = nextPlaylist;
+        spState.currentIndex = Math.max(0, Math.min(pack.currentIndex || 0, Math.max(0, nextPlaylist.length - 1)));
+        if (pack.boardPrefs) {
+          if (pack.boardPrefs.theme === 'dark' || pack.boardPrefs.theme === 'light') {
+            spState.theme = pack.boardPrefs.theme;
+          }
+          if (['blank', 'grid', 'dot', 'ruled'].includes(pack.boardPrefs.scratchPattern)) {
+            spState.scratchPattern = pack.boardPrefs.scratchPattern;
+          }
+          if (Number.isFinite(pack.boardPrefs.splitLeftPct)) {
+            spState.splitLeftPct = Math.max(28, Math.min(68, pack.boardPrefs.splitLeftPct));
+          }
+          saveSpotlightPrefs();
+        }
+        spState.revealLevel = 0;
+        spState.detailRevealCount = 1;
+        spState.pickedOptionIdx = -1;
+        spState.compareQuestionId = null;
+        spState.packImportPending = null;
+        renderSpotlight();
+        if (typeof showToast === 'function') {
+          showToast(`已完整还原备课队列（${nextPlaylist.length} 题）与 ${res.importedCount} 题板书`, 'success');
+        }
+      } else {
+        const res = await window.SpotlightInk.importInkPackPayload(pack, {
+          targetScopeKey: spState.scopeKey,
+          allowedQuestionIds: spState.playlistIds,
+          overwriteExisting: spState.packImportOverwrite
+        });
+        spState.packImportPending = null;
+        renderSpotlight();
+        if (typeof showToast === 'function') {
+          const skipText = res.skippedCount > 0 ? `（跳过 ${res.skippedCount} 题）` : '';
+          showToast(`已合并导入 ${res.importedCount} 题板书${skipText}`, res.importedCount > 0 ? 'success' : 'info');
+        }
+      }
+    } catch (err) {
+      if (typeof showToast === 'function') showToast(`导入失败：${err?.message || '未知错误'}`, 'error');
+    }
+  }
+
+  function renderPackImportModalHtml(isDark) {
+    const pending = spState.packImportPending;
+    if (!pending || !pending.pack) return '';
+    const { pack, boardCount, matchingCount } = pending;
+    const subjName = pack.subject === 'english' ? '英语' : (pack.subject === 'physics' ? '物理' : '数学');
+    const isRestore = spState.packImportMode !== 'merge';
+
+    return `
+      <div id="spPackImportBackdrop" class="fixed inset-0 z-[82] flex items-center justify-center p-4 bg-black/45 backdrop-blur-sm" data-html2canvas-ignore="true">
+        <div class="w-full max-w-[460px] rounded-2xl border shadow-2xl p-5 space-y-4 ${isDark ? 'bg-[#1F232B] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold flex items-center gap-1.5">
+                ${SVG_ICONS.packImport}
+                <span>导入课堂备课板书包</span>
+              </h3>
+              <p class="text-[11px] opacity-70 mt-1">
+                「${escapeHtml(pack.title)}」· ${subjName} · 共 ${pack.playlistIds.length} 题队列 / ${boardCount} 题含板书
+              </p>
+            </div>
+            <button type="button" id="spClosePackImportModal" class="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5">✕</button>
+          </div>
+
+          <div class="text-[11px] px-3 py-2 rounded-xl ${isDark ? 'bg-amber-500/10 text-amber-300 border border-amber-400/25' : 'bg-amber-50 text-amber-800 border border-amber-200/80'}">
+            检测到备课包的题目队列与当前投屏队列不一致，请选择导入方式：
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${isRestore ? (isDark ? 'border-[#0A84FF] bg-[#0A84FF]/15' : 'border-[#0071E3] bg-[#F2F7FF]') : (isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/8 bg-[#F8F8FA]')}">
+              <input type="radio" name="spPackImportMode" value="restore" ${isRestore ? 'checked' : ''} class="mt-0.5">
+              <div class="space-y-0.5">
+                <div class="font-semibold">完整还原备课队列与板书 <span class="text-[10px] px-1.5 py-0.5 rounded-full ml-1 ${isDark ? 'bg-[#0A84FF]/30 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">推荐</span></div>
+                <div class="text-[11px] opacity-70">切换至备课包学科与 ${pack.playlistIds.length} 题顺序，恢复黑板/底纹/分屏偏好，并写入独立备课空间（不覆盖当前试卷笔记）。</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${!isRestore ? (isDark ? 'border-[#0A84FF] bg-[#0A84FF]/15' : 'border-[#0071E3] bg-[#F2F7FF]') : (isDark ? 'border-white/10 bg-white/[0.03]' : 'border-black/8 bg-[#F8F8FA]')}">
+              <input type="radio" name="spPackImportMode" value="merge" ${!isRestore ? 'checked' : ''} class="mt-0.5">
+              <div class="space-y-1 flex-1">
+                <div class="font-semibold">仅将板书合并至当前队列同 ID 题目 <span class="text-[11px] font-normal opacity-75">（匹配 ${matchingCount} 题）</span></div>
+                <div class="text-[11px] opacity-70">保持当前题目顺序不变，仅将同题目 ID 的板书注入当前队列。</div>
+                ${!isRestore ? `
+                  <div class="pt-1.5 flex items-center gap-3 text-[11px]">
+                    <label class="inline-flex items-center gap-1 cursor-pointer">
+                      <input type="radio" name="spPackImportOverwrite" value="overwrite" ${spState.packImportOverwrite ? 'checked' : ''}>
+                      <span>覆盖同题已有板书</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1 cursor-pointer">
+                      <input type="radio" name="spPackImportOverwrite" value="fill-empty" ${!spState.packImportOverwrite ? 'checked' : ''}>
+                      <span>仅填充当前空白题</span>
+                    </label>
+                  </div>
+                ` : ''}
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="button" id="spCancelPackImportBtn" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}">取消</button>
+            <button type="button" id="spConfirmPackImportBtn" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">确认导入</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ========================================================================
+  // 2. 板书“一笔一画”动态回放浮层控制（方案 A：单页只读回放）
+  // ========================================================================
+  function getReplaySurface() {
+    if (spState.replayTarget === 'scratch' && spState.scratchSurface && spState.scratchSurface.isReplaying()) {
+      return spState.scratchSurface;
+    }
+    if (spState.replayTarget === 'stem' && spState.stemSurface && spState.stemSurface.isReplaying()) {
+      return spState.stemSurface;
+    }
+    return null;
+  }
+
+  function isAnyReplayActive() {
+    return Boolean(getReplaySurface());
+  }
+
+  function removeReplayCapsuleDom() {
+    const existing = document.getElementById('spReplayCapsule');
+    if (existing) existing.remove();
+  }
+
+  function stopBoardReplay() {
+    const surf = getReplaySurface();
+    if (surf) {
+      surf.stopReplay({ restoreCamera: true });
+    }
+    spState.replayTarget = null;
+    removeReplayCapsuleDom();
+    syncInkToolbarUi();
+  }
+
+  function renderOrUpdateReplayCapsule(surf, info) {
+    if (!surf || !surf.hostEl || !info || !info.active) {
+      removeReplayCapsuleDom();
+      return;
+    }
+    const isDark = spState.theme === 'dark';
+    let cap = document.getElementById('spReplayCapsule');
+    if (!cap || cap.parentElement !== surf.hostEl) {
+      removeReplayCapsuleDom();
+      cap = document.createElement('div');
+      cap.id = 'spReplayCapsule';
+      cap.className = `sp-replay-capsule ${isDark ? 'is-dark' : 'is-light'}`;
+      cap.setAttribute('data-html2canvas-ignore', 'true');
+      cap.innerHTML = `
+        <button type="button" data-rp-act="prev" class="sp-rp-btn" title="上一笔">⏮</button>
+        <button type="button" data-rp-act="toggle" class="sp-rp-btn sp-rp-primary" title="暂停 / 继续">⏸</button>
+        <button type="button" data-rp-act="next" class="sp-rp-btn" title="下一笔">⏭</button>
+        <input type="range" data-rp-slider="1" class="sp-rp-slider" min="0" max="${info.total}" value="${info.completedCount}" />
+        <span data-rp-label="1" class="sp-rp-label">第 0 / ${info.total} 笔</span>
+        <div class="sp-rp-speeds">
+          ${[1, 2, 4].map(sp => `<button type="button" data-rp-speed="${sp}" class="sp-rp-speed-btn">${sp}x</button>`).join('')}
+        </div>
+        <button type="button" data-rp-act="exit" class="sp-rp-btn sp-rp-exit" title="退出回放 (Esc)">✕</button>
+      `;
+      cap.addEventListener('pointerdown', (e) => e.stopPropagation());
+      cap.addEventListener('click', (e) => e.stopPropagation());
+
+      cap.querySelector('[data-rp-act="prev"]')?.addEventListener('click', () => surf.stepReplay(-1));
+      cap.querySelector('[data-rp-act="toggle"]')?.addEventListener('click', () => surf.toggleReplayPause());
+      cap.querySelector('[data-rp-act="next"]')?.addEventListener('click', () => surf.stepReplay(1));
+      cap.querySelector('[data-rp-act="exit"]')?.addEventListener('click', () => stopBoardReplay());
+      cap.querySelector('[data-rp-slider]')?.addEventListener('input', (e) => {
+        surf.pauseReplay();
+        surf.seekReplay(parseInt(e.target.value, 10) || 0);
+      });
+      cap.querySelectorAll('[data-rp-speed]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sp = parseFloat(btn.getAttribute('data-rp-speed')) || 1;
+          spState.replaySpeed = sp;
+          surf.setReplaySpeed(sp);
+        });
+      });
+
+      surf.hostEl.appendChild(cap);
+    }
+
+    const toggleBtn = cap.querySelector('[data-rp-act="toggle"]');
+    if (toggleBtn) {
+      toggleBtn.textContent = info.playing ? '⏸' : '▶';
+      toggleBtn.title = info.playing ? '暂停回放' : (info.completedCount >= info.total ? '重新播放' : '继续回放');
+    }
+    const slider = cap.querySelector('[data-rp-slider]');
+    if (slider) {
+      slider.max = String(info.total);
+      slider.value = String(info.completedCount);
+    }
+    const lbl = cap.querySelector('[data-rp-label]');
+    if (lbl) {
+      const displayIdx = Math.min(info.total, info.currentIndex || info.completedCount);
+      lbl.textContent = `第 ${displayIdx} / ${info.total} 笔`;
+    }
+    cap.querySelectorAll('[data-rp-speed]').forEach(btn => {
+      const sp = parseFloat(btn.getAttribute('data-rp-speed')) || 1;
+      btn.classList.toggle('is-active', Math.abs(sp - info.speed) < 0.01);
+    });
+  }
+
+  function startBoardReplay(target) {
+    const surf = target === 'stem' ? spState.stemSurface : spState.scratchSurface;
+    if (!surf || !surf.boardData || !Array.isArray(surf.boardData.strokes) || surf.boardData.strokes.length === 0) {
+      if (typeof showToast === 'function') showToast('当前板面暂无笔迹可回放', 'info');
+      return;
+    }
+    if (isAnyReplayActive()) stopBoardReplay();
+    spState.replayTarget = target;
+    surf.startReplay({
+      speed: spState.replaySpeed || 1,
+      onUpdate: (info) => renderOrUpdateReplayCapsule(surf, info),
+      onExit: () => {
+        spState.replayTarget = null;
+        removeReplayCapsuleDom();
+        syncInkToolbarUi();
+      }
+    });
+    syncInkToolbarUi();
+  }
+
+  // ========================================================================
+  // 3. 母题与变式“双题同屏对比讲评”
+  // ========================================================================
+  function enterCompareMode(targetId) {
+    if (!targetId || !getQuestionById(targetId)) return;
+    const curQId = spState.playlistIds[spState.currentIndex];
+    if (targetId === curQId) {
+      if (typeof showToast === 'function') showToast('该题已是当前主讲母题', 'info');
+      return;
+    }
+    stopBoardReplay();
+    spState.compareQuestionId = targetId;
+    spState.compareRevealLevel = 0;
+    spState.compareDetailRevealCount = 1;
+    spState.comparePickedOptionIdx = -1;
+    spState.variantOpen = false;
+    renderSpotlight();
+  }
+
+  function exitCompareMode() {
+    if (!spState.compareQuestionId) return;
+    spState.compareQuestionId = null;
+    spState.compareRevealLevel = 0;
+    spState.compareDetailRevealCount = 1;
+    spState.comparePickedOptionIdx = -1;
+    renderSpotlight();
+  }
+
+  function switchCompareToMain() {
+    const cid = spState.compareQuestionId;
+    if (!cid || !getQuestionById(cid)) return;
+    let idx = spState.playlistIds.indexOf(cid);
+    if (idx < 0) {
+      idx = spState.currentIndex + 1;
+      spState.playlistIds.splice(idx, 0, cid);
+    }
+    spState.compareQuestionId = null;
+    jumpToIndex(idx);
+    if (typeof showToast === 'function') showToast('已切换变式题为主讲题', 'success');
+  }
+
+  function cycleCompareReveal() {
+    const cq = spState.compareQuestionId ? getQuestionById(spState.compareQuestionId) : null;
+    if (!cq) return;
+    const parsed = getParsedExplain(cq);
+    const hasSteps = splitSolutionSteps(parsed.detail).length > 1;
+    if (spState.compareRevealLevel === 0) {
+      spState.compareRevealLevel = 1;
+    } else if (spState.compareRevealLevel === 1) {
+      spState.compareRevealLevel = 3;
+      spState.compareDetailRevealCount = hasSteps ? 1 : 999;
+    } else {
+      spState.compareRevealLevel = 0;
+      spState.compareDetailRevealCount = 1;
+    }
+    renderSpotlight();
+  }
+
+  function stepCompareDetailReveal() {
+    const cq = spState.compareQuestionId ? getQuestionById(spState.compareQuestionId) : null;
+    if (!cq) return;
+    const parsed = getParsedExplain(cq);
+    const steps = splitSolutionSteps(parsed.detail);
+    if (spState.compareDetailRevealCount < steps.length) {
+      spState.compareDetailRevealCount++;
+      renderSpotlight();
+    }
+  }
+
+  function expandAllCompareDetailSteps() {
+    const cq = spState.compareQuestionId ? getQuestionById(spState.compareQuestionId) : null;
+    if (!cq) return;
+    const parsed = getParsedExplain(cq);
+    spState.compareDetailRevealCount = Math.max(1, splitSolutionSteps(parsed.detail).length);
+    renderSpotlight();
+  }
+
+  function collapseCompareReveal() {
+    spState.compareRevealLevel = 0;
+    spState.compareDetailRevealCount = 1;
+    renderSpotlight();
+  }
+
+  function renderCompareCardHtml(compareQ, isDark, scale) {
+    if (!compareQ) return '';
+    const parsed = getParsedExplain(compareQ);
+    const detailSteps = splitSolutionSteps(parsed.detail);
+    const useStepReveal = detailSteps.length > 1;
+    const shownSteps = Math.max(1, Math.min(spState.compareDetailRevealCount, detailSteps.length));
+
+    const playlistPos = spState.playlistIds.indexOf(compareQ.id);
+    const headerBadge = playlistPos >= 0 ? `✦ 同卷对比 · 第 ${playlistPos + 1} 题` : '✦ 变式对比';
+
+    let imgHtml = '';
+    if (compareQ.image && !String(compareQ.stem || '').includes('<img')) {
+      imgHtml = `
+        <div class="my-3 flex justify-center">
+          <img src="${escapeHtml(compareQ.image)}" alt="变式题图" class="rounded-lg max-h-[210px] object-contain" />
+        </div>
+      `;
+    }
+
+    let optionsHtml = '';
+    if (Array.isArray(compareQ.options) && compareQ.options.length > 0) {
+      const optCols = compareQ.options.some(o => String(o).length > 26 || String(o).includes('<img'))
+        ? 'grid-cols-1'
+        : 'grid-cols-1 sm:grid-cols-2';
+      optionsHtml = `
+        <div class="grid ${optCols} gap-2 mt-3" style="font-size:${Math.max(13, scale.optPx - 1)}px;">
+          ${compareQ.options.map((opt, idx) => {
+            const picked = spState.comparePickedOptionIdx === idx;
+            return `
+              <button type="button" class="sp-compare-option-btn spotlight-option-item text-left px-3.5 py-2 rounded-xl transition ${picked ? 'is-picked' : ''}" data-opt-idx="${idx}">
+                ${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    let revealHtml = '';
+    if (spState.compareRevealLevel >= 1) {
+      let detailBlock = '';
+      if (spState.compareRevealLevel >= 3 && parsed.detail) {
+        if (useStepReveal) {
+          const allShown = shownSteps >= detailSteps.length;
+          const visibleMarkup = detailSteps.slice(0, shownSteps).map((step, idx) => `
+            <div class="sp-detail-step ${idx === shownSteps - 1 ? 'is-latest' : ''}">
+              ${typeof formatMathHtml === 'function' ? formatMathHtml(step) : escapeHtml(step)}
+            </div>
+          `).join('');
+          detailBlock = `
+            <div class="pt-2.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'} space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【详解】</b>
+                <span class="font-mono opacity-65">第 ${shownSteps} / ${detailSteps.length} 步</span>
+              </div>
+              <div class="space-y-1">${visibleMarkup}</div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]" data-html2canvas-ignore="true">
+                ${!allShown ? `
+                  <button type="button" id="spCompareDetailNextBtn" class="px-2.5 py-0.5 rounded-full font-semibold ${isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white'}">▼ 下一步</button>
+                  <button type="button" id="spCompareDetailExpandBtn" class="px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-200' : 'bg-black/[0.06] text-[#1D1D1F]'}">全部展开</button>
+                ` : ''}
+                <button type="button" id="spCompareDetailCollapseBtn" class="px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.06] text-[#6E6E73]'}">收起</button>
+              </div>
+            </div>
+          `;
+        } else {
+          detailBlock = `
+            <div class="pt-2.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+              <b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【详解】</b>
+              <span>${typeof formatMathHtml === 'function' ? formatMathHtml(parsed.detail) : escapeHtml(parsed.detail)}</span>
+            </div>
+          `;
+        }
+      }
+
+      revealHtml = `
+        <div class="spotlight-reveal-box mt-4 p-4 rounded-xl space-y-2" style="font-size:${Math.max(13, scale.ansPx - 1)}px; line-height:1.65;">
+          <div>
+            <b class="${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">【参考答案】</b>
+            <span class="font-semibold">${typeof formatMathHtml === 'function' ? formatMathHtml(compareQ.answer || '') : escapeHtml(compareQ.answer || '')}</span>
+          </div>
+          ${parsed.analysis ? `<div><b class="${isDark ? 'text-white' : 'text-[#1D1D1F]'}">【思路】</b>${typeof formatMathHtml === 'function' ? formatMathHtml(parsed.analysis) : escapeHtml(parsed.analysis)}</div>` : ''}
+          ${detailBlock}
+        </div>
+      `;
+    }
+
+    const cmpRevealBtnText = spState.compareRevealLevel === 0
+      ? '显示答案'
+      : (spState.compareRevealLevel === 1 ? '逐行详解' : '收起解析');
+
+    return `
+      <div id="spCompareStemCard" class="spotlight-stage-card sp-compare-card relative w-full rounded-[20px] p-4 sm:p-6 transition-all flex-1">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between flex-wrap gap-1.5 mb-2.5 pb-2 border-b ${isDark ? 'border-white/10' : 'border-black/8'} text-[11px]" data-html2canvas-ignore="true">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full font-semibold ${isDark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-50 text-emerald-700'}">${headerBadge}</span>
+              <span class="opacity-65">${escapeHtml(compareQ.typeName || '')} · ${escapeHtml(compareQ.difficulty || '')}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" id="spCompareRevealBtn" class="px-2 py-0.5 rounded-full font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}">${cmpRevealBtnText}</button>
+              <button type="button" id="spCompareSwitchMainBtn" class="px-2 py-0.5 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将此变式题切换为主讲题">切换为主讲题</button>
+              <button type="button" id="spCompareExitBtn" class="px-2 py-0.5 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-rose-500/25 text-zinc-300 hover:text-rose-300' : 'bg-black/[0.06] hover:bg-rose-50 text-[#6E6E73] hover:text-rose-600'}" title="退出双题对比">✕ 退出对比</button>
+            </div>
+          </div>
+
+          <div class="font-normal tracking-normal" style="font-size:${Math.max(14, scale.stemPx - 1)}px; line-height:1.74;">
+            ${typeof formatMathHtml === 'function' ? formatMathHtml(compareQ.stem) : escapeHtml(compareQ.stem)}
+          </div>
+          ${imgHtml}
+          ${optionsHtml}
+          ${revealHtml}
         </div>
       </div>
     `;
@@ -2487,13 +3174,43 @@
       `;
     }
 
+    const compareQ = (!isEn && spState.compareQuestionId && spState.compareQuestionId !== q.id)
+      ? getQuestionById(spState.compareQuestionId)
+      : null;
+    const compareInkRec = (compareQ && window.SpotlightInk)
+      ? window.SpotlightInk.ensureQuestionInkRecord(compareQ.id, spState.scopeKey)
+      : null;
+    const compareCardHtml = compareQ ? renderCompareCardHtml(compareQ, isDark, scale) : '';
+    const activeScratchStrokesCount = (inkRec && inkRec.scratchPages && inkRec.scratchPages[activeScratchIdx]?.strokes?.length) || 0;
+    const stemStrokesCount = (inkRec && inkRec.stem?.strokes?.length) || 0;
+
+    const leftPaneInnerHtml = compareQ ? `
+      <div id="spCompareTopPane" class="overflow-y-auto min-h-[140px] flex flex-col" style="flex: 0 0 ${spState.compareSplitTopPct}%;">
+        <div id="spStemStageCard" class="spotlight-stage-card relative w-full rounded-[20px] p-4 sm:p-6 transition-all flex-1">
+          <div class="flex items-center justify-between gap-2 mb-2.5 pb-1.5 border-b ${isDark ? 'border-white/10' : 'border-black/8'} text-[11px]" data-html2canvas-ignore="true">
+            <span class="px-2 py-0.5 rounded-full font-semibold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">母题 · 第 ${pos} 题</span>
+            <span class="opacity-65">${escapeHtml(q.typeName || '')} · ${escapeHtml(q.difficulty || '')}</span>
+          </div>
+          ${stemCardContentHtml}
+        </div>
+      </div>
+      <div id="spCompareSplitResizer" class="sp-compare-h-resizer flex items-center justify-center h-3 cursor-row-resize shrink-0 group select-none" title="上下拖拽调节母题与变式高度比例" data-html2canvas-ignore="true">
+        <div class="h-1 w-12 rounded-full transition ${isDark ? 'bg-white/15 group-hover:bg-[#64D2FF]' : 'bg-black/10 group-hover:bg-[#0071E3]'}"></div>
+      </div>
+      <div id="spCompareBottomPane" class="flex-1 min-h-[140px] overflow-y-auto flex flex-col">
+        ${compareCardHtml}
+      </div>
+    ` : `
+      <div id="spStemStageCard" class="spotlight-stage-card relative w-full rounded-[20px] p-5 sm:p-7 transition-all flex-1">
+        ${stemCardContentHtml}
+      </div>
+    `;
+
     const stageMainHtml = isSplit ? `
       <div id="spSplitStageWrap" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden px-3 sm:px-5 py-3 gap-0">
-        <!-- Left: Question Pane -->
-        <div id="spSplitLeftPane" class="overflow-y-auto pr-0 lg:pr-2 min-h-[36%] lg:min-h-0 flex flex-col" style="flex: 0 0 ${spState.splitLeftPct}%;">
-          <div id="spStemStageCard" class="spotlight-stage-card relative w-full rounded-[20px] p-5 sm:p-7 transition-all flex-1">
-            ${stemCardContentHtml}
-          </div>
+        <!-- Left: Question Pane (Single Mother or Stacked Mother + Variant Compare) -->
+        <div id="spSplitLeftPane" class="${compareQ ? 'overflow-hidden' : 'overflow-y-auto'} pr-0 lg:pr-2 min-h-[36%] lg:min-h-0 flex flex-col" style="flex: 0 0 ${spState.splitLeftPct}%;">
+          ${leftPaneInnerHtml}
         </div>
 
         <!-- Draggable Splitter -->
@@ -2520,6 +3237,12 @@
             </div>
 
             <div class="flex items-center gap-1.5">
+              <!-- Stroke-by-Stroke Replay Trigger (Plan A: active scratchpad page only) -->
+              <button type="button" id="spReplayScratchBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition disabled:opacity-35 disabled:pointer-events-none ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" ${activeScratchStrokesCount === 0 ? 'disabled' : ''} title="一笔一画动态回放当前演算页板书（回放中落笔自动退出）">
+                ${SVG_ICONS.play}
+                <span>回放</span>
+              </button>
+
               <!-- Consolidated Paper & Grid Snap Menu -->
               <div class="relative">
                 <button type="button" id="spPaperTriggerBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-200' : 'bg-black/[0.05] hover:bg-black/10 text-[#1D1D1F]'}" title="纸张底纹与网格吸附设置">
@@ -2559,21 +3282,40 @@
           </div>
         </div>
       </div>
+    ` : (compareQ ? `
+      <div id="spCompareSingleStageWrap" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-4 overflow-hidden px-4 sm:px-6 py-4">
+        <div class="overflow-y-auto flex flex-col min-h-0">
+          <div id="spStemStageCard" class="spotlight-stage-card relative w-full rounded-[22px] p-5 sm:p-8 transition-all flex-1">
+            <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b ${isDark ? 'border-white/10' : 'border-black/8'} text-xs" data-html2canvas-ignore="true">
+              <span class="px-2.5 py-0.5 rounded-full font-semibold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">母题 · 第 ${pos} 题</span>
+              <span class="opacity-65">${escapeHtml(q.typeName || '')} · ${escapeHtml(q.difficulty || '')}</span>
+            </div>
+            ${stemCardContentHtml}
+          </div>
+        </div>
+        <div class="overflow-y-auto flex flex-col min-h-0">
+          ${compareCardHtml}
+        </div>
+      </div>
     ` : `
       <div class="flex-1 overflow-y-auto px-4 sm:px-8 py-5 sm:py-8 flex flex-col items-center">
         <div id="spStemStageCard" class="spotlight-stage-card relative w-full max-w-4xl rounded-[22px] p-6 sm:p-10 my-auto transition-all">
           ${stemCardContentHtml}
         </div>
-        <div class="mt-3 flex items-center gap-2" data-html2canvas-ignore="true">
+        <div class="mt-3 flex items-center flex-wrap justify-center gap-2" data-html2canvas-ignore="true">
           <button type="button" id="spExpandDraftBtn" class="px-3.5 py-1 rounded-full text-xs font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-300' : 'bg-black/[0.05] hover:bg-black/10 text-[#6E6E73]'}">
             + 扩充下方演算草稿空间
+          </button>
+          <button type="button" id="spReplayStemBtn" class="${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="一笔一画回放本题题干手写批注">
+            ${SVG_ICONS.play}
+            <span>回放批注</span>
           </button>
           <button type="button" id="spSwitchToSplitHint" class="px-3.5 py-1 rounded-full text-xs font-medium transition ${isDark ? 'bg-[#0A84FF]/20 hover:bg-[#0A84FF]/30 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}">
             ◫ 打开右侧无限演算板 (S)
           </button>
         </div>
       </div>
-    `;
+    `);
 
     const annotatedInPlaylist = getAnnotatedQuestionIdsInPlaylist().length;
 
@@ -2590,8 +3332,8 @@
         </div>
 
         <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
-          <button type="button" id="spToggleLayoutBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition ${isSplit ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="切换单栏居中 / 左题右板分屏 (S)">
-            ${isSplit ? '◫ 左题右板' : '▭ 单栏居中'}
+          <button type="button" id="spToggleLayoutBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition ${isSplit ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="${compareQ ? '切换「双题+演算板」/「双题 50/50 大字对比」(S)' : '切换单栏居中 / 左题右板分屏 (S)'}">
+            ${compareQ ? (isSplit ? '◫ 对比+演板' : '◫ 双题大字') : (isSplit ? '◫ 左题右板' : '▭ 单栏居中')}
           </button>
 
           <button type="button" id="spToggleThemeBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="切换白板 / 黑板模式 (B)">
@@ -2625,21 +3367,30 @@
             </div>
           </div>
 
-          <!-- 板书截图 / 整课导出讲义 轻量组合菜单（顶栏 0 新增按钮） -->
+          <!-- 板书/备课 组合菜单（顶栏 0 新增按钮） -->
           <div class="relative inline-flex items-center">
-            <button type="button" id="spExportMenuTrigger" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="单题板书截图或导出整课多页板书讲义 PDF">
+            <button type="button" id="spExportMenuTrigger" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="单题板书截图、导出整课板书讲义 PDF 或导入/导出 .json 备课板书包">
               ${SVG_ICONS.camera}
-              <span class="screenshot-btn-text">板书截图</span>
+              <span class="screenshot-btn-text">板书/备课</span>
               ${SVG_ICONS.chevron}
             </button>
-            <div id="spExportMenuPopover" class="${spState.exportMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-1.5 rounded-2xl border shadow-2xl w-[216px] z-50 space-y-1 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+            <div id="spExportMenuPopover" class="${spState.exportMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-1.5 rounded-2xl border shadow-2xl w-[238px] z-50 space-y-1 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
               <button type="button" id="spBoardScreenshotBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
                 ${SVG_ICONS.camera}
                 <span class="screenshot-btn-text">单题板书截图（复制图片）</span>
               </button>
               <button type="button" id="spOpenHandoutBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
-                <span class="inline-flex items-center gap-2">${SVG_ICONS.doc}<span>导出整课板书讲义</span></span>
+                <span class="inline-flex items-center gap-2">${SVG_ICONS.doc}<span>导出整课板书讲义（PDF）</span></span>
                 ${annotatedInPlaylist > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${annotatedInPlaylist}题</span>` : ''}
+              </button>
+              <div class="my-1 border-t ${isDark ? 'border-white/10' : 'border-black/8'}"></div>
+              <button type="button" id="spExportPackBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
+                <span class="inline-flex items-center gap-2">${SVG_ICONS.packExport}<span>导出备课板书包 (.json)</span></span>
+                ${annotatedInPlaylist > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${annotatedInPlaylist}题有板书</span>` : ''}
+              </button>
+              <button type="button" id="spImportPackBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
+                ${SVG_ICONS.packImport}
+                <span>导入备课板书包 (.json)</span>
               </button>
             </div>
           </div>
@@ -2658,9 +3409,19 @@
         </div>
       </header>
 
+      <input type="file" id="spPackFileInput" accept=".json,application/json" class="hidden" />
+      <div id="spPackDropOverlay" class="sp-pack-drop-overlay hidden" data-html2canvas-ignore="true">
+        <div class="sp-pack-drop-card">
+          <div class="text-2xl mb-1.5">📦</div>
+          <div class="text-base font-bold">松手导入课堂备课板书包</div>
+          <div class="text-xs opacity-75 mt-1">支持 .json 跨设备离线板书包，自动恢复队列与手写笔迹</div>
+        </div>
+      </div>
+
       ${renderNavigatorPopoverHtml(isDark)}
       ${renderVariantDrawerHtml(q, isDark)}
       ${renderHandoutModalHtml(isDark)}
+      ${renderPackImportModalHtml(isDark)}
 
       <!-- Center Presentation Stage -->
       ${stageMainHtml}
@@ -2722,6 +3483,26 @@
         });
       }
 
+      const compareCardEl = modal.querySelector('#spCompareStemCard');
+      if (compareCardEl && compareQ && compareInkRec) {
+        spState.compareStemSurface = new window.SpotlightInk.InkSurface(compareCardEl, {
+          mode: 'anchored',
+          boardData: compareInkRec.stem,
+          getConfig: getInkConfig,
+          autoPenOnStylus: false,
+          onMutated: () => {
+            spState.lastActiveSurface = 'compareStem';
+            if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
+              window.SpotlightInk.scheduleSave(getBoardKey(compareQ.id));
+            }
+            syncInkToolbarUi();
+          },
+          onSelectionChange: (info) => updateLassoActionBar(spState.compareStemSurface, info),
+          onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
+          onShapeSnapped: onSnapToast
+        });
+      }
+
       if (isSplit) {
         const scratchHostEl = modal.querySelector('#spScratchCanvasHost');
         if (scratchHostEl) {
@@ -2775,6 +3556,7 @@
     }
     requestAnimationFrame(() => {
       if (spState.stemSurface) spState.stemSurface.syncSize();
+      if (spState.compareStemSurface) spState.compareStemSurface.syncSize();
       if (spState.scratchSurface) spState.scratchSurface.syncSize();
     });
   }
@@ -2867,6 +3649,98 @@
       e.stopPropagation();
       openHandoutModal();
     });
+    modal.querySelector('#spExportPackBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spState.exportMenuOpen = false;
+      syncInkToolbarUi();
+      exportPrepPack();
+    });
+    modal.querySelector('#spImportPackBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spState.exportMenuOpen = false;
+      syncInkToolbarUi();
+      triggerPrepPackFilePicker();
+    });
+    modal.querySelector('#spNavExportPackBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spState.navOpen = false;
+      exportPrepPack();
+    });
+    modal.querySelector('#spNavImportPackBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spState.navOpen = false;
+      triggerPrepPackFilePicker();
+    });
+    modal.querySelector('#spPackFileInput')?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (file) readPrepPackFile(file);
+    });
+
+    // 备课板书包导入冲突弹窗事件
+    modal.querySelector('#spPackImportBackdrop')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'spPackImportBackdrop') closePackImportModal();
+    });
+    modal.querySelector('#spClosePackImportModal')?.addEventListener('click', closePackImportModal);
+    modal.querySelector('#spCancelPackImportBtn')?.addEventListener('click', closePackImportModal);
+    modal.querySelectorAll('input[name="spPackImportMode"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        spState.packImportMode = radio.value === 'merge' ? 'merge' : 'restore';
+        renderSpotlight();
+      });
+    });
+    modal.querySelectorAll('input[name="spPackImportOverwrite"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        spState.packImportOverwrite = radio.value !== 'fill-empty';
+      });
+    });
+    modal.querySelector('#spConfirmPackImportBtn')?.addEventListener('click', () => {
+      confirmPendingPackImport();
+    });
+
+    // 全屏拖拽 .json 导入课堂备课板书包（在常驻 modal 上仅绑定一次）
+    if (!modal.dataset.packDropBound) {
+      modal.dataset.packDropBound = '1';
+      let dragDepth = 0;
+      const setOverlayVisible = (show) => {
+        const ov = modal.querySelector('#spPackDropOverlay');
+        if (ov) ov.classList.toggle('hidden', !show);
+      };
+      modal.addEventListener('dragenter', (e) => {
+        if (!spState.isOpen) return;
+        const types = e.dataTransfer && e.dataTransfer.types ? Array.from(e.dataTransfer.types) : [];
+        if (!types.includes('Files')) return;
+        e.preventDefault();
+        dragDepth++;
+        setOverlayVisible(true);
+      });
+      modal.addEventListener('dragover', (e) => {
+        if (!spState.isOpen) return;
+        const types = e.dataTransfer && e.dataTransfer.types ? Array.from(e.dataTransfer.types) : [];
+        if (!types.includes('Files')) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+      });
+      modal.addEventListener('dragleave', (e) => {
+        if (!spState.isOpen) return;
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) setOverlayVisible(false);
+      });
+      modal.addEventListener('drop', (e) => {
+        if (!spState.isOpen) return;
+        dragDepth = 0;
+        setOverlayVisible(false);
+        const files = e.dataTransfer && e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
+        if (!files.length) return;
+        e.preventDefault();
+        const jsonFile = files.find(f => /\.json$/i.test(f.name || '') || f.type === 'application/json');
+        if (!jsonFile) {
+          if (typeof showToast === 'function') showToast('请拖入 .json 格式的备课板书包文件', 'warning');
+          return;
+        }
+        readPrepPackFile(jsonFile);
+      });
+    }
 
     // 导出讲义配置弹窗事件
     modal.querySelector('#spHandoutModalBackdrop')?.addEventListener('click', (e) => {
@@ -2998,6 +3872,71 @@
         }
       });
     });
+    modal.querySelectorAll('.sp-compare-variant-btn, .sp-compare-playlist-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cid = btn.getAttribute('data-compare-id');
+        if (cid) enterCompareMode(cid);
+      });
+    });
+
+    // Compare Card independent controls
+    modal.querySelector('#spCompareRevealBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cycleCompareReveal();
+    });
+    modal.querySelector('#spCompareDetailNextBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepCompareDetailReveal();
+    });
+    modal.querySelector('#spCompareDetailExpandBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      expandAllCompareDetailSteps();
+    });
+    modal.querySelector('#spCompareDetailCollapseBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      collapseCompareReveal();
+    });
+    modal.querySelector('#spCompareSwitchMainBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      switchCompareToMain();
+    });
+    modal.querySelector('#spCompareExitBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      exitCompareMode();
+    });
+    modal.querySelectorAll('.sp-compare-option-btn').forEach(optBtn => {
+      optBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(optBtn.getAttribute('data-opt-idx'), 10);
+        spState.comparePickedOptionIdx = spState.comparePickedOptionIdx === idx ? -1 : idx;
+        renderSpotlight();
+      });
+    });
+
+    // Vertical Compare Splitter inside Left Pane (Split Mode)
+    const cmpResizer = modal.querySelector('#spCompareSplitResizer');
+    const cmpLeftPane = modal.querySelector('#spSplitLeftPane');
+    const cmpTopCard = modal.querySelector('#spCompareTopPane');
+    if (cmpResizer && cmpLeftPane && cmpTopCard) {
+      cmpResizer.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const paneRect = cmpLeftPane.getBoundingClientRect();
+        const onMove = (me) => {
+          const pct = ((me.clientY - paneRect.top) / Math.max(1, paneRect.height)) * 100;
+          spState.compareSplitTopPct = Math.max(25, Math.min(75, Math.round(pct)));
+          cmpTopCard.style.flex = `0 0 ${spState.compareSplitTopPct}%`;
+        };
+        const onUp = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          if (spState.stemSurface) spState.stemSurface.syncSize();
+          if (spState.compareStemSurface) spState.compareStemSurface.syncSize();
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+    }
 
     // Image Zoom in-stage
     modal.querySelectorAll('.sp-img-zoom-btn').forEach(btn => {
@@ -3016,8 +3955,18 @@
       renderSpotlight();
     });
 
-    // Options pick
-    modal.querySelectorAll('.spotlight-option-item').forEach(optBtn => {
+    // Replay entry buttons (Plan A: right active scratchpad page or single-column stem annotations)
+    modal.querySelector('#spReplayScratchBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      startBoardReplay('scratch');
+    });
+    modal.querySelector('#spReplayStemBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      startBoardReplay('stem');
+    });
+
+    // Options pick (main question only)
+    modal.querySelectorAll('#spStemStageCard .spotlight-option-item').forEach(optBtn => {
       optBtn.addEventListener('click', () => {
         const idx = parseInt(optBtn.getAttribute('data-opt-idx'), 10);
         spState.pickedOptionIdx = spState.pickedOptionIdx === idx ? -1 : idx;
@@ -3030,6 +3979,7 @@
       btn.addEventListener('click', () => {
         const pIdx = parseInt(btn.getAttribute('data-scratch-page'), 10);
         if (inkRec && Number.isInteger(pIdx) && pIdx >= 0 && pIdx < inkRec.scratchPages.length) {
+          stopBoardReplay();
           inkRec.activeScratchPage = pIdx;
           if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
             window.SpotlightInk.scheduleSave(getBoardKey(q.id), { onlyIfNonEmpty: true, silent: true });
@@ -3040,6 +3990,7 @@
     });
     modal.querySelector('#spAddScratchPage')?.addEventListener('click', () => {
       if (!inkRec || !window.SpotlightInk) return;
+      stopBoardReplay();
       inkRec.scratchPages.push(window.SpotlightInk.createEmptyBoardData());
       inkRec.activeScratchPage = inkRec.scratchPages.length - 1;
       if (typeof window.SpotlightInk.scheduleSave === 'function') {
@@ -3106,6 +4057,7 @@
           window.removeEventListener('pointerup', onUp);
           saveSpotlightPrefs();
           if (spState.stemSurface) spState.stemSurface.syncSize();
+          if (spState.compareStemSurface) spState.compareStemSurface.syncSize();
           if (spState.scratchSurface) spState.scratchSurface.syncSize();
         };
         window.addEventListener('pointermove', onMove);
@@ -3235,6 +4187,7 @@
         if (fsBtn) fsBtn.textContent = document.fullscreenElement ? '退出全屏' : '⛶ 全屏';
         requestAnimationFrame(() => {
           if (spState.stemSurface) spState.stemSurface.syncSize();
+          if (spState.compareStemSurface) spState.compareStemSurface.syncSize();
           if (spState.scratchSurface) spState.scratchSurface.syncSize();
         });
       }
@@ -3247,6 +4200,7 @@
         spState.spacePanning = false;
         spState.spaceUsedForPan = false;
         if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+        if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
         if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
         if (!wasPan) {
           cycleReveal();
@@ -3261,6 +4215,14 @@
 
       const lb = document.getElementById('imageLightboxModal');
       if (lb && !lb.classList.contains('hidden')) return;
+
+      if (spState.packImportPending) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePackImportModal();
+        }
+        return;
+      }
 
       if (spState.handoutModalOpen) {
         if (e.key === 'Escape') {
@@ -3277,6 +4239,7 @@
           spState.spacePanning = true;
           spState.spaceUsedForPan = false;
           if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+          if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
           if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
         }
         return;
@@ -3307,6 +4270,10 @@
 
       if (e.key === 'Escape') {
         e.preventDefault();
+        if (isAnyReplayActive()) {
+          stopBoardReplay();
+          return;
+        }
         if (document.getElementById('spTextInputPopover')) {
           hideTextInputPopover();
           return;

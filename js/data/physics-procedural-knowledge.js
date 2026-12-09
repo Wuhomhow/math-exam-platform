@@ -59,8 +59,9 @@
         { "step": 4, "action": "核单位", "detail": "核对总电压或总电流守恒及物理单位规范。" }
       ],
       "prerequisites": [
-        { "id": "cnp_018", "name": "串并联电路电流与电压规律", "type": "concept" },
-        { "id": "cnp_019", "name": "欧姆定律实验探究与I-U图像分析", "type": "concept" }
+        { "id": "cnp_064", "name": "串、并联电路中电流的规律", "type": "concept" },
+        { "id": "cnp_066", "name": "串、并联电路中电压的规律", "type": "concept" },
+        { "id": "cnp_071", "name": "欧姆定律", "type": "concept" }
       ],
       "prerequisiteProcedureIds": [],
       "subsequentProcedureIds": [],
@@ -77,7 +78,7 @@
         { "step": 3, "title": "步骤 3（欧姆定律求电流与电压）", "detail": "$I = \\frac{U}{R_{\\text{总}}} = \\frac{6\\ \\text{V}}{30\\ \\Omega} = 0.2\\ \\text{A}$，$U_1 = IR_1 = 0.2\\ \\text{A} \\times 10\\ \\Omega = 2\\ \\text{V}$。" },
         { "step": 4, "title": "步骤 4（求另一电阻分压并验算）", "detail": "$U_2 = U - U_1 = 6\\ \\text{V} - 2\\ \\text{V} = 4\\ \\text{V}$，与 $IR_2 = 4\\ \\text{V}$ 一致。" }
       ],
-      "graphNodeId": "cnp_020",
+      "graphNodeId": "cnp_073",
       "status": "published"
     },
     {
@@ -126,7 +127,7 @@
         { "step": 3, "action": "标箭头", "detail": "补全所有折射光线传播箭头并检查实虚线规范。" }
       ],
       "prerequisites": [
-        { "id": "cnp_004", "name": "光的反射、折射与平面镜成像", "type": "concept" }
+        { "id": "cnp_018", "name": "光的折射", "type": "concept" }
       ],
       "prerequisiteProcedureIds": [],
       "subsequentProcedureIds": [],
@@ -142,7 +143,7 @@
         { "step": 2, "title": "步骤 2（作折射光线）", "detail": "上方光线交透镜后连向右侧焦点 $F$ 并延长；下方光线过 $O$ 沿原方向直线延伸。" },
         { "step": 3, "title": "步骤 3（标箭头校验）", "detail": "在两条折射光线上标出向右箭头，均用实线，交点即实像点 $S'$。" }
       ],
-      "graphNodeId": "cnp_005",
+      "graphNodeId": "cnp_020",
       "status": "published"
     },
     {
@@ -190,7 +191,8 @@
         { "step": 3, "action": "标符号", "detail": "标出垂足直角符号、大括号及 $l_1$、$l_2$。" }
       ],
       "prerequisites": [
-        { "id": "cnp_008", "name": "重力计算与力的示意图", "type": "concept" }
+        { "id": "cnp_029", "name": "力", "type": "concept" },
+        { "id": "cnp_031", "name": "重力", "type": "concept" }
       ],
       "prerequisiteProcedureIds": [],
       "subsequentProcedureIds": [],
@@ -206,7 +208,7 @@
         { "step": 2, "title": "步骤 2（过支点作垂线）", "detail": "过支点 $O$ 分别向 $F_1$ 作用线和 $G$ 作用线作垂线段。" },
         { "step": 3, "title": "步骤 3（标垂足与记号）", "detail": "在两垂足处画直角符号，并用大括号分别标出动力臂 $l_1$ 和阻力臂 $l_2$。" }
       ],
-      "graphNodeId": "cnp_014",
+      "graphNodeId": "cnp_049",
       "status": "published"
     }
   ];

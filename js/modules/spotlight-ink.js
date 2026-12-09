@@ -1488,6 +1488,241 @@
     };
   }
 
+  // ========================================================================
+  // 课前备课板书包（.json 跨设备离线导入 / 导出）
+  // ========================================================================
+  const PACK_FORMAT = 'math-exam-spotlight-pack';
+  const PACK_VERSION = 1;
+
+  function sanitizePackImageSrc(rawSrc) {
+    if (!rawSrc || typeof rawSrc !== 'string') return '';
+    const trimmed = rawSrc.trim();
+    if (!trimmed) return '';
+    if (/^data:/i.test(trimmed)) return trimmed;
+    const normalized = trimmed.replace(/\\/g, '/');
+    const idx = normalized.toLowerCase().lastIndexOf('assets/images/');
+    if (idx !== -1) {
+      return normalized.slice(idx);
+    }
+    const assetsIdx = normalized.toLowerCase().lastIndexOf('assets/');
+    if (assetsIdx !== -1 && (/^file:/i.test(normalized) || /^[a-zA-Z]:\//.test(normalized) || normalized.startsWith('/'))) {
+      return normalized.slice(assetsIdx);
+    }
+    return trimmed;
+  }
+
+  function sanitizeStrokeForPack(stroke, coordDigits) {
+    const out = serializeStroke(stroke, coordDigits);
+    if (!out) return null;
+    if (out.kind === 'image' && out.src) {
+      out.src = sanitizePackImageSrc(out.src);
+    }
+    return out;
+  }
+
+  function exportInkPackPayload(options = {}) {
+    const questionIds = Array.isArray(options.questionIds) ? options.questionIds.map(id => String(id)) : [];
+    const scopeKey = options.scopeKey || '';
+    const subject = options.subject || 'math';
+    const title = String(options.title || '课堂备课板书包').trim() || '课堂备课板书包';
+    const currentIndex = Number.isFinite(options.currentIndex)
+      ? Math.max(0, Math.min(options.currentIndex, Math.max(0, questionIds.length - 1)))
+      : 0;
+    const prefs = options.boardPrefs || {};
+    const boardPrefs = {
+      theme: prefs.theme === 'dark' ? 'dark' : 'light',
+      scratchPattern: ['blank', 'grid', 'dot', 'ruled'].includes(prefs.scratchPattern) ? prefs.scratchPattern : 'grid',
+      splitLeftPct: Number.isFinite(prefs.splitLeftPct) ? Math.max(25, Math.min(72, Math.round(prefs.splitLeftPct))) : 44
+    };
+
+    const records = {};
+    let boardCount = 0;
+
+    for (const qid of questionIds) {
+      const boardKey = makeBoardKey(qid, scopeKey);
+      const rec = sessionStore.get(boardKey);
+      if (!rec || isRecordEmpty(rec)) continue;
+
+      const stemStrokes = Array.isArray(rec.stem?.strokes)
+        ? rec.stem.strokes.map(s => sanitizeStrokeForPack(s, 4)).filter(Boolean)
+        : [];
+      const scratchPages = (Array.isArray(rec.scratchPages) && rec.scratchPages.length > 0
+        ? rec.scratchPages
+        : [createEmptyBoardData()]
+      ).map(pg => ({
+        camera: {
+          panX: roundNum(pg?.camera?.panX || 0, 1),
+          panY: roundNum(pg?.camera?.panY || 0, 1),
+          zoom: roundNum(pg?.camera?.zoom || 1, 3)
+        },
+        strokes: Array.isArray(pg?.strokes)
+          ? pg.strokes.map(s => sanitizeStrokeForPack(s, 2)).filter(Boolean)
+          : []
+      }));
+
+      const hasContent = stemStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0);
+      if (!hasContent) continue;
+
+      records[qid] = {
+        activeScratchPage: Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1)),
+        stem: { strokes: stemStrokes },
+        scratchPages
+      };
+      boardCount++;
+    }
+
+    return {
+      format: PACK_FORMAT,
+      version: PACK_VERSION,
+      exportedAt: new Date().toISOString(),
+      subject,
+      title,
+      playlistIds: questionIds,
+      currentIndex,
+      boardPrefs,
+      records,
+      _meta: { boardCount }
+    };
+  }
+
+  function validateInkPackPayload(raw) {
+    let parsed = raw;
+    if (typeof raw === 'string') {
+      try {
+        parsed = JSON.parse(raw);
+      } catch (_) {
+        return { ok: false, error: 'JSON 文件格式损坏，无法解析' };
+      }
+    }
+    if (!parsed || typeof parsed !== 'object') {
+      return { ok: false, error: '无效的备课板书包内容' };
+    }
+    if (parsed.format !== PACK_FORMAT) {
+      return { ok: false, error: '文件不是有效的课堂备课板书包（format 不匹配）' };
+    }
+    if (parsed.version !== PACK_VERSION) {
+      return { ok: false, error: `暂不支持的板书包版本：v${parsed.version}` };
+    }
+    if (!Array.isArray(parsed.playlistIds)) {
+      return { ok: false, error: '备课板书包缺少有效题目队列（playlistIds）' };
+    }
+    if (!parsed.records || typeof parsed.records !== 'object') {
+      return { ok: false, error: '备课板书包缺少板书记录（records）' };
+    }
+
+    const cleanRecords = {};
+    let boardCount = 0;
+    for (const [rawQid, rec] of Object.entries(parsed.records)) {
+      if (!rec || typeof rec !== 'object') continue;
+      const qid = String(rawQid);
+      const stemStrokes = Array.isArray(rec.stem?.strokes)
+        ? rec.stem.strokes.map(s => sanitizeStrokeForPack(s, 4)).filter(Boolean)
+        : [];
+      const scratchPages = (Array.isArray(rec.scratchPages) && rec.scratchPages.length > 0
+        ? rec.scratchPages
+        : [{ camera: { panX: 0, panY: 0, zoom: 1 }, strokes: [] }]
+      ).map(pg => ({
+        camera: {
+          panX: roundNum(pg?.camera?.panX || 0, 1),
+          panY: roundNum(pg?.camera?.panY || 0, 1),
+          zoom: roundNum(pg?.camera?.zoom || 1, 3)
+        },
+        strokes: Array.isArray(pg?.strokes)
+          ? pg.strokes.map(s => sanitizeStrokeForPack(s, 2)).filter(Boolean)
+          : []
+      }));
+      if (stemStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0)) {
+        cleanRecords[qid] = {
+          activeScratchPage: Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1)),
+          stem: { strokes: stemStrokes },
+          scratchPages
+        };
+        boardCount++;
+      }
+    }
+
+    const prefs = parsed.boardPrefs && typeof parsed.boardPrefs === 'object' ? parsed.boardPrefs : {};
+    const pack = {
+      format: PACK_FORMAT,
+      version: PACK_VERSION,
+      exportedAt: parsed.exportedAt || new Date().toISOString(),
+      subject: ['math', 'physics', 'english'].includes(parsed.subject) ? parsed.subject : 'math',
+      title: String(parsed.title || '导入的备课板书包').trim() || '导入的备课板书包',
+      playlistIds: parsed.playlistIds.map(id => String(id)),
+      currentIndex: Number.isFinite(parsed.currentIndex) ? Math.max(0, parsed.currentIndex) : 0,
+      boardPrefs: {
+        theme: prefs.theme === 'dark' ? 'dark' : 'light',
+        scratchPattern: ['blank', 'grid', 'dot', 'ruled'].includes(prefs.scratchPattern) ? prefs.scratchPattern : 'grid',
+        splitLeftPct: Number.isFinite(prefs.splitLeftPct) ? Math.max(25, Math.min(72, Math.round(prefs.splitLeftPct))) : 44
+      },
+      records: cleanRecords
+    };
+
+    return { ok: true, pack, boardCount };
+  }
+
+  async function importInkPackPayload(pack, options = {}) {
+    const validation = validateInkPackPayload(pack);
+    if (!validation.ok) {
+      throw new Error(validation.error || '板书包校验失败');
+    }
+    const validPack = validation.pack;
+    const targetScopeKey = options.targetScopeKey || '';
+    const allowedSet = Array.isArray(options.allowedQuestionIds)
+      ? new Set(options.allowedQuestionIds.map(id => String(id)))
+      : null;
+    const overwriteExisting = options.overwriteExisting !== false;
+
+    let importedCount = 0;
+    let skippedCount = 0;
+    const totalInPack = Object.keys(validPack.records).length;
+    const persistTasks = [];
+
+    for (const [qid, recData] of Object.entries(validPack.records)) {
+      if (allowedSet && !allowedSet.has(qid)) {
+        skippedCount++;
+        continue;
+      }
+      const boardKey = makeBoardKey(qid, targetScopeKey);
+      if (!overwriteExisting && hasAnyInkForQuestion(qid, targetScopeKey)) {
+        skippedCount++;
+        continue;
+      }
+
+      const hydratedStem = hydrateBoardData(recData.stem);
+      const rawPages = Array.isArray(recData.scratchPages) && recData.scratchPages.length > 0
+        ? recData.scratchPages
+        : [{}];
+      const hydratedPages = rawPages.map(hydrateBoardData);
+      const activePage = Math.max(0, Math.min(recData.activeScratchPage || 0, hydratedPages.length - 1));
+
+      const existing = sessionStore.get(boardKey);
+      if (existing) {
+        existing.stem.strokes = hydratedStem.strokes;
+        existing.stem.undoStack = [];
+        existing.stem.redoStack = [];
+        existing.stem.camera = hydratedStem.camera;
+        existing.scratchPages.splice(0, existing.scratchPages.length, ...hydratedPages);
+        existing.activeScratchPage = activePage;
+        existing.updatedAt = Date.now();
+      } else {
+        sessionStore.set(boardKey, {
+          stem: hydratedStem,
+          scratchPages: hydratedPages,
+          activeScratchPage: activePage,
+          updatedAt: Date.now()
+        });
+      }
+
+      importedCount++;
+      persistTasks.push(persistQuestionNow(boardKey));
+    }
+
+    await Promise.all(persistTasks);
+    notifySaveStatus('saved');
+    return { importedCount, skippedCount, totalInPack };
+  }
+
   // 页面启动即异步水合本地板书；离页/切后台时立即刷盘
   if (typeof window !== 'undefined') {
     hydrateFromLocal();
@@ -2386,6 +2621,289 @@
   }
 
   // ========================================================================
+  // 板书“一笔一画”动态回放渲染引擎（只读插值，覆盖全部 15 种元素类型）
+  // ========================================================================
+  const REPLAY_PAUSE_MS = 90;
+
+  function computePolylineLength(pts, unitScale) {
+    if (!Array.isArray(pts) || pts.length < 2) return 0;
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+      total += Math.hypot((pts[i].x - pts[i - 1].x) * unitScale, (pts[i].y - pts[i - 1].y) * unitScale);
+    }
+    return total;
+  }
+
+  function computeReplayStrokeDuration(stroke, unitScale = 1) {
+    if (!stroke) return 220;
+    const uScale = unitScale > 0 ? unitScale : 1;
+    const k = stroke.kind;
+    if (k === 'pen' || k === 'highlighter') {
+      const len = computePolylineLength(stroke.points || [], uScale);
+      return Math.round(Math.max(180, Math.min(650, 180 + len * 0.95)));
+    }
+    if (k === 'line' || k === 'dashed' || k === 'arrow') {
+      const len = Math.hypot((stroke.x2 - stroke.x1) * uScale, (stroke.y2 - stroke.y1) * uScale);
+      return Math.round(Math.max(200, Math.min(440, 190 + len * 0.65)));
+    }
+    if (k === 'circle') {
+      const r = Math.hypot((stroke.x2 - stroke.x1) * uScale, (stroke.y2 - stroke.y1) * uScale);
+      return Math.round(Math.max(260, Math.min(520, 240 + r * 0.9)));
+    }
+    if (k === 'rect' || k === 'polygon') {
+      return 380;
+    }
+    if (k === 'perp' || k === 'angle_arc') {
+      return 260;
+    }
+    if (k === 'axes') {
+      return 320;
+    }
+    if (k === 'tick_mark') {
+      return 200;
+    }
+    // image, funcplot, text: crisp fade-in
+    return 220;
+  }
+
+  function drawPolylineEdgesPartial(ctx, vertices, t, closeLoop) {
+    if (!vertices || vertices.length < 2) return null;
+    const segs = [];
+    let totalLen = 0;
+    const count = closeLoop ? vertices.length : vertices.length - 1;
+    for (let i = 0; i < count; i++) {
+      const a = vertices[i];
+      const b = vertices[(i + 1) % vertices.length];
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      segs.push({ a, b, len });
+      totalLen += len;
+    }
+    if (totalLen <= 0.001) return { tipX: vertices[0].x, tipY: vertices[0].y };
+    let target = totalLen * Math.max(0, Math.min(1, t));
+    ctx.beginPath();
+    ctx.moveTo(vertices[0].x, vertices[0].y);
+    let tipX = vertices[0].x;
+    let tipY = vertices[0].y;
+    for (const seg of segs) {
+      if (target >= seg.len) {
+        ctx.lineTo(seg.b.x, seg.b.y);
+        tipX = seg.b.x;
+        tipY = seg.b.y;
+        target -= seg.len;
+      } else {
+        const ratio = seg.len > 0 ? target / seg.len : 0;
+        tipX = seg.a.x + (seg.b.x - seg.a.x) * ratio;
+        tipY = seg.a.y + (seg.b.y - seg.a.y) * ratio;
+        ctx.lineTo(tipX, tipY);
+        break;
+      }
+    }
+    ctx.stroke();
+    return { tipX, tipY };
+  }
+
+  function drawStrokeReplayPartial(ctx, stroke, progress, unitScale, theme, onImgLoaded) {
+    if (!stroke || unitScale <= 0) return null;
+    const t = Math.max(0, Math.min(1, progress));
+    if (t <= 0) return null;
+    if (t >= 0.999) {
+      drawStrokeOnCtx(ctx, stroke, unitScale, theme, false, onImgLoaded);
+      return null;
+    }
+
+    const k = stroke.kind;
+
+    // Fade-in elements: image, funcplot, text, axes
+    if (k === 'image' || k === 'funcplot' || k === 'text' || k === 'axes') {
+      ctx.save();
+      ctx.globalAlpha = t;
+      drawStrokeOnCtx(ctx, stroke, unitScale, theme, false, onImgLoaded);
+      ctx.restore();
+      return null;
+    }
+
+    // Arc-length growth: pen & highlighter
+    if (k === 'pen' || k === 'highlighter') {
+      const pts = stroke.points || [];
+      if (pts.length === 0) return null;
+      if (pts.length === 1) {
+        drawStrokeOnCtx(ctx, stroke, unitScale, theme, false, onImgLoaded);
+        return { tipX: pts[0].x * unitScale, tipY: pts[0].y * unitScale };
+      }
+      const totalLen = computePolylineLength(pts, unitScale);
+      if (totalLen <= 0.001) {
+        drawStrokeOnCtx(ctx, stroke, unitScale, theme, false, onImgLoaded);
+        return { tipX: pts[0].x * unitScale, tipY: pts[0].y * unitScale };
+      }
+      let remain = totalLen * t;
+      const subPts = [pts[0]];
+      let tipX = pts[0].x * unitScale;
+      let tipY = pts[0].y * unitScale;
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1];
+        const p1 = pts[i];
+        const segLen = Math.hypot((p1.x - p0.x) * unitScale, (p1.y - p0.y) * unitScale);
+        if (remain >= segLen) {
+          subPts.push(p1);
+          tipX = p1.x * unitScale;
+          tipY = p1.y * unitScale;
+          remain -= segLen;
+        } else {
+          const ratio = segLen > 0 ? remain / segLen : 0;
+          const ix = p0.x + (p1.x - p0.x) * ratio;
+          const iy = p0.y + (p1.y - p0.y) * ratio;
+          const ip = p0.p !== undefined && p1.p !== undefined ? p0.p + (p1.p - p0.p) * ratio : (p0.p || 0.55);
+          subPts.push({ x: ix, y: iy, p: ip });
+          tipX = ix * unitScale;
+          tipY = iy * unitScale;
+          break;
+        }
+      }
+      const partialStroke = Object.assign({}, stroke, { points: subPts });
+      drawStrokeOnCtx(ctx, partialStroke, unitScale, theme, false, onImgLoaded);
+      return { tipX, tipY };
+    }
+
+    const color = resolveColor(stroke.colorKey, theme, false);
+    const baseW = stroke.width || 3.5;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = baseW;
+
+    // Perimeter trace: polygon
+    if (k === 'polygon') {
+      const verts = (stroke.points || []).map(p => ({ x: p.x * unitScale, y: p.y * unitScale }));
+      const tip = drawPolylineEdgesPartial(ctx, verts, t, true);
+      ctx.restore();
+      return tip;
+    }
+
+    const x1 = stroke.x1 * unitScale;
+    const y1 = stroke.y1 * unitScale;
+    const x2 = stroke.x2 * unitScale;
+    const y2 = stroke.y2 * unitScale;
+
+    // Parametric growth: line, dashed, arrow
+    if (k === 'line' || k === 'dashed' || k === 'arrow') {
+      const curX = x1 + (x2 - x1) * t;
+      const curY = y1 + (y2 - y1) * t;
+      if (k === 'dashed') {
+        ctx.setLineDash([Math.max(8, baseW * 3), Math.max(6, baseW * 2.2)]);
+      }
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(curX, curY);
+      ctx.stroke();
+      if (k === 'arrow' && t > 0.72) {
+        const headT = (t - 0.72) / 0.28;
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const headLen = Math.max(12, baseW * 4.2) * headT;
+        ctx.beginPath();
+        ctx.moveTo(curX, curY);
+        ctx.lineTo(curX - headLen * Math.cos(angle - Math.PI / 6), curY - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.moveTo(curX, curY);
+        ctx.lineTo(curX - headLen * Math.cos(angle + Math.PI / 6), curY - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.stroke();
+      }
+      ctx.restore();
+      return { tipX: curX, tipY: curY };
+    }
+
+    // Perimeter trace: rect
+    if (k === 'rect') {
+      const l = Math.min(x1, x2), r = Math.max(x1, x2);
+      const top = Math.min(y1, y2), bot = Math.max(y1, y2);
+      const tip = drawPolylineEdgesPartial(ctx, [
+        { x: l, y: top }, { x: r, y: top }, { x: r, y: bot }, { x: l, y: bot }
+      ], t, true);
+      ctx.restore();
+      return tip;
+    }
+
+    // Angular sweep: circle
+    if (k === 'circle') {
+      const r = Math.hypot(x2 - x1, y2 - y1);
+      const endAng = Math.PI * 2 * t;
+      ctx.beginPath();
+      ctx.arc(x1, y1, r, 0, endAng);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x1, y1, Math.max(2, baseW * 0.7), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return { tipX: x1 + r * Math.cos(endAng), tipY: y1 + r * Math.sin(endAng) };
+    }
+
+    // Right-angle mark: perp
+    if (k === 'perp') {
+      const { p1, pc, p2 } = computePerpVertices(x1, y1, x2, y2);
+      const tip = drawPolylineEdgesPartial(ctx, [p1, pc, p2], t, false);
+      ctx.restore();
+      return tip;
+    }
+
+    // Angular sweep: angle_arc
+    if (k === 'angle_arc') {
+      const r = Math.max(12, Math.hypot(x2 - x1, y2 - y1));
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const halfSpread = Math.PI / 6;
+      const startA = ang - halfSpread;
+      const curA = startA + (halfSpread * 2) * t;
+      ctx.beginPath();
+      ctx.arc(x1, y1, r, startA, curA);
+      ctx.stroke();
+      if (stroke.doubleMark) {
+        const r2 = r + Math.max(5.5, baseW * 1.9);
+        ctx.beginPath();
+        ctx.arc(x1, y1, r2, startA, curA);
+        ctx.stroke();
+      }
+      ctx.restore();
+      return { tipX: x1 + r * Math.cos(curA), tipY: y1 + r * Math.sin(curA) };
+    }
+
+    // Tick mark: proportional draw
+    if (k === 'tick_mark') {
+      const dx = x2 - x1, dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      const ang = dist > 1 ? Math.atan2(dy, dx) : 0;
+      const halfLen = Math.max(7, Math.min(20, dist * 0.45));
+      const perpX = -Math.sin(ang), perpY = Math.cos(ang);
+      const dirX = Math.cos(ang), dirY = Math.sin(ang);
+      const drawPartialTick = (cx0, cy0, ratio) => {
+        const sx = cx0 - perpX * halfLen, sy = cy0 - perpY * halfLen;
+        const ex = cx0 + perpX * halfLen, ey = cy0 + perpY * halfLen;
+        const tx = sx + (ex - sx) * ratio, ty = sy + (ey - sy) * ratio;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        return { tipX: tx, tipY: ty };
+      };
+      let tip = null;
+      if (stroke.doubleMark) {
+        const gap = Math.max(3.8, baseW * 1.25);
+        if (t < 0.5) {
+          tip = drawPartialTick(x1 - dirX * gap, y1 - dirY * gap, t * 2);
+        } else {
+          drawPartialTick(x1 - dirX * gap, y1 - dirY * gap, 1);
+          tip = drawPartialTick(x1 + dirX * gap, y1 + dirY * gap, (t - 0.5) * 2);
+        }
+      } else {
+        tip = drawPartialTick(x1, y1, t);
+      }
+      ctx.restore();
+      return tip;
+    }
+
+    ctx.restore();
+    return null;
+  }
+
+  // ========================================================================
   // InkSurface: supports both 'anchored' (stem card) and 'infinite' (OneNote scratchpad)
   // ========================================================================
   class InkSurface {
@@ -2466,6 +2984,9 @@
       this.laserRaf = null;
       this.laserActive = false;
 
+      // Read-only stroke-by-stroke replay controller state
+      this.replayState = null;
+
       this._onPointerDown = this.handlePointerDown.bind(this);
       this._onPointerMove = this.handlePointerMove.bind(this);
       this._onPointerUp = this.handlePointerUp.bind(this);
@@ -2536,6 +3057,7 @@
     }
 
     setBoardData(boardData) {
+      if (this.isReplaying()) this.stopReplay({ silent: true, restoreCamera: false });
       this.boardData = boardData || createEmptyBoardData();
       if (!this.boardData.camera) this.boardData.camera = { panX: 0, panY: 0, zoom: 1 };
       this.clearSelection();
@@ -2905,6 +3427,10 @@
     }
 
     redrawStatic() {
+      if (this.replayState) {
+        this.renderReplayFrame();
+        return;
+      }
       const ctx = this.staticCtx;
       if (!ctx || this.cssWidth <= 0) return;
       const cfg = this.getConfig();
@@ -2931,6 +3457,338 @@
         if (s.kind !== 'image' && s.kind !== 'funcplot') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
       }
       ctx.restore();
+    }
+
+    // ======================================================================
+    // Read-only Stroke-by-Stroke Replay Controller (never mutates boardData)
+    // ======================================================================
+    isReplaying() {
+      return Boolean(this.replayState);
+    }
+
+    getReplayState() {
+      const rs = this.replayState;
+      if (!rs) {
+        return {
+          active: false,
+          playing: false,
+          completedCount: 0,
+          currentIndex: 0,
+          total: (this.boardData.strokes || []).length,
+          speed: 1
+        };
+      }
+      const doneCount = rs.completedCount;
+      return {
+        active: true,
+        playing: rs.playing,
+        completedCount: doneCount,
+        currentIndex: Math.min(rs.total, doneCount + (rs.inStrokeProgress > 0 && doneCount < rs.total ? 1 : 0)),
+        total: rs.total,
+        speed: rs.speed
+      };
+    }
+
+    startReplay(options = {}) {
+      const strokes = this.boardData.strokes || [];
+      if (!strokes.length) return false;
+      if (this.replayState) this.stopReplay({ silent: true, restoreCamera: true });
+      this.clearSelection();
+      this.cancelActiveStroke();
+
+      const cam = this.getCamera();
+      const unitScale = this.getUnitScale();
+      const speed = Number.isFinite(options.speed) && options.speed > 0 ? options.speed : 1;
+      const durations = strokes.map(s => computeReplayStrokeDuration(s, unitScale));
+
+      this.replayState = {
+        playing: true,
+        speed,
+        total: strokes.length,
+        completedCount: 0,
+        inStrokeProgress: 0,
+        inPauseMs: 0,
+        durations,
+        lastTs: 0,
+        rafId: null,
+        origCamera: this.mode === 'infinite' ? { panX: cam.panX, panY: cam.panY, zoom: cam.zoom } : null,
+        targetPanX: this.mode === 'infinite' ? cam.panX : 0,
+        targetPanY: this.mode === 'infinite' ? cam.panY : 0,
+        lastFollowedIdx: -1,
+        onUpdate: typeof options.onUpdate === 'function' ? options.onUpdate : null,
+        onExit: typeof options.onExit === 'function' ? options.onExit : null
+      };
+
+      this.ensureReplayCameraForStroke(0);
+      this.renderReplayFrame();
+      this.notifyReplayUpdate();
+      this.scheduleReplayTick();
+      return true;
+    }
+
+    ensureReplayCameraForStroke(idx) {
+      const rs = this.replayState;
+      if (!rs || this.mode !== 'infinite' || this.cssWidth <= 0 || this.cssHeight <= 0) return;
+      if (rs.lastFollowedIdx === idx) return;
+      const stroke = (this.boardData.strokes || [])[idx];
+      if (!stroke) return;
+      rs.lastFollowedIdx = idx;
+      const b = getElementBounds(stroke, 1);
+      if (!b) return;
+      const cam = this.getCamera();
+      const margin = 48;
+      const tl = { x: b.minX * cam.zoom + cam.panX, y: b.minY * cam.zoom + cam.panY };
+      const br = { x: b.maxX * cam.zoom + cam.panX, y: b.maxY * cam.zoom + cam.panY };
+      const outOfView = br.x < margin || tl.x > this.cssWidth - margin || br.y < margin || tl.y > this.cssHeight - margin;
+      if (outOfView) {
+        const cx = (b.minX + b.maxX) * 0.5;
+        const cy = (b.minY + b.maxY) * 0.5;
+        rs.targetPanX = this.cssWidth * 0.5 - cx * cam.zoom;
+        rs.targetPanY = this.cssHeight * 0.5 - cy * cam.zoom;
+      }
+    }
+
+    notifyReplayUpdate() {
+      const rs = this.replayState;
+      if (rs && rs.onUpdate) {
+        try { rs.onUpdate(this.getReplayState()); } catch (_) {}
+      }
+    }
+
+    scheduleReplayTick() {
+      const rs = this.replayState;
+      if (!rs || !rs.playing || rs.rafId) return;
+      rs.lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn => setTimeout(() => fn(Date.now()), 16));
+      rs.rafId = raf((ts) => this.tickReplay(ts));
+    }
+
+    tickReplay(ts) {
+      const rs = this.replayState;
+      if (!rs) return;
+      rs.rafId = null;
+      if (!rs.playing) return;
+
+      const now = Number.isFinite(ts) ? ts : Date.now();
+      const dt = Math.min(80, Math.max(0, now - (rs.lastTs || now)));
+      rs.lastTs = now;
+
+      // Smooth infinite-canvas camera follow easing
+      if (this.mode === 'infinite') {
+        const cam = this.getCamera();
+        const ease = 0.16;
+        if (Math.abs(rs.targetPanX - cam.panX) > 0.5 || Math.abs(rs.targetPanY - cam.panY) > 0.5) {
+          cam.panX += (rs.targetPanX - cam.panX) * ease;
+          cam.panY += (rs.targetPanY - cam.panY) * ease;
+        }
+      }
+
+      if (rs.completedCount >= rs.total) {
+        rs.playing = false;
+        this.renderReplayFrame();
+        this.notifyReplayUpdate();
+        return;
+      }
+
+      if (rs.inPauseMs > 0) {
+        rs.inPauseMs = Math.max(0, rs.inPauseMs - dt * rs.speed);
+      } else {
+        const dur = Math.max(60, rs.durations[rs.completedCount] || 240);
+        rs.inStrokeProgress += (dt * rs.speed) / dur;
+        if (rs.inStrokeProgress >= 1) {
+          rs.completedCount++;
+          rs.inStrokeProgress = 0;
+          if (rs.completedCount < rs.total) {
+            rs.inPauseMs = REPLAY_PAUSE_MS;
+            this.ensureReplayCameraForStroke(rs.completedCount);
+          } else {
+            rs.playing = false;
+          }
+        }
+      }
+
+      this.renderReplayFrame();
+      this.notifyReplayUpdate();
+      if (rs.playing) this.scheduleReplayTick();
+    }
+
+    renderReplayFrame() {
+      const rs = this.replayState;
+      const ctx = this.staticCtx;
+      if (!rs || !ctx || this.cssWidth <= 0) return;
+      const cfg = this.getConfig();
+      const theme = cfg.theme || 'light';
+      const unitScale = this.getUnitScale();
+      const strokes = this.boardData.strokes || [];
+
+      ctx.save();
+      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      ctx.clearRect(0, 0, this.cssWidth, this.cssHeight);
+
+      if (this.mode === 'infinite') {
+        const cam = this.getCamera();
+        drawInfinitePattern(ctx, this.cssWidth, this.cssHeight, cam, cfg.pattern || 'grid', theme);
+        ctx.setTransform(this.dpr * cam.zoom, 0, 0, this.dpr * cam.zoom, this.dpr * cam.panX, this.dpr * cam.panY);
+      }
+
+      const onImgLoad = () => { if (this.replayState) this.renderReplayFrame(); };
+      const doneCount = Math.min(rs.completedCount, strokes.length);
+      const activeIdx = doneCount < strokes.length && rs.inStrokeProgress > 0 ? doneCount : -1;
+      let activeTip = null;
+
+      // Pass 1: Backdrop elements (image / funcplot) that are completed or currently fading in
+      for (let i = 0; i < doneCount; i++) {
+        const s = strokes[i];
+        if (s.kind === 'image' || s.kind === 'funcplot') {
+          drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+        }
+      }
+      if (activeIdx !== -1) {
+        const s = strokes[activeIdx];
+        if (s.kind === 'image' || s.kind === 'funcplot') {
+          drawStrokeReplayPartial(ctx, s, rs.inStrokeProgress, unitScale, theme, onImgLoad);
+        }
+      }
+
+      // Pass 2: Annotation strokes, shapes & text
+      for (let i = 0; i < doneCount; i++) {
+        const s = strokes[i];
+        if (s.kind !== 'image' && s.kind !== 'funcplot') {
+          drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+        }
+      }
+      if (activeIdx !== -1) {
+        const s = strokes[activeIdx];
+        if (s.kind !== 'image' && s.kind !== 'funcplot') {
+          activeTip = drawStrokeReplayPartial(ctx, s, rs.inStrokeProgress, unitScale, theme, onImgLoad);
+        }
+      }
+
+      // Soft pen-tip indicator dot while actively tracing a stroke
+      if (activeTip && Number.isFinite(activeTip.tipX) && Number.isFinite(activeTip.tipY)) {
+        const accent = theme === 'dark' ? '#64D2FF' : '#0071E3';
+        ctx.save();
+        ctx.fillStyle = theme === 'dark' ? 'rgba(100, 210, 255, 0.25)' : 'rgba(0, 113, 227, 0.22)';
+        ctx.beginPath();
+        ctx.arc(activeTip.tipX, activeTip.tipY, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(activeTip.tipX, activeTip.tipY, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    pauseReplay() {
+      const rs = this.replayState;
+      if (!rs) return;
+      rs.playing = false;
+      if (rs.rafId) {
+        if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rs.rafId);
+        else clearTimeout(rs.rafId);
+        rs.rafId = null;
+      }
+      this.renderReplayFrame();
+      this.notifyReplayUpdate();
+    }
+
+    resumeReplay() {
+      const rs = this.replayState;
+      if (!rs) return;
+      if (rs.completedCount >= rs.total) {
+        rs.completedCount = 0;
+        rs.inStrokeProgress = 0;
+        rs.inPauseMs = 0;
+        rs.lastFollowedIdx = -1;
+        this.ensureReplayCameraForStroke(0);
+      }
+      rs.playing = true;
+      this.notifyReplayUpdate();
+      this.scheduleReplayTick();
+    }
+
+    toggleReplayPause() {
+      const rs = this.replayState;
+      if (!rs) return false;
+      if (rs.playing) this.pauseReplay();
+      else this.resumeReplay();
+      return rs.playing;
+    }
+
+    setReplaySpeed(speed) {
+      const rs = this.replayState;
+      if (!rs || !Number.isFinite(speed) || speed <= 0) return;
+      rs.speed = speed;
+      this.notifyReplayUpdate();
+    }
+
+    stepReplay(delta) {
+      const rs = this.replayState;
+      if (!rs) return;
+      this.pauseReplay();
+      const nextCount = Math.max(0, Math.min(rs.total, rs.completedCount + (delta > 0 ? 1 : -1)));
+      rs.completedCount = nextCount;
+      rs.inStrokeProgress = 0;
+      rs.inPauseMs = 0;
+      if (nextCount > 0) {
+        rs.lastFollowedIdx = -1;
+        this.ensureReplayCameraForStroke(Math.min(rs.total - 1, nextCount - 1));
+        if (this.mode === 'infinite') {
+          const cam = this.getCamera();
+          cam.panX = rs.targetPanX;
+          cam.panY = rs.targetPanY;
+        }
+      }
+      this.renderReplayFrame();
+      this.notifyReplayUpdate();
+    }
+
+    seekReplay(strokeCount) {
+      const rs = this.replayState;
+      if (!rs) return;
+      const target = Math.max(0, Math.min(rs.total, Math.round(strokeCount)));
+      rs.completedCount = target;
+      rs.inStrokeProgress = 0;
+      rs.inPauseMs = 0;
+      if (target > 0) {
+        rs.lastFollowedIdx = -1;
+        this.ensureReplayCameraForStroke(Math.min(rs.total - 1, target - 1));
+        if (this.mode === 'infinite') {
+          const cam = this.getCamera();
+          cam.panX = rs.targetPanX;
+          cam.panY = rs.targetPanY;
+        }
+      }
+      this.renderReplayFrame();
+      this.notifyReplayUpdate();
+    }
+
+    stopReplay(options = {}) {
+      const rs = this.replayState;
+      if (!rs) return false;
+      if (rs.rafId) {
+        if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rs.rafId);
+        else clearTimeout(rs.rafId);
+        rs.rafId = null;
+      }
+      const origCam = rs.origCamera;
+      const onExit = rs.onExit;
+      this.replayState = null;
+      if (options.restoreCamera !== false && this.mode === 'infinite' && origCam) {
+        const cam = this.getCamera();
+        cam.panX = origCam.panX;
+        cam.panY = origCam.panY;
+        cam.zoom = origCam.zoom;
+        if (this.onCameraChange) this.onCameraChange(cam);
+      }
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+      if (!options.silent && typeof onExit === 'function') {
+        try { onExit(options.reason || 'manual'); } catch (_) {}
+      }
+      return true;
     }
 
     clearActiveLayer() {
@@ -3229,6 +4087,11 @@
 
     handlePointerDown(e) {
       const cfg = this.getConfig();
+
+      // 回放状态下用户一旦落笔，立即无缝退出回放、恢复完整板书并继续当前落笔
+      if (this.isReplaying() && (cfg.tool !== 'cursor' || (this.autoPenOnStylus && (e.pointerType === 'pen' || e.button === 0)))) {
+        this.stopReplay({ reason: 'user-draw', restoreCamera: true });
+      }
 
       // Middle mouse button or Space-hold or Hand tool -> Pan infinite canvas
       if (this.mode === 'infinite' && (e.button === 1 || cfg.spacePanning || cfg.tool === 'hand')) {
@@ -3912,6 +4775,7 @@
     }
 
     destroy() {
+      if (this.isReplaying()) this.stopReplay({ silent: true, restoreCamera: false });
       this.clearHoldTimer();
       if (this.laserRaf) cancelAnimationFrame(this.laserRaf);
       if (this._resizeObserver) this._resizeObserver.disconnect();
@@ -4060,6 +4924,12 @@
     getElementBounds,
     hitTestStroke,
     serializeStroke,
+    sanitizePackImageSrc,
+    exportInkPackPayload,
+    validateInkPackPayload,
+    importInkPackPayload,
+    computeReplayStrokeDuration,
+    drawStrokeReplayPartial,
     preloadBoardImages,
     exportBoardDataUrlForHandout
   };

@@ -15,7 +15,7 @@
     if (roots.length > 0) return new Set(roots.map(r => r.id));
     const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
     return isPhy
-      ? new Set(['domain_phy_optics_sound', 'domain_phy_heat', 'domain_phy_mechanics', 'domain_phy_em', 'domain_phy_info_energy'])
+      ? new Set(['domain_phy_motion', 'domain_phy_matter', 'domain_phy_energy', 'domain_phy_interdisciplinary'])
       : new Set(['domain_algebra', 'domain_geometry', 'domain_stats', 'domain_synthesis']);
   }
 

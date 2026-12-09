@@ -387,7 +387,7 @@ function getDifficultyBadgeClass(diff) {
       if (gTitle) gTitle.textContent = isPhy ? '物理题目知识图谱' : '数学题目知识图谱';
       if (gSub) {
         gSub.textContent = isPhy
-          ? '覆盖人教版八至九年级 5 大领域 · 全 22 章 · 核心考点先修网络与题目双向关联'
+          ? '覆盖人教版八至九年级 132 个知识节点（4 大领域 · 92 个核心考点）· 123 条先修关系 · 全 22 章双向关联'
           : '覆盖六至九年级 432 个知识节点（363 个核心考点）· 637 条先修关系 · 6,160 道题目双向关联';
       }
       const gGrade = document.getElementById('graphFilterGrade');
@@ -405,7 +405,7 @@ function getDifficultyBadgeClass(diff) {
       const gDom = document.getElementById('graphFilterDomain');
       if (gDom) {
         gDom.innerHTML = isPhy
-          ? '<option value="all">全部领域</option><option value="声学与光学">声学与光学</option><option value="热学与物态">热学与物态</option><option value="力学与机械">力学与机械</option><option value="电磁学">电磁学</option><option value="信息、能源与实验综合">信息、能源与实验综合</option>'
+          ? '<option value="all">全部领域</option><option value="运动和相互作用">运动和相互作用</option><option value="物质">物质</option><option value="能量">能量</option><option value="跨学科实践">跨学科实践</option>'
           : '<option value="all">全部领域</option><option value="数与代数">数与代数</option><option value="图形与几何">图形与几何</option><option value="统计与概率">统计与概率</option><option value="综合与实践">综合与实践</option>';
       }
       const procGrade7 = document.querySelector('#procGradePills [data-grade="七年级"]');

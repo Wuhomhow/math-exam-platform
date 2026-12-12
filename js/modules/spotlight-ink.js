@@ -79,7 +79,7 @@
   // Image cache for pinned question diagrams on canvas (supports file:// offline & untainted Base64 upgrade)
   const _imgCache = new Map();
   const _processedImgCache = new Map();
-  let _base64LoadTriggered = false;
+  const _base64LoadTriggered = { math: false, physics: false, english: false };
 
   function lookupOfflineBase64(rawSrc) {
     if (!rawSrc || rawSrc.startsWith('data:')) return rawSrc || null;
@@ -89,16 +89,38 @@
     let decodedKey = cleanKey;
     try { decodedKey = decodeURIComponent(cleanKey); } catch (_) {}
     const baseName = decodedKey.split('/').pop();
-    return map[cleanKey] || map[decodedKey] || map[rawSrc] || (baseName ? map[`assets/images/${baseName}`] : null) || null;
+    return map[cleanKey] || map[decodedKey] || map[rawSrc]
+      || (baseName ? (map[`assets/images/${baseName}`] || map[`assets/images/physics/${baseName}`]) : null)
+      || null;
   }
 
-  function triggerOfflineBase64Upgrade(onReadyCb) {
+  function triggerOfflineBase64Upgrade(onReadyCb, rawSrc) {
     const isFileProto = typeof location !== 'undefined' && location.protocol === 'file:';
-    if (!isFileProto || _base64LoadTriggered || typeof window === 'undefined') return;
-    _base64LoadTriggered = true;
-    Promise.resolve()
-      .then(() => typeof window.ensureDocxExportLoaded === 'function' ? window.ensureDocxExportLoaded() : null)
-      .then(() => typeof window.ensureImageBase64Loaded === 'function' ? window.ensureImageBase64Loaded() : null)
+    if (!isFileProto || typeof window === 'undefined') return;
+    const normSrc = String(rawSrc || '').toLowerCase();
+    const wantPhy = normSrc.includes('/physics/') || normSrc.includes('phy_') || (typeof window.isPhysicsSubject === 'function' && window.isPhysicsSubject());
+    const wantEn = normSrc.includes('_en_') || normSrc.includes('paper_dg_') || (typeof window.isEnglishSubject === 'function' && window.isEnglishSubject());
+
+    const tasks = [];
+    if (!_base64LoadTriggered.math) {
+      _base64LoadTriggered.math = true;
+      tasks.push(
+        Promise.resolve()
+          .then(() => typeof window.ensureDocxExportLoaded === 'function' ? window.ensureDocxExportLoaded() : null)
+          .then(() => typeof window.ensureImageBase64Loaded === 'function' ? window.ensureImageBase64Loaded() : null)
+      );
+    }
+    if (wantPhy && !_base64LoadTriggered.physics && typeof window.ensurePhysicsImageBase64Loaded === 'function') {
+      _base64LoadTriggered.physics = true;
+      tasks.push(Promise.resolve().then(() => window.ensurePhysicsImageBase64Loaded()));
+    }
+    if (wantEn && !_base64LoadTriggered.english && typeof window.ensureEnglishImageBase64Loaded === 'function') {
+      _base64LoadTriggered.english = true;
+      tasks.push(Promise.resolve().then(() => window.ensureEnglishImageBase64Loaded()));
+    }
+    if (!tasks.length) return;
+
+    Promise.all(tasks)
       .then(() => {
         // Clear cached file:// images so next draw upgrades to untainted data: URLs
         _imgCache.clear();
@@ -127,7 +149,7 @@
 
     // On file:// protocol, kick off background Base64 map load for untainted pixel processing & screenshots
     if (!dataUrl) {
-      triggerOfflineBase64Upgrade(onLoadCb);
+      triggerOfflineBase64Upgrade(onLoadCb, src);
     }
 
     const cached = _imgCache.get(effectiveSrc);
@@ -1537,8 +1559,10 @@
 
     const records = {};
     let boardCount = 0;
+    const extraRecordIds = Array.isArray(options.extraRecordIds) ? options.extraRecordIds.map(id => String(id)) : [];
+    const recordScanIds = Array.from(new Set([...questionIds, ...extraRecordIds]));
 
-    for (const qid of questionIds) {
+    for (const qid of recordScanIds) {
       const boardKey = makeBoardKey(qid, scopeKey);
       const rec = sessionStore.get(boardKey);
       if (!rec || isRecordEmpty(rec)) continue;
@@ -1579,6 +1603,7 @@
       title,
       playlistIds: questionIds,
       currentIndex,
+      compareQuestionId: options.compareQuestionId ? String(options.compareQuestionId) : null,
       boardPrefs,
       records,
       _meta: { boardCount }
@@ -1650,6 +1675,7 @@
       title: String(parsed.title || '导入的备课板书包').trim() || '导入的备课板书包',
       playlistIds: parsed.playlistIds.map(id => String(id)),
       currentIndex: Number.isFinite(parsed.currentIndex) ? Math.max(0, parsed.currentIndex) : 0,
+      compareQuestionId: parsed.compareQuestionId ? String(parsed.compareQuestionId) : null,
       boardPrefs: {
         theme: prefs.theme === 'dark' ? 'dark' : 'light',
         scratchPattern: ['blank', 'grid', 'dot', 'ruled'].includes(prefs.scratchPattern) ? prefs.scratchPattern : 'grid',
@@ -2079,7 +2105,7 @@
         ctx.translate(-cx, -cy);
       }
       if (stroke.opacity != null && stroke.opacity < 1) {
-        ctx.globalAlpha = stroke.opacity;
+        ctx.globalAlpha *= stroke.opacity;
       }
       if (effectiveMode === 'normal') {
         ctx.fillStyle = theme === 'dark' ? 'rgba(255, 255, 255, 0.96)' : '#FFFFFF';
@@ -3127,6 +3153,10 @@
       cam.zoom = clamped;
       cam.panX = sx - wx * clamped;
       cam.panY = sy - wy * clamped;
+      if (this.replayState) {
+        this.replayState.targetPanX = cam.panX;
+        this.replayState.targetPanY = cam.panY;
+      }
       this.redrawStatic();
       this.redrawActiveOverlay();
       if (this.onCameraChange) this.onCameraChange(cam);
@@ -3138,6 +3168,10 @@
       cam.panX = 0;
       cam.panY = 0;
       cam.zoom = 1;
+      if (this.replayState) {
+        this.replayState.targetPanX = 0;
+        this.replayState.targetPanY = 0;
+      }
       this.redrawStatic();
       this.redrawActiveOverlay();
       if (this.onCameraChange) this.onCameraChange(cam);
@@ -3158,6 +3192,10 @@
       cam.zoom = z;
       cam.panX = (this.cssWidth - bw * z) * 0.5 - bounds.minX * z;
       cam.panY = (this.cssHeight - bh * z) * 0.5 - bounds.minY * z;
+      if (this.replayState) {
+        this.replayState.targetPanX = cam.panX;
+        this.replayState.targetPanY = cam.panY;
+      }
       this.redrawStatic();
       this.redrawActiveOverlay();
       if (this.onCameraChange) this.onCameraChange(cam);
@@ -3165,6 +3203,7 @@
 
     // Pin an image onto the canvas (at exact drop screen coords if provided, otherwise viewport center)
     addPinnedImage(src, naturalW, naturalH, dropScreenPt = null) {
+      if (this.isReplaying()) this.stopReplay({ reason: 'mutation', restoreCamera: true });
       this.syncSize();
       const targetSX = dropScreenPt && Number.isFinite(dropScreenPt.x) ? dropScreenPt.x : this.cssWidth * 0.5;
       const targetSY = dropScreenPt && Number.isFinite(dropScreenPt.y) ? dropScreenPt.y : this.cssHeight * 0.42;
@@ -3225,6 +3264,7 @@
 
     // Add a dynamic function plot element onto the canvas (backdrop layer, immune to eraser)
     addFuncPlot(config = {}) {
+      if (this.isReplaying()) this.stopReplay({ reason: 'mutation', restoreCamera: true });
       this.syncSize();
       const centerW = this.screenToWorld(this.cssWidth * 0.5, this.cssHeight * 0.45);
       const unitScale = this.getUnitScale();
@@ -3295,6 +3335,7 @@
     addTextElement(worldX, worldY, text, colorKey, fontSize) {
       const clean = String(text || '').trim();
       if (!clean) return null;
+      if (this.isReplaying()) this.stopReplay({ reason: 'mutation', restoreCamera: true });
       const unitScale = this.getUnitScale();
       const formatted = formatInlineMathForCanvas(clean);
       const lines = formatted.split('\n');
@@ -3536,13 +3577,13 @@
       const b = getElementBounds(stroke, 1);
       if (!b) return;
       const cam = this.getCamera();
-      const margin = 48;
-      const tl = { x: b.minX * cam.zoom + cam.panX, y: b.minY * cam.zoom + cam.panY };
-      const br = { x: b.maxX * cam.zoom + cam.panX, y: b.maxY * cam.zoom + cam.panY };
-      const outOfView = br.x < margin || tl.x > this.cssWidth - margin || br.y < margin || tl.y > this.cssHeight - margin;
+      const margin = 56;
+      const cx = (b.minX + b.maxX) * 0.5;
+      const cy = (b.minY + b.maxY) * 0.5;
+      const scx = cx * cam.zoom + rs.targetPanX;
+      const scy = cy * cam.zoom + rs.targetPanY;
+      const outOfView = scx < margin || scx > this.cssWidth - margin || scy < margin || scy > this.cssHeight - margin;
       if (outOfView) {
-        const cx = (b.minX + b.maxX) * 0.5;
-        const cy = (b.minY + b.maxY) * 0.5;
         rs.targetPanX = this.cssWidth * 0.5 - cx * cam.zoom;
         rs.targetPanY = this.cssHeight * 0.5 - cy * cam.zoom;
       }
@@ -3664,17 +3705,22 @@
         }
       }
 
-      // Soft pen-tip indicator dot while actively tracing a stroke
+      // Soft pen-tip indicator dot while actively tracing a stroke (constant screen size & stroke ink color)
       if (activeTip && Number.isFinite(activeTip.tipX) && Number.isFinite(activeTip.tipY)) {
-        const accent = theme === 'dark' ? '#64D2FF' : '#0071E3';
+        const activeStroke = activeIdx !== -1 ? strokes[activeIdx] : null;
+        const tipColor = activeStroke
+          ? resolveColor(activeStroke.colorKey, theme, activeStroke.kind === 'highlighter')
+          : (theme === 'dark' ? '#64D2FF' : '#0071E3');
+        const invZoom = this.mode === 'infinite' ? (1 / Math.max(0.25, this.getCamera().zoom)) : 1;
         ctx.save();
-        ctx.fillStyle = theme === 'dark' ? 'rgba(100, 210, 255, 0.25)' : 'rgba(0, 113, 227, 0.22)';
+        ctx.globalAlpha = 0.24;
+        ctx.fillStyle = tipColor;
         ctx.beginPath();
-        ctx.arc(activeTip.tipX, activeTip.tipY, 9, 0, Math.PI * 2);
+        ctx.arc(activeTip.tipX, activeTip.tipY, 9 * invZoom, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.95;
         ctx.beginPath();
-        ctx.arc(activeTip.tipX, activeTip.tipY, 3.8, 0, Math.PI * 2);
+        ctx.arc(activeTip.tipX, activeTip.tipY, 3.8 * invZoom, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -3977,6 +4023,7 @@
 
     undo() {
       if (!this.boardData.undoStack.length) return false;
+      if (this.isReplaying()) this.stopReplay({ reason: 'mutation', restoreCamera: true });
       this.boardData.redoStack.push(cloneStrokes(this.boardData.strokes));
       this.boardData.strokes = this.boardData.undoStack.pop();
       this.clearSelection();
@@ -3987,6 +4034,7 @@
 
     redo() {
       if (!this.boardData.redoStack.length) return false;
+      if (this.isReplaying()) this.stopReplay({ reason: 'mutation', restoreCamera: true });
       this.boardData.undoStack.push(cloneStrokes(this.boardData.strokes));
       this.boardData.strokes = this.boardData.redoStack.pop();
       this.clearSelection();
@@ -3997,6 +4045,7 @@
 
     clearAll() {
       if (!this.boardData.strokes.length) return false;
+      if (this.isReplaying()) this.stopReplay({ reason: 'mutation', restoreCamera: true });
       this.pushUndoSnapshot(this.boardData.strokes);
       this.boardData.strokes = [];
       this.clearSelection();
@@ -4079,22 +4128,22 @@
         const cam = this.getCamera();
         cam.panX -= e.deltaX;
         cam.panY -= e.deltaY;
+        if (this.replayState) {
+          this.replayState.targetPanX = cam.panX;
+          this.replayState.targetPanY = cam.panY;
+        }
         this.redrawStatic();
         this.redrawActiveOverlay();
-        if (this.onCameraChange) this.onCameraChange(cam);
+        if (!this.replayState && this.onCameraChange) this.onCameraChange(cam);
       }
     }
 
     handlePointerDown(e) {
       const cfg = this.getConfig();
+      const isPenEraser = e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0);
 
-      // 回放状态下用户一旦落笔，立即无缝退出回放、恢复完整板书并继续当前落笔
-      if (this.isReplaying() && (cfg.tool !== 'cursor' || (this.autoPenOnStylus && (e.pointerType === 'pen' || e.button === 0)))) {
-        this.stopReplay({ reason: 'user-draw', restoreCamera: true });
-      }
-
-      // Middle mouse button or Space-hold or Hand tool -> Pan infinite canvas
-      if (this.mode === 'infinite' && (e.button === 1 || cfg.spacePanning || cfg.tool === 'hand')) {
+      // Middle mouse button or Space-hold or Hand tool -> Pan infinite canvas (allowed even during replay!)
+      if (this.mode === 'infinite' && !isPenEraser && (e.button === 1 || cfg.spacePanning || cfg.tool === 'hand')) {
         e.preventDefault();
         e.stopPropagation();
         this.syncSize();
@@ -4105,6 +4154,16 @@
         this.panOrigCam = { panX: cam.panX, panY: cam.panY };
         try { this.activeCanvas.setPointerCapture(e.pointerId); } catch (_) {}
         return;
+      }
+
+      // 回放状态下用户一旦落笔书写/擦除/框选（排除纯激光笔指点与鼠标右键），立即无缝退出回放并保持当前相机落笔续写
+      const isPrimaryOrPen = isPenEraser || e.pointerType !== 'mouse' || e.button === 0;
+      if (this.isReplaying() && isPrimaryOrPen) {
+        const isLaserOnly = cfg.tool === 'laser' && !isPenEraser;
+        const willDrawOrEdit = isPenEraser || (cfg.tool !== 'cursor' && !isLaserOnly) || (this.autoPenOnStylus && (e.pointerType === 'pen' || e.button === 0));
+        if (willDrawOrEdit) {
+          this.stopReplay({ reason: 'user-draw', restoreCamera: false });
+        }
       }
 
       // Auto-activate pen on right scratchpad when stylus touches in cursor mode
@@ -4119,7 +4178,6 @@
       const activeCfg = this.getConfig();
       if (activeCfg.tool === 'cursor') return;
 
-      const isPenEraser = e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0);
       if (!isPenEraser && e.button !== 0 && e.pointerType === 'mouse') return;
 
       e.preventDefault();
@@ -4284,9 +4342,13 @@
         const cam = this.getCamera();
         cam.panX = this.panOrigCam.panX + (pt.x - this.panStart.x);
         cam.panY = this.panOrigCam.panY + (pt.y - this.panStart.y);
+        if (this.replayState) {
+          this.replayState.targetPanX = cam.panX;
+          this.replayState.targetPanY = cam.panY;
+        }
         this.redrawStatic();
         this.redrawActiveOverlay();
-        if (this.onCameraChange) this.onCameraChange(cam);
+        if (!this.replayState && this.onCameraChange) this.onCameraChange(cam);
         return;
       }
 
@@ -4775,7 +4837,7 @@
     }
 
     destroy() {
-      if (this.isReplaying()) this.stopReplay({ silent: true, restoreCamera: false });
+      if (this.isReplaying()) this.stopReplay({ silent: true, restoreCamera: true });
       this.clearHoldTimer();
       if (this.laserRaf) cancelAnimationFrame(this.laserRaf);
       if (this._resizeObserver) this._resizeObserver.disconnect();

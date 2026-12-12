@@ -141,7 +141,13 @@
     packImportOverwrite: true,
     // Stroke-by-stroke replay (Plan A)
     replayTarget: null, // null | 'scratch' | 'stem' | 'compareStem'
-    replaySpeed: 1,
+    replaySpeed: (() => {
+      try {
+        const saved = parseFloat(localStorage.getItem('sp_replay_speed_v1'));
+        if ([0.75, 1, 2].includes(saved)) return saved;
+      } catch (_) {}
+      return 1;
+    })(),
     // Mother & Variant side-by-side compare
     compareQuestionId: null,
     compareSplitTopPct: 50,
@@ -2591,37 +2597,50 @@
       cap.className = `sp-replay-capsule ${isDark ? 'is-dark' : 'is-light'}`;
       cap.setAttribute('data-html2canvas-ignore', 'true');
       cap.innerHTML = `
+        <button type="button" data-rp-act="restart" class="sp-rp-btn" title="从头重播 (R)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
         <button type="button" data-rp-act="prev" class="sp-rp-btn" title="上一笔 (←)">${SVG_ICONS.rpPrev}</button>
         <button type="button" data-rp-act="toggle" class="sp-rp-btn sp-rp-primary" title="暂停 / 继续 (Space)">${SVG_ICONS.rpPause}</button>
         <button type="button" data-rp-act="next" class="sp-rp-btn" title="下一笔 (→)">${SVG_ICONS.rpNext}</button>
-        <input type="range" data-rp-slider="1" class="sp-rp-slider" min="0" max="${info.total}" value="${info.completedCount}" />
+        <input type="range" data-rp-slider="1" class="sp-rp-slider" min="0" max="${info.total}" step="0.05" value="${info.progress ?? info.completedCount}" />
         <span data-rp-label="1" class="sp-rp-label">第 0 / ${info.total} 笔</span>
-        <div class="sp-rp-speeds">
-          ${[1, 2, 4].map(sp => `<button type="button" data-rp-speed="${sp}" class="sp-rp-speed-btn">${sp}x</button>`).join('')}
+        <div class="sp-rp-speeds" title="切换回放倍速 ([ / ])">
+          ${[0.75, 1, 2].map(sp => `<button type="button" data-rp-speed="${sp}" class="sp-rp-speed-btn">${sp}x</button>`).join('')}
         </div>
         <button type="button" data-rp-act="exit" class="sp-rp-btn sp-rp-exit" title="退出回放 (Esc)">${SVG_ICONS.rpClose}</button>
       `;
       cap.addEventListener('pointerdown', (e) => e.stopPropagation());
       cap.addEventListener('click', (e) => e.stopPropagation());
 
+      cap.querySelector('[data-rp-act="restart"]')?.addEventListener('click', () => {
+        if (typeof surf.restartReplay === 'function') surf.restartReplay();
+        else { surf.seekReplay(0); surf.resumeReplay(); }
+      });
       cap.querySelector('[data-rp-act="prev"]')?.addEventListener('click', () => surf.stepReplay(-1));
       cap.querySelector('[data-rp-act="toggle"]')?.addEventListener('click', () => surf.toggleReplayPause());
       cap.querySelector('[data-rp-act="next"]')?.addEventListener('click', () => surf.stepReplay(1));
       cap.querySelector('[data-rp-act="exit"]')?.addEventListener('click', () => stopBoardReplay());
       cap.querySelector('[data-rp-slider]')?.addEventListener('input', (e) => {
         surf.pauseReplay();
-        surf.seekReplay(parseInt(e.target.value, 10) || 0);
+        surf.seekReplay(Math.round(parseFloat(e.target.value) || 0));
       });
       cap.querySelectorAll('[data-rp-speed]').forEach(btn => {
         btn.addEventListener('click', () => {
           const sp = parseFloat(btn.getAttribute('data-rp-speed')) || 1;
           spState.replaySpeed = sp;
+          try { localStorage.setItem('sp_replay_speed_v1', String(sp)); } catch (_) {}
           surf.setReplaySpeed(sp);
         });
       });
 
       surf.hostEl.appendChild(cap);
     }
+
+    const prevBtn = cap.querySelector('[data-rp-act="prev"]');
+    if (prevBtn) prevBtn.disabled = info.completedCount <= 0;
+    const nextBtn = cap.querySelector('[data-rp-act="next"]');
+    if (nextBtn) nextBtn.disabled = info.completedCount >= info.total;
 
     const toggleBtn = cap.querySelector('[data-rp-act="toggle"]');
     if (toggleBtn) {
@@ -2631,12 +2650,16 @@
     const slider = cap.querySelector('[data-rp-slider]');
     if (slider) {
       slider.max = String(info.total);
-      slider.value = String(info.completedCount);
+      slider.value = String(Number.isFinite(info.progress) ? info.progress : info.completedCount);
     }
     const lbl = cap.querySelector('[data-rp-label]');
     if (lbl) {
-      const displayIdx = Math.min(info.total, info.currentIndex || info.completedCount);
-      lbl.textContent = `第 ${displayIdx} / ${info.total} 笔`;
+      if (!info.playing && info.completedCount >= info.total && info.total > 0) {
+        lbl.textContent = `已完成 · 共 ${info.total} 笔`;
+      } else {
+        const displayIdx = Math.min(info.total, info.currentIndex || info.completedCount);
+        lbl.textContent = `第 ${displayIdx} / ${info.total} 笔`;
+      }
     }
     cap.querySelectorAll('[data-rp-speed]').forEach(btn => {
       const sp = parseFloat(btn.getAttribute('data-rp-speed')) || 1;
@@ -4449,6 +4472,34 @@
         const rpSurf = getReplaySurface();
         if (rpSurf) rpSurf.stepReplay(1);
         else stepQuestion(1);
+      } else if (isAnyReplayActive() && (e.key === 'r' || e.key === 'R')) {
+        e.preventDefault();
+        const rpSurf = getReplaySurface();
+        if (rpSurf) {
+          if (typeof rpSurf.restartReplay === 'function') rpSurf.restartReplay();
+          else { rpSurf.seekReplay(0); rpSurf.resumeReplay(); }
+        }
+      } else if (isAnyReplayActive() && (e.key === '[' || e.key === ']')) {
+        e.preventDefault();
+        const rpSurf = getReplaySurface();
+        if (rpSurf) {
+          const speeds = [0.75, 1, 2];
+          const curIdx = speeds.findIndex(s => Math.abs(s - (spState.replaySpeed || 1)) < 0.01);
+          const nextIdx = Math.max(0, Math.min(speeds.length - 1, (curIdx < 0 ? 1 : curIdx) + (e.key === ']' ? 1 : -1)));
+          const nextSpeed = speeds[nextIdx];
+          spState.replaySpeed = nextSpeed;
+          try { localStorage.setItem('sp_replay_speed_v1', String(nextSpeed)); } catch (_) {}
+          rpSurf.setReplaySpeed(nextSpeed);
+          if (typeof showToast === 'function') showToast(`板书回放倍速：${nextSpeed}x`, 'info');
+        }
+      } else if (isAnyReplayActive() && (e.key === 'Home' || e.key === 'End')) {
+        e.preventDefault();
+        const rpSurf = getReplaySurface();
+        if (rpSurf) {
+          rpSurf.pauseReplay();
+          const st = rpSurf.getReplayState();
+          rpSurf.seekReplay(e.key === 'Home' ? 0 : (st.total || 0));
+        }
       } else if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
         toggleTheme();

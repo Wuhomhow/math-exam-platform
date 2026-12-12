@@ -3263,7 +3263,12 @@
   justify-content: center;
   font-size: 12px;
   font-weight: 600;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+.sp-rp-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 .sp-replay-capsule.is-light .sp-rp-btn:hover {
   background: rgba(0, 0, 0, 0.07);
@@ -3283,16 +3288,16 @@
   color: #E11D48;
 }
 .sp-rp-slider {
-  width: 96px;
+  width: 116px;
   accent-color: #0071E3;
   cursor: pointer;
 }
 .sp-rp-label {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 .sp-rp-speeds {
   display: inline-flex;
@@ -3303,10 +3308,11 @@
   background: rgba(128, 128, 140, 0.14);
 }
 .sp-rp-speed-btn {
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 9999px;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 .sp-rp-speed-btn.is-active {

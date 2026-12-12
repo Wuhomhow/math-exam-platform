@@ -3514,16 +3514,19 @@
           active: false,
           playing: false,
           completedCount: 0,
+          progress: 0,
           currentIndex: 0,
           total: (this.boardData.strokes || []).length,
           speed: 1
         };
       }
       const doneCount = rs.completedCount;
+      const progress = Math.min(rs.total, doneCount + (doneCount < rs.total ? (rs.inStrokeProgress || 0) : 0));
       return {
         active: true,
         playing: rs.playing,
         completedCount: doneCount,
+        progress,
         currentIndex: Math.min(rs.total, doneCount + (rs.inStrokeProgress > 0 && doneCount < rs.total ? 1 : 0)),
         total: rs.total,
         speed: rs.speed
@@ -3761,6 +3764,20 @@
       if (rs.playing) this.pauseReplay();
       else this.resumeReplay();
       return rs.playing;
+    }
+
+    restartReplay() {
+      const rs = this.replayState;
+      if (!rs) return;
+      rs.completedCount = 0;
+      rs.inStrokeProgress = 0;
+      rs.inPauseMs = 0;
+      rs.lastFollowedIdx = -1;
+      this.ensureReplayCameraForStroke(0);
+      rs.playing = true;
+      this.renderReplayFrame();
+      this.notifyReplayUpdate();
+      this.scheduleReplayTick();
     }
 
     setReplaySpeed(speed) {

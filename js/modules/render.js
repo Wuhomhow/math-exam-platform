@@ -10,8 +10,8 @@ function renderFallbackAnalysisBoxHtml(q) {
             <span>参考答案：</span>
             <span class="text-[#0071E3] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
         </div>
-        ${hasAnalysis ? `<div class="text-slate-600"><b class="text-slate-800">【分析】</b>${formatMathHtml(analysis)}</div>` : ''}
-        ${hasDetail ? `<div class="text-slate-700 ${hasAnalysis ? 'pt-1.5 border-t border-slate-200/70 ' : ''}leading-relaxed"><b class="text-slate-800">【详解】</b>${formatMathHtml(detail)}</div>` : ''}
+        ${hasAnalysis ? `<div class="text-[#6E6E73]"><b class="text-[#1D1D1F]">【分析】</b>${formatMathHtml(analysis)}</div>` : ''}
+        ${hasDetail ? `<div class="text-[#1D1D1F] ${hasAnalysis ? 'pt-1.5 border-t border-black/10 ' : ''}leading-relaxed"><b class="text-[#1D1D1F]">【详解】</b>${formatMathHtml(detail)}</div>` : ''}
     `;
 }
 function getPreviewExplanation(q) {
@@ -414,8 +414,8 @@ function getDifficultyBadgeClass(diff) {
       const graphTypeWrap = firstGraphTypeBtn ? firstGraphTypeBtn.parentElement : null;
       if (graphTypeWrap) {
         graphTypeWrap.innerHTML = isPhy
-          ? '<span class="text-slate-500 font-medium">题型：</span><button type="button" class="graph-q-type-btn filter-type-btn is-active" data-q-type="all">全部</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="choice">单选题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="blank">填空题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="draw">作图题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="experiment">实验探究题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="calc">计算题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="comprehensive">综合能力题</button>'
-          : '<span class="text-slate-500 font-medium">题型：</span><button type="button" class="graph-q-type-btn filter-type-btn is-active" data-q-type="all">全部</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="choice">单选题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="blank">填空题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="calc">解答题</button>';
+          ? '<span class="text-[#6E6E73] font-medium">题型：</span><button type="button" class="graph-q-type-btn filter-type-btn is-active" data-q-type="all">全部</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="choice">单选题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="blank">填空题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="draw">作图题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="experiment">实验探究题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="calc">计算题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="comprehensive">综合能力题</button>'
+          : '<span class="text-[#6E6E73] font-medium">题型：</span><button type="button" class="graph-q-type-btn filter-type-btn is-active" data-q-type="all">全部</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="choice">单选题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="blank">填空题</button><button type="button" class="graph-q-type-btn filter-type-btn" data-q-type="calc">解答题</button>';
       }
     }
     window.applySubjectFilterToolbar = applySubjectFilterToolbar;
@@ -427,17 +427,24 @@ function getDifficultyBadgeClass(diff) {
       const mathBtn = document.getElementById('btnSubjectMath');
       const phyBtn = document.getElementById('btnSubjectPhysics');
       const enBtn = document.getElementById('btnSubjectEnglish');
+      const labelEl = document.getElementById('currentSubjectLabel');
+      if (labelEl) {
+        labelEl.textContent = isEn ? '英语' : (isPhy ? '物理' : '数学');
+      }
       if (mathBtn) {
         mathBtn.classList.toggle('is-active', !isEn && !isPhy);
         mathBtn.setAttribute('aria-selected', String(!isEn && !isPhy));
+        mathBtn.querySelector('.subject-check')?.classList.toggle('hidden', isEn || isPhy);
       }
       if (phyBtn) {
         phyBtn.classList.toggle('is-active', isPhy);
         phyBtn.setAttribute('aria-selected', String(isPhy));
+        phyBtn.querySelector('.subject-check')?.classList.toggle('hidden', !isPhy);
       }
       if (enBtn) {
         enBtn.classList.toggle('is-active', isEn);
         enBtn.setAttribute('aria-selected', String(isEn));
+        enBtn.querySelector('.subject-check')?.classList.toggle('hidden', !isEn);
       }
       document.getElementById('navGraphBtn')?.classList.toggle('hidden', isEn);
       document.getElementById('navProceduralBtn')?.classList.toggle('hidden', isEn);
@@ -587,35 +594,52 @@ function getDifficultyBadgeClass(diff) {
       } catch (error) {
         // The current view still switches normally if browser storage is unavailable.
       }
-      document.getElementById('viewQuestionBank')?.classList.toggle('hidden', viewName !== 'bank');
-      document.getElementById('viewKnowledgeGraph')?.classList.toggle('hidden', viewName !== 'graph');
-      document.getElementById('viewProceduralKnowledge')?.classList.toggle('hidden', viewName !== 'procedural');
-      document.getElementById('viewEnglishVocab')?.classList.toggle('hidden', viewName !== 'vocab');
-      document.getElementById('viewMyPapers')?.classList.toggle('hidden', viewName !== 'myPapers');
-      document.getElementById('viewPaperPreview')?.classList.toggle('hidden', viewName !== 'paper');
+      if (!window._tidianViewScrollMap) window._tidianViewScrollMap = {};
+      if (prevView && prevView !== viewName) {
+        window._tidianViewScrollMap[prevView] = window.scrollY || 0;
+      }
+
+      const viewElMap = {
+        bank: document.getElementById('viewQuestionBank'),
+        graph: document.getElementById('viewKnowledgeGraph'),
+        procedural: document.getElementById('viewProceduralKnowledge'),
+        vocab: document.getElementById('viewEnglishVocab'),
+        myPapers: document.getElementById('viewMyPapers'),
+        paper: document.getElementById('viewPaperPreview')
+      };
+      Object.entries(viewElMap).forEach(([k, el]) => {
+        if (!el) return;
+        const isTarget = k === viewName;
+        el.classList.toggle('hidden', !isTarget);
+        if (isTarget) {
+          el.classList.remove('view-fade-in');
+          void el.offsetWidth;
+          el.classList.add('view-fade-in');
+        }
+      });
 
       const isPaperFamily = viewName === 'myPapers' || viewName === 'paper';
-      const bankBtn = document.getElementById('navBankBtn');
-      const graphBtn = document.getElementById('navGraphBtn');
-      const procBtn = document.getElementById('navProceduralBtn');
-      const vocabBtn = document.getElementById('navVocabBtn');
-      const paperBtn = document.getElementById('navPaperBtn');
-      if (bankBtn) bankBtn.classList.toggle('is-active', viewName === 'bank');
-      if (graphBtn) graphBtn.classList.toggle('is-active', viewName === 'graph');
-      if (procBtn) procBtn.classList.toggle('is-active', viewName === 'procedural');
-      if (vocabBtn) vocabBtn.classList.toggle('is-active', viewName === 'vocab');
-      if (paperBtn) paperBtn.classList.toggle('is-active', isPaperFamily);
+      const setTabState = (el, active) => {
+        if (!el) return;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-selected', String(active));
+      };
+      setTabState(document.getElementById('navBankBtn'), viewName === 'bank');
+      setTabState(document.getElementById('navGraphBtn'), viewName === 'graph');
+      setTabState(document.getElementById('navProceduralBtn'), viewName === 'procedural');
+      setTabState(document.getElementById('navVocabBtn'), viewName === 'vocab');
+      setTabState(document.getElementById('navPaperBtn'), isPaperFamily);
 
-      const mobileBankBtn = document.getElementById('mobileNavBank');
-      const mobileGraphBtn = document.getElementById('mobileNavGraph');
-      const mobileProcBtn = document.getElementById('mobileNavProcedural');
-      const mobileVocabBtn = document.getElementById('mobileNavVocab');
-      const mobilePaperBtn = document.getElementById('mobileNavPaper');
-      if (mobileBankBtn) mobileBankBtn.classList.toggle('is-active', viewName === 'bank');
-      if (mobileGraphBtn) mobileGraphBtn.classList.toggle('is-active', viewName === 'graph');
-      if (mobileProcBtn) mobileProcBtn.classList.toggle('is-active', viewName === 'procedural');
-      if (mobileVocabBtn) mobileVocabBtn.classList.toggle('is-active', viewName === 'vocab');
-      if (mobilePaperBtn) mobilePaperBtn.classList.toggle('is-active', isPaperFamily);
+      setTabState(document.getElementById('mobileNavBank'), viewName === 'bank');
+      setTabState(document.getElementById('mobileNavGraph'), viewName === 'graph');
+      setTabState(document.getElementById('mobileNavProcedural'), viewName === 'procedural');
+      setTabState(document.getElementById('mobileNavVocab'), viewName === 'vocab');
+      setTabState(document.getElementById('mobileNavPaper'), isPaperFamily);
+
+      const savedY = window._tidianViewScrollMap[viewName];
+      if (typeof savedY === 'number' && prevView !== viewName) {
+        requestAnimationFrame(() => window.scrollTo(0, savedY));
+      }
 
       saveUiPreferences();
       syncAppUrlHash(viewName, options);
@@ -1085,7 +1109,24 @@ function getDifficultyBadgeClass(diff) {
         if (diffLabels[d]) b.textContent = `${diffLabels[d]} (${diffMap[d] !== undefined ? diffMap[d] : 0})`;
       });
 
-      const { filtered, totalPages, startIndex, pageQuestions } = getCurrentPageQuestions();
+      const { filtered, totalPages, startIndex, pageQuestions: rawPageQuestions } = getCurrentPageQuestions();
+      const sortMode = document.getElementById('bankSortSelect')?.value || 'default';
+      const diffRank = { '容易': 1, '较易': 2, '中等': 3, '较难': 4, '困难': 5 };
+      const pageQuestions = (sortMode === 'diff-asc' || sortMode === 'diff-desc')
+        ? [...rawPageQuestions].sort((a, b) => {
+            const da = diffRank[a.difficulty] || 3;
+            const db = diffRank[b.difficulty] || 3;
+            return sortMode === 'diff-asc' ? da - db : db - da;
+          })
+        : rawPageQuestions;
+
+      const summaryEl = document.getElementById('bankResultSummary');
+      if (summaryEl) {
+        summaryEl.innerHTML = filtered.length > 0
+          ? `共 <b class="text-[#1D1D1F]">${filtered.length.toLocaleString()}</b> 题 · 第 <b class="text-[#1D1D1F]">${state.currentPage}</b>/${Math.max(1, totalPages)} 页`
+          : '共 <b class="text-[#1D1D1F]">0</b> 题';
+      }
+
       const pagEl = document.getElementById('questionPagination');
       const procBannerHtml = (isProcFilter && typeof window.renderProceduralCollectionBannerHtml === 'function')
         ? window.renderProceduralCollectionBannerHtml(activeProcId)
@@ -1128,33 +1169,49 @@ function getDifficultyBadgeClass(diff) {
           }
 
           if (startPage > 1) {
-            pageBtnsHtml += `<button class="page-nav-btn px-2.5 py-1 rounded font-medium" data-page="1">1</button>`;
-            if (startPage > 2) pageBtnsHtml += `<span class="px-1 text-slate-400">...</span>`;
+            pageBtnsHtml += `<button class="page-nav-btn tidian-page-btn" data-page="1">1</button>`;
+            if (startPage > 2) pageBtnsHtml += `<span class="px-1 text-[#6E6E73]">…</span>`;
           }
 
           for (let p = startPage; p <= endPage; p++) {
             const isActive = p === state.currentPage;
-            pageBtnsHtml += `<button class="page-nav-btn px-2.5 py-1 rounded font-medium ${isActive ? 'is-active' : ''}" data-page="${p}">${p}</button>`;
+            pageBtnsHtml += `<button class="page-nav-btn tidian-page-btn ${isActive ? 'is-active' : ''}" data-page="${p}" ${isActive ? 'aria-current="page"' : ''}>${p}</button>`;
           }
 
           if (endPage < totalPages) {
-            if (endPage < totalPages - 1) pageBtnsHtml += `<span class="px-1 text-slate-400">...</span>`;
-            pageBtnsHtml += `<button class="page-nav-btn px-2.5 py-1 rounded font-medium" data-page="${totalPages}">${totalPages}</button>`;
+            if (endPage < totalPages - 1) pageBtnsHtml += `<span class="px-1 text-[#6E6E73]">…</span>`;
+            pageBtnsHtml += `<button class="page-nav-btn tidian-page-btn" data-page="${totalPages}">${totalPages}</button>`;
           }
 
           pagEl.innerHTML = `
-            <div class="flex items-center space-x-1.5">
-              <button id="btnPrevPage" class="px-2.5 py-1 rounded border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-30 disabled:pointer-events-none font-medium flex items-center space-x-1" ${state.currentPage <= 1 ? 'disabled' : ''}>
-                <span>&larr;</span><span>上一页</span>
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <button id="btnPrevPage" class="tidian-page-btn px-3 gap-1" ${state.currentPage <= 1 ? 'disabled' : ''} aria-label="上一页">
+                <span>‹</span><span class="hidden sm:inline">上一页</span>
               </button>
-              <div class="flex items-center space-x-1">
+              <div class="flex items-center gap-1">
                 ${pageBtnsHtml}
               </div>
-              <button id="btnNextPage" class="px-2.5 py-1 rounded border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-30 disabled:pointer-events-none font-medium flex items-center space-x-1" ${state.currentPage >= totalPages ? 'disabled' : ''}>
-                <span>下一页</span><span>&rarr;</span>
+              <button id="btnNextPage" class="tidian-page-btn px-3 gap-1" ${state.currentPage >= totalPages ? 'disabled' : ''} aria-label="下一页">
+                <span class="hidden sm:inline">下一页</span><span>›</span>
               </button>
+              <form id="pageJumpForm" class="hidden sm:inline-flex items-center gap-1.5 ml-2 pl-2.5 border-l border-black/10 text-xs text-[#6E6E73]">
+                <span>跳至</span>
+                <input id="pageJumpInput" type="number" min="1" max="${totalPages}" value="${state.currentPage}" class="w-14 h-8 px-2 text-center rounded-[8px] border border-black/10 text-xs" aria-label="跳转页码">
+                <span>页</span>
+              </form>
             </div>
           `;
+
+          pagEl.querySelector('#pageJumpForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = parseInt(pagEl.querySelector('#pageJumpInput')?.value, 10);
+            if (val >= 1 && val <= totalPages && val !== state.currentPage) {
+              state.currentPage = val;
+              saveUiPreferences();
+              renderQuestionList();
+              window.scrollTo({ top: Math.max(0, document.getElementById('viewQuestionBank').offsetTop - 60), behavior: 'smooth' });
+            }
+          });
 
           // Event listeners for pagination
           pagEl.querySelectorAll('.page-nav-btn').forEach(btn => {
@@ -1197,7 +1254,7 @@ function getDifficultyBadgeClass(diff) {
         let optionsHtml = '';
         if (q.options && q.options.length > 0) {
           optionsHtml = `
-            <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2.5 text-sm text-slate-800">
+            <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2.5 text-sm text-[#1D1D1F]">
               ${q.options.map(opt => `<div class="answer-option ${getOptionLayoutClass(opt)}">${formatMathHtml(opt)}</div>`).join('')}
             </div>
           `;
@@ -1235,7 +1292,7 @@ function getDifficultyBadgeClass(diff) {
             </div>
 
             <!-- Stem & Options -->
-            <div class="q-card-body text-sm leading-relaxed text-slate-900">
+            <div class="q-card-body text-sm leading-relaxed text-[#1D1D1F]">
               <div class="q-stem-content">${formatMathHtml(q.stem)}</div>
               ${imgHtml}
               ${optionsHtml}
@@ -1403,7 +1460,7 @@ function getDifficultyBadgeClass(diff) {
         bannerEl.innerHTML = `
           <span class="font-medium text-[#86868B]">原题考法：</span>
           <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0071E3] font-semibold border border-[#C7E0FF]">${cogProfile.condTitle}</span>
-          <span class="text-slate-300">|</span>
+          <span class="text-[#8E8E93]">|</span>
           <span class="text-[#6E6E73] truncate">${cogProfile.procChain}</span>
         `;
       }
@@ -2211,21 +2268,21 @@ function getDifficultyBadgeClass(diff) {
       const url = URL.createObjectURL(blob);
       const modal = document.createElement('div');
       modal.id = 'screenshotPreviewModal';
-      modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 no-print';
+      modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 no-print';
       modal.innerHTML = `
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200">
-          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-            <div class="text-sm font-bold text-slate-800">${safeTitle}</div>
-            <button id="closeScreenshotModalBtn" class="text-slate-400 hover:text-slate-600 text-lg leading-none px-2 py-1">✕</button>
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-black/10">
+          <div class="px-5 py-3.5 bg-[#F5F5F7] border-b border-black/10 flex items-center justify-between">
+            <div class="text-sm font-bold text-[#1D1D1F]">${safeTitle}</div>
+            <button id="closeScreenshotModalBtn" class="text-[#6E6E73] hover:text-[#6E6E73] text-lg leading-none px-2 py-1">✕</button>
           </div>
-          <div class="p-5 max-h-[70vh] overflow-y-auto bg-slate-100/60 flex justify-center">
-            <img src="${url}" alt="${safeTitle}" class="max-w-full h-auto rounded-lg shadow-sm border border-slate-200 bg-white">
+          <div class="p-5 max-h-[70vh] overflow-y-auto bg-[#F5F5F7] flex justify-center">
+            <img src="${url}" alt="${safeTitle}" class="max-w-full h-auto rounded-lg shadow-sm border border-black/10 bg-white">
           </div>
-          <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="px-5 py-3 bg-[#F5F5F7] border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6E73]">
             <span>提示：点击右侧【复制到剪贴板】或在图片上右键选择【复制图片】</span>
             <div class="flex items-center gap-2">
-              <button id="copyModalImageBtn" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700 transition flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              <button id="copyModalImageBtn" class="px-3.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-[#F5F5F7] font-semibold text-[#1D1D1F] transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#6E6E73]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                 <span>复制到剪贴板</span>
               </button>
               <a href="${url}" download="${safeFileName}" class="btn-primary px-3.5 py-1.5 rounded-lg font-semibold transition">下载保存图片</a>
@@ -2395,6 +2452,9 @@ function getDifficultyBadgeClass(diff) {
         updateStats({ bump: true });
         renderBasketDrawer();
         if (state.currentView === 'paper') renderPaper();
+        if (typeof window.flyToBasket === 'function') {
+          window.flyToBasket(document.activeElement);
+        }
         showToast(isEn ? '已加入英语试题篮' : '已加入试题篮', 'success');
       }
     }
@@ -2408,10 +2468,39 @@ function getDifficultyBadgeClass(diff) {
       const badgeEl = document.getElementById('basketBadge');
       if (badgeEl) {
         badgeEl.textContent = count;
-        if (opts && opts.bump) {
-          badgeEl.classList.remove('badge-bump');
+        badgeEl.classList.toggle('hidden', count === 0);
+        if (opts && opts.bump && count > 0) {
+          badgeEl.classList.remove('badge-bump', 'badge-pop');
           void badgeEl.offsetWidth;
-          badgeEl.classList.add('badge-bump');
+          badgeEl.classList.add('badge-pop');
+        }
+      }
+      const mobileBadgeEl = document.getElementById('mobileBasketBadge');
+      if (mobileBadgeEl) {
+        mobileBadgeEl.textContent = count;
+        mobileBadgeEl.classList.toggle('is-empty', count === 0);
+        if (opts && opts.bump && count > 0) {
+          mobileBadgeEl.classList.remove('badge-pop');
+          void mobileBadgeEl.offsetWidth;
+          mobileBadgeEl.classList.add('badge-pop');
+        }
+      }
+      const typeStatsBar = document.getElementById('drawerTypeStatsBar');
+      if (typeStatsBar) {
+        if (!isEn && count > 0) {
+          const qs = getSelectedQuestions();
+          const counts = {};
+          qs.forEach((q) => {
+            const label = q.typeName || '其他';
+            counts[label] = (counts[label] || 0) + 1;
+          });
+          typeStatsBar.innerHTML = Object.entries(counts)
+            .map(([label, n]) => `<span class="px-2 py-0.5 rounded-full bg-black/[0.04] text-[#6E6E73] font-medium">${escapeNavText(label)} <b class="text-[#1D1D1F]">${n}</b></span>`)
+            .join('');
+          typeStatsBar.classList.remove('hidden');
+        } else {
+          typeStatsBar.classList.add('hidden');
+          typeStatsBar.innerHTML = '';
         }
       }
       const dCount = document.getElementById('drawerCount');
@@ -2451,10 +2540,15 @@ function getDifficultyBadgeClass(diff) {
             <div class="text-sm font-semibold text-[#1D1D1F]">试题篮还是空的</div>
             <p class="text-xs text-[#86868B] leading-relaxed">在题库点击「加入试题篮」，或直接前往「我的组卷 → 平台精选」复用现成好卷。</p>
             <div class="pt-1 flex items-center justify-center gap-2">
+              <button type="button" id="btnEmptyDrawerGoBank" class="btn-primary px-3.5 py-1.5 text-xs font-semibold">去题库选题</button>
               <button type="button" id="btnEmptyDrawerGoFeatured" class="btn-secondary px-3.5 py-1.5 text-xs font-medium text-[#0071E3]">浏览平台精选卷</button>
             </div>
           </div>
         `;
+        container.querySelector('#btnEmptyDrawerGoBank')?.addEventListener('click', () => {
+          if (typeof closeDrawerGlobal === 'function') closeDrawerGlobal();
+          switchView('bank');
+        });
         container.querySelector('#btnEmptyDrawerGoFeatured')?.addEventListener('click', () => {
           if (typeof closeDrawerGlobal === 'function') closeDrawerGlobal();
           switchView('myPapers');
@@ -2476,8 +2570,8 @@ function getDifficultyBadgeClass(diff) {
             <div class="flex items-center justify-between text-xs gap-1.5">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="basket-drag-handle shrink-0" title="按住上下拖拽调序" aria-hidden="true">⋮⋮</span>
-                <span class="px-1.5 py-0.5 rounded-md bg-[#F2F7FF] text-[#0071E3] text-[11px] font-semibold shrink-0">#${displayNum}</span>
-                <span class="px-1.5 py-0.5 rounded-md text-[11px] font-medium truncate max-w-[96px] ${chapBadgeCls}">${escapeNavText(chapShort)}</span>
+                <span class="px-1.5 py-0.5 rounded-md bg-[#F2F7FF] text-[#0071E3] text-xs font-semibold shrink-0">#${displayNum}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-xs font-medium truncate max-w-[96px] ${chapBadgeCls}">${escapeNavText(chapShort)}</span>
                 <span class="font-medium text-[#1D1D1F] shrink-0">${escapeNavText(q.typeName)}</span>
               </div>
               <div class="flex items-center gap-0.5 shrink-0">
@@ -2620,7 +2714,7 @@ function getDifficultyBadgeClass(diff) {
         return;
       }
       const tagsHtml = (shared.tags || []).filter(t => t && t !== '平台精选').map(t =>
-        `<span class="px-2 py-0.5 rounded-full text-[11px] bg-white/80 text-[#005BB5] border border-[#C7E0FF]">${escapeNavText(t)}</span>`
+        `<span class="px-2 py-0.5 rounded-full text-xs bg-white/80 text-[#005BB5] border border-[#C7E0FF]">${escapeNavText(t)}</span>`
       ).join('');
       bannerEl.classList.remove('hidden');
       bannerEl.innerHTML = `
@@ -2631,12 +2725,12 @@ function getDifficultyBadgeClass(diff) {
             </div>
             <div class="min-w-0">
               <div class="flex items-center flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#0071E3] text-white">收到分享试卷 · 只读预览</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-[#C7E0FF] text-[#0071E3]">${(shared.questionIds || []).length} ${shared.subject === 'english' ? '个题组' : '题'}</span>
-                ${shared.grade ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white border border-slate-200 text-slate-700">${escapeNavText(shared.grade)}</span>` : ''}
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#0071E3] text-white">收到分享试卷 · 只读预览</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-white border border-[#C7E0FF] text-[#0071E3]">${(shared.questionIds || []).length} ${shared.subject === 'english' ? '个题组' : '题'}</span>
+                ${shared.grade ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-white border border-black/10 text-[#1D1D1F]">${escapeNavText(shared.grade)}</span>` : ''}
                 ${tagsHtml}
               </div>
-              <p class="text-xs text-slate-600 mt-1">
+              <p class="text-xs text-[#6E6E73] mt-1">
                 当前处于独立只读预览态，不会覆盖您本地${shared.subject === 'english' ? '英语' : (shared.subject === 'physics' ? '物理' : '')}试题篮（现有 ${shared.subject === 'english' ? state.englishSelectedIds.size : (shared.subject === 'physics' ? (typeof window.getPhysicsBasketCount === 'function' ? window.getPhysicsBasketCount() : 0) : (typeof window.getMathBasketCount === 'function' ? window.getMathBasketCount() : state.selectedIds.size))} ${shared.subject === 'english' ? '个题组' : '题'}）。可直接投屏、导出 Word、打印，或一键存入「我的组卷」。
               </p>
             </div>
@@ -2644,7 +2738,7 @@ function getDifficultyBadgeClass(diff) {
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" id="btnSharedSaveToMine" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">保存到我的组卷</button>
             <button type="button" id="btnSharedLoadToBasket" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition">载入试题篮改题</button>
-            <button type="button" id="btnSharedExitPreview" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-black/5 transition">退出预览</button>
+            <button type="button" id="btnSharedExitPreview" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/5 transition">退出预览</button>
           </div>
         </div>
       `;
@@ -2695,14 +2789,14 @@ function getDifficultyBadgeClass(diff) {
           <div class="inline-flex items-center justify-center gap-2 max-w-full flex-wrap">
             <h1 id="paperEditableTitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" title="${isShared ? '分享试卷只读预览（存入我的组卷后可自由编辑）' : '点击可直接修改试卷主标题（同步应用于打印和 Word 导出）'}" class="text-xl sm:text-2xl font-bold text-[#1D1D1F] tracking-wide outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'}">${safeTitle}</h1>
             ${(!isShared && hasAnyQuestions) ? `
-              <button type="button" id="btnAutoNamePaperByKp" data-html2canvas-ignore="true" class="no-print inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-sans font-medium bg-[#F2F7FF] hover:bg-[#E1EFFF] text-[#0071E3] border border-[#D8E8FF] transition opacity-75 group-hover:opacity-100" title="根据当前试题的考点自动生成试卷名称">
+              <button type="button" id="btnAutoNamePaperByKp" data-html2canvas-ignore="true" class="no-print inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-sans font-medium bg-[#F2F7FF] hover:bg-[#E1EFFF] text-[#0071E3] border border-[#D8E8FF] transition opacity-75 group-hover:opacity-100" title="根据当前试题的考点自动生成试卷名称">
                 <span>✨ 按考点命名</span>
               </button>
             ` : ''}
           </div>
-          <p id="paperEditableSubtitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" data-placeholder="点击添加副标题或考试说明（如：满分100分 · 45分钟，留空则不打印）" title="${isShared ? '' : '点击可直接修改副标题'}" class="mt-1 text-xs sm:text-sm text-[#6E6E73] outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'} empty:before:content-[attr(data-placeholder)] empty:before:text-slate-300 ${rawSubtitle ? '' : 'no-print'}" ${rawSubtitle ? '' : 'data-html2canvas-ignore="true"'}>${safeSubtitle}</p>
+          <p id="paperEditableSubtitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" data-placeholder="点击添加副标题或考试说明（如：满分100分 · 45分钟，留空则不打印）" title="${isShared ? '' : '点击可直接修改副标题'}" class="mt-1 text-xs sm:text-sm text-[#6E6E73] outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'} empty:before:content-[attr(data-placeholder)] empty:before:text-[#8E8E93] ${rawSubtitle ? '' : 'no-print'}" ${rawSubtitle ? '' : 'data-html2canvas-ignore="true"'}>${safeSubtitle}</p>
         </div>
-        <div class="paper-student-info-row pt-1.5 text-xs sm:text-sm text-slate-700 tracking-wider font-sans">
+        <div class="paper-student-info-row pt-1.5 text-xs sm:text-sm text-[#1D1D1F] tracking-wider font-sans">
           学校：___________　姓名：___________　班级：___________　考号：___________
         </div>
         ${isTeacher ? '<div class="text-xs font-bold text-[#0071E3] font-sans">（教师解析版）</div>' : ''}
@@ -2917,7 +3011,7 @@ function getDifficultyBadgeClass(diff) {
           ? window.getQuestionPrimaryKpMeta(q).kpName
           : (getDisplayKnowledgeName(q) || '');
         if (!kpName) return '';
-        return `<span class="inline-block text-[11px] font-sans font-medium text-[#0071E3] bg-[#F2F7FF] border border-[#D8E8FF] px-1.5 py-0 rounded mr-1.5 align-baseline">考点：${escapeNavText(kpName)}</span>`;
+        return `<span class="inline-block text-xs font-sans font-medium text-[#0071E3] bg-[#F2F7FF] border border-[#D8E8FF] px-1.5 py-0 rounded mr-1.5 align-baseline">考点：${escapeNavText(kpName)}</span>`;
       };
 
       // 与 js/modules/docx-export.js 完全一致的选项列数估算（4 列 / 2 列 / 1 列）
@@ -3063,7 +3157,7 @@ function getDifficultyBadgeClass(diff) {
           bottomHtml = renderWordTeacherLinesHtml(q);
         } else if (qType === "calc" || qType === "comprehensive" || needDrawBox) {
           bottomHtml = `
-            <div class="answer-space-resizable border border-dashed border-slate-200 rounded mt-1.5 p-2 pr-4 text-xs text-slate-300 flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${getWordCalcHeightPx(q.id)}px">
+            <div class="answer-space-resizable border border-dashed border-black/10 rounded mt-1.5 p-2 pr-4 text-xs text-[#8E8E93] flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${getWordCalcHeightPx(q.id)}px">
               ${qType === "draw" ? "请在此空白区域内规范作图" : "请在此空白区域内书写解题过程与答案"}
             </div>
           `;

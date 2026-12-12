@@ -378,7 +378,7 @@
       const matches = this.searchNodes(query);
       if (matches.length === 0) {
         dropdown.innerHTML = `
-          <div class="px-4 py-3 text-xs text-slate-400 text-center">未找到包含“${query.replace(/[<>&"']/g, '')}”的知识点</div>
+          <div class="px-4 py-3 text-xs text-[#6E6E73] text-center">未找到包含“${query.replace(/[<>&"']/g, '')}”的知识点</div>
         `;
         dropdown.classList.remove('hidden');
         return;
@@ -389,13 +389,13 @@
         const gradeStr = Array.isArray(n.grade) ? n.grade.map(g => window.GraphData.formatGradeDisplay(g)).join('/') : '';
         const levelLabel = n.level === 1 ? '知识领域' : n.level === 2 ? '章节板块' : '核心考点';
         return `
-          <button type="button" class="graph-search-result-item w-full text-left px-3.5 py-2.5 hover:bg-[#F2F7FF] border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-2 transition" data-node-id="${n.id}">
+          <button type="button" class="graph-search-result-item w-full text-left px-3.5 py-2.5 hover:bg-[#F2F7FF] border-b border-black/5 last:border-b-0 flex items-center justify-between gap-2 transition" data-node-id="${n.id}">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
-                <span class="text-xs font-bold text-slate-800 truncate">${n.name}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">${levelLabel}</span>
+                <span class="text-xs font-bold text-[#1D1D1F] truncate">${n.name}</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-[#F5F5F7] text-[#6E6E73] shrink-0">${levelLabel}</span>
               </div>
-              <div class="text-[11px] text-slate-400 truncate mt-0.5">${n.domain} · ${gradeStr} · ${n.chapter || ''}</div>
+              <div class="text-xs text-[#6E6E73] truncate mt-0.5">${n.domain} · ${gradeStr} · ${n.chapter || ''}</div>
             </div>
             <span class="text-xs font-semibold text-[#0071E3] bg-[#F2F7FF] border border-[#E8F2FF] px-2 py-0.5 rounded-full shrink-0">${qCount} 题</span>
           </button>

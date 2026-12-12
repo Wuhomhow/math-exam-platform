@@ -47,12 +47,12 @@
         const isCurrent = idx === arr.length - 1;
         return isCurrent
           ? `<span class="font-bold text-[#0071E3]">${escapeHtml(item.name)}</span>`
-          : `<button type="button" class="text-slate-500 hover:text-[#0071E3] hover:underline" data-detail-nav="${item.id}">${escapeHtml(item.name)}</button><span class="text-slate-300 mx-1">/</span>`;
+          : `<button type="button" class="text-[#6E6E73] hover:text-[#0071E3] hover:underline" data-detail-nav="${item.id}">${escapeHtml(item.name)}</button><span class="text-[#8E8E93] mx-1">/</span>`;
       }).join('');
 
       const renderNodePills = (list, emptyText, colorCls) => {
         if (!list || list.length === 0) {
-          return `<span class="text-xs text-slate-400">${emptyText}</span>`;
+          return `<span class="text-xs text-[#6E6E73]">${emptyText}</span>`;
         }
         return list.map(entry => {
           const n = entry.node || entry;
@@ -61,7 +61,7 @@
           return `
             <button type="button" ${tip} class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition border ${colorCls}" data-detail-nav="${n.id}">
               <span>${escapeHtml(n.name)}</span>
-              <span class="text-[10px] opacity-75">(${cnt})</span>
+              <span class="text-xs opacity-75">(${cnt})</span>
             </button>
           `;
         }).join('');
@@ -70,46 +70,46 @@
       container.innerHTML = `
         <div class="space-y-4">
           <!-- Breadcrumb -->
-          <div class="text-xs flex flex-wrap items-center bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">
-            <span class="text-slate-400 mr-1.5">知识路径：</span>
+          <div class="text-xs flex flex-wrap items-center bg-[#F5F5F7] px-3 py-1.5 rounded-lg border border-black/5">
+            <span class="text-[#6E6E73] mr-1.5">知识路径：</span>
             ${breadcrumbHtml}
           </div>
 
           <!-- Title & Meta -->
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]">${levelBadge}</span>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(gradeStr)}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]">${levelBadge}</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded bg-[#F5F5F7] text-[#6E6E73]">${escapeHtml(gradeStr)}</span>
             </div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">${escapeHtml(node.name)}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed mt-1">${escapeHtml(node.description || '暂无详细说明')}</p>
+            <h3 class="text-base sm:text-lg font-bold text-[#1D1D1F] mt-1.5">${escapeHtml(node.name)}</h3>
+            <p class="text-xs text-[#6E6E73] leading-relaxed mt-1">${escapeHtml(node.description || '暂无详细说明')}</p>
           </div>
 
           <!-- Stats Bar (Teacher vs Student Mode Focus) -->
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div class="p-3 rounded-xl bg-[#F5F5F7] border border-black/10 space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-700">${isStudent ? '🎯 学习与练习概览' : '📊 关联题目与考查角色分布'}</span>
+              <span class="font-bold text-[#1D1D1F]">${isStudent ? '🎯 学习与练习概览' : '📊 关联题目与考查角色分布'}</span>
               <a href="#graphRelatedQuestionsSection" class="text-[#0071E3] font-bold hover:underline">查看 ${allQEntries.length} 道题目 &darr;</a>
             </div>
             <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
-              <div class="p-1.5 rounded-lg bg-white border border-slate-200/70">
-                <div class="text-[10px] text-slate-400">关联总题数</div>
-                <div class="text-sm font-bold text-slate-800">${allQEntries.length}</div>
+              <div class="p-1.5 rounded-lg bg-white border border-black/10">
+                <div class="text-xs text-[#6E6E73]">关联总题数</div>
+                <div class="text-sm font-bold text-[#1D1D1F]">${allQEntries.length}</div>
               </div>
-              <div class="p-1.5 rounded-lg bg-white border border-slate-200/70">
-                <div class="text-[10px] text-slate-400">核心考点</div>
+              <div class="p-1.5 rounded-lg bg-white border border-black/10">
+                <div class="text-xs text-[#6E6E73]">核心考点</div>
                 <div class="text-sm font-bold text-[#0071E3]">${primaryCount}</div>
               </div>
-              <div class="p-1.5 rounded-lg bg-white border border-slate-200/70">
-                <div class="text-[10px] text-slate-400">次要考点</div>
+              <div class="p-1.5 rounded-lg bg-white border border-black/10">
+                <div class="text-xs text-[#6E6E73]">次要考点</div>
                 <div class="text-sm font-bold text-teal-700">${secondaryCount}</div>
               </div>
-              <div class="p-1.5 rounded-lg bg-white border border-slate-200/70">
-                <div class="text-[10px] text-slate-400">综合考查</div>
+              <div class="p-1.5 rounded-lg bg-white border border-black/10">
+                <div class="text-xs text-[#6E6E73]">综合考查</div>
                 <div class="text-sm font-bold text-amber-700">${compCount}</div>
               </div>
             </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-200/60">
+            <div class="flex items-center justify-between text-xs text-[#6E6E73] pt-1 border-t border-black/10">
               <span>难度分布：</span>
               <span>容易 <b>${diffStat['容易']}</b> · 较易 <b>${diffStat['较易']}</b> · 中等 <b>${diffStat['中等']}</b> · 较难 <b>${diffStat['较难']}</b></span>
             </div>
@@ -119,17 +119,17 @@
           <div class="space-y-3 text-xs">
             <!-- Parent & Children -->
             <div>
-              <div class="text-slate-500 font-semibold mb-1.5 flex items-center justify-between">
+              <div class="text-[#6E6E73] font-semibold mb-1.5 flex items-center justify-between">
                 <span>📂 上级知识</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${parent ? renderNodePills([parent], '', 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#0071E3]') : '<span class="text-slate-400">当前为顶层知识领域</span>'}
+                ${parent ? renderNodePills([parent], '', 'bg-[#F5F5F7] text-[#1D1D1F] border-black/10 hover:border-[#0071E3]') : '<span class="text-[#6E6E73]">当前为顶层知识领域</span>'}
               </div>
             </div>
 
             ${children.length > 0 ? `
               <div>
-                <div class="text-slate-500 font-semibold mb-1.5">🌿 下级细分知识 (${children.length})</div>
+                <div class="text-[#6E6E73] font-semibold mb-1.5">🌿 下级细分知识 (${children.length})</div>
                 <div class="flex flex-wrap gap-1.5">
                   ${renderNodePills(children, '无下级节点', 'bg-[#F2F7FF] text-[#005BB5] border-[#E8F2FF] hover:bg-[#E8F2FF]/50')}
                 </div>
@@ -138,15 +138,15 @@
 
             <!-- Prerequisites -->
             <div>
-              <div class="text-slate-500 font-semibold mb-1.5 flex items-center gap-1">
+              <div class="text-[#6E6E73] font-semibold mb-1.5 flex items-center gap-1">
                 <span>⏪ 前置知识</span>
-                <span class="text-[10px] text-slate-400 font-normal">(建议先掌握)</span>
+                <span class="text-xs text-[#6E6E73] font-normal">(建议先掌握)</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${renderNodePills(rels.prerequisites, '无特定前置知识点（可直接学习）', 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100/70')}
               </div>
               ${isStudent && rels.prerequisites.length > 0 ? `
-                <div class="mt-1.5 p-2 rounded-lg bg-amber-50/60 border border-amber-200/70 text-[11px] text-amber-900 leading-relaxed">
+                <div class="mt-1.5 p-2 rounded-lg bg-amber-50/60 border border-amber-200/70 text-xs text-amber-900 leading-relaxed">
                   <b>学习建议：</b>${escapeHtml(rels.prerequisites[0].description)}
                 </div>
               ` : ''}
@@ -154,9 +154,9 @@
 
             <!-- Subsequent / Dependents -->
             <div>
-              <div class="text-slate-500 font-semibold mb-1.5 flex items-center gap-1">
+              <div class="text-[#6E6E73] font-semibold mb-1.5 flex items-center gap-1">
                 <span>⏩ 后续进阶知识</span>
-                <span class="text-[10px] text-slate-400 font-normal">(本知识点的延伸)</span>
+                <span class="text-xs text-[#6E6E73] font-normal">(本知识点的延伸)</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${renderNodePills(rels.dependents, '当前已为该分支高阶应用节点', 'bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100/70')}
@@ -165,7 +165,7 @@
 
             <!-- Lateral Related -->
             <div>
-              <div class="text-slate-500 font-semibold mb-1.5">🔗 横向关联知识</div>
+              <div class="text-[#6E6E73] font-semibold mb-1.5">🔗 横向关联知识</div>
               <div class="flex flex-wrap gap-1.5">
                 ${renderNodePills(rels.related, '暂无直接横向关联节点', 'bg-pink-50 text-pink-900 border-pink-200 hover:bg-pink-100/70')}
               </div>
@@ -173,9 +173,9 @@
           </div>
 
           <!-- Quick Action Buttons -->
-          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+          <div class="pt-3 border-t border-black/5 flex flex-wrap items-center gap-2">
             <button type="button" id="btnDetailSwitchView" class="btn-secondary flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition">
-              ${window.GraphState.viewMode === 'tree' ? '🕸️ 在网络图中探索关系' : '🌲 在树状图中查看位置'}
+              ${window.GraphState.viewMode === 'tree' ? '在网络图中探索关系' : '在树状图中查看位置'}
             </button>
             <button type="button" id="btnDetailBatchAddPrimary" class="btn-primary flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition">
               ➕ 将核心题选入试题篮
@@ -307,7 +307,7 @@
         pillsHtml += sortedKpList.map(item => {
           const isSelected = selectedKpSet.has(item.node.id);
           const coreBadge = item.isCore
-            ? `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]'}">核心考点</span>`
+            ? `<span class="px-1.5 py-0.2 rounded text-xs font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]'}">核心考点</span>`
             : '';
           return `
             <button type="button" class="graph-q-kp-btn filter-type-btn inline-flex items-center gap-1.5 ${isSelected ? 'is-active' : ''}" data-kp-id="${item.node.id}" title="点击单选或多选该知识点（单选时仅显示只含该考点的题目，支持多选组合）">
@@ -322,8 +322,8 @@
             ? '单选模式：仅显示独立考查该知识点的题目（不含其他知识点）'
             : `多选模式：已组合选中 ${selectedKpSet.size} 个知识点`;
           pillsHtml += `
-            <span class="text-[11px] text-[#0071E3] bg-[#F2F7FF] border border-[#E8F2FF] px-2 py-0.5 rounded-md font-medium ml-1">${modeHint}</span>
-            <button type="button" id="btnGraphClearKpFilter" class="text-[11px] text-slate-500 hover:text-rose-600 underline px-1.5 py-0.5">重置知识点</button>
+            <span class="text-xs text-[#0071E3] bg-[#F2F7FF] border border-[#E8F2FF] px-2 py-0.5 rounded-md font-medium ml-1">${modeHint}</span>
+            <button type="button" id="btnGraphClearKpFilter" class="text-xs text-[#6E6E73] hover:text-rose-600 underline px-1.5 py-0.5">重置知识点</button>
           `;
         }
 
@@ -430,7 +430,7 @@
 
       if (filteredEntries.length === 0) {
         listEl.innerHTML = `
-          <div class="py-12 text-center text-slate-400 text-xs ui-card">
+          <div class="py-12 text-center text-[#6E6E73] text-xs ui-card">
             当前筛选条件下暂无符合要求的题目（单选知识点时仅显示不含其他知识点的独立考查题，您可点击多个知识点组合筛选或点击「全部」）。
           </div>
         `;
@@ -456,7 +456,7 @@
         let optionsHtml = '';
         if (q.options && q.options.length > 0) {
           optionsHtml = `
-            <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2.5 text-sm text-slate-800">
+            <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2.5 text-sm text-[#1D1D1F]">
               ${q.options.map(opt => `<div class="answer-option ${typeof getOptionLayoutClass === 'function' ? getOptionLayoutClass(opt) : ''}">${formatMathHtml(opt)}</div>`).join('')}
             </div>
           `;
@@ -471,7 +471,7 @@
             <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="q-meta-num">第 ${qNumber} 题</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${roleInfo.cls}">${roleInfo.label}</span>
+                <span class="px-2 py-0.5 rounded text-xs font-bold ${roleInfo.cls}">${roleInfo.label}</span>
                 <span class="q-meta-chapter">${typeof getChapterDisplayLabel === 'function' ? getChapterDisplayLabel(q.chapter) : q.chapter}</span>
                 <span class="q-meta-type">${q.typeName}</span>
                 <span class="${diffColor}">${q.difficulty}</span>
@@ -482,7 +482,7 @@
             </div>
 
             <!-- Stem & Options -->
-            <div class="q-card-body text-sm leading-relaxed text-slate-900">
+            <div class="q-card-body text-sm leading-relaxed text-[#1D1D1F]">
               <div class="q-stem-content">${formatMathHtml(q.stem)}</div>
               ${imgHtml}
               ${optionsHtml}
@@ -492,13 +492,13 @@
             <!-- Analysis Accordion Drawer -->
             <div id="graph_analysis_${q.id}" class="hidden q-analysis-panel text-sm space-y-1.5">
               ${typeof window.renderQuestionAnalysisBoxHtml === 'function' ? window.renderQuestionAnalysisBoxHtml(q) : `
-              <div class="flex items-center space-x-2 font-bold text-slate-900">
+              <div class="flex items-center space-x-2 font-bold text-[#1D1D1F]">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
                 <span>参考答案：</span>
                 <span class="text-[#0071E3] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
               </div>
-              <div class="text-slate-600"><b class="text-slate-800">【分析】</b>${formatMathHtml(q.analysis)}</div>
-              ${q.detail && q.detail !== '略' ? `<div class="text-slate-700 pt-1.5 border-t border-slate-200/70 leading-relaxed"><b class="text-slate-800">【详解】</b>${formatMathHtml(q.detail)}</div>` : ''}
+              <div class="text-[#6E6E73]"><b class="text-[#1D1D1F]">【分析】</b>${formatMathHtml(q.analysis)}</div>
+              ${q.detail && q.detail !== '略' ? `<div class="text-[#1D1D1F] pt-1.5 border-t border-black/10 leading-relaxed"><b class="text-[#1D1D1F]">【详解】</b>${formatMathHtml(q.detail)}</div>` : ''}
               `}
             </div>
 
@@ -608,9 +608,9 @@
           pagEl.classList.remove('hidden');
           pagEl.innerHTML = `
             <div class="flex items-center gap-2">
-              <button type="button" id="btnGraphQPrev" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50 disabled:opacity-30" ${window.GraphState.qPage <= 1 ? 'disabled' : ''}>&larr; 上一页</button>
-              <span class="text-xs font-medium text-slate-600">第 ${window.GraphState.qPage} / ${totalPages} 页（共 ${filteredEntries.length} 题）</span>
-              <button type="button" id="btnGraphQNext" class="px-3 py-1 rounded border border-slate-200 hover:bg-slate-50 disabled:opacity-30" ${window.GraphState.qPage >= totalPages ? 'disabled' : ''}>下一页 &rarr;</button>
+              <button type="button" id="btnGraphQPrev" class="px-3 py-1 rounded border border-black/10 hover:bg-[#F5F5F7] disabled:opacity-30" ${window.GraphState.qPage <= 1 ? 'disabled' : ''}>&larr; 上一页</button>
+              <span class="text-xs font-medium text-[#6E6E73]">第 ${window.GraphState.qPage} / ${totalPages} 页（共 ${filteredEntries.length} 题）</span>
+              <button type="button" id="btnGraphQNext" class="px-3 py-1 rounded border border-black/10 hover:bg-[#F5F5F7] disabled:opacity-30" ${window.GraphState.qPage >= totalPages ? 'disabled' : ''}>下一页 &rarr;</button>
             </div>
           `;
           pagEl.querySelector('#btnGraphQPrev')?.addEventListener('click', () => {
@@ -669,17 +669,17 @@
         ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>'
         : '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>';
       return `
-        <button type="button" class="btn-jump-to-graph-node inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-50 hover:bg-[#F2F7FF] text-slate-700 hover:text-[#0071E3] border border-slate-200 hover:border-[#E8F2FF] transition" data-jump-graph-node="${node.id}" title="点击跳转到知识图谱：${escapeHtml(node.name)} (${rInfo.label})">
+        <button type="button" class="btn-jump-to-graph-node inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-[#F5F5F7] hover:bg-[#F2F7FF] text-[#1D1D1F] hover:text-[#0071E3] border border-black/10 hover:border-[#E8F2FF] transition" data-jump-graph-node="${node.id}" title="点击跳转到知识图谱：${escapeHtml(node.name)} (${rInfo.label})">
           ${roleDot}
           <span>${escapeHtml(node.name)}</span>
-          <span class="text-[10px] text-slate-400">[${rInfo.label}]</span>
+          <span class="text-xs text-[#6E6E73]">[${rInfo.label}]</span>
         </button>
       `;
     }).join('');
 
     return `
-      <div data-html2canvas-ignore="true" class="mt-3 pt-2 border-t border-dashed border-slate-200/80 flex flex-wrap items-center gap-1.5 text-xs">
-        <span class="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+      <div data-html2canvas-ignore="true" class="mt-3 pt-2 border-t border-dashed border-black/10 flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="text-xs text-[#6E6E73] font-medium flex items-center gap-1">
           <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
           <span>图谱知识点：</span>
         </span>

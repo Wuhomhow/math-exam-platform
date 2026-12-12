@@ -317,7 +317,7 @@
       const edge = window.GraphState.activeRelationEdge;
       if (!edge) {
         banner.innerHTML = `
-          <span class="text-slate-400">💡 提示：点击节点可切换中心知识点；拖动节点可调整位置；点击连线标签可查看具体教学关系依据。</span>
+          <span class="text-[#6E6E73]">提示：点击节点可切换中心知识点；拖动节点可调整位置；点击连线标签可查看具体教学关系依据。</span>
         `;
         return;
       }
@@ -328,19 +328,19 @@
         ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">前置关系</span>'
         : edge.relation === 'related'
         ? '<span class="px-2 py-0.5 rounded bg-pink-100 text-pink-800 font-bold">横向关联</span>'
-        : '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">上下级包含</span>';
+        : '<span class="px-2 py-0.5 rounded bg-black/[0.06] text-[#1D1D1F] font-bold">上下级包含</span>';
 
       banner.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 w-full">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             ${typeLabel}
-            <span class="font-bold text-slate-800">${escapeSvg(srcNode?.name || edge.source)}</span>
-            <span class="text-slate-400">${edge.relation === 'related' ? '↔' : '→'}</span>
+            <span class="font-bold text-[#1D1D1F]">${escapeSvg(srcNode?.name || edge.source)}</span>
+            <span class="text-[#6E6E73]">${edge.relation === 'related' ? '↔' : '→'}</span>
             <span class="font-bold text-[#0071E3]">${escapeSvg(tgtNode?.name || edge.target)}</span>
-            <span class="text-slate-300">|</span>
-            <span class="text-slate-600">${escapeSvg(edge.description || '存在知识关联')}</span>
+            <span class="text-[#8E8E93]">|</span>
+            <span class="text-[#6E6E73]">${escapeSvg(edge.description || '存在知识关联')}</span>
           </div>
-          <button type="button" id="btnCloseEdgeInfo" class="text-slate-400 hover:text-slate-600 text-xs">✕</button>
+          <button type="button" id="btnCloseEdgeInfo" class="text-[#6E6E73] hover:text-[#6E6E73] text-xs">✕</button>
         </div>
       `;
 

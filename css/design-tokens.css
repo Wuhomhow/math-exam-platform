@@ -1,0 +1,914 @@
+/* ==========================================================================
+   题典网 · 统一设计基础层、组件收敛、移动端导航与深色模式 (Apple HIG)
+   ========================================================================== */
+
+:root {
+  /* 1.1 字号阶梯（5 档，下限 12px） */
+  --fs-caption: 12px;
+  --lh-caption: 1.5;
+  --fs-body-sm: 13px;
+  --lh-body-sm: 1.55;
+  --fs-body: 15px;
+  --lh-body: 1.75;
+  --fs-title: 17px;
+  --lh-title: 1.4;
+  --fs-display: clamp(22px, 2.2vw, 28px);
+  --lh-display: 1.25;
+
+  /* 1.2 间距与圆角（4 档 + 胶囊） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-tag: 6px;
+  --radius-btn: 10px;
+  --radius-card: 16px;
+  --radius-modal: 20px;
+  --radius-pill: 999px;
+
+  /* 1.3 颜色语义（浅色模式） */
+  --color-primary: #0071E3;
+  --color-primary-hover: #0077ED;
+  --color-primary-dark: #005BB5;
+  --color-primary-light: #E8F2FF;
+  --color-primary-bg: #F0F7FF;
+  --color-primary-border: #C7E0FF;
+
+  --color-page-bg: #F5F5F7;
+  --color-card-bg: #FFFFFF;
+  --color-elevated-bg: #FFFFFF;
+  --color-subtle-bg: #F5F5F7;
+  --color-hover-bg: rgba(0, 0, 0, 0.04);
+  --color-control-bg: rgba(118, 118, 128, 0.09);
+  --color-glass-bg: rgba(255, 255, 255, 0.82);
+
+  --color-text-main: #1D1D1F;
+  --color-text-secondary: #6E6E73;
+  --color-text-muted: #6E6E73;
+  --color-border: rgba(0, 0, 0, 0.09);
+  --color-border-light: rgba(0, 0, 0, 0.06);
+
+  /* 功能色（4 种） */
+  --color-success: #248A3D;
+  --color-success-bg: rgba(52, 199, 89, 0.12);
+  --color-warning: #B25000;
+  --color-warning-bg: rgba(255, 149, 0, 0.12);
+  --color-danger: #D70015;
+  --color-danger-bg: rgba(255, 59, 48, 0.10);
+  --color-danger-border: rgba(255, 59, 48, 0.24);
+
+  /* 图谱关系专用色 */
+  --graph-prereq: #D97706;
+  --graph-next: #0071E3;
+  --graph-related: #AF52DE;
+  --graph-contains: #8E8E93;
+
+  /* 1.5 层级（z-index）规范 */
+  --z-sticky: 30;
+  --z-popover: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-lightbox: 70;
+  --z-toast: 80;
+  --z-spotlight: 90;
+
+  /* 动效 */
+  --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-micro: 150ms;
+  --dur-page: 200ms;
+  --dur-panel: 250ms;
+}
+
+/* ==========================================================================
+   1.6 深色模式变量覆盖
+   ========================================================================== */
+[data-theme="dark"] {
+  --color-primary: #2997FF;
+  --color-primary-hover: #47A6FF;
+  --color-primary-dark: #0071E3;
+  --color-primary-light: rgba(41, 151, 255, 0.18);
+  --color-primary-bg: rgba(41, 151, 255, 0.14);
+  --color-primary-border: rgba(41, 151, 255, 0.34);
+
+  --color-page-bg: #111113;
+  --color-card-bg: #1C1C1E;
+  --color-elevated-bg: #242426;
+  --color-subtle-bg: #262629;
+  --color-hover-bg: rgba(255, 255, 255, 0.07);
+  --color-control-bg: rgba(255, 255, 255, 0.09);
+  --color-glass-bg: rgba(24, 24, 26, 0.84);
+
+  --color-text-main: #F5F5F7;
+  --color-text-secondary: #A1A1A6;
+  --color-text-muted: #8E8E93;
+  --color-border: rgba(255, 255, 255, 0.11);
+  --color-border-light: rgba(255, 255, 255, 0.07);
+
+  --color-success: #30D158;
+  --color-success-bg: rgba(48, 209, 88, 0.16);
+  --color-warning: #FF9F0A;
+  --color-warning-bg: rgba(255, 159, 10, 0.16);
+  --color-danger: #FF453A;
+  --color-danger-bg: rgba(255, 69, 58, 0.16);
+  --color-danger-border: rgba(255, 69, 58, 0.35);
+
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.10);
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   基础排版与通用表面
+   ========================================================================== */
+body {
+  background-color: var(--color-page-bg) !important;
+  color: var(--color-text-main) !important;
+  transition: background-color 200ms var(--ease-apple), color 200ms var(--ease-apple);
+}
+
+.tidian-icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+/* 统一毛玻璃顶栏 */
+.apple-glass-header {
+  background-color: var(--color-glass-bg) !important;
+  border-bottom: 1px solid var(--color-border-light) !important;
+  z-index: var(--z-sticky) !important;
+}
+
+/* ==========================================================================
+   2. 全局顶栏：品牌区 | 底部指示条导航 | 操作区
+   ========================================================================== */
+.header-nav-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 100%;
+}
+
+.header-nav-tabs .nav-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  height: 100%;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary) !important;
+  transition: color var(--dur-micro) var(--ease-apple);
+}
+
+.header-nav-tabs .nav-tab:hover {
+  color: var(--color-text-main) !important;
+}
+
+.header-nav-tabs .nav-tab.is-active {
+  color: var(--color-primary) !important;
+  font-weight: 600;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.header-nav-tabs .nav-tab::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 200ms var(--ease-apple), opacity 200ms var(--ease-apple);
+}
+
+.header-nav-tabs .nav-tab.is-active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* 学科下拉切换器 */
+.subject-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill) !important;
+  background-color: var(--color-control-bg);
+  color: var(--color-text-main);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  border: 1px solid var(--color-border-light);
+  transition: background-color var(--dur-micro) var(--ease-apple), border-color var(--dur-micro) var(--ease-apple);
+}
+
+.subject-dropdown-btn:hover {
+  background-color: var(--color-hover-bg);
+  border-color: var(--color-border);
+}
+
+.subject-dropdown-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  min-width: 148px;
+  padding: 6px;
+  border-radius: 14px;
+  background-color: var(--color-elevated-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  z-index: var(--z-popover);
+  animation: tidianPopIn 160ms var(--ease-apple);
+}
+
+.subject-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px !important;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--color-text-main);
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple);
+}
+
+.subject-dropdown-item:hover {
+  background-color: var(--color-hover-bg);
+}
+
+.subject-dropdown-item.is-active {
+  background-color: var(--color-primary-bg);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* 顶栏圆形图标按钮（主题切换 / 帮助菜单 / ⌘K） */
+.header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill) !important;
+  background-color: var(--color-control-bg);
+  color: var(--color-text-secondary);
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple), transform var(--dur-micro) var(--ease-apple);
+}
+
+.header-icon-btn:hover {
+  background-color: var(--color-hover-bg);
+  color: var(--color-text-main);
+  border-color: var(--color-border-light);
+}
+
+.header-icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* 顶栏 ⌘K 触发胶囊 */
+.header-cmdk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill) !important;
+  background-color: var(--color-control-bg);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-light);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+
+.header-cmdk-btn:hover {
+  color: var(--color-text-main);
+  border-color: var(--color-border);
+}
+
+.header-cmdk-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   2.3 移动端底部固定 Tab 栏 + 右下角悬浮试题篮按钮
+   ========================================================================== */
+.mobile-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--color-glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--color-border-light);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.mobile-bottom-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.mobile-bottom-nav .mobile-tab-item {
+  flex: 1;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-text-secondary) !important;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  transition: color var(--dur-micro) var(--ease-apple), transform var(--dur-micro) var(--ease-apple);
+}
+
+.mobile-bottom-nav .mobile-tab-item.is-active {
+  color: var(--color-primary) !important;
+  font-weight: 600;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.mobile-bottom-nav .mobile-tab-item:active {
+  transform: scale(0.94);
+}
+
+/* 右下角悬浮试题篮按钮（仅移动端显示） */
+.mobile-fab-basket {
+  position: fixed;
+  right: 16px;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  z-index: calc(var(--z-sticky) + 2);
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-pill) !important;
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.36), 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple);
+}
+
+.mobile-fab-basket:active {
+  transform: scale(0.92);
+}
+
+.mobile-fab-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: #FF3B30;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(255, 59, 48, 0.45);
+  border: 2px solid var(--color-card-bg);
+}
+
+.mobile-fab-badge.is-empty {
+  display: none !important;
+}
+
+/* 手机端页面底部留出安全距离，防止被底部 Tab 栏和悬浮按钮遮挡 */
+@media (max-width: 767px) {
+  #viewQuestionBank,
+  #viewKnowledgeGraph,
+  #viewProceduralKnowledge,
+  #viewMyPapers,
+  #viewEnglishVocab {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #toastContainer {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* 试题篮角标弹跳与飞入圆点动效 */
+@keyframes tidianBadgePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+.badge-pop {
+  animation: tidianBadgePop 320ms var(--ease-apple);
+}
+
+.fly-to-basket-dot {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.45);
+  pointer-events: none;
+  z-index: var(--z-toast);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+}
+
+/* ==========================================================================
+   1.3 统一选中态：筛选胶囊 & 分页当前页（浅蓝底 + 蓝字，不再用黑底）
+   ========================================================================== */
+.filter-type-btn,
+.filter-diff-btn {
+  font-size: var(--fs-body-sm) !important;
+  border-radius: var(--radius-pill) !important;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple), border-color var(--dur-micro) var(--ease-apple);
+}
+
+.filter-type-btn.is-active,
+.filter-diff-btn[data-diff="all"].is-active {
+  background-color: var(--color-primary-bg) !important;
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary-border) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.filter-diff-btn[data-diff="容易"].is-active {
+  background-color: var(--color-success-bg) !important;
+  color: var(--color-success) !important;
+  border-color: rgba(36, 138, 61, 0.32) !important;
+}
+
+.filter-diff-btn[data-diff="较易"].is-active {
+  background-color: var(--color-primary-bg) !important;
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary-border) !important;
+}
+
+.filter-diff-btn[data-diff="中等"].is-active {
+  background-color: var(--color-warning-bg) !important;
+  color: var(--color-warning) !important;
+  border-color: rgba(178, 80, 0, 0.30) !important;
+}
+
+.filter-diff-btn[data-diff="较难"].is-active,
+.filter-diff-btn[data-diff="困难"].is-active {
+  background-color: var(--color-danger-bg) !important;
+  color: var(--color-danger) !important;
+  border-color: var(--color-danger-border) !important;
+}
+
+/* 分页器统一 Apple 风格 */
+.tidian-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-btn) !important;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-micro) var(--ease-apple), color var(--dur-micro) var(--ease-apple);
+}
+
+.tidian-page-btn:hover:not(:disabled):not(.is-active) {
+  background-color: var(--color-control-bg);
+  color: var(--color-text-main);
+}
+
+.tidian-page-btn.is-active {
+  background-color: var(--color-primary-bg) !important;
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary-border) !important;
+  font-weight: 600 !important;
+}
+
+.tidian-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 补齐 style.css 中缺失的响应式覆盖规则（抵消 .hidden { display: none !important; }） */
+@media (min-width: 640px) {
+  .hidden.sm\:inline-flex { display: inline-flex !important; }
+}
+@media (min-width: 768px) {
+  .hidden.md\:inline-flex { display: inline-flex !important; }
+}
+@media (min-width: 1024px) {
+  .hidden.lg\:inline-flex { display: inline-flex !important; }
+}
+@media (min-width: 1280px) {
+  .hidden.xl\:inline-block { display: inline-block !important; }
+  .hidden.xl\:inline-flex { display: inline-flex !important; }
+  .hidden.xl\:flex { display: flex !important; }
+}
+
+/* ==========================================================================
+   3.1 题库布局、侧栏目录引导线、结果吸顶栏、题卡收敛与骨架屏
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .bank-layout-grid {
+    display: grid !important;
+    grid-template-columns: 280px minmax(0, 1fr) !important;
+    gap: 24px !important;
+    align-items: start !important;
+  }
+  .bank-main-col {
+    max-width: 920px;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 题库结果栏（吸顶） */
+.bank-result-bar {
+  position: sticky;
+  top: 60px;
+  z-index: calc(var(--z-sticky) - 2);
+  background-color: var(--color-glass-bg);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card);
+  padding: 10px 16px;
+}
+
+/* 题卡选中态：左侧 3px 蓝色竖条，去掉整卡刺眼蓝框 */
+.question-card {
+  position: relative;
+  border-radius: var(--radius-card) !important;
+  transition: box-shadow var(--dur-micro) var(--ease-apple), border-color var(--dur-micro) var(--ease-apple);
+}
+
+.question-card:hover {
+  transform: none !important;
+}
+
+.question-card.is-selected {
+  border-color: var(--color-border) !important;
+  box-shadow: inset 3px 0 0 0 var(--color-primary), var(--shadow-card) !important;
+}
+
+.question-card.is-keyboard-focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 题卡选项：无底色左对齐，hover 显示浅底 */
+.question-card .answer-option {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  padding: 5px 8px !important;
+  border-radius: 8px !important;
+}
+
+.question-card .answer-option:hover {
+  background-color: var(--color-hover-bg) !important;
+}
+
+/* 题卡辅助图标组：桌面端默认低存在感，hover 卡片时清晰 */
+@media (hover: hover) and (min-width: 768px) {
+  .question-card .q-aux-actions,
+  .question-card .btn-spotlight-question,
+  .question-card .btn-screenshot-question,
+  .question-card .btn-open-similar {
+    opacity: 0.5;
+    transition: opacity var(--dur-micro) var(--ease-apple);
+  }
+  .question-card:hover .q-aux-actions,
+  .question-card:focus-within .q-aux-actions,
+  .question-card:hover .btn-spotlight-question,
+  .question-card:hover .btn-screenshot-question,
+  .question-card:hover .btn-open-similar,
+  .question-card:focus-within .btn-spotlight-question,
+  .question-card:focus-within .btn-screenshot-question,
+  .question-card:focus-within .btn-open-similar {
+    opacity: 1;
+  }
+}
+
+/* 已加入试题篮按钮：描边 + 对勾，hover 变红提示移出 */
+.btn-toggle-cart.is-remove,
+.btn-sim-toggle-cart.is-remove {
+  background-color: var(--color-primary-bg) !important;
+  color: var(--color-primary) !important;
+  border: 1px solid var(--color-primary-border) !important;
+  box-shadow: none !important;
+}
+
+.btn-toggle-cart.is-remove:hover,
+.btn-sim-toggle-cart.is-remove:hover {
+  background-color: var(--color-danger-bg) !important;
+  color: var(--color-danger) !important;
+  border-color: var(--color-danger-border) !important;
+}
+
+/* 骨架屏题卡 */
+@keyframes tidianShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-block {
+  background: linear-gradient(90deg, var(--color-control-bg) 25%, var(--color-hover-bg) 50%, var(--color-control-bg) 75%);
+  background-size: 200% 100%;
+  animation: tidianShimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   3.6 试卷排版预览画布背景增强（绝不触碰 #printArea 内部纸张样式）
+   ========================================================================== */
+.paper-word-viewport {
+  background-color: #E8E8ED !important;
+  border-radius: var(--radius-card);
+  padding: 24px 16px;
+}
+
+[data-theme="dark"] .paper-word-viewport {
+  background-color: #161618 !important;
+}
+
+/* iOS 风格开关（用于排版设置浮层） */
+.ios-switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.ios-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.ios-switch-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background-color: rgba(120, 120, 128, 0.28);
+  border-radius: 999px;
+  transition: background-color 200ms var(--ease-apple);
+}
+
+.ios-switch-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  top: 2px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 200ms var(--ease-apple);
+}
+
+.ios-switch input:checked + .ios-switch-slider {
+  background-color: var(--color-primary);
+}
+
+.ios-switch input:checked + .ios-switch-slider::before {
+  transform: translateX(16px);
+}
+
+/* ==========================================================================
+   3.7 弹窗统一进场动画 + 手机端底部弹出面板 (Bottom Sheet)
+   ========================================================================== */
+@keyframes tidianPopIn {
+  from { opacity: 0; transform: scale(0.96) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes tidianViewFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.view-fade-in {
+  animation: tidianViewFadeIn var(--dur-page) var(--ease-apple);
+}
+
+.tidian-modal-card {
+  animation: tidianPopIn 200ms var(--ease-apple);
+}
+
+@media (max-width: 639px) {
+  #similarQuestionsModal,
+  #englishAutoPaperModal,
+  #commandPaletteModal {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  #similarQuestionsModal > div,
+  #englishAutoPaperModal > div,
+  #commandPaletteModal > div {
+    max-width: 100% !important;
+    max-height: 88vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    border-bottom: none !important;
+  }
+}
+
+/* ==========================================================================
+   2.6 全局命令面板 (⌘K)
+   ========================================================================== */
+#commandPaletteModal {
+  z-index: var(--z-modal);
+}
+
+.cmdk-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px !important;
+  text-align: left;
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-main);
+  transition: background-color var(--dur-micro) var(--ease-apple);
+}
+
+.cmdk-item:hover,
+.cmdk-item.is-active {
+  background-color: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   5. 无障碍与移动端触控区保障
+   ========================================================================== */
+@media (max-width: 767px) {
+  .q-aux-btn,
+  #btnClearSearchInput,
+  #btnClearBankCatalogSearch,
+  #btnProcClearSearch {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+/* ==========================================================================
+   深色模式全站表面与遗留 Tailwind 类精准兜底（严禁影响 #printArea 纸张）
+   ========================================================================== */
+[data-theme="dark"] .ui-card,
+[data-theme="dark"] .question-card,
+[data-theme="dark"] .paper-toolbar-popover,
+[data-theme="dark"] .paper-word-statusbar,
+[data-theme="dark"] #basketDrawer,
+[data-theme="dark"] #similarModalCard,
+[data-theme="dark"] #englishAutoPaperModal > div,
+[data-theme="dark"] #commandPaletteModal > div {
+  background-color: var(--color-card-bg) !important;
+  color: var(--color-text-main) !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] .apple-seg-track {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: var(--color-border-light) !important;
+}
+
+[data-theme="dark"] .seg-btn.is-active,
+[data-theme="dark"] .bank-grade-pill.is-active,
+[data-theme="dark"] .proc-grade-pill.is-active,
+[data-theme="dark"] .subject-seg-btn.is-active {
+  background-color: #323236 !important;
+  color: var(--color-text-main) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="dark"] .btn-secondary {
+  background-color: var(--color-elevated-bg) !important;
+  color: var(--color-text-main) !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background-color: #2E2E32 !important;
+}
+
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="search"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: var(--color-subtle-bg) !important;
+  color: var(--color-text-main) !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--color-text-muted) !important;
+}
+
+/* 兜底覆盖非打印区域内的硬编码浅色 Tailwind 工具类 */
+[data-theme="dark"] .bg-white:not(#printArea):not(#printArea *):not(.word-page):not(.word-page *),
+[data-theme="dark"] .bg-white\/90:not(#printArea):not(#printArea *),
+[data-theme="dark"] .bg-white\/80:not(#printArea):not(#printArea *) {
+  background-color: var(--color-card-bg) !important;
+}
+
+[data-theme="dark"] .bg-\[\#F5F5F7\]:not(#printArea):not(#printArea *),
+[data-theme="dark"] .bg-\[\#F5F5F7\]\/60:not(#printArea):not(#printArea *),
+[data-theme="dark"] .bg-\[\#F5F5F7\]\/50:not(#printArea):not(#printArea *),
+[data-theme="dark"] .bg-slate-50:not(#printArea):not(#printArea *),
+[data-theme="dark"] .bg-slate-50\/70:not(#printArea):not(#printArea *),
+[data-theme="dark"] .bg-slate-100:not(#printArea):not(#printArea *) {
+  background-color: var(--color-subtle-bg) !important;
+}
+
+[data-theme="dark"] .bg-\[\#F2F7FF\]:not(#printArea):not(#printArea *),
+[data-theme="dark"] .bg-\[\#E8F2FF\]:not(#printArea):not(#printArea *) {
+  background-color: var(--color-primary-bg) !important;
+}
+
+[data-theme="dark"] .text-\[\#1D1D1F\]:not(#printArea):not(#printArea *),
+[data-theme="dark"] .text-slate-900:not(#printArea):not(#printArea *),
+[data-theme="dark"] .text-slate-800:not(#printArea):not(#printArea *),
+[data-theme="dark"] .text-slate-700:not(#printArea):not(#printArea *) {
+  color: var(--color-text-main) !important;
+}
+
+[data-theme="dark"] .text-\[\#6E6E73\]:not(#printArea):not(#printArea *),
+[data-theme="dark"] .text-\[\#86868B\]:not(#printArea):not(#printArea *),
+[data-theme="dark"] .text-slate-600:not(#printArea):not(#printArea *),
+[data-theme="dark"] .text-slate-500:not(#printArea):not(#printArea *),
+[data-theme="dark"] .text-slate-400:not(#printArea):not(#printArea *) {
+  color: var(--color-text-secondary) !important;
+}
+
+[data-theme="dark"] .border-black\/5:not(#printArea):not(#printArea *),
+[data-theme="dark"] .border-black\/10:not(#printArea):not(#printArea *),
+[data-theme="dark"] .border-black\/\[0\.06\]:not(#printArea):not(#printArea *),
+[data-theme="dark"] .border-slate-100:not(#printArea):not(#printArea *),
+[data-theme="dark"] .border-slate-200:not(#printArea):not(#printArea *),
+[data-theme="dark"] .border-slate-200\/80:not(#printArea):not(#printArea *) {
+  border-color: var(--color-border) !important;
+}
+
+/* 深色模式下题目配图（白底线条图）保持清晰可读，加柔和圆角白底容器 */
+[data-theme="dark"] .question-card img:not(.no-dark-plate),
+[data-theme="dark"] #procDetailSection img:not(.no-dark-plate) {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+/* 减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

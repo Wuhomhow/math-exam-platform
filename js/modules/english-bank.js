@@ -126,7 +126,7 @@
       return `${prefix}${esc(q.exp || '').replace(/\n/g, '<br>')}`;
     }).join('<br>');
     return `
-      <div class="space-y-1.5 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="space-y-1.5 text-xs sm:text-sm leading-relaxed text-[#1D1D1F]">
         <div><b class="text-[#0071E3]">【答案】</b><span class="font-medium text-[#1D1D1F]">${ansLine}</span></div>
         ${it.intro ? `<div><b class="text-[#0071E3]">【导语】</b><span>${esc(it.intro)}</span></div>` : ''}
         <div><b class="text-[#0071E3]">【详解】</b><div>${expLine}</div></div>
@@ -315,7 +315,7 @@
 
         const papersHtml = visiblePapers.length ? `
           <div class="mt-2 pt-2 border-t border-black/5 space-y-1">
-            <div class="px-1.5 text-[11px] font-semibold text-emerald-700 flex items-center justify-between">
+            <div class="px-1.5 text-xs font-semibold text-emerald-700 flex items-center justify-between">
               <span>🏫 名校真题套卷</span>
               <span>${visiblePapers.length} 份</span>
             </div>
@@ -596,7 +596,7 @@
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">${esc(paper.grade)} · ${esc(paper.semester)}</span>
               <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold">${esc(paper.paperType)}</span>
-              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium">${esc(paper.city)} · ${esc(paper.school)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] font-medium">${esc(paper.city)} · ${esc(paper.school)}</span>
               <span class="text-[#86868B]">${esc(paper.year)}</span>
             </div>
             <h2 class="text-base sm:text-lg font-bold text-[#1D1D1F] leading-snug">${esc(paper.title)}</h2>
@@ -633,20 +633,20 @@
         let btns = '';
         if (sp > 1) {
           btns += '<button class="page-nav-btn px-2.5 py-1 rounded font-medium" data-en-page="1">1</button>';
-          if (sp > 2) btns += '<span class="px-1 text-slate-400">...</span>';
+          if (sp > 2) btns += '<span class="px-1 text-[#6E6E73]">...</span>';
         }
         for (let p = sp; p <= ep; p++) {
           btns += `<button class="page-nav-btn px-2.5 py-1 rounded font-medium ${p === state.englishCurrentPage ? 'is-active' : ''}" data-en-page="${p}">${p}</button>`;
         }
         if (ep < totalPages) {
-          if (ep < totalPages - 1) btns += '<span class="px-1 text-slate-400">...</span>';
+          if (ep < totalPages - 1) btns += '<span class="px-1 text-[#6E6E73]">...</span>';
           btns += `<button class="page-nav-btn px-2.5 py-1 rounded font-medium" data-en-page="${totalPages}">${totalPages}</button>`;
         }
         pagEl.innerHTML = `
           <div class="flex items-center space-x-1.5">
-            <button id="btnEnPrevPage" class="px-2.5 py-1 rounded border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-30 disabled:pointer-events-none font-medium" ${state.englishCurrentPage <= 1 ? 'disabled' : ''}>&larr; 上一页</button>
+            <button id="btnEnPrevPage" class="px-2.5 py-1 rounded border border-black/10 text-[#1D1D1F] hover:bg-[#F5F5F7] disabled:opacity-30 disabled:pointer-events-none font-medium" ${state.englishCurrentPage <= 1 ? 'disabled' : ''}>&larr; 上一页</button>
             <div class="flex items-center space-x-1">${btns}</div>
-            <button id="btnEnNextPage" class="px-2.5 py-1 rounded border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-30 disabled:pointer-events-none font-medium" ${state.englishCurrentPage >= totalPages ? 'disabled' : ''}>下一页 &rarr;</button>
+            <button id="btnEnNextPage" class="px-2.5 py-1 rounded border border-black/10 text-[#1D1D1F] hover:bg-[#F5F5F7] disabled:opacity-30 disabled:pointer-events-none font-medium" ${state.englishCurrentPage >= totalPages ? 'disabled' : ''}>下一页 &rarr;</button>
           </div>
         `;
         pagEl.querySelectorAll('[data-en-page]').forEach(btn => {
@@ -697,7 +697,7 @@
               <span class="q-meta-type">${esc(it.sectionTitle || it.type)}</span>
               <span class="q-meta-chapter">${esc(it.grade)} · ${esc(it.semester)}</span>
               <span class="${diffCls}">难度：${esc(it.difficulty)}</span>
-              <span class="text-[11px] text-[#86868B]">共 ${subCnt} 小题</span>
+              <span class="text-xs text-[#86868B]">共 ${subCnt} 小题</span>
             </div>
             <div class="q-meta-kp">
               <span class="q-meta-kp-text">${esc(shortTitle(it))}${kpTags.length ? ' · ' + esc(kpTags.join(' / ')) : ''}</span>
@@ -886,10 +886,10 @@
         <div class="flex items-center justify-between text-xs gap-1.5">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="basket-drag-handle shrink-0" title="按住上下拖拽调序">⋮⋮</span>
-            <span class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-semibold shrink-0">#${num}</span>
-            <span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium shrink-0">${esc(it.grade)}${esc(it.semester === '下册' ? '下' : '上')}</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold shrink-0">#${num}</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-[#F5F5F7] text-[#1D1D1F] text-xs font-medium shrink-0">${esc(it.grade)}${esc(it.semester === '下册' ? '下' : '上')}</span>
             <span class="font-medium text-[#1D1D1F] shrink-0">${esc(it.type)}</span>
-            <span class="text-[11px] text-[#86868B] shrink-0">${getSubCount(it)}小题</span>
+            <span class="text-xs text-[#86868B] shrink-0">${getSubCount(it)}小题</span>
           </div>
           <div class="flex items-center gap-0.5 shrink-0">
             <button class="drawer-move-btn text-[#86868B] hover:text-[#0071E3] p-1 disabled:opacity-25" data-id="${esc(it.id)}" data-offset="-1" title="上移" ${isFirst ? 'disabled' : ''}>
@@ -1208,7 +1208,7 @@
         <span class="font-semibold text-[#1D1D1F]">按题型设置抽取题组数</span>
         <div class="flex items-center gap-2">
           <button type="button" id="btnEnAutoPresetStd" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-semibold transition">✨ 标准套卷配比</button>
-          <button type="button" id="btnEnAutoPresetClear" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium transition">清零</button>
+          <button type="button" id="btnEnAutoPresetClear" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#6E6E73] hover:bg-black/[0.06] font-medium transition">清零</button>
         </div>
       </div>
 
@@ -1217,7 +1217,7 @@
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-black/5">
             <div class="min-w-0">
               <div class="font-semibold text-[#1D1D1F]">${esc(t)}</div>
-              <div class="text-[11px] text-[#86868B]">可选上限：<span class="en-auto-max font-semibold text-emerald-700" data-max-type="${esc(t)}">0</span> 组</div>
+              <div class="text-xs text-[#86868B]">可选上限：<span class="en-auto-max font-semibold text-emerald-700" data-max-type="${esc(t)}">0</span> 组</div>
             </div>
             <input type="number" min="0" max="20" value="0" data-en-auto-type="${esc(t)}" class="w-16 text-center py-1 rounded-lg border border-black/10 text-xs font-semibold">
           </div>

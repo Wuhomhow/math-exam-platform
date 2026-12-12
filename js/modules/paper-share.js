@@ -324,48 +324,48 @@
 
     const modal = document.createElement('div');
     modal.id = 'paperShareModal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 no-print';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4 no-print';
     modal.innerHTML = `
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div class="bg-white rounded-2xl border border-black/10 shadow-2xl max-w-lg w-full overflow-hidden">
+        <div class="px-5 py-4 border-b border-black/5 flex items-center justify-between">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-8 h-8 rounded-xl bg-[#F2F7FF] text-[#0071E3] flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
             </span>
             <div class="min-w-0">
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 truncate">分享试卷直达链接</h3>
-              <p class="text-[11px] text-slate-500 truncate">对方打开 URL 即可免登录预览、投屏、导出 Word 或存入个人组卷</p>
+              <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] truncate">分享试卷直达链接</h3>
+              <p class="text-xs text-[#6E6E73] truncate">对方打开 URL 即可免登录预览、投屏、导出 Word 或存入个人组卷</p>
             </div>
           </div>
-          <button type="button" class="ps-modal-close text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition text-lg leading-none">✕</button>
+          <button type="button" class="ps-modal-close text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition text-lg leading-none">✕</button>
         </div>
 
         <div class="p-5 space-y-4">
           <!-- 试卷摘要 + 二维码 -->
-          <div class="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-            <div id="psQrBox" class="w-28 h-28 rounded-xl bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0 shadow-sm">
-              <span class="text-[11px] text-slate-400 text-center">生成二维码...</span>
+          <div class="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-xl bg-[#F5F5F7] border border-black/5">
+            <div id="psQrBox" class="w-28 h-28 rounded-xl bg-white border border-black/10 p-2 flex items-center justify-center shrink-0 shadow-sm">
+              <span class="text-xs text-[#6E6E73] text-center">生成二维码...</span>
             </div>
             <div class="min-w-0 flex-1 space-y-1.5 text-center sm:text-left">
               <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-slate-200 text-slate-700">${escapeHtml(paper.grade || '综合')}</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]">${total} 题</span>
-                ${isFeatured ? '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">精选短链</span>' : ''}
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-white border border-black/10 text-[#1D1D1F]">${escapeHtml(paper.grade || '综合')}</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]">${total} 题</span>
+                ${isFeatured ? '<span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">精选短链</span>' : ''}
               </div>
-              <div class="text-sm font-bold text-slate-900 leading-snug break-words">${escapeHtml(paper.title)}</div>
-              ${summary ? `<div class="text-xs text-slate-500">${escapeHtml(summary)}</div>` : ''}
-              <div class="text-[11px] text-slate-400 pt-0.5">微信 / 教室平板扫码可直接打开预览与投屏</div>
+              <div class="text-sm font-bold text-[#1D1D1F] leading-snug break-words">${escapeHtml(paper.title)}</div>
+              ${summary ? `<div class="text-xs text-[#6E6E73]">${escapeHtml(summary)}</div>` : ''}
+              <div class="text-xs text-[#6E6E73] pt-0.5">微信 / 教室平板扫码可直接打开预览与投屏</div>
             </div>
           </div>
 
           <!-- 直达链接 -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-700">直达 URL 链接</span>
-              <span class="text-[11px] text-slate-400">${shareUrl.length} 字符 · 永久有效</span>
+              <span class="font-semibold text-[#1D1D1F]">直达 URL 链接</span>
+              <span class="text-xs text-[#6E6E73]">${shareUrl.length} 字符 · 永久有效</span>
             </div>
             <div class="flex items-center gap-2">
-              <input type="text" id="psShareUrlInput" readonly value="${escapeHtml(shareUrl)}" class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700 font-mono focus:outline-none focus:border-[#0071E3]">
+              <input type="text" id="psShareUrlInput" readonly value="${escapeHtml(shareUrl)}" class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-black/10 bg-[#F5F5F7] text-xs text-[#1D1D1F] font-mono focus:outline-none focus:border-[#0071E3]">
               <button type="button" id="psCopyUrlBtn" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold shrink-0 transition">复制链接</button>
             </div>
           </div>
@@ -373,14 +373,14 @@
           <!-- 教研群分享文案 -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-700">教研群 / 微信推荐文案</span>
+              <span class="font-semibold text-[#1D1D1F]">教研群 / 微信推荐文案</span>
               <button type="button" id="psCopyWechatBtn" class="text-xs font-semibold text-[#0071E3] hover:underline">一键复制文案</button>
             </div>
-            <textarea id="psWechatTextarea" readonly rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-600 leading-relaxed resize-none focus:outline-none">${escapeHtml(wechatText)}</textarea>
+            <textarea id="psWechatTextarea" readonly rows="3" class="w-full px-3 py-2 rounded-lg border border-black/10 bg-[#F5F5F7] text-xs text-[#6E6E73] leading-relaxed resize-none focus:outline-none">${escapeHtml(wechatText)}</textarea>
           </div>
         </div>
 
-        <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+        <div class="px-5 py-3 bg-[#F5F5F7] border-t border-black/5 flex items-center justify-between gap-2">
           <button type="button" id="psOpenPreviewTestBtn" class="text-xs font-medium text-[#0071E3] hover:underline">预览对方打开效果 &rarr;</button>
           <button type="button" class="ps-modal-close btn-secondary px-4 py-1.5 rounded-lg text-xs font-semibold">完成</button>
         </div>
@@ -413,7 +413,7 @@
           svgEl.style.height = '100%';
         }
       } else {
-        qrBox.innerHTML = '<span class="text-[11px] text-slate-400 text-center leading-snug">二维码离线暂不可用<br>请复制右侧链接</span>';
+        qrBox.innerHTML = '<span class="text-xs text-[#6E6E73] text-center leading-snug">二维码离线暂不可用<br>请复制右侧链接</span>';
       }
     }
   }
@@ -422,16 +422,16 @@
     document.getElementById('receiveShareModal')?.remove();
     const modal = document.createElement('div');
     modal.id = 'receiveShareModal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 no-print';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4 no-print';
     modal.innerHTML = `
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">打开好友分享的试卷</h3>
-          <button type="button" class="ps-modal-close text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition text-lg leading-none">✕</button>
+      <div class="bg-white rounded-2xl border border-black/10 shadow-2xl max-w-md w-full overflow-hidden">
+        <div class="px-5 py-4 border-b border-black/5 flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">打开好友分享的试卷</h3>
+          <button type="button" class="ps-modal-close text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition text-lg leading-none">✕</button>
         </div>
         <form id="psReceiveForm" class="p-5 space-y-3.5">
-          <p class="text-xs text-slate-500 leading-relaxed">粘贴对方发来的完整分享链接或整段微信分享文案，系统将自动识别并在独立只读模式下预览（不会覆盖您当前的试题篮）。</p>
-          <textarea id="psReceiveInput" rows="4" required placeholder="粘贴包含 #/share/... 的链接或分享文案..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#0071E3] resize-none"></textarea>
+          <p class="text-xs text-[#6E6E73] leading-relaxed">粘贴对方发来的完整分享链接或整段微信分享文案，系统将自动识别并在独立只读模式下预览（不会覆盖您当前的试题篮）。</p>
+          <textarea id="psReceiveInput" rows="4" required placeholder="粘贴包含 #/share/... 的链接或分享文案..." class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs focus:outline-none focus:border-[#0071E3] resize-none"></textarea>
           <div class="flex items-center justify-end gap-2 pt-1">
             <button type="button" class="ps-modal-close btn-secondary px-4 py-1.5 rounded-lg text-xs font-semibold">取消</button>
             <button type="submit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">立即打开预览</button>

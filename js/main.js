@@ -973,6 +973,10 @@ function initEvents() {
     renderQuestionList();
   });
 
+  document.getElementById('bankSortSelect')?.addEventListener('change', () => {
+    renderQuestionList();
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
     const active = document.activeElement;

@@ -99,22 +99,96 @@ function getDifficultyBadgeClass(diff) {
     }
     window.ensureGraphModulesLoaded = ensureGraphModulesLoaded;
 
+    const _procDemoFetchCache = new Map();
+    let _fullProcDemosFallbackPromise = null;
+
+    function resolvePreferredMathProcedureId() {
+      try {
+        const h = String(window.location.hash || '');
+        const m = h.match(/^#\/procedural\/([^/?#]+)/);
+        if (m && m[1]) return decodeURIComponent(m[1]);
+        const saved = localStorage.getItem('math_exam_last_procedural_id_v1');
+        if (saved) return saved;
+      } catch (_) {}
+      return 'P01';
+    }
+
+    function loadProceduralDemoById(procedureId) {
+      if (!procedureId) return Promise.resolve(null);
+      const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      if (isPhy) {
+        const phyMap = window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS || window.PROCEDURAL_DYNAMIC_DEMOS || {};
+        return Promise.resolve(phyMap[procedureId] || null);
+      }
+      if (!window.PROCEDURAL_DYNAMIC_DEMOS) window.PROCEDURAL_DYNAMIC_DEMOS = {};
+      if (Object.prototype.hasOwnProperty.call(window.PROCEDURAL_DYNAMIC_DEMOS, procedureId)) {
+        return Promise.resolve(window.PROCEDURAL_DYNAMIC_DEMOS[procedureId]);
+      }
+      if (_procDemoFetchCache.has(procedureId)) {
+        return _procDemoFetchCache.get(procedureId);
+      }
+      const safeId = encodeURIComponent(String(procedureId).replace(/\//g, '_'));
+      const p = (async () => {
+        try {
+          if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+            const resp = await fetch(`js/data/procedural-demos/${safeId}.json`, { cache: 'force-cache' });
+            if (resp.ok) {
+              const data = await resp.json();
+              window.PROCEDURAL_DYNAMIC_DEMOS[procedureId] = data;
+              if (window.__MATH_DATA_SNAPSHOT__) {
+                if (!window.__MATH_DATA_SNAPSHOT__.PROCEDURAL_DYNAMIC_DEMOS) {
+                  window.__MATH_DATA_SNAPSHOT__.PROCEDURAL_DYNAMIC_DEMOS = {};
+                }
+                window.__MATH_DATA_SNAPSHOT__.PROCEDURAL_DYNAMIC_DEMOS[procedureId] = data;
+              }
+              return data;
+            }
+            if (resp.status === 404) {
+              window.PROCEDURAL_DYNAMIC_DEMOS[procedureId] = null;
+              return null;
+            }
+          }
+        } catch (_) {}
+        // file:// 协议或网络异常时自动无缝回退加载全量脚本
+        if (!_fullProcDemosFallbackPromise) {
+          _fullProcDemosFallbackPromise = loadScriptAssetOnce('js/data/procedural-dynamic-demos.js').then(() => {
+            if (window.__MATH_DATA_SNAPSHOT__ && window.PROCEDURAL_DYNAMIC_DEMOS) {
+              window.__MATH_DATA_SNAPSHOT__.PROCEDURAL_DYNAMIC_DEMOS = window.PROCEDURAL_DYNAMIC_DEMOS;
+            }
+          }).catch(() => {
+            _fullProcDemosFallbackPromise = null;
+          });
+        }
+        await _fullProcDemosFallbackPromise;
+        return (window.PROCEDURAL_DYNAMIC_DEMOS && window.PROCEDURAL_DYNAMIC_DEMOS[procedureId]) || null;
+      })();
+      _procDemoFetchCache.set(procedureId, p);
+      return p;
+    }
+    window.loadProceduralDemoById = loadProceduralDemoById;
+
     let _proceduralModulesPromise = null;
-    function ensureProceduralModulesLoaded() {
-      if (window.ProceduralView && window._proceduralModulesInitialized) return Promise.resolve();
+    function ensureProceduralModulesLoaded(targetProcedureId) {
+      if (window.ProceduralView && window._proceduralModulesInitialized) {
+        return targetProcedureId ? loadProceduralDemoById(targetProcedureId).then(() => {}) : Promise.resolve();
+      }
       if (_proceduralModulesPromise) return _proceduralModulesPromise;
       _proceduralModulesPromise = (async () => {
         const wasPhysics = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
-        await loadScriptAssetOnce('js/data/procedural-dynamic-demos.js');
-        if (window.__MATH_DATA_SNAPSHOT__ && window.PROCEDURAL_DYNAMIC_DEMOS) {
-          window.__MATH_DATA_SNAPSHOT__.PROCEDURAL_DYNAMIC_DEMOS = window.PROCEDURAL_DYNAMIC_DEMOS;
+        const pid = targetProcedureId || (wasPhysics ? null : resolvePreferredMathProcedureId());
+        if (!wasPhysics && !window.PROCEDURAL_DYNAMIC_DEMOS) {
+          window.PROCEDURAL_DYNAMIC_DEMOS = {};
         }
         if (wasPhysics && window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS) {
           window.PROCEDURAL_DYNAMIC_DEMOS = window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS;
         }
-        await loadScriptAssetOnce('js/modules/procedural/procedural-view.js');
+        // 并行加载：procedural-view.js (152KB) + 当前小节 JSON 分片 (约 7KB)，不再等待 1.7MB 全量文件！
+        await Promise.all([
+          loadScriptAssetOnce('js/modules/procedural/procedural-view.js'),
+          pid ? loadProceduralDemoById(pid) : Promise.resolve()
+        ]);
         if (!window._proceduralModulesInitialized && window.ProceduralView) {
-          window.ProceduralView.init();
+          window.ProceduralView.init({ skipInitialRender: true });
           window._proceduralModulesInitialized = true;
         }
       })().catch((err) => {
@@ -126,6 +200,28 @@ function getDifficultyBadgeClass(diff) {
       return _proceduralModulesPromise;
     }
     window.ensureProceduralModulesLoaded = ensureProceduralModulesLoaded;
+
+    // 悬停或首屏空闲时静默预热程序性知识模块与上次访问的小节分片（点击秒开）
+    function scheduleProceduralPrewarm() {
+      const prewarm = () => {
+        if (window._proceduralModulesInitialized || _proceduralModulesPromise) return;
+        const pid = resolvePreferredMathProcedureId();
+        loadProceduralDemoById(pid);
+        ensureProceduralModulesLoaded(pid).catch(() => {});
+      };
+      document.getElementById('navProceduralBtn')?.addEventListener('pointerenter', prewarm, { once: true });
+      document.getElementById('mobileNavProcedural')?.addEventListener('touchstart', prewarm, { once: true, passive: true });
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(prewarm, { timeout: 3500 });
+      } else {
+        setTimeout(prewarm, 2200);
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleProceduralPrewarm, { once: true });
+    } else {
+      scheduleProceduralPrewarm();
+    }
 
     let _docxExportPromise = null;
     function ensureDocxExportLoaded() {
@@ -688,10 +784,20 @@ function getDifficultyBadgeClass(diff) {
             window.ProceduralView.render();
           }
         } else {
+          const procDetail = document.getElementById('procDetailSection');
+          if (procDetail && !procDetail.innerHTML.trim()) {
+            procDetail.innerHTML = `
+              <div class="ui-card p-6 space-y-4" aria-hidden="true">
+                <div class="skeleton-block h-6 w-56"></div>
+                <div class="skeleton-block h-4 w-80"></div>
+                <div class="skeleton-block h-64 w-full rounded-xl"></div>
+                <div class="grid grid-cols-2 gap-3"><div class="skeleton-block h-20"></div><div class="skeleton-block h-20"></div></div>
+              </div>
+            `;
+          }
           ensureProceduralModulesLoaded().then(() => {
             if (state.currentView === 'procedural' && window.ProceduralView) {
               window.ProceduralView.render();
-              setTimeout(renderMath, 50);
             }
           }).catch(() => {});
         }
@@ -699,7 +805,10 @@ function getDifficultyBadgeClass(diff) {
       if (!restoredProceduralScroll) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      setTimeout(renderMath, 50);
+      if (viewName !== 'procedural') {
+        const activeViewEl = viewElMap[viewName];
+        setTimeout(() => renderMath(activeViewEl), 50);
+      }
     }
     function normalizeDifficulty(diff) {
       if (diff === '适中') return '中等';

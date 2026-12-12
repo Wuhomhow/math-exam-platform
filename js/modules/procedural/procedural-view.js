@@ -223,10 +223,20 @@
     return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}.${tenths}`;
   }
 
+  let _publishedColsCache = null;
+  let _publishedColsCacheKey = null;
+
   function getPublishedCollections() {
-    return (window.ProceduralKnowledgeService?.getAllCollections() || []).filter(
+    const raw = window.ProceduralKnowledgeService?.getAllCollections();
+    const key = (isPhyProcMode() ? 'phy' : 'math') + ':' + (Array.isArray(raw) ? raw.length : 0) + ':' + (raw && raw[0]?.procedure?.id || '');
+    if (_publishedColsCache && _publishedColsCacheKey === key) {
+      return _publishedColsCache;
+    }
+    _publishedColsCache = (raw || []).filter(
       c => c.procedure && (c.procedure.status === 'published' || c.procedure.status === 'reviewed')
     );
+    _publishedColsCacheKey = key;
+    return _publishedColsCache;
   }
 
   function getPublishedProcedureById(id) {
@@ -537,7 +547,7 @@
   }
 
   const ProceduralView = {
-    init() {
+    init(options = {}) {
       ensureQuestionDrawerDom();
       this.bindSidebarEvents();
       this.bindHashRouting();
@@ -547,7 +557,9 @@
         ProceduralState.subView = 'detail';
         ProceduralState.dynamicDemoOpen = true;
       }
-      this.render();
+      if (!options || !options.skipInitialRender) {
+        this.render();
+      }
     },
 
     bindHashRouting() {
@@ -649,6 +661,9 @@
       stopDynamicPlayback();
       _graphNodeOrderCache = null;
       _catalogProcMapCache = null;
+      _publishedColsCache = null;
+      _publishedColsCacheKey = null;
+      this._lastSidebarSignature = '';
       ProceduralState.detailHistoryStack = [];
       ProceduralState.suspendedDetailSnapshot = null;
       ProceduralState.relatedTypeFilter = 'all';
@@ -977,7 +992,7 @@
 
       overlay.classList.remove('hidden');
       drawer.classList.remove('translate-x-full');
-      if (typeof renderMath === 'function') renderMath();
+      if (typeof renderMath === 'function') renderMath(bodyEl);
     },
 
     closeQuestionDrawer() {
@@ -1071,13 +1086,15 @@
       this.renderDetailView(detailContainer);
 
       if (typeof renderMath === 'function') {
-        renderMath();
+        renderMath(detailContainer);
       }
     },
 
     // =========================================================================
     // 左侧章节目录（与共享 curriculum-catalog.js 教材标准小节目录 100% 对齐）
     // =========================================================================
+    _lastSidebarSignature: '',
+
     renderSidebar() {
       const chapterNavEl = document.getElementById('procChapterSidebar');
       const totalBadgeEl = document.getElementById('procSidebarTotalBadge');
@@ -1095,6 +1112,29 @@
       if (totalBadgeEl) {
         totalBadgeEl.textContent = `${filteredCols.length} 项`;
       }
+
+      // 性能优化：学科、年级、搜索词均未变化且目录 DOM 已构建时，原地切换高亮，零重建！
+      const sig = `${isPhyProcMode() ? 'phy' : 'math'}|${ProceduralState.gradeFilter || 'all'}|${ProceduralState.searchKeyword || ''}|${filteredCols.length}`;
+      if (this._lastSidebarSignature === sig && chapterNavEl.querySelector('.proc-sec-btn')) {
+        let activeBtn = null;
+        chapterNavEl.querySelectorAll('.proc-sec-btn').forEach((btn) => {
+          const isAct = btn.getAttribute('data-proc-section') === currentSectionId;
+          btn.classList.toggle('is-active', isAct);
+          if (isAct) activeBtn = btn;
+        });
+        if (activeBtn) {
+          let parent = activeBtn.parentElement;
+          while (parent && parent !== chapterNavEl) {
+            if (parent.tagName === 'DETAILS') parent.open = true;
+            parent = parent.parentElement;
+          }
+          requestAnimationFrame(() => {
+            activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          });
+        }
+        return;
+      }
+      this._lastSidebarSignature = sig;
 
       if (filteredCols.length === 0) {
         chapterNavEl.innerHTML = `
@@ -1216,6 +1256,12 @@
       chapterNavEl.innerHTML = `<div class="space-y-3">${gradeCardsHtml}</div>`;
 
       chapterNavEl.querySelectorAll('.proc-sec-btn').forEach(btn => {
+        btn.addEventListener('pointerenter', () => {
+          const firstPid = btn.getAttribute('data-first-pid');
+          if (firstPid && typeof window.loadProceduralDemoById === 'function') {
+            window.loadProceduralDemoById(firstPid);
+          }
+        }, { passive: true });
         btn.addEventListener('click', () => {
           const firstPid = btn.getAttribute('data-first-pid');
           if (!firstPid) return;
@@ -2782,7 +2828,7 @@
         });
       });
 
-      if (typeof renderMath === 'function') renderMath();
+      if (typeof renderMath === 'function') renderMath(blockEl);
     },
 
     // =========================================================================
@@ -2798,13 +2844,32 @@
       const p = col.procedure;
       const curAlign = getGraphAlignment(p);
       const curCat = getCatalogAlignment(p);
-      const demoData = window.PROCEDURAL_DYNAMIC_DEMOS ? window.PROCEDURAL_DYNAMIC_DEMOS[p.id] : null;
+      const hasDemoLoaded = Boolean(window.PROCEDURAL_DYNAMIC_DEMOS && Object.prototype.hasOwnProperty.call(window.PROCEDURAL_DYNAMIC_DEMOS, p.id));
+      const demoData = hasDemoLoaded ? window.PROCEDURAL_DYNAMIC_DEMOS[p.id] : null;
+
+      // 若该小节的 6.9KB 动态演示分片尚未加载，立即按需拉取并在到达后局部重绘
+      if (!hasDemoLoaded && typeof window.loadProceduralDemoById === 'function') {
+        const loadingId = p.id;
+        window.loadProceduralDemoById(loadingId).then((loaded) => {
+          if (loaded && ProceduralState.selectedProcedureId === loadingId && document.getElementById('procDetailSection') === container) {
+            this.renderDetailView(container);
+            if (typeof renderMath === 'function') renderMath(container);
+          }
+        }).catch(() => {});
+      }
 
       // 查找同一教材标准小节下的全部已发布程序性知识（按 curriculum-catalog.js 顺序排列）
       const sameSectionProcs = getPublishedCollections()
         .map(c => c.procedure)
         .filter(item => getCatalogAlignment(item).sectionId === curCat.sectionId)
         .sort((a, b) => getCatalogAlignment(a).procOrderInSection - getCatalogAlignment(b).procOrderInSection);
+
+      // 后台静默预取同小节内的其他 Tab 分片，切换时 0ms 秒开
+      if (sameSectionProcs.length > 1 && typeof window.loadProceduralDemoById === 'function') {
+        sameSectionProcs.forEach((sp) => {
+          if (sp.id !== p.id) window.loadProceduralDemoById(sp.id);
+        });
+      }
 
       const sectionTabsHtml = sameSectionProcs.length > 1 ? `
         <div class="pt-2.5 border-t border-black/5">

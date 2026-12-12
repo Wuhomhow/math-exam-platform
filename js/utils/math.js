@@ -501,9 +501,10 @@
     window.renderQuestionAnalysisBoxHtml = renderQuestionAnalysisBoxHtml;
 
     // Upgrade any pending fallback math spans if KaTeX finishes loading later
-    function renderMath() {
-      if (window.katex) {
-        document.querySelectorAll('.katex-pending[data-tex]').forEach(el => {
+    function renderMath(targetRoot) {
+      const root = (targetRoot && targetRoot.nodeType === 1) ? targetRoot : document.body;
+      if (window.katex && root) {
+        root.querySelectorAll('.katex-pending[data-tex]').forEach(el => {
           const tex = el.getAttribute('data-tex');
           if (tex) {
             try {
@@ -512,9 +513,9 @@
           }
         });
       }
-      if (window.renderMathInElement) {
+      if (window.renderMathInElement && root) {
         try {
-          window.renderMathInElement(document.body, {
+          window.renderMathInElement(root, {
             delimiters: [
               { left: '$$', right: '$$', display: true },
               { left: '$', right: '$', display: false }

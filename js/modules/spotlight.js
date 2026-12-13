@@ -60,6 +60,9 @@
     rpPause: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>',
     rpNext: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>',
     rpClose: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    listCheck: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg>',
+    penSm: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M16.86 3.49a2.1 2.1 0 0 1 2.97 2.97L7.5 18.8 3 20l1.2-4.5L16.86 3.49z"/><path d="M14.5 5.85l3.65 3.65"/></svg>',
+    pin: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a1 1 0 0 1 1-1h.5a.5.5 0 0 0 .5-.5V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v.5a.5.5 0 0 0 .5.5H8a1 1 0 0 1 1 1v4.76z"/></svg>',
     chevron: '<svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
   };
 
@@ -256,7 +259,7 @@
       const subIdx = dispNum - startNo;
       if (!Number.isInteger(subIdx) || subIdx < 0) return full;
       const actCls = subIdx === activeSubIdx ? ' is-active-blank' : '';
-      return `<u class="sp-en-blank${actCls}" data-en-blank-idx="${subIdx}" title="点击聚焦右侧第 ${dispNum} 题">${pre}${dispNum}${post}</u>`;
+      return `<u class="sp-en-blank${actCls}" data-en-blank-idx="${subIdx}" title="点击聚焦右侧第 ${dispNum} 题">${dispNum}</u>`;
     });
     return str;
   }
@@ -392,7 +395,7 @@
           <div class="source-art">
             ${introLeadHtml || ''}
             <div class="sp-en-sticky-wordbox ${isDark ? 'is-dark' : 'is-light'}">
-              <div class="text-[11px] font-semibold mb-1 opacity-70">📌 备选词框（滚动正文时常驻顶部）</div>
+              <div class="inline-flex items-center gap-1 text-[11px] font-semibold mb-1.5 opacity-70">${SVG_ICONS.pin}<span>备选词框</span><span class="font-normal opacity-75">· 滚动正文时常驻顶部</span></div>
               ${stickyWordBoxHtml}
             </div>
             ${decorated}
@@ -409,7 +412,7 @@
         const subIdx = dispNum - startNo;
         hasBlankAnchors = true;
         const actCls = subIdx === activeIdx ? ' is-active-blank' : '';
-        return `<u class="sp-en-blank${actCls}" data-en-blank-idx="${subIdx}">&nbsp;&nbsp;${dispNum}&nbsp;&nbsp;</u>`;
+        return `<u class="sp-en-blank${actCls}" data-en-blank-idx="${subIdx}">${dispNum}</u>`;
       });
       passagePaneHtml = `<div class="pass">${escText}</div>`;
     }
@@ -437,10 +440,10 @@
       if (hasOnlyNumStem && opts.length > 0) {
         const gridColsCls = opts.length <= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4';
         return `
-          <div class="sp-en-subq-card is-cloze-row rounded-xl px-3 py-2 border transition ${isFocused ? 'is-focused' : ''}" data-en-subq-idx="${idx}">
+          <div class="sp-en-subq-card is-cloze-row rounded-2xl px-2.5 py-2 border transition ${isFocused ? 'is-focused' : ''}" data-en-subq-idx="${idx}">
             <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
               <button type="button" class="sp-en-jump-blank sp-en-qnum-pill shrink-0" data-en-jump-idx="${idx}" title="点击定位左侧原文第 ${num} 空">${num}</button>
-              <div class="grid grid-cols-2 ${gridColsCls} gap-1.5 flex-1 min-w-0">
+              <div class="grid grid-cols-2 ${gridColsCls} gap-2 flex-1 min-w-0">
                 ${opts.map((opt, oIdx) => {
                   const letter = EN_OPT_LETTERS[oIdx] || '';
                   const optStr = String(opt == null ? '' : opt);
@@ -450,9 +453,9 @@
                   const isWrongPick = showAns && isPicked && !isCorrect;
                   const stateCls = isCorrect ? 'is-correct' : (isWrongPick ? 'is-wrong' : (isPicked ? 'is-picked' : ''));
                   return `
-                    <button type="button" class="sp-en-opt-btn text-left px-2.5 py-1.5 rounded-lg border transition flex items-baseline gap-1 min-w-0 ${stateCls}" data-en-subq-idx="${idx}" data-en-opt-idx="${oIdx}">
-                      <b class="shrink-0">${letter}.</b>
-                      <span class="break-words">${optInner}</span>
+                    <button type="button" class="sp-en-opt-btn text-left px-2.5 py-1.5 rounded-[10px] border transition flex items-center gap-2 min-w-0 ${stateCls}" data-en-subq-idx="${idx}" data-en-opt-idx="${oIdx}">
+                      <span class="sp-en-opt-key">${letter}</span>
+                      <span class="break-words leading-snug">${optInner}</span>
                     </button>
                   `;
                 }).join('')}
@@ -490,9 +493,9 @@
             const isWrongPick = showAns && isPicked && !isCorrect;
             const stateCls = isCorrect ? 'is-correct' : (isWrongPick ? 'is-wrong' : (isPicked ? 'is-picked' : ''));
             return `
-              <button type="button" class="sp-en-opt-btn text-left px-3 py-2 rounded-xl border transition flex items-baseline gap-1.5 ${stateCls}" data-en-subq-idx="${idx}" data-en-opt-idx="${oIdx}">
-                <b class="shrink-0">${letter}.</b>
-                <span>${optInner}</span>
+              <button type="button" class="sp-en-opt-btn text-left px-3 py-2 rounded-xl border transition flex items-center gap-2.5 ${stateCls}" data-en-subq-idx="${idx}" data-en-opt-idx="${oIdx}">
+                <span class="sp-en-opt-key">${letter}</span>
+                <span class="leading-snug">${optInner}</span>
               </button>
             `;
           }).join('')}
@@ -526,7 +529,7 @@
       `;
     }).join('');
 
-    const subQuestionsPaneHtml = `<div class="sp-en-subq-list space-y-2.5">${subCardsHtml}</div>`;
+    const subQuestionsPaneHtml = `<div class="sp-en-subq-list ${isInlineCloze ? 'space-y-1.5' : 'space-y-2.5'}">${subCardsHtml}</div>`;
     return { passagePaneHtml, subQuestionsPaneHtml, hasBlankAnchors };
   }
 
@@ -4790,21 +4793,21 @@
         const enSplitParts = renderEnglishSplitPassageAndQuestions(q, enStartNo, isDark);
         enHasBlankAnchors = enSplitParts.hasBlankAnchors;
         stemCardContentHtml = `
-          <div class="relative en-passage-wrap sp-en-passage-only" style="font-size:${Math.max(13, scale.stemPx - 2)}px; line-height:1.78;">
-            <div class="flex items-center justify-between flex-wrap gap-2 mb-3 pb-2 border-b ${isDark ? 'border-white/10' : 'border-black/8'}">
+          <div class="relative en-passage-wrap sp-en-passage-only" style="font-size:${Math.max(13, scale.stemPx - 2)}px; line-height:1.86;">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4 pb-3 border-b ${isDark ? 'border-white/10' : 'border-black/[0.06]'}">
               <div class="flex items-center flex-wrap gap-2">
-                <span class="font-bold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${escapeHtml(q.sectionTitle || q.type)}</span>
-                <span class="text-xs px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}">原文材料 · ${enRangeLabel}</span>
-                ${q.source ? `<span class="text-xs opacity-60">${escapeHtml(q.source)}</span>` : ''}
+                <span class="font-bold tracking-tight ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${escapeHtml(q.sectionTitle || q.type)}</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${isDark ? 'bg-white/[0.08] text-zinc-300' : 'bg-black/[0.045] text-[#6E6E73]'}">原文材料 · ${enRangeLabel}</span>
+                ${q.source ? `<span class="text-xs opacity-55">${escapeHtml(q.source)}</span>` : ''}
               </div>
-              ${enHasBlankAnchors ? `<span class="text-[11px] opacity-65 select-none" data-html2canvas-ignore="true">💡 点击文中带题号横线可双向定位右侧小题</span>` : ''}
+              ${enHasBlankAnchors ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium select-none ${isDark ? 'text-zinc-400' : 'text-[#86868B]'}" data-html2canvas-ignore="true"><span class="w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#64D2FF]/75' : 'bg-[#0071E3]/65'}"></span><span>点击题号空位双向定位</span></span>` : ''}
             </div>
             ${enSplitParts.passagePaneHtml}
           </div>
         `;
         enSubQuestionsRightCardHtml = `
-          <div id="spEnSubQuestionsCard" class="spotlight-stage-card sp-en-subq-stage-card relative w-full p-4 sm:p-5 transition-all flex-1">
-            <div class="relative en-passage-wrap sp-en-subq-only" style="font-size:${Math.max(13, scale.optPx - 1)}px; line-height:1.68;">
+          <div id="spEnSubQuestionsCard" class="spotlight-stage-card sp-en-subq-stage-card relative w-full p-3 sm:p-4 transition-all flex-1">
+            <div class="relative en-passage-wrap sp-en-subq-only" style="font-size:${Math.max(13, scale.optPx - 1)}px; line-height:1.62;">
               ${enSplitParts.subQuestionsPaneHtml}
               ${enRevealHtml}
             </div>
@@ -4896,21 +4899,23 @@
 
         <!-- Draggable Splitter -->
         <div id="spSplitResizer" class="hidden lg:flex items-center justify-center w-3 cursor-col-resize shrink-0 group select-none" title="拖拽调节左右分屏宽度比例" data-html2canvas-ignore="true">
-          <div class="w-1 h-12 rounded-full transition ${isDark ? 'bg-white/15 group-hover:bg-[#64D2FF]' : 'bg-black/10 group-hover:bg-[#0071E3]'}"></div>
+          <div class="w-[3px] h-10 rounded-full transition ${isDark ? 'bg-white/15 group-hover:bg-[#64D2FF]' : 'bg-black/[0.10] group-hover:bg-[#0071E3]'}"></div>
         </div>
 
         <!-- Right: English Sub-Questions & Options Pane OR OneNote-Class Infinite Multi-Page Scratchpad -->
-        <div id="spSplitRightPane" class="flex-1 min-h-[46%] lg:min-h-0 mt-2 lg:mt-0 flex flex-col rounded-[20px] overflow-hidden border ${isDark ? 'bg-[#16191F] border-white/12' : 'bg-white border-black/10'} shadow-lg">
-          <div class="px-3.5 py-2 border-b flex items-center justify-between gap-2 text-xs shrink-0 ${isDark ? 'bg-white/[0.04] border-white/10 text-zinc-300' : 'bg-[#F8F8FA] border-black/5 text-[#6E6E73]'}" data-html2canvas-ignore="true">
+        <div id="spSplitRightPane" class="flex-1 min-h-[46%] lg:min-h-0 mt-2 lg:mt-0 flex flex-col rounded-[20px] overflow-hidden border ${isDark ? 'bg-[#191C22] border-white/10 shadow-[0_16px_48px_rgba(0,0,0,0.45)]' : 'bg-white border-black/[0.06] shadow-[0_12px_40px_rgba(0,0,0,0.06)]'}">
+          <div class="px-4 py-2.5 border-b flex items-center justify-between gap-2 text-xs shrink-0 ${isDark ? 'bg-white/[0.025] border-white/[0.08] text-zinc-300' : 'bg-[#FAFAFC] border-black/[0.05] text-[#6E6E73]'}" data-html2canvas-ignore="true">
             <div class="flex items-center gap-1.5 flex-wrap">
               ${isEnDualSplit ? `
-                <div class="inline-flex items-center p-0.5 rounded-xl border ${isDark ? 'bg-black/30 border-white/10' : 'bg-black/[0.05] border-black/5'}">
-                  <button type="button" data-en-right-mode="questions" class="sp-en-right-tab px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${isEnSubQRightActive ? (isDark ? 'bg-[#0A84FF] text-white shadow-sm' : 'bg-white text-[#0071E3] shadow-sm') : (isDark ? 'text-zinc-300 hover:text-white' : 'text-[#6E6E73] hover:text-[#1D1D1F]')}" title="右侧独立展示全部小题、选项与逐题解析，与左侧文章同屏对照无需上下滚动">
-                    <span>📝 小题与选项</span>
-                    <span class="text-[10px] opacity-80">${enRangeLabelForHeader}</span>
+                <div class="inline-flex items-center p-0.5 rounded-[11px] ${isDark ? 'bg-white/[0.07]' : 'bg-black/[0.05]'}">
+                  <button type="button" data-en-right-mode="questions" class="sp-en-right-tab px-2.5 py-1 rounded-[9px] text-xs font-semibold transition flex items-center gap-1.5 ${isEnSubQRightActive ? (isDark ? 'bg-[#0A84FF] text-white shadow-sm' : 'bg-white text-[#0071E3] shadow-[0_1px_3px_rgba(0,0,0,0.08)]') : (isDark ? 'text-zinc-300 hover:text-white' : 'text-[#6E6E73] hover:text-[#1D1D1F]')}" title="右侧独立展示全部小题、选项与逐题解析，与左侧文章同屏对照无需上下滚动">
+                    ${SVG_ICONS.listCheck}
+                    <span>小题与选项</span>
+                    <span class="text-[10.5px] font-medium opacity-75">${enRangeLabelForHeader}</span>
                   </button>
-                  <button type="button" data-en-right-mode="scratch" class="sp-en-right-tab px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${!isEnSubQRightActive ? (isDark ? 'bg-[#0A84FF] text-white shadow-sm' : 'bg-white text-[#0071E3] shadow-sm') : (isDark ? 'text-zinc-300 hover:text-white' : 'text-[#6E6E73] hover:text-[#1D1D1F]')}" title="切换到无限演算白板（写语法结构、词汇拓展或句型板书）">
-                    <span>✎ 演算板</span>
+                  <button type="button" data-en-right-mode="scratch" class="sp-en-right-tab px-2.5 py-1 rounded-[9px] text-xs font-semibold transition flex items-center gap-1.5 ${!isEnSubQRightActive ? (isDark ? 'bg-[#0A84FF] text-white shadow-sm' : 'bg-white text-[#0071E3] shadow-[0_1px_3px_rgba(0,0,0,0.08)]') : (isDark ? 'text-zinc-300 hover:text-white' : 'text-[#6E6E73] hover:text-[#1D1D1F]')}" title="切换到无限演算白板（写语法结构、词汇拓展或句型板书）">
+                    ${SVG_ICONS.penSm}
+                    <span>演算板</span>
                     ${totalScratchStrokesCount > 0 ? `<span class="w-1.5 h-1.5 rounded-full ${!isEnSubQRightActive ? 'bg-amber-300' : 'bg-[#E11D48]'}"></span>` : ''}
                   </button>
                 </div>

@@ -573,7 +573,11 @@ body {
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
   padding: 10px 16px;
+}
+#bankResultSummary {
+  font-variant-numeric: tabular-nums;
 }
 
 /* 题卡选中态：左侧 3px 蓝色竖条，去掉整卡刺眼蓝框 */
@@ -609,13 +613,13 @@ body {
   background-color: var(--color-hover-bg) !important;
 }
 
-/* 题卡辅助图标组：桌面端默认低存在感，hover 卡片时清晰 */
+/* 题卡辅助图标组：桌面端默认柔和可读，hover 卡片时完全清晰 */
 @media (hover: hover) and (min-width: 768px) {
   .question-card .q-aux-actions,
   .question-card .btn-spotlight-question,
   .question-card .btn-screenshot-question,
   .question-card .btn-open-similar {
-    opacity: 0.5;
+    opacity: 0.78;
     transition: opacity var(--dur-micro) var(--ease-apple);
   }
   .question-card:hover .q-aux-actions,
@@ -630,13 +634,13 @@ body {
   }
 }
 
-/* 已加入试题篮按钮：描边 + 对勾，hover 变红提示移出 */
+/* 已加入试题篮按钮：实心蓝突出已选态，hover 变柔和红提示移出 */
 .btn-toggle-cart.is-remove,
 .btn-sim-toggle-cart.is-remove {
-  background-color: var(--color-primary-bg) !important;
-  color: var(--color-primary) !important;
-  border: 1px solid var(--color-primary-border) !important;
-  box-shadow: none !important;
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--color-primary) !important;
+  box-shadow: 0 1px 3px rgba(0, 113, 227, 0.22) !important;
 }
 
 .btn-toggle-cart.is-remove:hover,
@@ -644,6 +648,7 @@ body {
   background-color: var(--color-danger-bg) !important;
   color: var(--color-danger) !important;
   border-color: var(--color-danger-border) !important;
+  box-shadow: none !important;
 }
 
 /* 骨架屏题卡 */
@@ -894,6 +899,56 @@ body {
 [data-theme="dark"] .border-slate-200:not(#printArea):not(#printArea *),
 [data-theme="dark"] .border-slate-200\/80:not(#printArea):not(#printArea *) {
   border-color: var(--color-border) !important;
+}
+
+/* 深色模式下吸顶栏、教学标签、左侧章节树与题干表格适配 */
+[data-theme="dark"] .bank-result-bar {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+[data-theme="dark"] .q-meta-pedagogy.is-featured {
+  background-color: rgba(41, 151, 255, 0.16);
+  color: #64D2FF;
+}
+[data-theme="dark"] .q-meta-pedagogy.is-bank {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #7DD3FC;
+}
+[data-theme="dark"] .q-meta-pedagogy.is-comprehensive {
+  background-color: rgba(255, 159, 10, 0.16);
+  color: #FFB340;
+}
+[data-theme="dark"] .nav-chapter-group-card:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+[data-theme="dark"] .nav-chapter-group-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-secondary);
+}
+[data-theme="dark"] .nav-chapter-expand-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .question-card table:not(.match-table),
+[data-theme="dark"] .similar-question-card table:not(.match-table),
+[data-theme="dark"] #viewKnowledgeGraph table:not(.match-table),
+[data-theme="dark"] #viewProceduralKnowledge table:not(.match-table) {
+  background-color: var(--color-subtle-bg);
+  color: var(--color-text-main);
+}
+[data-theme="dark"] .question-card table:not(.match-table) th,
+[data-theme="dark"] .question-card table:not(.match-table) td,
+[data-theme="dark"] .similar-question-card table:not(.match-table) th,
+[data-theme="dark"] .similar-question-card table:not(.match-table) td,
+[data-theme="dark"] #viewKnowledgeGraph table:not(.match-table) th,
+[data-theme="dark"] #viewKnowledgeGraph table:not(.match-table) td,
+[data-theme="dark"] #viewProceduralKnowledge table:not(.match-table) th,
+[data-theme="dark"] #viewProceduralKnowledge table:not(.match-table) td {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+[data-theme="dark"] .question-card table:not(.match-table) th,
+[data-theme="dark"] .similar-question-card table:not(.match-table) th,
+[data-theme="dark"] #viewKnowledgeGraph table:not(.match-table) th,
+[data-theme="dark"] #viewProceduralKnowledge table:not(.match-table) th {
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 /* 深色模式下题目配图（白底线条图）保持清晰可读，加柔和圆角白底容器 */

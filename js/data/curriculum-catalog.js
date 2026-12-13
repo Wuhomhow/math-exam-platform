@@ -1724,15 +1724,15 @@
   const PEDAGOGY_TAG_META = {
     procedural_featured: {
       label: '程序性精选',
-      badgeClass: 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]'
+      badgeClass: 'q-meta-pedagogy is-featured'
     },
     procedural_bank: {
       label: '程序性扩充',
-      badgeClass: 'bg-sky-50 text-sky-700 border border-sky-200'
+      badgeClass: 'q-meta-pedagogy is-bank'
     },
     comprehensive: {
       label: '综合拓展',
-      badgeClass: 'bg-amber-50 text-amber-800 border border-amber-200'
+      badgeClass: 'q-meta-pedagogy is-comprehensive'
     }
   };
 
@@ -1923,7 +1923,7 @@
     renderPedagogyBadgeHtml(tag) {
       const meta = PEDAGOGY_TAG_META[tag];
       if (!meta) return '';
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${meta.badgeClass}">${meta.label}</span>`;
+      return `<span class="${meta.badgeClass}">${meta.label}</span>`;
     },
 
     clearCache() {

@@ -3452,47 +3452,141 @@
   color: #F5F5F7;
 }
 
-/* 板书逐笔动态回放悬浮控制胶囊 */
+/* 板书智能分步与全题串联回放悬浮控制舱（防遮挡底部悬浮 + 可自由拖拽） */
 .sp-replay-capsule {
-  position: absolute;
-  top: 12px;
+  position: fixed;
+  bottom: 62px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 36;
+  z-index: 48;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 5px 10px;
-  border-radius: 9999px;
-  max-width: calc(100% - 24px);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  padding: 6px 11px;
+  border-radius: 20px;
+  max-width: calc(100vw - 20px);
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.20), 0 2px 8px rgba(0, 0, 0, 0.08);
   user-select: none;
+  -webkit-user-select: none;
+  transition: box-shadow 0.16s ease;
+}
+.sp-replay-capsule.is-custom-pos {
+  bottom: auto;
+  transform: none;
+}
+.sp-replay-capsule.is-dragging {
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.28);
+  cursor: grabbing;
 }
 .sp-replay-capsule.is-light {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.11);
   color: #1D1D1F;
 }
 .sp-replay-capsule.is-dark {
-  background: rgba(28, 31, 38, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(24, 27, 34, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #F5F5F7;
 }
+.sp-rp-grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 28px;
+  border-radius: 6px;
+  opacity: 0.42;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.14s ease, background-color 0.14s ease;
+}
+.sp-rp-grip:hover {
+  opacity: 0.85;
+  background: rgba(128, 128, 140, 0.14);
+}
+.sp-rp-grip:active {
+  cursor: grabbing;
+}
+.sp-rp-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(128, 128, 140, 0.24);
+  margin: 0 1px;
+  flex-shrink: 0;
+}
+.sp-rp-scopes,
+.sp-rp-modes,
+.sp-rp-speeds {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9999px;
+  background: rgba(128, 128, 140, 0.13);
+}
+.sp-rp-scope-btn,
+.sp-rp-mode-btn,
+.sp-rp-speed-btn {
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+.sp-rp-scope-btn:hover,
+.sp-rp-mode-btn:hover,
+.sp-rp-speed-btn:hover {
+  background: rgba(128, 128, 140, 0.16);
+}
+.sp-rp-scope-btn.is-active,
+.sp-rp-mode-btn.is-active,
+.sp-rp-speed-btn.is-active {
+  background: #0071E3;
+  color: #FFFFFF;
+}
+.sp-replay-capsule.is-dark .sp-rp-scope-btn.is-active,
+.sp-replay-capsule.is-dark .sp-rp-mode-btn.is-active,
+.sp-replay-capsule.is-dark .sp-rp-speed-btn.is-active {
+  background: #0A84FF;
+  color: #FFFFFF;
+}
+.sp-rp-stage-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(0, 113, 227, 0.10);
+  color: #0071E3;
+  white-space: nowrap;
+}
+.sp-replay-capsule.is-dark .sp-rp-stage-tag {
+  background: rgba(10, 132, 255, 0.20);
+  color: #64D2FF;
+}
 .sp-rp-btn {
-  width: 26px;
-  height: 26px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  gap: 4px;
+  font-size: 11.5px;
   font-weight: 600;
-  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease, transform 0.1s ease;
 }
 .sp-rp-btn:disabled {
-  opacity: 0.32;
+  opacity: 0.30;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -3503,47 +3597,106 @@
   background: rgba(255, 255, 255, 0.12);
 }
 .sp-rp-btn.sp-rp-primary {
+  padding: 0 11px;
   background: #0071E3;
   color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.28);
 }
 .sp-rp-btn.sp-rp-primary:hover {
   background: #0077ED !important;
+}
+.sp-rp-btn.sp-rp-primary.is-awaiting-step {
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.24), 0 3px 10px rgba(0, 113, 227, 0.32);
+}
+.sp-replay-capsule.is-dark .sp-rp-btn.sp-rp-primary.is-awaiting-step {
+  background: #0A84FF;
+  box-shadow: 0 0 0 3px rgba(100, 210, 255, 0.26), 0 3px 10px rgba(10, 132, 255, 0.36);
+}
+.sp-rp-btn.sp-rp-pill-toggle {
+  padding: 0 9px;
+  border: 1px solid rgba(128, 128, 140, 0.22);
+}
+.sp-rp-btn.sp-rp-pill-toggle.is-active {
+  background: rgba(0, 113, 227, 0.13) !important;
+  border-color: rgba(0, 113, 227, 0.42);
+  color: #0071E3;
+}
+.sp-replay-capsule.is-dark .sp-rp-btn.sp-rp-pill-toggle.is-active {
+  background: rgba(10, 132, 255, 0.24) !important;
+  border-color: rgba(100, 210, 255, 0.45);
+  color: #64D2FF;
+}
+.sp-rp-btn.sp-rp-write {
+  padding: 0 9px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+.sp-replay-capsule.is-dark .sp-rp-btn.sp-rp-write {
+  background: rgba(52, 211, 153, 0.18);
+  color: #34D399;
+}
+.sp-rp-btn.sp-rp-write:hover {
+  background: rgba(16, 185, 129, 0.22) !important;
 }
 .sp-rp-btn.sp-rp-exit:hover {
   background: rgba(225, 29, 72, 0.14) !important;
   color: #E11D48;
 }
+.sp-rp-track-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 164px;
+  height: 24px;
+}
 .sp-rp-slider {
-  width: 116px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
   accent-color: #0071E3;
   cursor: pointer;
+}
+.sp-rp-step-ticks {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 2px;
+  height: 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+.sp-rp-step-tick {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  background: rgba(128, 128, 140, 0.55);
+}
+.sp-rp-step-tick.is-done {
+  background: #0071E3;
+}
+.sp-replay-capsule.is-dark .sp-rp-step-tick.is-done {
+  background: #64D2FF;
 }
 .sp-rp-label {
   font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  opacity: 0.88;
+  opacity: 0.92;
+  min-width: 68px;
+  text-align: center;
 }
-.sp-rp-speeds {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 9999px;
-  background: rgba(128, 128, 140, 0.14);
+
+/* 全题串联回放时当前激活板面柔和聚焦外框 */
+.spotlight-theme-light .is-replay-focus-pane {
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.42), 0 8px 24px rgba(0, 113, 227, 0.08) !important;
 }
-.sp-rp-speed-btn {
-  padding: 2px 7px;
-  border-radius: 9999px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background-color 0.14s ease, color 0.14s ease;
-}
-.sp-rp-speed-btn.is-active {
-  background: #0071E3;
-  color: #FFFFFF;
+.spotlight-theme-dark .is-replay-focus-pane {
+  box-shadow: 0 0 0 2px rgba(100, 210, 255, 0.48), 0 8px 24px rgba(10, 132, 255, 0.14) !important;
 }
 
 /* 母题与变式同屏对比卡片微调 */

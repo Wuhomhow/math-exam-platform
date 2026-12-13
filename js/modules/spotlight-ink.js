@@ -351,16 +351,19 @@
         else if (Math.abs(deg - 90) < 6) x2 = first.x;
         return {
           label: '直线',
-          element: {
-            id: stroke.id,
-            kind: 'line',
-            colorKey: stroke.colorKey,
-            width: stroke.width,
-            x1: first.x / unitScale,
-            y1: first.y / unitScale,
-            x2: x2 / unitScale,
-            y2: y2 / unitScale
-          }
+          element: Object.assign(
+            {
+              id: stroke.id,
+              kind: 'line',
+              colorKey: stroke.colorKey,
+              width: stroke.width,
+              x1: first.x / unitScale,
+              y1: first.y / unitScale,
+              x2: x2 / unitScale,
+              y2: y2 / unitScale
+            },
+            Number.isFinite(stroke.t) ? { t: stroke.t } : {}
+          )
         };
       }
     }
@@ -388,16 +391,19 @@
       if (cv < 0.165 && aspect > 0.72) {
         return {
           label: '圆',
-          element: {
-            id: stroke.id,
-            kind: 'circle',
-            colorKey: stroke.colorKey,
-            width: stroke.width,
-            x1: cx / unitScale,
-            y1: cy / unitScale,
-            x2: (cx + rMean) / unitScale,
-            y2: cy / unitScale
-          }
+          element: Object.assign(
+            {
+              id: stroke.id,
+              kind: 'circle',
+              colorKey: stroke.colorKey,
+              width: stroke.width,
+              x1: cx / unitScale,
+              y1: cy / unitScale,
+              x2: (cx + rMean) / unitScale,
+              y2: cy / unitScale
+            },
+            Number.isFinite(stroke.t) ? { t: stroke.t } : {}
+          )
         };
       }
 
@@ -411,13 +417,16 @@
       if (verts.length === 3) {
         return {
           label: '三角形',
-          element: {
-            id: stroke.id,
-            kind: 'polygon',
-            colorKey: stroke.colorKey,
-            width: stroke.width,
-            points: verts.map(v => ({ x: v.x / unitScale, y: v.y / unitScale }))
-          }
+          element: Object.assign(
+            {
+              id: stroke.id,
+              kind: 'polygon',
+              colorKey: stroke.colorKey,
+              width: stroke.width,
+              points: verts.map(v => ({ x: v.x / unitScale, y: v.y / unitScale }))
+            },
+            Number.isFinite(stroke.t) ? { t: stroke.t } : {}
+          )
         };
       }
 
@@ -437,27 +446,33 @@
         if (rightAngles >= 3) {
           return {
             label: '矩形',
-            element: {
-              id: stroke.id,
-              kind: 'rect',
-              colorKey: stroke.colorKey,
-              width: stroke.width,
-              x1: minX / unitScale,
-              y1: minY / unitScale,
-              x2: maxX / unitScale,
-              y2: maxY / unitScale
-            }
+            element: Object.assign(
+              {
+                id: stroke.id,
+                kind: 'rect',
+                colorKey: stroke.colorKey,
+                width: stroke.width,
+                x1: minX / unitScale,
+                y1: minY / unitScale,
+                x2: maxX / unitScale,
+                y2: maxY / unitScale
+              },
+              Number.isFinite(stroke.t) ? { t: stroke.t } : {}
+            )
           };
         }
         return {
           label: '四边形',
-          element: {
-            id: stroke.id,
-            kind: 'polygon',
-            colorKey: stroke.colorKey,
-            width: stroke.width,
-            points: verts.map(v => ({ x: v.x / unitScale, y: v.y / unitScale }))
-          }
+          element: Object.assign(
+            {
+              id: stroke.id,
+              kind: 'polygon',
+              colorKey: stroke.colorKey,
+              width: stroke.width,
+              points: verts.map(v => ({ x: v.x / unitScale, y: v.y / unitScale }))
+            },
+            Number.isFinite(stroke.t) ? { t: stroke.t } : {}
+          )
         };
       }
     }
@@ -973,6 +988,9 @@
     if (stroke.colorKey !== undefined) out.colorKey = stroke.colorKey;
     if (stroke.width !== undefined) out.width = roundNum(stroke.width, 2);
     if (stroke.usePressure) out.usePressure = true;
+    if (typeof stroke.t === 'number' && Number.isFinite(stroke.t) && stroke.t > 0) {
+      out.t = Math.round(stroke.t);
+    }
 
     if (Array.isArray(stroke.points)) {
       out.points = stroke.points.map(pt => {
@@ -2167,7 +2185,7 @@
       }
       // Subtle lock badge at bottom-right corner when locked (click to unlock in lasso mode)
       if (stroke.locked && !isPreview) {
-        ctx.globalAlpha = 0.72;
+        ctx.globalAlpha *= 0.72;
         const bx = x + w - 12;
         const by = y + h - 12;
         ctx.fillStyle = theme === 'dark' ? 'rgba(28, 31, 38, 0.82)' : 'rgba(255, 255, 255, 0.9)';
@@ -2228,7 +2246,7 @@
     ctx.fillStyle = color;
 
     if (isHl) {
-      ctx.globalAlpha = 0.32;
+      ctx.globalAlpha *= 0.32;
       ctx.lineWidth = baseW * 4.4;
       const pts = stroke.points || [];
       if (pts.length === 1) {
@@ -2682,9 +2700,11 @@
   }
 
   // ========================================================================
-  // 板书“一笔一画”动态回放渲染引擎（只读插值，覆盖全部 15 种元素类型）
+  // 板书智能分步聚类与自然节奏动态回放引擎（只读插值，覆盖全部 15 种元素类型）
   // ========================================================================
-  const REPLAY_PAUSE_MS = 90;
+  const REPLAY_STEP_END_PAUSE_MS = 145;
+  const REPLAY_WORD_GAP_PAUSE_MS = 34;
+  const REPLAY_TIGHT_STROKE_PAUSE_MS = 14;
 
   function computePolylineLength(pts, unitScale) {
     if (!Array.isArray(pts) || pts.length < 2) return 0;
@@ -2696,35 +2716,338 @@
   }
 
   function computeReplayStrokeDuration(stroke, unitScale = 1) {
-    if (!stroke) return 220;
+    if (!stroke) return 150;
     const uScale = unitScale > 0 ? unitScale : 1;
     const k = stroke.kind;
     if (k === 'pen' || k === 'highlighter') {
       const len = computePolylineLength(stroke.points || [], uScale);
-      return Math.round(Math.max(180, Math.min(650, 180 + len * 0.95)));
+      if (len < 12) return 50;
+      if (len < 64) return Math.round(50 + (len - 12) * 1.38);
+      if (len < 240) return Math.round(122 + (len - 64) * 0.76);
+      return Math.round(Math.min(460, 256 + Math.sqrt(len - 240) * 11.2));
     }
     if (k === 'line' || k === 'dashed' || k === 'arrow') {
       const len = Math.hypot((stroke.x2 - stroke.x1) * uScale, (stroke.y2 - stroke.y1) * uScale);
-      return Math.round(Math.max(200, Math.min(440, 190 + len * 0.65)));
+      return Math.round(Math.max(135, Math.min(340, 125 + len * 0.52)));
     }
     if (k === 'circle') {
       const r = Math.hypot((stroke.x2 - stroke.x1) * uScale, (stroke.y2 - stroke.y1) * uScale);
-      return Math.round(Math.max(260, Math.min(520, 240 + r * 0.9)));
+      return Math.round(Math.max(185, Math.min(390, 170 + r * 0.72)));
     }
     if (k === 'rect' || k === 'polygon') {
-      return 380;
+      return 270;
     }
     if (k === 'perp' || k === 'angle_arc') {
-      return 260;
+      return 155;
     }
     if (k === 'axes') {
-      return 320;
+      return 250;
     }
     if (k === 'tick_mark') {
-      return 200;
+      return 115;
     }
     // image, funcplot, text: crisp fade-in
-    return 220;
+    return 185;
+  }
+
+  function extractStrokeOrderMeta(stroke, fallbackIdx = 0) {
+    const hasTs = Boolean(stroke && typeof stroke.t === 'number' && Number.isFinite(stroke.t) && stroke.t > 0);
+    const ts = hasTs ? stroke.t : 0;
+    let seqId = null;
+    if (stroke && typeof stroke.id === 'string') {
+      const m = /^el_(\d+)$/.exec(stroke.id);
+      if (m) {
+        const parsed = parseInt(m[1], 10);
+        if (Number.isFinite(parsed)) seqId = parsed;
+      }
+    }
+    return { hasTs, ts, seqId, fallbackIdx };
+  }
+
+  function bboxDistancePx(a, b) {
+    if (!a || !b) return Infinity;
+    const dx = a.maxX < b.minX ? (b.minX - a.maxX) : (b.maxX < a.minX ? (a.minX - b.maxX) : 0);
+    const dy = a.maxY < b.minY ? (b.minY - a.maxY) : (b.maxY < a.minY ? (a.minY - b.maxY) : 0);
+    return Math.hypot(dx, dy);
+  }
+
+  function unionBounds(a, b) {
+    if (!a) return b ? { minX: b.minX, minY: b.minY, maxX: b.maxX, maxY: b.maxY } : null;
+    if (!b) return { minX: a.minX, minY: a.minY, maxX: a.maxX, maxY: a.maxY };
+    return {
+      minX: Math.min(a.minX, b.minX),
+      minY: Math.min(a.minY, b.minY),
+      maxX: Math.max(a.maxX, b.maxX),
+      maxY: Math.max(a.maxY, b.maxY)
+    };
+  }
+
+  function classifyReplayCategory(stroke) {
+    if (!stroke) return 'write';
+    const k = stroke.kind;
+    if (k === 'pen') return 'write';
+    if (k === 'highlighter') return 'highlight';
+    if (k === 'text') return 'text';
+    if (k === 'image' || k === 'funcplot') return 'media';
+    return 'geo';
+  }
+
+  // Build intelligent step-clustered replay plan for a board's strokes (100% read-only)
+  function buildBoardReplayPlan(strokes, unitScale = 1, options = {}) {
+    const rawList = Array.isArray(strokes) ? strokes : [];
+    const effScale = (options.mode === 'anchored' && (!unitScale || unitScale <= 4))
+      ? Math.max(360, Number(options.refWidth) || 820)
+      : Math.max(1, Number(unitScale) || 1);
+    const pinBackdrop = options.pinBackdrop !== false;
+
+    const backdropIndices = [];
+    const candidateIndices = [];
+    for (let i = 0; i < rawList.length; i++) {
+      const s = rawList[i];
+      if (!s) continue;
+      if (pinBackdrop && (s.kind === 'image' || s.kind === 'funcplot')) {
+        backdropIndices.push(i);
+      } else {
+        candidateIndices.push(i);
+      }
+    }
+    // Fallback: if the board ONLY contains pinned images / funcplots, allow replaying them
+    if (candidateIndices.length === 0 && backdropIndices.length > 0) {
+      for (const idx of backdropIndices) candidateIndices.push(idx);
+      backdropIndices.length = 0;
+    }
+
+    const metas = candidateIndices.map((strokeIdx, pos) => {
+      const stroke = rawList[strokeIdx];
+      const wb = getElementBounds(stroke, effScale) || { minX: 0, minY: 0, maxX: 0, maxY: 0 };
+      const pb = {
+        minX: wb.minX * effScale,
+        minY: wb.minY * effScale,
+        maxX: wb.maxX * effScale,
+        maxY: wb.maxY * effScale
+      };
+      const bw = Math.max(0, pb.maxX - pb.minX);
+      const bh = Math.max(0, pb.maxY - pb.minY);
+      return {
+        pos,
+        strokeIdx,
+        stroke,
+        category: classifyReplayCategory(stroke),
+        worldBounds: wb,
+        pixelBounds: pb,
+        bw,
+        bh,
+        diag: Math.hypot(bw, bh),
+        cx: (pb.minX + pb.maxX) * 0.5,
+        cy: (pb.minY + pb.maxY) * 0.5,
+        durationMs: computeReplayStrokeDuration(stroke, effScale),
+        orderMeta: extractStrokeOrderMeta(stroke, strokeIdx)
+      };
+    });
+
+    if (metas.length === 0) {
+      return { backdropIndices, items: [], steps: [], totalDurationMs: 0 };
+    }
+
+    // Pass 1: Cluster strokes into semantic lines / geometric construction steps
+    const rawGroups = [];
+    let curGroup = null;
+
+    const pushToGroup = (grp, m) => {
+      grp.members.push(m);
+      grp.pixelBounds = unionBounds(grp.pixelBounds, m.pixelBounds);
+      grp.worldBounds = unionBounds(grp.worldBounds, m.worldBounds);
+      if (m.category === 'write' || m.category === 'highlight') {
+        if (grp.lineCount === 0) {
+          grp.bandMinY = m.pixelBounds.minY;
+          grp.bandMaxY = m.pixelBounds.maxY;
+          grp.bandCenterY = m.cy;
+        } else {
+          // Smoothly track horizontal baseline without letting one tall integral/fraction symbol skew everything
+          const weight = m.diag < 14 ? 0.12 : 0.28;
+          grp.bandCenterY = grp.bandCenterY * (1 - weight) + m.cy * weight;
+          grp.bandMinY = Math.min(grp.bandMinY, m.pixelBounds.minY);
+          grp.bandMaxY = Math.max(grp.bandMaxY, m.pixelBounds.maxY);
+        }
+        grp.lineCount++;
+      }
+    };
+
+    for (let i = 0; i < metas.length; i++) {
+      const m = metas[i];
+      if (!curGroup) {
+        curGroup = {
+          category: m.category,
+          members: [],
+          pixelBounds: null,
+          worldBounds: null,
+          bandMinY: m.pixelBounds.minY,
+          bandMaxY: m.pixelBounds.maxY,
+          bandCenterY: m.cy,
+          lineCount: 0
+        };
+        pushToGroup(curGroup, m);
+        rawGroups.push(curGroup);
+        continue;
+      }
+
+      const prev = curGroup.members[curGroup.members.length - 1];
+      const distToPrev = bboxDistancePx(prev.pixelBounds, m.pixelBounds);
+      const distToGroup = bboxDistancePx(curGroup.pixelBounds, m.pixelBounds);
+      const bothHaveTs = m.orderMeta.hasTs && prev.orderMeta.hasTs && m.orderMeta.ts >= prev.orderMeta.ts;
+      const dtMs = bothHaveTs ? (m.orderMeta.ts - prev.orderMeta.ts) : -1;
+
+      // 1) Tiny diacritic / dot / minus / prime / degree sign attached to the just-written character
+      const isMicroMark = m.diag < 16 && (m.category === 'write' || m.stroke.kind === 'tick_mark');
+      if (isMicroMark && distToPrev <= 30 && (dtMs < 0 || dtMs < 2600)) {
+        pushToGroup(curGroup, m);
+        continue;
+      }
+
+      // 2) Short horizontal Hold-to-Shape fraction bar / underline inside an active math equation line
+      const isInlineMathBar = m.stroke.kind === 'line' && curGroup.category === 'write'
+        && m.bw <= 96 && m.bh <= 10 && distToPrev <= 28 && Math.abs(m.cy - curGroup.bandCenterY) <= 28;
+      if (isInlineMathBar && (dtMs < 0 || dtMs < 1800)) {
+        pushToGroup(curGroup, m);
+        continue;
+      }
+
+      let startNew = false;
+
+      // 3) Explicit pause gap from recorded timestamps (> 1.65s thinking/speaking pause)
+      if (dtMs >= 1650) {
+        startNew = true;
+      }
+
+      // 4) Standalone elements or tool category switch
+      if (!startNew) {
+        if (m.category === 'text' || m.category === 'media' || m.stroke.kind === 'axes'
+          || curGroup.category === 'text' || curGroup.category === 'media' || prev.stroke.kind === 'axes') {
+          startNew = true;
+        } else if (m.category !== curGroup.category) {
+          startNew = true;
+        }
+      }
+
+      // 5) Spatial line break, carriage return, or distant region jump
+      if (!startNew) {
+        if (m.category === 'write' || m.category === 'highlight') {
+          const rawBandH = curGroup.bandMaxY - curGroup.bandMinY;
+          const estLineH = Math.max(28, Math.min(64, rawBandH || 34));
+          const overlapTop = Math.max(m.pixelBounds.minY, curGroup.bandMinY - 8);
+          const overlapBot = Math.min(m.pixelBounds.maxY, curGroup.bandMaxY + 8);
+          const vOverlap = Math.max(0, overlapBot - overlapTop) / Math.max(8, Math.min(m.bh || 8, estLineH));
+
+          const dyCenter = Math.abs(m.cy - curGroup.bandCenterY);
+          const isNewLineY = dyCenter > Math.max(30, estLineH * 0.78) && vOverlap < 0.24;
+          const isCarriageReturn = m.pixelBounds.maxX < curGroup.pixelBounds.maxX - 82
+            && (m.cy - curGroup.bandCenterY) > 19;
+          const isRegionJump = distToGroup > 125 || (m.pixelBounds.minX - prev.pixelBounds.maxX > 140);
+          const isLongClauseBreak = curGroup.members.length >= 28
+            && (m.pixelBounds.minX - prev.pixelBounds.maxX > 22 || distToPrev > 26);
+
+          if (isNewLineY || isCarriageReturn || isRegionJump || isLongClauseBreak) {
+            startNew = true;
+          }
+        } else if (m.category === 'geo') {
+          // Group nearby auxiliary lines & right-angle/tick marks on the same diagram (up to 6 shapes)
+          if (distToGroup > 74 || curGroup.members.length >= 6) {
+            startNew = true;
+          }
+        }
+      }
+
+      if (startNew) {
+        curGroup = {
+          category: m.category,
+          members: [],
+          pixelBounds: null,
+          worldBounds: null,
+          bandMinY: m.pixelBounds.minY,
+          bandMaxY: m.pixelBounds.maxY,
+          bandCenterY: m.cy,
+          lineCount: 0
+        };
+        pushToGroup(curGroup, m);
+        rawGroups.push(curGroup);
+      } else {
+        pushToGroup(curGroup, m);
+      }
+    }
+
+    // Pass 2: Merge isolated 1-stroke tiny dots/fragments into adjacent writing group if spatially close
+    const mergedGroups = [];
+    for (let i = 0; i < rawGroups.length; i++) {
+      const g = rawGroups[i];
+      if (g.members.length === 1 && g.category === 'write' && g.members[0].diag < 15 && mergedGroups.length > 0) {
+        const prevG = mergedGroups[mergedGroups.length - 1];
+        const prevLast = prevG.members[prevG.members.length - 1];
+        const m0 = g.members[0];
+        const dt = (m0.orderMeta.hasTs && prevLast.orderMeta.hasTs) ? Math.abs(m0.orderMeta.ts - prevLast.orderMeta.ts) : 0;
+        if (prevG.category === 'write' && bboxDistancePx(prevG.pixelBounds, g.pixelBounds) <= 36 && dt < 3000) {
+          pushToGroup(prevG, m0);
+          continue;
+        }
+      }
+      mergedGroups.push(g);
+    }
+
+    // Build flat items & step descriptors
+    const items = [];
+    const steps = [];
+    let totalDurationMs = 0;
+
+    for (let sIdx = 0; sIdx < mergedGroups.length; sIdx++) {
+      const grp = mergedGroups[sIdx];
+      const itemStart = items.length;
+      let stepDurationMs = 0;
+
+      for (let mIdx = 0; mIdx < grp.members.length; mIdx++) {
+        const m = grp.members[mIdx];
+        const isStepEnd = mIdx === grp.members.length - 1;
+        const nextM = !isStepEnd ? grp.members[mIdx + 1] : null;
+        let pauseAfterMs = REPLAY_STEP_END_PAUSE_MS;
+        if (!isStepEnd && nextM) {
+          const gapPx = bboxDistancePx(m.pixelBounds, nextM.pixelBounds);
+          pauseAfterMs = gapPx < 30 ? REPLAY_TIGHT_STROKE_PAUSE_MS : REPLAY_WORD_GAP_PAUSE_MS;
+        }
+        const item = {
+          itemIndex: items.length,
+          strokeIdx: m.strokeIdx,
+          stroke: m.stroke,
+          durationMs: m.durationMs,
+          pauseAfterMs,
+          stepIndex: sIdx,
+          isStepEnd,
+          worldBounds: m.worldBounds,
+          pixelBounds: m.pixelBounds,
+          orderMeta: m.orderMeta
+        };
+        items.push(item);
+        stepDurationMs += m.durationMs + pauseAfterMs;
+      }
+
+      const itemEnd = items.length - 1;
+      totalDurationMs += stepDurationMs;
+      steps.push({
+        stepIndex: sIdx,
+        category: grp.category,
+        itemStart,
+        itemEnd,
+        strokeIndices: grp.members.map(x => x.strokeIdx),
+        worldBounds: grp.worldBounds,
+        pixelBounds: grp.pixelBounds,
+        durationMs: stepDurationMs,
+        orderMeta: grp.members[0].orderMeta
+      });
+    }
+
+    return {
+      backdropIndices,
+      items,
+      steps,
+      totalDurationMs
+    };
   }
 
   function drawPolylineEdgesPartial(ctx, vertices, t, closeLoop) {
@@ -3045,8 +3368,19 @@
       this.laserRaf = null;
       this.laserActive = false;
 
-      // Read-only stroke-by-stroke replay controller state
+      // Read-only stroke-by-stroke & external director replay state
       this.replayState = null;
+      this.externalReplayFrame = null;
+      this.replayProtected = false;
+
+      // Smooth camera easing state (for replay step transitions)
+      this._camEaseRaf = null;
+      this._camEaseTarget = null;
+      this._camEaseLastTs = 0;
+
+      // Multi-touch pinch/pan tracking on infinite canvas
+      this._touchPts = new Map();
+      this._pinchState = null;
 
       this._onPointerDown = this.handlePointerDown.bind(this);
       this._onPointerMove = this.handlePointerMove.bind(this);
@@ -3119,6 +3453,8 @@
 
     setBoardData(boardData) {
       if (this.isReplaying()) this.stopReplay({ silent: true, restoreCamera: false });
+      this.externalReplayFrame = null;
+      this.cancelCameraEase();
       this.boardData = boardData || createEmptyBoardData();
       if (!this.boardData.camera) this.boardData.camera = { panX: 0, panY: 0, zoom: 1 };
       this.clearSelection();
@@ -3127,8 +3463,35 @@
       if (this.onCameraChange) this.onCameraChange(this.getCamera());
     }
 
+    isReplayProtected() {
+      return Boolean(this.replayState || this.externalReplayFrame || this.replayProtected);
+    }
+
+    setReplayProtection(flag) {
+      const next = Boolean(flag);
+      if (this.replayProtected === next) return;
+      this.replayProtected = next;
+      this.syncPointerInteraction();
+    }
+
     syncPointerInteraction() {
       const cfg = this.getConfig();
+      const protectedReplay = this.isReplayProtected();
+      if (protectedReplay) {
+        const isPanTool = cfg.spacePanning || cfg.tool === 'hand';
+        this.activeCanvas.style.pointerEvents = 'auto';
+        this.activeCanvas.style.touchAction = this.mode === 'infinite'
+          ? 'none'
+          : (cfg.tool === 'laser' ? 'none' : 'pan-y');
+        this.activeCanvas.dataset.tool = isPanTool ? 'hand' : 'laser';
+        if (this.selectedIds.size > 0) this.clearSelection();
+        if (this.eraserCursor) {
+          this.eraserCursor = null;
+          this.redrawActiveOverlay();
+        }
+        return;
+      }
+
       const interactive = cfg.tool !== 'cursor' || cfg.spacePanning || this.autoPenOnStylus;
       this.activeCanvas.style.pointerEvents = interactive ? 'auto' : 'none';
       this.activeCanvas.style.touchAction = (cfg.tool !== 'cursor' || cfg.spacePanning || this.mode === 'infinite') ? 'none' : 'auto';
@@ -3176,8 +3539,174 @@
     }
 
     // Camera Controls (Infinite Mode)
+    cancelCameraEase() {
+      if (this._camEaseRaf) {
+        if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this._camEaseRaf);
+        else clearTimeout(this._camEaseRaf);
+        this._camEaseRaf = null;
+      }
+      this._camEaseTarget = null;
+    }
+
+    animateCameraTo(targetCam) {
+      if (this.mode !== 'infinite' || !targetCam) return;
+      const cam = this.getCamera();
+      const tz = Number.isFinite(targetCam.zoom) ? Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, targetCam.zoom)) : cam.zoom;
+      const tx = Number.isFinite(targetCam.panX) ? targetCam.panX : cam.panX;
+      const ty = Number.isFinite(targetCam.panY) ? targetCam.panY : cam.panY;
+      if (Math.abs(tz - cam.zoom) < 0.001 && Math.abs(tx - cam.panX) < 0.5 && Math.abs(ty - cam.panY) < 0.5) {
+        return;
+      }
+      this._camEaseTarget = { zoom: tz, panX: tx, panY: ty };
+      if (this._camEaseRaf) return;
+      this._camEaseLastTs = 0;
+      const raf = typeof requestAnimationFrame === 'function'
+        ? requestAnimationFrame
+        : (fn => setTimeout(() => fn(typeof performance !== 'undefined' ? performance.now() : Date.now()), 16));
+      const stepEase = (ts) => {
+        this._camEaseRaf = null;
+        const tgt = this._camEaseTarget;
+        if (!tgt || this.mode !== 'infinite') return;
+        const now = Number.isFinite(ts) ? ts : (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        const dt = this._camEaseLastTs > 0 ? Math.min(64, Math.max(8, now - this._camEaseLastTs)) : 16;
+        this._camEaseLastTs = now;
+        const c = this.getCamera();
+        const alpha = 1 - Math.pow(0.0015, dt / 230);
+        c.zoom += (tgt.zoom - c.zoom) * alpha;
+        c.panX += (tgt.panX - c.panX) * alpha;
+        c.panY += (tgt.panY - c.panY) * alpha;
+        const done = Math.abs(tgt.zoom - c.zoom) < 0.0015 && Math.abs(tgt.panX - c.panX) < 0.6 && Math.abs(tgt.panY - c.panY) < 0.6;
+        if (done) {
+          c.zoom = tgt.zoom;
+          c.panX = tgt.panX;
+          c.panY = tgt.panY;
+          this._camEaseTarget = null;
+        }
+        this.redrawStatic();
+        this.redrawActiveOverlay();
+        if (this.onCameraChange) this.onCameraChange(c);
+        if (!done) {
+          this._camEaseRaf = raf(stepEase);
+        }
+      };
+      this._camEaseRaf = raf(stepEase);
+    }
+
+    ensureWorldBoundsInView(worldBounds, options = {}) {
+      if (!worldBounds) return;
+      if (this.mode === 'anchored') {
+        this.ensureAnchoredBoundsInScrollView(worldBounds, options);
+        return;
+      }
+      if (this.cssWidth <= 0 || this.cssHeight <= 0) return;
+      const cam = this.getCamera();
+      const baseTarget = this._camEaseTarget || cam;
+      const padL = 50;
+      const padR = 50;
+      const padT = 44;
+      const padB = 92;
+      const safeW = Math.max(120, this.cssWidth - padL - padR);
+      const safeH = Math.max(96, this.cssHeight - padT - padB);
+
+      const bw = Math.max(1, worldBounds.maxX - worldBounds.minX);
+      const bh = Math.max(1, worldBounds.maxY - worldBounds.minY);
+      let tz = baseTarget.zoom || cam.zoom || 1;
+      if (bw * tz > safeW * 0.94 || bh * tz > safeH * 0.94) {
+        tz = Math.max(MIN_ZOOM, Math.min(tz, (safeW * 0.88) / bw, (safeH * 0.88) / bh));
+      }
+
+      let basePanX = baseTarget.panX;
+      let basePanY = baseTarget.panY;
+      if (Math.abs(tz - baseTarget.zoom) > 0.002) {
+        const anchorWX = (this.cssWidth * 0.5 - baseTarget.panX) / Math.max(0.1, baseTarget.zoom);
+        const anchorWY = (this.cssHeight * 0.5 - baseTarget.panY) / Math.max(0.1, baseTarget.zoom);
+        basePanX = this.cssWidth * 0.5 - anchorWX * tz;
+        basePanY = this.cssHeight * 0.5 - anchorWY * tz;
+      }
+
+      const sMinX = worldBounds.minX * tz + basePanX;
+      const sMaxX = worldBounds.maxX * tz + basePanX;
+      const sMinY = worldBounds.minY * tz + basePanY;
+      const sMaxY = worldBounds.maxY * tz + basePanY;
+
+      const insideX = sMinX >= padL && sMaxX <= this.cssWidth - padR;
+      const insideY = sMinY >= padT && sMaxY <= this.cssHeight - padB;
+      if (insideX && insideY && Math.abs(tz - baseTarget.zoom) <= 0.002) {
+        return;
+      }
+
+      let dx = 0;
+      let dy = 0;
+      if (!insideX) {
+        if (sMaxX - sMinX > safeW) {
+          dx = (padL + safeW * 0.5) - (sMinX + sMaxX) * 0.5;
+        } else if (sMinX < padL) {
+          dx = (padL + 24) - sMinX;
+        } else if (sMaxX > this.cssWidth - padR) {
+          dx = (this.cssWidth - padR - 24) - sMaxX;
+        }
+      }
+      if (!insideY) {
+        if (sMaxY - sMinY > safeH) {
+          dy = (padT + safeH * 0.5) - (sMinY + sMaxY) * 0.5;
+        } else if (sMinY < padT) {
+          dy = (padT + 24) - sMinY;
+        } else if (sMaxY > this.cssHeight - padB) {
+          dy = (this.cssHeight - padB - 28) - sMaxY;
+        }
+      }
+
+      const nextCam = { zoom: tz, panX: basePanX + dx, panY: basePanY + dy };
+      if (options.immediate) {
+        this.cancelCameraEase();
+        cam.zoom = nextCam.zoom;
+        cam.panX = nextCam.panX;
+        cam.panY = nextCam.panY;
+        this.redrawStatic();
+        this.redrawActiveOverlay();
+        if (this.onCameraChange) this.onCameraChange(cam);
+      } else {
+        this.animateCameraTo(nextCam);
+      }
+    }
+
+    ensureAnchoredBoundsInScrollView(worldBounds, options = {}) {
+      if (this.mode !== 'anchored' || !worldBounds || !this.hostEl || typeof window === 'undefined') return;
+      const uScale = this.getUnitScale();
+      const topPx = worldBounds.minY * uScale;
+      const botPx = worldBounds.maxY * uScale;
+      let scroller = this.hostEl.parentElement;
+      while (scroller && scroller !== document.body) {
+        try {
+          const cs = window.getComputedStyle ? window.getComputedStyle(scroller) : null;
+          const oy = cs ? cs.overflowY : '';
+          if ((oy === 'auto' || oy === 'scroll') && scroller.scrollHeight > scroller.clientHeight + 8) {
+            break;
+          }
+        } catch (_) {}
+        scroller = scroller.parentElement;
+      }
+      if (!scroller || scroller === document.body) return;
+      const hostRect = this.hostEl.getBoundingClientRect();
+      const scrRect = scroller.getBoundingClientRect();
+      const relTop = (hostRect.top - scrRect.top) + topPx;
+      const relBot = (hostRect.top - scrRect.top) + botPx;
+      const marginTop = 28;
+      const marginBot = 84;
+      if (relTop >= marginTop && relBot <= scroller.clientHeight - marginBot) return;
+      const targetCenter = (relTop + relBot) * 0.5;
+      const desiredOffset = scroller.clientHeight * 0.38;
+      const nextScrollTop = Math.max(0, scroller.scrollTop + (targetCenter - desiredOffset));
+      if (typeof scroller.scrollTo === 'function') {
+        scroller.scrollTo({ top: nextScrollTop, behavior: options.immediate ? 'auto' : 'smooth' });
+      } else {
+        scroller.scrollTop = nextScrollTop;
+      }
+    }
+
     zoomAt(newZoom, anchorSX, anchorSY) {
       if (this.mode !== 'infinite') return;
+      this.cancelCameraEase();
       const cam = this.getCamera();
       const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newZoom));
       if (Math.abs(clamped - cam.zoom) < 0.001) return;
@@ -3188,10 +3717,6 @@
       cam.zoom = clamped;
       cam.panX = sx - wx * clamped;
       cam.panY = sy - wy * clamped;
-      if (this.replayState) {
-        this.replayState.targetPanX = cam.panX;
-        this.replayState.targetPanY = cam.panY;
-      }
       this.redrawStatic();
       this.redrawActiveOverlay();
       if (this.onCameraChange) this.onCameraChange(cam);
@@ -3199,14 +3724,11 @@
 
     resetCamera() {
       if (this.mode !== 'infinite') return;
+      this.cancelCameraEase();
       const cam = this.getCamera();
       cam.panX = 0;
       cam.panY = 0;
       cam.zoom = 1;
-      if (this.replayState) {
-        this.replayState.targetPanX = 0;
-        this.replayState.targetPanY = 0;
-      }
       this.redrawStatic();
       this.redrawActiveOverlay();
       if (this.onCameraChange) this.onCameraChange(cam);
@@ -3214,6 +3736,7 @@
 
     zoomToFitAll() {
       if (this.mode !== 'infinite') return;
+      this.cancelCameraEase();
       const cam = this.getCamera();
       const bounds = getSelectionBounds(this.boardData.strokes);
       if (!bounds) {
@@ -3227,10 +3750,6 @@
       cam.zoom = z;
       cam.panX = (this.cssWidth - bw * z) * 0.5 - bounds.minX * z;
       cam.panY = (this.cssHeight - bh * z) * 0.5 - bounds.minY * z;
-      if (this.replayState) {
-        this.replayState.targetPanX = cam.panX;
-        this.replayState.targetPanY = cam.panY;
-      }
       this.redrawStatic();
       this.redrawActiveOverlay();
       if (this.onCameraChange) this.onCameraChange(cam);
@@ -3254,6 +3773,7 @@
       const el = {
         id: nextStrokeId(),
         kind: 'image',
+        t: Date.now(),
         src,
         x: centerW.x - worldW * 0.5,
         y: centerW.y - worldH * 0.5,
@@ -3318,6 +3838,7 @@
       const el = {
         id: nextStrokeId(),
         kind: 'funcplot',
+        t: Date.now(),
         x: centerW.x - worldW * 0.5,
         y: centerW.y - worldH * 0.5,
         w: worldW,
@@ -3391,6 +3912,7 @@
       const el = {
         id: nextStrokeId(),
         kind: 'text',
+        t: Date.now(),
         text: clean,
         colorKey: colorKey || 'primary',
         fontSize: fs,
@@ -3439,6 +3961,7 @@
       for (const el of sel) {
         const copy = cloneElement(el);
         copy.id = nextStrokeId();
+        copy.t = Date.now();
         translateElement(copy, offset, offset);
         this.boardData.strokes.push(copy);
         newIds.add(copy.id);
@@ -3503,6 +4026,10 @@
     }
 
     redrawStatic() {
+      if (this.externalReplayFrame) {
+        this.renderReplayScene(this.externalReplayFrame);
+        return;
+      }
       if (this.replayState) {
         this.renderReplayFrame();
         return;
@@ -3536,165 +4063,46 @@
     }
 
     // ======================================================================
-    // Read-only Stroke-by-Stroke Replay Controller (never mutates boardData)
+    // External Replay Scene Frame Renderer (drives single & cross-surface replay)
     // ======================================================================
-    isReplaying() {
-      return Boolean(this.replayState);
-    }
-
-    getReplayState() {
-      const rs = this.replayState;
-      if (!rs) {
-        return {
-          active: false,
-          playing: false,
-          completedCount: 0,
-          progress: 0,
-          currentIndex: 0,
-          total: (this.boardData.strokes || []).length,
-          speed: 1
-        };
-      }
-      const doneCount = rs.completedCount;
-      const progress = Math.min(rs.total, doneCount + (doneCount < rs.total ? (rs.inStrokeProgress || 0) : 0));
-      return {
-        active: true,
-        playing: rs.playing,
-        completedCount: doneCount,
-        progress,
-        currentIndex: Math.min(rs.total, doneCount + (rs.inStrokeProgress > 0 && doneCount < rs.total ? 1 : 0)),
-        total: rs.total,
-        speed: rs.speed
-      };
-    }
-
-    startReplay(options = {}) {
-      const strokes = this.boardData.strokes || [];
-      if (!strokes.length) return false;
-      if (this.replayState) this.stopReplay({ silent: true, restoreCamera: true });
-      this.clearSelection();
-      this.cancelActiveStroke();
-
-      const cam = this.getCamera();
-      const unitScale = this.getUnitScale();
-      const speed = Number.isFinite(options.speed) && options.speed > 0 ? options.speed : 1;
-      const durations = strokes.map(s => computeReplayStrokeDuration(s, unitScale));
-
-      this.replayState = {
-        playing: true,
-        speed,
-        total: strokes.length,
-        completedCount: 0,
-        inStrokeProgress: 0,
-        inPauseMs: 0,
-        durations,
-        lastTs: 0,
-        rafId: null,
-        origCamera: this.mode === 'infinite' ? { panX: cam.panX, panY: cam.panY, zoom: cam.zoom } : null,
-        targetPanX: this.mode === 'infinite' ? cam.panX : 0,
-        targetPanY: this.mode === 'infinite' ? cam.panY : 0,
-        lastFollowedIdx: -1,
-        onUpdate: typeof options.onUpdate === 'function' ? options.onUpdate : null,
-        onExit: typeof options.onExit === 'function' ? options.onExit : null
-      };
-
-      this.ensureReplayCameraForStroke(0);
-      this.renderReplayFrame();
-      this.notifyReplayUpdate();
-      this.scheduleReplayTick();
-      return true;
-    }
-
-    ensureReplayCameraForStroke(idx) {
-      const rs = this.replayState;
-      if (!rs || this.mode !== 'infinite' || this.cssWidth <= 0 || this.cssHeight <= 0) return;
-      if (rs.lastFollowedIdx === idx) return;
-      const stroke = (this.boardData.strokes || [])[idx];
-      if (!stroke) return;
-      rs.lastFollowedIdx = idx;
-      const b = getElementBounds(stroke, 1);
-      if (!b) return;
-      const cam = this.getCamera();
-      const margin = 56;
-      const cx = (b.minX + b.maxX) * 0.5;
-      const cy = (b.minY + b.maxY) * 0.5;
-      const scx = cx * cam.zoom + rs.targetPanX;
-      const scy = cy * cam.zoom + rs.targetPanY;
-      const outOfView = scx < margin || scx > this.cssWidth - margin || scy < margin || scy > this.cssHeight - margin;
-      if (outOfView) {
-        rs.targetPanX = this.cssWidth * 0.5 - cx * cam.zoom;
-        rs.targetPanY = this.cssHeight * 0.5 - cy * cam.zoom;
-      }
-    }
-
-    notifyReplayUpdate() {
-      const rs = this.replayState;
-      if (rs && rs.onUpdate) {
-        try { rs.onUpdate(this.getReplayState()); } catch (_) {}
-      }
-    }
-
-    scheduleReplayTick() {
-      const rs = this.replayState;
-      if (!rs || !rs.playing || rs.rafId) return;
-      rs.lastTs = typeof performance !== 'undefined' ? performance.now() : Date.now();
-      const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn => setTimeout(() => fn(Date.now()), 16));
-      rs.rafId = raf((ts) => this.tickReplay(ts));
-    }
-
-    tickReplay(ts) {
-      const rs = this.replayState;
-      if (!rs) return;
-      rs.rafId = null;
-      if (!rs.playing) return;
-
-      const now = Number.isFinite(ts) ? ts : Date.now();
-      const dt = Math.min(80, Math.max(0, now - (rs.lastTs || now)));
-      rs.lastTs = now;
-
-      // Smooth infinite-canvas camera follow easing
-      if (this.mode === 'infinite') {
-        const cam = this.getCamera();
-        const ease = 0.16;
-        if (Math.abs(rs.targetPanX - cam.panX) > 0.5 || Math.abs(rs.targetPanY - cam.panY) > 0.5) {
-          cam.panX += (rs.targetPanX - cam.panX) * ease;
-          cam.panY += (rs.targetPanY - cam.panY) * ease;
-        }
-      }
-
-      if (rs.completedCount >= rs.total) {
-        rs.playing = false;
-        this.renderReplayFrame();
-        this.notifyReplayUpdate();
+    setExternalReplayFrame(frameSpec) {
+      if (!frameSpec) {
+        this.clearExternalReplayFrame();
         return;
       }
-
-      if (rs.inPauseMs > 0) {
-        rs.inPauseMs = Math.max(0, rs.inPauseMs - dt * rs.speed);
-      } else {
-        const dur = Math.max(60, rs.durations[rs.completedCount] || 240);
-        rs.inStrokeProgress += (dt * rs.speed) / dur;
-        if (rs.inStrokeProgress >= 1) {
-          rs.completedCount++;
-          rs.inStrokeProgress = 0;
-          if (rs.completedCount < rs.total) {
-            rs.inPauseMs = REPLAY_PAUSE_MS;
-            this.ensureReplayCameraForStroke(rs.completedCount);
-          } else {
-            rs.playing = false;
-          }
-        }
+      if (this.replayState) {
+        this.stopReplay({ silent: true, restoreCamera: false });
       }
-
-      this.renderReplayFrame();
-      this.notifyReplayUpdate();
-      if (rs.playing) this.scheduleReplayTick();
+      this.clearSelection();
+      const visibleSet = frameSpec.visibleSet instanceof Set
+        ? frameSpec.visibleSet
+        : new Set(Array.isArray(frameSpec.visibleIndices) ? frameSpec.visibleIndices : []);
+      const backdropSet = frameSpec.backdropSet instanceof Set
+        ? frameSpec.backdropSet
+        : new Set(Array.isArray(frameSpec.backdropIndices) ? frameSpec.backdropIndices : []);
+      this.externalReplayFrame = {
+        visibleSet,
+        backdropSet,
+        activeStrokeIdx: Number.isInteger(frameSpec.activeStrokeIdx) ? frameSpec.activeStrokeIdx : -1,
+        activeProgress: Number.isFinite(frameSpec.activeProgress) ? frameSpec.activeProgress : 0,
+        showGhost: Boolean(frameSpec.showGhost)
+      };
+      this.syncPointerInteraction();
+      this.renderReplayScene(this.externalReplayFrame);
     }
 
-    renderReplayFrame() {
-      const rs = this.replayState;
+    clearExternalReplayFrame() {
+      if (!this.externalReplayFrame && !this.replayProtected) return;
+      this.externalReplayFrame = null;
+      this.replayProtected = false;
+      this.syncPointerInteraction();
+      this.redrawStatic();
+      this.redrawActiveOverlay();
+    }
+
+    renderReplayScene(scene) {
       const ctx = this.staticCtx;
-      if (!rs || !ctx || this.cssWidth <= 0) return;
+      if (!scene || !ctx || this.cssWidth <= 0) return;
       const cfg = this.getConfig();
       const theme = cfg.theme || 'light';
       const unitScale = this.getUnitScale();
@@ -3710,40 +4118,58 @@
         ctx.setTransform(this.dpr * cam.zoom, 0, 0, this.dpr * cam.zoom, this.dpr * cam.panX, this.dpr * cam.panY);
       }
 
-      const onImgLoad = () => { if (this.replayState) this.renderReplayFrame(); };
-      const doneCount = Math.min(rs.completedCount, strokes.length);
-      const activeIdx = doneCount < strokes.length && rs.inStrokeProgress > 0 ? doneCount : -1;
+      const onImgLoad = () => {
+        if (this.externalReplayFrame || this.replayState) this.redrawStatic();
+      };
+      const visibleSet = scene.visibleSet;
+      const backdropSet = scene.backdropSet;
+      const activeIdx = (scene.activeStrokeIdx >= 0 && scene.activeStrokeIdx < strokes.length && scene.activeProgress > 0)
+        ? scene.activeStrokeIdx
+        : -1;
       let activeTip = null;
 
-      // Pass 1: Backdrop elements (image / funcplot) that are completed or currently fading in
-      for (let i = 0; i < doneCount; i++) {
+      // Pass 1: Persistent reference diagrams & completed media backdrops
+      for (let i = 0; i < strokes.length; i++) {
         const s = strokes[i];
-        if (s.kind === 'image' || s.kind === 'funcplot') {
+        if (!s || (s.kind !== 'image' && s.kind !== 'funcplot')) continue;
+        if (backdropSet.has(i) || visibleSet.has(i)) {
           drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
-        }
-      }
-      if (activeIdx !== -1) {
-        const s = strokes[activeIdx];
-        if (s.kind === 'image' || s.kind === 'funcplot') {
-          drawStrokeReplayPartial(ctx, s, rs.inStrokeProgress, unitScale, theme, onImgLoad);
+        } else if (i === activeIdx) {
+          drawStrokeReplayPartial(ctx, s, scene.activeProgress, unitScale, theme, onImgLoad);
         }
       }
 
-      // Pass 2: Annotation strokes, shapes & text
-      for (let i = 0; i < doneCount; i++) {
+      // Pass 2: Ghost watermark preview of upcoming strokes (teacher perspective guide)
+      if (scene.showGhost) {
+        const ghostAlpha = theme === 'dark' ? 0.16 : 0.13;
+        ctx.save();
+        ctx.globalAlpha = ghostAlpha;
+        for (let i = 0; i < strokes.length; i++) {
+          if (backdropSet.has(i) || visibleSet.has(i)) continue;
+          const s = strokes[i];
+          if (!s || s.kind === 'image' || s.kind === 'funcplot') continue;
+          drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+        }
+        ctx.restore();
+      }
+
+      // Pass 3: Completed annotation strokes, shapes & text
+      for (let i = 0; i < strokes.length; i++) {
         const s = strokes[i];
-        if (s.kind !== 'image' && s.kind !== 'funcplot') {
+        if (!s || s.kind === 'image' || s.kind === 'funcplot') continue;
+        if (visibleSet.has(i)) {
           drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
         }
       }
+
+      // Pass 4: Currently tracing partial stroke + glowing pen-tip indicator
       if (activeIdx !== -1) {
         const s = strokes[activeIdx];
-        if (s.kind !== 'image' && s.kind !== 'funcplot') {
-          activeTip = drawStrokeReplayPartial(ctx, s, rs.inStrokeProgress, unitScale, theme, onImgLoad);
+        if (s && s.kind !== 'image' && s.kind !== 'funcplot') {
+          activeTip = drawStrokeReplayPartial(ctx, s, scene.activeProgress, unitScale, theme, onImgLoad);
         }
       }
 
-      // Soft pen-tip indicator dot while actively tracing a stroke (constant screen size & stroke ink color)
       if (activeTip && Number.isFinite(activeTip.tipX) && Number.isFinite(activeTip.tipY)) {
         const activeStroke = activeIdx !== -1 ? strokes[activeIdx] : null;
         const tipColor = activeStroke
@@ -3751,24 +4177,215 @@
           : (theme === 'dark' ? '#64D2FF' : '#0071E3');
         const invZoom = this.mode === 'infinite' ? (1 / Math.max(0.25, this.getCamera().zoom)) : 1;
         ctx.save();
-        ctx.globalAlpha = 0.24;
+        ctx.globalAlpha = 0.25;
         ctx.fillStyle = tipColor;
         ctx.beginPath();
-        ctx.arc(activeTip.tipX, activeTip.tipY, 9 * invZoom, 0, Math.PI * 2);
+        ctx.arc(activeTip.tipX, activeTip.tipY, 9.5 * invZoom, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 0.95;
+        ctx.globalAlpha = 0.96;
         ctx.beginPath();
-        ctx.arc(activeTip.tipX, activeTip.tipY, 3.8 * invZoom, 0, Math.PI * 2);
+        ctx.arc(activeTip.tipX, activeTip.tipY, 4 * invZoom, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
       ctx.restore();
     }
 
+    // ======================================================================
+    // Standalone Step-Clustered Replay Controller (never mutates boardData)
+    // ======================================================================
+    isReplaying() {
+      return Boolean(this.replayState);
+    }
+
+    getReplayState() {
+      const rs = this.replayState;
+      if (!rs) {
+        const plan = buildBoardReplayPlan(this.boardData.strokes || [], this.getUnitScale(), {
+          mode: this.mode,
+          refWidth: this.boardData?.anchorMeta?.refWidth
+        });
+        return {
+          active: false,
+          playing: false,
+          completedCount: 0,
+          progress: 0,
+          currentIndex: 0,
+          total: plan.items.length,
+          stepIndex: 0,
+          stepTotal: plan.steps.length,
+          awaitingNextStep: false,
+          stepPause: false,
+          showGhost: false,
+          speed: 1
+        };
+      }
+      const doneCount = rs.completedCount;
+      const progress = Math.min(rs.total, doneCount + (doneCount < rs.total ? (rs.inStrokeProgress || 0) : 0));
+      let stepIdx = rs.steps.length;
+      if (doneCount < rs.total) {
+        const curItem = rs.items[doneCount];
+        stepIdx = curItem ? (curItem.stepIndex + (rs.inStrokeProgress > 0 || doneCount > rs.steps[curItem.stepIndex].itemStart ? 1 : 0)) : 0;
+      }
+      return {
+        active: true,
+        playing: rs.playing,
+        completedCount: doneCount,
+        progress,
+        currentIndex: Math.min(rs.total, doneCount + (rs.inStrokeProgress > 0 && doneCount < rs.total ? 1 : 0)),
+        total: rs.total,
+        stepIndex: Math.min(rs.steps.length, stepIdx),
+        stepTotal: rs.steps.length,
+        awaitingNextStep: Boolean(!rs.playing && doneCount > 0 && doneCount < rs.total && rs.stepPause),
+        stepPause: Boolean(rs.stepPause),
+        showGhost: Boolean(rs.showGhost),
+        speed: rs.speed
+      };
+    }
+
+    startReplay(options = {}) {
+      const strokes = this.boardData.strokes || [];
+      if (!strokes.length) return false;
+      if (this.replayState) this.stopReplay({ silent: true, restoreCamera: false });
+      this.externalReplayFrame = null;
+      this.clearSelection();
+      this.cancelActiveStroke();
+
+      const cam = this.getCamera();
+      const unitScale = this.getUnitScale();
+      const plan = buildBoardReplayPlan(strokes, unitScale, {
+        mode: this.mode,
+        refWidth: this.boardData?.anchorMeta?.refWidth,
+        pinBackdrop: options.pinBackdrop !== false
+      });
+      if (!plan.items.length) return false;
+      const speed = Number.isFinite(options.speed) && options.speed > 0 ? options.speed : 1;
+
+      this.replayState = {
+        playing: true,
+        speed,
+        stepPause: Boolean(options.stepPause),
+        showGhost: Boolean(options.showGhost),
+        backdropSet: new Set(plan.backdropIndices),
+        items: plan.items,
+        steps: plan.steps,
+        total: plan.items.length,
+        completedCount: 0,
+        inStrokeProgress: 0,
+        inPauseMs: 0,
+        lastTs: 0,
+        rafId: null,
+        origCamera: this.mode === 'infinite' ? { panX: cam.panX, panY: cam.panY, zoom: cam.zoom } : null,
+        lastFollowedStepIdx: -1,
+        onUpdate: typeof options.onUpdate === 'function' ? options.onUpdate : null,
+        onExit: typeof options.onExit === 'function' ? options.onExit : null
+      };
+
+      this.syncPointerInteraction();
+      this.ensureReplayCameraForItem(0);
+      this.renderReplayFrame();
+      this.notifyReplayUpdate();
+      this.scheduleReplayTick();
+      return true;
+    }
+
+    ensureReplayCameraForItem(itemIdx, immediate = false) {
+      const rs = this.replayState;
+      if (!rs) return;
+      const item = rs.items[Math.max(0, Math.min(rs.total - 1, itemIdx))];
+      if (!item) return;
+      const step = rs.steps[item.stepIndex];
+      if (!step) return;
+      if (!immediate && rs.lastFollowedStepIdx === step.stepIndex) return;
+      rs.lastFollowedStepIdx = step.stepIndex;
+      this.ensureWorldBoundsInView(step.worldBounds, { immediate });
+    }
+
+    notifyReplayUpdate() {
+      const rs = this.replayState;
+      if (rs && rs.onUpdate) {
+        try { rs.onUpdate(this.getReplayState()); } catch (_) {}
+      }
+    }
+
+    scheduleReplayTick() {
+      const rs = this.replayState;
+      if (!rs || !rs.playing || rs.rafId) return;
+      const raf = typeof requestAnimationFrame === 'function'
+        ? requestAnimationFrame
+        : (fn => setTimeout(() => fn(typeof performance !== 'undefined' ? performance.now() : Date.now()), 16));
+      rs.rafId = raf((ts) => this.tickReplay(ts));
+    }
+
+    tickReplay(ts) {
+      const rs = this.replayState;
+      if (!rs) return;
+      rs.rafId = null;
+      if (!rs.playing) return;
+
+      const now = Number.isFinite(ts) ? ts : (typeof performance !== 'undefined' ? performance.now() : Date.now());
+      const dt = rs.lastTs > 0 ? Math.min(80, Math.max(0, now - rs.lastTs)) : 16;
+      rs.lastTs = now;
+
+      if (rs.completedCount >= rs.total) {
+        rs.playing = false;
+        this.renderReplayFrame();
+        this.notifyReplayUpdate();
+        return;
+      }
+
+      if (rs.inPauseMs > 0) {
+        rs.inPauseMs = Math.max(0, rs.inPauseMs - dt * rs.speed);
+      } else {
+        const curItem = rs.items[rs.completedCount];
+        const dur = Math.max(40, curItem ? curItem.durationMs : 150);
+        rs.inStrokeProgress += (dt * rs.speed) / dur;
+        if (rs.inStrokeProgress >= 1) {
+          rs.completedCount++;
+          rs.inStrokeProgress = 0;
+          if (rs.completedCount < rs.total) {
+            if (curItem && curItem.isStepEnd && rs.stepPause) {
+              rs.playing = false;
+            } else {
+              rs.inPauseMs = curItem ? curItem.pauseAfterMs : 30;
+              this.ensureReplayCameraForItem(rs.completedCount);
+            }
+          } else {
+            rs.playing = false;
+          }
+        }
+      }
+
+      this.renderReplayFrame();
+      this.notifyReplayUpdate();
+      if (rs.playing) this.scheduleReplayTick();
+    }
+
+    renderReplayFrame() {
+      const rs = this.replayState;
+      if (!rs) return;
+      const doneCount = Math.min(rs.completedCount, rs.total);
+      const visibleSet = new Set();
+      for (let i = 0; i < doneCount; i++) {
+        visibleSet.add(rs.items[i].strokeIdx);
+      }
+      const activeStrokeIdx = (doneCount < rs.total && rs.inStrokeProgress > 0)
+        ? rs.items[doneCount].strokeIdx
+        : -1;
+      this.renderReplayScene({
+        visibleSet,
+        backdropSet: rs.backdropSet,
+        activeStrokeIdx,
+        activeProgress: rs.inStrokeProgress,
+        showGhost: rs.showGhost
+      });
+    }
+
     pauseReplay() {
       const rs = this.replayState;
       if (!rs) return;
       rs.playing = false;
+      rs.lastTs = 0;
       if (rs.rafId) {
         if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rs.rafId);
         else clearTimeout(rs.rafId);
@@ -3785,10 +4402,13 @@
         rs.completedCount = 0;
         rs.inStrokeProgress = 0;
         rs.inPauseMs = 0;
-        rs.lastFollowedIdx = -1;
-        this.ensureReplayCameraForStroke(0);
+        rs.lastFollowedStepIdx = -1;
+        this.ensureReplayCameraForItem(0);
+      } else {
+        this.ensureReplayCameraForItem(rs.completedCount);
       }
       rs.playing = true;
+      rs.lastTs = 0;
       this.notifyReplayUpdate();
       this.scheduleReplayTick();
     }
@@ -3807,8 +4427,8 @@
       rs.completedCount = 0;
       rs.inStrokeProgress = 0;
       rs.inPauseMs = 0;
-      rs.lastFollowedIdx = -1;
-      this.ensureReplayCameraForStroke(0);
+      rs.lastFollowedStepIdx = -1;
+      this.ensureReplayCameraForItem(0);
       rs.playing = true;
       this.renderReplayFrame();
       this.notifyReplayUpdate();
@@ -3822,42 +4442,103 @@
       this.notifyReplayUpdate();
     }
 
-    stepReplay(delta) {
+    setReplayStepPause(enabled) {
       const rs = this.replayState;
       if (!rs) return;
-      this.pauseReplay();
-      const nextCount = Math.max(0, Math.min(rs.total, rs.completedCount + (delta > 0 ? 1 : -1)));
-      rs.completedCount = nextCount;
-      rs.inStrokeProgress = 0;
-      rs.inPauseMs = 0;
-      if (nextCount > 0) {
-        rs.lastFollowedIdx = -1;
-        this.ensureReplayCameraForStroke(Math.min(rs.total - 1, nextCount - 1));
-        if (this.mode === 'infinite') {
-          const cam = this.getCamera();
-          cam.panX = rs.targetPanX;
-          cam.panY = rs.targetPanY;
-        }
-      }
+      rs.stepPause = Boolean(enabled);
+      this.notifyReplayUpdate();
+    }
+
+    setReplayShowGhost(enabled) {
+      const rs = this.replayState;
+      if (!rs) return;
+      rs.showGhost = Boolean(enabled);
       this.renderReplayFrame();
       this.notifyReplayUpdate();
     }
 
-    seekReplay(strokeCount) {
+    stepReplay(delta, options = {}) {
       const rs = this.replayState;
       if (!rs) return;
-      const target = Math.max(0, Math.min(rs.total, Math.round(strokeCount)));
-      rs.completedCount = target;
-      rs.inStrokeProgress = 0;
-      rs.inPauseMs = 0;
-      if (target > 0) {
-        rs.lastFollowedIdx = -1;
-        this.ensureReplayCameraForStroke(Math.min(rs.total - 1, target - 1));
-        if (this.mode === 'infinite') {
-          const cam = this.getCamera();
-          cam.panX = rs.targetPanX;
-          cam.panY = rs.targetPanY;
+      if (options.byStroke) {
+        this.pauseReplay();
+        const nextCount = Math.max(0, Math.min(rs.total, rs.completedCount + (delta > 0 ? 1 : -1)));
+        rs.completedCount = nextCount;
+        rs.inStrokeProgress = 0;
+        rs.inPauseMs = 0;
+        if (nextCount > 0) {
+          rs.lastFollowedStepIdx = -1;
+          this.ensureReplayCameraForItem(Math.min(rs.total - 1, nextCount - 1));
         }
+        this.renderReplayFrame();
+        this.notifyReplayUpdate();
+        return;
+      }
+
+      if (delta > 0) {
+        if (rs.completedCount >= rs.total) return;
+        const curItem = rs.items[rs.completedCount];
+        const curStep = curItem ? rs.steps[curItem.stepIndex] : null;
+        if (!curStep) return;
+        // If mid-animation inside a step, instant-finish current step and pause; if paused at boundary in stepPause mode, animate next step!
+        const atStepBoundary = rs.completedCount === curStep.itemStart && rs.inStrokeProgress <= 0.001;
+        if (!rs.playing && rs.stepPause && atStepBoundary) {
+          this.ensureReplayCameraForItem(rs.completedCount);
+          rs.playing = true;
+          this.notifyReplayUpdate();
+          this.scheduleReplayTick();
+          return;
+        }
+        this.pauseReplay();
+        rs.completedCount = curStep.itemEnd + 1;
+        rs.inStrokeProgress = 0;
+        rs.inPauseMs = 0;
+        rs.lastFollowedStepIdx = -1;
+        this.ensureReplayCameraForItem(curStep.itemEnd);
+        this.renderReplayFrame();
+        this.notifyReplayUpdate();
+      } else {
+        this.pauseReplay();
+        if (rs.completedCount <= 0 && rs.inStrokeProgress <= 0) return;
+        let targetItemCount = 0;
+        if (rs.completedCount >= rs.total) {
+          const lastStep = rs.steps[rs.steps.length - 1];
+          targetItemCount = lastStep ? lastStep.itemStart : 0;
+        } else {
+          const curItem = rs.items[rs.completedCount];
+          const curStepIdx = curItem ? curItem.stepIndex : 0;
+          const curStep = rs.steps[curStepIdx];
+          if (curStep && (rs.completedCount > curStep.itemStart || rs.inStrokeProgress > 0.02)) {
+            targetItemCount = curStep.itemStart;
+          } else if (curStepIdx > 0) {
+            targetItemCount = rs.steps[curStepIdx - 1].itemStart;
+          } else {
+            targetItemCount = 0;
+          }
+        }
+        rs.completedCount = targetItemCount;
+        rs.inStrokeProgress = 0;
+        rs.inPauseMs = 0;
+        rs.lastFollowedStepIdx = -1;
+        this.ensureReplayCameraForItem(Math.max(0, targetItemCount));
+        this.renderReplayFrame();
+        this.notifyReplayUpdate();
+      }
+    }
+
+    seekReplay(itemPos) {
+      const rs = this.replayState;
+      if (!rs) return;
+      const clamped = Math.max(0, Math.min(rs.total, Number(itemPos) || 0));
+      const whole = Math.floor(clamped);
+      const frac = clamped - whole;
+      rs.completedCount = whole;
+      rs.inStrokeProgress = whole < rs.total ? frac : 0;
+      rs.inPauseMs = 0;
+      if (rs.total > 0) {
+        const focusIdx = whole < rs.total ? whole : (rs.total - 1);
+        rs.lastFollowedStepIdx = -1;
+        this.ensureReplayCameraForItem(focusIdx);
       }
       this.renderReplayFrame();
       this.notifyReplayUpdate();
@@ -3871,16 +4552,18 @@
         else clearTimeout(rs.rafId);
         rs.rafId = null;
       }
+      this.cancelCameraEase();
       const origCam = rs.origCamera;
       const onExit = rs.onExit;
       this.replayState = null;
-      if (options.restoreCamera !== false && this.mode === 'infinite' && origCam) {
+      if (options.restoreCamera === true && this.mode === 'infinite' && origCam) {
         const cam = this.getCamera();
         cam.panX = origCam.panX;
         cam.panY = origCam.panY;
         cam.zoom = origCam.zoom;
         if (this.onCameraChange) this.onCameraChange(cam);
       }
+      this.syncPointerInteraction();
       this.redrawStatic();
       this.redrawActiveOverlay();
       if (!options.silent && typeof onExit === 'function') {
@@ -4172,6 +4855,7 @@
     handleWheel(e) {
       if (this.mode !== 'infinite') return;
       e.preventDefault();
+      this.cancelCameraEase();
       const pt = this.getLocalCoords(e);
       if (e.ctrlKey || e.metaKey) {
         const factor = e.deltaY < 0 ? 1.1 : 0.91;
@@ -4180,24 +4864,60 @@
         const cam = this.getCamera();
         cam.panX -= e.deltaX;
         cam.panY -= e.deltaY;
-        if (this.replayState) {
-          this.replayState.targetPanX = cam.panX;
-          this.replayState.targetPanY = cam.panY;
-        }
         this.redrawStatic();
         this.redrawActiveOverlay();
-        if (!this.replayState && this.onCameraChange) this.onCameraChange(cam);
+        if (this.onCameraChange) this.onCameraChange(cam);
       }
     }
 
     handlePointerDown(e) {
       const cfg = this.getConfig();
       const isPenEraser = e.pointerType === 'pen' && (e.button === 5 || (e.buttons & 32) !== 0);
+      const protectedReplay = this.isReplayProtected();
+
+      // Track multi-touch pointers for two-finger pan & pinch-to-zoom on infinite canvas
+      if (this.mode === 'infinite' && e.pointerType === 'touch') {
+        const tPt = this.getLocalCoords(e);
+        this._touchPts.set(e.pointerId, tPt);
+        if (this._touchPts.size === 2) {
+          e.preventDefault();
+          e.stopPropagation();
+          this.cancelCameraEase();
+          if (this.isDrawing || this.isLassoDrawing || this.spaceInsertOp || this.transformOp) {
+            this.cancelActiveStroke();
+          }
+          if (this.laserActive) {
+            this.laserActive = false;
+            this.laserPoints = [];
+            this.laserHoverPoint = null;
+            this.clearActiveLayer();
+          }
+          this.isPanning = false;
+          const pts = Array.from(this._touchPts.values());
+          const midX = (pts[0].x + pts[1].x) * 0.5;
+          const midY = (pts[0].y + pts[1].y) * 0.5;
+          const dist = Math.max(12, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+          const cam = this.getCamera();
+          this._pinchState = {
+            startMidX: midX,
+            startMidY: midY,
+            startDist: dist,
+            origZoom: cam.zoom,
+            origPanX: cam.panX,
+            origPanY: cam.panY,
+            anchorWX: (midX - cam.panX) / cam.zoom,
+            anchorWY: (midY - cam.panY) / cam.zoom
+          };
+          try { this.activeCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+          return;
+        }
+      }
 
       // Middle mouse button or Space-hold or Hand tool -> Pan infinite canvas (allowed even during replay!)
       if (this.mode === 'infinite' && !isPenEraser && (e.button === 1 || cfg.spacePanning || cfg.tool === 'hand')) {
         e.preventDefault();
         e.stopPropagation();
+        this.cancelCameraEase();
         this.syncSize();
         this.isPanning = true;
         this.activePointerId = e.pointerId;
@@ -4208,14 +4928,23 @@
         return;
       }
 
-      // 回放状态下用户一旦落笔书写/擦除/框选（排除纯激光笔指点与鼠标右键），立即无缝退出回放并保持当前相机落笔续写
-      const isPrimaryOrPen = isPenEraser || e.pointerType !== 'mouse' || e.button === 0;
-      if (this.isReplaying() && isPrimaryOrPen) {
-        const isLaserOnly = cfg.tool === 'laser' && !isPenEraser;
-        const willDrawOrEdit = isPenEraser || (cfg.tool !== 'cursor' && !isLaserOnly) || (this.autoPenOnStylus && (e.pointerType === 'pen' || e.button === 0));
-        if (willDrawOrEdit) {
-          this.stopReplay({ reason: 'user-draw', restoreCamera: false });
+      // 防误触激光指点保护：回放期间任何单指触控、数位笔或鼠标左键点击/划动均化身为只读激光笔，绝不误退回放或乱留墨点
+      if (protectedReplay) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (this.mode === 'infinite' || cfg.tool === 'laser' || e.pointerType !== 'touch') {
+          e.preventDefault();
         }
+        e.stopPropagation();
+        this.syncSize();
+        const pt = this.getLocalCoords(e);
+        this.activePointerId = e.pointerId;
+        if (this.mode === 'infinite' || e.pointerType !== 'touch') {
+          try { this.activeCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        this.laserActive = true;
+        this.laserHoverPoint = { x: pt.x, y: pt.y };
+        this.addLaserPoint(pt.x, pt.y, true);
+        return;
       }
 
       // Auto-activate pen on right scratchpad when stylus touches in cursor mode
@@ -4286,6 +5015,7 @@
             for (const el of selEls) {
               const copy = cloneElement(el);
               copy.id = nextStrokeId();
+              copy.t = Date.now();
               this.boardData.strokes.push(copy);
               clonedIds.add(copy.id);
             }
@@ -4339,6 +5069,7 @@
         this.currentStroke = {
           id: nextStrokeId(),
           kind: strokeKind,
+          t: Date.now(),
           colorKey: activeCfg.colorKey,
           width: activeCfg.width,
           x1: snappedStart.x,
@@ -4356,6 +5087,7 @@
       this.currentStroke = {
         id: nextStrokeId(),
         kind: strokeKind === 'highlighter' ? 'highlighter' : 'pen',
+        t: Date.now(),
         colorKey: activeCfg.colorKey,
         width: activeCfg.width,
         usePressure: Boolean(activeCfg.pressureEnabled && e.pointerType === 'pen' && strokeKind === 'pen'),
@@ -4386,6 +5118,29 @@
 
     handlePointerMove(e) {
       const cfg = this.getConfig();
+      const protectedReplay = this.isReplayProtected();
+
+      // Two-finger touch pan & pinch-to-zoom on infinite canvas
+      if (this.mode === 'infinite' && e.pointerType === 'touch' && this._touchPts.has(e.pointerId)) {
+        this._touchPts.set(e.pointerId, this.getLocalCoords(e));
+        if (this._pinchState && this._touchPts.size >= 2) {
+          e.preventDefault();
+          const pts = Array.from(this._touchPts.values());
+          const midX = (pts[0].x + pts[1].x) * 0.5;
+          const midY = (pts[0].y + pts[1].y) * 0.5;
+          const dist = Math.max(12, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+          const ps = this._pinchState;
+          const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, ps.origZoom * (dist / ps.startDist)));
+          const cam = this.getCamera();
+          cam.zoom = nextZoom;
+          cam.panX = midX - ps.anchorWX * nextZoom;
+          cam.panY = midY - ps.anchorWY * nextZoom;
+          this.redrawStatic();
+          this.redrawActiveOverlay();
+          if (this.onCameraChange) this.onCameraChange(cam);
+          return;
+        }
+      }
 
       // Panning active
       if (this.isPanning && e.pointerId === this.activePointerId) {
@@ -4394,18 +5149,14 @@
         const cam = this.getCamera();
         cam.panX = this.panOrigCam.panX + (pt.x - this.panStart.x);
         cam.panY = this.panOrigCam.panY + (pt.y - this.panStart.y);
-        if (this.replayState) {
-          this.replayState.targetPanX = cam.panX;
-          this.replayState.targetPanY = cam.panY;
-        }
         this.redrawStatic();
         this.redrawActiveOverlay();
-        if (!this.replayState && this.onCameraChange) this.onCameraChange(cam);
+        if (this.onCameraChange) this.onCameraChange(cam);
         return;
       }
 
-      // Laser pointer (hover dot + drag trail)
-      if (cfg.tool === 'laser') {
+      // Laser pointer (hover dot + drag trail, including protected replay anti-mis-touch laser mode)
+      if (cfg.tool === 'laser' || (protectedReplay && !cfg.spacePanning && cfg.tool !== 'hand')) {
         this.syncSize();
         const events = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
         const lastEv = events[events.length - 1] || e;
@@ -4413,7 +5164,9 @@
         this.laserHoverPoint = { x: headPt.x, y: headPt.y };
 
         if (this.laserActive) {
-          e.preventDefault();
+          if (this.mode === 'infinite' || cfg.tool === 'laser' || e.pointerType !== 'touch') {
+            e.preventDefault();
+          }
           for (const ce of events) {
             const pt = this.getLocalCoords(ce);
             this.addLaserPoint(pt.x, pt.y, false);
@@ -4597,6 +5350,17 @@
     handlePointerUp(e) {
       this.clearHoldTimer();
 
+      if (e && e.pointerType === 'touch' && this._touchPts.has(e.pointerId)) {
+        this._touchPts.delete(e.pointerId);
+        if (this._pinchState) {
+          try { this.activeCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          if (this._touchPts.size < 2) {
+            this._pinchState = null;
+          }
+          return;
+        }
+      }
+
       if (this.isPanning) {
         this.isPanning = false;
         try { if (this.activePointerId !== null) this.activeCanvas.releasePointerCapture(this.activePointerId); } catch (_) {}
@@ -4606,6 +5370,10 @@
 
       if (this.laserActive) {
         this.laserActive = false;
+        if (e && e.pointerType === 'touch') {
+          this.laserHoverPoint = null;
+          this.scheduleLaserRender();
+        }
         try { if (this.activePointerId !== null) this.activeCanvas.releasePointerCapture(this.activePointerId); } catch (_) {}
         this.activePointerId = null;
         return;
@@ -4889,7 +5657,12 @@
     }
 
     destroy() {
-      if (this.isReplaying()) this.stopReplay({ silent: true, restoreCamera: true });
+      if (this.isReplaying()) this.stopReplay({ silent: true, restoreCamera: false });
+      this.cancelCameraEase();
+      this.externalReplayFrame = null;
+      this.replayProtected = false;
+      this._touchPts.clear();
+      this._pinchState = null;
       this.clearHoldTimer();
       if (this.laserRaf) cancelAnimationFrame(this.laserRaf);
       if (this._resizeObserver) this._resizeObserver.disconnect();
@@ -5112,6 +5885,8 @@
     validateInkPackPayload,
     importInkPackPayload,
     computeReplayStrokeDuration,
+    extractStrokeOrderMeta,
+    buildBoardReplayPlan,
     drawStrokeReplayPartial,
     preloadBoardImages,
     sanitizeAnchorMeta,

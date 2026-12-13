@@ -139,12 +139,23 @@
     packImportPending: null,
     packImportMode: 'restore', // 'restore' | 'merge'
     packImportOverwrite: true,
-    // Stroke-by-stroke replay (Plan A)
-    replayTarget: null, // null | 'scratch' | 'stem' | 'compareStem'
+    // Intelligent Step-Clustered & Cross-Surface Linked Replay
+    replayTarget: null, // null | 'all' | 'stem' | 'compareStem' | 'scratch:0' ...
+    replaySession: null,
+    replayHudPos: null,
+    replayShowGhost: false,
+    replayStepPause: (() => {
+      try {
+        const raw = localStorage.getItem('sp_replay_step_pause_v1');
+        if (raw === '0') return false;
+        if (raw === '1') return true;
+      } catch (_) {}
+      return true;
+    })(),
     replaySpeed: (() => {
       try {
         const saved = parseFloat(localStorage.getItem('sp_replay_speed_v1'));
-        if ([0.75, 1, 2].includes(saved)) return saved;
+        if ([0.75, 1, 1.5, 2, 3].includes(saved)) return saved === 0.75 ? 1 : saved;
       } catch (_) {}
       return 1;
     })(),
@@ -315,8 +326,6 @@
   function destroySurfaces() {
     hideTextInputPopover();
     hideLassoActionBar();
-    removeReplayCapsuleDom();
-    spState.replayTarget = null;
     if (spState.stemSurface) {
       spState.stemSurface.destroy();
       spState.stemSurface = null;
@@ -446,6 +455,7 @@
     spState.navOpen = false;
     spState.exportMenuOpen = false;
     spState.handoutModalOpen = false;
+    stopBoardReplay({ silent: true });
     spState.packTitle = '';
     spState.packImportPending = null;
     spState.replayTarget = null;
@@ -478,12 +488,14 @@
     if (document.fullscreenElement) {
       try { document.exitFullscreen(); } catch (_) {}
     }
+    stopBoardReplay({ silent: true });
     destroySurfaces();
     spState.isOpen = false;
     spState.spacePanning = false;
     spState.navOpen = false;
     spState.exportMenuOpen = false;
     spState.handoutModalOpen = false;
+    stopBoardReplay({ silent: true });
     spState.packTitle = '';
     spState.packImportPending = null;
     spState.replayTarget = null;
@@ -798,6 +810,12 @@
   }
 
   function setInkTool(tool) {
+    if (isAnyReplayActive() && tool !== 'hand' && tool !== 'laser' && tool !== 'cursor') {
+      if (typeof showToast === 'function') {
+        showToast('回放防误触保护中（触屏默认为激光笔），点回放栏「✎ 续写」即可退出并修改', 'info');
+      }
+      return;
+    }
     hideTextInputPopover();
     spState.inkTool = tool;
     if (window.SpotlightInk && window.SpotlightInk.SHAPE_TOOLS.includes(tool)) {
@@ -815,6 +833,10 @@
 
   function setInkColor(colorKey) {
     spState.inkColorKey = colorKey;
+    if (isAnyReplayActive()) {
+      syncInkToolbarUi();
+      return;
+    }
     if (spState.activeSelectionSurface && spState.activeSelectionSurface.selectedIds.size > 0) {
       spState.activeSelectionSurface.recolorSelection(colorKey);
       syncInkToolbarUi();
@@ -1255,6 +1277,7 @@
   }
 
   function performUndo() {
+    if (isAnyReplayActive()) return;
     const s = getActiveSurfaceForHistory('undo');
     if (s && s.undo()) {
       reconcileFuncPlotEditor();
@@ -1263,6 +1286,7 @@
   }
 
   function performRedo() {
+    if (isAnyReplayActive()) return;
     const s = getActiveSurfaceForHistory('redo');
     if (s && s.redo()) {
       reconcileFuncPlotEditor();
@@ -1271,6 +1295,7 @@
   }
 
   function performClear(targetName) {
+    if (isAnyReplayActive()) stopBoardReplay();
     let s = null;
     if (targetName === 'scratch') s = spState.scratchSurface;
     else if (targetName === 'stem') s = spState.stemSurface;
@@ -1304,9 +1329,13 @@
     if (!modal) return;
 
     const isShapeActive = window.SpotlightInk && window.SpotlightInk.SHAPE_TOOLS.includes(spState.inkTool);
+    const replayLocked = isAnyReplayActive();
+    const effectiveDisplayTool = replayLocked
+      ? ((spState.spacePanning || spState.inkTool === 'hand') ? 'hand' : 'laser')
+      : spState.inkTool;
     modal.querySelectorAll('[data-ink-tool]').forEach(btn => {
       const t = btn.getAttribute('data-ink-tool');
-      const active = t === 'shape-trigger' ? isShapeActive : (t === spState.inkTool);
+      const active = !replayLocked && t === 'shape-trigger' ? isShapeActive : (t === effectiveDisplayTool);
       btn.classList.toggle('is-active', active);
     });
 
@@ -1399,25 +1428,46 @@
       (spState.scratchSurface && spState.scratchSurface.boardData.strokes.length > 0)
     );
 
+    const replayLockedHistory = isAnyReplayActive();
     const undoBtn = modal.querySelector('#spInkUndo');
     const redoBtn = modal.querySelector('#spInkRedo');
     const clearBtn = modal.querySelector('#spInkClear');
-    if (undoBtn) undoBtn.disabled = !canUndo;
-    if (redoBtn) redoBtn.disabled = !canRedo;
-    if (clearBtn) clearBtn.disabled = !canClear;
+    if (undoBtn) undoBtn.disabled = replayLockedHistory || !canUndo;
+    if (redoBtn) redoBtn.disabled = replayLockedHistory || !canRedo;
+    if (clearBtn) clearBtn.disabled = replayLockedHistory || !canClear;
 
-    // 同步板书回放按钮可用状态
+    // 同步板书回放按钮可用状态（含分屏题干、当前演算页及全题串联入口）
+    const curQid = spState.playlistIds[spState.currentIndex];
+    const curInkRec = (curQid && window.SpotlightInk)
+      ? window.SpotlightInk.ensureQuestionInkRecord(curQid, spState.scopeKey)
+      : null;
+    const hasStemStrokes = Boolean(
+      (spState.stemSurface && spState.stemSurface.boardData.strokes.length > 0) ||
+      (curInkRec && curInkRec.stem?.strokes?.length > 0)
+    );
+    const hasScratchStrokes = Boolean(spState.scratchSurface && spState.scratchSurface.boardData.strokes.length > 0);
+    const nonEmptyPages = curInkRec && Array.isArray(curInkRec.scratchPages)
+      ? curInkRec.scratchPages.filter(pg => pg && Array.isArray(pg.strokes) && pg.strokes.length > 0).length
+      : (hasScratchStrokes ? 1 : 0);
+    const regionCnt = (hasStemStrokes ? 1 : 0) + nonEmptyPages;
+
     const replayScratchBtn = modal.querySelector('#spReplayScratchBtn');
     if (replayScratchBtn) {
-      const hasScratchStrokes = Boolean(spState.scratchSurface && spState.scratchSurface.boardData.strokes.length > 0);
       replayScratchBtn.disabled = !hasScratchStrokes;
+      const lblSpan = replayScratchBtn.querySelector('span');
+      if (lblSpan) lblSpan.textContent = regionCnt >= 2 ? '回放本页' : '回放';
     }
-    const replayStemBtn = modal.querySelector('#spReplayStemBtn');
-    if (replayStemBtn) {
-      const hasStemStrokes = Boolean(spState.stemSurface && spState.stemSurface.boardData.strokes.length > 0);
-      replayStemBtn.classList.toggle('hidden', !hasStemStrokes);
-      replayStemBtn.classList.toggle('inline-flex', hasStemStrokes);
-    }
+    modal.querySelectorAll('.sp-replay-all-trigger').forEach(btn => {
+      const wantAll = btn.dataset.rpAlways === '1' ? regionCnt >= 1 : regionCnt >= 2;
+      btn.classList.toggle('hidden', !wantAll);
+      btn.classList.toggle('inline-flex', wantAll);
+    });
+    modal.querySelectorAll('.sp-replay-stem-trigger').forEach(btn => {
+      const isFloatingOverlay = btn.classList.contains('absolute');
+      const showBtn = hasStemStrokes && !(isFloatingOverlay && replayLockedHistory);
+      btn.classList.toggle('hidden', !showBtn);
+      btn.classList.toggle('inline-flex', showBtn);
+    });
     const replayCompareStemBtn = modal.querySelector('#spReplayCompareStemBtn');
     if (replayCompareStemBtn) {
       const hasCmpStrokes = Boolean(spState.compareStemSurface && spState.compareStemSurface.boardData.strokes.length > 0);
@@ -1425,7 +1475,7 @@
       replayCompareStemBtn.classList.toggle('inline-flex', hasCmpStrokes);
     }
 
-    modal.classList.toggle('is-drawing-mode', spState.inkTool !== 'cursor');
+    modal.classList.toggle('is-drawing-mode', isAnyReplayActive() || spState.inkTool !== 'cursor');
   }
 
   async function captureSpotlightBoard(btnEl) {
@@ -2589,12 +2639,14 @@
         spState.compareRevealLevel = 0;
         spState.compareDetailRevealCount = 1;
         spState.comparePickedOptionIdx = -1;
+        stopBoardReplay({ silent: true });
         spState.packImportPending = null;
         renderSpotlight();
         if (typeof showToast === 'function') {
           showToast(`已完整还原备课队列（${nextPlaylist.length} 题）与 ${res.importedCount} 题板书`, 'success');
         }
       } else {
+        stopBoardReplay({ silent: true });
         const res = await window.SpotlightInk.importInkPackPayload(pack, {
           targetScopeKey: spState.scopeKey,
           allowedQuestionIds: spState.playlistIds,
@@ -2679,23 +2731,12 @@
   }
 
   // ========================================================================
-  // 2. 板书“一笔一画”动态回放浮层控制（方案 A：单页只读回放）
+  // 2. 板书智能分步与全题串联回放导演引擎（支持跨左题干+多页演算板串联、分步自动暂停、底稿淡显与防误触激光）
   // ========================================================================
-  function getReplaySurface() {
-    if (spState.replayTarget === 'scratch' && spState.scratchSurface && spState.scratchSurface.isReplaying()) {
-      return spState.scratchSurface;
-    }
-    if (spState.replayTarget === 'stem' && spState.stemSurface && spState.stemSurface.isReplaying()) {
-      return spState.stemSurface;
-    }
-    if (spState.replayTarget === 'compareStem' && spState.compareStemSurface && spState.compareStemSurface.isReplaying()) {
-      return spState.compareStemSurface;
-    }
-    return null;
-  }
+  const REPLAY_SPEED_LIST = [1, 1.5, 2, 3];
 
   function isAnyReplayActive() {
-    return Boolean(getReplaySurface());
+    return Boolean(spState.replaySession);
   }
 
   function removeReplayCapsuleDom() {
@@ -2703,120 +2744,947 @@
     if (existing) existing.remove();
   }
 
-  function stopBoardReplay() {
-    const surf = getReplaySurface();
-    if (surf) {
-      surf.stopReplay({ restoreCamera: true });
-    }
-    spState.replayTarget = null;
-    removeReplayCapsuleDom();
-    syncInkToolbarUi();
+  function clearReplayPaneFocusHighlight() {
+    const modal = document.getElementById('classroomSpotlightModal');
+    if (!modal) return;
+    modal.querySelectorAll('.is-replay-focus-pane').forEach(el => el.classList.remove('is-replay-focus-pane'));
   }
 
-  function renderOrUpdateReplayCapsule(surf, info) {
-    if (!surf || !surf.hostEl || !info || !info.active) {
+  function stopBoardReplay(options = {}) {
+    const session = spState.replaySession;
+    if (session && session.rafId) {
+      if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(session.rafId);
+      else clearTimeout(session.rafId);
+      session.rafId = null;
+    }
+    spState.replaySession = null;
+    spState.replayTarget = null;
+    [spState.stemSurface, spState.compareStemSurface, spState.scratchSurface].forEach(surf => {
+      if (!surf) return;
+      if (typeof surf.clearExternalReplayFrame === 'function') surf.clearExternalReplayFrame();
+      else if (typeof surf.isReplaying === 'function' && surf.isReplaying()) surf.stopReplay({ silent: true, restoreCamera: false });
+    });
+    clearReplayPaneFocusHighlight();
+    removeReplayCapsuleDom();
+    if (!options.silent) {
+      syncInkToolbarUi();
+    }
+  }
+
+  function getMountedSurfaceForBoardId(boardId, activeScratchIdx) {
+    if (boardId === 'stem') return spState.stemSurface || null;
+    if (boardId === 'compareStem') return spState.compareStemSurface || null;
+    if (boardId && boardId.startsWith('scratch:')) {
+      const pIdx = parseInt(boardId.split(':')[1], 10);
+      if (pIdx === activeScratchIdx) return spState.scratchSurface || null;
+    }
+    return null;
+  }
+
+  function collectQuestionReplayCatalog(q, inkRec) {
+    const compareQ = (!isEnglishMode() && spState.compareQuestionId && q && spState.compareQuestionId !== q.id)
+      ? getQuestionById(spState.compareQuestionId)
+      : null;
+    const compareInkRec = (compareQ && window.SpotlightInk)
+      ? window.SpotlightInk.ensureQuestionInkRecord(compareQ.id, spState.scopeKey)
+      : null;
+
+    const mainBoards = [];
+    if (inkRec && Array.isArray(inkRec.stem?.strokes) && inkRec.stem.strokes.length > 0) {
+      mainBoards.push({
+        boardId: 'stem',
+        label: '题干',
+        kind: 'stem',
+        mode: 'anchored',
+        pageIdx: -1,
+        naturalRank: 0,
+        boardData: inkRec.stem,
+        unitScale: (spState.stemSurface && spState.stemSurface.cssWidth > 20)
+          ? spState.stemSurface.getUnitScale()
+          : (inkRec.stem?.anchorMeta?.refWidth || 820),
+        refWidth: inkRec.stem?.anchorMeta?.refWidth || 820
+      });
+    }
+    if (inkRec && Array.isArray(inkRec.scratchPages)) {
+      inkRec.scratchPages.forEach((pg, pIdx) => {
+        if (pg && Array.isArray(pg.strokes) && pg.strokes.length > 0) {
+          mainBoards.push({
+            boardId: `scratch:${pIdx}`,
+            label: `P${pIdx + 1}`,
+            kind: 'scratch',
+            mode: 'infinite',
+            pageIdx: pIdx,
+            naturalRank: 1 + pIdx,
+            boardData: pg,
+            unitScale: 1,
+            refWidth: 0
+          });
+        }
+      });
+    }
+
+    let compareBoard = null;
+    if (compareInkRec && Array.isArray(compareInkRec.stem?.strokes) && compareInkRec.stem.strokes.length > 0) {
+      compareBoard = {
+        boardId: 'compareStem',
+        label: '变式',
+        kind: 'compareStem',
+        mode: 'anchored',
+        pageIdx: -1,
+        naturalRank: 100,
+        boardData: compareInkRec.stem,
+        unitScale: (spState.compareStemSurface && spState.compareStemSurface.cssWidth > 20)
+          ? spState.compareStemSurface.getUnitScale()
+          : (compareInkRec.stem?.anchorMeta?.refWidth || 820),
+        refWidth: compareInkRec.stem?.anchorMeta?.refWidth || 820
+      };
+    }
+
+    const availableScopes = [];
+    if (mainBoards.length >= 2) {
+      availableScopes.push({ key: 'all', label: '全题' });
+    }
+    mainBoards.forEach(b => availableScopes.push({ key: b.boardId, label: b.label }));
+    if (compareBoard) {
+      availableScopes.push({ key: 'compareStem', label: '变式' });
+    }
+
+    return { mainBoards, compareBoard, availableScopes };
+  }
+
+  function getReplayFocusInfo(session) {
+    if (!session || session.total <= 0) return { focusItem: null, focusStep: null, stepDisplayIdx: 0 };
+    // When paused cleanly at a completed step boundary, keep focus on the step that just finished so P1 doesn't prematurely flip to P2!
+    let focusItemIdx = session.completedCount;
+    if (session.completedCount >= session.total) {
+      focusItemIdx = session.total - 1;
+    } else if (!session.playing && session.completedCount > 0 && session.inStrokeProgress <= 0.001) {
+      const nextItem = session.items[session.completedCount];
+      const nextStep = nextItem ? session.steps[nextItem.globalStepIdx] : null;
+      if (nextStep && session.completedCount === nextStep.itemStart) {
+        focusItemIdx = session.completedCount - 1;
+      }
+    }
+    const focusItem = session.items[Math.max(0, Math.min(session.total - 1, focusItemIdx))] || null;
+    const focusStep = focusItem ? session.steps[focusItem.globalStepIdx] : null;
+
+    let stepDisplayIdx = session.steps.length;
+    if (session.completedCount <= 0 && session.inStrokeProgress <= 0.001) {
+      stepDisplayIdx = 0;
+    } else if (session.completedCount < session.total) {
+      const curItem = session.items[session.completedCount];
+      const curStep = curItem ? session.steps[curItem.globalStepIdx] : null;
+      if (curStep) {
+        const startedCurStep = session.completedCount > curStep.itemStart || session.inStrokeProgress > 0.001;
+        stepDisplayIdx = curStep.globalStepIdx + (startedCurStep ? 1 : 0);
+      }
+    }
+
+    return { focusItem, focusStep, stepDisplayIdx };
+  }
+
+  function getReplaySnapshot() {
+    const session = spState.replaySession;
+    if (!session) return null;
+    const { focusItem, focusStep, stepDisplayIdx } = getReplayFocusInfo(session);
+    const doneCount = session.completedCount;
+    const progress = Math.min(session.total, doneCount + (doneCount < session.total ? (session.inStrokeProgress || 0) : 0));
+    const nextItem = doneCount < session.total ? session.items[doneCount] : null;
+    const nextStep = nextItem ? session.steps[nextItem.globalStepIdx] : null;
+    const atStepBoundary = Boolean(nextStep && doneCount > 0 && doneCount === nextStep.itemStart && session.inStrokeProgress <= 0.001);
+
+    return {
+      active: true,
+      scope: session.scope,
+      playing: session.playing,
+      completedCount: doneCount,
+      progress,
+      total: session.total,
+      stepIndex: stepDisplayIdx,
+      stepTotal: session.steps.length,
+      steps: session.steps,
+      availableScopes: session.availableScopes,
+      multiBoard: session.boards.size > 1,
+      focusBoardId: focusItem ? focusItem.boardId : null,
+      focusBoardLabel: focusStep ? focusStep.boardLabel : (focusItem ? focusItem.boardLabel : ''),
+      awaitingNextStep: Boolean(!session.playing && spState.replayStepPause && atStepBoundary),
+      stepPause: Boolean(spState.replayStepPause),
+      showGhost: Boolean(spState.replayShowGhost),
+      speed: spState.replaySpeed || 1
+    };
+  }
+
+  function applyReplayHudPosition(cap) {
+    if (!cap) return;
+    const pos = spState.replayHudPos;
+    if (pos && Number.isFinite(pos.left) && Number.isFinite(pos.top)) {
+      cap.classList.add('is-custom-pos');
+      const maxL = Math.max(12, (window.innerWidth || 1280) - Math.max(260, cap.offsetWidth || 420) - 12);
+      const maxT = Math.max(12, (window.innerHeight || 720) - Math.max(44, cap.offsetHeight || 48) - 12);
+      cap.style.left = `${Math.max(12, Math.min(maxL, Math.round(pos.left)))}px`;
+      cap.style.top = `${Math.max(12, Math.min(maxT, Math.round(pos.top)))}px`;
+    } else {
+      cap.classList.remove('is-custom-pos');
+      cap.style.left = '';
+      cap.style.top = '';
+    }
+  }
+
+  function renderOrUpdateReplayCapsule() {
+    const modal = document.getElementById('classroomSpotlightModal');
+    const info = getReplaySnapshot();
+    if (!modal || !info || !info.active) {
       removeReplayCapsuleDom();
       return;
     }
     const isDark = spState.theme === 'dark';
+    const scopeSig = (info.availableScopes || []).map(s => s.key).join('|');
+    const stepTickSig = `${info.total}:${info.stepTotal}`;
     let cap = document.getElementById('spReplayCapsule');
-    if (!cap || cap.parentElement !== surf.hostEl) {
+
+    if (!cap || cap.parentElement !== modal || cap.dataset.scopeSig !== scopeSig || cap.dataset.tickSig !== stepTickSig) {
       removeReplayCapsuleDom();
       cap = document.createElement('div');
       cap.id = 'spReplayCapsule';
+      cap.dataset.scopeSig = scopeSig;
+      cap.dataset.tickSig = stepTickSig;
       cap.className = `sp-replay-capsule ${isDark ? 'is-dark' : 'is-light'}`;
       cap.setAttribute('data-html2canvas-ignore', 'true');
+
+      const scopesHtml = info.availableScopes && info.availableScopes.length > 1
+        ? `<div class="sp-rp-scopes" title="切换全题串联或单板面回放">
+            ${info.availableScopes.map(sc => `
+              <button type="button" data-rp-scope="${escapeHtml(sc.key)}" class="sp-rp-scope-btn ${sc.key === info.scope ? 'is-active' : ''}">${escapeHtml(sc.label)}</button>
+            `).join('')}
+          </div>`
+        : `<span class="sp-rp-stage-tag" data-rp-stage-tag="1" title="防误触保护已开启：点击/划动画布默认作为激光笔指点">${escapeHtml(info.focusBoardLabel || '板书回放')}</span>`;
+
+      const ticksHtml = (info.steps || []).map((st, idx) => {
+        const pct = info.total > 0 ? Math.max(0, Math.min(100, ((st.itemEnd + 1) / info.total) * 100)) : 0;
+        return `<span class="sp-rp-step-tick" data-rp-tick-idx="${idx}" style="left:${pct.toFixed(2)}%;"></span>`;
+      }).join('');
+
       cap.innerHTML = `
+        <span class="sp-rp-grip" data-rp-drag="1" title="按住可自由拖动控制栏（双击归回底部居中）">
+          <svg class="w-3 h-3.5" viewBox="0 0 12 16" fill="currentColor"><circle cx="3.5" cy="3" r="1.2"/><circle cx="8.5" cy="3" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="8.5" cy="8" r="1.2"/><circle cx="3.5" cy="13" r="1.2"/><circle cx="8.5" cy="13" r="1.2"/></svg>
+        </span>
+        ${scopesHtml}
+        <span class="sp-rp-divider"></span>
         <button type="button" data-rp-act="restart" class="sp-rp-btn" title="从头重播 (R)">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
-        <button type="button" data-rp-act="prev" class="sp-rp-btn" title="上一笔 (←)">${SVG_ICONS.rpPrev}</button>
-        <button type="button" data-rp-act="toggle" class="sp-rp-btn sp-rp-primary" title="暂停 / 继续 (Space)">${SVG_ICONS.rpPause}</button>
-        <button type="button" data-rp-act="next" class="sp-rp-btn" title="下一笔 (→)">${SVG_ICONS.rpNext}</button>
-        <input type="range" data-rp-slider="1" class="sp-rp-slider" min="0" max="${info.total}" step="0.05" value="${info.progress ?? info.completedCount}" />
-        <span data-rp-label="1" class="sp-rp-label">第 0 / ${info.total} 笔</span>
-        <div class="sp-rp-speeds" title="切换回放倍速 ([ / ])">
-          ${[0.75, 1, 2].map(sp => `<button type="button" data-rp-speed="${sp}" class="sp-rp-speed-btn">${sp}x</button>`).join('')}
+        <button type="button" data-rp-act="prev" class="sp-rp-btn" title="上一步 (←) · 按住 Shift 单笔后退">${SVG_ICONS.rpPrev}</button>
+        <button type="button" data-rp-act="primary" class="sp-rp-btn sp-rp-primary" title="播放 / 暂停 / 下一步 (Space)">
+          <span data-rp-primary-icon="1" class="inline-flex">${SVG_ICONS.rpPause}</span>
+          <span data-rp-primary-text="1">暂停</span>
+        </button>
+        <button type="button" data-rp-act="next" class="sp-rp-btn" title="下一步 / 立即完成当前步 (→) · 按住 Shift 单笔前进">${SVG_ICONS.rpNext}</button>
+        <div class="sp-rp-track-wrap" title="拖动进度条自由定位（圆点为智能分步节点）">
+          <input type="range" data-rp-slider="1" class="sp-rp-slider" min="0" max="${info.total}" step="0.02" value="${info.progress}" />
+          <div class="sp-rp-step-ticks">${ticksHtml}</div>
         </div>
+        <span data-rp-label="1" class="sp-rp-label">第 0 / ${info.stepTotal} 步</span>
+        <span class="sp-rp-divider"></span>
+        <div class="sp-rp-modes" title="切换「每步自动暂停讲授」与「连续播放」(M)">
+          <button type="button" data-rp-mode="step" class="sp-rp-mode-btn">分步</button>
+          <button type="button" data-rp-mode="cont" class="sp-rp-mode-btn">连续</button>
+        </div>
+        <div class="sp-rp-speeds" title="切换回放倍速 ([ / ])">
+          ${REPLAY_SPEED_LIST.map(sp => `<button type="button" data-rp-speed="${sp}" class="sp-rp-speed-btn">${sp}x</button>`).join('')}
+        </div>
+        <button type="button" data-rp-act="ghost" class="sp-rp-btn sp-rp-pill-toggle" title="透视底稿淡显 (W)：以淡墨预览后续未播板书位置">底稿</button>
+        <button type="button" data-rp-act="resume-write" class="sp-rp-btn sp-rp-write" title="退出回放并保留当前画面视角，立即切换画笔在此续写">✎ 续写</button>
         <button type="button" data-rp-act="exit" class="sp-rp-btn sp-rp-exit" title="退出回放 (Esc)">${SVG_ICONS.rpClose}</button>
       `;
+
       cap.addEventListener('pointerdown', (e) => e.stopPropagation());
       cap.addEventListener('click', (e) => e.stopPropagation());
 
-      cap.querySelector('[data-rp-act="restart"]')?.addEventListener('click', () => {
-        if (typeof surf.restartReplay === 'function') surf.restartReplay();
-        else { surf.seekReplay(0); surf.resumeReplay(); }
-      });
-      cap.querySelector('[data-rp-act="prev"]')?.addEventListener('click', () => surf.stepReplay(-1));
-      cap.querySelector('[data-rp-act="toggle"]')?.addEventListener('click', () => surf.toggleReplayPause());
-      cap.querySelector('[data-rp-act="next"]')?.addEventListener('click', () => surf.stepReplay(1));
-      cap.querySelector('[data-rp-act="exit"]')?.addEventListener('click', () => stopBoardReplay());
-      cap.querySelector('[data-rp-slider]')?.addEventListener('input', (e) => {
-        surf.pauseReplay();
-        surf.seekReplay(Math.round(parseFloat(e.target.value) || 0));
-      });
-      cap.querySelectorAll('[data-rp-speed]').forEach(btn => {
+      // Draggable HUD grip
+      const grip = cap.querySelector('[data-rp-drag="1"]');
+      if (grip) {
+        grip.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          spState.replayHudPos = null;
+          applyReplayHudPosition(cap);
+        });
+        grip.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const rect = cap.getBoundingClientRect();
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const origLeft = rect.left;
+          const origTop = rect.top;
+          cap.classList.add('is-dragging');
+          const onMove = (me) => {
+            spState.replayHudPos = {
+              left: origLeft + (me.clientX - startX),
+              top: origTop + (me.clientY - startY)
+            };
+            applyReplayHudPosition(cap);
+          };
+          const onUp = () => {
+            cap.classList.remove('is-dragging');
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+        });
+      }
+
+      cap.querySelectorAll('[data-rp-scope]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const sp = parseFloat(btn.getAttribute('data-rp-speed')) || 1;
-          spState.replaySpeed = sp;
-          try { localStorage.setItem('sp_replay_speed_v1', String(sp)); } catch (_) {}
-          surf.setReplaySpeed(sp);
+          const sc = btn.getAttribute('data-rp-scope');
+          if (sc && sc !== spState.replaySession?.scope) {
+            startBoardReplay(sc);
+          }
         });
       });
 
-      surf.hostEl.appendChild(cap);
+      cap.querySelector('[data-rp-act="restart"]')?.addEventListener('click', () => restartReplayDirector());
+      cap.querySelector('[data-rp-act="prev"]')?.addEventListener('click', (e) => stepReplayDirector(-1, Boolean(e.shiftKey)));
+      cap.querySelector('[data-rp-act="primary"]')?.addEventListener('click', () => primaryReplayDirectorAction());
+      cap.querySelector('[data-rp-act="next"]')?.addEventListener('click', (e) => stepReplayDirector(1, Boolean(e.shiftKey)));
+      cap.querySelector('[data-rp-act="ghost"]')?.addEventListener('click', () => toggleReplayGhost());
+      cap.querySelector('[data-rp-act="resume-write"]')?.addEventListener('click', () => exitReplayAndContinueWriting());
+      cap.querySelector('[data-rp-act="exit"]')?.addEventListener('click', () => stopBoardReplay());
+
+      cap.querySelector('[data-rp-slider]')?.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        pauseReplayDirector();
+        seekReplayDirector(Number.isFinite(val) ? val : 0);
+      });
+
+      cap.querySelectorAll('[data-rp-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-rp-mode');
+          setReplayStepPauseMode(m === 'step');
+        });
+      });
+
+      cap.querySelectorAll('[data-rp-speed]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sp = parseFloat(btn.getAttribute('data-rp-speed')) || 1;
+          setReplayDirectorSpeed(sp);
+        });
+      });
+
+      modal.appendChild(cap);
+      applyReplayHudPosition(cap);
     }
 
+    cap.classList.toggle('is-dark', isDark);
+    cap.classList.toggle('is-light', !isDark);
+
+    cap.querySelectorAll('[data-rp-scope]').forEach(btn => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-rp-scope') === info.scope);
+    });
+
     const prevBtn = cap.querySelector('[data-rp-act="prev"]');
-    if (prevBtn) prevBtn.disabled = info.completedCount <= 0;
+    if (prevBtn) prevBtn.disabled = info.completedCount <= 0 && info.progress <= 0.001;
     const nextBtn = cap.querySelector('[data-rp-act="next"]');
     if (nextBtn) nextBtn.disabled = info.completedCount >= info.total;
 
-    const toggleBtn = cap.querySelector('[data-rp-act="toggle"]');
-    if (toggleBtn) {
-      toggleBtn.innerHTML = info.playing ? SVG_ICONS.rpPause : SVG_ICONS.rpPlay;
-      toggleBtn.title = info.playing ? '暂停回放 (Space)' : (info.completedCount >= info.total ? '重新播放 (Space)' : '继续回放 (Space)');
+    const primaryBtn = cap.querySelector('[data-rp-act="primary"]');
+    const primaryIcon = cap.querySelector('[data-rp-primary-icon="1"]');
+    const primaryText = cap.querySelector('[data-rp-primary-text="1"]');
+    if (primaryBtn && primaryIcon && primaryText) {
+      const isFinished = !info.playing && info.completedCount >= info.total && info.total > 0;
+      primaryBtn.classList.toggle('is-awaiting-step', info.awaitingNextStep);
+      if (info.playing) {
+        primaryIcon.innerHTML = SVG_ICONS.rpPause;
+        primaryText.textContent = '暂停';
+        primaryBtn.title = '暂停当前回放 (Space)';
+      } else if (isFinished) {
+        primaryIcon.innerHTML = SVG_ICONS.rpPlay;
+        primaryText.textContent = '重播';
+        primaryBtn.title = '已播完，点击从头重播 (Space / R)';
+      } else if (info.awaitingNextStep) {
+        primaryIcon.innerHTML = SVG_ICONS.rpPlay;
+        primaryText.textContent = '下一步';
+        primaryBtn.title = '继续播放下一步板书 (Space / →)';
+      } else {
+        primaryIcon.innerHTML = SVG_ICONS.rpPlay;
+        primaryText.textContent = '播放';
+        primaryBtn.title = '开始播放板书 (Space)';
+      }
     }
+
     const slider = cap.querySelector('[data-rp-slider]');
     if (slider) {
       slider.max = String(info.total);
-      slider.value = String(Number.isFinite(info.progress) ? info.progress : info.completedCount);
+      slider.value = String(info.progress);
     }
+
+    cap.querySelectorAll('[data-rp-tick-idx]').forEach(tickEl => {
+      const idx = parseInt(tickEl.getAttribute('data-rp-tick-idx'), 10);
+      const st = info.steps[idx];
+      tickEl.classList.toggle('is-done', Boolean(st && info.completedCount > st.itemEnd));
+    });
+
     const lbl = cap.querySelector('[data-rp-label]');
     if (lbl) {
-      if (!info.playing && info.completedCount >= info.total && info.total > 0) {
-        lbl.textContent = `已完成 · 共 ${info.total} 笔`;
+      const prefix = (info.scope === 'all' && info.multiBoard && info.focusBoardLabel)
+        ? `${info.focusBoardLabel} · `
+        : '';
+      if (!info.playing && info.completedCount >= info.total && info.stepTotal > 0) {
+        lbl.textContent = `已完成 · 共 ${info.stepTotal} 步`;
       } else {
-        const displayIdx = Math.min(info.total, info.currentIndex || info.completedCount);
-        lbl.textContent = `第 ${displayIdx} / ${info.total} 笔`;
+        lbl.textContent = `${prefix}第 ${info.stepIndex}/${info.stepTotal} 步`;
       }
     }
+
+    cap.querySelectorAll('[data-rp-mode]').forEach(btn => {
+      const wantStep = btn.getAttribute('data-rp-mode') === 'step';
+      btn.classList.toggle('is-active', wantStep === info.stepPause);
+    });
+
     cap.querySelectorAll('[data-rp-speed]').forEach(btn => {
       const sp = parseFloat(btn.getAttribute('data-rp-speed')) || 1;
       btn.classList.toggle('is-active', Math.abs(sp - info.speed) < 0.01);
     });
+
+    const ghostBtn = cap.querySelector('[data-rp-act="ghost"]');
+    if (ghostBtn) {
+      ghostBtn.classList.toggle('is-active', info.showGhost);
+    }
   }
 
-  function startBoardReplay(target) {
-    const surf = target === 'stem'
-      ? spState.stemSurface
-      : (target === 'compareStem' ? spState.compareStemSurface : spState.scratchSurface);
-    if (!surf || !surf.boardData || !Array.isArray(surf.boardData.strokes) || surf.boardData.strokes.length === 0) {
+  function syncReplayDirectorView(options = {}) {
+    const session = spState.replaySession;
+    if (!session) return;
+    const qid = spState.playlistIds[spState.currentIndex];
+    const inkRec = (qid && window.SpotlightInk)
+      ? window.SpotlightInk.ensureQuestionInkRecord(qid, spState.scopeKey)
+      : null;
+
+    const { focusItem, focusStep } = getReplayFocusInfo(session);
+
+    // Auto-switch active scratchpad tab (P1 -> P2) when replay timeline crosses onto another page
+    if (!options.fromRender && inkRec && focusItem && focusItem.boardId.startsWith('scratch:')) {
+      const targetPageIdx = parseInt(focusItem.boardId.split(':')[1], 10);
+      const curPageIdx = Math.min(inkRec.activeScratchPage || 0, Math.max(0, (inkRec.scratchPages?.length || 1) - 1));
+      if (Number.isInteger(targetPageIdx) && targetPageIdx >= 0 && targetPageIdx < inkRec.scratchPages.length && targetPageIdx !== curPageIdx) {
+        inkRec.activeScratchPage = targetPageIdx;
+        session.needsCameraSync = true;
+        renderSpotlight();
+        return;
+      }
+    }
+
+    const activeScratchIdx = inkRec
+      ? Math.min(inkRec.activeScratchPage || 0, Math.max(0, (inkRec.scratchPages?.length || 1) - 1))
+      : 0;
+
+    // Protect all mounted surfaces with anti-mis-touch Laser Pointer guard during replay
+    [spState.stemSurface, spState.compareStemSurface, spState.scratchSurface].forEach(surf => {
+      if (surf && typeof surf.setReplayProtection === 'function') {
+        surf.setReplayProtection(true);
+      }
+    });
+
+    // Build per-board visible stroke index sets up to session.completedCount
+    const visibleByBoard = new Map();
+    session.boards.forEach((_, bId) => visibleByBoard.set(bId, new Set()));
+    const doneCount = Math.min(session.completedCount, session.total);
+    for (let i = 0; i < doneCount; i++) {
+      const it = session.items[i];
+      const set = visibleByBoard.get(it.boardId);
+      if (set) set.add(it.strokeIdx);
+    }
+    const activeItem = (doneCount < session.total && session.inStrokeProgress > 0)
+      ? session.items[doneCount]
+      : null;
+
+    session.boards.forEach((bMeta, bId) => {
+      const surf = getMountedSurfaceForBoardId(bId, activeScratchIdx);
+      if (!surf || typeof surf.setExternalReplayFrame !== 'function') return;
+      surf.setExternalReplayFrame({
+        visibleSet: visibleByBoard.get(bId) || new Set(),
+        backdropIndices: bMeta.backdropIndices,
+        activeStrokeIdx: (activeItem && activeItem.boardId === bId) ? activeItem.strokeIdx : -1,
+        activeProgress: (activeItem && activeItem.boardId === bId) ? session.inStrokeProgress : 0,
+        showGhost: spState.replayShowGhost
+      });
+    });
+
+    // Subtle visual focus ring when linked replay spans multiple boards (e.g. Left Stem <-> Right Scratchpad)
+    clearReplayPaneFocusHighlight();
+    if (session.boards.size > 1 && focusItem) {
+      const modal = document.getElementById('classroomSpotlightModal');
+      if (modal) {
+        const focusEl = focusItem.boardId === 'stem'
+          ? modal.querySelector('#spStemStageCard')
+          : (focusItem.boardId === 'compareStem'
+            ? modal.querySelector('#spCompareStemCard')
+            : modal.querySelector('#spSplitRightPane'));
+        if (focusEl) focusEl.classList.add('is-replay-focus-pane');
+      }
+    }
+
+    // Smooth step-aware camera / scroll follow
+    if (focusStep) {
+      const needFollow = options.forceCamera || session.lastFollowedGlobalStepIdx !== focusStep.globalStepIdx;
+      const targetSurf = getMountedSurfaceForBoardId(focusStep.boardId, activeScratchIdx);
+      if (needFollow && targetSurf && targetSurf.cssWidth > 0 && typeof targetSurf.ensureWorldBoundsInView === 'function') {
+        session.lastFollowedGlobalStepIdx = focusStep.globalStepIdx;
+        targetSurf.ensureWorldBoundsInView(focusStep.worldBounds, { immediate: Boolean(options.immediateCamera) });
+      }
+    }
+
+    renderOrUpdateReplayCapsule();
+  }
+
+  function scheduleReplayDirectorTick() {
+    const session = spState.replaySession;
+    if (!session || !session.playing || session.rafId) return;
+    const raf = typeof requestAnimationFrame === 'function'
+      ? requestAnimationFrame
+      : (fn => setTimeout(() => fn(typeof performance !== 'undefined' ? performance.now() : Date.now()), 16));
+    session.rafId = raf((ts) => tickReplayDirector(ts));
+  }
+
+  function tickReplayDirector(ts) {
+    const session = spState.replaySession;
+    if (!session) return;
+    session.rafId = null;
+    if (!session.playing) return;
+
+    const now = Number.isFinite(ts) ? ts : (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const dt = session.lastTs > 0 ? Math.min(80, Math.max(0, now - session.lastTs)) : 16;
+    session.lastTs = now;
+    const speed = spState.replaySpeed || 1;
+
+    if (session.completedCount >= session.total) {
+      session.playing = false;
+      syncReplayDirectorView();
+      return;
+    }
+
+    if (session.inPauseMs > 0) {
+      session.inPauseMs = Math.max(0, session.inPauseMs - dt * speed);
+    } else {
+      const curItem = session.items[session.completedCount];
+      const dur = Math.max(38, curItem ? curItem.durationMs : 140);
+      session.inStrokeProgress += (dt * speed) / dur;
+      if (session.inStrokeProgress >= 1) {
+        session.completedCount++;
+        session.inStrokeProgress = 0;
+        if (session.completedCount >= session.total) {
+          session.playing = false;
+        } else if (curItem && curItem.isStepEnd && spState.replayStepPause) {
+          // Teaching Step-Pause mode: cleanly pause at the end of each logical step/line
+          session.playing = false;
+        } else {
+          session.inPauseMs = curItem ? curItem.pauseAfterMs : 28;
+        }
+      }
+    }
+
+    syncReplayDirectorView();
+    if (session.playing) {
+      scheduleReplayDirectorTick();
+    }
+  }
+
+  function pauseReplayDirector() {
+    const session = spState.replaySession;
+    if (!session) return;
+    session.playing = false;
+    session.lastTs = 0;
+    if (session.rafId) {
+      if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(session.rafId);
+      else clearTimeout(session.rafId);
+      session.rafId = null;
+    }
+    syncReplayDirectorView();
+  }
+
+  function resumeReplayDirector() {
+    const session = spState.replaySession;
+    if (!session) return;
+    if (session.completedCount >= session.total) {
+      session.completedCount = 0;
+      session.inStrokeProgress = 0;
+      session.inPauseMs = 0;
+      session.lastFollowedGlobalStepIdx = -1;
+    }
+    session.playing = true;
+    session.lastTs = 0;
+    syncReplayDirectorView({ forceCamera: true });
+    scheduleReplayDirectorTick();
+  }
+
+  function primaryReplayDirectorAction() {
+    const session = spState.replaySession;
+    if (!session) return;
+    if (session.playing) {
+      pauseReplayDirector();
+    } else {
+      resumeReplayDirector();
+    }
+  }
+
+  function restartReplayDirector() {
+    const session = spState.replaySession;
+    if (!session) return;
+    session.completedCount = 0;
+    session.inStrokeProgress = 0;
+    session.inPauseMs = 0;
+    session.lastFollowedGlobalStepIdx = -1;
+    session.playing = true;
+    session.lastTs = 0;
+    syncReplayDirectorView({ forceCamera: true });
+    scheduleReplayDirectorTick();
+  }
+
+  function stepReplayDirector(delta, byStroke = false) {
+    const session = spState.replaySession;
+    if (!session) return;
+
+    if (byStroke) {
+      pauseReplayDirector();
+      const nextCount = Math.max(0, Math.min(session.total, session.completedCount + (delta > 0 ? 1 : -1)));
+      session.completedCount = nextCount;
+      session.inStrokeProgress = 0;
+      session.inPauseMs = 0;
+      session.lastFollowedGlobalStepIdx = -1;
+      syncReplayDirectorView({ forceCamera: true });
+      return;
+    }
+
+    if (delta > 0) {
+      if (session.completedCount >= session.total) return;
+      const nextItem = session.items[session.completedCount];
+      const nextStep = nextItem ? session.steps[nextItem.globalStepIdx] : null;
+      if (!nextStep) return;
+      const atStepBoundary = !session.playing && session.completedCount === nextStep.itemStart && session.inStrokeProgress <= 0.001;
+      if (spState.replayStepPause && atStepBoundary) {
+        // Keynote/PPT style: pressing → when paused at step boundary smoothly animates the next step!
+        resumeReplayDirector();
+        return;
+      }
+      // Pressing → mid-animation (or while paused in continuous mode) instant-completes the current step!
+      pauseReplayDirector();
+      session.completedCount = nextStep.itemEnd + 1;
+      session.inStrokeProgress = 0;
+      session.inPauseMs = 0;
+      session.lastFollowedGlobalStepIdx = -1;
+      syncReplayDirectorView({ forceCamera: true });
+    } else {
+      pauseReplayDirector();
+      if (session.completedCount <= 0 && session.inStrokeProgress <= 0.001) return;
+      let targetItemIdx = 0;
+      if (session.inStrokeProgress > 0.001 && session.completedCount < session.total) {
+        const activeStep = session.steps[session.items[session.completedCount].globalStepIdx];
+        targetItemIdx = activeStep ? activeStep.itemStart : 0;
+      } else if (session.completedCount > 0) {
+        const lastDoneItem = session.items[Math.min(session.total - 1, session.completedCount - 1)];
+        const lastStep = lastDoneItem ? session.steps[lastDoneItem.globalStepIdx] : null;
+        targetItemIdx = lastStep ? lastStep.itemStart : 0;
+      }
+      session.completedCount = targetItemIdx;
+      session.inStrokeProgress = 0;
+      session.inPauseMs = 0;
+      session.lastFollowedGlobalStepIdx = -1;
+      syncReplayDirectorView({ forceCamera: true });
+    }
+  }
+
+  function seekReplayDirector(itemPos) {
+    const session = spState.replaySession;
+    if (!session) return;
+    const clamped = Math.max(0, Math.min(session.total, Number(itemPos) || 0));
+    const whole = Math.floor(clamped);
+    const frac = clamped - whole;
+    session.completedCount = whole;
+    session.inStrokeProgress = whole < session.total ? frac : 0;
+    session.inPauseMs = 0;
+    session.lastFollowedGlobalStepIdx = -1;
+    syncReplayDirectorView({ forceCamera: true });
+  }
+
+  function jumpReplayToBoard(boardId) {
+    const session = spState.replaySession;
+    if (!session) return false;
+    const firstStep = session.steps.find(st => st.boardId === boardId);
+    if (!firstStep) return false;
+    pauseReplayDirector();
+    session.completedCount = firstStep.itemStart;
+    session.inStrokeProgress = 0;
+    session.inPauseMs = 0;
+    session.lastFollowedGlobalStepIdx = -1;
+    if (spState.replayStepPause) {
+      resumeReplayDirector();
+    } else {
+      syncReplayDirectorView({ forceCamera: true });
+    }
+    return true;
+  }
+
+  function setReplayStepPauseMode(enableStepPause) {
+    const next = Boolean(enableStepPause);
+    const prev = spState.replayStepPause;
+    spState.replayStepPause = next;
+    try { localStorage.setItem('sp_replay_step_pause_v1', next ? '1' : '0'); } catch (_) {}
+    const session = spState.replaySession;
+    if (session) {
+      // Switching from paused-at-step into Continuous mode automatically continues smooth playback!
+      if (prev && !next && !session.playing && session.completedCount > 0 && session.completedCount < session.total) {
+        resumeReplayDirector();
+        return;
+      }
+      renderOrUpdateReplayCapsule();
+    }
+  }
+
+  function toggleReplayStepPauseMode() {
+    setReplayStepPauseMode(!spState.replayStepPause);
+    if (typeof showToast === 'function') {
+      showToast(spState.replayStepPause ? '已切换为「分步讲授」：每播完一步自动暂停' : '已切换为「连续回放」：连贯播放全部步骤', 'info');
+    }
+  }
+
+  function toggleReplayGhost() {
+    spState.replayShowGhost = !spState.replayShowGhost;
+    if (spState.replaySession) {
+      syncReplayDirectorView();
+    }
+  }
+
+  function setReplayDirectorSpeed(nextSpeed) {
+    if (!Number.isFinite(nextSpeed) || nextSpeed <= 0) return;
+    spState.replaySpeed = nextSpeed;
+    try { localStorage.setItem('sp_replay_speed_v1', String(nextSpeed)); } catch (_) {}
+    renderOrUpdateReplayCapsule();
+  }
+
+  function exitReplayAndContinueWriting() {
+    const session = spState.replaySession;
+    let targetSurfName = 'scratch';
+    if (session) {
+      const { focusItem } = getReplayFocusInfo(session);
+      if (focusItem) {
+        if (focusItem.boardId === 'stem') targetSurfName = 'stem';
+        else if (focusItem.boardId === 'compareStem') targetSurfName = 'compareStem';
+        else targetSurfName = 'scratch';
+      }
+    }
+    stopBoardReplay();
+    spState.lastActiveSurface = targetSurfName;
+    setInkTool('pen');
+    if (typeof showToast === 'function') {
+      showToast('已退出回放，保留当前视角可直接落笔续写', 'success');
+    }
+  }
+
+  function reconcileReplayAfterRender(q, inkRec, isSplit) {
+    const session = spState.replaySession;
+    if (!session) return;
+    if (!q || session.questionId !== String(q.id)) {
+      stopBoardReplay({ silent: true });
+      return;
+    }
+    if (!isSplit) {
+      const hasAnchoredInSession = session.boards.has('stem') || session.boards.has('compareStem');
+      if (!hasAnchoredInSession || session.scope.startsWith('scratch:')) {
+        stopBoardReplay({ silent: true });
+        return;
+      }
+    }
+    syncReplayDirectorView({ fromRender: true });
+  }
+
+  function startBoardReplay(target = 'auto') {
+    if (!window.SpotlightInk || typeof window.SpotlightInk.buildBoardReplayPlan !== 'function') return;
+    const qid = spState.playlistIds[spState.currentIndex];
+    const q = getQuestionById(qid);
+    if (!q) return;
+    const inkRec = window.SpotlightInk.ensureQuestionInkRecord(q.id, spState.scopeKey);
+    if (!inkRec) return;
+
+    const activeScratchIdx = Math.min(inkRec.activeScratchPage || 0, Math.max(0, (inkRec.scratchPages?.length || 1) - 1));
+    const catalog = collectQuestionReplayCatalog(q, inkRec);
+
+    let effectiveScope = target;
+    if (effectiveScope === 'auto') {
+      if (catalog.mainBoards.length >= 2) effectiveScope = 'all';
+      else if (catalog.mainBoards.length === 1) effectiveScope = catalog.mainBoards[0].boardId;
+      else if (catalog.compareBoard) effectiveScope = 'compareStem';
+      else effectiveScope = 'scratch';
+    } else if (effectiveScope === 'scratch') {
+      const activeBoardId = `scratch:${activeScratchIdx}`;
+      if (catalog.mainBoards.some(b => b.boardId === activeBoardId)) {
+        effectiveScope = activeBoardId;
+      } else if (catalog.mainBoards.length > 0) {
+        effectiveScope = catalog.mainBoards.length >= 2 ? 'all' : catalog.mainBoards[0].boardId;
+      }
+    }
+
+    let selectedBoards = [];
+    if (effectiveScope === 'all') {
+      selectedBoards = catalog.mainBoards.slice();
+      if (selectedBoards.length === 1) {
+        effectiveScope = selectedBoards[0].boardId;
+      }
+    } else if (effectiveScope === 'compareStem') {
+      if (catalog.compareBoard) selectedBoards = [catalog.compareBoard];
+    } else {
+      const hit = catalog.mainBoards.find(b => b.boardId === effectiveScope);
+      if (hit) selectedBoards = [hit];
+    }
+
+    if (!selectedBoards.length) {
       if (typeof showToast === 'function') showToast('当前板面暂无笔迹可回放', 'info');
       return;
     }
-    if (isAnyReplayActive()) stopBoardReplay();
-    spState.replayTarget = target;
-    surf.startReplay({
-      speed: spState.replaySpeed || 1,
-      onUpdate: (info) => renderOrUpdateReplayCapsule(surf, info),
-      onExit: () => {
-        spState.replayTarget = null;
-        removeReplayCapsuleDom();
-        syncInkToolbarUi();
+
+    if (isAnyReplayActive()) {
+      stopBoardReplay({ silent: true });
+    }
+
+    // Ensure right scratchpad pane is visible when replaying scratchpad or linked stem + scratchpad
+    const needsSplitView = selectedBoards.some(b => b.kind === 'scratch');
+    if (needsSplitView && getEffectiveLayout(q) !== 'split') {
+      spState.layoutOverride = 'split';
+      renderSpotlight();
+    }
+
+    // Build step plans on each participating board
+    const boardsMap = new Map();
+    const rawStepEntries = [];
+    for (const b of selectedBoards) {
+      const plan = window.SpotlightInk.buildBoardReplayPlan(b.boardData.strokes, b.unitScale, {
+        mode: b.mode,
+        refWidth: b.refWidth,
+        pinBackdrop: true
+      });
+      if (!plan.items.length) continue;
+      boardsMap.set(b.boardId, {
+        boardId: b.boardId,
+        label: b.label,
+        kind: b.kind,
+        pageIdx: b.pageIdx,
+        boardData: b.boardData,
+        backdropIndices: plan.backdropIndices,
+        plan
+      });
+      plan.steps.forEach(st => {
+        rawStepEntries.push({
+          boardId: b.boardId,
+          boardLabel: b.label,
+          naturalRank: b.naturalRank,
+          localStep: st,
+          planItems: plan.items.slice(st.itemStart, st.itemEnd + 1)
+        });
+      });
+    }
+
+    if (!rawStepEntries.length) {
+      if (typeof showToast === 'function') showToast('当前板面暂无可回放笔迹', 'info');
+      return;
+    }
+
+    // Chronological cross-surface step ordering for 'all' (supports real timestamps + legacy el_N sequence + natural fallback)
+    if (boardsMap.size > 1) {
+      const seenSeq = new Set();
+      let allUniqueSeq = true;
+      for (const entry of rawStepEntries) {
+        const sid = entry.localStep.orderMeta?.seqId;
+        if (sid == null || seenSeq.has(sid)) {
+          allUniqueSeq = false;
+          break;
+        }
+        seenSeq.add(sid);
       }
+
+      rawStepEntries.sort((a, b) => {
+        const oa = a.localStep.orderMeta || {};
+        const ob = b.localStep.orderMeta || {};
+        if (oa.hasTs && ob.hasTs && oa.ts !== ob.ts) {
+          return oa.ts - ob.ts;
+        }
+        if (oa.hasTs !== ob.hasTs) {
+          return oa.hasTs ? 1 : -1;
+        }
+        if (allUniqueSeq && oa.seqId != null && ob.seqId != null && oa.seqId !== ob.seqId) {
+          return oa.seqId - ob.seqId;
+        }
+        if (a.naturalRank !== b.naturalRank) {
+          return a.naturalRank - b.naturalRank;
+        }
+        return a.localStep.stepIndex - b.localStep.stepIndex;
+      });
+    }
+
+    const unifiedItems = [];
+    const unifiedSteps = [];
+    rawStepEntries.forEach((entry, gStepIdx) => {
+      const itemStart = unifiedItems.length;
+      entry.planItems.forEach((pIt, idxInStep) => {
+        const isLastInStep = idxInStep === entry.planItems.length - 1;
+        unifiedItems.push({
+          globalItemIdx: unifiedItems.length,
+          boardId: entry.boardId,
+          boardLabel: entry.boardLabel,
+          strokeIdx: pIt.strokeIdx,
+          durationMs: pIt.durationMs,
+          pauseAfterMs: pIt.pauseAfterMs,
+          globalStepIdx: gStepIdx,
+          isStepEnd: isLastInStep,
+          worldBounds: pIt.worldBounds
+        });
+      });
+      const itemEnd = unifiedItems.length - 1;
+      unifiedSteps.push({
+        globalStepIdx: gStepIdx,
+        boardId: entry.boardId,
+        boardLabel: entry.boardLabel,
+        category: entry.localStep.category,
+        itemStart,
+        itemEnd,
+        worldBounds: entry.localStep.worldBounds,
+        durationMs: entry.localStep.durationMs
+      });
     });
+
+    spState.replayTarget = effectiveScope;
+    spState.replaySession = {
+      questionId: String(q.id),
+      scope: effectiveScope,
+      boards: boardsMap,
+      items: unifiedItems,
+      steps: unifiedSteps,
+      availableScopes: catalog.availableScopes,
+      total: unifiedItems.length,
+      completedCount: 0,
+      inStrokeProgress: 0,
+      inPauseMs: 0,
+      playing: true,
+      lastTs: 0,
+      rafId: null,
+      lastFollowedGlobalStepIdx: -1,
+      needsCameraSync: true
+    };
+
+    // Switch scratchpad page upfront if step 0 starts on a different scratchpad page
+    const firstItem = unifiedItems[0];
+    if (firstItem && firstItem.boardId.startsWith('scratch:')) {
+      const firstPageIdx = parseInt(firstItem.boardId.split(':')[1], 10);
+      if (Number.isInteger(firstPageIdx) && firstPageIdx !== activeScratchIdx && firstPageIdx < inkRec.scratchPages.length) {
+        inkRec.activeScratchPage = firstPageIdx;
+        renderSpotlight();
+      }
+    }
+
     syncInkToolbarUi();
+    syncReplayDirectorView({ forceCamera: true });
+    scheduleReplayDirectorTick();
   }
 
   // ========================================================================
@@ -3028,7 +3896,7 @@
               <span class="opacity-65">${escapeHtml(compareQ.typeName || '')} · ${escapeHtml(compareQ.difficulty || '')}</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              ${!isSplit ? `<button type="button" id="spReplayCompareStemBtn" class="${compareStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2 py-0.5 rounded-full font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="回放变式题手写批注">${SVG_ICONS.play}<span>回放</span></button>` : ''}
+              <button type="button" id="spReplayCompareStemBtn" class="${compareStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2 py-0.5 rounded-full font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="回放变式题手写批注">${SVG_ICONS.play}<span>回放</span></button>
               <button type="button" id="spCompareRevealBtn" class="px-2 py-0.5 rounded-full font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}">${cmpRevealBtnText}</button>
               <button type="button" id="spCompareSwitchMainBtn" class="px-2 py-0.5 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将此变式题切换为主讲题">切换为主讲题</button>
               <button type="button" id="spCompareExitBtn" class="px-2 py-0.5 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-rose-500/25 text-zinc-300 hover:text-rose-300' : 'bg-black/[0.06] hover:bg-rose-50 text-[#6E6E73] hover:text-rose-600'}" title="退出双题对比">✕ 退出对比</button>
@@ -3449,6 +4317,13 @@
       : null;
     const activeScratchStrokesCount = (inkRec && inkRec.scratchPages && inkRec.scratchPages[activeScratchIdx]?.strokes?.length) || 0;
     const stemStrokesCount = (inkRec && inkRec.stem?.strokes?.length) || 0;
+    const nonEmptyScratchPagesCount = (inkRec && Array.isArray(inkRec.scratchPages))
+      ? inkRec.scratchPages.filter(pg => pg && Array.isArray(pg.strokes) && pg.strokes.length > 0).length
+      : 0;
+    const totalScratchStrokesCount = (inkRec && Array.isArray(inkRec.scratchPages))
+      ? inkRec.scratchPages.reduce((sum, pg) => sum + ((pg && Array.isArray(pg.strokes)) ? pg.strokes.length : 0), 0)
+      : 0;
+    const nonEmptyRegionCount = (stemStrokesCount > 0 ? 1 : 0) + nonEmptyScratchPagesCount;
     const compareStrokesCount = (compareInkRec && compareInkRec.stem?.strokes?.length) || 0;
     const compareCardHtml = compareQ ? renderCompareCardHtml(compareQ, isDark, scale, isSplit, compareStrokesCount) : '';
 
@@ -3457,7 +4332,10 @@
         <div id="spStemStageCard" class="spotlight-stage-card relative w-full rounded-[20px] p-4 sm:p-6 transition-all flex-1">
           <div class="relative z-[25] flex items-center justify-between gap-2 mb-2.5 pb-1.5 border-b ${isDark ? 'border-white/10' : 'border-black/8'} text-[11px]" data-html2canvas-ignore="true">
             <span class="px-2 py-0.5 rounded-full font-semibold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">母题 · 第 ${pos} 题</span>
-            <span class="opacity-65">${escapeHtml(q.typeName || '')} · ${escapeHtml(q.difficulty || '')}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="spReplayStemBtn" class="sp-replay-stem-trigger ${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="回放母题题干手写批注">${SVG_ICONS.play}<span>回放</span></button>
+              <span class="opacity-65">${escapeHtml(q.typeName || '')} · ${escapeHtml(q.difficulty || '')}</span>
+            </div>
           </div>
           ${stemCardContentHtml}
         </div>
@@ -3470,6 +4348,7 @@
       </div>
     ` : `
       <div id="spStemStageCard" class="spotlight-stage-card relative w-full rounded-[20px] p-5 sm:p-7 transition-all flex-1">
+        <button type="button" id="spReplayStemBtn" data-html2canvas-ignore="true" class="sp-replay-stem-trigger ${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} absolute top-2.5 right-3 z-[26] items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shadow-sm backdrop-blur-md transition ${isDark ? 'bg-[#1C1F26]/85 hover:bg-white/20 text-[#64D2FF] border border-white/15' : 'bg-white/90 hover:bg-[#E8F2FF] text-[#0071E3] border border-black/10'}" title="回放左侧题干手写批注">${SVG_ICONS.play}<span>回放批注</span></button>
         ${stemCardContentHtml}
       </div>
     `;
@@ -3505,10 +4384,14 @@
             </div>
 
             <div class="flex items-center gap-1.5">
-              <!-- Stroke-by-Stroke Replay Trigger (Plan A: active scratchpad page only) -->
-              <button type="button" id="spReplayScratchBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition disabled:opacity-35 disabled:pointer-events-none ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" ${activeScratchStrokesCount === 0 ? 'disabled' : ''} title="一笔一画动态回放当前演算页板书（回放中落笔自动退出）">
+              <!-- Intelligent Step & Cross-Surface Linked Replay Triggers -->
+              <button type="button" id="spReplayAllBtn" class="sp-replay-all-trigger ${nonEmptyRegionCount >= 2 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}" title="按书写先后顺序跨「左题干批注 + 右侧多页演算板」全题串联分步回放 (R)">
                 ${SVG_ICONS.play}
-                <span>回放</span>
+                <span>全题回放</span>
+              </button>
+              <button type="button" id="spReplayScratchBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition disabled:opacity-35 disabled:pointer-events-none ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" ${activeScratchStrokesCount === 0 ? 'disabled' : ''} title="智能分步回放当前演算页 P${activeScratchIdx + 1}（回放中触控画布为防误触激光笔）">
+                ${SVG_ICONS.play}
+                <span>${nonEmptyRegionCount >= 2 ? '回放本页' : '回放'}</span>
               </button>
 
               <!-- Consolidated Paper & Grid Snap Menu -->
@@ -3557,7 +4440,7 @@
             <div class="relative z-[25] flex items-center justify-between gap-2 mb-3 pb-2 border-b ${isDark ? 'border-white/10' : 'border-black/8'} text-xs" data-html2canvas-ignore="true">
               <span class="px-2.5 py-0.5 rounded-full font-semibold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">母题 · 第 ${pos} 题</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" id="spReplayStemBtn" class="${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="回放母题手写批注">${SVG_ICONS.play}<span>回放</span></button>
+                <button type="button" id="spReplayStemBtn" class="sp-replay-stem-trigger ${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="回放母题手写批注">${SVG_ICONS.play}<span>回放</span></button>
                 <span class="opacity-65">${escapeHtml(q.typeName || '')} · ${escapeHtml(q.difficulty || '')}</span>
               </div>
             </div>
@@ -3577,12 +4460,18 @@
           <button type="button" id="spExpandDraftBtn" class="px-3.5 py-1 rounded-full text-xs font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-300' : 'bg-black/[0.05] hover:bg-black/10 text-[#6E6E73]'}">
             + 扩充下方演算草稿空间
           </button>
-          <button type="button" id="spReplayStemBtn" class="${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="一笔一画回放本题题干手写批注">
+          ${totalScratchStrokesCount > 0 ? `
+            <button type="button" id="spReplayAllSingleBtn" data-rp-always="1" class="sp-replay-all-trigger inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}" title="自动展开演算板并按书写顺序串联回放全题板书 (R)">
+              ${SVG_ICONS.play}
+              <span>全题回放板书</span>
+            </button>
+          ` : ''}
+          <button type="button" id="spReplayStemBtn" class="sp-replay-stem-trigger ${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="智能分步回放本题题干手写批注">
             ${SVG_ICONS.play}
             <span>回放批注</span>
           </button>
           <button type="button" id="spSwitchToSplitHint" class="px-3.5 py-1 rounded-full text-xs font-medium transition ${isDark ? 'bg-[#0A84FF]/20 hover:bg-[#0A84FF]/30 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}">
-            ◫ 打开右侧无限演算板 (S)
+            ◫ 打开右侧无限演算板 (S)${totalScratchStrokesCount > 0 ? ` · 已有板书` : ''}
           </button>
         </div>
       </div>
@@ -3849,6 +4738,7 @@
     }
 
     bindSpotlightEvents(modal, q, inkRec);
+    reconcileReplayAfterRender(q, inkRec, isSplit);
     syncInkToolbarUi();
     syncInkSaveBadge();
     if (spState.funcPlotEditorOpen && spState.scratchSurface) {
@@ -3862,6 +4752,11 @@
       if (spState.stemSurface) spState.stemSurface.syncSize();
       if (spState.compareStemSurface) spState.compareStemSurface.syncSize();
       if (spState.scratchSurface) spState.scratchSurface.syncSize();
+      if (spState.replaySession) {
+        const wantCam = Boolean(spState.replaySession.needsCameraSync);
+        spState.replaySession.needsCameraSync = false;
+        syncReplayDirectorView({ fromRender: true, forceCamera: wantCam });
+      }
     });
   }
 
@@ -4147,6 +5042,7 @@
       if (!window.SpotlightInk || typeof window.SpotlightInk.clearQuestionsInk !== 'function') return;
       const ok = window.confirm('确定清空当前试卷/队列所有题目的本地保存板书吗？（不影响其他试卷的笔记，清空后无法撤回）');
       if (!ok) return;
+      stopBoardReplay({ silent: true });
       const count = await window.SpotlightInk.clearQuestionsInk(spState.playlistIds, spState.scopeKey);
       spState.navOpen = false;
       renderSpotlight();
@@ -4271,14 +5167,22 @@
       renderSpotlight();
     });
 
-    // Replay entry buttons (Plan A: right active scratchpad page or single-column stem annotations)
+    // Replay entry buttons (Full-question linked replay, active scratchpad page, or stem annotations)
+    modal.querySelectorAll('.sp-replay-all-trigger').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startBoardReplay('all');
+      });
+    });
     modal.querySelector('#spReplayScratchBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
       startBoardReplay('scratch');
     });
-    modal.querySelector('#spReplayStemBtn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      startBoardReplay('stem');
+    modal.querySelectorAll('.sp-replay-stem-trigger').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startBoardReplay('stem');
+      });
     });
     modal.querySelector('#spReplayCompareStemBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -4299,7 +5203,19 @@
       btn.addEventListener('click', () => {
         const pIdx = parseInt(btn.getAttribute('data-scratch-page'), 10);
         if (inkRec && Number.isInteger(pIdx) && pIdx >= 0 && pIdx < inkRec.scratchPages.length) {
-          stopBoardReplay();
+          const targetBoardId = `scratch:${pIdx}`;
+          if (spState.replaySession) {
+            if (spState.replaySession.scope === 'all' && spState.replaySession.boards.has(targetBoardId)) {
+              jumpReplayToBoard(targetBoardId);
+              return;
+            }
+            if (spState.replaySession.scope.startsWith('scratch:') && inkRec.scratchPages[pIdx]?.strokes?.length > 0) {
+              inkRec.activeScratchPage = pIdx;
+              startBoardReplay(targetBoardId);
+              return;
+            }
+            stopBoardReplay({ silent: true });
+          }
           inkRec.activeScratchPage = pIdx;
           if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
             window.SpotlightInk.scheduleSave(getBoardKey(q.id), { onlyIfNonEmpty: true, silent: true });
@@ -4523,9 +5439,8 @@
         if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
         if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
         if (!wasPan) {
-          const rpSurf = getReplaySurface();
-          if (rpSurf) {
-            rpSurf.toggleReplayPause();
+          if (isAnyReplayActive()) {
+            primaryReplayDirectorAction();
           } else {
             cycleReveal();
           }
@@ -4619,48 +5534,51 @@
           return;
         }
         close();
-      } else if (e.key === 'ArrowDown') {
-        if (spState.revealLevel === 3 && stepDetailReveal()) {
+      } else if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        if (isAnyReplayActive()) {
           e.preventDefault();
+          stepReplayDirector(1, Boolean(e.shiftKey));
+        } else if (e.key === 'ArrowDown' && spState.revealLevel === 3 && stepDetailReveal()) {
+          e.preventDefault();
+        } else if (e.key === 'PageDown') {
+          e.preventDefault();
+          stepQuestion(1);
         }
+      } else if ((e.key === 'ArrowUp' || e.key === 'PageUp') && isAnyReplayActive()) {
+        e.preventDefault();
+        stepReplayDirector(-1, Boolean(e.shiftKey));
+      } else if (e.key === 'PageUp') {
+        e.preventDefault();
+        stepQuestion(-1);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        const rpSurf = getReplaySurface();
-        if (rpSurf) rpSurf.stepReplay(-1);
+        if (isAnyReplayActive()) stepReplayDirector(-1, Boolean(e.shiftKey));
         else stepQuestion(-1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        const rpSurf = getReplaySurface();
-        if (rpSurf) rpSurf.stepReplay(1);
+        if (isAnyReplayActive()) stepReplayDirector(1, Boolean(e.shiftKey));
         else stepQuestion(1);
-      } else if (isAnyReplayActive() && (e.key === 'r' || e.key === 'R')) {
+      } else if (e.key === 'r' || e.key === 'R') {
         e.preventDefault();
-        const rpSurf = getReplaySurface();
-        if (rpSurf) {
-          if (typeof rpSurf.restartReplay === 'function') rpSurf.restartReplay();
-          else { rpSurf.seekReplay(0); rpSurf.resumeReplay(); }
-        }
+        if (isAnyReplayActive()) restartReplayDirector();
+        else startBoardReplay('auto');
+      } else if (isAnyReplayActive() && (e.key === 'm' || e.key === 'M')) {
+        e.preventDefault();
+        toggleReplayStepPauseMode();
+      } else if (isAnyReplayActive() && (e.key === 'w' || e.key === 'W')) {
+        e.preventDefault();
+        toggleReplayGhost();
       } else if (isAnyReplayActive() && (e.key === '[' || e.key === ']')) {
         e.preventDefault();
-        const rpSurf = getReplaySurface();
-        if (rpSurf) {
-          const speeds = [0.75, 1, 2];
-          const curIdx = speeds.findIndex(s => Math.abs(s - (spState.replaySpeed || 1)) < 0.01);
-          const nextIdx = Math.max(0, Math.min(speeds.length - 1, (curIdx < 0 ? 1 : curIdx) + (e.key === ']' ? 1 : -1)));
-          const nextSpeed = speeds[nextIdx];
-          spState.replaySpeed = nextSpeed;
-          try { localStorage.setItem('sp_replay_speed_v1', String(nextSpeed)); } catch (_) {}
-          rpSurf.setReplaySpeed(nextSpeed);
-          if (typeof showToast === 'function') showToast(`板书回放倍速：${nextSpeed}x`, 'info');
-        }
+        const curIdx = REPLAY_SPEED_LIST.findIndex(s => Math.abs(s - (spState.replaySpeed || 1)) < 0.01);
+        const nextIdx = Math.max(0, Math.min(REPLAY_SPEED_LIST.length - 1, (curIdx < 0 ? 0 : curIdx) + (e.key === ']' ? 1 : -1)));
+        const nextSpeed = REPLAY_SPEED_LIST[nextIdx];
+        setReplayDirectorSpeed(nextSpeed);
+        if (typeof showToast === 'function') showToast(`板书回放倍速：${nextSpeed}x`, 'info');
       } else if (isAnyReplayActive() && (e.key === 'Home' || e.key === 'End')) {
         e.preventDefault();
-        const rpSurf = getReplaySurface();
-        if (rpSurf) {
-          rpSurf.pauseReplay();
-          const st = rpSurf.getReplayState();
-          rpSurf.seekReplay(e.key === 'Home' ? 0 : (st.total || 0));
-        }
+        pauseReplayDirector();
+        seekReplayDirector(e.key === 'Home' ? 0 : (spState.replaySession?.total || 0));
       } else if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
         toggleTheme();

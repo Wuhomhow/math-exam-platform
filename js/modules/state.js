@@ -214,6 +214,14 @@
           return '第四章 圆';
         }
         if (
+          label.startsWith('5.') ||
+          label.includes('第五章') ||
+          label.includes('第5单元') ||
+          label.includes('百分数')
+        ) {
+          return '第五章 百分数';
+        }
+        if (
           label.startsWith('7.') ||
           label.includes('第七章') ||
           label.includes('负数')

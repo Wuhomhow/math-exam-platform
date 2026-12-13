@@ -1064,6 +1064,9 @@
     const stemStrokes = Array.isArray(rec.stem?.strokes)
       ? rec.stem.strokes.map(s => serializeStroke(s, 4)).filter(Boolean)
       : [];
+    const subQuestionsStrokes = Array.isArray(rec.subQuestions?.strokes)
+      ? rec.subQuestions.strokes.map(s => serializeStroke(s, 4)).filter(Boolean)
+      : [];
     const scratchPages = (Array.isArray(rec.scratchPages) && rec.scratchPages.length > 0
       ? rec.scratchPages
       : [createEmptyBoardData()]
@@ -1078,13 +1081,17 @@
       }
     }));
 
-    const hasContent = stemStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0);
+    const hasContent = stemStrokes.length > 0 || subQuestionsStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0);
     if (!hasContent) return null;
 
     const activeScratchPage = Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1));
     const stemMeta = sanitizeAnchorMeta(rec.stem?.anchorMeta);
     const stemPayload = stemMeta ? { strokes: stemStrokes, anchorMeta: stemMeta } : { strokes: stemStrokes };
-    return {
+    const subQuestionsMeta = sanitizeAnchorMeta(rec.subQuestions?.anchorMeta);
+    const subQuestionsPayload = subQuestionsStrokes.length > 0
+      ? (subQuestionsMeta ? { strokes: subQuestionsStrokes, anchorMeta: subQuestionsMeta } : { strokes: subQuestionsStrokes })
+      : null;
+    const out = {
       questionId: String(questionId),
       version: 1,
       updatedAt: Date.now(),
@@ -1092,6 +1099,8 @@
       stem: stemPayload,
       scratchPages
     };
+    if (subQuestionsPayload) out.subQuestions = subQuestionsPayload;
+    return out;
   }
 
   function sanitizeAnchorMeta(raw) {
@@ -1108,6 +1117,7 @@
       refWidth: Math.round(refWidth),
       refHeight: Number.isFinite(refHeight) && refHeight > 0 ? Math.round(refHeight) : 0,
       isSplit: Boolean(raw.isSplit),
+      enSplitKind: ['passage', 'subq', 'unified'].includes(raw.enSplitKind) ? raw.enSplitKind : undefined,
       stemPx: Number.isFinite(stemPx) && stemPx >= 12 && stemPx <= 48 ? Math.round(stemPx) : 21,
       optPx: Number.isFinite(optPx) && optPx >= 11 && optPx <= 42 ? Math.round(optPx) : 19,
       imageZoom: Number.isFinite(imageZoom) && imageZoom >= 0.5 && imageZoom <= 3 ? roundNum(imageZoom, 2) : 1,
@@ -1143,6 +1153,7 @@
   function isRecordEmpty(rec) {
     if (!rec) return true;
     if (rec.stem && Array.isArray(rec.stem.strokes) && rec.stem.strokes.length > 0) return false;
+    if (rec.subQuestions && Array.isArray(rec.subQuestions.strokes) && rec.subQuestions.strokes.length > 0) return false;
     if (Array.isArray(rec.scratchPages) && rec.scratchPages.some(pg => pg && Array.isArray(pg.strokes) && pg.strokes.length > 0)) {
       return false;
     }
@@ -1158,6 +1169,7 @@
     if (existing && !isRecordEmpty(existing)) return false;
 
     const hydratedStem = hydrateBoardData(payload.stem);
+    const hydratedSubQuestions = hydrateBoardData(payload.subQuestions);
     const rawPages = Array.isArray(payload.scratchPages) && payload.scratchPages.length > 0
       ? payload.scratchPages
       : [{}];
@@ -1171,12 +1183,20 @@
       existing.stem.camera = hydratedStem.camera;
       if (hydratedStem.anchorMeta) existing.stem.anchorMeta = hydratedStem.anchorMeta;
       else delete existing.stem.anchorMeta;
+      if (!existing.subQuestions) existing.subQuestions = createEmptyBoardData();
+      existing.subQuestions.strokes = hydratedSubQuestions.strokes;
+      existing.subQuestions.undoStack = [];
+      existing.subQuestions.redoStack = [];
+      existing.subQuestions.camera = hydratedSubQuestions.camera;
+      if (hydratedSubQuestions.anchorMeta) existing.subQuestions.anchorMeta = hydratedSubQuestions.anchorMeta;
+      else delete existing.subQuestions.anchorMeta;
       existing.scratchPages.splice(0, existing.scratchPages.length, ...hydratedPages);
       existing.activeScratchPage = activePage;
       existing.updatedAt = payload.updatedAt || Date.now();
     } else {
       sessionStore.set(qid, {
         stem: hydratedStem,
+        subQuestions: hydratedSubQuestions,
         scratchPages: hydratedPages,
         activeScratchPage: activePage,
         updatedAt: payload.updatedAt || Date.now()
@@ -1455,10 +1475,16 @@
     if (!sessionStore.has(boardKey)) {
       sessionStore.set(boardKey, {
         stem: createEmptyBoardData(),
+        subQuestions: createEmptyBoardData(),
         scratchPages: [createEmptyBoardData()],
         activeScratchPage: 0,
         updatedAt: 0
       });
+    } else {
+      const rec = sessionStore.get(boardKey);
+      if (rec && !rec.subQuestions) {
+        rec.subQuestions = createEmptyBoardData();
+      }
     }
     return sessionStore.get(boardKey);
   }
@@ -1619,6 +1645,9 @@
       const stemStrokes = Array.isArray(rec.stem?.strokes)
         ? rec.stem.strokes.map(s => sanitizeStrokeForPack(s, 4)).filter(Boolean)
         : [];
+      const subQuestionsStrokes = Array.isArray(rec.subQuestions?.strokes)
+        ? rec.subQuestions.strokes.map(s => sanitizeStrokeForPack(s, 4)).filter(Boolean)
+        : [];
       const scratchPages = (Array.isArray(rec.scratchPages) && rec.scratchPages.length > 0
         ? rec.scratchPages
         : [createEmptyBoardData()]
@@ -1633,15 +1662,20 @@
           : []
       }));
 
-      const hasContent = stemStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0);
+      const hasContent = stemStrokes.length > 0 || subQuestionsStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0);
       if (!hasContent) continue;
 
       const stemMeta = sanitizeAnchorMeta(rec.stem?.anchorMeta);
-      records[qid] = {
+      const subQuestionsMeta = sanitizeAnchorMeta(rec.subQuestions?.anchorMeta);
+      const recOut = {
         activeScratchPage: Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1)),
         stem: stemMeta ? { strokes: stemStrokes, anchorMeta: stemMeta } : { strokes: stemStrokes },
         scratchPages
       };
+      if (subQuestionsStrokes.length > 0) {
+        recOut.subQuestions = subQuestionsMeta ? { strokes: subQuestionsStrokes, anchorMeta: subQuestionsMeta } : { strokes: subQuestionsStrokes };
+      }
+      records[qid] = recOut;
       boardCount++;
     }
 
@@ -1693,6 +1727,9 @@
       const stemStrokes = Array.isArray(rec.stem?.strokes)
         ? rec.stem.strokes.map(s => sanitizeStrokeForPack(s, 4)).filter(Boolean)
         : [];
+      const subQuestionsStrokes = Array.isArray(rec.subQuestions?.strokes)
+        ? rec.subQuestions.strokes.map(s => sanitizeStrokeForPack(s, 4)).filter(Boolean)
+        : [];
       const scratchPages = (Array.isArray(rec.scratchPages) && rec.scratchPages.length > 0
         ? rec.scratchPages
         : [{ camera: { panX: 0, panY: 0, zoom: 1 }, strokes: [] }]
@@ -1706,13 +1743,18 @@
           ? pg.strokes.map(s => sanitizeStrokeForPack(s, 2)).filter(Boolean)
           : []
       }));
-      if (stemStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0)) {
+      if (stemStrokes.length > 0 || subQuestionsStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0)) {
         const stemMeta = sanitizeAnchorMeta(rec.stem?.anchorMeta);
-        cleanRecords[qid] = {
+        const subQuestionsMeta = sanitizeAnchorMeta(rec.subQuestions?.anchorMeta);
+        const recClean = {
           activeScratchPage: Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1)),
           stem: stemMeta ? { strokes: stemStrokes, anchorMeta: stemMeta } : { strokes: stemStrokes },
           scratchPages
         };
+        if (subQuestionsStrokes.length > 0) {
+          recClean.subQuestions = subQuestionsMeta ? { strokes: subQuestionsStrokes, anchorMeta: subQuestionsMeta } : { strokes: subQuestionsStrokes };
+        }
+        cleanRecords[qid] = recClean;
         boardCount++;
       }
     }
@@ -1767,6 +1809,7 @@
       }
 
       const hydratedStem = hydrateBoardData(recData.stem);
+      const hydratedSubQuestions = hydrateBoardData(recData.subQuestions);
       const rawPages = Array.isArray(recData.scratchPages) && recData.scratchPages.length > 0
         ? recData.scratchPages
         : [{}];
@@ -1781,12 +1824,20 @@
         existing.stem.camera = hydratedStem.camera;
         if (hydratedStem.anchorMeta) existing.stem.anchorMeta = hydratedStem.anchorMeta;
         else delete existing.stem.anchorMeta;
+        if (!existing.subQuestions) existing.subQuestions = createEmptyBoardData();
+        existing.subQuestions.strokes = hydratedSubQuestions.strokes;
+        existing.subQuestions.undoStack = [];
+        existing.subQuestions.redoStack = [];
+        existing.subQuestions.camera = hydratedSubQuestions.camera;
+        if (hydratedSubQuestions.anchorMeta) existing.subQuestions.anchorMeta = hydratedSubQuestions.anchorMeta;
+        else delete existing.subQuestions.anchorMeta;
         existing.scratchPages.splice(0, existing.scratchPages.length, ...hydratedPages);
         existing.activeScratchPage = activePage;
         existing.updatedAt = Date.now();
       } else {
         sessionStore.set(boardKey, {
           stem: hydratedStem,
+          subQuestions: hydratedSubQuestions,
           scratchPages: hydratedPages,
           activeScratchPage: activePage,
           updatedAt: Date.now()

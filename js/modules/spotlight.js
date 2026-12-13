@@ -105,6 +105,10 @@
     // Layout & stage
     layoutOverride: null, // null (auto: 解答题 split, 选填 single) | 'single' | 'split'
     splitLeftPct: 44,
+    enPassageLeftPct: 54,
+    enRightMode: 'questions', // 'questions' | 'scratch'
+    enFocusSubIdx: -1,
+    enPickedOptions: {},
     extraDraftPx: 0,
     imageZoom: 1,
     scratchPattern: 'grid',
@@ -175,6 +179,7 @@
     },
     // Active surfaces
     stemSurface: null,
+    subQuestionsSurface: null,
     compareStemSurface: null,
     scratchSurface: null,
     lastActiveSurface: 'stem',
@@ -199,6 +204,9 @@
         if (Number.isInteger(bp.splitLeftPct) && bp.splitLeftPct >= 28 && bp.splitLeftPct <= 68) {
           spState.splitLeftPct = bp.splitLeftPct;
         }
+        if (Number.isInteger(bp.enPassageLeftPct) && bp.enPassageLeftPct >= 28 && bp.enPassageLeftPct <= 72) {
+          spState.enPassageLeftPct = bp.enPassageLeftPct;
+        }
       }
     }
   } catch (_) {}
@@ -215,6 +223,351 @@
 
   function isEnglishMode() {
     return spState.subject === 'english';
+  }
+
+  const EN_OPT_LETTERS = 'ABCDEFGH';
+
+  function hasEnglishSplitPassage(q) {
+    if (!q || !isEnglishMode()) return false;
+    const hasPassage = Boolean((q.passageHtml && String(q.passageHtml).trim()) || (q.passage && String(q.passage).trim()));
+    if (!hasPassage) return false;
+    const qs = Array.isArray(q.qs) ? q.qs : [];
+    if (qs.length === 0) return false;
+    return true;
+  }
+
+  function extractEnglishEmbeddedChoicesBox(rawPassageHtml) {
+    const html = String(rawPassageHtml || '');
+    if (!html) return null;
+    const idx = html.lastIndexOf('<div class="bx"');
+    if (idx === -1) return null;
+    const tail = html.slice(idx);
+    if (!/(?:<b>\s*A[.．]|>\s*A[.．]\s*\S)/i.test(tail)) return null;
+    const head = html.slice(0, idx).trim();
+    if (!head) return null;
+    return { passageOnlyHtml: head, choicesBoxHtml: tail };
+  }
+
+  function decorateEnglishPassageBlanks(html, startNo, activeSubIdx) {
+    let str = String(html || '');
+    if (!str) return '';
+    str = str.replace(/<u>((?:\s|&nbsp;)*)(\d+)((?:\s|&nbsp;)*)<\/u>/g, (full, pre, numStr, post) => {
+      const dispNum = parseInt(numStr, 10);
+      const subIdx = dispNum - startNo;
+      if (!Number.isInteger(subIdx) || subIdx < 0) return full;
+      const actCls = subIdx === activeSubIdx ? ' is-active-blank' : '';
+      return `<u class="sp-en-blank${actCls}" data-en-blank-idx="${subIdx}" title="点击聚焦右侧第 ${dispNum} 题">${pre}${dispNum}${post}</u>`;
+    });
+    return str;
+  }
+
+  function extractStickyWordBoxFromPassage(shiftedPassageHtml, q) {
+    if (!q || q.type !== '选词填空') return { stickyWordBoxHtml: '', bodyHtml: shiftedPassageHtml };
+    const str = String(shiftedPassageHtml || '');
+    const m = str.match(/^(\s*(?:<p\b[^>]*>[\s\S]*?<\/p>\s*)?)(<div class="bx\b[^"]*"[^>]*>[\s\S]*?<\/div>)([\s\S]*)$/i);
+    if (!m) return { stickyWordBoxHtml: '', bodyHtml: str };
+    return {
+      introLeadHtml: m[1] || '',
+      stickyWordBoxHtml: m[2] || '',
+      bodyHtml: m[3] || ''
+    };
+  }
+
+  function renderEnglishSplitPassageAndQuestions(q, startNo, isDark) {
+    const eb = window.EnglishBank;
+    const rawShiftedHtml = q.passageHtml
+      ? (eb && typeof eb.shiftBlanks === 'function' ? eb.shiftBlanks(q.passageHtml, startNo, true) : q.passageHtml)
+      : '';
+    const rawShiftedText = (!q.passageHtml && q.passage)
+      ? (eb && typeof eb.shiftBlanks === 'function' ? eb.shiftBlanks(q.passage, startNo, false) : q.passage)
+      : '';
+
+    const isEmbedded = eb && typeof eb.isEmbeddedBlankOpts === 'function' ? eb.isEmbeddedBlankOpts(q) : (q.type === '配对阅读');
+    const isSentTrans = eb && typeof eb.isSentenceTrans === 'function'
+      ? eb.isSentenceTrans(q)
+      : (q.type === '选词填空' && /句子翻译|完成句子/.test((q.sectionTitle || '') + (q.title || '')));
+    const qs = Array.isArray(q.qs) ? q.qs : [];
+    const activeIdx = spState.enFocusSubIdx;
+    const showAns = spState.revealLevel >= 1;
+
+    // Case 1: 配对阅读 (Left = 5 students/needs, Right = A-G matching cards + clickable answer picker per item)
+    if (q.type === '配对阅读' && rawShiftedHtml.includes('match-table')) {
+      const leftMatch = rawShiftedHtml.match(/<td class="match-left">([\s\S]*?)<\/td>/i);
+      const rightMatch = rawShiftedHtml.match(/<td class="match-right">([\s\S]*?)<\/td>/i);
+      const introMatch = rawShiftedHtml.match(/<p class="match-intro">[\s\S]*?<\/p>/i);
+      if (leftMatch && rightMatch) {
+        const leftDecorated = decorateEnglishPassageBlanks(leftMatch[1], startNo, activeIdx);
+        const passagePaneHtml = `
+          <div class="source-art sp-en-match-left-art">
+            ${introMatch ? introMatch[0] : ''}
+            <div class="sp-en-match-needs space-y-3 mt-2">${leftDecorated}</div>
+          </div>
+        `;
+        const quickPickHtml = `
+          <div class="sp-en-match-quickpick mb-3 pb-3 border-b ${isDark ? 'border-white/10' : 'border-black/8'}">
+            <div class="text-xs font-semibold mb-2 ${isDark ? 'text-zinc-300' : 'text-[#6E6E73]'}">配对定位与选答（点击题号联动左栏人物需求）：</div>
+            <div class="space-y-1.5">
+              ${qs.map((sub, idx) => {
+                const num = startNo + idx;
+                const isFocused = activeIdx === idx;
+                const pickedIdx = spState.enPickedOptions[idx];
+                const ansStr = String(sub?.ans || '').trim();
+                return `
+                  <div class="sp-en-subq-card is-compact px-3 py-1.5 rounded-xl border transition flex items-center justify-between gap-2 flex-wrap ${isFocused ? 'is-focused' : ''}" data-en-subq-idx="${idx}">
+                    <button type="button" class="sp-en-jump-blank inline-flex items-center gap-1.5 font-bold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}" data-en-jump-idx="${idx}" title="点击定位左侧第 ${num} 题">
+                      <span class="sp-en-qnum-pill">${num}</span>
+                    </button>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      ${['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((letter, oIdx) => {
+                        const isPicked = pickedIdx === oIdx;
+                        const isCorrect = showAns && ansStr.toUpperCase() === letter;
+                        const isWrongPick = showAns && isPicked && !isCorrect;
+                        return `<button type="button" class="sp-en-opt-chip px-2 py-0.5 rounded-md text-xs font-bold border transition ${isCorrect ? 'is-correct' : (isWrongPick ? 'is-wrong' : (isPicked ? 'is-picked' : ''))}" data-en-subq-idx="${idx}" data-en-opt-idx="${oIdx}">${letter}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        const subQuestionsPaneHtml = `
+          ${quickPickHtml}
+          <div class="source-art sp-en-match-options-art space-y-2.5">${rightMatch[1]}</div>
+        `;
+        return { passagePaneHtml, subQuestionsPaneHtml, hasBlankAnchors: true };
+      }
+    }
+
+    // Case 2: 语篇补全 / 补全对话 (embedded A-F box at bottom of passageHtml)
+    if (isEmbedded && rawShiftedHtml) {
+      const splitBox = extractEnglishEmbeddedChoicesBox(rawShiftedHtml);
+      if (splitBox) {
+        const decoratedBody = decorateEnglishPassageBlanks(splitBox.passageOnlyHtml, startNo, activeIdx);
+        const passagePaneHtml = `<div class="source-art">${decoratedBody}</div>`;
+        const subCardsHtml = qs.map((sub, idx) => {
+          const num = startNo + idx;
+          const isFocused = activeIdx === idx;
+          const ansStr = String(sub?.ans || '').trim();
+          const pickedIdx = spState.enPickedOptions[idx];
+          return `
+            <div class="sp-en-subq-card rounded-xl px-3 py-2 border transition ${isFocused ? 'is-focused' : ''}" data-en-subq-idx="${idx}">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <button type="button" class="sp-en-jump-blank inline-flex items-center gap-1.5 font-bold text-left ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}" data-en-jump-idx="${idx}" title="点击定位左侧原文第 ${num} 空">
+                  <span class="sp-en-qnum-pill">${num}</span>
+                  <span class="text-xs opacity-75 font-medium">定位原文空位</span>
+                </button>
+                <div class="flex items-center gap-1 flex-wrap">
+                  ${['A', 'B', 'C', 'D', 'E', 'F', 'G'].slice(0, Math.max(5, qs.length + 1)).map((letter, oIdx) => {
+                    const isPicked = pickedIdx === oIdx;
+                    const isCorrect = showAns && ansStr.toUpperCase() === letter;
+                    const isWrongPick = showAns && isPicked && !isCorrect;
+                    return `<button type="button" class="sp-en-opt-chip px-2.5 py-0.5 rounded-lg text-xs font-bold border transition ${isCorrect ? 'is-correct' : (isWrongPick ? 'is-wrong' : (isPicked ? 'is-picked' : ''))}" data-en-subq-idx="${idx}" data-en-opt-idx="${oIdx}">${letter}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        const subQuestionsPaneHtml = `
+          <div class="mb-3">
+            <div class="text-xs font-semibold mb-1.5 ${isDark ? 'text-zinc-300' : 'text-[#6E6E73]'}">备选句子 / 选项池：</div>
+            <div class="source-art">${splitBox.choicesBoxHtml}</div>
+          </div>
+          <div class="space-y-2">${subCardsHtml}</div>
+        `;
+        return { passagePaneHtml, subQuestionsPaneHtml, hasBlankAnchors: true };
+      }
+    }
+
+    // Standard Passage Pane (语法选择 / 完形填空 / 阅读理解 / 选词填空 / 读写综合)
+    let passagePaneHtml = '';
+    let hasBlankAnchors = false;
+    if (rawShiftedHtml) {
+      const { introLeadHtml, stickyWordBoxHtml, bodyHtml } = extractStickyWordBoxFromPassage(rawShiftedHtml, q);
+      if (stickyWordBoxHtml) {
+        const decorated = decorateEnglishPassageBlanks(bodyHtml, startNo, activeIdx);
+        hasBlankAnchors = decorated.includes('data-en-blank-idx=');
+        passagePaneHtml = `
+          <div class="source-art">
+            ${introLeadHtml || ''}
+            <div class="sp-en-sticky-wordbox ${isDark ? 'is-dark' : 'is-light'}">
+              <div class="text-[11px] font-semibold mb-1 opacity-70">📌 备选词框（滚动正文时常驻顶部）</div>
+              ${stickyWordBoxHtml}
+            </div>
+            ${decorated}
+          </div>
+        `;
+      } else {
+        const decorated = decorateEnglishPassageBlanks(rawShiftedHtml, startNo, activeIdx);
+        hasBlankAnchors = decorated.includes('data-en-blank-idx=');
+        passagePaneHtml = `<div class="source-art">${decorated}</div>`;
+      }
+    } else if (rawShiftedText) {
+      const escText = escapeHtml(rawShiftedText).replace(/___(\d+)___/g, (_, d) => {
+        const dispNum = parseInt(d, 10);
+        const subIdx = dispNum - startNo;
+        hasBlankAnchors = true;
+        const actCls = subIdx === activeIdx ? ' is-active-blank' : '';
+        return `<u class="sp-en-blank${actCls}" data-en-blank-idx="${subIdx}">&nbsp;&nbsp;${dispNum}&nbsp;&nbsp;</u>`;
+      });
+      passagePaneHtml = `<div class="pass">${escText}</div>`;
+    }
+
+    // Right Pane: Interactive Sub-Questions List
+    const isInlineCloze = q.type === '语法选择' || q.type === '完形填空';
+    const fmtRich = (s) => {
+      const str = String(s == null ? '' : s);
+      return (str.includes('<img') || str.includes('<br>') || str.includes('<div') || str.includes('<u>') || str.includes('<p'))
+        ? str
+        : escapeHtml(str);
+    };
+
+    const subCardsHtml = qs.map((sub, idx) => {
+      const num = startNo + idx;
+      const isFocused = activeIdx === idx;
+      const qText = String(sub?.q || '').trim();
+      const opts = Array.isArray(sub?.opts) ? sub.opts : [];
+      const ansStr = String(sub?.ans || '').trim();
+      const pickedIdx = spState.enPickedOptions[idx];
+      const isWriting = (q.type === '读写综合' && /书面表达/.test(qText)) || q.type === '书面表达';
+      const hasOnlyNumStem = isInlineCloze || !qText || /^\(?\d+\)?$/.test(qText);
+
+      // Compact row for 语法选择 / 完形填空 (10 items fit cleanly on 1 screen!)
+      if (hasOnlyNumStem && opts.length > 0) {
+        const gridColsCls = opts.length <= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4';
+        return `
+          <div class="sp-en-subq-card is-cloze-row rounded-xl px-3 py-2 border transition ${isFocused ? 'is-focused' : ''}" data-en-subq-idx="${idx}">
+            <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+              <button type="button" class="sp-en-jump-blank sp-en-qnum-pill shrink-0" data-en-jump-idx="${idx}" title="点击定位左侧原文第 ${num} 空">${num}</button>
+              <div class="grid grid-cols-2 ${gridColsCls} gap-1.5 flex-1 min-w-0">
+                ${opts.map((opt, oIdx) => {
+                  const letter = EN_OPT_LETTERS[oIdx] || '';
+                  const optStr = String(opt == null ? '' : opt);
+                  const optInner = (optStr.includes('<img') || optStr.includes('<u>')) ? optStr : escapeHtml(optStr);
+                  const isPicked = pickedIdx === oIdx;
+                  const isCorrect = showAns && ansStr.toUpperCase() === letter;
+                  const isWrongPick = showAns && isPicked && !isCorrect;
+                  const stateCls = isCorrect ? 'is-correct' : (isWrongPick ? 'is-wrong' : (isPicked ? 'is-picked' : ''));
+                  return `
+                    <button type="button" class="sp-en-opt-btn text-left px-2.5 py-1.5 rounded-lg border transition flex items-baseline gap-1 min-w-0 ${stateCls}" data-en-subq-idx="${idx}" data-en-opt-idx="${oIdx}">
+                      <b class="shrink-0">${letter}.</b>
+                      <span class="break-words">${optInner}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Blank-filling row for 选词填空 / 句子翻译 / 完成句子
+      if (opts.length === 0 && (q.type === '选词填空' || isSentTrans || hasOnlyNumStem)) {
+        return `
+          <div class="sp-en-subq-card is-blank-row rounded-xl px-3.5 py-2 border transition ${isFocused ? 'is-focused' : ''}" data-en-subq-idx="${idx}">
+            <div class="flex items-center gap-2.5">
+              <button type="button" class="sp-en-jump-blank sp-en-qnum-pill shrink-0" data-en-jump-idx="${idx}" title="点击定位左侧原文第 ${num} 空">${num}</button>
+              <div class="flex-1 min-w-0 border-b border-dashed ${isDark ? 'border-white/25' : 'border-slate-300'} pb-1 min-h-[28px] flex items-center">
+                ${showAns
+                  ? `<span class="font-bold ${isDark ? 'text-emerald-300' : 'text-emerald-700'}">${escapeHtml(ansStr || '略')}</span>`
+                  : `<span class="text-xs opacity-35 select-none">（可在此处手写填入或按 Space 揭晓答案）</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Standard Reading Comprehension (阅读理解) or Reading-Writing (读写综合) Card
+      const optsGridHtml = opts.length > 0 ? `
+        <div class="grid grid-cols-1 gap-1.5 mt-2.5">
+          ${opts.map((opt, oIdx) => {
+            const letter = EN_OPT_LETTERS[oIdx] || '';
+            const optStr = String(opt == null ? '' : opt);
+            const optInner = (optStr.includes('<img') || optStr.includes('<u>')) ? optStr : escapeHtml(optStr);
+            const isPicked = pickedIdx === oIdx;
+            const isCorrect = showAns && ansStr.toUpperCase() === letter;
+            const isWrongPick = showAns && isPicked && !isCorrect;
+            const stateCls = isCorrect ? 'is-correct' : (isWrongPick ? 'is-wrong' : (isPicked ? 'is-picked' : ''));
+            return `
+              <button type="button" class="sp-en-opt-btn text-left px-3 py-2 rounded-xl border transition flex items-baseline gap-1.5 ${stateCls}" data-en-subq-idx="${idx}" data-en-opt-idx="${oIdx}">
+                <b class="shrink-0">${letter}.</b>
+                <span>${optInner}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      const openAnsHtml = (opts.length === 0 && !isWriting) ? `
+        <div class="mt-2 px-3 py-2 rounded-lg border border-dashed ${isDark ? 'border-white/20 bg-white/[0.02]' : 'border-black/12 bg-black/[0.015]'}">
+          ${showAns
+            ? `<div class="font-semibold ${isDark ? 'text-emerald-300' : 'text-emerald-700'}">${escapeHtml(ansStr).replace(/\n/g, '<br>')}</div>`
+            : `<div class="h-5"></div>`}
+        </div>
+      ` : '';
+
+      const writingAnsHtml = (isWriting && showAns && ansStr) ? `
+        <div class="mt-3 p-3 rounded-xl border ${isDark ? 'bg-emerald-500/10 border-emerald-400/25 text-zinc-100' : 'bg-emerald-50/70 border-emerald-600/20 text-[#1D1D1F]'} text-[0.92em] leading-relaxed">
+          ${escapeHtml(ansStr).replace(/\n/g, '<br>')}
+        </div>
+      ` : '';
+
+      return `
+        <div class="sp-en-subq-card rounded-2xl p-3.5 sm:p-4 border transition ${isFocused ? 'is-focused' : ''}" data-en-subq-idx="${idx}">
+          <div class="leading-relaxed">
+            ${isWriting ? '' : `<span class="sp-en-qnum-badge mr-1.5">${num}.</span>`}
+            <span>${fmtRich(qText)}</span>
+          </div>
+          ${optsGridHtml}
+          ${openAnsHtml}
+          ${writingAnsHtml}
+        </div>
+      `;
+    }).join('');
+
+    const subQuestionsPaneHtml = `<div class="sp-en-subq-list space-y-2.5">${subCardsHtml}</div>`;
+    return { passagePaneHtml, subQuestionsPaneHtml, hasBlankAnchors };
+  }
+
+  function focusEnglishSubQuestion(subIdx, options = {}) {
+    if (!Number.isInteger(subIdx) || subIdx < 0) return;
+    spState.enFocusSubIdx = subIdx;
+    const modal = document.getElementById('classroomSpotlightModal');
+    if (!modal) return;
+
+    modal.querySelectorAll('.sp-en-blank').forEach(el => {
+      const bIdx = parseInt(el.getAttribute('data-en-blank-idx'), 10);
+      el.classList.toggle('is-active-blank', bIdx === subIdx);
+    });
+    modal.querySelectorAll('.sp-en-subq-card').forEach(el => {
+      const cIdx = parseInt(el.getAttribute('data-en-subq-idx'), 10);
+      el.classList.toggle('is-focused', cIdx === subIdx);
+    });
+
+    if (options.scrollPassage) {
+      const blankEl = modal.querySelector(`.sp-en-blank[data-en-blank-idx="${subIdx}"]`);
+      if (blankEl && typeof blankEl.scrollIntoView === 'function') {
+        blankEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    if (options.scrollSubQuestion) {
+      if (spState.enRightMode === 'scratch') {
+        spState.enRightMode = 'questions';
+        renderSpotlight();
+        requestAnimationFrame(() => {
+          const card = document.querySelector(`#classroomSpotlightModal .sp-en-subq-card[data-en-subq-idx="${subIdx}"]`);
+          if (card && typeof card.scrollIntoView === 'function') {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+        return;
+      }
+      const cardEl = modal.querySelector(`.sp-en-subq-card[data-en-subq-idx="${subIdx}"]`);
+      if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
   }
 
   function isPhysicsMode() {
@@ -330,6 +683,10 @@
       spState.stemSurface.destroy();
       spState.stemSurface = null;
     }
+    if (spState.subQuestionsSurface) {
+      spState.subQuestionsSurface.destroy();
+      spState.subQuestionsSurface = null;
+    }
     if (spState.compareStemSurface) {
       spState.compareStemSurface.destroy();
       spState.compareStemSurface = null;
@@ -360,7 +717,8 @@
         snapToGrid: spState.snapToGrid,
         pressureEnabled: spState.pressureEnabled,
         holdToShape: spState.holdToShape,
-        splitLeftPct: spState.splitLeftPct
+        splitLeftPct: spState.splitLeftPct,
+        enPassageLeftPct: spState.enPassageLeftPct
       }));
     } catch (_) {}
   }
@@ -446,6 +804,9 @@
     spState.revealLevel = 0;
     spState.detailRevealCount = 1;
     spState.pickedOptionIdx = -1;
+    spState.enRightMode = 'questions';
+    spState.enFocusSubIdx = -1;
+    spState.enPickedOptions = {};
     spState.demoOverlayActive = false;
     spState.layoutOverride = null;
     spState.extraDraftPx = 0;
@@ -526,6 +887,9 @@
     spState.revealLevel = 0;
     spState.detailRevealCount = 1;
     spState.pickedOptionIdx = -1;
+    spState.enRightMode = 'questions';
+    spState.enFocusSubIdx = -1;
+    spState.enPickedOptions = {};
     spState.compareQuestionId = null;
     spState.compareRevealLevel = 0;
     spState.compareDetailRevealCount = 1;
@@ -724,8 +1088,14 @@
       const detailSteps = getDetailStepsForQuestion(q);
       if (detailSteps.length >= 2 && spState.detailRevealCount < detailSteps.length) {
         spState.detailRevealCount++;
+        if (isEnglishMode()) {
+          spState.enFocusSubIdx = spState.detailRevealCount - 1;
+        }
         renderSpotlight();
         scrollLatestDetailStepIntoView();
+        if (isEnglishMode()) {
+          requestAnimationFrame(() => focusEnglishSubQuestion(spState.enFocusSubIdx, { scrollPassage: true }));
+        }
         return;
       }
     }
@@ -735,9 +1105,17 @@
     spState.revealLevel = nextLevel;
     if (nextLevel === 3 || nextLevel === 0) {
       spState.detailRevealCount = 1;
+      if (isEnglishMode() && nextLevel === 3) {
+        spState.enFocusSubIdx = 0;
+      }
     }
     renderSpotlight();
-    if (nextLevel === 3) scrollLatestDetailStepIntoView();
+    if (nextLevel === 3) {
+      scrollLatestDetailStepIntoView();
+      if (isEnglishMode()) {
+        requestAnimationFrame(() => focusEnglishSubQuestion(0, { scrollPassage: true }));
+      }
+    }
   }
 
   function stepDetailReveal() {
@@ -747,8 +1125,14 @@
     const detailSteps = getDetailStepsForQuestion(q);
     if (detailSteps.length < 2 || spState.detailRevealCount >= detailSteps.length) return false;
     spState.detailRevealCount++;
+    if (isEnglishMode()) {
+      spState.enFocusSubIdx = spState.detailRevealCount - 1;
+    }
     renderSpotlight();
     scrollLatestDetailStepIntoView();
+    if (isEnglishMode()) {
+      requestAnimationFrame(() => focusEnglishSubQuestion(spState.enFocusSubIdx, { scrollPassage: true }));
+    }
     return true;
   }
 
@@ -826,6 +1210,7 @@
     spState.styleMenuOpen = false;
     spState.paperMenuOpen = false;
     if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+    if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncPointerInteraction();
     if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
     if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
     syncInkToolbarUi();
@@ -888,6 +1273,10 @@
     const activeQ = q || getQuestionById(spState.playlistIds[spState.currentIndex]);
     if (activeQ && getEffectiveLayout(activeQ) !== 'split') {
       spState.layoutOverride = 'split';
+      if (isEnglishMode()) spState.enRightMode = 'scratch';
+      renderSpotlight();
+    } else if (isEnglishMode() && hasEnglishSplitPassage(activeQ) && spState.enRightMode !== 'scratch') {
+      spState.enRightMode = 'scratch';
       renderSpotlight();
     }
     if (!spState.scratchSurface) return;
@@ -938,6 +1327,7 @@
   function bindStageImageDrag(modal, q) {
     const cards = [
       modal.querySelector('#spStemStageCard'),
+      modal.querySelector('#spEnSubQuestionsCard'),
       modal.querySelector('#spCompareStemCard')
     ].filter(Boolean);
     if (!cards.length) return;
@@ -1231,11 +1621,13 @@
   function getActiveSurfaceForHistory(action) {
     const map = {
       stem: spState.stemSurface,
+      subQuestions: spState.subQuestionsSurface,
       compareStem: spState.compareStemSurface,
       scratch: spState.scratchSurface
     };
     const order = [
       spState.lastActiveSurface,
+      'subQuestions',
       'scratch',
       'compareStem',
       'stem'
@@ -1299,6 +1691,7 @@
     let s = null;
     if (targetName === 'scratch') s = spState.scratchSurface;
     else if (targetName === 'stem') s = spState.stemSurface;
+    else if (targetName === 'subQuestions') s = spState.subQuestionsSurface;
     else s = getActiveSurfaceForHistory('clear');
 
     if (s && s.clearAll()) {
@@ -1414,16 +1807,19 @@
 
     const canUndo = Boolean(
       (spState.stemSurface && spState.stemSurface.boardData.undoStack.length > 0) ||
+      (spState.subQuestionsSurface && spState.subQuestionsSurface.boardData.undoStack.length > 0) ||
       (spState.compareStemSurface && spState.compareStemSurface.boardData.undoStack.length > 0) ||
       (spState.scratchSurface && spState.scratchSurface.boardData.undoStack.length > 0)
     );
     const canRedo = Boolean(
       (spState.stemSurface && spState.stemSurface.boardData.redoStack.length > 0) ||
+      (spState.subQuestionsSurface && spState.subQuestionsSurface.boardData.redoStack.length > 0) ||
       (spState.compareStemSurface && spState.compareStemSurface.boardData.redoStack.length > 0) ||
       (spState.scratchSurface && spState.scratchSurface.boardData.redoStack.length > 0)
     );
     const canClear = Boolean(
       (spState.stemSurface && spState.stemSurface.boardData.strokes.length > 0) ||
+      (spState.subQuestionsSurface && spState.subQuestionsSurface.boardData.strokes.length > 0) ||
       (spState.compareStemSurface && spState.compareStemSurface.boardData.strokes.length > 0) ||
       (spState.scratchSurface && spState.scratchSurface.boardData.strokes.length > 0)
     );
@@ -1445,11 +1841,15 @@
       (spState.stemSurface && spState.stemSurface.boardData.strokes.length > 0) ||
       (curInkRec && curInkRec.stem?.strokes?.length > 0)
     );
+    const hasSubQStrokes = Boolean(
+      (spState.subQuestionsSurface && spState.subQuestionsSurface.boardData.strokes.length > 0) ||
+      (curInkRec && curInkRec.subQuestions?.strokes?.length > 0)
+    );
     const hasScratchStrokes = Boolean(spState.scratchSurface && spState.scratchSurface.boardData.strokes.length > 0);
     const nonEmptyPages = curInkRec && Array.isArray(curInkRec.scratchPages)
       ? curInkRec.scratchPages.filter(pg => pg && Array.isArray(pg.strokes) && pg.strokes.length > 0).length
       : (hasScratchStrokes ? 1 : 0);
-    const regionCnt = (hasStemStrokes ? 1 : 0) + nonEmptyPages;
+    const regionCnt = (hasStemStrokes ? 1 : 0) + (hasSubQStrokes ? 1 : 0) + nonEmptyPages;
 
     const replayScratchBtn = modal.querySelector('#spReplayScratchBtn');
     if (replayScratchBtn) {
@@ -1465,6 +1865,11 @@
     modal.querySelectorAll('.sp-replay-stem-trigger').forEach(btn => {
       const isFloatingOverlay = btn.classList.contains('absolute');
       const showBtn = hasStemStrokes && !(isFloatingOverlay && replayLockedHistory);
+      btn.classList.toggle('hidden', !showBtn);
+      btn.classList.toggle('inline-flex', showBtn);
+    });
+    modal.querySelectorAll('.sp-replay-subq-trigger').forEach(btn => {
+      const showBtn = hasSubQStrokes && !replayLockedHistory;
       btn.classList.toggle('hidden', !showBtn);
       btn.classList.toggle('inline-flex', showBtn);
     });
@@ -1491,7 +1896,7 @@
     if (!targetEl) return;
 
     const mirrors = [];
-    const surfaces = [spState.stemSurface, spState.compareStemSurface, spState.scratchSurface].filter(Boolean);
+    const surfaces = [spState.stemSurface, spState.subQuestionsSurface, spState.compareStemSurface, spState.scratchSurface].filter(Boolean);
     const hasPinnedImages = surfaces.some(sf => sf.boardData && sf.boardData.strokes.some(s => s.kind === 'image'));
     if (hasPinnedImages && typeof location !== 'undefined' && location.protocol === 'file:') {
       try {
@@ -1739,6 +2144,7 @@
         const rec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(qid, spState.scopeKey) : null;
         if (!rec) continue;
         if (rec.stem?.strokes?.length) allStrokesForPreload.push(...rec.stem.strokes);
+        if (rec.subQuestions?.strokes?.length) allStrokesForPreload.push(...rec.subQuestions.strokes);
         for (const pg of (rec.scratchPages || [])) {
           if (pg?.strokes?.length) allStrokesForPreload.push(...pg.strokes);
         }
@@ -1811,23 +2217,70 @@
 
         if (isEnglishMode() && window.EnglishBank) {
           const enStartNo = getEnglishStartNumForIndex(spState.playlistIds.indexOf(qid));
-          const enBody = window.EnglishBank.renderPassageHtml(q, enStartNo) + window.EnglishBank.renderSubQuestionsHtml(q, enStartNo);
+          const enPassageOnly = window.EnglishBank.renderPassageHtml(q, enStartNo);
+          const enSubQOnly = window.EnglishBank.renderSubQuestionsHtml(q, enStartNo);
+          const enBody = enPassageOnly + enSubQOnly;
           const enAns = spState.handoutIncludeAnswer
             ? `<div class="sp-handout-answer">${cleanHandoutBlockHtml(window.EnglishBank.renderAnalysisHtml(q, enStartNo))}</div>`
             : '';
-          const enStemSectionHtml = (stemExport && stemExport.dataUrl && stemAnchorMeta) ? `
-            <div class="sp-handout-iso-outer" data-ref-width="${stemAnchorMeta.refWidth}" data-ink-height="${stemExport.height}">
-              <div class="sp-handout-iso-stage" style="width:${stemAnchorMeta.refWidth}px; padding:${stemAnchorMeta.padY}px ${stemAnchorMeta.padX}px;">
-                <div class="sp-handout-iso-body en-passage-wrap" style="font-size:${Math.max(13, stemAnchorMeta.stemPx - 2)}px; line-height:1.75;">
-                  <div class="sp-handout-iso-en-hdr-spacer"></div>
-                  ${enBody}
+
+          const hasSubQInk = Boolean(rec && rec.subQuestions && Array.isArray(rec.subQuestions.strokes) && rec.subQuestions.strokes.length > 0);
+          let subQExport = null;
+          let subQAnchorMeta = null;
+          if (hasSubQInk && window.SpotlightInk && typeof window.SpotlightInk.exportBoardDataUrlForHandout === 'function') {
+            subQAnchorMeta = resolveHandoutStemAnchorMeta(q, rec.subQuestions);
+            subQExport = window.SpotlightInk.exportBoardDataUrlForHandout(rec.subQuestions, {
+              mode: 'anchored',
+              theme: exportTheme,
+              inkSaving,
+              baseWidth: subQAnchorMeta.refWidth
+            });
+          }
+
+          const stemIsPassageOnly = Boolean(stemAnchorMeta && stemAnchorMeta.enSplitKind === 'passage');
+          const enSplitForHandout = (stemIsPassageOnly || hasSubQInk) && hasEnglishSplitPassage(q)
+            ? renderEnglishSplitPassageAndQuestions(q, enStartNo, false)
+            : null;
+
+          let enStemSectionHtml = '';
+          if ((stemExport && stemExport.dataUrl && stemAnchorMeta) || (subQExport && subQExport.dataUrl && subQAnchorMeta)) {
+            const parts = [];
+            if (stemExport && stemExport.dataUrl && stemAnchorMeta) {
+              const isoLeftBody = (stemIsPassageOnly && enSplitForHandout) ? enSplitForHandout.passagePaneHtml : enBody;
+              parts.push(`
+                <div class="sp-handout-iso-outer" data-ref-width="${stemAnchorMeta.refWidth}" data-ink-height="${stemExport.height}">
+                  <div class="sp-handout-iso-stage" style="width:${stemAnchorMeta.refWidth}px; padding:${stemAnchorMeta.padY}px ${stemAnchorMeta.padX}px;">
+                    <div class="sp-handout-iso-body en-passage-wrap" style="font-size:${Math.max(13, stemAnchorMeta.stemPx - 2)}px; line-height:1.75;">
+                      <div class="sp-handout-iso-en-hdr-spacer"></div>
+                      ${isoLeftBody}
+                    </div>
+                    <img src="${stemExport.dataUrl}" class="sp-handout-stem-ink" style="width:${stemAnchorMeta.refWidth}px; height:${stemExport.height}px;" alt="文章手写批注">
+                  </div>
                 </div>
-                <img src="${stemExport.dataUrl}" class="sp-handout-stem-ink" style="width:${stemAnchorMeta.refWidth}px; height:${stemExport.height}px;" alt="题干手写批注">
-              </div>
-            </div>
-          ` : `
-            <div class="sp-handout-stem-body en-passage-wrap">${enBody}</div>
-          `;
+              `);
+            } else if (enSplitForHandout) {
+              parts.push(`<div class="sp-handout-stem-body en-passage-wrap">${enPassageOnly}</div>`);
+            }
+
+            if (subQExport && subQExport.dataUrl && subQAnchorMeta) {
+              const isoRightBody = enSplitForHandout ? enSplitForHandout.subQuestionsPaneHtml : enSubQOnly;
+              parts.push(`
+                <div class="sp-handout-iso-outer mt-3" data-ref-width="${subQAnchorMeta.refWidth}" data-ink-height="${subQExport.height}">
+                  <div class="sp-handout-iso-stage" style="width:${subQAnchorMeta.refWidth}px; padding:${subQAnchorMeta.padY}px ${subQAnchorMeta.padX}px;">
+                    <div class="sp-handout-iso-body en-passage-wrap" style="font-size:${Math.max(13, subQAnchorMeta.stemPx - 2)}px; line-height:1.72;">
+                      ${isoRightBody}
+                    </div>
+                    <img src="${subQExport.dataUrl}" class="sp-handout-stem-ink" style="width:${subQAnchorMeta.refWidth}px; height:${subQExport.height}px;" alt="小题与选项手写批注">
+                  </div>
+                </div>
+              `);
+            } else if (stemIsPassageOnly && enSubQOnly) {
+              parts.push(`<div class="sp-handout-stem-body en-passage-wrap mt-3">${enSubQOnly}</div>`);
+            }
+            enStemSectionHtml = parts.join('');
+          } else {
+            enStemSectionHtml = `<div class="sp-handout-stem-body en-passage-wrap">${enBody}</div>`;
+          }
           return `
             <article class="sp-handout-q-card">
               <div class="sp-handout-q-meta">
@@ -2759,7 +3212,7 @@
     }
     spState.replaySession = null;
     spState.replayTarget = null;
-    [spState.stemSurface, spState.compareStemSurface, spState.scratchSurface].forEach(surf => {
+    [spState.stemSurface, spState.subQuestionsSurface, spState.compareStemSurface, spState.scratchSurface].forEach(surf => {
       if (!surf) return;
       if (typeof surf.clearExternalReplayFrame === 'function') surf.clearExternalReplayFrame();
       else if (typeof surf.isReplaying === 'function' && surf.isReplaying()) surf.stopReplay({ silent: true, restoreCamera: false });
@@ -2773,6 +3226,7 @@
 
   function getMountedSurfaceForBoardId(boardId, activeScratchIdx) {
     if (boardId === 'stem') return spState.stemSurface || null;
+    if (boardId === 'subQuestions') return spState.subQuestionsSurface || null;
     if (boardId === 'compareStem') return spState.compareStemSurface || null;
     if (boardId && boardId.startsWith('scratch:')) {
       const pIdx = parseInt(boardId.split(':')[1], 10);
@@ -2793,7 +3247,7 @@
     if (inkRec && Array.isArray(inkRec.stem?.strokes) && inkRec.stem.strokes.length > 0) {
       mainBoards.push({
         boardId: 'stem',
-        label: '题干',
+        label: isEnglishMode() ? '文章' : '题干',
         kind: 'stem',
         mode: 'anchored',
         pageIdx: -1,
@@ -2803,6 +3257,21 @@
           ? spState.stemSurface.getUnitScale()
           : (inkRec.stem?.anchorMeta?.refWidth || 820),
         refWidth: inkRec.stem?.anchorMeta?.refWidth || 820
+      });
+    }
+    if (inkRec && Array.isArray(inkRec.subQuestions?.strokes) && inkRec.subQuestions.strokes.length > 0) {
+      mainBoards.push({
+        boardId: 'subQuestions',
+        label: '小题',
+        kind: 'subQuestions',
+        mode: 'anchored',
+        pageIdx: -1,
+        naturalRank: 0.5,
+        boardData: inkRec.subQuestions,
+        unitScale: (spState.subQuestionsSurface && spState.subQuestionsSurface.cssWidth > 20)
+          ? spState.subQuestionsSurface.getUnitScale()
+          : (inkRec.subQuestions?.anchorMeta?.refWidth || 620),
+        refWidth: inkRec.subQuestions?.anchorMeta?.refWidth || 620
       });
     }
     if (inkRec && Array.isArray(inkRec.scratchPages)) {
@@ -3165,6 +3634,25 @@
 
     const { focusItem, focusStep } = getReplayFocusInfo(session);
 
+    // Auto-switch English right tab (小题与解析 <-> 演算板) when replay timeline crosses between subQuestions and scratchpad
+    if (!options.fromRender && isEnglishMode() && focusItem) {
+      const curQ = getQuestionById(qid);
+      if (hasEnglishSplitPassage(curQ)) {
+        if (focusItem.boardId === 'subQuestions' && spState.enRightMode !== 'questions') {
+          spState.enRightMode = 'questions';
+          session.needsCameraSync = true;
+          renderSpotlight();
+          return;
+        }
+        if (focusItem.boardId.startsWith('scratch:') && spState.enRightMode !== 'scratch') {
+          spState.enRightMode = 'scratch';
+          session.needsCameraSync = true;
+          renderSpotlight();
+          return;
+        }
+      }
+    }
+
     // Auto-switch active scratchpad tab (P1 -> P2) when replay timeline crosses onto another page
     if (!options.fromRender && inkRec && focusItem && focusItem.boardId.startsWith('scratch:')) {
       const targetPageIdx = parseInt(focusItem.boardId.split(':')[1], 10);
@@ -3182,7 +3670,7 @@
       : 0;
 
     // Protect all mounted surfaces with anti-mis-touch Laser Pointer guard during replay
-    [spState.stemSurface, spState.compareStemSurface, spState.scratchSurface].forEach(surf => {
+    [spState.stemSurface, spState.subQuestionsSurface, spState.compareStemSurface, spState.scratchSurface].forEach(surf => {
       if (surf && typeof surf.setReplayProtection === 'function') {
         surf.setReplayProtection(true);
       }
@@ -3220,9 +3708,11 @@
       if (modal) {
         const focusEl = focusItem.boardId === 'stem'
           ? modal.querySelector('#spStemStageCard')
-          : (focusItem.boardId === 'compareStem'
-            ? modal.querySelector('#spCompareStemCard')
-            : modal.querySelector('#spSplitRightPane'));
+          : (focusItem.boardId === 'subQuestions'
+            ? (modal.querySelector('#spEnSubQuestionsCard') || modal.querySelector('#spSplitRightPane'))
+            : (focusItem.boardId === 'compareStem'
+              ? modal.querySelector('#spCompareStemCard')
+              : modal.querySelector('#spSplitRightPane')));
         if (focusEl) focusEl.classList.add('is-replay-focus-pane');
       }
     }
@@ -3471,6 +3961,7 @@
       const { focusItem } = getReplayFocusInfo(session);
       if (focusItem) {
         if (focusItem.boardId === 'stem') targetSurfName = 'stem';
+        else if (focusItem.boardId === 'subQuestions') targetSurfName = 'subQuestions';
         else if (focusItem.boardId === 'compareStem') targetSurfName = 'compareStem';
         else targetSurfName = 'scratch';
       }
@@ -3491,8 +3982,8 @@
       return;
     }
     if (!isSplit) {
-      const hasAnchoredInSession = session.boards.has('stem') || session.boards.has('compareStem');
-      if (!hasAnchoredInSession || session.scope.startsWith('scratch:')) {
+      const hasAnchoredInSession = session.boards.has('stem') || session.boards.has('subQuestions') || session.boards.has('compareStem');
+      if (!hasAnchoredInSession || session.scope.startsWith('scratch:') || session.scope === 'subQuestions') {
         stopBoardReplay({ silent: true });
         return;
       }
@@ -3548,10 +4039,18 @@
       stopBoardReplay({ silent: true });
     }
 
-    // Ensure right scratchpad pane is visible when replaying scratchpad or linked stem + scratchpad
-    const needsSplitView = selectedBoards.some(b => b.kind === 'scratch');
-    if (needsSplitView && getEffectiveLayout(q) !== 'split') {
-      spState.layoutOverride = 'split';
+    // Ensure right scratchpad/subQuestions pane is visible when replaying
+    const needsSplitView = selectedBoards.some(b => b.kind === 'scratch' || b.kind === 'subQuestions');
+    const needsEnScratchMode = isEnglishMode() && hasEnglishSplitPassage(q) && selectedBoards.length > 0 && selectedBoards[0].kind === 'scratch';
+    const needsEnSubQMode = isEnglishMode() && hasEnglishSplitPassage(q) && selectedBoards.length > 0 && selectedBoards[0].kind === 'subQuestions';
+    if (
+      (needsSplitView && getEffectiveLayout(q) !== 'split') ||
+      (needsEnScratchMode && spState.enRightMode !== 'scratch') ||
+      (needsEnSubQMode && spState.enRightMode !== 'questions')
+    ) {
+      if (needsSplitView) spState.layoutOverride = 'split';
+      if (needsEnScratchMode) spState.enRightMode = 'scratch';
+      else if (needsEnSubQMode) spState.enRightMode = 'questions';
       renderSpotlight();
     }
 
@@ -4207,12 +4706,17 @@
 
     let finalRevealBtnLabel = revealBtnLabel;
     let stemCardContentHtml = '';
+    const isEnDualSplit = isEn && isSplit && window.EnglishBank && hasEnglishSplitPassage(q);
+    let enSubQuestionsRightCardHtml = '';
+    let enHasBlankAnchors = false;
+    let enRangeLabelForHeader = '';
 
     if (isEn && window.EnglishBank) {
       const enStartNo = getEnglishStartNumForIndex(spState.currentIndex);
       const enSubCnt = window.EnglishBank.getSubCount(q);
       const enEndNo = enStartNo + enSubCnt - 1;
       const enRangeLabel = enSubCnt > 1 ? `第 ${enStartNo}–${enEndNo} 题` : `第 ${enStartNo} 题`;
+      enRangeLabelForHeader = enRangeLabel;
       const enDetailItems = getEnglishDetailItems(q, enStartNo);
       const enUseStep = enDetailItems.length >= 2;
       const enShownCnt = enUseStep ? Math.max(1, Math.min(spState.detailRevealCount, enDetailItems.length)) : enDetailItems.length;
@@ -4223,9 +4727,10 @@
         const introHtml = q.intro
           ? `<div class="leading-relaxed ${isDark ? 'text-zinc-200' : 'text-[#424245]'}"><b class="${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">【导语 / 大意】</b>${fmtMultiline(q.intro)}</div>`
           : '';
-        const ansListHtml = enDetailItems.map(it => {
+        const ansListHtml = enDetailItems.map((it, aIdx) => {
           const isLongAns = String(it.ans || '').includes('\n') || String(it.ans || '').length > 48;
-          return `<span class="${isLongAns ? 'block w-full' : 'inline-flex items-baseline'} gap-1 px-2 py-1 rounded-lg ${isDark ? 'bg-white/10 text-zinc-100' : 'bg-white border border-black/8 text-[#1D1D1F]'}"><b>${it.num}.</b> <span class="${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'} font-semibold">${fmtMultiline(it.ans || '略')}</span></span>`;
+          const isFocusAns = spState.enFocusSubIdx === aIdx;
+          return `<button type="button" data-en-ans-idx="${aIdx}" class="sp-en-ans-pill ${isLongAns ? 'block w-full text-left' : 'inline-flex items-baseline'} gap-1 px-2 py-1 rounded-lg transition ${isFocusAns ? (isDark ? 'ring-1 ring-[#64D2FF] bg-[#0A84FF]/25 text-white' : 'ring-1 ring-[#0071E3] bg-[#E8F2FF] text-[#1D1D1F]') : (isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-100' : 'bg-white hover:bg-[#F2F7FF] border border-black/8 text-[#1D1D1F]')}" title="点击联动定位第 ${it.num} 题"><b>${it.num}.</b> <span class="${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'} font-semibold">${fmtMultiline(it.ans || '略')}</span></button>`;
         }).join('');
 
         let enDetailBlock = '';
@@ -4237,7 +4742,7 @@
             const cls = isLatest
               ? (isDark ? 'sp-detail-step is-latest bg-[#0A84FF]/15 border-l-2 border-[#64D2FF] text-white' : 'sp-detail-step is-latest bg-[#E8F2FF]/80 border-l-2 border-[#0071E3] text-[#1D1D1F]')
               : (isDark ? 'sp-detail-step text-zinc-200' : 'sp-detail-step text-[#1D1D1F]');
-            return `<div class="${cls} px-2.5 py-1.5 rounded-lg transition-all"><b>${it.num}.</b> ${it.ans ? `<span class="font-semibold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'} mr-1.5">[${fmtMultiline(it.ans)}]</span>` : ''}${fmtMultiline(it.exp || '')}</div>`;
+            return `<div class="${cls} sp-en-exp-item px-2.5 py-1.5 rounded-lg transition-all cursor-pointer" data-en-exp-idx="${idx}" title="点击联动定位原文第 ${it.num} 题位置"><b>${it.num}.</b> ${it.ans ? `<span class="font-semibold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'} mr-1.5">[${fmtMultiline(it.ans)}]</span>` : ''}${fmtMultiline(it.exp || '')}</div>`;
           }).join('');
 
           enDetailBlock = `
@@ -4265,11 +4770,11 @@
         }
 
         enRevealHtml = `
-          <div class="spotlight-reveal-box mt-6 p-5 sm:p-6 rounded-2xl space-y-3 transition-all" style="font-size:${scale.ansPx}px; line-height:1.7;">
+          <div class="spotlight-reveal-box mt-4 p-4 sm:p-5 rounded-2xl space-y-3 transition-all" style="font-size:${scale.ansPx}px; line-height:1.68;">
             ${introHtml}
             <div class="space-y-1.5">
               <div class="font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${isDark ? 'bg-[#64D2FF]' : 'bg-[#0071E3]'}"></span><span>【参考答案】</span></div>
-              <div class="flex flex-wrap gap-2">${ansListHtml}</div>
+              <div class="flex flex-wrap gap-1.5">${ansListHtml}</div>
             </div>
             ${enDetailBlock}
           </div>
@@ -4281,19 +4786,45 @@
         : (nextRevealLevel === 1 ? '显示导语与答案 (Space)' :
           nextRevealLevel === 3 ? '逐题展开详解 (Space)' : '收起解析');
 
-      const enBodyHtml = window.EnglishBank.renderPassageHtml(q, enStartNo) + window.EnglishBank.renderSubQuestionsHtml(q, enStartNo);
-      stemCardContentHtml = `
-        <div class="relative en-passage-wrap" style="font-size:${Math.max(13, scale.stemPx - 2)}px; line-height:1.75;">
-          <div class="flex items-center flex-wrap gap-2 mb-3 pb-2 border-b ${isDark ? 'border-white/10' : 'border-black/8'}">
-            <span class="font-bold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${escapeHtml(q.sectionTitle || q.type)}</span>
-            <span class="text-xs px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}">${enRangeLabel}</span>
-            ${q.source ? `<span class="text-xs opacity-60">${escapeHtml(q.source)}</span>` : ''}
+      if (isEnDualSplit) {
+        const enSplitParts = renderEnglishSplitPassageAndQuestions(q, enStartNo, isDark);
+        enHasBlankAnchors = enSplitParts.hasBlankAnchors;
+        stemCardContentHtml = `
+          <div class="relative en-passage-wrap sp-en-passage-only" style="font-size:${Math.max(13, scale.stemPx - 2)}px; line-height:1.78;">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3 pb-2 border-b ${isDark ? 'border-white/10' : 'border-black/8'}">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="font-bold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${escapeHtml(q.sectionTitle || q.type)}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}">原文材料 · ${enRangeLabel}</span>
+                ${q.source ? `<span class="text-xs opacity-60">${escapeHtml(q.source)}</span>` : ''}
+              </div>
+              ${enHasBlankAnchors ? `<span class="text-[11px] opacity-65 select-none" data-html2canvas-ignore="true">💡 点击文中带题号横线可双向定位右侧小题</span>` : ''}
+            </div>
+            ${enSplitParts.passagePaneHtml}
           </div>
-          ${enBodyHtml}
-          ${enRevealHtml}
-        </div>
-        ${!isSplit && spState.extraDraftPx > 0 ? `<div class="spotlight-draft-extension mt-6 rounded-xl border border-dashed ${isDark ? 'border-white/15 bg-white/[0.02]' : 'border-black/10 bg-[#FAFAFC]'}" style="height:${spState.extraDraftPx}px;"></div>` : ''}
-      `;
+        `;
+        enSubQuestionsRightCardHtml = `
+          <div id="spEnSubQuestionsCard" class="spotlight-stage-card sp-en-subq-stage-card relative w-full p-4 sm:p-5 transition-all flex-1">
+            <div class="relative en-passage-wrap sp-en-subq-only" style="font-size:${Math.max(13, scale.optPx - 1)}px; line-height:1.68;">
+              ${enSplitParts.subQuestionsPaneHtml}
+              ${enRevealHtml}
+            </div>
+          </div>
+        `;
+      } else {
+        const enBodyHtml = window.EnglishBank.renderPassageHtml(q, enStartNo) + window.EnglishBank.renderSubQuestionsHtml(q, enStartNo);
+        stemCardContentHtml = `
+          <div class="relative en-passage-wrap" style="font-size:${Math.max(13, scale.stemPx - 2)}px; line-height:1.75;">
+            <div class="flex items-center flex-wrap gap-2 mb-3 pb-2 border-b ${isDark ? 'border-white/10' : 'border-black/8'}">
+              <span class="font-bold ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${escapeHtml(q.sectionTitle || q.type)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-zinc-300' : 'bg-black/[0.05] text-[#6E6E73]'}">${enRangeLabel}</span>
+              ${q.source ? `<span class="text-xs opacity-60">${escapeHtml(q.source)}</span>` : ''}
+            </div>
+            ${enBodyHtml}
+            ${enRevealHtml}
+          </div>
+          ${!isSplit && spState.extraDraftPx > 0 ? `<div class="spotlight-draft-extension mt-6 rounded-xl border border-dashed ${isDark ? 'border-white/15 bg-white/[0.02]' : 'border-black/10 bg-[#FAFAFC]'}" style="height:${spState.extraDraftPx}px;"></div>` : ''}
+        `;
+      }
     } else {
       stemCardContentHtml = `
         <div class="relative">
@@ -4317,15 +4848,18 @@
       : null;
     const activeScratchStrokesCount = (inkRec && inkRec.scratchPages && inkRec.scratchPages[activeScratchIdx]?.strokes?.length) || 0;
     const stemStrokesCount = (inkRec && inkRec.stem?.strokes?.length) || 0;
+    const subQuestionsStrokesCount = (inkRec && inkRec.subQuestions?.strokes?.length) || 0;
     const nonEmptyScratchPagesCount = (inkRec && Array.isArray(inkRec.scratchPages))
       ? inkRec.scratchPages.filter(pg => pg && Array.isArray(pg.strokes) && pg.strokes.length > 0).length
       : 0;
     const totalScratchStrokesCount = (inkRec && Array.isArray(inkRec.scratchPages))
       ? inkRec.scratchPages.reduce((sum, pg) => sum + ((pg && Array.isArray(pg.strokes)) ? pg.strokes.length : 0), 0)
       : 0;
-    const nonEmptyRegionCount = (stemStrokesCount > 0 ? 1 : 0) + nonEmptyScratchPagesCount;
+    const nonEmptyRegionCount = (stemStrokesCount > 0 ? 1 : 0) + (subQuestionsStrokesCount > 0 ? 1 : 0) + nonEmptyScratchPagesCount;
     const compareStrokesCount = (compareInkRec && compareInkRec.stem?.strokes?.length) || 0;
     const compareCardHtml = compareQ ? renderCompareCardHtml(compareQ, isDark, scale, isSplit, compareStrokesCount) : '';
+    const effectiveLeftPct = isEnDualSplit ? spState.enPassageLeftPct : spState.splitLeftPct;
+    const isEnSubQRightActive = isEnDualSplit && spState.enRightMode !== 'scratch';
 
     const leftPaneInnerHtml = compareQ ? `
       <div id="spCompareTopPane" class="overflow-y-auto min-h-[140px] flex flex-col" style="flex: 0 0 ${spState.compareSplitTopPct}%;">
@@ -4355,29 +4889,44 @@
 
     const stageMainHtml = isSplit ? `
       <div id="spSplitStageWrap" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden px-3 sm:px-5 py-3 gap-0">
-        <!-- Left: Question Pane (Single Mother or Stacked Mother + Variant Compare) -->
-        <div id="spSplitLeftPane" class="${compareQ ? 'overflow-hidden' : 'overflow-y-auto'} pr-0 lg:pr-2 min-h-[36%] lg:min-h-0 flex flex-col" style="flex: 0 0 ${spState.splitLeftPct}%;">
+        <!-- Left: Question / Passage Pane -->
+        <div id="spSplitLeftPane" class="${compareQ ? 'overflow-hidden' : 'overflow-y-auto'} pr-0 lg:pr-2 min-h-[38%] lg:min-h-0 flex flex-col" style="flex: 0 0 ${effectiveLeftPct}%;">
           ${leftPaneInnerHtml}
         </div>
 
         <!-- Draggable Splitter -->
-        <div id="spSplitResizer" class="hidden lg:flex items-center justify-center w-3 cursor-col-resize shrink-0 group select-none" title="拖拽调节左右分屏比例" data-html2canvas-ignore="true">
+        <div id="spSplitResizer" class="hidden lg:flex items-center justify-center w-3 cursor-col-resize shrink-0 group select-none" title="拖拽调节左右分屏宽度比例" data-html2canvas-ignore="true">
           <div class="w-1 h-12 rounded-full transition ${isDark ? 'bg-white/15 group-hover:bg-[#64D2FF]' : 'bg-black/10 group-hover:bg-[#0071E3]'}"></div>
         </div>
 
-        <!-- Right: OneNote-Class Infinite Multi-Page Scratchpad -->
-        <div id="spSplitRightPane" class="flex-1 min-h-[48%] lg:min-h-0 mt-2 lg:mt-0 flex flex-col rounded-[20px] overflow-hidden border ${isDark ? 'bg-[#16191F] border-white/12' : 'bg-white border-black/10'} shadow-lg">
+        <!-- Right: English Sub-Questions & Options Pane OR OneNote-Class Infinite Multi-Page Scratchpad -->
+        <div id="spSplitRightPane" class="flex-1 min-h-[46%] lg:min-h-0 mt-2 lg:mt-0 flex flex-col rounded-[20px] overflow-hidden border ${isDark ? 'bg-[#16191F] border-white/12' : 'bg-white border-black/10'} shadow-lg">
           <div class="px-3.5 py-2 border-b flex items-center justify-between gap-2 text-xs shrink-0 ${isDark ? 'bg-white/[0.04] border-white/10 text-zinc-300' : 'bg-[#F8F8FA] border-black/5 text-[#6E6E73]'}" data-html2canvas-ignore="true">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="font-semibold ${isDark ? 'text-white' : 'text-[#1D1D1F]'}">演算板</span>
-              <div class="inline-flex items-center gap-1 ml-0.5">
-                ${scratchPages.map((_, pIdx) => `
-                  <button type="button" class="sp-scratch-page-btn px-2 py-0.5 rounded-md font-semibold transition ${pIdx === activeScratchIdx ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-300' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]')}" data-scratch-page="${pIdx}">P${pIdx + 1}</button>
-                `).join('')}
-                <button type="button" id="spAddScratchPage" class="px-2 py-0.5 rounded-md font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="新建一页独立无限画布（如写解法二）">+</button>
-              </div>
+              ${isEnDualSplit ? `
+                <div class="inline-flex items-center p-0.5 rounded-xl border ${isDark ? 'bg-black/30 border-white/10' : 'bg-black/[0.05] border-black/5'}">
+                  <button type="button" data-en-right-mode="questions" class="sp-en-right-tab px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${isEnSubQRightActive ? (isDark ? 'bg-[#0A84FF] text-white shadow-sm' : 'bg-white text-[#0071E3] shadow-sm') : (isDark ? 'text-zinc-300 hover:text-white' : 'text-[#6E6E73] hover:text-[#1D1D1F]')}" title="右侧独立展示全部小题、选项与逐题解析，与左侧文章同屏对照无需上下滚动">
+                    <span>📝 小题与选项</span>
+                    <span class="text-[10px] opacity-80">${enRangeLabelForHeader}</span>
+                  </button>
+                  <button type="button" data-en-right-mode="scratch" class="sp-en-right-tab px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${!isEnSubQRightActive ? (isDark ? 'bg-[#0A84FF] text-white shadow-sm' : 'bg-white text-[#0071E3] shadow-sm') : (isDark ? 'text-zinc-300 hover:text-white' : 'text-[#6E6E73] hover:text-[#1D1D1F]')}" title="切换到无限演算白板（写语法结构、词汇拓展或句型板书）">
+                    <span>✎ 演算板</span>
+                    ${totalScratchStrokesCount > 0 ? `<span class="w-1.5 h-1.5 rounded-full ${!isEnSubQRightActive ? 'bg-amber-300' : 'bg-[#E11D48]'}"></span>` : ''}
+                  </button>
+                </div>
+              ` : `
+                <span class="font-semibold ${isDark ? 'text-white' : 'text-[#1D1D1F]'}">演算板</span>
+              `}
+              ${isEnSubQRightActive ? '' : `
+                <div class="inline-flex items-center gap-1 ml-0.5">
+                  ${scratchPages.map((_, pIdx) => `
+                    <button type="button" class="sp-scratch-page-btn px-2 py-0.5 rounded-md font-semibold transition ${pIdx === activeScratchIdx ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-300' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]')}" data-scratch-page="${pIdx}">P${pIdx + 1}</button>
+                  `).join('')}
+                  <button type="button" id="spAddScratchPage" class="px-2 py-0.5 rounded-md font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="新建一页独立无限画布（如写句型拓展）">+</button>
+                </div>
+              `}
               ${isEn ? '' : `<button type="button" id="spOpenFuncPlotBtn" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="插入动态函数图像贴片（支持一次/反比例/二次函数及参数滑块实时探究）">${SVG_ICONS.funcPlot}<span>f(x) 函数</span></button>`}
-              ${getFirstImageSrcForQuestion(q) ? `
+              ${!isEnSubQRightActive && getFirstImageSrcForQuestion(q) ? `
                 <button type="button" class="sp-pin-img-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="把左侧题目配图复制贴入当前演算板">${SVG_ICONS.pinImg}<span>贴入原图</span></button>
               ` : ''}
               <span id="spInkSaveBadge" class="hidden"></span>
@@ -4385,52 +4934,69 @@
 
             <div class="flex items-center gap-1.5">
               <!-- Intelligent Step & Cross-Surface Linked Replay Triggers -->
-              <button type="button" id="spReplayAllBtn" class="sp-replay-all-trigger ${nonEmptyRegionCount >= 2 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}" title="按书写先后顺序跨「左题干批注 + 右侧多页演算板」全题串联分步回放 (R)">
+              <button type="button" id="spReplayAllBtn" class="sp-replay-all-trigger ${nonEmptyRegionCount >= 2 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}" title="按书写先后顺序跨栏串联分步回放 (R)">
                 ${SVG_ICONS.play}
                 <span>全题回放</span>
               </button>
-              <button type="button" id="spReplayScratchBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition disabled:opacity-35 disabled:pointer-events-none ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" ${activeScratchStrokesCount === 0 ? 'disabled' : ''} title="智能分步回放当前演算页 P${activeScratchIdx + 1}（回放中触控画布为防误触激光笔）">
-                ${SVG_ICONS.play}
-                <span>${nonEmptyRegionCount >= 2 ? '回放本页' : '回放'}</span>
-              </button>
-
-              <!-- Consolidated Paper & Grid Snap Menu -->
-              <div class="relative">
-                <button type="button" id="spPaperTriggerBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-200' : 'bg-black/[0.05] hover:bg-black/10 text-[#1D1D1F]'}" title="纸张底纹与网格吸附设置">
-                  ${SVG_ICONS.paper}
-                  <span id="spPaperTriggerLabel">${(BOARD_PATTERNS.find(p => p.id === spState.scratchPattern) || BOARD_PATTERNS[1]).label}</span>
-                  ${SVG_ICONS.chevron}
+              ${isEnSubQRightActive ? `
+                <button type="button" id="spReplaySubQBtn" class="sp-replay-subq-trigger ${subQuestionsStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="回放右侧小题与选项区手写批注">
+                  ${SVG_ICONS.play}
+                  <span>回放批注</span>
                 </button>
-                <div id="spPaperPopover" class="${spState.paperMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-3 rounded-2xl border shadow-2xl w-[210px] z-50 space-y-2.5 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
-                  <div class="text-[11px] opacity-60 font-medium">演算板底纹</div>
-                  <div class="grid grid-cols-2 gap-1.5">
-                    ${BOARD_PATTERNS.map(bp => `
-                      <button type="button" class="sp-pattern-btn sp-shape-opt px-2.5 py-1.5 rounded-xl text-xs font-medium transition ${spState.scratchPattern === bp.id ? 'is-active' : ''}" data-pattern="${bp.id}">${bp.label}</button>
-                    `).join('')}
-                  </div>
-                  <div class="pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
-                    <button type="button" id="spToggleGridSnap" class="sp-switch-row w-full flex items-center justify-between text-xs ${spState.snapToGrid ? 'is-on' : ''}">
-                      <span>网格交点吸附</span>
-                      <span class="sp-ios-switch"></span>
-                    </button>
+                ${Object.keys(spState.enPickedOptions).length > 0 ? `
+                  <button type="button" id="spResetEnPicksBtn" class="px-2 py-1 rounded-lg text-[11px] font-medium transition ${isDark ? 'text-zinc-300 hover:bg-white/10' : 'text-[#6E6E73] hover:bg-black/5'}" title="清除当前点选的选项标记">清选项</button>
+                ` : ''}
+                <button type="button" id="spClearSubQInkBtn" class="px-2 py-1 rounded-lg text-[11px] font-medium text-rose-500 hover:bg-rose-500/10 transition" title="清空右侧小题区手写批注（可 Ctrl+Z 撤回）">清批注</button>
+              ` : `
+                <button type="button" id="spReplayScratchBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition disabled:opacity-35 disabled:pointer-events-none ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" ${activeScratchStrokesCount === 0 ? 'disabled' : ''} title="智能分步回放当前演算页 P${activeScratchIdx + 1}（回放中触控画布为防误触激光笔）">
+                  ${SVG_ICONS.play}
+                  <span>${nonEmptyRegionCount >= 2 ? '回放本页' : '回放'}</span>
+                </button>
+
+                <!-- Consolidated Paper & Grid Snap Menu -->
+                <div class="relative">
+                  <button type="button" id="spPaperTriggerBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-200' : 'bg-black/[0.05] hover:bg-black/10 text-[#1D1D1F]'}" title="纸张底纹与网格吸附设置">
+                    ${SVG_ICONS.paper}
+                    <span id="spPaperTriggerLabel">${(BOARD_PATTERNS.find(p => p.id === spState.scratchPattern) || BOARD_PATTERNS[1]).label}</span>
+                    ${SVG_ICONS.chevron}
+                  </button>
+                  <div id="spPaperPopover" class="${spState.paperMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-3 rounded-2xl border shadow-2xl w-[210px] z-50 space-y-2.5 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+                    <div class="text-[11px] opacity-60 font-medium">演算板底纹</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      ${BOARD_PATTERNS.map(bp => `
+                        <button type="button" class="sp-pattern-btn sp-shape-opt px-2.5 py-1.5 rounded-xl text-xs font-medium transition ${spState.scratchPattern === bp.id ? 'is-active' : ''}" data-pattern="${bp.id}">${bp.label}</button>
+                      `).join('')}
+                    </div>
+                    <div class="pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+                      <button type="button" id="spToggleGridSnap" class="sp-switch-row w-full flex items-center justify-between text-xs ${spState.snapToGrid ? 'is-on' : ''}">
+                        <span>网格交点吸附</span>
+                        <span class="sp-ios-switch"></span>
+                      </button>
+                    </div>
                   </div>
                 </div>
+
+                <button type="button" id="spClearScratchBtn" class="px-2 py-1 rounded-lg text-[11px] font-medium text-rose-500 hover:bg-rose-500/10 transition" title="清空当前演算页（可 Ctrl+Z 撤回）">清本页</button>
+              `}
+            </div>
+          </div>
+
+          ${isEnSubQRightActive ? `
+            <div id="spEnSubQuestionsScroller" class="flex-1 min-h-0 overflow-y-auto flex flex-col">
+              ${enSubQuestionsRightCardHtml}
+            </div>
+          ` : `
+            <!-- Infinite Canvas Host + Floating Bottom-Right Zoom Capsule -->
+            <div id="spScratchCanvasHost" class="spotlight-scratchpad-host relative flex-1 min-h-0 overflow-hidden select-none">
+              <div id="spScratchZoomCapsule" class="absolute bottom-3 right-3 z-30 inline-flex items-center rounded-full px-1.5 py-1 border shadow-md text-[11px] backdrop-blur-md ${isDark ? 'bg-[#1C1F26]/85 border-white/12 text-zinc-200' : 'bg-white/85 border-black/10 text-[#1D1D1F]'}" data-html2canvas-ignore="true">
+                <button type="button" id="spZoomOutBtn" class="w-6 h-5 rounded-full font-bold hover:bg-black/10 transition" title="缩小画布">−</button>
+                <button type="button" id="spScratchZoomLabel" class="px-1.5 font-mono font-semibold hover:text-[#0071E3] transition" title="点击复位 100%">${Math.round(activeScratchZoom * 100)}%</button>
+                <button type="button" id="spZoomInBtn" class="w-6 h-5 rounded-full font-bold hover:bg-black/10 transition" title="放大画布">+</button>
+                <span class="w-px h-3 mx-1 ${isDark ? 'bg-white/15' : 'bg-black/10'}"></span>
+                <button type="button" id="spZoomFitBtn" class="px-1.5 font-semibold hover:text-[#0071E3] transition" title="适应全部板书（全览）">全览</button>
               </div>
-
-              <button type="button" id="spClearScratchBtn" class="px-2 py-1 rounded-lg text-[11px] font-medium text-rose-500 hover:bg-rose-500/10 transition" title="清空当前演算页（可 Ctrl+Z 撤回）">清本页</button>
             </div>
-          </div>
-
-          <!-- Infinite Canvas Host + Floating Bottom-Right Zoom Capsule -->
-          <div id="spScratchCanvasHost" class="spotlight-scratchpad-host relative flex-1 min-h-0 overflow-hidden select-none">
-            <div id="spScratchZoomCapsule" class="absolute bottom-3 right-3 z-30 inline-flex items-center rounded-full px-1.5 py-1 border shadow-md text-[11px] backdrop-blur-md ${isDark ? 'bg-[#1C1F26]/85 border-white/12 text-zinc-200' : 'bg-white/85 border-black/10 text-[#1D1D1F]'}" data-html2canvas-ignore="true">
-              <button type="button" id="spZoomOutBtn" class="w-6 h-5 rounded-full font-bold hover:bg-black/10 transition" title="缩小画布">−</button>
-              <button type="button" id="spScratchZoomLabel" class="px-1.5 font-mono font-semibold hover:text-[#0071E3] transition" title="点击复位 100%">${Math.round(activeScratchZoom * 100)}%</button>
-              <button type="button" id="spZoomInBtn" class="w-6 h-5 rounded-full font-bold hover:bg-black/10 transition" title="放大画布">+</button>
-              <span class="w-px h-3 mx-1 ${isDark ? 'bg-white/15' : 'bg-black/10'}"></span>
-              <button type="button" id="spZoomFitBtn" class="px-1.5 font-semibold hover:text-[#0071E3] transition" title="适应全部板书（全览）">全览</button>
-            </div>
-          </div>
+          `}
         </div>
       </div>
     ` : (compareQ ? `
@@ -4471,7 +5037,7 @@
             <span>回放批注</span>
           </button>
           <button type="button" id="spSwitchToSplitHint" class="px-3.5 py-1 rounded-full text-xs font-medium transition ${isDark ? 'bg-[#0A84FF]/20 hover:bg-[#0A84FF]/30 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}">
-            ◫ 打开右侧无限演算板 (S)${totalScratchStrokesCount > 0 ? ` · 已有板书` : ''}
+            ${isEn && hasEnglishSplitPassage(q) ? '◫ 恢复左文右题分屏 (S)' : `◫ 打开右侧无限演算板 (S)${totalScratchStrokesCount > 0 ? ' · 已有板书' : ''}`}
           </button>
         </div>
       </div>
@@ -4492,8 +5058,8 @@
         </div>
 
         <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
-          <button type="button" id="spToggleLayoutBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition ${isSplit ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="${compareQ ? '切换「双题+演算板」/「双题 50/50 大字对比」(S)' : '切换单栏居中 / 左题右板分屏 (S)'}">
-            ${compareQ ? (isSplit ? '◫ 对比+演板' : '◫ 双题大字') : (isSplit ? '◫ 左题右板' : '▭ 单栏居中')}
+          <button type="button" id="spToggleLayoutBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition ${isSplit ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="${compareQ ? '切换「双题+演算板」/「双题 50/50 大字对比」(S)' : (isEn && hasEnglishSplitPassage(q) ? '切换「左文右题双栏对照」/「单栏通栏阅读」(S)' : '切换单栏居中 / 左题右板分屏 (S)')}">
+            ${compareQ ? (isSplit ? '◫ 对比+演板' : '◫ 双题大字') : (isEn && hasEnglishSplitPassage(q) ? (isSplit ? (isEnSubQRightActive ? '◫ 左文右题' : '◫ 左文右板') : '▭ 单栏通读') : (isSplit ? '◫ 左题右板' : '▭ 单栏居中'))}
           </button>
 
           <button type="button" id="spToggleThemeBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="切换白板 / 黑板模式 (B)">
@@ -4625,7 +5191,7 @@
         if (typeof showToast === 'function') showToast(`✦ 一笔成型：已规整为${label}`, 'info');
       };
 
-      const captureAnchorMetaForCard = (cardEl, surf, targetQ, hasCmpHdr, isCmpCard) => {
+      const captureAnchorMetaForCard = (cardEl, surf, targetQ, hasCmpHdr, isCmpCard, enSplitKindOverride) => {
         if (!cardEl || !surf || !window.SpotlightInk || typeof window.SpotlightInk.sanitizeAnchorMeta !== 'function') return null;
         let padX = isSplit ? 28 : 40;
         let padY = isSplit ? 28 : 40;
@@ -4642,6 +5208,7 @@
           refWidth: Math.round(surf.cssWidth || cardEl.clientWidth || (isSplit ? 560 : 1000)),
           refHeight: Math.round(surf.cssHeight || cardEl.clientHeight || 0),
           isSplit: Boolean(isSplit || isCmpCard),
+          enSplitKind: enSplitKindOverride || (isEn ? (isEnDualSplit ? 'passage' : 'unified') : undefined),
           stemPx: isCmpCard ? Math.max(15, scale.stemPx - 2) : scale.stemPx,
           optPx: isCmpCard ? Math.max(13, scale.optPx - 2) : scale.optPx,
           imageZoom: spState.imageZoom,
@@ -4669,6 +5236,28 @@
             syncInkToolbarUi();
           },
           onSelectionChange: (info) => updateLassoActionBar(spState.stemSurface, info),
+          onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
+          onShapeSnapped: onSnapToast
+        });
+      }
+
+      const enSubQCardEl = modal.querySelector('#spEnSubQuestionsCard');
+      if (enSubQCardEl && inkRec.subQuestions) {
+        spState.subQuestionsSurface = new window.SpotlightInk.InkSurface(enSubQCardEl, {
+          mode: 'anchored',
+          boardData: inkRec.subQuestions,
+          getConfig: getInkConfig,
+          autoPenOnStylus: false,
+          onMutated: () => {
+            spState.lastActiveSurface = 'subQuestions';
+            const meta = captureAnchorMetaForCard(enSubQCardEl, spState.subQuestionsSurface, q, false, false, 'subq');
+            if (meta) inkRec.subQuestions.anchorMeta = meta;
+            if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
+              window.SpotlightInk.scheduleSave(getBoardKey(q.id));
+            }
+            syncInkToolbarUi();
+          },
+          onSelectionChange: (info) => updateLassoActionBar(spState.subQuestionsSurface, info),
           onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
           onShapeSnapped: onSnapToast
         });
@@ -4731,6 +5320,8 @@
             onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
             onShapeSnapped: onSnapToast
           });
+        } else if (spState.subQuestionsSurface) {
+          spState.lastActiveSurface = 'subQuestions';
         }
       } else {
         spState.lastActiveSurface = 'stem';
@@ -4750,6 +5341,7 @@
     }
     requestAnimationFrame(() => {
       if (spState.stemSurface) spState.stemSurface.syncSize();
+      if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncSize();
       if (spState.compareStemSurface) spState.compareStemSurface.syncSize();
       if (spState.scratchSurface) spState.scratchSurface.syncSize();
       if (spState.replaySession) {
@@ -5188,6 +5780,104 @@
       e.stopPropagation();
       startBoardReplay('compareStem');
     });
+    modal.querySelector('#spReplaySubQBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      startBoardReplay('subQuestions');
+    });
+    modal.querySelector('#spClearSubQInkBtn')?.addEventListener('click', () => performClear('subQuestions'));
+    modal.querySelector('#spResetEnPicksBtn')?.addEventListener('click', () => {
+      spState.enPickedOptions = {};
+      renderSpotlight();
+    });
+
+    // English Dual-Pane interactions: Right tab switch, Bidirectional Blank <-> Sub-Question jump, Option picking
+    modal.querySelectorAll('.sp-en-right-tab').forEach(tabBtn => {
+      tabBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextMode = tabBtn.getAttribute('data-en-right-mode') === 'scratch' ? 'scratch' : 'questions';
+        if (spState.enRightMode === nextMode) return;
+        const leftScroller = modal.querySelector('#spSplitLeftPane');
+        const savedLeftScroll = leftScroller ? leftScroller.scrollTop : 0;
+        spState.enRightMode = nextMode;
+        renderSpotlight();
+        requestAnimationFrame(() => {
+          const newLeftScroller = modal.querySelector('#spSplitLeftPane');
+          if (newLeftScroller) newLeftScroller.scrollTop = savedLeftScroll;
+        });
+      });
+    });
+
+    modal.querySelectorAll('.sp-en-blank').forEach(blankEl => {
+      blankEl.addEventListener('click', (e) => {
+        if (spState.inkTool !== 'cursor') return;
+        e.stopPropagation();
+        const idx = parseInt(blankEl.getAttribute('data-en-blank-idx'), 10);
+        if (Number.isInteger(idx)) {
+          focusEnglishSubQuestion(idx, { scrollSubQuestion: true });
+        }
+      });
+    });
+
+    modal.querySelectorAll('.sp-en-jump-blank').forEach(jumpBtn => {
+      jumpBtn.addEventListener('click', (e) => {
+        if (spState.inkTool !== 'cursor') return;
+        e.stopPropagation();
+        const idx = parseInt(jumpBtn.getAttribute('data-en-jump-idx'), 10);
+        if (Number.isInteger(idx)) {
+          focusEnglishSubQuestion(idx, { scrollPassage: true });
+        }
+      });
+    });
+
+    modal.querySelectorAll('.sp-en-opt-btn, .sp-en-opt-chip').forEach(optBtn => {
+      optBtn.addEventListener('click', (e) => {
+        if (spState.inkTool !== 'cursor') return;
+        e.stopPropagation();
+        const subIdx = parseInt(optBtn.getAttribute('data-en-subq-idx'), 10);
+        const optIdx = parseInt(optBtn.getAttribute('data-en-opt-idx'), 10);
+        if (!Number.isInteger(subIdx) || !Number.isInteger(optIdx)) return;
+        const leftScroller = modal.querySelector('#spSplitLeftPane');
+        const rightScroller = modal.querySelector('#spEnSubQuestionsScroller');
+        const savedL = leftScroller ? leftScroller.scrollTop : 0;
+        const savedR = rightScroller ? rightScroller.scrollTop : 0;
+        if (spState.enPickedOptions[subIdx] === optIdx) {
+          delete spState.enPickedOptions[subIdx];
+        } else {
+          spState.enPickedOptions[subIdx] = optIdx;
+        }
+        spState.enFocusSubIdx = subIdx;
+        renderSpotlight();
+        requestAnimationFrame(() => {
+          const newL = modal.querySelector('#spSplitLeftPane');
+          const newR = modal.querySelector('#spEnSubQuestionsScroller');
+          if (newL) newL.scrollTop = savedL;
+          if (newR) newR.scrollTop = savedR;
+          focusEnglishSubQuestion(subIdx, { scrollPassage: true });
+        });
+      });
+    });
+
+    modal.querySelectorAll('.sp-en-subq-card').forEach(cardEl => {
+      cardEl.addEventListener('click', () => {
+        if (spState.inkTool !== 'cursor') return;
+        const idx = parseInt(cardEl.getAttribute('data-en-subq-idx'), 10);
+        if (Number.isInteger(idx)) {
+          focusEnglishSubQuestion(idx, { scrollPassage: true });
+        }
+      });
+    });
+
+    modal.querySelectorAll('.sp-en-ans-pill, .sp-en-exp-item').forEach(ansEl => {
+      ansEl.addEventListener('click', (e) => {
+        if (spState.inkTool !== 'cursor') return;
+        e.stopPropagation();
+        const raw = ansEl.getAttribute('data-en-ans-idx') ?? ansEl.getAttribute('data-en-exp-idx');
+        const idx = parseInt(raw, 10);
+        if (Number.isInteger(idx)) {
+          focusEnglishSubQuestion(idx, { scrollPassage: true, scrollSubQuestion: true });
+        }
+      });
+    });
 
     // Options pick (main question only)
     modal.querySelectorAll('#spStemStageCard .spotlight-option-item').forEach(optBtn => {
@@ -5279,20 +5969,27 @@
     const resizer = modal.querySelector('#spSplitResizer');
     const splitWrap = modal.querySelector('#spSplitStageWrap');
     const leftPane = modal.querySelector('#spSplitLeftPane');
+    const isEnDualNow = isEnglishMode() && hasEnglishSplitPassage(q);
     if (resizer && splitWrap && leftPane) {
       resizer.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         const wrapRect = splitWrap.getBoundingClientRect();
         const onMove = (me) => {
           const pct = ((me.clientX - wrapRect.left) / Math.max(1, wrapRect.width)) * 100;
-          spState.splitLeftPct = Math.max(28, Math.min(68, Math.round(pct)));
-          leftPane.style.flex = `0 0 ${spState.splitLeftPct}%`;
+          if (isEnDualNow) {
+            spState.enPassageLeftPct = Math.max(28, Math.min(72, Math.round(pct)));
+            leftPane.style.flex = `0 0 ${spState.enPassageLeftPct}%`;
+          } else {
+            spState.splitLeftPct = Math.max(28, Math.min(68, Math.round(pct)));
+            leftPane.style.flex = `0 0 ${spState.splitLeftPct}%`;
+          }
         };
         const onUp = () => {
           window.removeEventListener('pointermove', onMove);
           window.removeEventListener('pointerup', onUp);
           saveSpotlightPrefs();
           if (spState.stemSurface) spState.stemSurface.syncSize();
+          if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncSize();
           if (spState.compareStemSurface) spState.compareStemSurface.syncSize();
           if (spState.scratchSurface) spState.scratchSurface.syncSize();
         };
@@ -5423,6 +6120,7 @@
         if (fsBtn) fsBtn.textContent = document.fullscreenElement ? '退出全屏' : '⛶ 全屏';
         requestAnimationFrame(() => {
           if (spState.stemSurface) spState.stemSurface.syncSize();
+          if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncSize();
           if (spState.compareStemSurface) spState.compareStemSurface.syncSize();
           if (spState.scratchSurface) spState.scratchSurface.syncSize();
         });
@@ -5436,6 +6134,7 @@
         spState.spacePanning = false;
         spState.spaceUsedForPan = false;
         if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+        if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncPointerInteraction();
         if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
         if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
         if (!wasPan) {
@@ -5582,6 +6281,13 @@
       } else if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
         toggleTheme();
+      } else if ((e.key === 'w' || e.key === 'W') && !isAnyReplayActive() && isEnglishMode()) {
+        const curQ = getQuestionById(spState.playlistIds[spState.currentIndex]);
+        if (hasEnglishSplitPassage(curQ) && getEffectiveLayout(curQ) === 'split') {
+          e.preventDefault();
+          spState.enRightMode = spState.enRightMode === 'scratch' ? 'questions' : 'scratch';
+          renderSpotlight();
+        }
       } else if (e.key === 's' || e.key === 'S') {
         e.preventDefault();
         toggleLayout();

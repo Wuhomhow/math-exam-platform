@@ -2809,6 +2809,244 @@
   font-size: 0.93em;
 }
 
+/* ==========================================================================
+   英语投屏「左文右题」双栏独立滚动、空位双向定位与交互式选项样式
+   ========================================================================== */
+#classroomSpotlightModal .sp-en-subq-stage-card {
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* 原文内可点击题号空位（语法选择 / 完形填空 / 选词填空 / 语篇补全 / 配对阅读） */
+#classroomSpotlightModal .sp-en-blank {
+  display: inline-block;
+  padding: 0 3px;
+  margin: 0 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  font-weight: 700;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.spotlight-theme-light #classroomSpotlightModal .sp-en-blank,
+#classroomSpotlightModal.spotlight-theme-light .sp-en-blank {
+  color: #0071E3;
+  background: rgba(0, 113, 227, 0.06);
+  text-decoration-color: rgba(0, 113, 227, 0.55);
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-blank:hover {
+  background: rgba(0, 113, 227, 0.15);
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-blank.is-active-blank {
+  color: #FFFFFF;
+  background: #0071E3;
+  text-decoration-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.22);
+}
+
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-blank {
+  color: #64D2FF;
+  background: rgba(100, 210, 255, 0.10);
+  text-decoration-color: rgba(100, 210, 255, 0.55);
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-blank:hover {
+  background: rgba(100, 210, 255, 0.22);
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-blank.is-active-blank {
+  color: #0F172A;
+  background: #64D2FF;
+  text-decoration-color: #0F172A;
+  box-shadow: 0 0 0 3px rgba(100, 210, 255, 0.28);
+}
+
+/* 选词填空备选词框吸顶常驻（长文向下滚动时始终可见备选词） */
+#classroomSpotlightModal .sp-en-sticky-wordbox {
+  position: sticky;
+  top: -8px;
+  z-index: 18;
+  padding: 6px 0 8px;
+  margin-bottom: 6px;
+}
+#classroomSpotlightModal .sp-en-sticky-wordbox.is-light {
+  background: linear-gradient(180deg, #FFFFFF 86%, rgba(255, 255, 255, 0));
+}
+#classroomSpotlightModal .sp-en-sticky-wordbox.is-dark {
+  background: linear-gradient(180deg, #191C22 86%, rgba(25, 28, 34, 0));
+}
+#classroomSpotlightModal .sp-en-sticky-wordbox .bx {
+  margin: 0 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+/* 配对阅读拆栏卡片美化 */
+#classroomSpotlightModal .sp-en-match-needs .match-q-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.015);
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-match-needs .match-q-item {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+#classroomSpotlightModal .sp-en-match-options-art .match-opt-item {
+  padding: 9px 12px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.015);
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-match-options-art .match-opt-item {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* 右栏小题卡片与聚焦高亮态 */
+#classroomSpotlightModal .sp-en-subq-card {
+  font-family: "Times New Roman", Georgia, "PingFang SC", "Songti SC", serif;
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-subq-card {
+  background: #FAFAFC;
+  border-color: rgba(0, 0, 0, 0.07);
+  color: #1D1D1F;
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-subq-card:hover {
+  border-color: rgba(0, 113, 227, 0.28);
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-subq-card.is-focused {
+  background: #F4F9FF;
+  border-color: #0071E3;
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.12);
+}
+
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-subq-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.10);
+  color: #F4F4F5;
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-subq-card:hover {
+  border-color: rgba(100, 210, 255, 0.32);
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-subq-card.is-focused {
+  background: rgba(10, 132, 255, 0.12);
+  border-color: #64D2FF;
+  box-shadow: 0 0 0 2px rgba(100, 210, 255, 0.18);
+}
+
+/* 小题题号胶囊（点击反跳原文） */
+#classroomSpotlightModal .sp-en-qnum-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em;
+  height: 1.75em;
+  padding: 0 0.42em;
+  border-radius: 999px;
+  font-size: 0.88em;
+  font-weight: 700;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-qnum-pill {
+  background: #E8F2FF;
+  color: #0071E3;
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-subq-card.is-focused .sp-en-qnum-pill,
+#classroomSpotlightModal.spotlight-theme-light .sp-en-qnum-pill:hover {
+  background: #0071E3;
+  color: #FFFFFF;
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-qnum-pill {
+  background: rgba(10, 132, 255, 0.22);
+  color: #64D2FF;
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-subq-card.is-focused .sp-en-qnum-pill,
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-qnum-pill:hover {
+  background: #64D2FF;
+  color: #0F172A;
+}
+
+#classroomSpotlightModal .sp-en-qnum-badge {
+  font-weight: 700;
+  color: #0071E3;
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-qnum-badge {
+  color: #64D2FF;
+}
+
+/* 英语小题可点选选项按钮（已选 / 揭晓答对绿框 / 揭晓误选红框） */
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-btn,
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-chip {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.09);
+  color: #1D1D1F;
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-btn:hover,
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-chip:hover {
+  background: #F2F7FF;
+  border-color: rgba(0, 113, 227, 0.35);
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-btn.is-picked,
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-chip.is-picked {
+  background: #E8F2FF;
+  border-color: #0071E3;
+  color: #005BB5;
+  font-weight: 600;
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-btn.is-correct,
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-chip.is-correct {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #065F46;
+  font-weight: 700;
+}
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-btn.is-wrong,
+#classroomSpotlightModal.spotlight-theme-light .sp-en-opt-chip.is-wrong {
+  background: #FFF1F2;
+  border-color: #F43F5E;
+  color: #9F1239;
+  text-decoration: line-through;
+}
+
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-btn,
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.11);
+  color: #F4F4F5;
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-btn:hover,
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-chip:hover {
+  background: rgba(10, 132, 255, 0.16);
+  border-color: rgba(100, 210, 255, 0.42);
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-btn.is-picked,
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-chip.is-picked {
+  background: rgba(10, 132, 255, 0.26);
+  border-color: #64D2FF;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-btn.is-correct,
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-chip.is-correct {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34D399;
+  color: #A7F3D0;
+  font-weight: 700;
+}
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-btn.is-wrong,
+#classroomSpotlightModal.spotlight-theme-dark .sp-en-opt-chip.is-wrong {
+  background: rgba(244, 63, 94, 0.20);
+  border-color: #FB7185;
+  color: #FECDD3;
+  text-decoration: line-through;
+}
+
 
 /* ==========================================================================
    Word 页面视图多页排版样式（A4 纵向单栏 / A4 横向双栏 / 页眉页脚 / 装订线 / 状态栏）

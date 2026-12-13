@@ -1188,40 +1188,14 @@ function initEvents() {
   const paperLayoutPopover = document.getElementById('paperLayoutPopover');
   const paperExportMenuBtn = document.getElementById('btnPaperExportMenu');
   const paperExportPopover = document.getElementById('paperExportPopover');
+  const paperToolPopovers = [
+    window.TidianPopover?.bind(paperLayoutMenuBtn, paperLayoutPopover),
+    window.TidianPopover?.bind(paperExportMenuBtn, paperExportPopover)
+  ].filter(Boolean);
 
   function closePaperToolPopovers() {
-    paperLayoutPopover?.classList.add('hidden');
-    paperExportPopover?.classList.add('hidden');
-    paperLayoutMenuBtn?.setAttribute('aria-expanded', 'false');
-    paperExportMenuBtn?.setAttribute('aria-expanded', 'false');
+    paperToolPopovers.forEach(popover => popover.close());
   }
-
-  paperLayoutMenuBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const willOpen = paperLayoutPopover?.classList.contains('hidden');
-    closePaperToolPopovers();
-    if (willOpen && paperLayoutPopover) {
-      paperLayoutPopover.classList.remove('hidden');
-      paperLayoutMenuBtn.setAttribute('aria-expanded', 'true');
-    }
-  });
-  paperLayoutPopover?.addEventListener('click', (e) => e.stopPropagation());
-
-  paperExportMenuBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const willOpen = paperExportPopover?.classList.contains('hidden');
-    closePaperToolPopovers();
-    if (willOpen && paperExportPopover) {
-      paperExportPopover.classList.remove('hidden');
-      paperExportMenuBtn.setAttribute('aria-expanded', 'true');
-    }
-  });
-  paperExportPopover?.addEventListener('click', (e) => e.stopPropagation());
-
-  document.addEventListener('click', closePaperToolPopovers);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePaperToolPopovers();
-  });
 
   // 整卷截图复制、打印与 Word 导出（双科适配，按需加载）
   document.getElementById('btnScreenshotPaper')?.addEventListener('click', () => {

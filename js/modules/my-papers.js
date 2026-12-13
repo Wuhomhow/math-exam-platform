@@ -1891,18 +1891,18 @@
       render();
     });
 
-    // Backup dropdown
-    root.querySelector('#mpBtnBackupMenu')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      mpState.backupMenuOpen = !mpState.backupMenuOpen;
-      mpState.openMenuPaperId = null;
-      root.querySelector('#mpBackupPopover')?.classList.toggle('hidden', !mpState.backupMenuOpen);
+    // Backup dropdown shares the same outside-click and Escape behavior as paper tools.
+    const backupTrigger = root.querySelector('#mpBtnBackupMenu');
+    const backupPanel = root.querySelector('#mpBackupPopover');
+    const backupPopover = window.TidianPopover?.bind(backupTrigger, backupPanel, {
+      onOpen: () => { mpState.backupMenuOpen = true; mpState.openMenuPaperId = null; },
+      onClose: () => { mpState.backupMenuOpen = false; }
     });
-    root.querySelector('#mpBackupPopover')?.addEventListener('click', e => e.stopPropagation());
+    if (backupPopover && mpState.backupMenuOpen) backupPopover.open();
 
     const fileInput = root.querySelector('#mpImportFileInput');
     root.querySelector('#mpBtnImportJson')?.addEventListener('click', () => {
-      mpState.backupMenuOpen = false;
+      backupPopover?.close();
       fileInput?.click();
     });
     fileInput?.addEventListener('change', e => {
@@ -1912,7 +1912,7 @@
     });
 
     root.querySelector('#mpBtnExportAllJson')?.addEventListener('click', () => {
-      mpState.backupMenuOpen = false;
+      backupPopover?.close();
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
       const fname = `题典网_我的组卷备份_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.json`;

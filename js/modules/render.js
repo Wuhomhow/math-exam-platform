@@ -56,6 +56,23 @@ function getDifficultyBadgeClass(diff) {
     }
     // On-demand lazy module loader with caching (keeps initial page load light)
     const _lazyScriptCache = new Map();
+    function setLazyLoadingStatus(targetId, message, active) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      target.setAttribute('aria-busy', String(Boolean(active)));
+      let note = target.querySelector(':scope > .lazy-loading-note');
+      if (active) {
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'lazy-loading-note';
+          note.setAttribute('role', 'status');
+          target.prepend(note);
+        }
+        note.textContent = message;
+      } else {
+        note?.remove();
+      }
+    }
     function loadScriptAssetOnce(src) {
       if (_lazyScriptCache.has(src)) return _lazyScriptCache.get(src);
       const existing = document.querySelector(`script[src="${src}"]`);
@@ -87,6 +104,7 @@ function getDifficultyBadgeClass(diff) {
     function ensureGraphModulesLoaded() {
       if (window.GraphFilter && window._graphModulesInitialized) return Promise.resolve();
       if (_graphModulesPromise) return _graphModulesPromise;
+      setLazyLoadingStatus('viewKnowledgeGraph', '正在加载知识图谱…', true);
       _graphModulesPromise = (async () => {
         await loadScriptAssetOnce('js/modules/knowledge-graph/graph-filter.js');
         await loadScriptAssetOnce('js/modules/knowledge-graph/graph-tree.js');
@@ -100,8 +118,10 @@ function getDifficultyBadgeClass(diff) {
           if (window.GraphDetail) window.GraphDetail.bindQuestionFilterBar();
           window._graphModulesInitialized = true;
         }
+        setLazyLoadingStatus('viewKnowledgeGraph', '', false);
       })().catch((err) => {
         _graphModulesPromise = null;
+        setLazyLoadingStatus('viewKnowledgeGraph', '', false);
         console.error(err);
         if (typeof showToast === 'function') showToast('知识图谱模块加载失败，请重试', 'warn');
         throw err;
@@ -184,6 +204,7 @@ function getDifficultyBadgeClass(diff) {
         return targetProcedureId ? loadProceduralDemoById(targetProcedureId).then(() => {}) : Promise.resolve();
       }
       if (_proceduralModulesPromise) return _proceduralModulesPromise;
+      setLazyLoadingStatus('viewProceduralKnowledge', '正在加载动态演示…', true);
       _proceduralModulesPromise = (async () => {
         const wasPhysics = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
         const pid = targetProcedureId || (wasPhysics ? null : resolvePreferredMathProcedureId());
@@ -202,8 +223,10 @@ function getDifficultyBadgeClass(diff) {
           window.ProceduralView.init({ skipInitialRender: true });
           window._proceduralModulesInitialized = true;
         }
+        setLazyLoadingStatus('viewProceduralKnowledge', '', false);
       })().catch((err) => {
         _proceduralModulesPromise = null;
+        setLazyLoadingStatus('viewProceduralKnowledge', '', false);
         console.error(err);
         if (typeof showToast === 'function') showToast('程序性知识模块加载失败，请重试', 'warn');
         throw err;
@@ -254,6 +277,8 @@ function getDifficultyBadgeClass(diff) {
         return Promise.resolve();
       }
       if (_englishBankPromise) return _englishBankPromise;
+      const summary = document.getElementById('bankResultSummary');
+      if (summary) { summary.textContent = '正在加载英语题库…'; summary.setAttribute('aria-busy', 'true'); }
       _englishBankPromise = loadScriptAssetOnce('js/data/english-questions.js').then(() => {
         if (typeof restoreEnglishBasketFromStorage === 'function') {
           restoreEnglishBasketFromStorage();
@@ -356,6 +381,8 @@ function getDifficultyBadgeClass(diff) {
         return Promise.resolve();
       }
       if (_physicsDataPromise) return _physicsDataPromise;
+      const summary = document.getElementById('bankResultSummary');
+      if (summary) { summary.textContent = '正在加载物理题库…'; summary.setAttribute('aria-busy', 'true'); }
       const assets = [
         'js/data/physics-questions.js',
         'js/data/physics-knowledge-nodes.js',
@@ -1147,6 +1174,10 @@ function getDifficultyBadgeClass(diff) {
       }
       const container = document.getElementById('questionList');
       const emptyState = document.getElementById('emptyQuestionState');
+      if (container) {
+        container.classList.add('is-updating');
+        requestAnimationFrame(() => requestAnimationFrame(() => container.classList.remove('is-updating')));
+      }
 
       // Dynamically update type & difficulty filter counts based on selected chapter
       const allQuestionCountEl = document.getElementById('allQuestionCount');
@@ -1254,6 +1285,7 @@ function getDifficultyBadgeClass(diff) {
 
       const summaryEl = document.getElementById('bankResultSummary');
       if (summaryEl) {
+        summaryEl.removeAttribute('aria-busy');
         summaryEl.innerHTML = filtered.length > 0
           ? `共 <b class="text-[#1D1D1F]">${filtered.length.toLocaleString()}</b> 题 · 第 <b class="text-[#1D1D1F]">${state.currentPage}</b>/${Math.max(1, totalPages)} 页`
           : '共 <b class="text-[#1D1D1F]">0</b> 题';

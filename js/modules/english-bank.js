@@ -584,15 +584,20 @@
     const emptyState = document.getElementById('emptyQuestionState');
     const pagEl = document.getElementById('questionPagination');
     if (!container) return;
+    container.classList.add('is-updating');
+    requestAnimationFrame(() => requestAnimationFrame(() => container.classList.remove('is-updating')));
 
     syncFilterToolbar();
     updateMobileCatalogBadge();
 
     const { isFamous, filtered, totalPages, startIndex, pageItems } = getPageItems();
     const summary = document.getElementById('bankResultSummary');
-    if (summary) summary.innerHTML = filtered.length
+    if (summary) {
+      summary.removeAttribute('aria-busy');
+      summary.innerHTML = filtered.length
       ? `共 <b class="text-[#1D1D1F]">${filtered.length.toLocaleString()}</b> 题组 · 第 <b class="text-[#1D1D1F]">${state.englishCurrentPage}</b>/${totalPages} 页`
       : '共 <b class="text-[#1D1D1F]">0</b> 题组';
+    }
     renderActiveFilterBar(filtered.length);
 
     let famousBannerHtml = '';

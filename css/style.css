@@ -2959,7 +2959,7 @@
 #classroomSpotlightModal .sp-en-sticky-wordbox.is-dark {
   background: linear-gradient(180deg, #191C22 86%, rgba(25, 28, 34, 0));
 }
-#classroomSpotlightModal .sp-en-sticky-wordbox .bx {
+#classroomSpotlightModal.spotlight-theme-light .sp-en-sticky-wordbox .bx {
   margin: 0 !important;
   border-radius: 12px;
   border-color: rgba(0, 0, 0, 0.08);
@@ -2973,7 +2973,7 @@
 }
 
 /* 配对阅读拆栏卡片美化 */
-#classroomSpotlightModal .sp-en-match-needs .match-q-item {
+#classroomSpotlightModal.spotlight-theme-light .sp-en-match-needs .match-q-item {
   padding: 11px 14px;
   border-radius: 13px;
   margin-bottom: 10px;
@@ -2984,7 +2984,7 @@
   border-color: rgba(255, 255, 255, 0.10);
   background: rgba(255, 255, 255, 0.035);
 }
-#classroomSpotlightModal .sp-en-match-options-art .match-opt-item {
+#classroomSpotlightModal.spotlight-theme-light .sp-en-match-options-art .match-opt-item {
   padding: 10px 14px;
   border-radius: 13px;
   margin-bottom: 8px;

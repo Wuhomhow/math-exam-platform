@@ -910,6 +910,21 @@ body {
   transform-origin: top right;
   animation: tidianPopIn 150ms var(--ease-apple);
 }
+.paper-toolbar-popover:not(.hidden), #mpBackupPopover:not(.hidden) {
+  transform-origin: top right;
+  animation: tidianPopIn 150ms var(--ease-apple);
+}
+.lazy-loading-note {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--color-subtle-bg);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+#questionList { transition: opacity 120ms var(--ease-apple); }
+#questionList.is-updating { opacity: .62; }
+@media (prefers-reduced-motion: reduce) { #questionList { transition: none; } }
 .mp-subject-meta, .mp-paper-type-meta, .mp-paper-count-meta {
   display: inline-flex;
   align-items: center;

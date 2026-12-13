@@ -487,16 +487,22 @@ class HandInHandTour {
 }
 
 let tourInstance = null;
+let drawerTriggerEl = null;
 function openDrawerGlobal() {
   const drawer = document.getElementById('basketDrawer');
   const overlay = document.getElementById('basketDrawerOverlay');
   if (drawer && overlay) {
+    drawerTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (state.currentView === 'vocab' && 'speechSynthesis' in window) {
       try { speechSynthesis.cancel(); } catch (e) {}
     }
     drawer.classList.remove('translate-x-full');
+    drawer.removeAttribute('inert');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawer.classList.add('is-open');
     overlay.classList.remove('hidden');
     renderBasketDrawer();
+    requestAnimationFrame(() => drawer.querySelector('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')?.focus());
   }
 }
 function closeDrawerGlobal() {
@@ -504,14 +510,31 @@ function closeDrawerGlobal() {
   const overlay = document.getElementById('basketDrawerOverlay');
   if (drawer && overlay) {
     drawer.classList.add('translate-x-full');
+    drawer.setAttribute('inert', '');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.classList.remove('is-open');
     overlay.classList.add('hidden');
+    drawerTriggerEl?.focus?.();
+    drawerTriggerEl = null;
   }
 }
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && document.getElementById('basketDrawer')?.classList.contains('is-open')) {
+    closeDrawerGlobal();
+  }
+});
 
 // ==========================================
 // 3. 核心交互事件绑定
 // ==========================================
 function initEvents() {
+  document.getElementById('btnToggleReadingMode')?.addEventListener('click', (event) => {
+    const view = document.getElementById('viewPaperPreview');
+    if (!view) return;
+    const active = view.classList.toggle('is-reading-mode');
+    event.currentTarget.setAttribute('aria-pressed', String(active));
+    event.currentTarget.textContent = active ? '退出阅读模式' : '阅读模式';
+  });
   // Mobile Catalog Toggle
   const catalogToggle = document.getElementById('catalogHeaderToggle');
   const catalogBody = document.getElementById('catalogBodyContainer');
@@ -973,7 +996,12 @@ function initEvents() {
     renderQuestionList();
   });
 
-  document.getElementById('bankSortSelect')?.addEventListener('change', () => {
+  const bankSortSelect = document.getElementById('bankSortSelect');
+  if (bankSortSelect) {
+    try { bankSortSelect.value = localStorage.getItem('tidianBankSort') || 'default'; } catch (e) {}
+  }
+  bankSortSelect?.addEventListener('change', () => {
+    try { localStorage.setItem('tidianBankSort', bankSortSelect.value); } catch (e) {}
     renderQuestionList();
   });
 

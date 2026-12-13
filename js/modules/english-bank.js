@@ -389,6 +389,14 @@
 
   function getPageItems() {
     const filtered = getFilteredItems();
+    const sortMode = document.getElementById('bankSortSelect')?.value || 'default';
+    const diffRank = { '易': 1, '中': 2, '难': 3 };
+    const ordered = (sortMode === 'diff-asc' || sortMode === 'diff-desc')
+      ? [...filtered].sort((a, b) => {
+          const delta = (diffRank[a.difficulty] ?? 99) - (diffRank[b.difficulty] ?? 99);
+          return sortMode === 'diff-asc' ? delta : -delta;
+        })
+      : filtered;
     const isFamous = (state.englishCatalogFilter || '').startsWith('famous:');
     const pageSize = isFamous ? Math.max(filtered.length, 20) : (state.englishPageSize || 10);
     const totalCount = filtered.length;
@@ -402,7 +410,7 @@
       totalCount,
       totalPages,
       startIndex,
-      pageItems: filtered.slice(startIndex, startIndex + pageSize)
+      pageItems: ordered.slice(startIndex, startIndex + pageSize)
     };
   }
 
@@ -429,8 +437,8 @@
     if (diffWrap) {
       const curDiff = state.englishDiffFilter || 'all';
       diffWrap.innerHTML = [
-        `<button class="filter-diff-btn px-3 py-1 ${curDiff === 'all' ? 'is-active' : ''}" data-en-diff="all">全部 (${diffCounts.all})</button>`,
-        ...DIFFS.map(d => `<button class="filter-diff-btn px-3 py-1 ${curDiff === d ? 'is-active' : ''}" data-en-diff="${esc(d)}">${esc(d)} (${diffCounts[d] || 0})</button>`)
+        `<button class="filter-diff-btn px-3 py-1 ${curDiff === 'all' ? 'is-active' : ''}" data-en-diff="all" data-diff-level="all">全部 (${diffCounts.all})</button>`,
+        ...DIFFS.map((d, i) => `<button class="filter-diff-btn px-3 py-1 ${curDiff === d ? 'is-active' : ''}" data-en-diff="${esc(d)}" data-diff-level="${d === '易' ? 'easy' : d === '难' ? 'hard' : 'medium'}" ${diffCounts[d] ? '' : 'disabled'}>${esc(d)} (${diffCounts[d] || 0})</button>`)
       ].join('');
     }
 
@@ -581,6 +589,10 @@
     updateMobileCatalogBadge();
 
     const { isFamous, filtered, totalPages, startIndex, pageItems } = getPageItems();
+    const summary = document.getElementById('bankResultSummary');
+    if (summary) summary.innerHTML = filtered.length
+      ? `共 <b class="text-[#1D1D1F]">${filtered.length.toLocaleString()}</b> 题组 · 第 <b class="text-[#1D1D1F]">${state.englishCurrentPage}</b>/${totalPages} 页`
+      : '共 <b class="text-[#1D1D1F]">0</b> 题组';
     renderActiveFilterBar(filtered.length);
 
     let famousBannerHtml = '';

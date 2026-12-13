@@ -70,7 +70,7 @@
       container.innerHTML = `
         <div class="space-y-4">
           <!-- Breadcrumb -->
-          <div class="text-xs flex flex-wrap items-center bg-[#F5F5F7] px-3 py-1.5 rounded-lg border border-black/5">
+          <div class="text-xs flex flex-wrap items-center bg-[var(--color-subtle-bg)] px-3 py-1.5 rounded-lg border border-black/5">
             <span class="text-[#6E6E73] mr-1.5">知识路径：</span>
             ${breadcrumbHtml}
           </div>
@@ -78,33 +78,33 @@
           <!-- Title & Meta -->
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]">${levelBadge}</span>
-              <span class="text-xs font-medium px-2 py-0.5 rounded bg-[#F5F5F7] text-[#6E6E73]">${escapeHtml(gradeStr)}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--color-primary-bg)] text-[#0071E3] border border-[#E8F2FF]">${levelBadge}</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded bg-[var(--color-subtle-bg)] text-[#6E6E73]">${escapeHtml(gradeStr)}</span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-[#1D1D1F] mt-1.5">${escapeHtml(node.name)}</h3>
             <p class="text-xs text-[#6E6E73] leading-relaxed mt-1">${escapeHtml(node.description || '暂无详细说明')}</p>
           </div>
 
           <!-- Stats Bar (Teacher vs Student Mode Focus) -->
-          <div class="p-3 rounded-xl bg-[#F5F5F7] border border-black/10 space-y-2">
+          <div class="p-3 rounded-xl bg-[var(--color-subtle-bg)] border border-black/10 space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#1D1D1F]">${isStudent ? '🎯 学习与练习概览' : '📊 关联题目与考查角色分布'}</span>
+              <span class="font-bold text-[#1D1D1F] inline-flex items-center gap-1.5">${isStudent ? `${icon('student', 15)} 学习与练习概览` : `${icon('chart', 15)} 关联题目与考查角色分布`}</span>
               <a href="#graphRelatedQuestionsSection" class="text-[#0071E3] font-bold hover:underline">查看 ${allQEntries.length} 道题目 &darr;</a>
             </div>
             <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
-              <div class="p-1.5 rounded-lg bg-white border border-black/10">
+              <div class="p-1.5 rounded-lg bg-[var(--color-card-bg)] border border-black/10">
                 <div class="text-xs text-[#6E6E73]">关联总题数</div>
                 <div class="text-sm font-bold text-[#1D1D1F]">${allQEntries.length}</div>
               </div>
-              <div class="p-1.5 rounded-lg bg-white border border-black/10">
+              <div class="p-1.5 rounded-lg bg-[var(--color-card-bg)] border border-black/10">
                 <div class="text-xs text-[#6E6E73]">核心考点</div>
                 <div class="text-sm font-bold text-[#0071E3]">${primaryCount}</div>
               </div>
-              <div class="p-1.5 rounded-lg bg-white border border-black/10">
+              <div class="p-1.5 rounded-lg bg-[var(--color-card-bg)] border border-black/10">
                 <div class="text-xs text-[#6E6E73]">次要考点</div>
                 <div class="text-sm font-bold text-teal-700">${secondaryCount}</div>
               </div>
-              <div class="p-1.5 rounded-lg bg-white border border-black/10">
+              <div class="p-1.5 rounded-lg bg-[var(--color-card-bg)] border border-black/10">
                 <div class="text-xs text-[#6E6E73]">综合考查</div>
                 <div class="text-sm font-bold text-amber-700">${compCount}</div>
               </div>
@@ -120,10 +120,10 @@
             <!-- Parent & Children -->
             <div>
               <div class="text-[#6E6E73] font-semibold mb-1.5 flex items-center justify-between">
-                <span>📂 上级知识</span>
+                <span class="inline-flex items-center gap-1.5">${icon('folder', 14)} 上级知识</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${parent ? renderNodePills([parent], '', 'bg-[#F5F5F7] text-[#1D1D1F] border-black/10 hover:border-[#0071E3]') : '<span class="text-[#6E6E73]">当前为顶层知识领域</span>'}
+                ${parent ? renderNodePills([parent], '', 'bg-[var(--color-subtle-bg)] text-[#1D1D1F] border-black/10 hover:border-[#0071E3]') : '<span class="text-[#6E6E73]">当前为顶层知识领域</span>'}
               </div>
             </div>
 
@@ -131,7 +131,7 @@
               <div>
                 <div class="text-[#6E6E73] font-semibold mb-1.5">🌿 下级细分知识 (${children.length})</div>
                 <div class="flex flex-wrap gap-1.5">
-                  ${renderNodePills(children, '无下级节点', 'bg-[#F2F7FF] text-[#005BB5] border-[#E8F2FF] hover:bg-[#E8F2FF]/50')}
+                  ${renderNodePills(children, '无下级节点', 'bg-[var(--color-primary-bg)] text-[#005BB5] border-[#E8F2FF] hover:bg-[#E8F2FF]/50')}
                 </div>
               </div>
             ` : ''}
@@ -139,7 +139,7 @@
             <!-- Prerequisites -->
             <div>
               <div class="text-[#6E6E73] font-semibold mb-1.5 flex items-center gap-1">
-                <span>⏪ 前置知识</span>
+                <span class="inline-flex items-center gap-1.5">${icon('chevron-left', 14)} 前置知识</span>
                 <span class="text-xs text-[#6E6E73] font-normal">(建议先掌握)</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
@@ -155,7 +155,7 @@
             <!-- Subsequent / Dependents -->
             <div>
               <div class="text-[#6E6E73] font-semibold mb-1.5 flex items-center gap-1">
-                <span>⏩ 后续进阶知识</span>
+                <span class="inline-flex items-center gap-1.5">${icon('chevron-right', 14)} 后续进阶知识</span>
                 <span class="text-xs text-[#6E6E73] font-normal">(本知识点的延伸)</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
@@ -165,7 +165,7 @@
 
             <!-- Lateral Related -->
             <div>
-              <div class="text-[#6E6E73] font-semibold mb-1.5">🔗 横向关联知识</div>
+              <div class="text-[#6E6E73] font-semibold mb-1.5 inline-flex items-center gap-1.5">${icon('link', 14)} 横向关联知识</div>
               <div class="flex flex-wrap gap-1.5">
                 ${renderNodePills(rels.related, '暂无直接横向关联节点', 'bg-pink-50 text-pink-900 border-pink-200 hover:bg-pink-100/70')}
               </div>
@@ -307,7 +307,7 @@
         pillsHtml += sortedKpList.map(item => {
           const isSelected = selectedKpSet.has(item.node.id);
           const coreBadge = item.isCore
-            ? `<span class="px-1.5 py-0.2 rounded text-xs font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF]'}">核心考点</span>`
+            ? `<span class="px-1.5 py-0.2 rounded text-xs font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-[var(--color-primary-bg)] text-[#0071E3] border border-[#E8F2FF]'}">核心考点</span>`
             : '';
           return `
             <button type="button" class="graph-q-kp-btn filter-type-btn inline-flex items-center gap-1.5 ${isSelected ? 'is-active' : ''}" data-kp-id="${item.node.id}" title="点击单选或多选该知识点（单选时仅显示只含该考点的题目，支持多选组合）">
@@ -322,7 +322,7 @@
             ? '单选模式：仅显示独立考查该知识点的题目（不含其他知识点）'
             : `多选模式：已组合选中 ${selectedKpSet.size} 个知识点`;
           pillsHtml += `
-            <span class="text-xs text-[#0071E3] bg-[#F2F7FF] border border-[#E8F2FF] px-2 py-0.5 rounded-md font-medium ml-1">${modeHint}</span>
+            <span class="text-xs text-[#0071E3] bg-[var(--color-primary-bg)] border border-[#E8F2FF] px-2 py-0.5 rounded-md font-medium ml-1">${modeHint}</span>
             <button type="button" id="btnGraphClearKpFilter" class="text-xs text-[#6E6E73] hover:text-rose-600 underline px-1.5 py-0.5">重置知识点</button>
           `;
         }
@@ -417,7 +417,7 @@
         const countText = selectedKpSet.size > 0 || window.GraphState.qTypeFilter !== 'all' || window.GraphState.qDiffFilter !== 'all'
           ? `${filteredEntries.length} / ${allEntries.length} 题`
           : `${allEntries.length} 题`;
-        titleEl.innerHTML = `「${escapeHtml(node.name)}」关联题目列表 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF] ml-1">${countText}</span>`;
+        titleEl.innerHTML = `「${escapeHtml(node.name)}」关联题目列表 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-primary-bg)] text-[#0071E3] border border-[#E8F2FF] ml-1">${countText}</span>`;
       }
 
       // Sync filter pill UI in question section
@@ -608,9 +608,9 @@
           pagEl.classList.remove('hidden');
           pagEl.innerHTML = `
             <div class="flex items-center gap-2">
-              <button type="button" id="btnGraphQPrev" class="px-3 py-1 rounded border border-black/10 hover:bg-[#F5F5F7] disabled:opacity-30" ${window.GraphState.qPage <= 1 ? 'disabled' : ''}>&larr; 上一页</button>
+              <button type="button" id="btnGraphQPrev" class="px-3 py-1 rounded border border-black/10 hover:bg-[var(--color-subtle-bg)] disabled:opacity-30" ${window.GraphState.qPage <= 1 ? 'disabled' : ''}>&larr; 上一页</button>
               <span class="text-xs font-medium text-[#6E6E73]">第 ${window.GraphState.qPage} / ${totalPages} 页（共 ${filteredEntries.length} 题）</span>
-              <button type="button" id="btnGraphQNext" class="px-3 py-1 rounded border border-black/10 hover:bg-[#F5F5F7] disabled:opacity-30" ${window.GraphState.qPage >= totalPages ? 'disabled' : ''}>下一页 &rarr;</button>
+              <button type="button" id="btnGraphQNext" class="px-3 py-1 rounded border border-black/10 hover:bg-[var(--color-subtle-bg)] disabled:opacity-30" ${window.GraphState.qPage >= totalPages ? 'disabled' : ''}>下一页 &rarr;</button>
             </div>
           `;
           pagEl.querySelector('#btnGraphQPrev')?.addEventListener('click', () => {
@@ -669,7 +669,7 @@
         ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>'
         : '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>';
       return `
-        <button type="button" class="btn-jump-to-graph-node inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-[#F5F5F7] hover:bg-[#F2F7FF] text-[#1D1D1F] hover:text-[#0071E3] border border-black/10 hover:border-[#E8F2FF] transition" data-jump-graph-node="${node.id}" title="点击跳转到知识图谱：${escapeHtml(node.name)} (${rInfo.label})">
+        <button type="button" class="btn-jump-to-graph-node inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--color-subtle-bg)] hover:bg-[var(--color-primary-bg)] text-[#1D1D1F] hover:text-[#0071E3] border border-black/10 hover:border-[#E8F2FF] transition" data-jump-graph-node="${node.id}" title="点击跳转到知识图谱：${escapeHtml(node.name)} (${rInfo.label})">
           ${roleDot}
           <span>${escapeHtml(node.name)}</span>
           <span class="text-xs text-[#6E6E73]">[${rInfo.label}]</span>

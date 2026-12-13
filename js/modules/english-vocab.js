@@ -609,6 +609,7 @@
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' +
         '</button>' +
         '<article id="evCard" aria-live="polite"></article>' +
+        '<div id="evShortcuts" aria-hidden="true">← → 翻页 · 空格 朗读</div>' +
         '<div id="evPos"><b id="evPosN"></b><span id="evPosT"></span></div>' +
         '<button id="evNext" type="button" class="ev-arr" aria-label="下一个" title="下一个（→）">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' +

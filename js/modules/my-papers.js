@@ -272,6 +272,16 @@
     const dirty = isCurrentBasketDirty();
 
     const saveBtn = document.getElementById('btnSavePaperToolbar');
+    const statusText = document.getElementById('paperSaveStatusText');
+    if (statusText) {
+      if (active && dirty) statusText.textContent = '● 有未保存修改';
+      else if (active) {
+        const updatedValue = active.updatedAt || active.createdAt || 0;
+        const updated = typeof updatedValue === 'number' ? updatedValue : Date.parse(updatedValue);
+        const minutes = updated ? Math.max(0, Math.floor((Date.now() - updated) / 60000)) : null;
+        statusText.textContent = `已保存${minutes === null ? '' : ` · ${minutes < 1 ? '刚刚' : `${minutes} 分钟前`}`}`;
+      } else statusText.textContent = '';
+    }
     if (saveBtn) {
       const textEl = saveBtn.querySelector('.save-paper-btn-text');
       const dotEl = saveBtn.querySelector('.save-paper-dirty-dot');
@@ -1488,10 +1498,10 @@
               return p;
             })());
     const subjectBadgeHtml = isEn
-      ? '<span class="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">英语</span>'
+      ? '<span class="mp-subject-meta"><i class="is-english"></i>英语</span>'
       : (paper && paper.subject === 'physics'
-          ? '<span class="px-1.5 py-0.5 rounded text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">物理</span>'
-          : '<span class="px-1.5 py-0.5 rounded text-xs font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]">数学</span>');
+          ? '<span class="mp-subject-meta"><i class="is-physics"></i>物理</span>'
+          : '<span class="mp-subject-meta"><i></i>数学</span>');
 
     const tags = Array.isArray(paper.tags) ? paper.tags : [];
     const canDrag = !isFeatured && !mpState.batchMode;
@@ -1510,7 +1520,6 @@
                 ` : ''}
                 ${subjectBadgeHtml}
                 ${!isFeatured && paper.pinned ? '<span class="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">置顶</span>' : ''}
-                ${isFeatured ? '<span class="px-1.5 py-0.5 rounded text-xs font-bold bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF]">平台精选</span>' : ''}
                 ${isActive ? '<span class="px-1.5 py-0.5 rounded text-xs font-bold bg-[#0071E3] text-white">当前编辑中</span>' : ''}
                 ${folder && mpState.activeFolderId === 'all' ? `
                   <button type="button" class="mp-card-folder-pill inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-[#F5F5F7] hover:bg-black/[0.06] text-[#1D1D1F] transition" data-folder-id="${escapeHtml(folder.id)}" title="点击筛选此文件夹">
@@ -1518,15 +1527,14 @@
                     <span class="truncate max-w-[90px]">${escapeHtml(folder.name)}</span>
                   </button>
                 ` : ''}
-                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[#F5F5F7] text-[#1D1D1F]">${escapeHtml(paper.grade || '综合')}</span>
-                ${tags.filter(t => t !== '平台精选').map(t => `<span class="px-2 py-0.5 rounded text-xs bg-[#F2F7FF] text-[#005BB5] border border-[#E8F2FF]">${escapeHtml(t)}</span>`).join('')}
+                <span class="mp-paper-type-meta">${escapeHtml(tags.find(t => t !== '平台精选') || paper.grade || '综合')}</span>
               </div>
               <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] leading-snug break-words">${escapeHtml(paper.title)}</h3>
               ${paper.subtitle ? `<p class="text-xs text-[#6E6E73] line-clamp-1">${escapeHtml(paper.subtitle)}</p>` : ''}
             </div>
 
             <div class="shrink-0 flex items-center gap-1">
-              <button type="button" class="mp-btn-quick-peek px-2.5 py-1 rounded-lg bg-[#F2F7FF] hover:bg-[#E1EFFF] border border-[#E8F2FF] text-xs font-bold text-[#0071E3] whitespace-nowrap transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="点击速览本卷全部题目（不覆盖当前试题篮）">
+              <button type="button" class="mp-btn-quick-peek mp-paper-count-meta" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="速览本卷题目">
                 ${isEn ? `${analysis.validQuestions.length} 题组${analysis.totalSubs ? ` · ${analysis.totalSubs}题` : ''}` : `${analysis.validQuestions.length} 题`}
               </button>
               ${!isFeatured && !mpState.batchMode ? `
@@ -1537,7 +1545,11 @@
                   <button type="button" class="mp-btn-more-menu p-1.5 rounded-lg border border-transparent hover:border-black/10 hover:bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] transition ${isMenuOpen ? 'bg-[#F5F5F7] text-[#1D1D1F]' : ''}" data-id="${escapeHtml(paper.id)}" title="更多操作">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
                   </button>
-                  <div class="mp-card-more-popover ${isMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1 w-40 rounded-xl bg-white border border-black/10 shadow-xl py-1.5 z-30 text-xs">
+                  <div class="mp-card-more-popover ${isMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1 w-52 rounded-xl bg-white border border-black/10 shadow-xl py-1.5 z-30 text-xs">
+                    <button type="button" class="mp-btn-spotlight w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">课堂投屏</button>
+                    ${isFeatured ? `<button type="button" class="mp-btn-clone-featured w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}">复制为我的组卷</button>` : `<button type="button" class="mp-btn-continue-bank w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}">继续选题</button>`}
+                    <button type="button" class="mp-btn-share w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">分享</button>
+                    <div class="my-1 border-t border-black/5"></div>
                     <button type="button" class="mp-menu-peek w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F] flex items-center gap-2" data-id="${escapeHtml(paper.id)}">速览题目</button>
                     <button type="button" class="mp-menu-edit w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F] flex items-center gap-2" data-id="${escapeHtml(paper.id)}">修改标题与标签</button>
                     <button type="button" class="mp-menu-move-folder w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F] flex items-center gap-2" data-id="${escapeHtml(paper.id)}">移入文件夹...</button>
@@ -1571,28 +1583,12 @@
         <!-- Card Footer (精简为 4 个高频核心操作) -->
         <div class="pt-2.5 border-t border-black/5 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-[#6E6E73]">
-            ${isFeatured ? '只读精选卷 · 支持复制后自由改题' : `更新于 ${formatDateTime(paper.updatedAt)}`}
+            ${isFeatured ? '' : `更新于 ${formatDateTime(paper.updatedAt)}`}
           </div>
           ${!mpState.batchMode ? `
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" class="mp-btn-preview btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">
                 预览排版
-              </button>
-              <button type="button" class="mp-btn-spotlight btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="直接进入全屏课堂投屏讲题模式">
-                课堂投屏
-              </button>
-              ${isFeatured ? `
-                <button type="button" class="mp-btn-clone-featured btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}">
-                  复制为我的组卷
-                </button>
-              ` : `
-                <button type="button" class="mp-btn-continue-bank btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" title="载入试题篮并返回题库继续增删题目">
-                  继续选题
-                </button>
-              `}
-              <button type="button" class="mp-btn-share btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition inline-flex items-center gap-1" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="生成直达分享链接与二维码">
-                <svg class="w-3.5 h-3.5 text-[#6E6E73]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                <span>分享</span>
               </button>
             </div>
           ` : `
@@ -1741,6 +1737,7 @@
                 平台精选 (${featuredPapers.length})
               </button>
             </div>
+            ${isFeaturedTab ? '<p class="w-full basis-full text-xs text-[#6E6E73]">精选卷只读，复制后可自由调整题目。</p>' : ''}
             <div class="inline-flex apple-seg-track text-xs" role="tablist" aria-label="按学科筛选组卷">
               <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-[8px] font-medium transition ${mpState.subjectFilter === 'all' ? 'is-active' : ''}" data-mp-subject="all">全部学科</button>
               <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-[8px] font-medium transition ${mpState.subjectFilter === 'math' ? 'is-active' : ''}" data-mp-subject="math">数学</button>
@@ -1788,17 +1785,17 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <select id="mpFilterGrade" class="rounded-lg border border-black/10 px-2.5 py-1.5 text-xs bg-white">
+            <select id="mpFilterGrade" class="tidian-select text-xs">
               <option value="all">全部年级</option>
               ${allGrades.map(g => `<option value="${escapeHtml(g)}" ${mpState.gradeFilter === g ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('')}
             </select>
             ${allTags.length ? `
-              <select id="mpFilterTag" class="rounded-lg border border-black/10 px-2.5 py-1.5 text-xs bg-white">
+              <select id="mpFilterTag" class="tidian-select text-xs">
                 <option value="all">全部标签</option>
                 ${allTags.map(t => `<option value="${escapeHtml(t)}" ${mpState.tagFilter === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
               </select>
             ` : ''}
-            <select id="mpSortBy" class="rounded-lg border border-black/10 px-2.5 py-1.5 text-xs bg-white">
+            <select id="mpSortBy" class="tidian-select text-xs">
               ${isFeaturedTab ? `
                 <option value="updatedAt" ${mpState.sortBy !== 'count' ? 'selected' : ''}>默认排序</option>
                 <option value="count" ${mpState.sortBy === 'count' ? 'selected' : ''}>题量最多</option>
@@ -2193,6 +2190,13 @@
       document.body.dataset.mpOutsideDismissBound = '1';
       document.addEventListener('click', () => {
         if (mpState.openMenuPaperId || mpState.backupMenuOpen) {
+          mpState.openMenuPaperId = null;
+          mpState.backupMenuOpen = false;
+          if (state.currentView === 'myPapers') render();
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && (mpState.openMenuPaperId || mpState.backupMenuOpen)) {
           mpState.openMenuPaperId = null;
           mpState.backupMenuOpen = false;
           if (state.currentView === 'myPapers') render();

@@ -1238,16 +1238,19 @@ function getDifficultyBadgeClass(diff) {
         if (diffLabels[d]) b.textContent = `${diffLabels[d]} (${diffMap[d] !== undefined ? diffMap[d] : 0})`;
       });
 
-      const { filtered, totalPages, startIndex, pageQuestions: rawPageQuestions } = getCurrentPageQuestions();
+      const pageData = getCurrentPageQuestions();
+      const filtered = pageData.filtered;
       const sortMode = document.getElementById('bankSortSelect')?.value || 'default';
       const diffRank = { '容易': 1, '较易': 2, '中等': 3, '较难': 4, '困难': 5 };
-      const pageQuestions = (sortMode === 'diff-asc' || sortMode === 'diff-desc')
-        ? [...rawPageQuestions].sort((a, b) => {
-            const da = diffRank[a.difficulty] || 3;
-            const db = diffRank[b.difficulty] || 3;
+      const sortedQuestions = (sortMode === 'diff-asc' || sortMode === 'diff-desc')
+        ? [...filtered].sort((a, b) => {
+            const da = diffRank[a.difficulty] ?? 99;
+            const db = diffRank[b.difficulty] ?? 99;
             return sortMode === 'diff-asc' ? da - db : db - da;
           })
-        : rawPageQuestions;
+        : filtered;
+      const { totalPages, startIndex } = pageData;
+      const pageQuestions = sortedQuestions.slice(startIndex, startIndex + pageData.pageSize);
 
       const summaryEl = document.getElementById('bankResultSummary');
       if (summaryEl) {
@@ -1410,13 +1413,11 @@ function getDifficultyBadgeClass(diff) {
             <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="q-meta-num">第 ${qNumber} 题</span>
-                <span class="q-meta-chapter">${getChapterDisplayLabel(q.chapter)}</span>
+                <span class="q-meta-chapter ${state.chapterFilter !== 'all' && !state.searchKeyword ? 'hidden' : ''}">${getChapterDisplayLabel(q.chapter)}</span>
+                <span class="q-meta-kp-inline" title="考点：${getDisplayKnowledgeName(q)}">· ${getDisplayKnowledgeName(q)}</span>
                 ${pedagogyBadgeHtml}
                 <span class="q-meta-type">${q.typeName}</span>
                 <span class="${diffColor}">${q.difficulty}</span>
-              </div>
-              <div class="q-meta-kp">
-                <span>考点：</span><span class="q-meta-kp-text">${getDisplayKnowledgeName(q)}</span>
               </div>
             </div>
 

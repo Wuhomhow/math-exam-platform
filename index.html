@@ -15,42 +15,7 @@
       } catch (e) {}
     })();
   </script>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    if (window.tailwind) {
-      window.tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                DEFAULT: 'var(--color-primary)',
-                hover: 'var(--color-primary-hover)',
-                bg: 'var(--color-primary-bg)',
-                border: 'var(--color-primary-border)'
-              },
-              surface: {
-                page: 'var(--color-page-bg)',
-                card: 'var(--color-card-bg)',
-                subtle: 'var(--color-subtle-bg)'
-              },
-              ink: {
-                main: 'var(--color-text-main)',
-                secondary: 'var(--color-text-secondary)',
-                muted: 'var(--color-text-muted)'
-              }
-            },
-            borderRadius: {
-              tag: 'var(--radius-tag)',
-              btn: 'var(--radius-btn)',
-              card: 'var(--radius-card)',
-              modal: 'var(--radius-modal)'
-            }
-          }
-        }
-      };
-    }
-  </script>
+  <link rel="stylesheet" href="css/tailwind.css">
   <!-- KaTeX for Math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -329,16 +294,16 @@
         <div id="bankResultBar" class="bank-result-bar flex flex-wrap items-center justify-between gap-2.5 text-xs">
           <div id="bankResultSummary" class="text-[#6E6E73] font-medium">正在加载题库...</div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="bankSortSelect" class="h-8 px-2.5 rounded-[10px] border border-black/10 bg-white text-xs text-[#1D1D1F] font-medium" aria-label="排序方式">
+            <select id="bankSortSelect" class="tidian-select text-xs font-medium" aria-label="排序方式">
               <option value="default">默认排序</option>
               <option value="diff-asc">难度由易到难</option>
               <option value="diff-desc">难度由难到易</option>
             </select>
-            <button id="btnTogglePageAnalysis" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 h-8 font-medium transition">
+            <button id="btnTogglePageAnalysis" type="button" aria-label="展开或收起本页解析" class="btn-secondary inline-flex items-center gap-1.5 px-3 h-8 font-medium transition">
               <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
               <span id="togglePageAnalysisText">展开本页解析</span>
             </button>
-            <button id="btnSelectAll" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 h-8 font-medium transition">
+            <button id="btnSelectAll" type="button" aria-label="本页全选入篮" class="btn-secondary inline-flex items-center gap-1.5 px-3 h-8 font-medium transition">
               <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
               <span>本页全选入篮</span>
             </button>
@@ -434,7 +399,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <label class="inline-flex items-center gap-1.5 text-[#6E6E73]">
             <span>年级</span>
-            <select id="graphFilterGrade" class="rounded-[10px] border border-black/10 px-2.5 py-1 text-xs bg-white">
+            <select id="graphFilterGrade" class="tidian-select text-xs">
               <option value="all">全部年级</option>
               <option value="六年级">六年级</option>
               <option value="七年级">初一</option>
@@ -444,7 +409,7 @@
           </label>
           <label class="inline-flex items-center gap-1.5 text-[#6E6E73]">
             <span>学期</span>
-            <select id="graphFilterSemester" class="rounded-[10px] border border-black/10 px-2.5 py-1 text-xs bg-white">
+            <select id="graphFilterSemester" class="tidian-select text-xs">
               <option value="all">全部学期</option>
               <option value="上册">上册</option>
               <option value="下册">下册</option>
@@ -452,7 +417,7 @@
           </label>
           <label class="inline-flex items-center gap-1.5 text-[#6E6E73]">
             <span>领域</span>
-            <select id="graphFilterDomain" class="rounded-[10px] border border-black/10 px-2.5 py-1 text-xs bg-white">
+            <select id="graphFilterDomain" class="tidian-select text-xs">
               <option value="all">全部领域</option>
               <option value="数与代数">数与代数</option>
               <option value="图形与几何">图形与几何</option>
@@ -496,7 +461,7 @@
               <button type="button" id="btnGraphCollapseAll" class="btn-secondary px-2.5 py-1 text-xs">收起章节</button>
             </div>
           </div>
-          <div id="graphTreeCanvasBody" class="space-y-3 max-h-[680px] overflow-y-auto pr-1"></div>
+          <div id="graphTreeCanvasBody" class="space-y-3 pr-1"></div>
         </div>
 
         <div id="graphMainNetworkContainer" class="hidden ui-card p-4 space-y-3">
@@ -647,7 +612,7 @@
   </main>
 
   <!-- VIEW 2: 试卷排版与预览中心 (Exam Paper Preview & Print) -->
-  <main id="viewPaperPreview" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 pb-20">
+  <main id="viewPaperPreview" class="hidden flex-1 w-full mx-auto px-0 py-5 pb-20">
     <!-- 分享试卷独立只读预览提示条 -->
     <div id="sharedPaperBanner" class="hidden max-w-5xl mx-auto mb-4 no-print"></div>
 
@@ -670,12 +635,14 @@
             <span class="save-paper-dirty-dot hidden w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
             <span class="save-paper-btn-text">保存组卷</span>
           </button>
+          <span id="paperSaveStatusText" class="text-[11px] text-[#6E6E73] whitespace-nowrap" aria-live="polite"></span>
           <!-- 仅分享只读预览态显示的轻提示胶囊 -->
           <div id="paperActiveMetaBadge" class="hidden paper-meta-pill ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs min-w-0"></div>
         </div>
 
         <!-- 右侧：仅保留 3 个核心入口（排版浮层 · 课堂投屏 · 导出组合按钮） -->
         <div class="flex items-center flex-wrap gap-2">
+          <button id="btnToggleReadingMode" type="button" class="md:hidden btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium" aria-pressed="false">阅读模式</button>
           <!-- 1. 排版设置浮层触发器（收纳单双栏 / 题序 / 显示考点 / 教师版） -->
           <div class="relative">
             <button id="btnPaperLayoutMenu" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1D1D1F] transition" aria-haspopup="true" aria-expanded="false" title="调整栏数、题目排序、考点标注与教师解析版">
@@ -801,7 +768,7 @@
 
   <!-- DRAWER: 试题篮抽屉 (Slide-over Cart with Drag-and-Drop & Type Grouping) -->
   <div id="basketDrawerOverlay" class="fixed inset-0 bg-black/35 backdrop-blur-[2px] z-50 transition-opacity hidden no-print"></div>
-  <div id="basketDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-[440px] bg-[#F5F5F7] z-50 border-l border-black/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col no-print">
+  <div id="basketDrawer" tabindex="-1" aria-hidden="true" inert class="fixed top-0 right-0 bottom-0 w-full max-w-[440px] bg-[#F5F5F7] z-50 border-l border-black/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col no-print">
     <!-- Drawer Header -->
     <div class="px-5 py-4 border-b border-black/5 bg-white/90 backdrop-blur-md space-y-2.5">
       <div class="flex items-center justify-between">

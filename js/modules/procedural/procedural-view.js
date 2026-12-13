@@ -1403,7 +1403,7 @@
             <!-- 顶栏：示范例题标题 + 全屏投屏 / 截图复制 / 跟着操作 -->
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-teal-100/80 relative z-10">
               <div class="flex flex-wrap items-center gap-2 min-w-0">
-                <span class="px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold shrink-0">动态演示</span>
+                <span class="proc-section-label shrink-0">动态演示</span>
                 <span class="text-xs sm:text-sm font-bold text-[#1D1D1F]">${renderMathText(demoData.exampleTitle)}</span>
               </div>
               <div data-html2canvas-ignore="true" class="flex flex-wrap items-center gap-1.5 shrink-0">
@@ -1513,29 +1513,27 @@
                     <span id="procDynPlayBtnIcon">▶</span>
                     <span id="procDynPlayBtnText">开始</span>
                   </button>
-                  <button type="button" id="btnProcDynPrev" class="proc-dyn-ctrl-btn btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold" disabled title="上一步 (←)">
+                  <button type="button" id="btnProcDynPrev" class="proc-dyn-ctrl-btn proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-semibold" disabled title="上一步 (←)">
                     ← 上一步
                   </button>
-                  <button type="button" id="btnProcDynNext" class="proc-dyn-ctrl-btn btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold" title="下一步 (→)">
+                  <button type="button" id="btnProcDynNext" class="proc-dyn-ctrl-btn proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-semibold" title="下一步 (→)">
                     下一步 →
                   </button>
-                  <button type="button" id="btnProcDynReplayStep" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="重播当前步骤 (R)">
+                  <button type="button" id="btnProcDynReplayStep" class="proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-medium" title="重播当前步骤 (R)">
                     ↻ 重播
                   </button>
-                  <button type="button" id="btnProcDynRestart" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium" title="回到开头">
+                  <button type="button" id="btnProcDynRestart" class="proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-medium" title="回到开头">
                     ↺ 开头
                   </button>
-                  <button type="button" id="btnProcDynExpandAll" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3]" title="一键展开完整板书（讲义模式）">
+                  <button type="button" id="btnProcDynExpandAll" class="proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3]" title="一键展开完整板书（讲义模式）">
                     完整板书
                   </button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <div class="inline-flex items-center rounded-lg border border-black/10 bg-white p-0.5 text-xs">
+                  <div class="inline-flex items-center apple-seg-track" role="group" aria-label="演示速度">
                     ${[0.75, 1.0, 1.5, 2.0].map(rate => `
-                      <button type="button" class="proc-speed-btn px-2 py-0.5 rounded-md font-semibold transition ${
-                        ProceduralState.playbackRate === rate ? 'bg-[#0071E3] text-white' : 'text-[#6E6E73] hover:text-[#0071E3]'
-                      }" data-rate="${rate}">${rate}x</button>
+                      <button type="button" class="proc-speed-btn seg-btn ${ProceduralState.playbackRate === rate ? 'is-active' : ''}" data-rate="${rate}">${rate}x</button>
                     `).join('')}
                   </div>
                 </div>
@@ -1545,7 +1543,7 @@
 
           <!-- C. 原理解释区 -->
           <div class="p-3.5 rounded-xl bg-[#F2F7FF] border border-[#E8F2FF] flex items-start gap-2.5">
-            <span class="px-2 py-0.5 rounded bg-[#005BB5] text-white text-xs font-bold shrink-0 mt-0.5">本步核心原理</span>
+            <span class="proc-section-label shrink-0 mt-0.5">本步核心原理</span>
             <p class="text-xs sm:text-sm text-[#005BB5] font-medium leading-relaxed">
               ${stepExplanationsHtml}
             </p>
@@ -1555,7 +1553,7 @@
           <section id="procDynPracticeSection" class="scroll-mt-20 p-5 rounded-xl bg-white border border-[#C7E0FF] space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/5">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">跟着操作</span>
+                <span class="proc-section-label">跟着操作</span>
                 <h4 class="text-sm sm:text-base font-bold text-[#1D1D1F]">${renderMathText(String(demoData.practiceSectionTitle || demoData.title || '').replace(/(?:关键动作)?跟做练习$/, ''))}</h4>
               </div>
             </div>
@@ -2335,9 +2333,7 @@
           ProceduralState.playbackRate = rate;
           container.querySelectorAll('.proc-speed-btn').forEach(b => {
             const r = parseFloat(b.getAttribute('data-rate') || '1.0');
-            b.className = `proc-speed-btn px-2 py-1 rounded-md font-semibold transition ${
-              r === rate ? 'bg-[#0071E3] text-white' : 'text-[#6E6E73] hover:text-[#0071E3]'
-            }`;
+            b.className = `proc-speed-btn seg-btn ${r === rate ? 'is-active' : ''}`;
           });
         });
       });
@@ -2925,7 +2921,6 @@
               <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
               <span class="truncate">${renderMathText(pr.name)}</span>
             </span>
-            <span class="shrink-0 text-xs text-[#6E6E73]">待补充</span>
           </div>
         `;
       }).join('');

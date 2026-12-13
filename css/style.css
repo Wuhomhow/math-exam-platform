@@ -357,7 +357,7 @@
     }
     .nav-tab.is-active,
     .seg-btn.is-active {
-      background-color: #FFFFFF !important;
+      background-color: var(--color-elevated-bg) !important;
       color: var(--color-text-main) !important;
       font-weight: 600 !important;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.08);
@@ -417,7 +417,7 @@
     select:focus,
     textarea:focus {
       outline: none !important;
-      background-color: #FFFFFF;
+      background-color: var(--color-elevated-bg);
       border-color: var(--color-primary) !important;
       box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16) !important;
     }
@@ -462,7 +462,7 @@
     .question-card.is-selected,
     .similar-question-card.is-selected {
       border-color: var(--color-primary) !important;
-      background-color: #FFFFFF;
+      background-color: var(--color-card-bg);
       box-shadow: 0 0 0 1.5px var(--color-primary), 0 8px 24px rgba(0, 113, 227, 0.08) !important;
     }
 
@@ -571,7 +571,7 @@
       gap: 0.25rem;
       padding: 0.5rem 0.78rem;
       border-radius: 10px;
-      background-color: #F9F9FB;
+      background-color: var(--color-subtle-bg);
       border: 1px solid rgba(0, 0, 0, 0.04);
       color: var(--color-text-main);
       font-size: 0.9rem;
@@ -592,7 +592,7 @@
       margin-top: 0.75rem;
       padding: 0.85rem 1rem;
       border-radius: 12px;
-      background-color: #F5F5F7;
+      background-color: var(--color-subtle-bg);
       border: 1px solid rgba(0, 0, 0, 0.04);
     }
 
@@ -765,7 +765,7 @@
       color: var(--color-text-main);
     }
     .bank-grade-pill.is-active {
-      background-color: #FFFFFF;
+      background-color: var(--color-elevated-bg);
       color: var(--color-text-main);
       font-weight: 600;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
@@ -797,9 +797,9 @@
       background-color: rgba(0, 0, 0, 0.024);
     }
     .nav-chapter-group-card:has(.nav-chapter-group-content:not(.hidden)) {
-      border-color: var(--color-border-light);
-      background-color: var(--color-card-bg);
-      margin-bottom: 0.35rem;
+      border-color: transparent;
+      background-color: transparent;
+      margin-bottom: 0.2rem;
     }
     .nav-chapter-group-card.is-group-selected {
       border-color: var(--color-primary-border);
@@ -811,7 +811,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      padding: 5px 6px;
+      min-height: 36px;
+      padding: 0;
       background: transparent;
     }
     .nav-chapter-select-btn {
@@ -822,7 +823,7 @@
       justify-content: space-between;
       gap: 6px;
       text-align: left;
-      padding: 4px 7px;
+      padding: 6px 8px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 600;
@@ -833,8 +834,9 @@
       color: var(--color-primary);
     }
     .nav-chapter-select-btn.is-active {
-      background-color: var(--color-primary-light) !important;
+      background-color: var(--color-primary-bg) !important;
       color: var(--color-primary) !important;
+      box-shadow: inset 3px 0 var(--color-primary);
     }
     .nav-chapter-expand-btn {
       flex-shrink: 0;
@@ -856,9 +858,9 @@
       flex-shrink: 0;
       font-size: 11px;
       font-variant-numeric: tabular-nums;
-      padding: 1px 6px;
-      border-radius: 9999px;
-      background: rgba(0, 0, 0, 0.045);
+      padding: 0 2px;
+      border-radius: 0;
+      background: transparent;
       color: var(--color-text-secondary);
       font-weight: 500;
     }
@@ -877,6 +879,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--color-page-bg);
       padding: 0.25rem 0.35rem 0.35rem;
       margin-bottom: 0.2rem;
       font-size: 0.72rem;
@@ -884,6 +890,17 @@
       font-variant-numeric: tabular-nums;
       color: var(--color-text-muted);
       letter-spacing: 0.02em;
+    }
+
+    .nav-topic-button {
+      min-height: 32px;
+      padding: 5px 8px;
+      border-radius: 7px;
+    }
+    .nav-topic-button.is-active {
+      background: var(--color-primary-bg) !important;
+      color: var(--color-primary) !important;
+      box-shadow: inset 3px 0 var(--color-primary);
     }
     .nav-topic-button {
       width: 100%;
@@ -1029,7 +1046,7 @@
       -webkit-backdrop-filter: blur(16px);
     }
     .img-lightbox-card {
-      background-color: #FFFFFF;
+      background-color: var(--color-card-bg);
       border-radius: 18px;
       padding: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
@@ -1042,7 +1059,7 @@
        试题篮抽屉：拖拽排序与按题型折叠分组
        ========================================================================== */
     .basket-drag-item {
-      background-color: #FFFFFF;
+      background-color: var(--color-card-bg);
       border: 1px solid rgba(0, 0, 0, 0.06);
       border-radius: 12px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.025);
@@ -1075,7 +1092,7 @@
     .basket-type-group {
       border: 1px solid rgba(0, 0, 0, 0.06);
       border-radius: 14px;
-      background-color: #FAFAFC;
+      background-color: var(--color-subtle-bg);
       overflow: hidden;
     }
     .basket-type-group > summary {
@@ -1633,8 +1650,8 @@
        ========================================================================== */
     .proc-wb-stage {
       position: relative;
-      background-color: #FAFBFD;
-      background-image: radial-gradient(circle at 20% 15%, #FFFFFF 0%, #F8F9FC 100%);
+      background-color: var(--color-card-bg);
+      background-image: radial-gradient(circle at 20% 15%, var(--color-elevated-bg) 0%, var(--color-subtle-bg) 100%);
       border: 1px solid rgba(0, 113, 227, 0.20);
       border-radius: 16px;
       box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 20px rgba(0, 113, 227, 0.05);
@@ -1642,7 +1659,7 @@
     }
 
     .proc-wb-grid-bg {
-      background-color: #FAFBFD;
+      background-color: var(--color-card-bg);
       background-image:
         linear-gradient(to right, rgba(0, 113, 227, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(0, 113, 227, 0.03) 1px, transparent 1px);
@@ -1717,7 +1734,7 @@
 
     .proc-wb-row.is-row-conclusion {
       margin-top: 0.35rem;
-      background-color: #F2F7FF;
+      background-color: var(--color-primary-bg);
       border: 1.5px solid #0071E3;
       border-left-width: 4px;
     }
@@ -1760,7 +1777,7 @@
     }
 
     .proc-wb-scratchpad-card {
-      background-color: #FFFFFF;
+      background-color: var(--color-card-bg);
       border: 1px solid var(--color-primary-border);
       border-radius: 14px;
       padding: 0.85rem 1rem;
@@ -1881,14 +1898,15 @@
       color: var(--color-primary);
     }
     .proc-grade-pill.is-active {
-      background-color: var(--color-primary) !important;
-      border-color: var(--color-primary) !important;
-      color: #FFFFFF !important;
+      background-color: var(--color-elevated-bg) !important;
+      border-color: transparent !important;
+      color: var(--color-text-main) !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
     }
 
     /* 跟着操作练习二：清晰可辨识的填空输入框（覆盖全局无边框搜索框样式） */
     .proc-prac-input {
-      background-color: #FFFFFF !important;
+      background-color: var(--color-elevated-bg) !important;
       border: 1.5px solid #CBD5E1 !important;
       border-radius: 9px !important;
       color: var(--color-text-main);
@@ -1902,11 +1920,11 @@
     }
     .proc-prac-input:hover {
       border-color: #93C5FD !important;
-      background-color: #FAFBFD !important;
+      background-color: var(--color-subtle-bg) !important;
     }
     .proc-prac-input:focus {
       outline: none !important;
-      background-color: #FFFFFF !important;
+      background-color: var(--color-elevated-bg) !important;
       border-color: var(--color-primary) !important;
       box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16) !important;
     }
@@ -1977,7 +1995,7 @@
       justify-content: space-between;
       gap: 0.5rem;
       padding: 0.58rem 0.72rem;
-      background: #FAFAFC;
+      background: var(--color-subtle-bg);
       font-size: 0.8rem;
       font-weight: 600;
       line-height: 1.4;
@@ -1994,7 +2012,7 @@
       color: var(--color-primary);
     }
     #procChapterSidebar details.nav-chapter-group-card[open] > summary {
-      background-color: #F7FAFF;
+      background-color: var(--color-primary-bg);
       color: var(--color-primary-dark);
     }
     #procChapterSidebar details.nav-chapter-group-card > summary .proc-nav-chevron {
@@ -2076,7 +2094,7 @@
     }
     .proc-prereq-row.is-disabled {
       color: #86868B;
-      background-color: #F5F5F7;
+      background-color: var(--color-subtle-bg);
       border-color: rgba(0, 0, 0, 0.04);
       cursor: default;
     }
@@ -2127,7 +2145,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background-color: #FFFFFF !important;
+      background-color: var(--color-card-bg) !important;
       border: none;
       border-radius: 0;
       overflow-y: auto;
@@ -2154,7 +2172,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       border: 1px solid #E2E8F0;
-      background-color: #F8FAFC;
+      background-color: var(--color-subtle-bg);
       color: #475569;
       transition: all var(--transition-fast);
     }
@@ -2222,7 +2240,7 @@
        投屏讲题进阶功能：内嵌动态演示全屏浮层 + 详解逐行揭晓 + 多页板书讲义 PDF 打印
        ========================================================================== */
     #spProcDemoOverlayHost {
-      background-color: #FFFFFF;
+      background-color: var(--color-card-bg);
       overflow: hidden;
     }
     #spProcDemoOverlayHost #procDynPracticeSection {
@@ -2602,7 +2620,7 @@
       color: #1D1D1F;
     }
     .subject-seg-btn.is-active {
-      background: #FFFFFF;
+      background: var(--color-elevated-bg);
       color: #0071E3;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
     }
@@ -3641,7 +3659,7 @@
   margin: 10px 0;
   font-size: 0.93em;
   line-height: 1.5;
-  background-color: #FFFFFF;
+  background-color: var(--color-card-bg);
 }
 .question-card table:not(.match-table) th,
 .question-card table:not(.match-table) td,
@@ -3666,7 +3684,7 @@
 #spotlightHandoutPrintArea table:not(.match-table) th,
 #viewKnowledgeGraph table:not(.match-table) th,
 #viewProceduralKnowledge table:not(.match-table) th {
-  background-color: #FAFAFC;
+  background-color: var(--color-subtle-bg);
   font-weight: 600;
 }
 /* 表格紧跟的 <br> 不额外撑出空行（表格自身已有上下外边距） */
@@ -3740,6 +3758,14 @@
   -webkit-backdrop-filter: saturate(180%) blur(18px);
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+@media (max-width: 767px) {
+  .paper-word-statusbar {
+    bottom: calc(var(--mobile-tabbar-h, 64px) + env(safe-area-inset-bottom, 0px) + 8px);
+  }
+  body:has(#viewPaperPreview:not(.hidden)) #btnOpenBasketFab {
+    display: none !important;
+  }
 }
 .word-zoom-btn {
   width: 24px;

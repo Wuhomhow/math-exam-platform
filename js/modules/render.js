@@ -3,13 +3,24 @@ function renderFallbackAnalysisBoxHtml(q) {
     const detail = (q.detail || '').trim();
     const hasAnalysis = Boolean(analysis && analysis !== '略');
     const hasDetail = Boolean(detail && detail !== '略');
+    const isBlockAns = /<table\b|<br\b/i.test(String(q.answer || ''));
 
-    return `
-        <div class="flex items-center space-x-2 font-bold text-[#1D1D1F]">
+    const answerHtml = isBlockAns
+        ? `<div class="space-y-1.5">
+            <div class="flex items-center space-x-2 font-bold text-[#1D1D1F]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
+                <span>参考答案：</span>
+            </div>
+            <div class="text-[#0071E3] font-semibold text-sm leading-relaxed pl-3.5">${formatMathHtml(q.answer)}</div>
+          </div>`
+        : `<div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold text-[#1D1D1F]">
             <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
             <span>参考答案：</span>
             <span class="text-[#0071E3] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
-        </div>
+          </div>`;
+
+    return `
+        ${answerHtml}
         ${hasAnalysis ? `<div class="text-[#6E6E73]"><b class="text-[#1D1D1F]">【分析】</b>${formatMathHtml(analysis)}</div>` : ''}
         ${hasDetail ? `<div class="text-[#1D1D1F] ${hasAnalysis ? 'pt-1.5 border-t border-black/10 ' : ''}leading-relaxed"><b class="text-[#1D1D1F]">【详解】</b>${formatMathHtml(detail)}</div>` : ''}
     `;
@@ -1048,7 +1059,16 @@ function getDifficultyBadgeClass(diff) {
         tags.push({ label: pMap[state.pedagogyFilter] || state.pedagogyFilter, resetKey: 'pedagogy' });
       }
       if (state.typeFilter && state.typeFilter !== 'all') {
-        const tMap = { choice: '单选题', blank: '填空题', judge: '判断题', calc: '解答题' };
+        const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+        const tMap = {
+          choice: '单选题',
+          blank: '填空题',
+          judge: '判断题',
+          draw: '作图题',
+          experiment: '实验探究题',
+          calc: isPhy ? '计算题' : '解答题',
+          comprehensive: '综合能力题'
+        };
         tags.push({ label: tMap[state.typeFilter] || state.typeFilter, resetKey: 'type' });
       }
       if (state.diffFilter && state.diffFilter !== 'all') {
@@ -3201,7 +3221,7 @@ function getDifficultyBadgeClass(diff) {
               blocks.push(`<div class="word-stem-line is-first">${prefixHtml}</div>`);
               firstLineDone = true;
             }
-            blocks.push(`<div class="word-stem-table-wrap">${tok.val}</div>`);
+            blocks.push(`<div class="word-stem-table-wrap">${formatMathHtml(tok.val)}</div>`);
             return;
           }
           const subLines = tok.val.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
@@ -3224,9 +3244,47 @@ function getDifficultyBadgeClass(diff) {
       // 与 docx-export.js 完全一致的教师版无底框五段式输出（【答案】【难度】【知识点】【分析】【详解】）
       const renderWordTeacherLinesHtml = (q) => {
         const out = [];
+        const pushSectionLines = (rawText, labelHtml, lineClass) => {
+          const src = String(rawText || "").trim();
+          if (!src || src === "略") return;
+          const tokens = [];
+          const tableRe = /<table\b[\s\S]*?<\/table>/gi;
+          let lastIdx = 0;
+          let m;
+          while ((m = tableRe.exec(src)) !== null) {
+            const before = src.slice(lastIdx, m.index);
+            if (before) tokens.push({ type: "text", val: before });
+            tokens.push({ type: "table", val: m[0] });
+            lastIdx = tableRe.lastIndex;
+          }
+          if (lastIdx < src.length) tokens.push({ type: "text", val: src.slice(lastIdx) });
+
+          let labelUsed = false;
+          tokens.forEach(tok => {
+            if (tok.type === "table") {
+              if (!labelUsed && labelHtml) {
+                out.push(`<div class="${lineClass}">${labelHtml}</div>`);
+                labelUsed = true;
+              }
+              out.push(`<div class="word-stem-table-wrap">${formatMathHtml(tok.val)}</div>`);
+              return;
+            }
+            const subLines = tok.val.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
+            subLines.forEach(ln => {
+              const prefix = !labelUsed ? labelHtml : "";
+              labelUsed = true;
+              out.push(`<div class="${lineClass}">${prefix}${formatMathHtml(ln)}</div>`);
+            });
+          });
+        };
+
         const ans = String(q.answer || "").trim();
         if (ans) {
-          out.push(`<div class="word-teacher-line is-answer"><span class="word-t-label is-teal">【答案】</span><span class="word-t-val-teal">${formatMathHtml(ans)}</span></div>`);
+          if (/<table\b/i.test(ans)) {
+            pushSectionLines(ans, `<span class="word-t-label is-teal">【答案】</span>`, "word-teacher-line is-answer");
+          } else {
+            out.push(`<div class="word-teacher-line is-answer"><span class="word-t-label is-teal">【答案】</span><span class="word-t-val-teal">${formatMathHtml(ans)}</span></div>`);
+          }
         }
         if (q.difficulty) {
           out.push(`<div class="word-teacher-line"><span class="word-t-label">【难度】</span><span>${escapeNavText(q.difficulty)}</span></div>`);
@@ -3234,20 +3292,8 @@ function getDifficultyBadgeClass(diff) {
         if (q.knowledge) {
           out.push(`<div class="word-teacher-line"><span class="word-t-label">【知识点】</span><span>${escapeNavText(q.knowledge)}</span></div>`);
         }
-        const analysis = String(q.analysis || "").trim();
-        if (analysis && analysis !== "略") {
-          const aLines = analysis.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
-          aLines.forEach((ln, li) => {
-            out.push(`<div class="word-teacher-line">${li === 0 ? `<span class="word-t-label">【分析】</span>` : ""}${formatMathHtml(ln)}</div>`);
-          });
-        }
-        const detail = String(q.detail || "").trim();
-        if (detail && detail !== "略") {
-          const dLines = detail.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
-          dLines.forEach((ln, li) => {
-            out.push(`<div class="word-teacher-line is-detail">${li === 0 ? `<span class="word-t-label">【详解】</span>` : ""}${formatMathHtml(ln)}</div>`);
-          });
-        }
+        pushSectionLines(q.analysis, `<span class="word-t-label">【分析】</span>`, "word-teacher-line");
+        pushSectionLines(q.detail, `<span class="word-t-label">【详解】</span>`, "word-teacher-line is-detail");
         return out.join("");
       };
 

@@ -473,13 +473,24 @@
       if (!q) return '';
       const parts = parseQuestionAnalysisDetail(q);
 
-      let html = `
-        <div class="flex items-center space-x-2 font-bold text-[#1D1D1F]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
-          <span>参考答案：</span>
-          <span class="text-[#0071E3] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
-        </div>
-      `;
+      const isBlockAns = /<table\b|<br\b/i.test(String(q.answer || ''));
+      let html = isBlockAns
+        ? `
+          <div class="space-y-1.5">
+            <div class="flex items-center space-x-2 font-bold text-[#1D1D1F]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
+              <span>参考答案：</span>
+            </div>
+            <div class="text-[#0071E3] font-semibold text-sm leading-relaxed pl-3.5">${formatMathHtml(q.answer)}</div>
+          </div>
+        `
+        : `
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold text-[#1D1D1F]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
+            <span>参考答案：</span>
+            <span class="text-[#0071E3] font-semibold text-sm tracking-wide">${formatMathHtml(q.answer)}</span>
+          </div>
+        `;
 
       if (parts.analysis) {
         html += `<div class="text-slate-600"><b class="text-slate-800">【分析】</b>${formatMathHtml(parts.analysis)}</div>`;

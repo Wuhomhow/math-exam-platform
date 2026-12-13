@@ -2205,9 +2205,74 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 平时在屏幕上隐藏专用讲义打印宿主 */
+    /* 平时在屏幕上隐藏专用讲义打印宿主；测量同构题干舞台时临时离屏挂载 */
     #spotlightHandoutPrintArea {
       display: none;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout {
+      display: block !important;
+      position: fixed !important;
+      left: -99999px !important;
+      top: 0 !important;
+      width: 690px !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Songti SC', sans-serif;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-outer,
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-stage {
+      box-sizing: border-box;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-stage {
+      position: relative;
+      transform-origin: top left;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-qnum {
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-img-wrap {
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-img-tb-spacer {
+      height: 24px;
+      width: 1px;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-cmp-spacer {
+      height: 36px;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-en-hdr-spacer {
+      height: 34px;
+      margin-bottom: 12px;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-options {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-options.is-two-col-opts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-options.is-split-opts {
+      grid-template-columns: 1fr;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-opt {
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-sizing: border-box;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-iso-opt.is-wide-opt {
+      grid-column: span 2;
+    }
+    #spotlightHandoutPrintArea.is-measuring-handout .sp-handout-stem-ink {
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: none;
     }
 
     @media print {
@@ -2237,17 +2302,19 @@
       body.is-printing-spotlight #spotlightHandoutPrintArea.sp-handout-dark {
         background: #111317;
         color: #F5F5F7;
-        padding: 16px 20px;
+        padding: 14px 16px;
       }
       .sp-handout-header {
         border-bottom: 2px solid #0071E3;
-        padding-bottom: 8px;
-        margin-bottom: 16px;
+        padding-bottom: 7px;
+        margin-bottom: 12px;
+        break-after: avoid;
+        page-break-after: avoid;
       }
       .sp-handout-header h1 {
-        font-size: 18px;
+        font-size: 17px;
         font-weight: 700;
-        margin: 0 0 4px 0;
+        margin: 0 0 3px 0;
       }
       .sp-handout-sub {
         font-size: 11px;
@@ -2257,16 +2324,16 @@
         color: #A1A1AA;
       }
       .sp-handout-list {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
+        display: block;
       }
+      /* 移除整卡 break-inside: avoid-page，彻底杜绝封面空白与仅剩 2 行的 95% 空白残页 */
       .sp-handout-q-card {
         border: 1px solid #E5E7EB;
-        border-radius: 10px;
-        padding: 12px 14px;
+        border-radius: 9px;
+        padding: 10px 13px;
+        margin-bottom: 12px;
         background: #FFFFFF;
-        break-inside: avoid-page;
+        box-sizing: border-box;
       }
       .sp-handout-dark .sp-handout-q-card {
         background: #191C22;
@@ -2277,8 +2344,10 @@
         align-items: center;
         flex-wrap: wrap;
         gap: 8px;
-        margin-bottom: 8px;
+        margin-bottom: 7px;
         font-size: 11.5px;
+        break-after: avoid;
+        page-break-after: avoid;
       }
       .sp-handout-q-num {
         font-weight: 700;
@@ -2297,54 +2366,128 @@
         color: #A1A1AA;
       }
       .sp-handout-stem-wrap {
-        display: grid;
+        display: block;
         font-size: 13px;
-        line-height: 1.7;
+        line-height: 1.68;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .sp-handout-stem-body {
-        grid-area: 1 / 1;
         min-width: 0;
       }
       .sp-handout-q-img {
-        margin: 8px 0;
+        margin: 6px 0;
       }
       .sp-handout-q-img img {
-        max-width: 260px;
-        max-height: 170px;
+        max-width: 220px;
+        max-height: 150px;
         height: auto;
         object-fit: contain;
       }
-      .sp-handout-dark .sp-handout-q-img img {
+      .sp-handout-dark .sp-handout-q-img img,
+      .sp-handout-dark .sp-handout-iso-img-wrap img,
+      .sp-handout-dark .sp-handout-answer img {
         background: #FFFFFF;
-        padding: 6px;
+        padding: 5px;
         border-radius: 6px;
       }
       .sp-handout-options {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px 14px;
-        margin-top: 8px;
+        gap: 5px 14px;
+        margin-top: 6px;
         font-size: 12.5px;
       }
-      .sp-handout-stem-ink {
-        grid-area: 1 / 1;
+      /* 同构题干批注舞台：1:1 复刻投屏现场排版几何并矢量等比缩印 */
+      .sp-handout-iso-outer {
+        position: relative;
         width: 100%;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+      .sp-handout-iso-stage {
+        position: relative;
+        transform-origin: top left;
+        box-sizing: border-box;
+      }
+      .sp-handout-iso-qnum {
+        font-weight: 700;
+        color: #0071E3;
+        margin-right: 8px;
+      }
+      .sp-handout-dark .sp-handout-iso-qnum {
+        color: #64D2FF;
+      }
+      .sp-handout-iso-img-wrap {
+        margin: 16px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .sp-handout-iso-img-wrap img {
         height: auto;
-        align-self: start;
+        object-fit: contain;
+      }
+      .sp-handout-iso-img-tb-spacer {
+        height: 24px;
+        width: 1px;
+      }
+      .sp-handout-iso-cmp-spacer {
+        height: 36px;
+      }
+      .sp-handout-iso-en-hdr-spacer {
+        height: 34px;
+        margin-bottom: 12px;
+      }
+      .sp-handout-iso-options {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .sp-handout-iso-options.is-two-col-opts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sp-handout-iso-options.is-split-opts {
+        grid-template-columns: 1fr;
+      }
+      .sp-handout-iso-opt {
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 1px solid #ECEEF2;
+        background: #FAFAFC;
+        box-sizing: border-box;
+      }
+      .sp-handout-dark .sp-handout-iso-opt {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .sp-handout-iso-opt.is-wide-opt {
+        grid-column: span 2;
+      }
+      .sp-handout-stem-ink {
+        position: absolute;
+        left: 0;
+        top: 0;
         pointer-events: none;
         z-index: 5;
       }
+      /* 演算板区域：多页窄板书自动左右并排，宽板书自然独占一行 */
       .sp-handout-boards {
-        margin-top: 10px;
+        margin-top: 8px;
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
         gap: 10px;
+        align-items: flex-start;
       }
       .sp-handout-board-page {
         border: 1px solid #E5E7EB;
         border-radius: 8px;
         overflow: hidden;
         break-inside: avoid;
+        page-break-inside: avoid;
+        box-sizing: border-box;
+        flex: 0 0 auto;
       }
       .sp-handout-dark .sp-handout-board-page {
         border-color: rgba(255, 255, 255, 0.14);
@@ -2365,17 +2508,18 @@
       .sp-handout-board-img {
         display: block;
         width: 100%;
-        max-height: 560px;
-        object-fit: contain;
+        height: auto;
       }
       .sp-handout-answer {
-        margin-top: 10px;
-        padding: 8px 10px;
+        margin-top: 8px;
+        padding: 7px 10px;
         border-radius: 8px;
         background: #F8F9FB;
         border: 1px solid #E5E7EB;
         font-size: 12px;
-        line-height: 1.65;
+        line-height: 1.62;
+        orphans: 3;
+        widows: 3;
       }
       .sp-handout-dark .sp-handout-answer {
         background: rgba(255, 255, 255, 0.05);
@@ -2383,6 +2527,20 @@
       }
       .sp-handout-ans-line + .sp-handout-ans-line {
         margin-top: 4px;
+      }
+      /* 折叠详解与题干中的连续双空行，并约束解析内嵌几何图尺寸 */
+      #spotlightHandoutPrintArea .sp-handout-answer br + br,
+      #spotlightHandoutPrintArea .sp-handout-stem-text br + br,
+      #spotlightHandoutPrintArea .sp-handout-iso-text br + br {
+        display: none;
+      }
+      .sp-handout-answer img {
+        max-width: 210px;
+        max-height: 150px;
+        height: auto;
+        object-fit: contain;
+        margin: 4px 0;
+        display: block;
       }
     }
 
@@ -3062,6 +3220,74 @@
 .word-t-label.is-teal,
 .word-t-val-teal {
   color: #0F766E;
+}
+/* 题目内嵌 HTML 表格默认样式（覆盖全站题卡、相似题、投屏、图谱、程序性知识与讲义打印） */
+.question-card table:not(.match-table),
+.similar-question-card table:not(.match-table),
+.spotlight-stage-card table:not(.match-table),
+#spotlightHandoutPrintArea table:not(.match-table),
+#viewKnowledgeGraph table:not(.match-table),
+#viewProceduralKnowledge table:not(.match-table) {
+  width: auto;
+  min-width: min(100%, 320px);
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.93em;
+  line-height: 1.5;
+  background-color: #FFFFFF;
+}
+.question-card table:not(.match-table) th,
+.question-card table:not(.match-table) td,
+.similar-question-card table:not(.match-table) th,
+.similar-question-card table:not(.match-table) td,
+.spotlight-stage-card table:not(.match-table) th,
+.spotlight-stage-card table:not(.match-table) td,
+#spotlightHandoutPrintArea table:not(.match-table) th,
+#spotlightHandoutPrintArea table:not(.match-table) td,
+#viewKnowledgeGraph table:not(.match-table) th,
+#viewKnowledgeGraph table:not(.match-table) td,
+#viewProceduralKnowledge table:not(.match-table) th,
+#viewProceduralKnowledge table:not(.match-table) td {
+  border: 1px solid #94A3B8;
+  padding: 6px 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+.question-card table:not(.match-table) th,
+.similar-question-card table:not(.match-table) th,
+.spotlight-stage-card table:not(.match-table) th,
+#spotlightHandoutPrintArea table:not(.match-table) th,
+#viewKnowledgeGraph table:not(.match-table) th,
+#viewProceduralKnowledge table:not(.match-table) th {
+  background-color: #F8FAFC;
+  font-weight: 600;
+}
+/* 表格紧跟的 <br> 不额外撑出空行（表格自身已有上下外边距） */
+.q-stem-content table + br,
+.q-analysis-panel table + br,
+.spotlight-stage-card table + br,
+.similar-question-card table + br,
+#spotlightHandoutPrintArea table + br {
+  display: none;
+}
+/* 投屏深色黑板模式与深色讲义打印下的表格适配 */
+.spotlight-theme-dark .spotlight-stage-card table:not(.match-table),
+#spotlightHandoutPrintArea.sp-handout-dark table:not(.match-table) {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  color: #F5F5F7;
+}
+.spotlight-theme-dark .spotlight-stage-card table:not(.match-table) th,
+.spotlight-theme-dark .spotlight-stage-card table:not(.match-table) td,
+#spotlightHandoutPrintArea.sp-handout-dark table:not(.match-table) th,
+#spotlightHandoutPrintArea.sp-handout-dark table:not(.match-table) td {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  background-color: transparent !important;
+  color: #F5F5F7 !important;
+}
+.spotlight-theme-dark .spotlight-stage-card table:not(.match-table) th,
+#spotlightHandoutPrintArea.sp-handout-dark table:not(.match-table) th {
+  background-color: rgba(255, 255, 255, 0.09) !important;
 }
 /* 纸张内题目表格（如统计表/应用题表格）与 Word 导出一致满宽居中 */
 .word-page table:not(.match-table),

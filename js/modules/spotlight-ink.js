@@ -1064,13 +1064,39 @@
     if (!hasContent) return null;
 
     const activeScratchPage = Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1));
+    const stemMeta = sanitizeAnchorMeta(rec.stem?.anchorMeta);
+    const stemPayload = stemMeta ? { strokes: stemStrokes, anchorMeta: stemMeta } : { strokes: stemStrokes };
     return {
       questionId: String(questionId),
       version: 1,
       updatedAt: Date.now(),
       activeScratchPage,
-      stem: { strokes: stemStrokes },
+      stem: stemPayload,
       scratchPages
+    };
+  }
+
+  function sanitizeAnchorMeta(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const refWidth = Number(raw.refWidth);
+    if (!Number.isFinite(refWidth) || refWidth < 240 || refWidth > 3200) return null;
+    const refHeight = Number(raw.refHeight);
+    const stemPx = Number(raw.stemPx);
+    const optPx = Number(raw.optPx);
+    const imageZoom = Number(raw.imageZoom);
+    const padX = Number(raw.padX);
+    const padY = Number(raw.padY);
+    return {
+      refWidth: Math.round(refWidth),
+      refHeight: Number.isFinite(refHeight) && refHeight > 0 ? Math.round(refHeight) : 0,
+      isSplit: Boolean(raw.isSplit),
+      stemPx: Number.isFinite(stemPx) && stemPx >= 12 && stemPx <= 48 ? Math.round(stemPx) : 21,
+      optPx: Number.isFinite(optPx) && optPx >= 11 && optPx <= 42 ? Math.round(optPx) : 19,
+      imageZoom: Number.isFinite(imageZoom) && imageZoom >= 0.5 && imageZoom <= 3 ? roundNum(imageZoom, 2) : 1,
+      hasCompareHeader: Boolean(raw.hasCompareHeader),
+      hasImgToolbar: raw.hasImgToolbar !== undefined ? Boolean(raw.hasImgToolbar) : true,
+      padX: Number.isFinite(padX) && padX >= 0 && padX <= 80 ? Math.round(padX) : (raw.isSplit ? 28 : 40),
+      padY: Number.isFinite(padY) && padY >= 0 && padY <= 80 ? Math.round(padY) : (raw.isSplit ? 28 : 40)
     };
   }
 
@@ -1081,7 +1107,8 @@
     const zoom = typeof cam.zoom === 'number' && Number.isFinite(cam.zoom)
       ? Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, cam.zoom))
       : 1;
-    return {
+    const anchorMeta = sanitizeAnchorMeta(rawBoard?.anchorMeta);
+    const out = {
       strokes,
       undoStack: [],
       redoStack: [],
@@ -1091,6 +1118,8 @@
         zoom
       }
     };
+    if (anchorMeta) out.anchorMeta = anchorMeta;
+    return out;
   }
 
   function isRecordEmpty(rec) {
@@ -1122,6 +1151,8 @@
       existing.stem.undoStack = [];
       existing.stem.redoStack = [];
       existing.stem.camera = hydratedStem.camera;
+      if (hydratedStem.anchorMeta) existing.stem.anchorMeta = hydratedStem.anchorMeta;
+      else delete existing.stem.anchorMeta;
       existing.scratchPages.splice(0, existing.scratchPages.length, ...hydratedPages);
       existing.activeScratchPage = activePage;
       existing.updatedAt = payload.updatedAt || Date.now();
@@ -1587,9 +1618,10 @@
       const hasContent = stemStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0);
       if (!hasContent) continue;
 
+      const stemMeta = sanitizeAnchorMeta(rec.stem?.anchorMeta);
       records[qid] = {
         activeScratchPage: Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1)),
-        stem: { strokes: stemStrokes },
+        stem: stemMeta ? { strokes: stemStrokes, anchorMeta: stemMeta } : { strokes: stemStrokes },
         scratchPages
       };
       boardCount++;
@@ -1657,9 +1689,10 @@
           : []
       }));
       if (stemStrokes.length > 0 || scratchPages.some(pg => pg.strokes.length > 0)) {
+        const stemMeta = sanitizeAnchorMeta(rec.stem?.anchorMeta);
         cleanRecords[qid] = {
           activeScratchPage: Math.max(0, Math.min(rec.activeScratchPage || 0, scratchPages.length - 1)),
-          stem: { strokes: stemStrokes },
+          stem: stemMeta ? { strokes: stemStrokes, anchorMeta: stemMeta } : { strokes: stemStrokes },
           scratchPages
         };
         boardCount++;
@@ -1728,6 +1761,8 @@
         existing.stem.undoStack = [];
         existing.stem.redoStack = [];
         existing.stem.camera = hydratedStem.camera;
+        if (hydratedStem.anchorMeta) existing.stem.anchorMeta = hydratedStem.anchorMeta;
+        else delete existing.stem.anchorMeta;
         existing.scratchPages.splice(0, existing.scratchPages.length, ...hydratedPages);
         existing.activeScratchPage = activePage;
         existing.updatedAt = Date.now();
@@ -4887,6 +4922,65 @@
     return Promise.all(tasks);
   }
 
+  // Filter out far-flung accidental 1px micro-dots (stylus hover/tap stray dots > 100px away from core ink)
+  // Does NOT mutate stored strokes; preserves normal punctuation/center dots near content.
+  function filterHandoutExportStrokes(strokes, unitScale = 1, outlierDistPx = 100) {
+    if (!Array.isArray(strokes) || strokes.length <= 1) return Array.isArray(strokes) ? strokes.slice() : [];
+    const scale = Math.max(1, unitScale || 1);
+    const coreStrokes = [];
+    const dotCandidates = [];
+
+    for (const s of strokes) {
+      if (!s) continue;
+      if ((s.kind === 'pen' || s.kind === 'highlighter') && Array.isArray(s.points) && s.points.length > 0) {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        let pathLen = 0;
+        let prevX = null, prevY = null;
+        for (const p of s.points) {
+          const px = p.x * scale;
+          const py = p.y * scale;
+          if (px < minX) minX = px;
+          if (py < minY) minY = py;
+          if (px > maxX) maxX = px;
+          if (py > maxY) maxY = py;
+          if (prevX !== null) pathLen += Math.hypot(px - prevX, py - prevY);
+          prevX = px;
+          prevY = py;
+        }
+        const bw = maxX - minX;
+        const bh = maxY - minY;
+        const w = Number.isFinite(s.width) ? s.width : 2.8;
+        if (bw <= 3.5 && bh <= 3.5 && pathLen <= 4.5 && w <= 6) {
+          dotCandidates.push({ stroke: s, cx: (minX + maxX) * 0.5, cy: (minY + maxY) * 0.5 });
+          continue;
+        }
+      }
+      coreStrokes.push(s);
+    }
+
+    if (coreStrokes.length === 0 || dotCandidates.length === 0) {
+      return strokes.slice();
+    }
+
+    const coreBounds = getSelectionBounds(coreStrokes, scale);
+    if (!coreBounds) return strokes.slice();
+    const minX = coreBounds.minX * scale;
+    const minY = coreBounds.minY * scale;
+    const maxX = coreBounds.maxX * scale;
+    const maxY = coreBounds.maxY * scale;
+
+    const dropSet = new Set();
+    for (const cand of dotCandidates) {
+      const dx = cand.cx < minX ? (minX - cand.cx) : (cand.cx > maxX ? (cand.cx - maxX) : 0);
+      const dy = cand.cy < minY ? (minY - cand.cy) : (cand.cy > maxY ? (cand.cy - maxY) : 0);
+      if (Math.hypot(dx, dy) > outlierDistPx) {
+        dropSet.add(cand.stroke);
+      }
+    }
+    if (dropSet.size === 0) return strokes.slice();
+    return strokes.filter(s => s && !dropSet.has(s));
+  }
+
   // Export a board (infinite scratch page or anchored stem annotation layer) as high-res PNG for PDF handout
   // Supports `inkSaving: true` (auto converts dark blackboard -> white print-friendly light theme + non-inverted diagrams)
   function exportBoardDataUrlForHandout(boardData, options = {}) {
@@ -4900,22 +4994,28 @@
     const renderOpts = { inkSaving };
 
     if (typeof document === 'undefined') {
-      const uScale = mode === 'anchored' ? Math.max(320, Math.round(options.baseWidth || 860)) : 1;
+      const uScale = mode === 'anchored'
+        ? Math.max(320, Math.round(options.baseWidth || boardData.anchorMeta?.refWidth || 860))
+        : 1;
+      const exportStrokes = (mode === 'infinite' && options.trimOutliers !== false)
+        ? filterHandoutExportStrokes(boardData.strokes, 1)
+        : boardData.strokes;
       return {
         effectiveTheme,
         inkSaving,
         mode,
-        bounds: getSelectionBounds(boardData.strokes, uScale),
-        strokeCount: boardData.strokes.length
+        bounds: getSelectionBounds(exportStrokes, uScale),
+        strokeCount: exportStrokes.length,
+        trimmedOutlierCount: boardData.strokes.length - exportStrokes.length
       };
     }
 
     if (mode === 'anchored') {
-      const baseW = Math.max(320, Math.round(options.baseWidth || 860));
+      const baseW = Math.max(320, Math.round(options.baseWidth || boardData.anchorMeta?.refWidth || 860));
       const bounds = getSelectionBounds(boardData.strokes, baseW);
-      const maxYNorm = bounds ? Math.max(0.35, bounds.maxY + 0.04) : 0.6;
-      const baseH = Math.max(160, Math.round(options.baseHeight || (baseW * maxYNorm)));
-      const scale = Math.min(2, 2200 / Math.max(baseW, baseH, 1));
+      const maxYNorm = bounds ? Math.max(0.2, bounds.maxY + 0.03) : 0.6;
+      const baseH = Math.max(120, Math.round(options.baseHeight || (baseW * maxYNorm)));
+      const scale = Math.min(2.5, 2400 / Math.max(baseW, baseH, 1));
       const off = document.createElement('canvas');
       off.width = Math.round(baseW * scale);
       off.height = Math.round(baseH * scale);
@@ -4937,16 +5037,19 @@
       };
     }
 
-    // Infinite board: tightly crop to true bounding box of all strokes + padding
-    const bounds = getSelectionBounds(boardData.strokes);
+    // Infinite board: trim far stray micro-dots, then tightly crop to true bounding box + padding
+    const exportStrokes = options.trimOutliers === false
+      ? boardData.strokes
+      : filterHandoutExportStrokes(boardData.strokes, 1);
+    const bounds = getSelectionBounds(exportStrokes);
     if (!bounds) return null;
-    const pad = Number.isFinite(options.pad) ? options.pad : 36;
+    const pad = Number.isFinite(options.pad) ? options.pad : 32;
     const minX = bounds.minX - pad;
     const minY = bounds.minY - pad;
-    const rawW = Math.max(260, Math.ceil((bounds.maxX + pad) - minX));
-    const rawH = Math.max(160, Math.ceil((bounds.maxY + pad) - minY));
-    const maxDim = Math.max(800, options.maxDim || 2400);
-    const scale = Math.min(2, maxDim / Math.max(rawW, rawH, 1));
+    const rawW = Math.max(240, Math.ceil((bounds.maxX + pad) - minX));
+    const rawH = Math.max(150, Math.ceil((bounds.maxY + pad) - minY));
+    const maxDim = Math.max(800, options.maxDim || 2600);
+    const scale = Math.min(2.5, maxDim / Math.max(rawW, rawH, 1));
 
     const off = document.createElement('canvas');
     off.width = Math.round(rawW * scale);
@@ -4956,10 +5059,10 @@
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     drawInfinitePattern(ctx, rawW, rawH, { panX: -minX, panY: -minY, zoom: 1 }, pattern, effectiveTheme);
     ctx.translate(-minX, -minY);
-    for (const s of boardData.strokes) {
+    for (const s of exportStrokes) {
       if (s.kind === 'image' || s.kind === 'funcplot') drawStrokeOnCtx(ctx, s, 1, effectiveTheme, false, null, renderOpts);
     }
-    for (const s of boardData.strokes) {
+    for (const s of exportStrokes) {
       if (s.kind !== 'image' && s.kind !== 'funcplot') drawStrokeOnCtx(ctx, s, 1, effectiveTheme, false, null, renderOpts);
     }
     ctx.restore();
@@ -4967,7 +5070,8 @@
       dataUrl: off.toDataURL('image/png'),
       width: rawW,
       height: rawH,
-      effectiveTheme
+      effectiveTheme,
+      trimmedOutlierCount: boardData.strokes.length - exportStrokes.length
     };
   }
 
@@ -5010,6 +5114,8 @@
     computeReplayStrokeDuration,
     drawStrokeReplayPartial,
     preloadBoardImages,
+    sanitizeAnchorMeta,
+    filterHandoutExportStrokes,
     exportBoardDataUrlForHandout
   };
 })();

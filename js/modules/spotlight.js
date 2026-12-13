@@ -1621,6 +1621,45 @@
     `;
   }
 
+  function resolveHandoutStemAnchorMeta(q, stemBoard) {
+    if (stemBoard && stemBoard.anchorMeta && window.SpotlightInk && typeof window.SpotlightInk.sanitizeAnchorMeta === 'function') {
+      const sanitized = window.SpotlightInk.sanitizeAnchorMeta(stemBoard.anchorMeta);
+      if (sanitized) return sanitized;
+    }
+    const defaultSplit = isEnglishMode() ? true : isCalcQuestion(q);
+    const pad = defaultSplit ? 28 : 40;
+    return {
+      refWidth: defaultSplit ? 560 : 1000,
+      refHeight: 0,
+      isSplit: defaultSplit,
+      stemPx: 21,
+      optPx: 19,
+      imageZoom: 1,
+      hasCompareHeader: false,
+      hasImgToolbar: Boolean(q && q.image),
+      padX: pad,
+      padY: pad
+    };
+  }
+
+  function computeHandoutBoardDisplaySize(pgExport, maxPrintW = 650, maxPrintH = 380, printScale = 0.75) {
+    const rawW = Math.max(1, Number(pgExport?.width) || 320);
+    const rawH = Math.max(1, Number(pgExport?.height) || 200);
+    const naturalW = Math.round(rawW * printScale);
+    const naturalH = Math.round(rawH * printScale);
+    const fitRatio = Math.min(1, maxPrintW / Math.max(naturalW, 1), maxPrintH / Math.max(naturalH, 1));
+    const dispW = Math.max(180, Math.round(naturalW * fitRatio));
+    const dispH = Math.max(110, Math.round(naturalH * fitRatio));
+    return { dispW, dispH, naturalW, naturalH, fitRatio };
+  }
+
+  function cleanHandoutBlockHtml(html) {
+    if (!html) return '';
+    return String(html)
+      .replace(/(<br\s*\/?>\s*){2,}/gi, '<br>')
+      .replace(/^(<br\s*\/?>\s*)+|(<br\s*\/?>\s*)+$/gi, '');
+  }
+
   async function generateAndPrintSpotlightHandout(triggerBtn) {
     if (window.SpotlightInk && typeof window.SpotlightInk.flushPendingSaves === 'function') {
       window.SpotlightInk.flushPendingSaves(false);
@@ -1670,32 +1709,34 @@
         await window.SpotlightInk.preloadBoardImages(allStrokesForPreload);
       }
 
-      const paperTitle = isEnglishMode()
-        ? ((typeof state !== 'undefined' && state && state.englishPaperTitle) ? state.englishPaperTitle : '英语课堂板书讲义')
-        : ((typeof state !== 'undefined' && state && state.paperTitle) ? state.paperTitle : '课堂投屏板书讲义');
+      const paperTitle = typeof getPrepPackTitle === 'function'
+        ? getPrepPackTitle()
+        : (isEnglishMode()
+          ? ((typeof state !== 'undefined' && state && state.englishPaperTitle) ? state.englishPaperTitle : '英语课堂板书讲义')
+          : ((typeof state !== 'undefined' && state && state.paperTitle) ? state.paperTitle : '课堂投屏板书讲义'));
       const todayStr = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
 
-      const cardsHtml = targetIds.map((qid, idx) => {
+      const cardsHtml = targetIds.map((qid) => {
         const q = getQuestionById(qid);
         if (!q) return '';
         const qNumInPlaylist = spState.playlistIds.indexOf(qid) + 1;
         const rec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(qid, spState.scopeKey) : null;
 
-        // 题干圈画层导出
-        let stemOverlayHtml = '';
-        if (rec && rec.stem && rec.stem.strokes && rec.stem.strokes.length > 0 && window.SpotlightInk && typeof window.SpotlightInk.exportBoardDataUrlForHandout === 'function') {
-          const stemExport = window.SpotlightInk.exportBoardDataUrlForHandout(rec.stem, {
+        // 题干圈画层导出：有题干批注时采用与投屏同构的矢量舞台比例，保证笔迹 100% 精准贴合
+        const hasStemInk = Boolean(rec && rec.stem && Array.isArray(rec.stem.strokes) && rec.stem.strokes.length > 0);
+        let stemExport = null;
+        let stemAnchorMeta = null;
+        if (hasStemInk && window.SpotlightInk && typeof window.SpotlightInk.exportBoardDataUrlForHandout === 'function') {
+          stemAnchorMeta = resolveHandoutStemAnchorMeta(q, rec.stem);
+          stemExport = window.SpotlightInk.exportBoardDataUrlForHandout(rec.stem, {
             mode: 'anchored',
             theme: exportTheme,
             inkSaving,
-            baseWidth: 760
+            baseWidth: stemAnchorMeta.refWidth
           });
-          if (stemExport && stemExport.dataUrl) {
-            stemOverlayHtml = `<img src="${stemExport.dataUrl}" class="sp-handout-stem-ink" alt="题干手写批注">`;
-          }
         }
 
-        // 多页无限演算板导出
+        // 多页无限演算板导出：按真实物理包围盒比例自然缩印（拒绝小图 100% 拉伸糊化），窄板书支持左右并排
         const scratchBlocks = [];
         if (rec && Array.isArray(rec.scratchPages) && window.SpotlightInk && typeof window.SpotlightInk.exportBoardDataUrlForHandout === 'function') {
           rec.scratchPages.forEach((pg, pIdx) => {
@@ -1707,8 +1748,9 @@
               pattern: spState.scratchPattern || 'grid'
             });
             if (pgExport && pgExport.dataUrl) {
+              const { dispW } = computeHandoutBoardDisplaySize(pgExport, 650, 380, 0.75);
               scratchBlocks.push(`
-                <div class="sp-handout-board-page">
+                <div class="sp-handout-board-page" style="width:${dispW}px; max-width:100%;">
                   <div class="sp-handout-board-label">板书演算 · P${pIdx + 1}</div>
                   <img src="${pgExport.dataUrl}" class="sp-handout-board-img" alt="第${qNumInPlaylist}题演算板P${pIdx + 1}">
                 </div>
@@ -1720,7 +1762,22 @@
         if (isEnglishMode() && window.EnglishBank) {
           const enStartNo = getEnglishStartNumForIndex(spState.playlistIds.indexOf(qid));
           const enBody = window.EnglishBank.renderPassageHtml(q, enStartNo) + window.EnglishBank.renderSubQuestionsHtml(q, enStartNo);
-          const enAns = spState.handoutIncludeAnswer ? `<div class="sp-handout-answer">${window.EnglishBank.renderAnalysisHtml(q, enStartNo)}</div>` : '';
+          const enAns = spState.handoutIncludeAnswer
+            ? `<div class="sp-handout-answer">${cleanHandoutBlockHtml(window.EnglishBank.renderAnalysisHtml(q, enStartNo))}</div>`
+            : '';
+          const enStemSectionHtml = (stemExport && stemExport.dataUrl && stemAnchorMeta) ? `
+            <div class="sp-handout-iso-outer" data-ref-width="${stemAnchorMeta.refWidth}" data-ink-height="${stemExport.height}">
+              <div class="sp-handout-iso-stage" style="width:${stemAnchorMeta.refWidth}px; padding:${stemAnchorMeta.padY}px ${stemAnchorMeta.padX}px;">
+                <div class="sp-handout-iso-body en-passage-wrap" style="font-size:${Math.max(13, stemAnchorMeta.stemPx - 2)}px; line-height:1.75;">
+                  <div class="sp-handout-iso-en-hdr-spacer"></div>
+                  ${enBody}
+                </div>
+                <img src="${stemExport.dataUrl}" class="sp-handout-stem-ink" style="width:${stemAnchorMeta.refWidth}px; height:${stemExport.height}px;" alt="题干手写批注">
+              </div>
+            </div>
+          ` : `
+            <div class="sp-handout-stem-body en-passage-wrap">${enBody}</div>
+          `;
           return `
             <article class="sp-handout-q-card">
               <div class="sp-handout-q-meta">
@@ -1728,33 +1785,78 @@
                 <span class="sp-handout-q-tag">${escapeHtml(q.sectionTitle || q.type || '')} · ${escapeHtml(q.difficulty || '')}</span>
                 ${q.fullSemester ? `<span class="sp-handout-q-chap">${escapeHtml(q.fullSemester)}</span>` : ''}
               </div>
-              <div class="sp-handout-stem-wrap">
-                <div class="sp-handout-stem-body en-passage-wrap">${enBody}</div>
-                ${stemOverlayHtml}
-              </div>
+              <div class="sp-handout-stem-wrap">${enStemSectionHtml}</div>
               ${scratchBlocks.length > 0 ? `<div class="sp-handout-boards">${scratchBlocks.join('')}</div>` : ''}
               ${enAns}
             </article>
           `;
         }
 
-        const optionsHtml = (Array.isArray(q.options) && q.options.length > 0) ? `
-          <div class="sp-handout-options">
-            ${q.options.map(opt => `<div class="sp-handout-opt">${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}</div>`).join('')}
-          </div>
-        ` : '';
+        const fmtStemHtml = cleanHandoutBlockHtml(typeof formatMathHtml === 'function' ? formatMathHtml(q.stem) : escapeHtml(q.stem));
+        let stemSectionHtml = '';
 
-        const imgHtml = q.image ? `<div class="sp-handout-q-img"><img src="${escapeHtml(q.image)}" alt="题目配图"></div>` : '';
+        if (stemExport && stemExport.dataUrl && stemAnchorMeta) {
+          const isoImgMaxW = Math.round(420 * stemAnchorMeta.imageZoom);
+          const isoImgMaxH = Math.round(280 * stemAnchorMeta.imageZoom);
+          const isoImgHtml = q.image ? `
+            <div class="sp-handout-iso-img-wrap">
+              ${stemAnchorMeta.hasImgToolbar ? '<div class="sp-handout-iso-img-tb-spacer" aria-hidden="true"></div>' : ''}
+              <img src="${escapeHtml(q.image)}" alt="题目配图" style="max-width:min(100%, ${isoImgMaxW}px); max-height:${isoImgMaxH}px;">
+            </div>
+          ` : '';
+          const isoOptionsHtml = (Array.isArray(q.options) && q.options.length > 0) ? `
+            <div class="sp-handout-iso-options ${stemAnchorMeta.isSplit ? 'is-split-opts' : 'is-two-col-opts'}" style="font-size:${stemAnchorMeta.optPx}px; line-height:1.55;">
+              ${q.options.map(opt => {
+                const wideCls = (!stemAnchorMeta.isSplit && typeof getOptionLayoutClass === 'function' && getOptionLayoutClass(opt)) ? 'is-wide-opt' : '';
+                return `<div class="sp-handout-iso-opt ${wideCls}">${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}</div>`;
+              }).join('')}
+            </div>
+          ` : '';
+          stemSectionHtml = `
+            <div class="sp-handout-iso-outer" data-ref-width="${stemAnchorMeta.refWidth}" data-ink-height="${stemExport.height}">
+              <div class="sp-handout-iso-stage" style="width:${stemAnchorMeta.refWidth}px; padding:${stemAnchorMeta.padY}px ${stemAnchorMeta.padX}px;">
+                ${stemAnchorMeta.hasCompareHeader ? '<div class="sp-handout-iso-cmp-spacer" aria-hidden="true"></div>' : ''}
+                <div class="sp-handout-iso-body">
+                  <div class="sp-handout-iso-text" style="font-size:${stemAnchorMeta.stemPx}px; line-height:1.78;">
+                    <span class="sp-handout-iso-qnum">${qNumInPlaylist}.</span>
+                    <span>${fmtStemHtml}</span>
+                  </div>
+                  ${isoImgHtml}
+                  ${isoOptionsHtml}
+                </div>
+                <img src="${stemExport.dataUrl}" class="sp-handout-stem-ink" style="width:${stemAnchorMeta.refWidth}px; height:${stemExport.height}px;" alt="题干手写批注">
+              </div>
+            </div>
+          `;
+        } else {
+          const optionsHtml = (Array.isArray(q.options) && q.options.length > 0) ? `
+            <div class="sp-handout-options">
+              ${q.options.map(opt => `<div class="sp-handout-opt">${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}</div>`).join('')}
+            </div>
+          ` : '';
+          const imgHtml = q.image ? `<div class="sp-handout-q-img"><img src="${escapeHtml(q.image)}" alt="题目配图"></div>` : '';
+          stemSectionHtml = `
+            <div class="sp-handout-stem-body">
+              <div class="sp-handout-stem-text">${fmtStemHtml}</div>
+              ${imgHtml}
+              ${optionsHtml}
+            </div>
+          `;
+        }
 
         let answerHtml = '';
         if (spState.handoutIncludeAnswer) {
           const parsed = getParsedExplain(q);
+          const ansText = cleanHandoutBlockHtml(typeof formatMathHtml === 'function' ? formatMathHtml(q.answer) : escapeHtml(q.answer));
+          const anaText = (parsed.analysis && parsed.analysis !== '略') ? cleanHandoutBlockHtml(formatMathHtml(parsed.analysis)) : '';
+          const detText = (parsed.detail && parsed.detail !== '略') ? cleanHandoutBlockHtml(formatMathHtml(parsed.detail)) : '';
+          const ptText = parsed.point ? cleanHandoutBlockHtml(formatMathHtml(parsed.point)) : '';
           answerHtml = `
             <div class="sp-handout-answer">
-              <div class="sp-handout-ans-line"><b>【参考答案】</b>${typeof formatMathHtml === 'function' ? formatMathHtml(q.answer) : escapeHtml(q.answer)}</div>
-              ${parsed.analysis && parsed.analysis !== '略' ? `<div class="sp-handout-ans-line"><b>【思路分析】</b>${formatMathHtml(parsed.analysis)}</div>` : ''}
-              ${parsed.detail && parsed.detail !== '略' ? `<div class="sp-handout-ans-line"><b>【规范详解】</b>${formatMathHtml(parsed.detail)}</div>` : ''}
-              ${parsed.point ? `<div class="sp-handout-ans-line"><b>【方法点睛】</b>${formatMathHtml(parsed.point)}</div>` : ''}
+              <div class="sp-handout-ans-line"><b>【参考答案】</b>${ansText}</div>
+              ${anaText ? `<div class="sp-handout-ans-line"><b>【思路分析】</b>${anaText}</div>` : ''}
+              ${detText ? `<div class="sp-handout-ans-line"><b>【规范详解】</b>${detText}</div>` : ''}
+              ${ptText ? `<div class="sp-handout-ans-line"><b>【方法点睛】</b>${ptText}</div>` : ''}
             </div>
           `;
         }
@@ -1766,16 +1868,7 @@
               <span class="sp-handout-q-tag">${escapeHtml(q.typeName || '')} · ${escapeHtml(q.difficulty || '')}</span>
               ${q.chapter ? `<span class="sp-handout-q-chap">${escapeHtml(q.chapter)}</span>` : ''}
             </div>
-            <div class="sp-handout-stem-wrap">
-              <div class="sp-handout-stem-body">
-                <div class="sp-handout-stem-text">
-                  ${typeof formatMathHtml === 'function' ? formatMathHtml(q.stem) : escapeHtml(q.stem)}
-                </div>
-                ${imgHtml}
-                ${optionsHtml}
-              </div>
-              ${stemOverlayHtml}
-            </div>
+            <div class="sp-handout-stem-wrap">${stemSectionHtml}</div>
             ${scratchBlocks.length > 0 ? `<div class="sp-handout-boards">${scratchBlocks.join('')}</div>` : ''}
             ${answerHtml}
           </article>
@@ -1786,7 +1879,7 @@
       if (printHost) printHost.remove();
       printHost = document.createElement('div');
       printHost.id = 'spotlightHandoutPrintArea';
-      printHost.className = inkSaving ? 'sp-handout-light' : 'sp-handout-dark';
+      printHost.className = `${inkSaving ? 'sp-handout-light' : 'sp-handout-dark'} is-measuring-handout`;
       printHost.innerHTML = `
         <div class="sp-handout-header">
           <h1>${escapeHtml(paperTitle)} · 板书讲义</h1>
@@ -1800,6 +1893,41 @@
         renderMath();
       }
 
+      // 等待同构题干舞台内的原题配图加载完成后，精确测量并计算矢量等比缩放高度
+      const isoImgs = Array.from(printHost.querySelectorAll('.sp-handout-iso-stage img'));
+      if (isoImgs.length > 0) {
+        await Promise.all(isoImgs.map(img => {
+          if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+          return new Promise(resolve => {
+            const t = setTimeout(resolve, 800);
+            const done = () => { clearTimeout(t); resolve(); };
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+          });
+        }));
+      }
+
+      const TARGET_ISO_PRINT_W = 664;
+      printHost.querySelectorAll('.sp-handout-iso-outer').forEach((outer) => {
+        const stage = outer.querySelector('.sp-handout-iso-stage');
+        if (!stage) return;
+        const refW = Math.max(240, Number(outer.dataset.refWidth) || 860);
+        const inkH = Math.max(0, Number(outer.dataset.inkHeight) || 0);
+        const stageH = Math.max(stage.offsetHeight, inkH);
+        const scale = Math.min(1, TARGET_ISO_PRINT_W / refW);
+        outer.style.height = `${Math.ceil(stageH * scale)}px`;
+        stage.style.transform = `scale(${scale.toFixed(4)})`;
+      });
+      printHost.classList.remove('is-measuring-handout');
+
+      // 动态注入专属 @page 边距，打印后立即移除，绝不污染主系统 Word 试卷打印边距
+      let pageStyleEl = document.getElementById('spHandoutPageRule');
+      if (pageStyleEl) pageStyleEl.remove();
+      pageStyleEl = document.createElement('style');
+      pageStyleEl.id = 'spHandoutPageRule';
+      pageStyleEl.textContent = '@media print { @page { size: A4 portrait; margin: 11mm 13mm; } }';
+      document.head.appendChild(pageStyleEl);
+
       spState.handoutModalOpen = false;
       renderSpotlight();
 
@@ -1811,6 +1939,8 @@
         document.body.classList.remove('is-printing-spotlight');
         const host = document.getElementById('spotlightHandoutPrintArea');
         if (host) host.remove();
+        const styleRule = document.getElementById('spHandoutPageRule');
+        if (styleRule) styleRule.remove();
       };
 
       document.body.classList.add('is-printing-spotlight');
@@ -3606,6 +3736,33 @@
         if (typeof showToast === 'function') showToast(`✦ 一笔成型：已规整为${label}`, 'info');
       };
 
+      const captureAnchorMetaForCard = (cardEl, surf, targetQ, hasCmpHdr, isCmpCard) => {
+        if (!cardEl || !surf || !window.SpotlightInk || typeof window.SpotlightInk.sanitizeAnchorMeta !== 'function') return null;
+        let padX = isSplit ? 28 : 40;
+        let padY = isSplit ? 28 : 40;
+        try {
+          const cs = window.getComputedStyle ? window.getComputedStyle(cardEl) : null;
+          if (cs) {
+            const pl = parseFloat(cs.paddingLeft);
+            const pt = parseFloat(cs.paddingTop);
+            if (Number.isFinite(pl)) padX = Math.round(pl);
+            if (Number.isFinite(pt)) padY = Math.round(pt);
+          }
+        } catch (_) {}
+        return window.SpotlightInk.sanitizeAnchorMeta({
+          refWidth: Math.round(surf.cssWidth || cardEl.clientWidth || (isSplit ? 560 : 1000)),
+          refHeight: Math.round(surf.cssHeight || cardEl.clientHeight || 0),
+          isSplit: Boolean(isSplit || isCmpCard),
+          stemPx: isCmpCard ? Math.max(15, scale.stemPx - 2) : scale.stemPx,
+          optPx: isCmpCard ? Math.max(13, scale.optPx - 2) : scale.optPx,
+          imageZoom: spState.imageZoom,
+          hasCompareHeader: Boolean(hasCmpHdr),
+          hasImgToolbar: Boolean(targetQ && targetQ.image),
+          padX,
+          padY
+        });
+      };
+
       const stemCardEl = modal.querySelector('#spStemStageCard');
       if (stemCardEl) {
         spState.stemSurface = new window.SpotlightInk.InkSurface(stemCardEl, {
@@ -3615,6 +3772,8 @@
           autoPenOnStylus: false,
           onMutated: () => {
             spState.lastActiveSurface = 'stem';
+            const meta = captureAnchorMetaForCard(stemCardEl, spState.stemSurface, q, Boolean(compareQ), false);
+            if (meta) inkRec.stem.anchorMeta = meta;
             if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
               window.SpotlightInk.scheduleSave(getBoardKey(q.id));
             }
@@ -3635,6 +3794,8 @@
           autoPenOnStylus: false,
           onMutated: () => {
             spState.lastActiveSurface = 'compareStem';
+            const meta = captureAnchorMetaForCard(compareCardEl, spState.compareStemSurface, compareQ, true, true);
+            if (meta) compareInkRec.stem.anchorMeta = meta;
             if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
               window.SpotlightInk.scheduleSave(getBoardKey(compareQ.id));
             }
@@ -4577,6 +4738,9 @@
     close,
     resolvePaperScopeKey,
     splitSolutionSteps,
+    resolveHandoutStemAnchorMeta,
+    computeHandoutBoardDisplaySize,
+    cleanHandoutBlockHtml,
     isOpen: () => spState.isOpen
   };
 })();

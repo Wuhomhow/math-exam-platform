@@ -1,5 +1,5 @@
 /**
- * 初中物理题目与知识图谱节点映射关系（100% 覆盖全部 924 道题目，已对接 V2.0 cnp_001~cnp_092）
+ * 初中物理题目与知识图谱节点映射关系（100% 覆盖全部 1613 道题目，已对接 V2.0 cnp_001~cnp_092）
  * 挂接全局 window.PHYSICS_QUESTION_KNOWLEDGE 与 window.PHYSICS_QUESTION_KNOWLEDGE_MAP。
  */
 window.PHYSICS_QUESTION_KNOWLEDGE = window.PHYSICS_QUESTION_KNOWLEDGE_MAP = [
@@ -9274,6 +9274,6896 @@ window.PHYSICS_QUESTION_KNOWLEDGE = window.PHYSICS_QUESTION_KNOWLEDGE_MAP = [
     ],
     "roles": {
       "cnp_008": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q1",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q2",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q3",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q4",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q5",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q6",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q7",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q8",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q9",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q10",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q11",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_b_q12",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q1",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q2",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q3",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q4",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q5",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q6",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q7",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q8",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q9",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q10",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q11",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_g_q12",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q1",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q2",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q3",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q4",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q5",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q6",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q7",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q8",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q9",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q10",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q11",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_1_t_q12",
+    "knowledgeIds": [
+      "cnp_010"
+    ],
+    "roles": {
+      "cnp_010": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q1",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q2",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q3",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q4",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q5",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q6",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q7",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q8",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q9",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q10",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q11",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q12",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_b_q13",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q1",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q2",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q3",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q4",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q5",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q6",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q7",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q8",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q9",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q10",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q11",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q12",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_g_q13",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q1",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q2",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q3",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q4",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q5",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q6",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q7",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q8",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q9",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q10",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q11",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q12",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_2_t_q13",
+    "knowledgeIds": [
+      "cnp_011"
+    ],
+    "roles": {
+      "cnp_011": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q1",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q2",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q3",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q4",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q5",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q6",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q7",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q8",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q9",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q10",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b1_q11",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q1",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q2",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q3",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q4",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q5",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q6",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q7",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q8",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q9",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q10",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q11",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q12",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q13",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q14",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q15",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_b2_q16",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q1",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q2",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q3",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q4",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q5",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q6",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q7",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q8",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q9",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q10",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g1_q11",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q1",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q2",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q3",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q4",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q5",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q6",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q7",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q8",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q9",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q10",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q11",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q12",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q13",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q14",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q15",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_g2_q16",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q1",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q2",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q3",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q4",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q5",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q6",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q7",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q8",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q9",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q10",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t1_q11",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q1",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q2",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q3",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q4",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q5",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q6",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q7",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q8",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q9",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q10",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q11",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q12",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q13",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q14",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q15",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_3_t2_q16",
+    "knowledgeIds": [
+      "cnp_012"
+    ],
+    "roles": {
+      "cnp_012": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q1",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q2",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q3",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q4",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q5",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q6",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q7",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q8",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q9",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q10",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q11",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_b_q12",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q1",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q2",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q3",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q4",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q5",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q6",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q7",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q8",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q9",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q10",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q11",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_g_q12",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q1",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q2",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q3",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q4",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q5",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q6",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q7",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q8",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q9",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q10",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q11",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_4_t_q12",
+    "knowledgeIds": [
+      "cnp_013"
+    ],
+    "roles": {
+      "cnp_013": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q1",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q2",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q3",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q4",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q5",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q6",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q7",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q8",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q9",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q10",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_b_q11",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q1",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q2",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q3",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q4",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q5",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q6",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q7",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q8",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q9",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q10",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_g_q11",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q1",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q2",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q3",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q4",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q5",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q6",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q7",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q8",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q9",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q10",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c3_5_t_q11",
+    "knowledgeIds": [
+      "cnp_014"
+    ],
+    "roles": {
+      "cnp_014": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q1",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q2",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q3",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q4",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q5",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q6",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q7",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q8",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q9",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q10",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q11",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_b_q12",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q1",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q2",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q3",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q4",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q5",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q6",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q7",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q8",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q9",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q10",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q11",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_g_q12",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q1",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q2",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q3",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q4",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q5",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q6",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q7",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q8",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q9",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q10",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q11",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_1_t_q12",
+    "knowledgeIds": [
+      "cnp_015"
+    ],
+    "roles": {
+      "cnp_015": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q1",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q2",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q3",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q4",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q5",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q6",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q7",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q8",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q9",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q10",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q11",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q12",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_b_q13",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q1",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q2",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q3",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q4",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q5",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q6",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q7",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q8",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q9",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q10",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q11",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q12",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_g_q13",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q1",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q2",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q3",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q4",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q5",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q6",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q7",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q8",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q9",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q10",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q11",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q12",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_2_t_q13",
+    "knowledgeIds": [
+      "cnp_016"
+    ],
+    "roles": {
+      "cnp_016": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q1",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q2",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q3",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q4",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q5",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q6",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q7",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q8",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q9",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q10",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_b_q11",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q1",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q2",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q3",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q4",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q5",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q6",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q7",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q8",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q9",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q10",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_g_q11",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q1",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q2",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q3",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q4",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q5",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q6",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q7",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q8",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q9",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q10",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_3_t_q11",
+    "knowledgeIds": [
+      "cnp_017"
+    ],
+    "roles": {
+      "cnp_017": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q1",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q2",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q3",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q4",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q5",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q6",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q7",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q8",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q9",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q10",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_b_q11",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q1",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q2",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q3",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q4",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q5",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q6",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q7",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q8",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q9",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q10",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_g_q11",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q1",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q2",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q3",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q4",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q5",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q6",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q7",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q8",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q9",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q10",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_4_t_q11",
+    "knowledgeIds": [
+      "cnp_018"
+    ],
+    "roles": {
+      "cnp_018": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q1",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q2",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q3",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q4",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q5",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q6",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q7",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q8",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q9",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_b_q10",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_g_q1",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c4_5_t_q1",
+    "knowledgeIds": [
+      "cnp_019"
+    ],
+    "roles": {
+      "cnp_019": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q1",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q2",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q3",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q4",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q5",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q6",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q7",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q8",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q9",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q10",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q11",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q12",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_b_q13",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q1",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q2",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q3",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q4",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q5",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q6",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q7",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q8",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q9",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q10",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q11",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q12",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_g_q13",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q1",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q2",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q3",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q4",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q5",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q6",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q7",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q8",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q9",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q10",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q11",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q12",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_1_t_q13",
+    "knowledgeIds": [
+      "cnp_020"
+    ],
+    "roles": {
+      "cnp_020": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q1",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q2",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q3",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q4",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q5",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q6",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q7",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q8",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q9",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q10",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_b_q11",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q1",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q2",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q3",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q4",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q5",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q6",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q7",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q8",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q9",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q10",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_g_q11",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q1",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q2",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q3",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q4",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q5",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q6",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q7",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q8",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q9",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q10",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_2_t_q11",
+    "knowledgeIds": [
+      "cnp_021"
+    ],
+    "roles": {
+      "cnp_021": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q1",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q2",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q3",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q4",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q5",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q6",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q7",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q8",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q9",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_b_q10",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q1",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q2",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q3",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q4",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q5",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q6",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q7",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q8",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q9",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_g_q10",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q1",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q2",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q3",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q4",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q5",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q6",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q7",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q8",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q9",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_3_t_q10",
+    "knowledgeIds": [
+      "cnp_022"
+    ],
+    "roles": {
+      "cnp_022": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q1",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q2",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q3",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q4",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q5",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q6",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q7",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q8",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q9",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q10",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q11",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_b_q12",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q1",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q2",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q3",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q4",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q5",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q6",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q7",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q8",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q9",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q10",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q11",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_g_q12",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q1",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q2",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q3",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q4",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q5",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q6",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q7",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q8",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q9",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q10",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q11",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_4_t_q12",
+    "knowledgeIds": [
+      "cnp_023"
+    ],
+    "roles": {
+      "cnp_023": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q1",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q2",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q3",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q4",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q5",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q6",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q7",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q8",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q9",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_b_q10",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q1",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q2",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q3",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q4",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q5",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q6",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q7",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q8",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q9",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_g_q10",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q1",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q2",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q3",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q4",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q5",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q6",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q7",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q8",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q9",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c5_5_t_q10",
+    "knowledgeIds": [
+      "cnp_024"
+    ],
+    "roles": {
+      "cnp_024": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q1",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q2",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q3",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q4",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q5",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q6",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q7",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q8",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q9",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q10",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q11",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_b_q12",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q1",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q2",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q3",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q4",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q5",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q6",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q7",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q8",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q9",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q10",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_g_q11",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q1",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q2",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q3",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q4",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q5",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q6",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q7",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q8",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q9",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q10",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q11",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_1_t_q12",
+    "knowledgeIds": [
+      "cnp_025"
+    ],
+    "roles": {
+      "cnp_025": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q1",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q2",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q3",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q4",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q5",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q6",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q7",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q8",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q9",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q10",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q11",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_b_q12",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q1",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q2",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q3",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q4",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q5",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q6",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q7",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q8",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q9",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q10",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q11",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_g_q12",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q1",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q2",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q3",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q4",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q5",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q6",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q7",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q8",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q9",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q10",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q11",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_2_t_q12",
+    "knowledgeIds": [
+      "cnp_026"
+    ],
+    "roles": {
+      "cnp_026": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q1",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q2",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q3",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q4",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q5",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q6",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q7",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q8",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q9",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q10",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q11",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_b_q12",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q1",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q2",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q3",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q4",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q5",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q6",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q7",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q8",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q9",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q10",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q11",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_g_q12",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q1",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q2",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q3",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q4",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q5",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q6",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q7",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q8",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q9",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q10",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q11",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_3_t_q12",
+    "knowledgeIds": [
+      "cnp_027"
+    ],
+    "roles": {
+      "cnp_027": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q1",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q2",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q3",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q4",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q5",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q6",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q7",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q8",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q9",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q10",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q11",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_b_q12",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q1",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q2",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q3",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q4",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q5",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q6",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q7",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q8",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q9",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q10",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q11",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_g_q12",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q1",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q2",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q3",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q4",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q5",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q6",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q7",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q8",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q9",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q10",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q11",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
+    },
+    "status": "reviewed"
+  },
+  {
+    "questionId": "phy_g8_c6_4_t_q12",
+    "knowledgeIds": [
+      "cnp_028"
+    ],
+    "roles": {
+      "cnp_028": "primary"
     },
     "status": "reviewed"
   }

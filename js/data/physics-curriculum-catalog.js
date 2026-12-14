@@ -49,6 +49,7 @@
         { id: "phy_g8_c3_s2", code: "3.2", title: "3.2 熔化和凝固", procedureIds: [], fallback: false },
         { id: "phy_g8_c3_s3", code: "3.3", title: "3.3 汽化和液化", procedureIds: [], fallback: false },
         { id: "phy_g8_c3_s4", code: "3.4", title: "3.4 升华和凝华", procedureIds: [], fallback: false },
+        { id: "phy_g8_c3_s5", code: "3.5", title: "3.5 跨学科实践：探索厨房中的物态变化问题", procedureIds: [], fallback: false },
         { id: "phy_g8_c3_fallback", code: "3.综合", title: "第三章 综合与待细化", procedureIds: [], fallback: true }
       ]
     },

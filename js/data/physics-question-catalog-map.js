@@ -3668,6 +3668,2762 @@
   "phy_g8_c2_4_t_q11": {
     "sectionId": "phy_g8_c2_s4",
     "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q1": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q2": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q3": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q4": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q5": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q6": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q7": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q8": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q9": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q10": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q11": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_b_q12": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q1": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q2": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q3": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q4": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q5": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q6": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q7": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q8": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q9": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q10": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q11": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_g_q12": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q1": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q2": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q3": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q4": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q5": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q6": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q7": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q8": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q9": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q10": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q11": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_1_t_q12": {
+    "sectionId": "phy_g8_c3_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q1": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q2": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q3": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q4": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q5": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q6": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q7": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q8": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q9": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q10": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q11": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q12": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_b_q13": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q1": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q2": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q3": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q4": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q5": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q6": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q7": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q8": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q9": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q10": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q11": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q12": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_g_q13": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q1": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q2": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q3": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q4": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q5": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q6": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q7": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q8": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q9": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q10": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q11": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q12": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_2_t_q13": {
+    "sectionId": "phy_g8_c3_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q1": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q2": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q3": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q4": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q5": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q6": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q7": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q8": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q9": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q10": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b1_q11": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q1": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q2": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q3": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q4": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q5": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q6": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q7": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q8": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q9": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q10": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q11": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q12": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q13": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q14": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q15": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_b2_q16": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q1": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q2": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q3": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q4": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q5": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q6": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q7": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q8": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q9": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q10": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g1_q11": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q1": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q2": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q3": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q4": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q5": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q6": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q7": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q8": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q9": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q10": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q11": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q12": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q13": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q14": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q15": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_g2_q16": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q1": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q2": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q3": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q4": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q5": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q6": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q7": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q8": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q9": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q10": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t1_q11": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q1": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q2": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q3": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q4": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q5": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q6": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q7": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q8": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q9": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q10": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q11": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q12": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q13": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q14": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q15": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_3_t2_q16": {
+    "sectionId": "phy_g8_c3_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q1": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q2": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q3": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q4": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q5": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q6": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q7": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q8": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q9": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q10": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q11": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_b_q12": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q1": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q2": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q3": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q4": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q5": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q6": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q7": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q8": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q9": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q10": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q11": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_g_q12": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q1": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q2": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q3": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q4": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q5": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q6": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q7": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q8": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q9": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q10": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q11": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_4_t_q12": {
+    "sectionId": "phy_g8_c3_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q1": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q2": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q3": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q4": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q5": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q6": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q7": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q8": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q9": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q10": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_b_q11": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q1": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q2": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q3": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q4": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q5": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q6": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q7": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q8": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q9": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q10": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_g_q11": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q1": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q2": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q3": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q4": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q5": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q6": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q7": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q8": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q9": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q10": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c3_5_t_q11": {
+    "sectionId": "phy_g8_c3_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q1": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q2": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q3": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q4": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q5": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q6": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q7": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q8": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q9": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q10": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q11": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_b_q12": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q1": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q2": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q3": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q4": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q5": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q6": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q7": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q8": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q9": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q10": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q11": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_g_q12": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q1": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q2": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q3": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q4": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q5": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q6": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q7": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q8": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q9": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q10": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q11": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_1_t_q12": {
+    "sectionId": "phy_g8_c4_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q1": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q2": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q3": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q4": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q5": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q6": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q7": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q8": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q9": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q10": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q11": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q12": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_b_q13": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q1": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q2": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q3": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q4": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q5": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q6": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q7": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q8": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q9": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q10": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q11": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q12": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_g_q13": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q1": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q2": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q3": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q4": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q5": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q6": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q7": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q8": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q9": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q10": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q11": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q12": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_2_t_q13": {
+    "sectionId": "phy_g8_c4_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q1": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q2": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q3": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q4": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q5": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q6": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q7": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q8": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q9": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q10": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_b_q11": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q1": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q2": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q3": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q4": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q5": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q6": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q7": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q8": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q9": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q10": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_g_q11": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q1": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q2": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q3": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q4": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q5": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q6": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q7": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q8": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q9": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q10": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_3_t_q11": {
+    "sectionId": "phy_g8_c4_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q1": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q2": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q3": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q4": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q5": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q6": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q7": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q8": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q9": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q10": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_b_q11": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q1": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q2": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q3": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q4": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q5": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q6": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q7": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q8": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q9": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q10": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_g_q11": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q1": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q2": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q3": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q4": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q5": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q6": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q7": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q8": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q9": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q10": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_4_t_q11": {
+    "sectionId": "phy_g8_c4_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q1": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q2": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q3": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q4": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q5": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q6": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q7": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q8": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q9": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_b_q10": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_g_q1": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c4_5_t_q1": {
+    "sectionId": "phy_g8_c4_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q1": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q2": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q3": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q4": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q5": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q6": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q7": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q8": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q9": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q10": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q11": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q12": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_b_q13": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q1": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q2": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q3": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q4": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q5": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q6": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q7": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q8": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q9": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q10": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q11": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q12": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_g_q13": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q1": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q2": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q3": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q4": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q5": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q6": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q7": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q8": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q9": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q10": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q11": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q12": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_1_t_q13": {
+    "sectionId": "phy_g8_c5_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q1": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q2": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q3": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q4": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q5": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q6": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q7": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q8": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q9": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q10": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_b_q11": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q1": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q2": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q3": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q4": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q5": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q6": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q7": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q8": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q9": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q10": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_g_q11": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q1": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q2": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q3": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q4": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q5": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q6": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q7": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q8": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q9": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q10": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_2_t_q11": {
+    "sectionId": "phy_g8_c5_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q1": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q2": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q3": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q4": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q5": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q6": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q7": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q8": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q9": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_b_q10": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q1": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q2": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q3": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q4": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q5": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q6": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q7": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q8": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q9": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_g_q10": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q1": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q2": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q3": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q4": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q5": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q6": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q7": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q8": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q9": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_3_t_q10": {
+    "sectionId": "phy_g8_c5_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q1": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q2": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q3": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q4": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q5": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q6": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q7": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q8": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q9": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q10": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q11": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_b_q12": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q1": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q2": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q3": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q4": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q5": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q6": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q7": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q8": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q9": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q10": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q11": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_g_q12": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q1": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q2": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q3": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q4": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q5": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q6": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q7": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q8": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q9": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q10": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q11": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_4_t_q12": {
+    "sectionId": "phy_g8_c5_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q1": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q2": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q3": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q4": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q5": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q6": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q7": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q8": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q9": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_b_q10": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q1": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q2": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q3": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q4": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q5": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q6": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q7": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q8": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q9": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_g_q10": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q1": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q2": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q3": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q4": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q5": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q6": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q7": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q8": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q9": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c5_5_t_q10": {
+    "sectionId": "phy_g8_c5_s5",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q1": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q2": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q3": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q4": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q5": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q6": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q7": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q8": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q9": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q10": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q11": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_b_q12": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q1": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q2": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q3": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q4": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q5": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q6": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q7": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q8": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q9": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q10": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_g_q11": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q1": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q2": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q3": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q4": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q5": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q6": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q7": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q8": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q9": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q10": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q11": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_1_t_q12": {
+    "sectionId": "phy_g8_c6_s1",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q1": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q2": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q3": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q4": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q5": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q6": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q7": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q8": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q9": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q10": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q11": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_b_q12": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q1": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q2": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q3": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q4": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q5": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q6": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q7": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q8": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q9": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q10": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q11": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_g_q12": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q1": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q2": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q3": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q4": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q5": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q6": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q7": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q8": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q9": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q10": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q11": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_2_t_q12": {
+    "sectionId": "phy_g8_c6_s2",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q1": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q2": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q3": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q4": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q5": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q6": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q7": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q8": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q9": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q10": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q11": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_b_q12": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q1": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q2": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q3": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q4": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q5": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q6": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q7": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q8": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q9": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q10": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q11": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_g_q12": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q1": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q2": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q3": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q4": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q5": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q6": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q7": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q8": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q9": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q10": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q11": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_3_t_q12": {
+    "sectionId": "phy_g8_c6_s3",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q1": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q2": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q3": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q4": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q5": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q6": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q7": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q8": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q9": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q10": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q11": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_b_q12": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q1": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q2": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q3": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q4": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q5": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q6": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q7": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q8": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q9": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q10": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q11": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_g_q12": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q1": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q2": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q3": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q4": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q5": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q6": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q7": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q8": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q9": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q10": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q11": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
+  },
+  "phy_g8_c6_4_t_q12": {
+    "sectionId": "phy_g8_c6_s4",
+    "pedagogyTag": "comprehensive"
   }
 };
 

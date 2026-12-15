@@ -27,9 +27,16 @@
   line-height: 1.5;
 }
 
+body.is-ev-fullscreen #viewEnglishVocab {
+  min-height: 100dvh;
+}
+
 @media (max-width: 767px) {
   #viewEnglishVocab {
     min-height: calc(100dvh - 101px);
+  }
+  body.is-ev-fullscreen #viewEnglishVocab {
+    min-height: 100dvh;
   }
 }
 
@@ -125,7 +132,7 @@
   z-index: 5;
 }
 
-/* 视图顶部工具条（目录 / 设置） */
+/* 视图顶部工具条（目录 / 退出全屏 / 设置） */
 #viewEnglishVocab .ev-topbar {
   display: flex;
   align-items: center;
@@ -136,11 +143,27 @@
   margin: 0 auto;
 }
 
+#viewEnglishVocab .ev-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#viewEnglishVocab #evBtnExitFs {
+  display: none;
+}
+
+body.is-ev-fullscreen #viewEnglishVocab #evBtnExitFs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 /* 主工作区与词频位置指示 */
 #viewEnglishVocab #evMain {
   flex: 1;
   position: relative;
-  width: min(100%, 960px);
+  width: 100%;
   margin: 0 auto;
   min-height: 0;
   display: flex;
@@ -154,7 +177,7 @@
 #viewEnglishVocab #evPos {
   font-variant-numeric: tabular-nums;
   color: var(--ev-mute);
-  margin: 12px 0 auto;
+  margin: 14px 0 auto;
   text-align: center;
   flex-shrink: 0;
 }
@@ -164,18 +187,10 @@
   font-size: 1.15em;
 }
 
-#viewEnglishVocab #evShortcuts {
-  margin: 8px 0 0;
-  color: var(--ev-mute);
-  font-size: 11px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
 /* 悬浮书页词卡 */
 #viewEnglishVocab #evCard {
   width: max-content;
-  max-width: calc(100vw - 160px);
+  max-width: min(860px, calc(100vw - 152px));
   margin-top: auto;
   flex-shrink: 0;
   background: var(--ev-card);
@@ -185,25 +200,97 @@
   box-shadow: 0 1px 0 var(--ev-line), 0 12px 30px -18px rgba(0, 0, 0, 0.35);
 }
 
+/* 词卡右上角收纳菜单 */
 #viewEnglishVocab .ev-acts {
+  position: relative;
   display: flex;
-  gap: 8px;
+  align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
+  gap: 6px;
 }
 
-#viewEnglishVocab .ev-acts button {
-  padding: 0.3em 0.75em;
+#viewEnglishVocab .ev-act-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+#viewEnglishVocab .ev-act-dot.is-star {
+  color: var(--ev-star);
+}
+
+#viewEnglishVocab .ev-act-dot.is-done {
+  color: var(--ev-acc);
+  font-weight: 700;
+}
+
+#viewEnglishVocab .ev-acts-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--ev-mute);
+}
+
+#viewEnglishVocab .ev-acts-trigger:hover,
+#viewEnglishVocab .ev-acts-trigger[aria-expanded="true"] {
+  color: var(--ev-ink);
+  border-color: var(--ev-acc);
+  background: color-mix(in srgb, var(--ev-acc) 8%, transparent);
+}
+
+#viewEnglishVocab .ev-acts-trigger svg {
+  width: 18px;
+  height: 18px;
+}
+
+#viewEnglishVocab .ev-acts-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 142px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--ev-card);
+  border: 1px solid var(--ev-line);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#viewEnglishVocab .ev-acts-menu[hidden] {
+  display: none;
+}
+
+#viewEnglishVocab .ev-acts-menu button {
+  width: 100%;
+  text-align: left;
+  padding: 0.45em 0.8em;
   font-size: 0.88rem;
+  border-color: transparent;
+  border-radius: 8px;
+  white-space: nowrap;
 }
 
-#viewEnglishVocab .ev-acts button.on {
+#viewEnglishVocab .ev-acts-menu button:hover {
+  background: color-mix(in srgb, var(--ev-acc) 9%, transparent);
+  border-color: transparent;
+}
+
+#viewEnglishVocab .ev-acts-menu button.on {
   background: var(--ev-acc);
   color: var(--ev-accink);
   border-color: var(--ev-acc);
 }
 
-#viewEnglishVocab .ev-acts button.on.s {
+#viewEnglishVocab .ev-acts-menu button.on.s {
   background: var(--ev-star);
   border-color: var(--ev-star);
   color: #fff;
@@ -311,14 +398,14 @@
   display: none;
 }
 
-/* 左右切词浮动箭头 */
+/* 左右切词浮动箭头：贴视口左右边缘放置 */
 #viewEnglishVocab .ev-arr {
-  position: absolute;
+  position: fixed;
   z-index: 25;
-  top: calc(50% + 28px);
+  top: calc(50% + 30px);
   transform: translateY(-50%);
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   padding: 0;
   display: grid;
@@ -330,12 +417,16 @@
   -webkit-backdrop-filter: blur(5px);
 }
 
+body.is-ev-fullscreen #viewEnglishVocab .ev-arr {
+  top: 50%;
+}
+
 #viewEnglishVocab #evPrev {
-  left: 0;
+  left: 12px;
 }
 
 #viewEnglishVocab #evNext {
-  right: 0;
+  right: 12px;
 }
 
 #viewEnglishVocab .ev-arr svg {
@@ -348,23 +439,28 @@
   background: color-mix(in srgb, var(--ev-acc) 68%, transparent);
 }
 
+@media (max-width: 767px) {
+  #viewEnglishVocab .ev-arr {
+    top: 50%;
+  }
+}
+
 @media (max-width: 700px) {
   #viewEnglishVocab #evCard {
     max-width: calc(100vw - 32px);
   }
-  #viewEnglishVocab #evMain { width: 100%; }
 }
 
 @media (max-width: 600px) {
   #viewEnglishVocab .ev-arr {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
   }
   #viewEnglishVocab #evPrev {
-    left: 8px;
+    left: 6px;
   }
   #viewEnglishVocab #evNext {
-    right: 8px;
+    right: 6px;
   }
 }
 

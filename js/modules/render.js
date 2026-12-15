@@ -723,6 +723,11 @@ function getDifficultyBadgeClass(diff) {
         state.sharedPaperSession = null;
       }
       state.currentView = viewName;
+      document.body.classList.toggle('is-vocab-view', viewName === 'vocab');
+      if (viewName !== 'vocab') {
+        document.body.classList.remove('is-ev-fullscreen');
+        if (typeof window.syncAppFullscreenUi === 'function') window.syncAppFullscreenUi();
+      }
       try {
         localStorage.setItem(LAST_VIEW_STORAGE_KEY, viewName);
       } catch (error) {

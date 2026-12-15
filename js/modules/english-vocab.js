@@ -416,9 +416,16 @@
     if (card) {
       card.innerHTML =
         '<div class="ev-acts">' +
-        '<button type="button" class="s' + (st.star[it.id] ? ' on s' : '') + '" data-a="star">' + (st.star[it.id] ? '★ 已收藏' : '☆ 收藏') + '</button>' +
-        '<button type="button" data-a="done" class="' + (st.done[it.id] ? 'on' : '') + '">' + (st.done[it.id] ? '✓ 已掌握' : '标记已掌握') + '</button>' +
-        '<button type="button" data-a="gloss">' + (st.nog ? '显示中文' : '隐藏中文') + '</button>' +
+        (st.star[it.id] ? '<span class="ev-act-dot is-star" title="已收藏" aria-label="已收藏">★</span>' : '') +
+        (st.done[it.id] ? '<span class="ev-act-dot is-done" title="已掌握" aria-label="已掌握">✓</span>' : '') +
+        '<button type="button" class="ev-acts-trigger" data-a="acts-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="更多操作" title="更多操作">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>' +
+        '</button>' +
+        '<div class="ev-acts-menu" role="menu" hidden>' +
+          '<button type="button" role="menuitem" class="s' + (st.star[it.id] ? ' on s' : '') + '" data-a="star">' + (st.star[it.id] ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+          '<button type="button" role="menuitem" data-a="done" class="' + (st.done[it.id] ? 'on' : '') + '">' + (st.done[it.id] ? '✓ 已掌握' : '标记已掌握') + '</button>' +
+          '<button type="button" role="menuitem" data-a="gloss" class="' + (st.nog ? 'on' : '') + '">' + (st.nog ? '显示中文' : '隐藏中文') + '</button>' +
+        '</div>' +
         '</div>' +
         '<div class="ev-hd"><h1 class="ev-w" data-a="say" role="button" tabindex="0" title="点击朗读">' + esc(it.w) + '</h1><span class="ev-ph">' + esc(it.p) + '</span></div>' +
         '<div class="ev-ans">' +
@@ -544,6 +551,13 @@
     mask.classList.toggle('on', on || (drawer && drawer.classList.contains('on')));
   }
 
+  function closeActsMenu() {
+    const menu = $('#evCard .ev-acts-menu');
+    const trigger = $('#evCard .ev-acts-trigger');
+    if (menu) menu.hidden = true;
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
   function closeAll() {
     const drawer = $('#evDrawer');
     const sheet = $('#evSheet');
@@ -554,6 +568,7 @@
       sheet.setAttribute('aria-hidden', 'true');
     }
     if (mask) mask.classList.remove('on');
+    closeActsMenu();
   }
 
   function jumpFromExampleWord(el) {
@@ -602,14 +617,16 @@
       '<div id="evBar"></div>' +
       '<div class="ev-topbar">' +
         '<button id="evBtnToc" type="button" aria-label="打开目录">目录</button>' +
-        '<button id="evBtnSet" type="button" aria-label="设置">设置</button>' +
+        '<div class="ev-topbar-right">' +
+          '<button id="evBtnExitFs" type="button" aria-label="退出全屏" title="退出全屏">退出全屏</button>' +
+          '<button id="evBtnSet" type="button" aria-label="设置">设置</button>' +
+        '</div>' +
       '</div>' +
       '<div id="evMain">' +
         '<button id="evPrev" type="button" class="ev-arr" aria-label="返回上一个查看的单词" title="上一个查看记录（←）">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' +
         '</button>' +
         '<article id="evCard" aria-live="polite"></article>' +
-        '<div id="evShortcuts" aria-hidden="true">← → 翻页 · 空格 朗读</div>' +
         '<div id="evPos"><b id="evPosN"></b><span id="evPosT"></span></div>' +
         '<button id="evNext" type="button" class="ev-arr" aria-label="下一个" title="下一个（→）">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' +
@@ -689,6 +706,15 @@
       }
       const a = e.target.closest('[data-a]');
       if (!a) return;
+      if (a.dataset.a === 'acts-toggle') {
+        const menu = $('#evCard .ev-acts-menu');
+        if (menu) {
+          const willOpen = menu.hidden;
+          menu.hidden = !willOpen;
+          a.setAttribute('aria-expanded', String(willOpen));
+        }
+        return;
+      }
       const actions = {
         ans: () => {
           shown = !shown;
@@ -733,8 +759,15 @@
     $('#evQ').addEventListener('input', updToc);
     $('#evBtnToc').onclick = () => openDrawer(true);
     $('#evBtnSet').onclick = () => openSheet(true);
+    $('#evBtnExitFs').onclick = () => {
+      if (typeof window.exitAppFullscreen === 'function') window.exitAppFullscreen();
+    };
     $('#evCloseSheet').onclick = closeAll;
     $('#evMask').onclick = closeAll;
+    document.addEventListener('click', (e) => {
+      if (!isVocabActive()) return;
+      if (!e.target.closest('#evCard .ev-acts')) closeActsMenu();
+    });
     $('#evPrev').onclick = previousViewed;
     $('#evNext').onclick = () => step(1);
 
@@ -826,7 +859,14 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
       if (k === 'escape') {
-        closeAll();
+        const drawerOpen = $('#evDrawer')?.classList.contains('on');
+        const sheetOpen = $('#evSheet')?.classList.contains('on');
+        const menuOpen = $('#evCard .ev-acts-menu') && !$('#evCard .ev-acts-menu').hidden;
+        if (drawerOpen || sheetOpen || menuOpen) {
+          closeAll();
+        } else if (document.body.classList.contains('is-ev-fullscreen') && typeof window.exitAppFullscreen === 'function') {
+          window.exitAppFullscreen();
+        }
       } else if (e.key === 'ArrowRight') {
         step(1);
       } else if (e.key === 'ArrowLeft') {

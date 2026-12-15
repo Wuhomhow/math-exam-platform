@@ -1254,6 +1254,84 @@ function initEvents() {
     }
   });
 
+  // 顶栏全屏切换按钮（高频词句支持沉浸式全屏 + 浏览器原生全屏，兼容移动端 iOS）
+  const fsBtn = document.getElementById('btnToggleFullscreen');
+  const getNativeFsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  function syncAppFullscreenUi() {
+    const active = Boolean(getNativeFsEl()) || document.body.classList.contains('is-ev-fullscreen');
+    if (fsBtn) {
+      fsBtn.setAttribute('aria-pressed', String(active));
+      fsBtn.setAttribute('title', active ? '退出全屏' : '进入全屏');
+      fsBtn.setAttribute('aria-label', active ? '退出全屏' : '进入全屏');
+      fsBtn.querySelector('.fs-icon-enter')?.classList.toggle('hidden', active);
+      fsBtn.querySelector('.fs-icon-exit')?.classList.toggle('hidden', !active);
+    }
+  }
+  window.syncAppFullscreenUi = syncAppFullscreenUi;
+
+  function exitAppFullscreen() {
+    document.body.classList.remove('is-ev-fullscreen');
+    const nativeEl = getNativeFsEl();
+    if (nativeEl) {
+      const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+      if (typeof exitFn === 'function') {
+        try {
+          const ret = exitFn.call(document);
+          if (ret && typeof ret.catch === 'function') ret.catch(() => {});
+        } catch (_) {}
+      }
+    }
+    syncAppFullscreenUi();
+  }
+  window.exitAppFullscreen = exitAppFullscreen;
+
+  function toggleAppFullscreen() {
+    const isVocab = state.currentView === 'vocab';
+    const isCurrentlyFs = Boolean(getNativeFsEl()) || document.body.classList.contains('is-ev-fullscreen');
+    if (isCurrentlyFs) {
+      exitAppFullscreen();
+      return;
+    }
+    if (isVocab) {
+      document.body.classList.add('is-ev-fullscreen');
+    }
+    const el = document.documentElement;
+    const reqFn = el && (el.requestFullscreen || el.webkitRequestFullscreen);
+    if (typeof reqFn === 'function') {
+      try {
+        const ret = reqFn.call(el);
+        if (ret && typeof ret.catch === 'function') {
+          ret.catch(() => {
+            if (!isVocab && typeof showToast === 'function') {
+              showToast('当前浏览器不支持全屏模式', 'info');
+            }
+            syncAppFullscreenUi();
+          });
+        }
+      } catch (_) {
+        if (!isVocab && typeof showToast === 'function') {
+          showToast('当前浏览器不支持全屏模式', 'info');
+        }
+      }
+    } else if (!isVocab && typeof showToast === 'function') {
+      showToast('当前浏览器不支持全屏模式', 'info');
+    }
+    syncAppFullscreenUi();
+  }
+  window.toggleAppFullscreen = toggleAppFullscreen;
+
+  if (fsBtn) {
+    fsBtn.addEventListener('click', toggleAppFullscreen);
+  }
+  const onFsChange = () => {
+    if (!getNativeFsEl()) {
+      document.body.classList.remove('is-ev-fullscreen');
+    }
+    syncAppFullscreenUi();
+  };
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
   // 引导按钮（点击时按需开启漫游指引，不打断冷启动）
   const guideBtn = document.getElementById('btnOpenGuide') || document.getElementById('openGuideBtn');
   if (guideBtn) {

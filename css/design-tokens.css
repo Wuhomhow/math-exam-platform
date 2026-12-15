@@ -416,6 +416,20 @@ body {
   display: none !important;
 }
 
+/* 高频词句视图隐藏试题篮（桌面端顶栏与手机端右下角悬浮球） */
+body.is-vocab-view #btnOpenBasket,
+body.is-vocab-view #btnOpenBasketFab,
+body:has(#viewEnglishVocab:not(.hidden)) #btnOpenBasket,
+body:has(#viewEnglishVocab:not(.hidden)) #btnOpenBasketFab {
+  display: none !important;
+}
+
+/* 高频词句沉浸式全屏：隐藏全局顶栏与移动端底部导航 */
+body.is-ev-fullscreen > header.apple-glass-header,
+body.is-ev-fullscreen #mobileBottomNav {
+  display: none !important;
+}
+
 /* 手机端页面底部留出安全距离，防止被底部 Tab 栏和悬浮按钮遮挡 */
 @media (max-width: 767px) {
   #viewQuestionBank,
@@ -424,6 +438,9 @@ body {
   #viewMyPapers,
   #viewEnglishVocab {
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.is-ev-fullscreen #viewEnglishVocab {
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
   #toastContainer {
     bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;

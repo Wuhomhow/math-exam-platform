@@ -1,8 +1,9 @@
     // Ensure every choice question option carries an A./B./C./D. prefix across all views & exports.
-    (function normalizeMissingOptionLetters() {
-      if (!Array.isArray(window.QUESTION_BANK)) return;
+    function normalizeMissingOptionLetters(bank) {
+      const list = Array.isArray(bank) ? bank : window.QUESTION_BANK;
+      if (!Array.isArray(list)) return;
       const prefixRe = /^\s*(?:<[^>]+>\s*)*[A-H]\s*[.．、:：)）]/;
-      window.QUESTION_BANK.forEach(q => {
+      list.forEach(q => {
         if (!q || !Array.isArray(q.options) || q.options.length === 0) return;
         q.options = q.options.map((opt, idx) => {
           const text = String(opt == null ? '' : opt);
@@ -11,7 +12,9 @@
           return `${letter}. ${text.trim()}`;
         });
       });
-    })();
+    }
+    window.normalizeMissingOptionLetters = normalizeMissingOptionLetters;
+    normalizeMissingOptionLetters();
 
     // Build a unified grade -> semester -> imported-topic navigation from question data.
     function escapeNavText(value) {
@@ -499,6 +502,17 @@
       }).filter(Boolean);
 
       if (totalRenderedChapters === 0) {
+        if (window.__MATH_BOOTSTRAP_MODE__ && !window.__MATH_FULL_BANK_LOADED__ && !searchKw) {
+          container.innerHTML = `
+            <div class="py-4 space-y-2" aria-hidden="true">
+              <div class="skeleton-block h-7 w-full rounded-lg"></div>
+              <div class="skeleton-block h-7 w-11/12 rounded-lg"></div>
+              <div class="skeleton-block h-7 w-5/6 rounded-lg"></div>
+              <div class="pt-1 text-center text-[11px] text-[#86868B]">正在同步完整章节目录…</div>
+            </div>
+          `;
+          return;
+        }
         container.innerHTML = `
           <div class="py-8 text-center text-xs text-[#86868B]">
             未找到匹配的章节或考点
@@ -908,6 +922,7 @@
           state.sidebarGrade = p.sidebarGrade;
         }
         if (typeof p.chapterFilter === 'string') {
+          const isBootstrap = Boolean(window.__MATH_BOOTSTRAP_MODE__ && !window.__MATH_FULL_BANK_LOADED__);
           const isValidKp = p.chapterFilter.startsWith('kp:') &&
             Array.isArray(window.KNOWLEDGE_NODES) &&
             window.KNOWLEDGE_NODES.some(n => n && n.id === p.chapterFilter.slice(3));
@@ -919,7 +934,7 @@
             isValidKp ||
             isValidSection ||
             isValidChapGroup ||
-            (!isFinishedPaperChapter(p.chapterFilter) && Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.some(q => q.chapter === p.chapterFilter));
+            (!isFinishedPaperChapter(p.chapterFilter) && (isBootstrap || (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.some(q => q.chapter === p.chapterFilter))));
           state.chapterFilter = isValidChapter ? p.chapterFilter : 'all';
         }
         if (typeof p.pedagogyFilter === 'string' && ['all', 'procedural_featured', 'procedural_bank', 'comprehensive'].includes(p.pedagogyFilter)) {
@@ -950,12 +965,28 @@
         if (saved === null) return;
         const parsed = JSON.parse(saved);
         if (!Array.isArray(parsed)) return;
-        const validIds = new Set(QUESTION_BANK.map(question => question.id));
+        if (window.__MATH_BOOTSTRAP_MODE__ && !window.__MATH_FULL_BANK_LOADED__) {
+          state.selectedIds = new Set(parsed.filter(id => typeof id === 'string' && id.trim()));
+          return;
+        }
+        const validIds = new Set((window.QUESTION_BANK || []).map(question => question.id));
         state.selectedIds = new Set(parsed.filter(id => typeof id === 'string' && validIds.has(id)));
       } catch (error) {
         // Storage can be unavailable for local files or private browsing; keep the in-memory basket.
       }
     }
+
+    function revalidateMathBasketIds() {
+      if (isPhysicsSubject() || isEnglishSubject()) return;
+      if (!Array.isArray(window.QUESTION_BANK) || window.QUESTION_BANK.length === 0) return;
+      const validIds = new Set(window.QUESTION_BANK.map(q => q.id));
+      const filtered = [...state.selectedIds].filter(id => validIds.has(id));
+      if (filtered.length !== state.selectedIds.size) {
+        state.selectedIds = new Set(filtered);
+        saveBasketToStorage();
+      }
+    }
+    window.revalidateMathBasketIds = revalidateMathBasketIds;
 
     function saveBasketToStorage() {
       try {

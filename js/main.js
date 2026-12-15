@@ -1507,6 +1507,20 @@ function bootstrapApp() {
   }
   setTimeout(renderMath, 80);
 
+  // 首屏数学 30 题渲染完成后，下一帧静默启动完整数学题库后台流式加载
+  if (state.currentSubject === 'math' && !window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+    const startBgFullBank = () => {
+      if (state.currentSubject === 'math' && !window.__MATH_FULL_BANK_LOADED__) {
+        window.ensureFullMathBankLoaded().catch(() => {});
+      }
+    };
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => setTimeout(startBgFullBank, 0));
+    } else {
+      setTimeout(startBgFullBank, 0);
+    }
+  }
+
   if (!window._appHashRouterBound) {
     window._appHashRouterBound = true;
     window.addEventListener('hashchange', () => {

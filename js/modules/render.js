@@ -100,15 +100,179 @@ function getDifficultyBadgeClass(diff) {
       return promise;
     }
 
+    let _fullMathBankPromise = null;
+    function ensureFullMathBankLoaded() {
+      if (window.__MATH_FULL_BANK_LOADED__) return Promise.resolve();
+      if (_fullMathBankPromise) return _fullMathBankPromise;
+      const assets = [
+        'js/data/questions.js',
+        'js/data/question-knowledge.js',
+        'js/data/knowledge-relations.js',
+        'js/data/question-catalog-map.js'
+      ];
+      _fullMathBankPromise = Promise.all(assets.map(src => loadScriptAssetOnce(src))).then(() => {
+        window.__MATH_FULL_BANK_LOADED__ = true;
+        const loadedBank = window.QUESTION_BANK;
+        if (typeof window.normalizeMissingOptionLetters === 'function') {
+          window.normalizeMissingOptionLetters(loadedBank);
+        }
+        _ensureMathDataSnapshot();
+        if (window.__MATH_DATA_SNAPSHOT__) {
+          window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK = loadedBank;
+          window.__MATH_DATA_SNAPSHOT__.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE;
+          window.__MATH_DATA_SNAPSHOT__.QUESTION_KNOWLEDGE_MAP = window.QUESTION_KNOWLEDGE_MAP;
+          window.__MATH_DATA_SNAPSHOT__.KNOWLEDGE_RELATIONS = window.KNOWLEDGE_RELATIONS;
+          window.__MATH_DATA_SNAPSHOT__.QUESTION_CATALOG_MAP = window.QUESTION_CATALOG_MAP;
+        }
+        // Guard race: if user switched to physics while math scripts were downloading, restore physics globals
+        if (_activeDataSubject === 'physics') {
+          if (window.PHYSICS_QUESTION_BANK) window.QUESTION_BANK = window.PHYSICS_QUESTION_BANK;
+          if (window.PHYSICS_QUESTION_KNOWLEDGE) window.QUESTION_KNOWLEDGE = window.PHYSICS_QUESTION_KNOWLEDGE;
+          if (window.PHYSICS_KNOWLEDGE_RELATIONS) window.KNOWLEDGE_RELATIONS = window.PHYSICS_KNOWLEDGE_RELATIONS;
+          if (window.PHYSICS_QUESTION_CATALOG_MAP) window.QUESTION_CATALOG_MAP = window.PHYSICS_QUESTION_CATALOG_MAP;
+          return;
+        }
+        window._pedagogyTagCache = null;
+        if (typeof window.clearSimilarityCache === 'function') window.clearSimilarityCache();
+        if (window.GraphData && typeof window.GraphData.init === 'function') {
+          window.GraphData.init();
+          window._graphDataInitialized = true;
+        }
+        if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.invalidateCache === 'function') {
+          window.CurriculumCatalogService.invalidateCache();
+        }
+        if (typeof window.revalidateMathBasketIds === 'function') {
+          window.revalidateMathBasketIds();
+        }
+        if (typeof isEnglishSubject !== 'function' || !isEnglishSubject()) {
+          if (typeof buildChapterNavigation === 'function') buildChapterNavigation();
+          if (typeof syncUiToState === 'function') syncUiToState();
+          if (typeof updateStats === 'function') updateStats();
+          if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
+          if (state.currentView === 'bank') {
+            renderQuestionList();
+          } else if (state.currentView === 'paper') {
+            renderPaper();
+          } else if (state.currentView === 'myPapers' && window.MyPapersModule && typeof window.MyPapersModule.render === 'function') {
+            window.MyPapersModule.render();
+          } else if (state.currentView === 'graph' && window.GraphFilter && window._graphModulesInitialized) {
+            window.GraphFilter.refreshAllViews({ keepNetworkTransform: true });
+            setTimeout(renderMath, 50);
+          }
+        }
+        // Idle-warm procedural data after full bank settles so 举一反三 & 程序性知识 feel instant
+        const warmProc = () => {
+          if (!window.__MATH_PROCEDURAL_DATA_LOADED__) {
+            ensureProceduralDataLoaded().catch(() => {});
+          }
+        };
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(warmProc, { timeout: 3000 });
+        } else {
+          setTimeout(warmProc, 1500);
+        }
+      }).catch((err) => {
+        _fullMathBankPromise = null;
+        console.error(err);
+        if (typeof showToast === 'function') showToast('完整题库加载失败，请刷新重试', 'warn');
+        throw err;
+      });
+      return _fullMathBankPromise;
+    }
+    window.ensureFullMathBankLoaded = ensureFullMathBankLoaded;
+
+    let _proceduralDataPromise = null;
+    function ensureProceduralDataLoaded() {
+      if (window.__MATH_PROCEDURAL_DATA_LOADED__) return Promise.resolve();
+      if (_proceduralDataPromise) return _proceduralDataPromise;
+      const assets = [
+        'js/data/procedural-knowledge.js',
+        'js/data/question-procedures.js'
+      ];
+      _proceduralDataPromise = Promise.all(assets.map(src => loadScriptAssetOnce(src))).then(() => {
+        window.__MATH_PROCEDURAL_DATA_LOADED__ = true;
+        _ensureMathDataSnapshot();
+        if (window.__MATH_DATA_SNAPSHOT__) {
+          window.__MATH_DATA_SNAPSHOT__.PROCEDURAL_KNOWLEDGE = window.PROCEDURAL_KNOWLEDGE;
+          window.__MATH_DATA_SNAPSHOT__.QUESTION_PROCEDURES = window.QUESTION_PROCEDURES;
+        }
+        if (_activeDataSubject === 'physics') {
+          if (window.PHYSICS_PROCEDURAL_KNOWLEDGE) window.PROCEDURAL_KNOWLEDGE = window.PHYSICS_PROCEDURAL_KNOWLEDGE;
+          if (window.PHYSICS_QUESTION_PROCEDURES) window.QUESTION_PROCEDURES = window.PHYSICS_QUESTION_PROCEDURES;
+          return;
+        }
+        window._pedagogyTagCache = null;
+        if (typeof window.clearSimilarityCache === 'function') window.clearSimilarityCache();
+        if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.invalidateCache === 'function') {
+          window.CurriculumCatalogService.invalidateCache();
+        }
+        if ((typeof isEnglishSubject !== 'function' || !isEnglishSubject()) && (typeof isPhysicsSubject !== 'function' || !isPhysicsSubject())) {
+          if (state.currentView === 'bank' && typeof state.chapterFilter === 'string' && (state.chapterFilter.startsWith('proc:') || state.chapterFilter.startsWith('section:') || state.chapterFilter.startsWith('kp:'))) {
+            renderQuestionList();
+          } else if (state.currentView === 'procedural' && window.ProceduralView && typeof window.ProceduralView.render === 'function') {
+            window.ProceduralView.render();
+          }
+        }
+      }).catch((err) => {
+        _proceduralDataPromise = null;
+        console.error(err);
+        throw err;
+      });
+      return _proceduralDataPromise;
+    }
+    window.ensureProceduralDataLoaded = ensureProceduralDataLoaded;
+
+    let _spotlightPromise = null;
+    function ensureSpotlightLoaded() {
+      if (window.ClassroomSpotlight && !window.ClassroomSpotlight.__isLazyProxy) {
+        return Promise.resolve(window.ClassroomSpotlight);
+      }
+      if (_spotlightPromise) return _spotlightPromise;
+      _spotlightPromise = (async () => {
+        await loadScriptAssetOnce('js/modules/spotlight-ink.js');
+        await loadScriptAssetOnce('js/modules/spotlight.js');
+        return window.ClassroomSpotlight;
+      })().catch((err) => {
+        _spotlightPromise = null;
+        console.error(err);
+        if (typeof showToast === 'function') showToast('课堂投屏模块加载失败，请重试', 'warn');
+        throw err;
+      });
+      return _spotlightPromise;
+    }
+    window.ensureSpotlightLoaded = ensureSpotlightLoaded;
+
+    if (!window.ClassroomSpotlight) {
+      window.ClassroomSpotlight = {
+        __isLazyProxy: true,
+        open(...args) {
+          return ensureSpotlightLoaded().then((mod) => {
+            if (mod && !mod.__isLazyProxy && typeof mod.open === 'function') {
+              return mod.open(...args);
+            }
+          });
+        },
+        resolvePaperScopeKey(paperId) {
+          return paperId ? `paper:${paperId}` : 'paper:default';
+        }
+      };
+    }
+
     let _graphModulesPromise = null;
     function ensureGraphModulesLoaded() {
-      if (window.GraphFilter && window._graphModulesInitialized) return Promise.resolve();
+      const needMathFull = !(typeof isPhysicsSubject === 'function' && isPhysicsSubject()) && !window.__MATH_FULL_BANK_LOADED__;
+      if (window.GraphFilter && window._graphModulesInitialized && !needMathFull) return Promise.resolve();
       if (_graphModulesPromise) return _graphModulesPromise;
       setLazyLoadingStatus('viewKnowledgeGraph', '正在加载知识图谱…', true);
       _graphModulesPromise = (async () => {
-        await loadScriptAssetOnce('js/modules/knowledge-graph/graph-filter.js');
-        await loadScriptAssetOnce('js/modules/knowledge-graph/graph-tree.js');
-        await loadScriptAssetOnce('js/modules/knowledge-graph/graph-network.js');
+        await Promise.all([
+          needMathFull ? ensureFullMathBankLoaded() : Promise.resolve(),
+          (async () => {
+            await loadScriptAssetOnce('js/modules/knowledge-graph/graph-filter.js');
+            await loadScriptAssetOnce('js/modules/knowledge-graph/graph-tree.js');
+            await loadScriptAssetOnce('js/modules/knowledge-graph/graph-network.js');
+          })()
+        ]);
         if (!window._graphModulesInitialized) {
           if (window.GraphData && !window._graphDataInitialized) {
             window.GraphData.init();
@@ -200,7 +364,9 @@ function getDifficultyBadgeClass(diff) {
 
     let _proceduralModulesPromise = null;
     function ensureProceduralModulesLoaded(targetProcedureId) {
-      if (window.ProceduralView && window._proceduralModulesInitialized) {
+      const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      const needMathData = !isPhy && (!window.__MATH_FULL_BANK_LOADED__ || !window.__MATH_PROCEDURAL_DATA_LOADED__);
+      if (window.ProceduralView && window._proceduralModulesInitialized && !needMathData) {
         return targetProcedureId ? loadProceduralDemoById(targetProcedureId).then(() => {}) : Promise.resolve();
       }
       if (_proceduralModulesPromise) return _proceduralModulesPromise;
@@ -214,8 +380,10 @@ function getDifficultyBadgeClass(diff) {
         if (wasPhysics && window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS) {
           window.PROCEDURAL_DYNAMIC_DEMOS = window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS;
         }
-        // 并行加载：procedural-view.js (152KB) + 当前小节 JSON 分片 (约 7KB)，不再等待 1.7MB 全量文件！
+        // 并行加载：完整数学题库/程序性数据（如未就绪） + procedural-view.js + 当前小节 JSON 分片
         await Promise.all([
+          !wasPhysics ? ensureFullMathBankLoaded() : Promise.resolve(),
+          !wasPhysics ? ensureProceduralDataLoaded() : Promise.resolve(),
           loadScriptAssetOnce('js/modules/procedural/procedural-view.js'),
           pid ? loadProceduralDemoById(pid) : Promise.resolve()
         ]);
@@ -235,7 +403,7 @@ function getDifficultyBadgeClass(diff) {
     }
     window.ensureProceduralModulesLoaded = ensureProceduralModulesLoaded;
 
-    // 悬停或首屏空闲时静默预热程序性知识模块与上次访问的小节分片（点击秒开）
+    // 悬停/触碰导航时预热程序性知识模块（不再用定时器与首屏完整题库抢带宽）
     function scheduleProceduralPrewarm() {
       const prewarm = () => {
         if (window._proceduralModulesInitialized || _proceduralModulesPromise) return;
@@ -245,11 +413,6 @@ function getDifficultyBadgeClass(diff) {
       };
       document.getElementById('navProceduralBtn')?.addEventListener('pointerenter', prewarm, { once: true });
       document.getElementById('mobileNavProcedural')?.addEventListener('touchstart', prewarm, { once: true, passive: true });
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(prewarm, { timeout: 3500 });
-      } else {
-        setTimeout(prewarm, 2200);
-      }
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', scheduleProceduralPrewarm, { once: true });
@@ -623,6 +786,9 @@ function getDifficultyBadgeClass(diff) {
 
       if (next === 'math' || next === 'physics') {
         activateSubjectDataContext(next);
+        if (next === 'math' && !window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+          window.ensureFullMathBankLoaded().catch(() => {});
+        }
       }
 
       state.currentSubject = next;
@@ -801,6 +967,11 @@ function getDifficultyBadgeClass(diff) {
           if (state.currentView === 'bank') renderQuestionList();
           if (state.currentView === 'paper') renderPaper();
         }).catch(() => {});
+      }
+      if (!isEnglishSubject() && !isPhysicsSubject() && !window.__MATH_FULL_BANK_LOADED__ && (viewName === 'myPapers' || viewName === 'paper')) {
+        if (typeof window.ensureFullMathBankLoaded === 'function') {
+          window.ensureFullMathBankLoaded().catch(() => {});
+        }
       }
       if (viewName === 'myPapers' && window.MyPapersModule && typeof window.MyPapersModule.render === 'function') {
         window.MyPapersModule.render();
@@ -1186,7 +1357,13 @@ function getDifficultyBadgeClass(diff) {
 
       // Dynamically update type & difficulty filter counts based on selected chapter
       const allQuestionCountEl = document.getElementById('allQuestionCount');
-      if (allQuestionCountEl) allQuestionCountEl.textContent = `${QUESTION_BANK.length} 题`;
+      if (allQuestionCountEl) {
+        const isPhyCount = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+        const metaTotal = (!isPhyCount && !window.__MATH_FULL_BANK_LOADED__ && window.__MATH_BOOTSTRAP_META__)
+          ? window.__MATH_BOOTSTRAP_META__.totalCount
+          : QUESTION_BANK.length;
+        allQuestionCountEl.textContent = `${metaTotal} 题`;
+      }
 
       if ((!window._bankChapterGroupMap || window._bankChapterGroupMap.size === 0) && typeof buildChapterNavigation === 'function') {
         buildChapterNavigation();
@@ -1252,15 +1429,23 @@ function getDifficultyBadgeClass(diff) {
                 return q.chapter === state.chapterFilter;
               });
       const isPhySub = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      const bootstrapMeta = (!isPhySub && !window.__MATH_FULL_BANK_LOADED__ && window.__MATH_BOOTSTRAP_META__)
+        ? window.__MATH_BOOTSTRAP_META__
+        : null;
       const typeMap = { all: chapPool.length, choice: 0, blank: 0, judge: 0, draw: 0, experiment: 0, calc: 0, comprehensive: 0 };
       const diffMap = { all: chapPool.length, '容易': 0, '较易': 0, '中等': 0, '较难': 0 };
-      chapPool.forEach(q => {
-        const qt = normalizeQuestionType(q);
-        q.type = qt;
-        if (typeMap[qt] !== undefined) typeMap[qt]++;
-        const d = normalizeDifficulty(q.difficulty);
-        if (diffMap[d] !== undefined) diffMap[d]++;
-      });
+      if (bootstrapMeta && state.chapterFilter === 'all' && bootstrapMeta.typeCounts && bootstrapMeta.diffCounts) {
+        Object.assign(typeMap, bootstrapMeta.typeCounts);
+        Object.assign(diffMap, bootstrapMeta.diffCounts);
+      } else {
+        chapPool.forEach(q => {
+          const qt = normalizeQuestionType(q);
+          q.type = qt;
+          if (typeMap[qt] !== undefined) typeMap[qt]++;
+          const d = normalizeDifficulty(q.difficulty);
+          if (diffMap[d] !== undefined) diffMap[d]++;
+        });
+      }
       const typeLabels = isPhySub
         ? { all: '全部', choice: '单选题', blank: '填空题', draw: '作图题', experiment: '实验探究题', calc: '计算题', comprehensive: '综合能力题' }
         : { all: '全部', choice: '单选题', blank: '填空题', judge: '判断题', calc: '解答题' };
@@ -1288,12 +1473,35 @@ function getDifficultyBadgeClass(diff) {
       const { totalPages, startIndex } = pageData;
       const pageQuestions = sortedQuestions.slice(startIndex, startIndex + pageData.pageSize);
 
+      const isDefaultBootstrapPage = Boolean(
+        bootstrapMeta &&
+        state.chapterFilter === 'all' &&
+        state.typeFilter === 'all' &&
+        state.diffFilter === 'all' &&
+        !state.searchKeyword &&
+        state.currentPage === 1 &&
+        sortMode === 'default'
+      );
+
       const summaryEl = document.getElementById('bankResultSummary');
       if (summaryEl) {
-        summaryEl.removeAttribute('aria-busy');
-        summaryEl.innerHTML = filtered.length > 0
-          ? `共 <b class="text-[#1D1D1F]">${filtered.length.toLocaleString()}</b> 题 · 第 <b class="text-[#1D1D1F]">${state.currentPage}</b>/${Math.max(1, totalPages)} 页`
-          : '共 <b class="text-[#1D1D1F]">0</b> 题';
+        if (bootstrapMeta) {
+          if (isDefaultBootstrapPage) {
+            summaryEl.removeAttribute('aria-busy');
+            summaryEl.innerHTML = `共 <b class="text-[#1D1D1F]">${bootstrapMeta.totalCount.toLocaleString()}</b> 题 · 首屏已就绪，完整题库后台加载中…`;
+          } else {
+            summaryEl.setAttribute('aria-busy', 'true');
+            summaryEl.innerHTML = '正在同步完整题库以匹配筛选条件…';
+          }
+          if (typeof window.ensureFullMathBankLoaded === 'function') {
+            window.ensureFullMathBankLoaded().catch(() => {});
+          }
+        } else {
+          summaryEl.removeAttribute('aria-busy');
+          summaryEl.innerHTML = filtered.length > 0
+            ? `共 <b class="text-[#1D1D1F]">${filtered.length.toLocaleString()}</b> 题 · 第 <b class="text-[#1D1D1F]">${state.currentPage}</b>/${Math.max(1, totalPages)} 页`
+            : '共 <b class="text-[#1D1D1F]">0</b> 题';
+        }
       }
 
       const pagEl = document.getElementById('questionPagination');
@@ -1306,9 +1514,22 @@ function getDifficultyBadgeClass(diff) {
       if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.searchKeyword);
       const toggleAnaText = document.getElementById('togglePageAnalysisText');
       if (toggleAnaText) toggleAnaText.textContent = state.pageAnalysisExpanded ? '收起本页解析' : '展开本页解析';
-      renderActiveFilterSummaryBar(filtered.length);
+      renderActiveFilterSummaryBar(bootstrapMeta && isDefaultBootstrapPage ? bootstrapMeta.totalCount : filtered.length);
 
       if (filtered.length === 0) {
+        if (bootstrapMeta) {
+          container.innerHTML = `
+            <div class="tidian-skeleton-card" aria-hidden="true"><div class="tidian-skeleton-head"><span class="tidian-skeleton-bar is-badge"></span><span class="tidian-skeleton-bar is-action"></span></div><div class="tidian-skeleton-bar is-line"></div><div class="tidian-skeleton-bar is-line-short"></div></div>
+            <div class="tidian-skeleton-card" aria-hidden="true"><div class="tidian-skeleton-head"><span class="tidian-skeleton-bar is-badge"></span><span class="tidian-skeleton-bar is-action"></span></div><div class="tidian-skeleton-bar is-line"></div><div class="tidian-skeleton-bar is-line-short"></div></div>
+            <div class="tidian-skeleton-card" aria-hidden="true"><div class="tidian-skeleton-head"><span class="tidian-skeleton-bar is-badge"></span><span class="tidian-skeleton-bar is-action"></span></div><div class="tidian-skeleton-bar is-line"></div><div class="tidian-skeleton-bar is-line-short"></div></div>
+          `;
+          emptyState.classList.add('hidden');
+          if (pagEl) pagEl.classList.add('hidden');
+          if (typeof window.ensureFullMathBankLoaded === 'function') {
+            window.ensureFullMathBankLoaded().catch(() => {});
+          }
+          return;
+        }
         container.innerHTML = procBannerHtml;
         emptyState.classList.remove('hidden');
         if (pagEl) pagEl.classList.add('hidden');
@@ -1584,6 +1805,18 @@ function getDifficultyBadgeClass(diff) {
     function openSimilarQuestionsModal(questionId, qNumber = '', options = {}) {
       const modal = document.getElementById('similarQuestionsModal');
       if (!modal) return;
+      const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      if (!isPhy && (!window.__MATH_FULL_BANK_LOADED__ || !window.__MATH_PROCEDURAL_DATA_LOADED__)) {
+        if (typeof showToast === 'function') showToast('正在加载完整题库与变式索引…', 'info');
+        Promise.all([
+          typeof window.ensureFullMathBankLoaded === 'function' ? window.ensureFullMathBankLoaded() : Promise.resolve(),
+          typeof window.ensureProceduralDataLoaded === 'function' ? window.ensureProceduralDataLoaded() : Promise.resolve()
+        ]).then(() => {
+          if (typeof isPhysicsSubject === 'function' && isPhysicsSubject()) return;
+          openSimilarQuestionsModal(questionId, qNumber, options);
+        }).catch(() => {});
+        return;
+      }
       const originQ = QUESTION_BANK.find(q => q.id === questionId);
       if (!originQ) return;
 
@@ -2160,36 +2393,43 @@ function getDifficultyBadgeClass(diff) {
       }
     }
 
-    // Load backup screenshot CDN on demand only when primary CDN failed
-    function loadFallbackScriptOnce(globalName, fallbackUrl) {
-      if (!fallbackUrl || window[globalName]) return Promise.resolve();
-      if (window._fallbackScriptPromises && window._fallbackScriptPromises[globalName]) {
+    // Load screenshot CDN engines on demand (primary -> fallback CDN)
+    function loadScriptUrlWithFallback(globalName, urls) {
+      if (window[globalName]) return Promise.resolve();
+      window._fallbackScriptPromises = window._fallbackScriptPromises || {};
+      if (window._fallbackScriptPromises[globalName]) {
         return window._fallbackScriptPromises[globalName];
       }
-      window._fallbackScriptPromises = window._fallbackScriptPromises || {};
-      window._fallbackScriptPromises[globalName] = new Promise((resolve) => {
-        const script = document.createElement('script');
-        script.src = fallbackUrl;
-        script.async = true;
-        script.onload = () => resolve();
-        script.onerror = () => resolve();
-        setTimeout(resolve, 6000);
-        document.head.appendChild(script);
-      });
+      const list = Array.isArray(urls) ? urls.filter(Boolean) : [];
+      window._fallbackScriptPromises[globalName] = (async () => {
+        for (const url of list) {
+          if (window[globalName]) return;
+          await new Promise((resolve) => {
+            const script = document.createElement('script');
+            script.src = url;
+            script.async = true;
+            const timer = setTimeout(resolve, 6000);
+            script.onload = () => { clearTimeout(timer); resolve(); };
+            script.onerror = () => { clearTimeout(timer); resolve(); };
+            document.head.appendChild(script);
+          });
+          if (window[globalName]) return;
+        }
+      })();
       return window._fallbackScriptPromises[globalName];
     }
 
     async function ensureScreenshotEnginesReady() {
-      const checks = [
-        { name: 'htmlToImage', selector: 'script[data-fallback-lib="htmlToImage"]' },
-        { name: 'html2canvas', selector: 'script[data-fallback-lib="html2canvas"]' }
-      ];
-      await Promise.all(checks.map(item => {
-        if (window[item.name]) return Promise.resolve();
-        const tag = document.querySelector(item.selector);
-        const fallbackUrl = tag ? tag.getAttribute('data-fallback-src') : '';
-        return loadFallbackScriptOnce(item.name, fallbackUrl);
-      }));
+      await Promise.all([
+        loadScriptUrlWithFallback('htmlToImage', [
+          'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js',
+          'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js'
+        ]),
+        loadScriptUrlWithFallback('html2canvas', [
+          'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+          'https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+        ])
+      ]);
     }
 
     // Generate PNG Blob of any card/panel across 3 fallback engines (html-to-image primary)

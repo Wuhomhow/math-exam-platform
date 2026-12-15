@@ -129,13 +129,17 @@
     const extracted = extractShareHashFromText(hashStr);
     if (!extracted) return null;
     const rest = extracted.slice('#/share/'.length);
-    const mathById = new Map((window.QUESTION_BANK || []).map(q => [q.id, q]));
 
     // 1. 平台精选卷短链: #/share/f/<id>
     if (rest.startsWith('f/')) {
       const fid = decodeURIComponent(rest.slice(2));
-      const featuredList = typeof window.getAllFeaturedPapers === 'function' ? window.getAllFeaturedPapers() : [];
-      const found = featuredList.find(p => p.id === fid);
+      let featuredList = typeof window.getAllFeaturedPapers === 'function' ? window.getAllFeaturedPapers() : [];
+      let found = featuredList.find(p => p.id === fid);
+      if (!found && !window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+        await window.ensureFullMathBankLoaded();
+        featuredList = typeof window.getAllFeaturedPapers === 'function' ? window.getAllFeaturedPapers() : [];
+        found = featuredList.find(p => p.id === fid);
+      }
       if (!found) {
         throw new Error('未找到对应的平台精选试卷，可能链接已失效');
       }
@@ -145,10 +149,15 @@
         await window.ensureEnglishBankLoaded();
       } else if (isPhy && typeof window.ensurePhysicsDataLoaded === 'function') {
         await window.ensurePhysicsDataLoaded();
+      } else if (!window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+        await window.ensureFullMathBankLoaded();
       }
+      const mathSrc = (window.__MATH_DATA_SNAPSHOT__ && Array.isArray(window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK))
+        ? window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK
+        : (window.QUESTION_BANK || []);
       const idSet = isEn
         ? new Set((window.ENGLISH_QUESTION_BANK || []).map(it => it.id))
-        : (isPhy ? new Set((window.PHYSICS_QUESTION_BANK || []).map(it => it.id)) : mathById);
+        : (isPhy ? new Set((window.PHYSICS_QUESTION_BANK || []).map(it => it.id)) : new Set(mathSrc.map(q => q.id)));
       const validIds = (found.questionIds || []).filter(id => idSet.has(id));
       return {
         id: found.id,
@@ -181,10 +190,15 @@
       await window.ensureEnglishBankLoaded();
     } else if (isPhy && typeof window.ensurePhysicsDataLoaded === 'function') {
       await window.ensurePhysicsDataLoaded();
+    } else if (!window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+      await window.ensureFullMathBankLoaded();
     }
+    const mathSrc = (window.__MATH_DATA_SNAPSHOT__ && Array.isArray(window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK))
+      ? window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK
+      : (window.QUESTION_BANK || []);
     const idSet = isEn
       ? new Set((window.ENGLISH_QUESTION_BANK || []).map(it => it.id))
-      : (isPhy ? new Set((window.PHYSICS_QUESTION_BANK || []).map(it => it.id)) : mathById);
+      : (isPhy ? new Set((window.PHYSICS_QUESTION_BANK || []).map(it => it.id)) : new Set(mathSrc.map(q => q.id)));
     const validIds = data.q.filter(id => typeof id === 'string' && idSet.has(id));
     if (validIds.length === 0) {
       throw new Error('分享试卷中的题目均不在当前题库中');
@@ -217,18 +231,22 @@
 
   function ensureQrLibraryLoaded() {
     if (typeof window.qrcode === 'function') return Promise.resolve(true);
+    const urls = [
+      'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'
+    ];
     return new Promise(resolve => {
-      const fallbackUrl = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
-      const existing = document.querySelector(`script[src="${fallbackUrl}"]`);
-      if (existing) {
-        setTimeout(() => resolve(typeof window.qrcode === 'function'), 400);
-        return;
-      }
-      const s = document.createElement('script');
-      s.src = fallbackUrl;
-      s.onload = () => resolve(typeof window.qrcode === 'function');
-      s.onerror = () => resolve(false);
-      document.head.appendChild(s);
+      const tryLoad = (idx) => {
+        if (typeof window.qrcode === 'function') return resolve(true);
+        if (idx >= urls.length) return resolve(false);
+        const url = urls[idx];
+        const s = document.createElement('script');
+        s.src = url;
+        s.onload = () => resolve(typeof window.qrcode === 'function');
+        s.onerror = () => tryLoad(idx + 1);
+        document.head.appendChild(s);
+      };
+      tryLoad(0);
     });
   }
 

@@ -16,15 +16,11 @@
     })();
   </script>
   <link rel="stylesheet" href="css/tailwind.css">
-  <!-- KaTeX for Math rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-  <!-- Question Card Screenshot Engines (html-to-image primary, html2canvas fallback; backup CDNs loaded on demand) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" data-fallback-lib="htmlToImage" data-fallback-src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" data-fallback-lib="html2canvas" data-fallback-src="https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <!-- QR Code Generator for Paper Sharing -->
-  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" data-fallback-lib="qrcode" data-fallback-src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <!-- KaTeX for Math rendering (non-blocking CSS + deferred JS; fallback math renders immediately) -->
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous"></noscript>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.renderMath && window.renderMath()"></script>
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/design-tokens.css">
@@ -929,15 +925,10 @@
   </div>
 
   <!-- INLINE DATA & APPLICATION LOGIC -->
-  <!-- 1. 首屏必需的数据与模块 -->
-  <script defer src="js/data/questions.js"></script>
+  <!-- 1. 首屏轻量数据（完整 16.6MB 题库、图谱关联、程序性知识数据均在首屏渲染后按需/后台加载） -->
+  <script defer src="js/data/questions-bootstrap.js"></script>
   <script defer src="js/data/knowledge-nodes.js"></script>
-  <script defer src="js/data/knowledge-relations.js"></script>
-  <script defer src="js/data/question-knowledge.js"></script>
-  <script defer src="js/data/procedural-knowledge.js"></script>
-  <script defer src="js/data/question-procedures.js"></script>
   <script defer src="js/data/curriculum-catalog.js"></script>
-  <script defer src="js/data/question-catalog-map.js"></script>
 
   <!-- 2. 状态管理与存储 -->
   <script defer src="js/modules/state.js"></script>
@@ -955,14 +946,12 @@
   <script defer src="js/modules/knowledge-graph/graph-data.js"></script>
   <script defer src="js/modules/knowledge-graph/graph-detail.js"></script>
 
-  <!-- 5. 业务视图渲染与课堂投屏模块 -->
+  <!-- 5. 业务视图渲染模块（课堂投屏 spotlight / spotlight-ink 按需加载） -->
   <script defer src="js/modules/english-bank.js"></script>
   <script defer src="js/modules/paper-word-pages.js"></script>
   <script defer src="js/modules/render.js"></script>
   <script defer src="js/modules/paper-share.js"></script>
   <script defer src="js/modules/my-papers.js"></script>
-  <script defer src="js/modules/spotlight-ink.js"></script>
-  <script defer src="js/modules/spotlight.js"></script>
 
   <!-- 6. 事件绑定与主程序启动 -->
   <script defer src="js/main.js"></script>

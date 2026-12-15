@@ -1113,7 +1113,7 @@
     const imageZoom = Number(raw.imageZoom);
     const padX = Number(raw.padX);
     const padY = Number(raw.padY);
-    return {
+    const out = {
       refWidth: Math.round(refWidth),
       refHeight: Number.isFinite(refHeight) && refHeight > 0 ? Math.round(refHeight) : 0,
       isSplit: Boolean(raw.isSplit),
@@ -1126,6 +1126,647 @@
       padX: Number.isFinite(padX) && padX >= 0 && padX <= 80 ? Math.round(padX) : (raw.isSplit ? 28 : 40),
       padY: Number.isFinite(padY) && padY >= 0 && padY <= 80 ? Math.round(padY) : (raw.isSplit ? 28 : 40)
     };
+    if (Array.isArray(raw.anchors) && raw.anchors.length > 0) {
+      const cleanAnchors = [];
+      for (let i = 0; i < Math.min(raw.anchors.length, 480); i++) {
+        const a = raw.anchors[i];
+        if (!a || typeof a !== 'object' || typeof a.k !== 'string' || !a.k) continue;
+        const x = Number(a.x), y = Number(a.y), w = Number(a.w), h = Number(a.h);
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) continue;
+        cleanAnchors.push({
+          k: String(a.k).slice(0, 28),
+          x: roundNum(x, 1),
+          y: roundNum(y, 1),
+          w: roundNum(w, 1),
+          h: roundNum(h, 1)
+        });
+      }
+      if (cleanAnchors.length > 0) out.anchors = cleanAnchors;
+    }
+    return out;
+  }
+
+  // ========================================================================
+  // 题干 DOM 语义锚点捕获与流式重排映射引擎（Semantic DOM-Flow Ink Reflow）
+  // 解决切换「单栏居中」<->「左题右板」、拖拽分屏条、调字号或展开解析后题干换行导致手写圈画错位的问题
+  // ========================================================================
+  function collectCardLayoutAnchors(cardEl) {
+    if (!cardEl || typeof cardEl.getBoundingClientRect !== 'function') return [];
+    const hostRect = cardEl.getBoundingClientRect();
+    if (!hostRect || hostRect.width < 40 || hostRect.height < 20) return [];
+    const doc = cardEl.ownerDocument || (typeof document !== 'undefined' ? document : null);
+    if (!doc) return [];
+
+    const anchors = [];
+    const toLocal = (r) => ({
+      x: roundNum(r.left - hostRect.left, 1),
+      y: roundNum(r.top - hostRect.top, 1),
+      w: roundNum(Math.max(1, r.width), 1),
+      h: roundNum(Math.max(1, r.height), 1)
+    });
+
+    // 1. 题目配图 / 插图块
+    const imgs = cardEl.querySelectorAll('img:not(.spotlight-ink-export-mirror)');
+    let imgIdx = 0;
+    imgs.forEach((img) => {
+      if (img.closest('[data-html2canvas-ignore="true"]')) return;
+      const r = img.getBoundingClientRect();
+      if (r.width >= 8 && r.height >= 8) {
+        anchors.push(Object.assign({ k: `img:${imgIdx}` }, toLocal(r)));
+      }
+      imgIdx++;
+    });
+
+    // 2. 选择题选项 / 英语小题卡块（同时记住内部子块，避免与正文散字锚点重复）
+    const optNodes = cardEl.querySelectorAll('.spotlight-option-item, .sp-en-subq-card');
+    const optNodeList = [];
+    optNodes.forEach((optEl, idx) => {
+      const r = optEl.getBoundingClientRect();
+      if (r.width >= 12 && r.height >= 10) {
+        anchors.push(Object.assign({ k: `opt:${idx}` }, toLocal(r)));
+        optNodeList.push({ el: optEl, prefix: `o${idx}:` });
+      }
+    });
+
+    // 3. 解析框整体锚点
+    const revBox = cardEl.querySelector('.spotlight-reveal-box');
+    if (revBox) {
+      const r = revBox.getBoundingClientRect();
+      if (r.width >= 12 && r.height >= 12) {
+        anchors.push(Object.assign({ k: 'rev:0' }, toLocal(r)));
+      }
+    }
+
+    // 4. 精细化文本与 KaTeX 公式原子锚点（支持同一行公式/文字折行到下一行后，下划线与圈画精准跟随！）
+    const extractAtomicRectsInContainer = (rootEl, keyPrefix, budget) => {
+      if (!rootEl || budget <= 0) return 0;
+      let added = 0;
+      let kIdx = 0;
+      let tIdx = 0;
+
+      // 4a. KaTeX 公式块：优先按顶层运算符（+ / - / = / 逗号）切分为子项锚点，使跨行长多项式也能逐项对齐；不跨行短公式作为整体锚点
+      const katexEls = rootEl.querySelectorAll('.katex');
+      katexEls.forEach((kEl) => {
+        if (added >= budget) return;
+        if (kEl.closest('[data-html2canvas-ignore="true"]')) return;
+        if (rootEl === cardEl && (kEl.closest('.spotlight-option-item') || kEl.closest('.sp-en-subq-card') || kEl.closest('.spotlight-reveal-box'))) {
+          return;
+        }
+        const htmlBase = kEl.querySelector('.katex-html') || kEl;
+        const bases = htmlBase.querySelectorAll(':scope > .base');
+        if (bases.length > 1) {
+          bases.forEach((bEl, bIdx) => {
+            if (added >= budget) return;
+            const br = bEl.getBoundingClientRect();
+            if (br.width >= 3 && br.height >= 4) {
+              anchors.push(Object.assign({ k: `${keyPrefix}kb:${kIdx}.${bIdx}` }, toLocal(br)));
+              added++;
+            }
+          });
+        } else {
+          const kr = htmlBase.getBoundingClientRect();
+          if (kr.width >= 3 && kr.height >= 4) {
+            anchors.push(Object.assign({ k: `${keyPrefix}k:${kIdx}` }, toLocal(kr)));
+            added++;
+          }
+        }
+        kIdx++;
+      });
+
+      // 4b. 纯文本字符/词组 Range 锚点（自动跳过 .katex / script / style / 忽略按钮）
+      if (typeof doc.createTreeWalker === 'function' && typeof doc.createRange === 'function') {
+        const NF = typeof NodeFilter !== 'undefined' ? NodeFilter : { SHOW_TEXT: 4, FILTER_ACCEPT: 1, FILTER_REJECT: 2 };
+        const walker = doc.createTreeWalker(rootEl, NF.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node || !node.nodeValue || !node.nodeValue.trim()) return NF.FILTER_REJECT;
+            const p = node.parentElement;
+            if (!p) return NF.FILTER_REJECT;
+            if (p.closest('.katex, script, style, svg, canvas, [data-html2canvas-ignore="true"]')) return NF.FILTER_REJECT;
+            if (rootEl === cardEl && p.closest('.spotlight-option-item, .sp-en-subq-card, .spotlight-reveal-box')) return NF.FILTER_REJECT;
+            return NF.FILTER_ACCEPT;
+          }
+        });
+
+        const range = doc.createRange();
+        let tNode;
+        while ((tNode = walker.nextNode()) && added < budget) {
+          const str = tNode.nodeValue;
+          // 将连续的英文单词/数字聚合成词块，中文字符与关键标点按 1~2 字粒度采样，兼顾精度与轻量
+          const tokenRe = /[A-Za-z0-9_.'-]+|[\u4e00-\u9fff]{1,2}|[^\s]/g;
+          let m;
+          while ((m = tokenRe.exec(str)) !== null && added < budget) {
+            const start = m.index;
+            const end = start + m[0].length;
+            try {
+              range.setStart(tNode, start);
+              range.setEnd(tNode, end);
+              const rects = range.getClientRects();
+              if (rects && rects.length > 0) {
+                const r0 = rects[0];
+                if (r0.width >= 2 && r0.height >= 4) {
+                  anchors.push(Object.assign({ k: `${keyPrefix}t:${tIdx}` }, toLocal(r0)));
+                  added++;
+                }
+              }
+            } catch (_) {}
+            tIdx++;
+          }
+        }
+      }
+      return added;
+    };
+
+    const usedStemBudget = extractAtomicRectsInContainer(cardEl, 's:', 260);
+    let remainBudget = Math.max(40, 420 - anchors.length - usedStemBudget);
+    for (const item of optNodeList) {
+      if (remainBudget <= 0) break;
+      const perOpt = Math.min(remainBudget, 36);
+      remainBudget -= extractAtomicRectsInContainer(item.el, item.prefix, perOpt);
+    }
+
+    return anchors;
+  }
+
+  function findBestSemanticAnchorMatch(stroke, refPxBounds, pairMap, origWidth, curWidth) {
+    if (!pairMap || pairMap.size === 0 || !refPxBounds) return null;
+    const sb = refPxBounds;
+    const sCx = (sb.minX + sb.maxX) * 0.5;
+    const sCy = (sb.minY + sb.maxY) * 0.5;
+    const sW = Math.max(2, sb.maxX - sb.minX);
+    const sH = Math.max(2, sb.maxY - sb.minY);
+    const isFlatUnderline = sW >= 18 && sH <= Math.max(22, sW * 0.36);
+
+    // 1. 优先检查是否完整落入某个独立选项卡片（如圈选选项 A/B/C/D 或在选项内打勾）
+    let bestOptPair = null;
+    let bestOptOverlap = 0;
+    pairMap.forEach((pair, key) => {
+      if (!key.startsWith('opt:') && !key.startsWith('img:')) return;
+      const r = pair.orig;
+      const pad = 8;
+      const ix = Math.max(0, Math.min(sb.maxX, r.x + r.w + pad) - Math.max(sb.minX, r.x - pad));
+      const iy = Math.max(0, Math.min(sb.maxY, r.y + r.h + pad) - Math.max(sb.minY, r.y - pad));
+      if (ix <= 0 || iy <= 0) return;
+      const ratio = (ix * iy) / Math.max(1, sW * sH);
+      if (ratio > bestOptOverlap) {
+        bestOptOverlap = ratio;
+        bestOptPair = pair;
+      }
+    });
+
+    // 2. 收集与笔迹水平/垂直紧邻的细粒度文本与公式原子锚点（跳过大号容器框）
+    const atomicHits = [];
+    pairMap.forEach((pair, key) => {
+      if (key.startsWith('opt:') || key.startsWith('img:') || key.startsWith('rev:')) return;
+      const a = pair.orig;
+      const aRight = a.x + a.w;
+      const aBot = a.y + a.h;
+      const hOverlap = Math.min(sb.maxX, aRight) - Math.max(sb.minX, a.x);
+      if (hOverlap < -6) return;
+
+      // 支持三种典型题干批注姿态：
+      // (a) 下划线/波浪线：笔迹位于文字/公式底部附近 (sb.minY ~ aBot)
+      // (b) 荧光涂抹/圈选/删除线：笔迹与文字垂直重叠
+      // (c) 上方角标/批注符号：笔迹紧贴文字顶部
+      const vDistUnderline = Math.abs(sCy - aBot);
+      const vOverlap = Math.min(sb.maxY, aBot + 6) - Math.max(sb.minY, a.y - 6);
+      const isUnderlineHit = isFlatUnderline && sCy >= a.y - 4 && sCy <= aBot + 24 && hOverlap > Math.min(4, a.w * 0.25);
+      const isBodyHit = vOverlap > 0 && hOverlap > -2;
+
+      if (isUnderlineHit || isBodyHit) {
+        const dyPenalty = isFlatUnderline ? vDistUnderline : Math.abs(sCy - (a.y + a.h * 0.5));
+        if (dyPenalty <= Math.max(30, a.h * 1.35)) {
+          atomicHits.push({
+            pair,
+            hOverlap: Math.max(0.5, hOverlap),
+            dyPenalty
+          });
+        }
+      }
+    });
+
+    if (atomicHits.length > 0) {
+      // 按最贴近的那一行聚类（排除上一行或下一行碰巧水平重叠的文字）
+      atomicHits.sort((u, v) => u.dyPenalty - v.dyPenalty);
+      const primaryRefY = atomicHits[0].pair.orig.y + atomicHits[0].pair.orig.h * 0.5;
+      const primaryLineH = Math.max(16, atomicHits[0].pair.orig.h);
+      const sameLineHits = atomicHits.filter(item => {
+        const cy = item.pair.orig.y + item.pair.orig.h * 0.5;
+        return Math.abs(cy - primaryRefY) <= Math.max(16, primaryLineH * 0.78);
+      });
+
+      // 计算旧布局中被该笔迹覆盖的语义区间，以及这些原子锚点在新布局中是否仍然处于同一行或发生了折行
+      let origMinX = Infinity, origMinY = Infinity, origMaxX = -Infinity, origMaxY = -Infinity;
+      let curMinX = Infinity, curMinY = Infinity, curMaxX = -Infinity, curMaxY = -Infinity;
+      for (const h of sameLineHits) {
+        const o = h.pair.orig;
+        const c = h.pair.cur;
+        if (o.x < origMinX) origMinX = o.x;
+        if (o.y < origMinY) origMinY = o.y;
+        if (o.x + o.w > origMaxX) origMaxX = o.x + o.w;
+        if (o.y + o.h > origMaxY) origMaxY = o.y + o.h;
+        if (c.x < curMinX) curMinX = c.x;
+        if (c.y < curMinY) curMinY = c.y;
+        if (c.x + c.w > curMaxX) curMaxX = c.x + c.w;
+        if (c.y + c.h > curMaxY) curMaxY = c.y + c.h;
+      }
+
+      const curSpanH = curMaxY - curMinY;
+      const origAvgH = Math.max(12, origMaxY - origMinY);
+      const curFirstH = Math.max(12, sameLineHits[0].pair.cur.h);
+      const fontRatio = Math.max(0.6, Math.min(1.8, curFirstH / Math.max(12, sameLineHits[0].pair.orig.h)));
+
+      // 若被划线的这组词/公式在新宽度下依然处于同一行（未在中间断行）：整体刚性平移 + 字号比例微调，保持原笔迹 100% 顺滑手感！
+      if (curSpanH <= Math.max(26, curFirstH * 1.55)) {
+        const origSpanW = Math.max(8, origMaxX - origMinX);
+        const curSpanW = Math.max(8, curMaxX - curMinX);
+        const sx = Math.max(0.55, Math.min(1.65, curSpanW / origSpanW));
+        const sy = fontRatio;
+        return {
+          mode: 'rigid-span',
+          mapPoint(px, py) {
+            return {
+              x: curMinX + (px - origMinX) * sx,
+              y: curMinY + (py - origMinY) * sy
+            };
+          },
+          scaleStroke: (sx + sy) * 0.5
+        };
+      }
+
+      // 若被划线的短语/多项式在新宽度下恰好在中间折成了两行：
+      // 对平滑下划线/荧光笔自动按折行点切分或贴合主权重行，这里优先贴合覆盖长度最大的那一行对应区间，避免斜拉变形穿过行间！
+      const lineClusters = [];
+      for (const h of sameLineHits) {
+        const cy = h.pair.cur.y + h.pair.cur.h * 0.5;
+        let cluster = lineClusters.find(cl => Math.abs(cl.centerY - cy) <= Math.max(15, h.pair.cur.h * 0.75));
+        if (!cluster) {
+          cluster = { centerY: cy, weight: 0, items: [] };
+          lineClusters.push(cluster);
+        }
+        cluster.items.push(h);
+        cluster.weight += h.hOverlap;
+      }
+      lineClusters.sort((a, b) => b.weight - a.weight);
+      const bestCluster = lineClusters[0];
+      let boMinX = Infinity, boMinY = Infinity, boMaxX = -Infinity;
+      let bcMinX = Infinity, bcMinY = Infinity, bcMaxX = -Infinity;
+      for (const h of bestCluster.items) {
+        const o = h.pair.orig;
+        const c = h.pair.cur;
+        if (o.x < boMinX) boMinX = o.x;
+        if (o.y < boMinY) boMinY = o.y;
+        if (o.x + o.w > boMaxX) boMaxX = o.x + o.w;
+        if (c.x < bcMinX) bcMinX = c.x;
+        if (c.y < bcMinY) bcMinY = c.y;
+        if (c.x + c.w > bcMaxX) bcMaxX = c.x + c.w;
+      }
+      return {
+        mode: 'cluster-span',
+        lineClusters: lineClusters.length > 1 ? lineClusters : null,
+        mapPoint(px, py) {
+          // 对多行折断情况：按每个采样点在旧坐标中最邻近的原子锚点平滑插值到对应行，或刚性跟随主簇
+          return {
+            x: bcMinX + (px - boMinX) * fontRatio,
+            y: bcMinY + (py - boMinY) * fontRatio
+          };
+        },
+        scaleStroke: fontRatio
+      };
+    }
+
+    // 3. 若笔迹落在选项框空白处或配图上（无直接文字重叠，如在选项右侧打勾 √ 或在几何配图上做辅助线）
+    if (bestOptPair && bestOptOverlap >= 0.35) {
+      const o = bestOptPair.orig;
+      const c = bestOptPair.cur;
+      const isImg = bestOptPair.key.startsWith('img:');
+      if (isImg) {
+        // 几何配图辅助线：严格等比跟随图片框位置与缩放！
+        const sx = c.w / Math.max(1, o.w);
+        const sy = c.h / Math.max(1, o.h);
+        return {
+          mode: 'box-proportional',
+          mapPoint(px, py) {
+            return {
+              x: c.x + (px - o.x) * sx,
+              y: c.y + (py - o.y) * sy
+            };
+          },
+          scaleStroke: (sx + sy) * 0.5
+        };
+      }
+      // 选项框内空白处打勾/画圈：垂直严格跟随该选项卡片，水平按左右侧贴靠自适应（防止双列选项变单列时勾号漂移）
+      const sy = c.h / Math.max(1, o.h);
+      const relCenter = (sCx - o.x) / Math.max(1, o.w);
+      return {
+        mode: 'option-card',
+        mapPoint(px, py) {
+          let nx;
+          if (relCenter <= 0.35) {
+            // 靠近选项题号 A./B. 左侧：保持距左边界像素偏移
+            nx = c.x + (px - o.x);
+          } else if (relCenter >= 0.72) {
+            // 靠近选项右侧空白打勾：保持距右边界合理偏移，并夹紧在卡片可视区内
+            nx = Math.max(c.x + 8, (c.x + c.w) - ((o.x + o.w) - px));
+          } else {
+            nx = c.x + ((px - o.x) / Math.max(1, o.w)) * c.w;
+          }
+          return {
+            x: nx,
+            y: c.y + (py - o.y) * sy
+          };
+        },
+        scaleStroke: 1
+      };
+    }
+
+    // 4. 兜底分段垂直锚点插值（如写在卡片底部扩充草稿区或段落间空白处的批注）
+    let above = null;
+    let below = null;
+    pairMap.forEach((pair) => {
+      const oMidY = pair.orig.y + pair.orig.h * 0.5;
+      if (oMidY <= sCy) {
+        if (!above || oMidY > above.orig.y + above.orig.h * 0.5) above = pair;
+      }
+      if (oMidY >= sCy) {
+        if (!below || oMidY < below.orig.y + below.orig.h * 0.5) below = pair;
+      }
+    });
+    const widthRatio = Math.max(0.45, Math.min(2.2, curWidth / Math.max(1, origWidth)));
+    if (above || below) {
+      const refPair = above || below;
+      const dyShift = (refPair.cur.y + refPair.cur.h) - (refPair.orig.y + refPair.orig.h);
+      return {
+        mode: 'vertical-flow-fallback',
+        mapPoint(px, py) {
+          return {
+            x: Math.max(6, Math.min(curWidth - 6, px * widthRatio)),
+            y: Math.max(4, py + dyShift)
+          };
+        },
+        scaleStroke: 1
+      };
+    }
+
+    return null;
+  }
+
+  // 当一条长下划线或水平直线跨越了从单栏折成两行的公式/文字时，自动沿折行边界无损切分为两段分别贴合两行！
+  function splitPolylineStrokeAcrossWrappedClusters(stroke, origScale, curScale, lineClusters) {
+    if (!stroke) return null;
+    const isLineShape = stroke.kind === 'line' || stroke.kind === 'dashed';
+    const isPoly = (stroke.kind === 'pen' || stroke.kind === 'highlighter') && Array.isArray(stroke.points) && stroke.points.length >= 2;
+    if (!isLineShape && !isPoly) return null;
+
+    // 仅对近似水平的长划线/涂抹执行跨行切分，避免把正常大圆圈切碎
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    let samplePts = isPoly ? stroke.points : [
+      { x: stroke.x1, y: stroke.y1 },
+      { x: stroke.x2, y: stroke.y2 }
+    ];
+    for (const pt of samplePts) {
+      const px = pt.x * origScale;
+      const py = pt.y * origScale;
+      if (px < minX) minX = px;
+      if (py < minY) minY = py;
+      if (px > maxX) maxX = px;
+      if (py > maxY) maxY = py;
+    }
+    const bw = maxX - minX;
+    const bh = maxY - minY;
+    if (bw < 24 || bh > Math.max(26, bw * 0.38)) return null;
+
+    // 对点间距较稀疏的曲线或一笔成型直线先做密集插值（每 ~4px 一个采样点），确保折行切口平滑精准！
+    const densePts = [];
+    for (let i = 0; i < samplePts.length; i++) {
+      const p0 = samplePts[i];
+      densePts.push(p0);
+      if (i < samplePts.length - 1) {
+        const p1 = samplePts[i + 1];
+        const segPx = Math.hypot((p1.x - p0.x) * origScale, (p1.y - p0.y) * origScale);
+        const steps = Math.min(80, Math.floor(segPx / 4));
+        for (let k = 1; k < steps; k++) {
+          const t = k / steps;
+          const interp = {
+            x: p0.x + (p1.x - p0.x) * t,
+            y: p0.y + (p1.y - p0.y) * t
+          };
+          if (p0.p !== undefined && p1.p !== undefined) {
+            interp.p = p0.p + (p1.p - p0.p) * t;
+          } else if (p0.p !== undefined) {
+            interp.p = p0.p;
+          }
+          densePts.push(interp);
+        }
+      }
+    }
+
+    // 为每个簇建立旧 X 区间 -> 新行变换
+    const clusterSpecs = lineClusters.map(cl => {
+      let oMinX = Infinity, oMaxX = -Infinity, oMinY = Infinity, oMaxY = -Infinity;
+      let cMinX = Infinity, cMaxX = -Infinity, cMinY = Infinity, cMaxY = -Infinity;
+      for (const h of cl.items) {
+        const o = h.pair.orig;
+        const c = h.pair.cur;
+        if (o.x < oMinX) oMinX = o.x;
+        if (o.x + o.w > oMaxX) oMaxX = o.x + o.w;
+        if (o.y < oMinY) oMinY = o.y;
+        if (o.y + o.h > oMaxY) oMaxY = o.y + o.h;
+        if (c.x < cMinX) cMinX = c.x;
+        if (c.x + c.w > cMaxX) cMaxX = c.x + c.w;
+        if (c.y < cMinY) cMinY = c.y;
+        if (c.y + c.h > cMaxY) cMaxY = c.y + c.h;
+      }
+      const sx = Math.max(0.55, Math.min(1.65, Math.max(6, cMaxX - cMinX) / Math.max(6, oMaxX - oMinX)));
+      const sy = Math.max(0.6, Math.min(1.8, Math.max(10, cMaxY - cMinY) / Math.max(10, oMaxY - oMinY)));
+      return { oMinX, oMaxX, oMinY, cMinX, cMinY, sx, sy };
+    }).sort((a, b) => a.oMinX - b.oMinX);
+
+    if (clusterSpecs.length < 2) return null;
+
+    const findClusterIdxForPx = (px) => {
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < clusterSpecs.length; i++) {
+        const sp = clusterSpecs[i];
+        const d = px < sp.oMinX ? (sp.oMinX - px) : (px > sp.oMaxX ? (px - sp.oMaxX) : 0);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      }
+      return bestIdx;
+    };
+
+    const segments = [];
+    let curIdx = -1;
+    let curPts = [];
+    for (const pt of densePts) {
+      const px = pt.x * origScale;
+      const py = pt.y * origScale;
+      const cIdx = findClusterIdxForPx(px);
+      const sp = clusterSpecs[cIdx];
+      const mapped = {
+        x: (sp.cMinX + (px - sp.oMinX) * sp.sx) / curScale,
+        y: (sp.cMinY + (py - sp.oMinY) * sp.sy) / curScale
+      };
+      if (pt.p !== undefined) mapped.p = pt.p;
+      if (cIdx !== curIdx) {
+        if (curPts.length >= 2) segments.push(curPts);
+        curPts = [mapped];
+        curIdx = cIdx;
+      } else {
+        curPts.push(mapped);
+      }
+    }
+    if (curPts.length >= 2) segments.push(curPts);
+    if (segments.length <= 1) return null;
+
+    if (isLineShape) {
+      return segments.map((pts, idx) => Object.assign({}, stroke, {
+        id: idx === 0 ? stroke.id : `${stroke.id}_w${idx}`,
+        x1: pts[0].x,
+        y1: pts[0].y,
+        x2: pts[pts.length - 1].x,
+        y2: pts[pts.length - 1].y
+      }));
+    }
+
+    return segments.map((pts, idx) => Object.assign({}, stroke, {
+      id: idx === 0 ? stroke.id : `${stroke.id}_w${idx}`,
+      points: pts
+    }));
+  }
+
+  function transformSingleStrokeByMapper(stroke, origScale, curScale, mapper) {
+    const out = cloneElement(stroke);
+    if (Array.isArray(out.points)) {
+      out.points = out.points.map(pt => {
+        const mp = mapper.mapPoint(pt.x * origScale, pt.y * origScale);
+        const np = { x: mp.x / curScale, y: mp.y / curScale };
+        if (pt.p !== undefined) np.p = pt.p;
+        return np;
+      });
+      return out;
+    }
+    if (out.kind === 'image' || out.kind === 'text' || out.kind === 'funcplot') {
+      const tl = mapper.mapPoint(out.x * origScale, out.y * origScale);
+      const br = mapper.mapPoint((out.x + out.w) * origScale, (out.y + out.h) * origScale);
+      out.x = Math.min(tl.x, br.x) / curScale;
+      out.y = Math.min(tl.y, br.y) / curScale;
+      out.w = Math.max(16, Math.abs(br.x - tl.x)) / curScale;
+      out.h = Math.max(14, Math.abs(br.y - tl.y)) / curScale;
+      if (out.kind === 'text' && out.fontSize && Number.isFinite(mapper.scaleStroke)) {
+        out.fontSize = Math.max(12, Math.min(72, out.fontSize * mapper.scaleStroke));
+      }
+      return out;
+    }
+    const p1 = mapper.mapPoint(out.x1 * origScale, out.y1 * origScale);
+    const p2 = mapper.mapPoint(out.x2 * origScale, out.y2 * origScale);
+    out.x1 = p1.x / curScale;
+    out.y1 = p1.y / curScale;
+    out.x2 = p2.x / curScale;
+    out.y2 = p2.y / curScale;
+    return out;
+  }
+
+  // 根据题干卡片原始 anchorMeta 与当前实时 DOM 布局锚点，生成语义贴合后的投影笔迹列表（绝不污染原始保存的 strokes！）
+  function projectAnchoredStrokesToLayout(strokes, anchorMeta, currentAnchors, currentWidth) {
+    if (!Array.isArray(strokes) || strokes.length === 0) return [];
+    const curW = Math.max(120, Number(currentWidth) || 0);
+    if (!anchorMeta || !Number.isFinite(anchorMeta.refWidth) || anchorMeta.refWidth <= 0 || curW <= 0) {
+      return strokes;
+    }
+
+    const origW = anchorMeta.refWidth;
+    const origAnchors = Array.isArray(anchorMeta.anchors) ? anchorMeta.anchors : [];
+    const curList = Array.isArray(currentAnchors) ? currentAnchors : [];
+
+    // 若宽度与内边距几乎完全一致且关键锚点位移 < 2px，直接使用原坐标零开销渲染
+    if (Math.abs(curW - origW) <= 2 && origAnchors.length > 0 && curList.length > 0) {
+      let maxDrift = 0;
+      const curQuick = new Map(curList.map(a => [a.k, a]));
+      let checked = 0;
+      for (let i = 0; i < origAnchors.length && checked < 16; i += Math.max(1, Math.floor(origAnchors.length / 12))) {
+        const oa = origAnchors[i];
+        const ca = curQuick.get(oa.k);
+        if (ca) {
+          maxDrift = Math.max(maxDrift, Math.abs(ca.x - oa.x), Math.abs(ca.y - oa.y));
+          checked++;
+        }
+      }
+      if (checked > 0 && maxDrift <= 2.2) {
+        return strokes;
+      }
+    }
+
+    // 情况 A：具备精细 DOM 语义锚点 -> 执行逐笔语义跟随与折行自适应投影
+    if (origAnchors.length > 0 && curList.length > 0) {
+      const curMap = new Map();
+      for (const ca of curList) {
+        if (ca && ca.k) curMap.set(ca.k, ca);
+      }
+      const pairMap = new Map();
+      for (const oa of origAnchors) {
+        const ca = curMap.get(oa.k);
+        if (ca) pairMap.set(oa.k, { key: oa.k, orig: oa, cur: ca });
+      }
+
+      if (pairMap.size > 0) {
+        const projected = [];
+        for (const s of strokes) {
+          if (!s) continue;
+          const wb = getElementBounds(s, origW);
+          if (!wb) {
+            projected.push(s);
+            continue;
+          }
+          const refPxBounds = {
+            minX: wb.minX * origW,
+            minY: wb.minY * origW,
+            maxX: wb.maxX * origW,
+            maxY: wb.maxY * origW
+          };
+          const mapper = findBestSemanticAnchorMatch(s, refPxBounds, pairMap, origW, curW);
+          if (!mapper) {
+            projected.push(s);
+            continue;
+          }
+          if (mapper.lineClusters && mapper.lineClusters.length > 1) {
+            const splitSegs = splitPolylineStrokeAcrossWrappedClusters(s, origW, curW, mapper.lineClusters);
+            if (splitSegs && splitSegs.length > 1) {
+              for (const seg of splitSegs) projected.push(seg);
+              continue;
+            }
+          }
+          projected.push(transformSingleStrokeByMapper(s, origW, curW, mapper));
+        }
+        return projected;
+      }
+    }
+
+    // 情况 B：兼容历史旧存档（仅有 refWidth / padX / padY 而无 anchors 数组）
+    // 消除粗暴的 `y * curW` 等比坍缩！改为按内容区比例映射 X，并结合文字折行行数变化估算或保持 Y 视觉位置
+    if (Math.abs(curW - origW) <= 3) return strokes;
+    const origPadX = Number.isFinite(anchorMeta.padX) ? anchorMeta.padX : (origW < 680 ? 24 : 36);
+    const origPadY = Number.isFinite(anchorMeta.padY) ? anchorMeta.padY : (origW < 680 ? 24 : 32);
+    const curPadX = curW < 680 ? 24 : 36;
+    const curPadY = curW < 680 ? 24 : 32;
+    const origContentW = Math.max(120, origW - origPadX * 2);
+    const curContentW = Math.max(120, curW - curPadX * 2);
+    const contentRatioX = curContentW / origContentW;
+
+    const legacyMapper = {
+      scaleStroke: 1,
+      mapPoint(px, py) {
+        const nx = curPadX + (px - origPadX) * contentRatioX;
+        const ny = curPadY + (py - origPadY);
+        return {
+          x: Math.max(4, Math.min(curW - 4, nx)),
+          y: Math.max(4, ny)
+        };
+      }
+    };
+    return strokes.map(s => (s ? transformSingleStrokeByMapper(s, origW, curW, legacyMapper) : s));
   }
 
   function hydrateBoardData(rawBoard) {
@@ -3572,6 +4213,11 @@
       const w = Math.max(1, Math.round(rect.width));
       const h = Math.max(1, Math.round(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      if (this.mode === 'anchored') {
+        this._cachedLayoutAnchors = null;
+      }
+
       if (w === this.cssWidth && h === this.cssHeight && dpr === this.dpr) return;
 
       this.cssWidth = w;
@@ -3587,6 +4233,74 @@
 
       this.redrawStatic();
       this.redrawActiveOverlay();
+    }
+
+    getCurrentLayoutAnchors() {
+      if (this.mode !== 'anchored') return null;
+      if (!this._cachedLayoutAnchors) {
+        this._cachedLayoutAnchors = collectCardLayoutAnchors(this.hostEl);
+      }
+      return this._cachedLayoutAnchors;
+    }
+
+    // Check if existing anchored strokes were drawn under a different card layout (e.g., single-col vs split-pane, different font scale, or resized pane)
+    needsAnchoredReflow() {
+      if (this.mode !== 'anchored' || this.cssWidth <= 0) return false;
+      const strokes = this.boardData?.strokes;
+      const meta = this.boardData?.anchorMeta;
+      if (!Array.isArray(strokes) || strokes.length === 0 || !meta || !Number.isFinite(meta.refWidth)) return false;
+      if (Math.abs(this.cssWidth - meta.refWidth) > 2) return true;
+      const origAnchors = meta.anchors;
+      if (!Array.isArray(origAnchors) || origAnchors.length === 0) return false;
+      const curAnchors = this.getCurrentLayoutAnchors();
+      if (!Array.isArray(curAnchors) || curAnchors.length === 0) return false;
+      const curQuick = new Map(curAnchors.map(a => [a.k, a]));
+      let checked = 0;
+      for (let i = 0; i < origAnchors.length && checked < 14; i += Math.max(1, Math.floor(origAnchors.length / 10))) {
+        const oa = origAnchors[i];
+        const ca = curQuick.get(oa.k);
+        if (ca) {
+          if (Math.abs(ca.x - oa.x) > 2.5 || Math.abs(ca.y - oa.y) > 2.5) return true;
+          checked++;
+        }
+      }
+      return false;
+    }
+
+    // Rebase stored anchored strokes onto the current card layout right before mutating (drawing new strokes, erasing, or lasso-editing)
+    // so old strokes and newly added strokes share one unified coordinate frame without sudden jumps!
+    rebaseAnchoredStrokesToCurrentLayout() {
+      if (!this.needsAnchoredReflow()) return false;
+      const curAnchors = this.getCurrentLayoutAnchors() || [];
+      const projected = projectAnchoredStrokesToLayout(
+        this.boardData.strokes,
+        this.boardData.anchorMeta,
+        curAnchors,
+        this.cssWidth
+      );
+      this.boardData.strokes = cloneStrokes(projected);
+      if (this.boardData.anchorMeta) {
+        this.boardData.anchorMeta = Object.assign({}, this.boardData.anchorMeta, {
+          refWidth: Math.round(this.cssWidth),
+          refHeight: Math.round(this.cssHeight),
+          anchors: curAnchors
+        });
+      }
+      return true;
+    }
+
+    // Return render-ready strokes (semantically reflowed for anchored cards, zero-copy for infinite scratchpad)
+    getEffectiveRenderStrokes() {
+      const raw = this.boardData?.strokes || [];
+      if (this.mode !== 'anchored' || raw.length === 0 || !this.needsAnchoredReflow()) {
+        return raw;
+      }
+      return projectAnchoredStrokesToLayout(
+        raw,
+        this.boardData.anchorMeta,
+        this.getCurrentLayoutAnchors() || [],
+        this.cssWidth
+      );
     }
 
     // Camera Controls (Infinite Mode)
@@ -3820,6 +4534,7 @@
       const worldW = (targetScreenW / cam.zoom) / unitScale;
       const worldH = worldW * ratio;
 
+      this.rebaseAnchoredStrokesToCurrentLayout();
       this.pushUndoSnapshot(this.boardData.strokes);
       const el = {
         id: nextStrokeId(),
@@ -3959,6 +4674,7 @@
       }
       const boxH = Math.max(28, lines.length * fs * 1.42 + 10);
 
+      this.rebaseAnchoredStrokesToCurrentLayout();
       this.pushUndoSnapshot(this.boardData.strokes);
       const el = {
         id: nextStrokeId(),
@@ -4102,12 +4818,13 @@
       }
 
       const onImgLoad = () => this.redrawStatic();
+      const renderStrokes = this.getEffectiveRenderStrokes();
       // Pass 1: Backdrop image & function plot layer (always beneath strokes so annotations stay crisp on top)
-      for (const s of this.boardData.strokes) {
+      for (const s of renderStrokes) {
         if (s.kind === 'image' || s.kind === 'funcplot') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
       }
       // Pass 2: Annotations, shapes & text layer
-      for (const s of this.boardData.strokes) {
+      for (const s of renderStrokes) {
         if (s.kind !== 'image' && s.kind !== 'funcplot') drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
       }
       ctx.restore();
@@ -4157,7 +4874,14 @@
       const cfg = this.getConfig();
       const theme = cfg.theme || 'light';
       const unitScale = this.getUnitScale();
-      const strokes = this.boardData.strokes || [];
+      const rawStrokes = this.boardData.strokes || [];
+      const needAnchoredProjection = this.mode === 'anchored' && rawStrokes.length > 0 && this.needsAnchoredReflow();
+      const curAnchorsForReplay = needAnchoredProjection ? (this.getCurrentLayoutAnchors() || []) : null;
+      const projectIdxStroke = (idx) => {
+        const s = rawStrokes[idx];
+        if (!s || !needAnchoredProjection) return [s];
+        return projectAnchoredStrokesToLayout([s], this.boardData.anchorMeta, curAnchorsForReplay, this.cssWidth);
+      };
 
       ctx.save();
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
@@ -4174,19 +4898,19 @@
       };
       const visibleSet = scene.visibleSet;
       const backdropSet = scene.backdropSet;
-      const activeIdx = (scene.activeStrokeIdx >= 0 && scene.activeStrokeIdx < strokes.length && scene.activeProgress > 0)
+      const activeIdx = (scene.activeStrokeIdx >= 0 && scene.activeStrokeIdx < rawStrokes.length && scene.activeProgress > 0)
         ? scene.activeStrokeIdx
         : -1;
       let activeTip = null;
 
       // Pass 1: Persistent reference diagrams & completed media backdrops
-      for (let i = 0; i < strokes.length; i++) {
-        const s = strokes[i];
+      for (let i = 0; i < rawStrokes.length; i++) {
+        const s = rawStrokes[i];
         if (!s || (s.kind !== 'image' && s.kind !== 'funcplot')) continue;
         if (backdropSet.has(i) || visibleSet.has(i)) {
-          drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+          for (const ps of projectIdxStroke(i)) drawStrokeOnCtx(ctx, ps, unitScale, theme, false, onImgLoad);
         } else if (i === activeIdx) {
-          drawStrokeReplayPartial(ctx, s, scene.activeProgress, unitScale, theme, onImgLoad);
+          for (const ps of projectIdxStroke(i)) drawStrokeReplayPartial(ctx, ps, scene.activeProgress, unitScale, theme, onImgLoad);
         }
       }
 
@@ -4195,34 +4919,46 @@
         const ghostAlpha = theme === 'dark' ? 0.16 : 0.13;
         ctx.save();
         ctx.globalAlpha = ghostAlpha;
-        for (let i = 0; i < strokes.length; i++) {
+        for (let i = 0; i < rawStrokes.length; i++) {
           if (backdropSet.has(i) || visibleSet.has(i)) continue;
-          const s = strokes[i];
+          const s = rawStrokes[i];
           if (!s || s.kind === 'image' || s.kind === 'funcplot') continue;
-          drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+          for (const ps of projectIdxStroke(i)) drawStrokeOnCtx(ctx, ps, unitScale, theme, false, onImgLoad);
         }
         ctx.restore();
       }
 
       // Pass 3: Completed annotation strokes, shapes & text
-      for (let i = 0; i < strokes.length; i++) {
-        const s = strokes[i];
+      for (let i = 0; i < rawStrokes.length; i++) {
+        const s = rawStrokes[i];
         if (!s || s.kind === 'image' || s.kind === 'funcplot') continue;
         if (visibleSet.has(i)) {
-          drawStrokeOnCtx(ctx, s, unitScale, theme, false, onImgLoad);
+          for (const ps of projectIdxStroke(i)) drawStrokeOnCtx(ctx, ps, unitScale, theme, false, onImgLoad);
         }
       }
 
       // Pass 4: Currently tracing partial stroke + glowing pen-tip indicator
       if (activeIdx !== -1) {
-        const s = strokes[activeIdx];
+        const s = rawStrokes[activeIdx];
         if (s && s.kind !== 'image' && s.kind !== 'funcplot') {
-          activeTip = drawStrokeReplayPartial(ctx, s, scene.activeProgress, unitScale, theme, onImgLoad);
+          const segs = projectIdxStroke(activeIdx);
+          if (segs.length === 1) {
+            activeTip = drawStrokeReplayPartial(ctx, segs[0], scene.activeProgress, unitScale, theme, onImgLoad);
+          } else if (segs.length > 1) {
+            const totalSegs = segs.length;
+            const scaledP = scene.activeProgress * totalSegs;
+            const curSegIdx = Math.min(totalSegs - 1, Math.floor(scaledP));
+            for (let k = 0; k < curSegIdx; k++) {
+              drawStrokeOnCtx(ctx, segs[k], unitScale, theme, false, onImgLoad);
+            }
+            const segLocalP = curSegIdx < Math.floor(scaledP) ? 1 : (scaledP - curSegIdx);
+            activeTip = drawStrokeReplayPartial(ctx, segs[curSegIdx], segLocalP, unitScale, theme, onImgLoad);
+          }
         }
       }
 
       if (activeTip && Number.isFinite(activeTip.tipX) && Number.isFinite(activeTip.tipY)) {
-        const activeStroke = activeIdx !== -1 ? strokes[activeIdx] : null;
+        const activeStroke = activeIdx !== -1 ? rawStrokes[activeIdx] : null;
         const tipColor = activeStroke
           ? resolveColor(activeStroke.colorKey, theme, activeStroke.kind === 'highlighter')
           : (theme === 'dark' ? '#64D2FF' : '#0071E3');
@@ -5041,6 +5777,7 @@
 
       // Insert / Remove Vertical Space
       if (effectiveTool === 'space') {
+        this.rebaseAnchoredStrokesToCurrentLayout();
         this.spaceInsertOp = {
           splitWorldY: wPt.y,
           deltaWorldY: 0,
@@ -5052,6 +5789,7 @@
 
       // Lasso Select & Transform
       if (effectiveTool === 'lasso') {
+        this.rebaseAnchoredStrokesToCurrentLayout();
         const hitHandle = this.hitTestSelectionHandle(pt.x, pt.y);
         if (hitHandle) {
           let origSnapshot = cloneStrokes(this.boardData.strokes);
@@ -5096,6 +5834,7 @@
 
       // Eraser (stroke or partial)
       if (effectiveTool === 'eraser') {
+        this.rebaseAnchoredStrokesToCurrentLayout();
         this.isDrawing = true;
         this.tempEraser = true;
         this.eraseDirty = false;
@@ -5574,6 +6313,7 @@
             }
           }
         }
+        this.rebaseAnchoredStrokesToCurrentLayout();
         this.pushUndoSnapshot(this.boardData.strokes);
         this.boardData.strokes.push(committed);
         this.redrawStatic();
@@ -5941,6 +6681,8 @@
     drawStrokeReplayPartial,
     preloadBoardImages,
     sanitizeAnchorMeta,
+    collectCardLayoutAnchors,
+    projectAnchoredStrokesToLayout,
     filterHandoutExportStrokes,
     exportBoardDataUrlForHandout
   };

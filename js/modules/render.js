@@ -146,6 +146,9 @@ function getDifficultyBadgeClass(diff) {
         }
         if (typeof isEnglishSubject !== 'function' || !isEnglishSubject()) {
           if (typeof buildChapterNavigation === 'function') buildChapterNavigation();
+          if (typeof window.validateActiveSubjectFilters === 'function' && window.validateActiveSubjectFilters()) {
+            if (typeof buildChapterNavigation === 'function') buildChapterNavigation();
+          }
           if (typeof syncUiToState === 'function') syncUiToState();
           if (typeof updateStats === 'function') updateStats();
           if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
@@ -809,6 +812,9 @@ function getDifficultyBadgeClass(diff) {
         if (typeof buildChapterNavigation === 'function') {
           buildChapterNavigation();
         }
+        if (typeof window.validateActiveSubjectFilters === 'function' && window.validateActiveSubjectFilters()) {
+          if (typeof buildChapterNavigation === 'function') buildChapterNavigation();
+        }
       }
 
       if (typeof syncUiToState === 'function') syncUiToState();
@@ -1367,6 +1373,10 @@ function getDifficultyBadgeClass(diff) {
 
       if ((!window._bankChapterGroupMap || window._bankChapterGroupMap.size === 0) && typeof buildChapterNavigation === 'function') {
         buildChapterNavigation();
+      }
+      if (typeof window.validateActiveSubjectFilters === 'function' && window.validateActiveSubjectFilters()) {
+        if (typeof buildChapterNavigation === 'function') buildChapterNavigation();
+        if (typeof syncUiToState === 'function') syncUiToState();
       }
 
       const isKpFilter = typeof state.chapterFilter === 'string' && state.chapterFilter.startsWith('kp:');

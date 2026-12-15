@@ -21,7 +21,7 @@
       return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    const PHYSICS_CHAPTER_TITLE_RE = /机械运动|声现象|物态变化|光现象|透镜|质量与密度|运动和力|压强|浮力|功和机械能|简单机械|内能|电流和电路|电压\s*电阻|欧姆定律|电功率|生活用电|电与磁|电磁波|信息的传递|能源与可持续发展/;
+    const PHYSICS_CHAPTER_TITLE_RE = /机械运动|声现象|物态变化|光现象|透镜|质量与密度|运动和力|压强|浮力|功和机械能|简单机械|内能|电流和电路|电压[·•\s]*电阻|欧姆定律|电功率|生活用电|电与磁|电磁波|信息的传递|能源与可持续发展/;
 
     function inferAcademicLocation(chapter) {
       const value = String(chapter || '').trim();
@@ -852,7 +852,7 @@
         };
         if (isPhysicsSubject()) {
           localStorage.setItem(PHYSICS_UI_PREFS_STORAGE_KEY, JSON.stringify(prefs));
-        } else {
+        } else if (typeof isEnglishSubject !== 'function' || !isEnglishSubject()) {
           localStorage.setItem(UI_PREFS_STORAGE_KEY, JSON.stringify(prefs));
         }
         localStorage.setItem(LAST_VIEW_STORAGE_KEY, state.currentView);
@@ -911,6 +911,71 @@
       }
     }
 
+    function validateActiveSubjectFilters(options = {}) {
+      if (typeof isEnglishSubject === 'function' && isEnglishSubject()) return false;
+      const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      const isBootstrap = !isPhy && Boolean(window.__MATH_BOOTSTRAP_MODE__ && !window.__MATH_FULL_BANK_LOADED__);
+      let changed = false;
+
+      // 1. Validate typeFilter against active subject's valid types
+      const validTypes = isPhy
+        ? ['all', 'choice', 'blank', 'draw', 'experiment', 'calc', 'comprehensive']
+        : ['all', 'choice', 'blank', 'judge', 'calc'];
+      if (state.typeFilter && !validTypes.includes(state.typeFilter)) {
+        state.typeFilter = 'all';
+        changed = true;
+      }
+
+      // 2. Validate chapterFilter against active subject's catalog / chapters
+      const cf = state.chapterFilter;
+      if (typeof cf === 'string' && cf !== 'all') {
+        if (!isPhy && (PHYSICS_CHAPTER_TITLE_RE.test(cf) || cf.includes('|全一册|'))) {
+          state.chapterFilter = 'all';
+          state.pedagogyFilter = 'all';
+          state.currentPage = 1;
+          changed = true;
+        } else if (!isBootstrap) {
+          let valid = true;
+          if (cf.startsWith('chapgroup:')) {
+            if (window._bankChapterGroupMap && window._bankChapterGroupMap.size > 0) {
+              valid = window._bankChapterGroupMap.has(cf);
+            }
+          } else if (cf.startsWith('kp:')) {
+            const kpId = cf.slice(3);
+            if (Array.isArray(window.KNOWLEDGE_NODES) && window.KNOWLEDGE_NODES.length > 0) {
+              valid = window.KNOWLEDGE_NODES.some(n => n && n.id === kpId);
+            }
+          } else if (cf.startsWith('section:')) {
+            if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.getSectionById === 'function') {
+              valid = Boolean(window.CurriculumCatalogService.getSectionById(cf.slice(8)));
+            }
+          } else if (cf.startsWith('proc:')) {
+            const procLoaded = isPhy || Boolean(window.__MATH_PROCEDURAL_DATA_LOADED__);
+            if (procLoaded && Array.isArray(window.PROCEDURAL_KNOWLEDGE) && window.PROCEDURAL_KNOWLEDGE.length > 0) {
+              const pid = cf.slice(5);
+              valid = window.PROCEDURAL_KNOWLEDGE.some(p => p && p.id === pid);
+            }
+          } else if (cf !== '2.3' && !cf.startsWith('custom:') && !cf.startsWith('paper:')) {
+            if (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0) {
+              valid = window.QUESTION_BANK.some(q => q && q.chapter === cf);
+            }
+          }
+          if (!valid) {
+            state.chapterFilter = 'all';
+            state.pedagogyFilter = 'all';
+            state.currentPage = 1;
+            changed = true;
+          }
+        }
+      }
+
+      if (changed && !options.skipSave) {
+        saveUiPreferences();
+      }
+      return changed;
+    }
+    window.validateActiveSubjectFilters = validateActiveSubjectFilters;
+
     function restoreUiPreferences() {
       try {
         const saved = localStorage.getItem(UI_PREFS_STORAGE_KEY);
@@ -923,24 +988,25 @@
         }
         if (typeof p.chapterFilter === 'string') {
           const isBootstrap = Boolean(window.__MATH_BOOTSTRAP_MODE__ && !window.__MATH_FULL_BANK_LOADED__);
-          const isValidKp = p.chapterFilter.startsWith('kp:') &&
+          const isPhysicsLeak = PHYSICS_CHAPTER_TITLE_RE.test(p.chapterFilter) || p.chapterFilter.includes('|全一册|');
+          const isValidKp = !isPhysicsLeak && p.chapterFilter.startsWith('kp:') &&
             Array.isArray(window.KNOWLEDGE_NODES) &&
             window.KNOWLEDGE_NODES.some(n => n && n.id === p.chapterFilter.slice(3));
-          const isValidSection = p.chapterFilter.startsWith('section:') &&
+          const isValidSection = !isPhysicsLeak && p.chapterFilter.startsWith('section:') &&
             Boolean(window.CurriculumCatalogService && window.CurriculumCatalogService.getSectionById(p.chapterFilter.slice(8)));
-          const isValidChapGroup = p.chapterFilter.startsWith('chapgroup:') && p.chapterFilter.split('|').length === 3;
-          const isValidChapter = p.chapterFilter === 'all' ||
+          const isValidChapGroup = !isPhysicsLeak && p.chapterFilter.startsWith('chapgroup:') && p.chapterFilter.split('|').length === 3;
+          const isValidChapter = !isPhysicsLeak && (p.chapterFilter === 'all' ||
             p.chapterFilter === '2.3' ||
             isValidKp ||
             isValidSection ||
             isValidChapGroup ||
-            (!isFinishedPaperChapter(p.chapterFilter) && (isBootstrap || (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.some(q => q.chapter === p.chapterFilter))));
+            (!isFinishedPaperChapter(p.chapterFilter) && (isBootstrap || (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.some(q => q.chapter === p.chapterFilter)))));
           state.chapterFilter = isValidChapter ? p.chapterFilter : 'all';
         }
         if (typeof p.pedagogyFilter === 'string' && ['all', 'procedural_featured', 'procedural_bank', 'comprehensive'].includes(p.pedagogyFilter)) {
           state.pedagogyFilter = (state.chapterFilter.startsWith('kp:') || state.chapterFilter.startsWith('section:')) ? p.pedagogyFilter : 'all';
         }
-        if (typeof p.typeFilter === 'string') state.typeFilter = p.typeFilter;
+        if (typeof p.typeFilter === 'string' && ['all', 'choice', 'blank', 'judge', 'calc'].includes(p.typeFilter)) state.typeFilter = p.typeFilter;
         if (typeof p.diffFilter === 'string') state.diffFilter = p.diffFilter;
         if (typeof p.searchKeyword === 'string') state.searchKeyword = p.searchKeyword;
         if (Number.isInteger(p.currentPage) && p.currentPage >= 1) state.currentPage = p.currentPage;

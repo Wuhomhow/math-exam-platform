@@ -621,8 +621,6 @@ function initEvents() {
 
   // 返回按钮 & 保存组卷按钮
   document.getElementById('btnBackToMyPapers')?.addEventListener('click', () => switchView('myPapers'));
-  const backBtn = document.getElementById('btnBackToBank');
-  if (backBtn) backBtn.addEventListener('click', () => switchView('bank'));
   document.getElementById('btnSavePaperToolbar')?.addEventListener('click', () => {
     if (window.MyPapersModule) window.MyPapersModule.openSavePaperModal({ mode: 'save' });
   });

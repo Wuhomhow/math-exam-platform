@@ -730,6 +730,183 @@
     return compiled;
   }
 
+  function normalizeAngleSigned(rad) {
+    let a = rad;
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  }
+
+  function computeThreePointArcParams(ax, ay, mx, my, bx, by) {
+    const chord = Math.hypot(bx - ax, by - ay);
+    if (chord < 2) return null;
+    const d = 2 * (ax * (my - by) + mx * (by - ay) + bx * (ay - my));
+    if (Math.abs(d) < Math.max(12, chord * 2.2)) return null;
+    const a2 = ax * ax + ay * ay;
+    const m2 = mx * mx + my * my;
+    const b2 = bx * bx + by * by;
+    const cx = (a2 * (my - by) + m2 * (by - ay) + b2 * (ay - my)) / d;
+    const cy = (a2 * (bx - mx) + m2 * (ax - bx) + b2 * (mx - ax)) / d;
+    const r = Math.hypot(ax - cx, ay - cy);
+    if (!Number.isFinite(r) || r < 6 || r > Math.max(360, chord * 4.5)) return null;
+
+    const a1 = Math.atan2(ay - cy, ax - cx);
+    const am = Math.atan2(my - cy, mx - cx);
+    const a2Ang = Math.atan2(by - cy, bx - cx);
+
+    let ccwEnd = a2Ang - a1;
+    while (ccwEnd < 0) ccwEnd += Math.PI * 2;
+    let ccwMid = am - a1;
+    while (ccwMid < 0) ccwMid += Math.PI * 2;
+
+    const isCCW = ccwMid <= ccwEnd;
+    const sweep = isCCW ? ccwEnd : -(Math.PI * 2 - ccwEnd);
+    if (Math.abs(sweep) < 0.08 || Math.abs(sweep) > Math.PI * 1.88) return null;
+
+    return {
+      mode: 'sweep',
+      cx,
+      cy,
+      r,
+      startAng: a1,
+      endAng: a2Ang,
+      sweep,
+      anticlockwise: !isCCW
+    };
+  }
+
+  function resolveAngleArcGeometry(stroke, unitScale = 1) {
+    const uScale = unitScale > 0 ? unitScale : 1;
+    const x1 = stroke.x1 * uScale;
+    const y1 = stroke.y1 * uScale;
+    const x2 = stroke.x2 * uScale;
+    const y2 = stroke.y2 * uScale;
+
+    if (typeof stroke.cx === 'number' && typeof stroke.cy === 'number' && Number.isFinite(stroke.cx) && Number.isFinite(stroke.cy)) {
+      const arc = computeThreePointArcParams(x1, y1, stroke.cx * uScale, stroke.cy * uScale, x2, y2);
+      if (arc) return arc;
+    }
+
+    const r = Math.max(12, Math.hypot(x2 - x1, y2 - y1));
+    const hasStartAng = typeof stroke.startAng === 'number' && Number.isFinite(stroke.startAng);
+    const hasSweep = typeof stroke.sweep === 'number' && Number.isFinite(stroke.sweep) && Math.abs(stroke.sweep) > 0.04;
+    if (hasStartAng && hasSweep) {
+      return {
+        mode: 'vertex',
+        cx: x1,
+        cy: y1,
+        r,
+        startAng: stroke.startAng,
+        endAng: stroke.startAng + stroke.sweep,
+        sweep: stroke.sweep,
+        anticlockwise: stroke.sweep < 0
+      };
+    }
+
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const halfSpread = (typeof stroke.halfSpread === 'number' && stroke.halfSpread > 0.05) ? stroke.halfSpread : (Math.PI / 6);
+    return {
+      mode: 'vertex',
+      cx: x1,
+      cy: y1,
+      r,
+      startAng: ang - halfSpread,
+      endAng: ang + halfSpread,
+      sweep: halfSpread * 2,
+      anticlockwise: false
+    };
+  }
+
+  function fitAngleArcFromDragTrace(x1, y1, x2, y2, tracePts, unitScale = 1) {
+    const uScale = unitScale > 0 ? unitScale : 1;
+    const sx1 = x1 * uScale, sy1 = y1 * uScale;
+    const sx2 = x2 * uScale, sy2 = y2 * uScale;
+    const chord = Math.hypot(sx2 - sx1, sy2 - sy1);
+    const result = { cx: null, cy: null, startAng: null, sweep: null };
+    if (!Array.isArray(tracePts) || tracePts.length < 4 || chord < 10) return result;
+
+    // 1. Measure maximum perpendicular sagitta from chord (x1,y1)->(x2,y2)
+    let maxSag = 0;
+    let bestIdx = -1;
+    let pathLen = 0;
+    for (let i = 0; i < tracePts.length; i++) {
+      const px = tracePts[i].x * uScale;
+      const py = tracePts[i].y * uScale;
+      if (i > 0) {
+        pathLen += Math.hypot(px - tracePts[i - 1].x * uScale, py - tracePts[i - 1].y * uScale);
+      }
+      const d = distToSegment(px, py, sx1, sy1, sx2, sy2);
+      if (d > maxSag) {
+        maxSag = d;
+        bestIdx = i;
+      }
+    }
+
+    // 2. Also inspect angular sweep around vertex (x1,y1) after leaving the initial 10px core
+    let firstRayAng = null;
+    let minDelta = 0;
+    let maxDelta = 0;
+    let accumDelta = 0;
+    let prevAng = null;
+    for (let i = 0; i < tracePts.length; i++) {
+      const px = tracePts[i].x * uScale;
+      const py = tracePts[i].y * uScale;
+      const rFromStart = Math.hypot(px - sx1, py - sy1);
+      if (rFromStart < 10) continue;
+      const ang = Math.atan2(py - sy1, px - sx1);
+      if (firstRayAng === null) {
+        firstRayAng = ang;
+        prevAng = ang;
+      } else {
+        const step = normalizeAngleSigned(ang - prevAng);
+        accumDelta += step;
+        if (accumDelta < minDelta) minDelta = accumDelta;
+        if (accumDelta > maxDelta) maxDelta = accumDelta;
+        prevAng = ang;
+      }
+    }
+
+    const endAng = Math.atan2(sy2 - sy1, sx2 - sx1);
+
+    // Case A: User dragged out from vertex to side 1, then swept across to side 2 (L-shaped vertex+sweep gesture)
+    // Characterized by noticeable angular span around x1 AND trace reaching ~similar radius before sweeping
+    if (firstRayAng !== null) {
+      const netSweep = normalizeAngleSigned(endAng - firstRayAng);
+      const totalSpan = maxDelta - minDelta;
+      // Check if user directly bowed a single arc curve between two points (Case B) vs vertex-out-then-sweep (Case A)
+      // In direct curve drawing (Case B), points start curving immediately from x1 toward x2 without radiating out along ray 1 first.
+      const midPt = tracePts[bestIdx >= 0 ? bestIdx : Math.floor(tracePts.length * 0.5)];
+      const midX = midPt.x * uScale, midY = midPt.y * uScale;
+      // Projection of best sagitta point along chord [0..1]
+      const cdx = sx2 - sx1, cdy = sy2 - sy1;
+      const projT = ((midX - sx1) * cdx + (midY - sy1) * cdy) / Math.max(1, chord * chord);
+
+      // Direct 3-point curve across two rays: smooth arch where peak sagitta is near middle of chord (0.2..0.8)
+      // and path length isn't a long out-and-around L-hook (pathLen < chord * 1.75)
+      if (
+        maxSag >= Math.max(4.5, chord * 0.11) &&
+        projT >= 0.16 && projT <= 0.84 &&
+        pathLen <= chord * 1.78
+      ) {
+        const testArc = computeThreePointArcParams(sx1, sy1, midX, midY, sx2, sy2);
+        if (testArc && Math.abs(testArc.sweep) <= Math.PI * 1.35) {
+          result.cx = midPt.x;
+          result.cy = midPt.y;
+          return result;
+        }
+      }
+
+      // Otherwise if user started at vertex, dragged out to ray 1, and swept to ray 2:
+      if (Math.abs(netSweep) >= 0.24 && Math.abs(netSweep) <= Math.PI * 1.45 && totalSpan >= 0.26) {
+        result.startAng = firstRayAng;
+        result.sweep = netSweep;
+        return result;
+      }
+    }
+
+    return result;
+  }
+
   function computePerpVertices(x1, y1, x2, y2, unitScale = 1) {
     const scale = unitScale > 0 ? unitScale : 1;
     const dx = x2 - x1;
@@ -794,8 +971,36 @@
       };
     }
     if (el.kind === 'angle_arc') {
-      const r = Math.max(12 / uScale, Math.hypot(el.x2 - el.x1, el.y2 - el.y1)) + (el.doubleMark ? 8 / uScale : 2 / uScale);
-      return { minX: el.x1 - r, minY: el.y1 - r, maxX: el.x1 + r, maxY: el.y1 + r };
+      const geom = resolveAngleArcGeometry(el, uScale);
+      const pad = (el.doubleMark ? 8 : 3) + (el.width || 3.5);
+      const pts = [
+        { x: geom.cx + geom.r * Math.cos(geom.startAng), y: geom.cy + geom.r * Math.sin(geom.startAng) },
+        { x: geom.cx + geom.r * Math.cos(geom.endAng), y: geom.cy + geom.r * Math.sin(geom.endAng) },
+        { x: geom.cx + geom.r * Math.cos(geom.startAng + geom.sweep * 0.5), y: geom.cy + geom.r * Math.sin(geom.startAng + geom.sweep * 0.5) }
+      ];
+      const cardinals = [0, Math.PI * 0.5, Math.PI, -Math.PI * 0.5];
+      for (const ca of cardinals) {
+        const rel = normalizeAngleSigned(ca - geom.startAng);
+        const inSweep = geom.sweep >= 0
+          ? (rel >= 0 && rel <= geom.sweep)
+          : (rel <= 0 && rel >= geom.sweep);
+        if (inSweep) {
+          pts.push({ x: geom.cx + geom.r * Math.cos(ca), y: geom.cy + geom.r * Math.sin(ca) });
+        }
+      }
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const p of pts) {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      }
+      return {
+        minX: (minX - pad) / uScale,
+        minY: (minY - pad) / uScale,
+        maxX: (maxX + pad) / uScale,
+        maxY: (maxY + pad) / uScale
+      };
     }
     if (el.kind === 'tick_mark') {
       const half = Math.max(10 / uScale, Math.hypot(el.x2 - el.x1, el.y2 - el.y1) * 0.55) + 6 / uScale;
@@ -858,6 +1063,10 @@
     } else {
       el.x1 += dx; el.y1 += dy;
       el.x2 += dx; el.y2 += dy;
+      if (typeof el.cx === 'number' && typeof el.cy === 'number') {
+        el.cx += dx;
+        el.cy += dy;
+      }
     }
   }
 
@@ -884,6 +1093,10 @@
       el.y1 = oy + (el.y1 - oy) * sy;
       el.x2 = ox + (el.x2 - ox) * sx;
       el.y2 = oy + (el.y2 - oy) * sy;
+      if (typeof el.cx === 'number' && typeof el.cy === 'number') {
+        el.cx = ox + (el.cx - ox) * sx;
+        el.cy = oy + (el.cy - oy) * sy;
+      }
     }
   }
 
@@ -931,6 +1144,14 @@
       const p2 = rotatePoint(el.x2, el.y2, cx, cy, angle);
       el.x1 = p1.x; el.y1 = p1.y;
       el.x2 = p2.x; el.y2 = p2.y;
+      if (typeof el.cx === 'number' && typeof el.cy === 'number') {
+        const pc = rotatePoint(el.cx, el.cy, cx, cy, angle);
+        el.cx = pc.x;
+        el.cy = pc.y;
+      }
+      if (typeof el.startAng === 'number' && Number.isFinite(el.startAng)) {
+        el.startAng = normalizeAngleSigned(el.startAng + angle);
+      }
     }
   }
 
@@ -1055,6 +1276,16 @@
     out.y1 = roundNum(stroke.y1, coordDigits);
     out.x2 = roundNum(stroke.x2, coordDigits);
     out.y2 = roundNum(stroke.y2, coordDigits);
+    if (typeof stroke.cx === 'number' && typeof stroke.cy === 'number') {
+      out.cx = roundNum(stroke.cx, coordDigits);
+      out.cy = roundNum(stroke.cy, coordDigits);
+    }
+    if (typeof stroke.startAng === 'number' && Number.isFinite(stroke.startAng)) {
+      out.startAng = roundNum(stroke.startAng, 4);
+    }
+    if (typeof stroke.sweep === 'number' && Number.isFinite(stroke.sweep)) {
+      out.sweep = roundNum(stroke.sweep, 4);
+    }
     if (stroke.doubleMark) out.doubleMark = true;
     return out;
   }
@@ -1666,6 +1897,11 @@
     out.y1 = p1.y / curScale;
     out.x2 = p2.x / curScale;
     out.y2 = p2.y / curScale;
+    if (typeof out.cx === 'number' && typeof out.cy === 'number') {
+      const pc = mapper.mapPoint(out.cx * origScale, out.cy * origScale);
+      out.cx = pc.x / curScale;
+      out.cy = pc.y / curScale;
+    }
     return out;
   }
 
@@ -3157,16 +3393,14 @@
         ctx.restore();
       }
     } else if (stroke.kind === 'angle_arc') {
-      const r = Math.max(12, Math.hypot(x2 - x1, y2 - y1));
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      const halfSpread = Math.PI / 6;
+      const geom = resolveAngleArcGeometry(stroke, unitScale);
       ctx.beginPath();
-      ctx.arc(x1, y1, r, ang - halfSpread, ang + halfSpread);
+      ctx.arc(geom.cx, geom.cy, geom.r, geom.startAng, geom.endAng, geom.anticlockwise);
       ctx.stroke();
       if (stroke.doubleMark) {
-        const r2 = r + Math.max(5.5, baseW * 1.9);
+        const r2 = geom.r + Math.max(5.5, baseW * 1.9);
         ctx.beginPath();
-        ctx.arc(x1, y1, r2, ang - halfSpread, ang + halfSpread);
+        ctx.arc(geom.cx, geom.cy, r2, geom.startAng, geom.endAng, geom.anticlockwise);
         ctx.stroke();
       }
       if (isPreview) {
@@ -3175,11 +3409,17 @@
         ctx.setLineDash([3, 3]);
         ctx.globalAlpha = 0.48;
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x1 + (r + 12) * Math.cos(ang - halfSpread), y1 + (r + 12) * Math.sin(ang - halfSpread));
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x1 + (r + 12) * Math.cos(ang + halfSpread), y1 + (r + 12) * Math.sin(ang + halfSpread));
+        const guideR = geom.r + 10;
+        ctx.moveTo(geom.cx, geom.cy);
+        ctx.lineTo(geom.cx + guideR * Math.cos(geom.startAng), geom.cy + guideR * Math.sin(geom.startAng));
+        ctx.moveTo(geom.cx, geom.cy);
+        ctx.lineTo(geom.cx + guideR * Math.cos(geom.endAng), geom.cy + guideR * Math.sin(geom.endAng));
         ctx.stroke();
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 0.72;
+        ctx.arc(geom.cx, geom.cy, 2.4, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
     } else if (stroke.kind === 'tick_mark') {
@@ -3278,15 +3518,19 @@
              distToSegment(px, py, pc.x, pc.y, p2.x, p2.y) <= tol;
     }
     if (stroke.kind === 'angle_arc') {
-      const r = Math.max(12, Math.hypot(x2 - x1, y2 - y1));
-      const distC = Math.hypot(px - x1, py - y1);
-      const r2 = stroke.doubleMark ? r + Math.max(5.5, (stroke.width || 3.5) * 1.9) : r;
-      if (Math.abs(distC - r) > tol && Math.abs(distC - r2) > tol) return false;
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      let diff = Math.atan2(py - y1, px - x1) - ang;
-      while (diff > Math.PI) diff -= Math.PI * 2;
-      while (diff < -Math.PI) diff += Math.PI * 2;
-      return Math.abs(diff) <= Math.PI / 6 + 0.25;
+      const geom = resolveAngleArcGeometry(stroke, unitScale);
+      const distC = Math.hypot(px - geom.cx, py - geom.cy);
+      const r2 = stroke.doubleMark ? geom.r + Math.max(5.5, (stroke.width || 3.5) * 1.9) : geom.r;
+      if (Math.abs(distC - geom.r) > tol && Math.abs(distC - r2) > tol) return false;
+      const ptAng = Math.atan2(py - geom.cy, px - geom.cx);
+      const rel = normalizeAngleSigned(ptAng - geom.startAng);
+      const padAng = Math.min(0.35, (tol + 4) / Math.max(12, geom.r));
+      if (geom.sweep >= 0) {
+        const posRel = rel < -padAng ? rel + Math.PI * 2 : rel;
+        return posRel >= -padAng && posRel <= geom.sweep + padAng;
+      }
+      const negRel = rel > padAng ? rel - Math.PI * 2 : rel;
+      return negRel <= padAng && negRel >= geom.sweep - padAng;
     }
     if (stroke.kind === 'tick_mark') {
       const dx = x2 - x1, dy = y2 - y1;
@@ -3923,22 +4167,19 @@
 
     // Angular sweep: angle_arc
     if (k === 'angle_arc') {
-      const r = Math.max(12, Math.hypot(x2 - x1, y2 - y1));
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      const halfSpread = Math.PI / 6;
-      const startA = ang - halfSpread;
-      const curA = startA + (halfSpread * 2) * t;
+      const geom = resolveAngleArcGeometry(stroke, unitScale);
+      const curA = geom.startAng + geom.sweep * t;
       ctx.beginPath();
-      ctx.arc(x1, y1, r, startA, curA);
+      ctx.arc(geom.cx, geom.cy, geom.r, geom.startAng, curA, geom.anticlockwise);
       ctx.stroke();
       if (stroke.doubleMark) {
-        const r2 = r + Math.max(5.5, baseW * 1.9);
+        const r2 = geom.r + Math.max(5.5, baseW * 1.9);
         ctx.beginPath();
-        ctx.arc(x1, y1, r2, startA, curA);
+        ctx.arc(geom.cx, geom.cy, r2, geom.startAng, curA, geom.anticlockwise);
         ctx.stroke();
       }
       ctx.restore();
-      return { tipX: x1 + r * Math.cos(curA), tipY: y1 + r * Math.sin(curA) };
+      return { tipX: geom.cx + geom.r * Math.cos(curA), tipY: geom.cy + geom.r * Math.sin(curA) };
     }
 
     // Tick mark: proportional draw
@@ -5855,7 +6096,7 @@
       const strokeKind = isShiftLine ? 'line' : effectiveTool;
 
       if (SHAPE_TOOLS.includes(strokeKind)) {
-        const snappedStart = this.applyGridSnap(wPt);
+        const snappedStart = strokeKind === 'angle_arc' ? wPt : this.applyGridSnap(wPt);
         this.currentStroke = {
           id: nextStrokeId(),
           kind: strokeKind,
@@ -5867,6 +6108,11 @@
           x2: snappedStart.x,
           y2: snappedStart.y
         };
+        if (strokeKind === 'angle_arc') {
+          this._arcDragTrace = [{ x: snappedStart.x, y: snappedStart.y }];
+        } else {
+          this._arcDragTrace = null;
+        }
         this.redrawActiveOverlay();
         return;
       }
@@ -6078,12 +6324,48 @@
 
       if (SHAPE_TOOLS.includes(this.currentStroke.kind)) {
         const pt = this.getLocalCoords(e);
-        let wPt = this.applyGridSnap(this.screenToWorld(pt.x, pt.y));
+        const sk = this.currentStroke.kind;
+        let wPt = sk === 'angle_arc' ? this.screenToWorld(pt.x, pt.y) : this.applyGridSnap(this.screenToWorld(pt.x, pt.y));
         const x1 = this.currentStroke.x1;
         const y1 = this.currentStroke.y1;
-        const sk = this.currentStroke.kind;
         if (sk === 'angle_arc' || sk === 'tick_mark') {
           this.currentStroke.doubleMark = Boolean(e.shiftKey);
+        }
+        if (sk === 'angle_arc') {
+          if (!Array.isArray(this._arcDragTrace)) {
+            this._arcDragTrace = [{ x: x1, y: y1 }];
+          }
+          const uScale = this.getUnitScale();
+          const zoom = this.getCamera().zoom;
+          for (const ce of events) {
+            const cpt = this.getLocalCoords(ce);
+            const cw = this.screenToWorld(cpt.x, cpt.y);
+            const prev = this._arcDragTrace[this._arcDragTrace.length - 1];
+            if (!prev || Math.hypot((cw.x - prev.x) * uScale * zoom, (cw.y - prev.y) * uScale * zoom) >= 1.8) {
+              this._arcDragTrace.push(cw);
+            }
+          }
+          this.currentStroke.x2 = wPt.x;
+          this.currentStroke.y2 = wPt.y;
+          const fitted = fitAngleArcFromDragTrace(x1, y1, wPt.x, wPt.y, this._arcDragTrace, uScale);
+          if (fitted.cx !== null && fitted.cy !== null) {
+            this.currentStroke.cx = fitted.cx;
+            this.currentStroke.cy = fitted.cy;
+            delete this.currentStroke.startAng;
+            delete this.currentStroke.sweep;
+          } else if (fitted.startAng !== null && fitted.sweep !== null) {
+            delete this.currentStroke.cx;
+            delete this.currentStroke.cy;
+            this.currentStroke.startAng = fitted.startAng;
+            this.currentStroke.sweep = fitted.sweep;
+          } else {
+            delete this.currentStroke.cx;
+            delete this.currentStroke.cy;
+            delete this.currentStroke.startAng;
+            delete this.currentStroke.sweep;
+          }
+          this.redrawActiveOverlay();
+          return;
         }
         if (e.shiftKey) {
           if (sk === 'rect') {
@@ -6289,6 +6571,7 @@
       this.activePointerId = null;
       this.currentStroke = null;
       this.snappedShape = null;
+      this._arcDragTrace = null;
       this.redrawActiveOverlay();
 
       if (committed) {

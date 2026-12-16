@@ -73,9 +73,63 @@
     },
     {
       id: 'geo_area_algebra',
-      name: '图形割补与几何面积建模',
-      triggerDesc: '识别几何图形（阴影面积、拼图、边框小路、折纸盒）情境 → 触发用代数式表示边长并利用和差法建模',
-      pattern: /阴影部分.{0,6}面积|长方形.{0,15}面积|正方形.{0,15}面积|花园|小路|硬纸片|折.{0,5}盒|玩具配件|表面积|梯形.{0,12}三角形/
+      name: '图形拼图与周长面积建模',
+      triggerDesc: '识别几何图形（阴影周长/面积、长方形拼图、分割覆盖、边框小路、折纸盒）情境 → 触发用代数式表示边长并利用和差法建模',
+      pattern: /阴影部分.{0,8}(?:面积|周长)|(?:大|小)?长方形.{0,18}(?:面积|周长|放置|拼接|分割|覆盖)|正方形.{0,15}(?:面积|周长)|花园|小路|硬纸片|长方形纸片|折.{0,5}盒|玩具配件|表面积|梯形.{0,12}三角形/
+    },
+    {
+      id: 'diff_compare',
+      name: '作差法比较大小',
+      triggerDesc: '识别两个代数式比较大小情境 → 触发计算两式之差并判断差值与0的符号关系',
+      pattern: /作差|差法|大小关系.{0,8}(?:是|为)|比较.{0,12}与.{0,12}的大小/
+    },
+    {
+      id: 'digit_place_value',
+      name: '数位表示与数字排列',
+      triggerDesc: '识别两位数/三位数或数位调换情境 → 触发按十进制位值展开代数式化简',
+      pattern: /两位数|三位数|个位.{0,8}十位|十位.{0,8}个位|百位|数位|\\overline\{/
+    },
+    {
+      id: 'word_motion',
+      name: '行程与相遇追及问题',
+      triggerDesc: '识别路程、速度、时间、相遇追及或航行情境 → 触发路程=速度×时间列方程（组）',
+      pattern: /相遇|追及|顺水|逆水|顺风|逆风|相向而行|同向而行|航行|行驶.{0,10}千米|步行.{0,10}骑车/
+    },
+    {
+      id: 'word_work',
+      name: '工程与工作效率问题',
+      triggerDesc: '识别合作施工、工期效率情境 → 触发工作总量=工作效率×工作时间建模',
+      pattern: /工作效率|合作.{0,8}完成|单独.{0,8}完成|甲队|乙队|工程.{0,10}天|施工.{0,8}天/
+    },
+    {
+      id: 'word_profit_discount',
+      name: '销售利润与打折优惠问题',
+      triggerDesc: '识别进价、标价、售价、折扣与利润率情境 → 触发利润=售价-进价列式求解',
+      pattern: /进价|售价|标价|打.{0,3}折|折扣|盈亏|盈利|亏损|成本价|利润率/
+    },
+    {
+      id: 'word_allocation',
+      name: '配套与调配分配问题',
+      triggerDesc: '识别零件配套或人员物资调配情境 → 触发按比例关系建立等量方程（组）',
+      pattern: /刚好配套|配套.{0,8}生产|调配|螺钉|螺母|桌面.{0,6}桌腿|车间.{0,10}工人/
+    },
+    {
+      id: 'word_scheme_opt',
+      name: '方案选择与最优化决策',
+      triggerDesc: '识别多种购买/租车/优惠方案对比情境 → 触发列不等式（组）或函数比较费用极值',
+      pattern: /购买方案|设计方案|哪种方案|方案.{0,6}最省|费用最少|利润最大|最合算|更优惠|租车方案/
+    },
+    {
+      id: 'pythagorean_fold',
+      name: '勾股定理折叠与实际建模',
+      triggerDesc: '识别图形折叠、最短路径或梯子/旗杆/水池建模情境 → 触发构造直角三角形应用勾股定理',
+      pattern: /折叠|翻折|最短路径|蚂蚁.{0,8}爬行|梯子.{0,8}滑|风筝|旗杆|芦苇|荷花|秋千/
+    },
+    {
+      id: 'stat_weighted_variance',
+      name: '加权平均数与方差波动比较',
+      triggerDesc: '识别权重占比或成绩稳定性比较情境 → 触发加权平均数或方差公式量化比较',
+      pattern: /加权平均数|权重|方差|稳定性|波动|离散程度/
     },
     {
       id: 'pattern_calendar',
@@ -176,6 +230,15 @@
     { id: 'power_exponent', name: '幂的乘方与积的乘方运算', pattern: /积的乘方|幂的乘方|同底数幂/ },
     { id: 'zero_coeff_eq', name: '令目标项系数为0列方程', pattern: /系数为0|系数等于0|=0.*解得|无关.*=0/ },
     { id: 'holistic_transform', name: '代数式恒等变形与整体替换', pattern: /整体|代入.*原式|变形为/ },
+    { id: 'diff_subtract_sign', name: '作差化简并判定符号', pattern: /作差|M-N|A-B|结果与0/ },
+    { id: 'elimin_subst', name: '代入消元解方程组', pattern: /代入消元|用含.{0,6}的式子表示/ },
+    { id: 'elimin_add_sub', name: '加减消元解方程组', pattern: /加减消元|两式相加|两式相减|①.{0,6}②/ },
+    { id: 'ineq_solve', name: '移项变号解不等式（组）', pattern: /不等号的方向|系数化为1|不等式组|解集为/ },
+    { id: 'radical_simplify', name: '二次根式化简与有理化', pattern: /最简二次根式|同类二次根式|分母有理化|\\sqrt/ },
+    { id: 'pythagorean_calc', name: '构造直角三角形用勾股定理求解', pattern: /勾股定理|Rt\\triangle|直角三角形/ },
+    { id: 'quadrilateral_prop', name: '特殊四边形性质与判定推理', pattern: /平行四边形|矩形|菱形|正方形|对角线/ },
+    { id: 'linear_func_model', name: '待定系数法求一次函数解析式', pattern: /一次函数|正比例函数|解析式|函数图象|交点坐标/ },
+    { id: 'stat_calc', name: '统计量计算与图表读取', pattern: /平均数|中位数|众数|方差|频数|频率|统计图/ },
     { id: 'system_equations', name: '建立方程（组）求解参数', pattern: /方程组|联立|解得.*=/ },
     { id: 'subst_eval', name: '代入数值计算求值', pattern: /当.*=.*时|代入.*得/ },
     { id: 'geo_angle_segment', name: '几何角度与线段和差推导', pattern: /三角形内角和|外角|平分|垂直|平行/ },
@@ -200,6 +263,18 @@
     return new Set(raw.split(/[、；;，,]/).map(s => s.trim()).filter(Boolean));
   }
 
+  function extractStemBigrams(stem) {
+    const clean = String(stem || '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\$[^$]*\$/g, '')
+      .replace(/[^\u4e00-\u9fa5]/g, '');
+    const set = new Set();
+    for (let i = 0; i < clean.length - 1; i++) {
+      set.add(clean.slice(i, i + 2));
+    }
+    return set;
+  }
+
   function buildQuestionProfile(q) {
     const fullText = `${q.id || ''} ${q.knowledge || ''} ${q.stem || ''} ${q.analysis || ''} ${q.detail || ''}`;
     const kSet = parseKnowledgeSet(q);
@@ -211,14 +286,17 @@
       }
     }
 
-    const procs = [];
+    const rawProcs = [];
+    const rawProcIds = [];
     for (const step of PROCEDURAL_STEPS) {
       if (step.pattern.test(fullText)) {
-        procs.push(step.name);
+        rawProcs.push(step.name);
+        rawProcIds.push(step.id);
       }
     }
 
-    // 若未命中特定动作正则，从考点提取兜底操作描述
+    const procs = rawProcs.slice();
+    // 若未命中特定动作正则，从考点提取兜底操作描述（仅用于展示，不混入 rawProcIds）
     if (procs.length === 0 && kSet.size > 0) {
       procs.push(...Array.from(kSet).slice(0, 2));
     }
@@ -231,8 +309,10 @@
       kSet,
       condIds: new Set(conds.map(c => c.id)),
       condList: conds,
+      rawProcIds: new Set(rawProcIds),
       procSet: new Set(procs),
-      procList: procs
+      procList: procs,
+      stemBigrams: extractStemBigrams(q.stem)
     };
   }
 
@@ -397,11 +477,11 @@
     if (!entries.length) return null;
     const primary = entries.find(e => e.role === 'primary' && e.node);
     const primaryId = primary ? primary.node.id : entries[0].node.id;
-    const allIds = entries.map(e => e.node && e.node.id).filter(Boolean).sort().join('|');
+    const allIds = Array.from(new Set(entries.map(e => e.node && e.node.id).filter(Boolean))).sort().join('|');
     return { primaryId, allIds, entries };
   }
 
-  // 获取指定题目的相似题列表（严格 100% 相同程序性知识匹配，默认最多返回 3 道）
+  // 获取指定题目的相似题列表（路径 1 严格 100% 相同程序性知识；路径 2 收紧图谱+情境+步骤近似匹配，默认最多返回 3 道）
   function getSimilarQuestionsFor(questionId, maxCount = 3) {
     if (!questionId || typeof QUESTION_BANK === 'undefined') return [];
     ensureProfilesInitialized();
@@ -469,14 +549,14 @@
       return matches.slice(0, maxCount);
     }
 
-    // 路径 2：尚未建设 Pxx 的章节 → 要求题目图谱核心知识点集合 100% 一致（且无额外程序性差异）
+    // 路径 2：尚未建设 Pxx 的章节 → 图谱知识点集合相等 + 情境/步骤严格校验（不再将空集=空集无脑标为 100%）
     const targetGraphSig = getGraphKnowledgeSignature(questionId);
     const p1 = profileMap.get(questionId);
-    if (targetGraphSig && window.GraphData) {
+    if (targetGraphSig && p1 && window.GraphData) {
       const primQs = window.GraphData.getPrimaryQuestionsForNode(targetGraphSig.primaryId, true);
       const primNode = window.GraphData.getNode(targetGraphSig.primaryId);
       const labelName = primNode ? primNode.name : String(targetQ.knowledge || '');
-      const procChain = (p1 && p1.procList.length) ? p1.procList.join(' → ') : labelName;
+      const procChain = (p1.procList.length) ? p1.procList.join(' → ') : labelName;
 
       for (const candidate of primQs) {
         if (candidate.id === questionId) continue;
@@ -488,24 +568,79 @@
         if (!candSig || candSig.allIds !== targetGraphSig.allIds) continue;
 
         const p2 = profileMap.get(candidate.id);
-        const condExact = p1 && p2 && (jaccardSimilarity(p1.condIds, p2.condIds) === 1.0 || (p1.condIds.size === 0 && p2.condIds.size === 0));
-        if (!condExact) continue;
+        if (!p2 || p1.domain !== p2.domain) continue;
+
+        const sameChapter = String(candidate.chapter || '') === String(targetQ.chapter || '');
+        const sameSectionGroup = String(candidate.chapter || '').slice(0, 4) === String(targetQ.chapter || '').slice(0, 4);
+        const sameType = candidate.type === targetQ.type;
+        const stemSim = jaccardSimilarity(p1.stemBigrams, p2.stemBigrams);
+
+        let score = 0;
+        let condLabel = labelName;
+        let triggerDesc = `同考点近似匹配：${labelName}`;
+        let matchType = 'graph_procedural_approx';
+
+        const hasCond1 = p1.condIds.size > 0;
+        const hasCond2 = p2.condIds.size > 0;
+
+        // 情形 A：一方有特殊情境，另一方没有 → 严格隔离
+        if (hasCond1 !== hasCond2) continue;
+
+        // 情形 B：双方均有特殊情境 → 要求情境高度重合
+        if (hasCond1 && hasCond2) {
+          const sharedConds = p1.condList.filter(c => p2.condIds.has(c.id));
+          const condSim = jaccardSimilarity(p1.condIds, p2.condIds);
+          if (sharedConds.length === 0 || condSim < 0.5) continue;
+
+          const hasProc1 = p1.rawProcIds.size > 0;
+          const hasProc2 = p2.rawProcIds.size > 0;
+          const rawProcSim = (hasProc1 && hasProc2)
+            ? jaccardSimilarity(p1.rawProcIds, p2.rawProcIds)
+            : (hasProc1 === hasProc2 ? 0.5 : 0.25);
+
+          score = Math.min(0.95, 0.80 + 0.10 * condSim + 0.04 * rawProcSim + 0.01 * (sameChapter ? 1 : 0));
+          condLabel = sharedConds.map(c => c.name).join(' · ');
+          triggerDesc = `同考点同情境（${condLabel}）`;
+          matchType = 'graph_conditional_approx';
+        }
+        // 情形 C：双方均无特殊情境（原“空集=空集”高风险区）→ 收紧为同节 + 真实步骤/题干结构校验
+        else {
+          if (!sameChapter && !sameSectionGroup) continue;
+
+          const hasProc1 = p1.rawProcIds.size > 0;
+          const hasProc2 = p2.rawProcIds.size > 0;
+          // 一方命中明确解题步骤、另一方未命中 → 拒绝混推
+          if (hasProc1 !== hasProc2) continue;
+
+          if (hasProc1 && hasProc2) {
+            const rawProcSim = jaccardSimilarity(p1.rawProcIds, p2.rawProcIds);
+            if (rawProcSim < 0.5) continue;
+            score = Math.min(0.92, 0.78 + 0.09 * rawProcSim + 0.03 * (sameChapter ? 1 : 0) + 0.02 * Math.min(1, stemSim * 2));
+          } else {
+            // 双方均无明确步骤正则（多为概念辨析/直接读图题）→ 要求同小节 + 同题型 + 题干核心词相近
+            if (!sameChapter || !sameType || stemSim < 0.18) continue;
+            score = Math.min(0.88, 0.78 + 0.10 * Math.min(1, stemSim * 2.5));
+          }
+        }
+
+        if (score < 0.80) continue;
 
         matches.push({
           question: candidate,
-          score: 1.0,
-          similarityPercent: 100,
-          matchType: 'exact_graph_procedural',
-          condLabel: labelName,
-          triggerDesc: `完全相同的核心知识点与解题程序：${labelName}`,
+          score,
+          similarityPercent: Math.round(score * 100),
+          matchType,
+          condLabel,
+          triggerDesc,
           procLabel: procChain,
-          sameChapter: String(candidate.chapter || '') === String(targetQ.chapter || ''),
-          sameSectionGroup: String(candidate.chapter || '').slice(0, 4) === String(targetQ.chapter || '').slice(0, 4),
-          sameType: candidate.type === targetQ.type
+          sameChapter,
+          sameSectionGroup,
+          sameType
         });
       }
 
       matches.sort((a, b) => {
+        if (Math.abs(b.score - a.score) > 1e-6) return b.score - a.score;
         if (a.sameType !== b.sameType) return b.sameType ? 1 : -1;
         if (a.sameChapter !== b.sameChapter) return b.sameChapter ? 1 : -1;
         return 0;
@@ -540,9 +675,10 @@
     if (graphSig && window.GraphData) {
       const primNode = window.GraphData.getNode(graphSig.primaryId);
       const name = primNode ? primNode.name : '标准法则应用型';
+      const condSuffix = (p && p.condList.length) ? ` · ${p.condList.map(c => c.name).join(' · ')}` : '';
       return {
-        condTitle: name,
-        condTrigger: `100% 相同核心考点：${name}`,
+        condTitle: `${name}${condSuffix}`,
+        condTrigger: `同考点近似匹配：${name}${condSuffix}`,
         procChain: (p && p.procList.length) ? p.procList.join(' → ') : name
       };
     }
@@ -565,8 +701,13 @@
     procIndexBuilt = false;
   }
 
+  function hasSimilarQuestionsFor(questionId) {
+    return getSimilarQuestionsFor(questionId, 1).length > 0;
+  }
+
   // 暴露全局接口
   window.getSimilarQuestionsFor = getSimilarQuestionsFor;
+  window.hasSimilarQuestionsFor = hasSimilarQuestionsFor;
   window.getQuestionCognitiveProfile = getQuestionCognitiveProfile;
   window.clearSimilarityCache = clearSimilarityCache;
 })();

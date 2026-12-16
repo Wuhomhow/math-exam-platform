@@ -375,17 +375,32 @@
           .replace(/\\because(?![a-zA-Z])/g, '∵')
           .replace(/\|([^|]*?&[^|]*?\\\\[^|]*?)\|/g, (m, inner) => /\\begin\{/.test(inner) ? m : `\\begin{vmatrix} ${inner.trim()} \\end{vmatrix}`)
           .replace(/\\\\(?=[a-zA-Z0-9+\-\\])/g, '\\\\ ')
+          .replace(/_\{=\}/g, '=')
           .trim();
-        if (!cleanTex) return '';
+        // Merge consecutive double subscripts/superscripts (e.g. S_{\triangle}_{BDF} -> S_{\triangle BDF}, 10^{1}^{7} -> 10^{17})
+        let mergedTex = cleanTex;
+        for (let pass = 0; pass < 5; pass++) {
+          const prev = mergedTex;
+          mergedTex = mergedTex
+            .replace(/([_^])\{([^{}]*)\}\s*\1\{([^{}]*)\}/g, (_, sign, a, b) => {
+              const bClean = b.trim();
+              if (!bClean) return `${sign}{${a}}`;
+              const needSpace = /\\[a-zA-Z]+$/.test(a) && /^[a-zA-Z]/.test(bClean);
+              return `${sign}{${a}${needSpace ? ' ' : ''}${b}}`;
+            });
+          if (mergedTex === prev) break;
+        }
+        const finalTex = mergedTex;
+        if (!finalTex) return '';
         let rendered = '';
         if (window.katex) {
           try {
-            rendered = window.katex.renderToString(cleanTex, { throwOnError: false, displayMode: false });
+            rendered = window.katex.renderToString(finalTex, { throwOnError: false, displayMode: false });
           } catch (e) {}
         }
         if (!rendered) {
-          const attrTex = cleanTex.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          rendered = '<span class="katex-pending" data-tex="' + attrTex + '">' + renderFallbackTex(cleanTex) + '</span>';
+          const attrTex = finalTex.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          rendered = '<span class="katex-pending" data-tex="' + attrTex + '">' + renderFallbackTex(finalTex) + '</span>';
         }
         const token = `\u0000MATH_${mathPlaceholders.length}_\u0000`;
         mathPlaceholders.push(rendered);
@@ -416,6 +431,52 @@
         .replace(/<[^>]*>/g, '')
         .replace(/\$([^$]+)\$/g, (_, tex) => tex);
       return text.length > 65 ? 'answer-option-wide' : '';
+    }
+
+    function estimateOptionVisualWidth(raw) {
+      const s = String(raw || '')
+        .replace(/<img[^>]*>/gi, ' ')
+        .replace(/<[^>]+>/g, '')
+        .replace(/\$([^$]+)\$/g, (_, tex) => {
+          return tex
+            .replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, n, d) => (n.length >= d.length ? n : d) + ' ')
+            .replace(/\\(?:left|right|big|Big|bigg|Bigg)[lrm]?/g, '')
+            .replace(/\\(?:text|mathrm|mathbf)\{([^{}]*)\}/g, '$1')
+            .replace(/\\sqrt(?:\[[^\]]*\])?\{([^{}]*)\}/g, '  $1')
+            .replace(/\\[a-zA-Z]+/g, '  ')
+            .replace(/[{}_^]/g, '');
+        })
+        .replace(/\s+/g, ' ')
+        .trim();
+      let width = 0;
+      for (const ch of s) {
+        width += /[\u4e00-\u9fff\uff00-\uffef]/.test(ch) ? 2 : 1;
+      }
+      return width;
+    }
+
+    function getQuestionOptionsGridClass(options) {
+      if (!Array.isArray(options) || options.length <= 1) return 'is-cols-1';
+      let maxWidth = 0;
+      let hasImg = false;
+      let hasBlock = false;
+      let hasWide = false;
+      for (const opt of options) {
+        const raw = String(opt || '');
+        if (/<img\b/i.test(raw)) hasImg = true;
+        if (/<table\b|<br\b/i.test(raw)) hasBlock = true;
+        if (getOptionLayoutClass(raw) === 'answer-option-wide') hasWide = true;
+        const w = estimateOptionVisualWidth(raw);
+        if (w > maxWidth) maxWidth = w;
+      }
+      if (hasWide || hasBlock || maxWidth > 42) return 'is-cols-1';
+      if (options.length === 2) return 'is-cols-2';
+      if (options.length === 3) {
+        return (!hasImg && maxWidth <= 24) ? 'is-cols-3' : 'is-cols-2';
+      }
+      if (!hasImg && maxWidth <= 16) return 'is-cols-4';
+      if (options.length > 4 && !hasImg && maxWidth <= 24) return 'is-cols-3';
+      return 'is-cols-2';
     }
 
     function stripHtmlPreserveMath(str) {
@@ -510,6 +571,8 @@
     window.formatMathHtml = formatMathHtml;
     window.parseQuestionAnalysisDetail = parseQuestionAnalysisDetail;
     window.renderQuestionAnalysisBoxHtml = renderQuestionAnalysisBoxHtml;
+    window.getOptionLayoutClass = getOptionLayoutClass;
+    window.getQuestionOptionsGridClass = getQuestionOptionsGridClass;
 
     // Upgrade any pending fallback math spans if KaTeX finishes loading later
     function renderMath(targetRoot) {

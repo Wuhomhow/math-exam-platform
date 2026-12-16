@@ -278,8 +278,9 @@
       else if (active) {
         const updatedValue = active.updatedAt || active.createdAt || 0;
         const updated = typeof updatedValue === 'number' ? updatedValue : Date.parse(updatedValue);
-        const minutes = updated ? Math.max(0, Math.floor((Date.now() - updated) / 60000)) : null;
-        statusText.textContent = `已保存${minutes === null ? '' : ` · ${minutes < 1 ? '刚刚' : `${minutes} 分钟前`}`}`;
+        statusText.textContent = (updated && !Number.isNaN(updated))
+          ? `上次保存：${formatDateTime(updated)}`
+          : '';
       } else statusText.textContent = '';
     }
     if (saveBtn) {

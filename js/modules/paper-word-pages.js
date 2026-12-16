@@ -46,7 +46,7 @@
     }
   };
 
-  let zoomMode = 'auto'; // 'auto' | number (0.5 .. 1.4)
+  let zoomMode = 'auto'; // 'auto' (<=100%) | 'fit' (fill viewport width) | number (0.5 .. 2.0)
   let currentScale = 1;
   let totalPagesCount = 1;
   let lastPaginateOpts = null;
@@ -568,14 +568,15 @@
     });
   }
 
-  function computeFitScale() {
+  function computeFitScale(allowUpscale = false) {
     const viewport = document.getElementById('paperWordViewport');
     const isDouble = Boolean(lastPaginateOpts && lastPaginateOpts.isDouble);
     const isEnglish = Boolean(lastPaginateOpts && lastPaginateOpts.isEnglish);
     const spec = getSpec(isDouble, isEnglish);
     if (!viewport) return 1;
-    const availW = Math.max(300, viewport.clientWidth - 28);
-    return Math.min(1, Math.max(0.42, availW / spec.width));
+    const availW = Math.max(300, viewport.clientWidth - 40);
+    const maxScale = allowUpscale ? 2.0 : 1;
+    return Math.min(maxScale, Math.max(0.42, availW / spec.width));
   }
 
   function applyZoom() {
@@ -586,8 +587,10 @@
     const isDouble = Boolean(lastPaginateOpts && lastPaginateOpts.isDouble);
     const isEnglish = Boolean(lastPaginateOpts && lastPaginateOpts.isEnglish);
     const spec = getSpec(isDouble, isEnglish);
-    const scale = zoomMode === 'auto' ? computeFitScale() : zoomMode;
-    currentScale = Math.max(0.42, Math.min(1.4, scale));
+    const scale = zoomMode === 'fit'
+      ? computeFitScale(true)
+      : (zoomMode === 'auto' ? computeFitScale(false) : zoomMode);
+    currentScale = Math.max(0.42, Math.min(2.0, scale));
 
     printArea.style.width = `${spec.width}px`;
     if (Math.abs(currentScale - 1) < 0.005) {
@@ -604,7 +607,7 @@
     const pctEl = document.getElementById('btnWordZoomReset');
     if (pctEl) pctEl.textContent = `${Math.round(currentScale * 100)}%`;
     const fitBtn = document.getElementById('btnWordZoomFit');
-    if (fitBtn) fitBtn.classList.toggle('is-active', zoomMode === 'auto');
+    if (fitBtn) fitBtn.classList.toggle('is-active', zoomMode === 'fit');
   }
 
   function updateStatusBar(curPage, totalPages) {
@@ -638,21 +641,21 @@
     eventsInitialized = true;
 
     document.getElementById('btnWordZoomOut')?.addEventListener('click', () => {
-      const base = zoomMode === 'auto' ? currentScale : zoomMode;
+      const base = typeof zoomMode === 'number' ? zoomMode : currentScale;
       zoomMode = Math.max(0.5, Math.round((base - 0.1) * 10) / 10);
       applyZoom();
     });
     document.getElementById('btnWordZoomIn')?.addEventListener('click', () => {
-      const base = zoomMode === 'auto' ? currentScale : zoomMode;
-      zoomMode = Math.min(1.4, Math.round((base + 0.1) * 10) / 10);
+      const base = typeof zoomMode === 'number' ? zoomMode : currentScale;
+      zoomMode = Math.min(2.0, Math.round((base + 0.1) * 10) / 10);
       applyZoom();
     });
     document.getElementById('btnWordZoomReset')?.addEventListener('click', () => {
-      zoomMode = (zoomMode === 1) ? 'auto' : 1;
+      zoomMode = (Math.abs(currentScale - 1) < 0.01) ? 'fit' : 1;
       applyZoom();
     });
     document.getElementById('btnWordZoomFit')?.addEventListener('click', () => {
-      zoomMode = 'auto';
+      zoomMode = (zoomMode === 'fit') ? 'auto' : 'fit';
       applyZoom();
     });
 

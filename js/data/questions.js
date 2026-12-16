@@ -20068,8 +20068,8 @@ window.QUESTION_BANK = [
     "stem": "若${10}^{a}\\times {10}^{2b}=100$，则$a+2b+3=$________．",
     "options": [],
     "answer": "5",
-    "analysis": "本题考查同底数幂的乘法，代数式求值，根据${10}^{a}\\times {10}^{2b}=100$可得${10}^{a}^{+2b}={10}^{2}$，进而可得$a+2b=2$，再将$a+2b$的值代入$a+2b+3$即可．",
-    "detail": "解：∵${10}^{a}\\times {10}^{2b}=100$，<br>∴${10}^{a}^{+2b}={10}^{2}$，<br>∴$a+2b=2$，<br>∴$a+2b+3=2+3=5$，<br>故答案为：5．"
+    "analysis": "本题考查同底数幂的乘法，代数式求值，根据${10}^{a}\\times {10}^{2b}=100$可得${10}^{a+2b}={10}^{2}$，进而可得$a+2b=2$，再将$a+2b$的值代入$a+2b+3$即可．",
+    "detail": "解：∵${10}^{a}\\times {10}^{2b}=100$，<br>∴${10}^{a+2b}={10}^{2}$，<br>∴$a+2b=2$，<br>∴$a+2b+3=2+3=5$，<br>故答案为：5．"
   },
   {
     "id": "ch16_1_1_12",
@@ -63487,7 +63487,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "由反比例函数的几何意义可知，k=1，也就是△AOB的面积的2倍是1，求出△AOB的面积是$\\frac{1}{2}$．",
-    "detail": "解：设A（x，y）则OB=x，AB=y，<br>∵A为反比例函数y=$\\frac{1}{x}$图象上一点，<br>∴xy=1，<br>∴S$_{\\triangle}_{ABO}$=$\\frac{1}{2}$AB•OB=$\\frac{1}{2}$xy=$\\frac{1}{2}$×1=$\\frac{1}{2}$，<br>故选：B．"
+    "detail": "解：设A（x，y）则OB=x，AB=y，<br>∵A为反比例函数y=$\\frac{1}{x}$图象上一点，<br>∴xy=1，<br>∴S$_{\\triangle ABO}$=$\\frac{1}{2}$AB•OB=$\\frac{1}{2}$xy=$\\frac{1}{2}$×1=$\\frac{1}{2}$，<br>故选：B．"
   },
   {
     "id": "ch27_k_geom_q10",
@@ -63500,7 +63500,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据图形面积求比例系数（解析式）",
     "chapter": "27.2.1 反比例函数的性质",
-    "stem": "（2022·湖南怀化·中考真题）如图，直线AB交x轴于点C，交反比例函数y＝$\\frac{a-1}{x}$（a＞1）的图像于A、B两点，过点B作BD⊥y轴，垂足为点D，若S$_{\\triangle}_{BCD}$＝5，则a的值为（　　）<br><img src=\"assets/images/ch27_k_geom_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "（2022·湖南怀化·中考真题）如图，直线AB交x轴于点C，交反比例函数y＝$\\frac{a-1}{x}$（a＞1）的图像于A、B两点，过点B作BD⊥y轴，垂足为点D，若S$_{\\triangle BCD}$＝5，则a的值为（　　）<br><img src=\"assets/images/ch27_k_geom_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 8",
       "B. 9",
@@ -63508,8 +63508,8 @@ window.QUESTION_BANK = [
       "D. 11"
     ],
     "answer": "D",
-    "analysis": "设$B\\left(m, \\frac{a-1}{m}\\right)$，由S$_{\\triangle}_{BCD}$=$\\frac{1}{2}m\\cdot \\frac{a-1}{m}$即可求解.",
-    "detail": "解：设$B\\left(m, \\frac{a-1}{m}\\right)$，<br>∵BD⊥y轴<br>∴S$_{\\triangle}_{BCD}$=$\\frac{1}{2}m\\cdot \\frac{a-1}{m}$=5，<br>解得：$a=11$<br>故选：D．"
+    "analysis": "设$B\\left(m, \\frac{a-1}{m}\\right)$，由S$_{\\triangle BCD}$=$\\frac{1}{2}m\\cdot \\frac{a-1}{m}$即可求解.",
+    "detail": "解：设$B\\left(m, \\frac{a-1}{m}\\right)$，<br>∵BD⊥y轴<br>∴S$_{\\triangle BCD}$=$\\frac{1}{2}m\\cdot \\frac{a-1}{m}$=5，<br>解得：$a=11$<br>故选：D．"
   },
   {
     "id": "ch27_k_geom_q11",
@@ -63581,8 +63581,8 @@ window.QUESTION_BANK = [
     "stem": "（26-27九年级上·云南昆明·期中）如图，B是反比例函数$y=\\frac{k}{x}$图象上的一点，矩形$OABC$的边$OC$，$OA$分别在x轴上与y轴上，矩形$OABC$的面积为24，则k的值为_____．<br><img src=\"assets/images/ch27_k_geom_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$24$",
-    "analysis": "根据$y=\\frac{k}{x}$中k的几何意义，得$|k|=S_{矩形OAB}_{C}$，结合图形的分布，解答即可．",
-    "detail": "解：根据题意，得$|k|=S_{矩形OAB}_{C}=24$，<br>$\\because k \\gt 0$，<br>$\\therefore k=24$．"
+    "analysis": "根据$y=\\frac{k}{x}$中k的几何意义，得$|k|=S_{矩形OABC}$，结合图形的分布，解答即可．",
+    "detail": "解：根据题意，得$|k|=S_{矩形OABC}=24$，<br>$\\because k \\gt 0$，<br>$\\therefore k=24$．"
   },
   {
     "id": "ch27_k_geom_q15",
@@ -63684,7 +63684,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "-4",
     "analysis": "连接OB，根据反比例函数系数k的几何意义得到|k|+3=7，进而即可求得k的值．",
-    "detail": "解：连接OB，<br><img src=\"assets/images/ch27_k_geom_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵四边形OABC是平行四边形，<br>∴AB∥OC，<br>∴AB⊥x轴，<br>∴S$_{\\triangle}_{AOD}$=$\\frac{1}{2}$|k|，S$_{\\triangle}_{BOD}$=$\\frac{1}{2}\\times 3$=$\\frac{3}{2}$，<br>∴S$_{\\triangle}_{AOB}$=S$_{\\triangle}_{AOD}$+S$_{\\triangle}_{BOD}$=$\\frac{1}{2}$|k|+$\\frac{3}{2}$，<br>∴S$_{平行四边形}_{OABC}$=2S$_{\\triangle}_{AOB}$=|k|+3，<br>∵平行四边形OABC的面积是7，<br>∴|k|=4，<br>∵在第四象限，<br>∴k=-4，<br>故答案为：-4．"
+    "detail": "解：连接OB，<br><img src=\"assets/images/ch27_k_geom_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵四边形OABC是平行四边形，<br>∴AB∥OC，<br>∴AB⊥x轴，<br>∴S$_{\\triangle AOD}$=$\\frac{1}{2}$|k|，S$_{\\triangle BOD}$=$\\frac{1}{2}\\times 3$=$\\frac{3}{2}$，<br>∴S$_{\\triangle AOB}$=S$_{\\triangle AOD}$+S$_{\\triangle BOD}$=$\\frac{1}{2}$|k|+$\\frac{3}{2}$，<br>∴S$_{平行四边形OABC}$=2S$_{\\triangle AOB}$=|k|+3，<br>∵平行四边形OABC的面积是7，<br>∴|k|=4，<br>∵在第四象限，<br>∴k=-4，<br>故答案为：-4．"
   },
   {
     "id": "ch27_k_geom_q21",
@@ -63697,11 +63697,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "全等的性质和ASA（AAS）综合（ASA或者AAS）、根据图形面积求比例系数（解析式）",
     "chapter": "27.2.1 反比例函数的性质",
-    "stem": "（2022·辽宁锦州·中考真题）如图，在平面直角坐标系中，△AOB的边OB在y轴上，边AB与x轴交于点D，且BD=AD，反比例函数y=$\\frac{k}{x}$(x>0)的图像经过点A，若S$_{\\triangle}_{OAB}$=1，则k的值为___________．<br><img src=\"assets/images/ch27_k_geom_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "（2022·辽宁锦州·中考真题）如图，在平面直角坐标系中，△AOB的边OB在y轴上，边AB与x轴交于点D，且BD=AD，反比例函数y=$\\frac{k}{x}$(x>0)的图像经过点A，若S$_{\\triangle OAB}$=1，则k的值为___________．<br><img src=\"assets/images/ch27_k_geom_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "2",
-    "analysis": "作A 过x轴的垂线与x 轴交于C ，证明△ADC≌△BDO，推出S$_{\\triangle}_{OAC}$ = S$_{\\triangle}_{OAB}$=1，由此即可求得答案．",
-    "detail": "解：设A(a，b) ，如图，作A 过x轴的垂线与x 轴交于C ，<br><img src=\"assets/images/ch27_k_geom_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则：AC=b ，OC=a ，AC∥OB，<br>∴∠ACD=∠BOD=90°，∠ADC=∠BDO，<br>∴△ADC≌△BDO，<br>∴S$_{\\triangle}_{ADC}$=S$_{\\triangle}_{BDO}$，<br>∴S$_{\\triangle}_{OAC}$=S$_{\\triangle}_{AOD}$+ S$_{\\triangle}_{ADC}$=S$_{\\triangle}_{AOD}$+ S$_{\\triangle}_{BDO}$= S$_{\\triangle}_{OAB}$=1，<br>∴$\\frac{1}{2}$×OC×AC=$\\frac{1}{2}$ab=1，<br>∴ab=2，<br>∵A(a，b) 在y=$\\frac{k}{x}$上，<br>∴k=ab=2 ．<br>故答案为：2 ．"
+    "analysis": "作A 过x轴的垂线与x 轴交于C ，证明△ADC≌△BDO，推出S$_{\\triangle OAC}$ = S$_{\\triangle OAB}$=1，由此即可求得答案．",
+    "detail": "解：设A(a，b) ，如图，作A 过x轴的垂线与x 轴交于C ，<br><img src=\"assets/images/ch27_k_geom_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则：AC=b ，OC=a ，AC∥OB，<br>∴∠ACD=∠BOD=90°，∠ADC=∠BDO，<br>∴△ADC≌△BDO，<br>∴S$_{\\triangle ADC}$=S$_{\\triangle BDO}$，<br>∴S$_{\\triangle OAC}$=S$_{\\triangle AOD}$+ S$_{\\triangle ADC}$=S$_{\\triangle AOD}$+ S$_{\\triangle BDO}$= S$_{\\triangle OAB}$=1，<br>∴$\\frac{1}{2}$×OC×AC=$\\frac{1}{2}$ab=1，<br>∴ab=2，<br>∵A(a，b) 在y=$\\frac{k}{x}$上，<br>∴k=ab=2 ．<br>故答案为：2 ．"
   },
   {
     "id": "ch27_k_geom_q22",
@@ -64214,7 +64214,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）平行（2）四边形ABCD可以是矩形，$k_{1}k_{2}=1$（3）a＞b",
     "analysis": "",
-    "detail": "试题分析：（1）根据直线与反比例函数的对称性可得OA=OC，OB=OD，因此可判断出是平行四边形；<br>（2）可猜测可以是矩形，然后根据矩形的性质可得OA=OB，然后由正比例函数<img src=\"assets/images/ch27_inv_lin_q25_img15.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">和反比例函数<img src=\"assets/images/ch27_inv_lin_q25_img16.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">相交于A点，可知$k_{1}x=\\frac{1}{x}$，因此$x^{2}=\\frac{1}{k_{1}}$，$y^{2}=k_{1}$，同理可得$x^{2}=\\frac{1}{k_{2}}$，$y^{2}=k_{2}$，<br>因此可得$\\frac{1}{k_{1}}$+$k_{1}_{=}\\frac{1}{k_{2}}$+$k_{2}$，由此可求出$k_{1}k_{2}=1$；<br>（3）由反比例函数的可得$y_{1}=\\frac{1}{x_{1}},y_{2}=\\frac{1}{x_{2}}$，然后根据a-b可判断出a、b的大小．<br>试题解析：解：（1）平行<br>（2）四边形ABCD可以是矩形，此时$k_{1}k_{2}=1$<br>理由如下： 当四边形ABCD是矩形时，OA=\"OB\"<br>OA$^{2=}$x$^{2}$+y$^{2=}\\frac{1}{k_{1}}$+k$_{1}$，OB$^{2=}$x$^{2}$+y$^{2=}\\frac{1}{k_{2}}$+k$_{2}$，<br>∴$\\frac{1}{k_{1}}$+k$_{1=}\\frac{1}{k_{2}}$+k$_{2}$，得（k$_{2}$–k$_{1}$）（$\\frac{1}{k_{1}k_{2}}$-1）=0<br>∵k$_{2}$–k$_{1}$≠0，∴$\\frac{1}{k_{1}k_{2}}$–1=0<br>∴$k_{1}k_{2}=1$<br>所以四边形ABCD可以是矩形，此时k$_{1}$k$_{2}$=1<br>（3）a＞b<br>理由：∵a – b=$\\frac{y_{1}+y_{2}}{2}$-$\\frac{2}{x_{1}+x_{2}}$=$\\frac{1}{2}$（$\\frac{1}{x_{1}}$+$\\frac{1}{x_{2}}$）-$\\frac{2}{x_{1}+x_{2}}$<br>=$\\frac{(x_{1}+x_{2})^{2}-4x_{1}x_{2}}{2x_{1}x_{2}(x_{1}+x_{2})}$=<img src=\"assets/images/ch27_inv_lin_q25_img17.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$x_{2}$>$x_{1}$>0，<br>∴$(x_{1}-x_{2})^{2}$＞0，$2x_{1}x_{2}(x_{1}+x_{2})$＞0<br>∴<img src=\"assets/images/ch27_inv_lin_q25_img18.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">＞0<br>∴a＞b<br>考点：正比例函数，反比例函数的图像与性质"
+    "detail": "试题分析：（1）根据直线与反比例函数的对称性可得OA=OC，OB=OD，因此可判断出是平行四边形；<br>（2）可猜测可以是矩形，然后根据矩形的性质可得OA=OB，然后由正比例函数<img src=\"assets/images/ch27_inv_lin_q25_img15.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">和反比例函数<img src=\"assets/images/ch27_inv_lin_q25_img16.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">相交于A点，可知$k_{1}x=\\frac{1}{x}$，因此$x^{2}=\\frac{1}{k_{1}}$，$y^{2}=k_{1}$，同理可得$x^{2}=\\frac{1}{k_{2}}$，$y^{2}=k_{2}$，<br>因此可得$\\frac{1}{k_{1}}$+$k_{1}=\\frac{1}{k_{2}}$+$k_{2}$，由此可求出$k_{1}k_{2}=1$；<br>（3）由反比例函数的可得$y_{1}=\\frac{1}{x_{1}},y_{2}=\\frac{1}{x_{2}}$，然后根据a-b可判断出a、b的大小．<br>试题解析：解：（1）平行<br>（2）四边形ABCD可以是矩形，此时$k_{1}k_{2}=1$<br>理由如下： 当四边形ABCD是矩形时，OA=\"OB\"<br>OA$^{2=}$x$^{2}$+y$^{2=}\\frac{1}{k_{1}}$+k$_{1}$，OB$^{2=}$x$^{2}$+y$^{2=}\\frac{1}{k_{2}}$+k$_{2}$，<br>∴$\\frac{1}{k_{1}}$+k$_{1=}\\frac{1}{k_{2}}$+k$_{2}$，得（k$_{2}$–k$_{1}$）（$\\frac{1}{k_{1}k_{2}}$-1）=0<br>∵k$_{2}$–k$_{1}$≠0，∴$\\frac{1}{k_{1}k_{2}}$–1=0<br>∴$k_{1}k_{2}=1$<br>所以四边形ABCD可以是矩形，此时k$_{1}$k$_{2}$=1<br>（3）a＞b<br>理由：∵a – b=$\\frac{y_{1}+y_{2}}{2}$-$\\frac{2}{x_{1}+x_{2}}$=$\\frac{1}{2}$（$\\frac{1}{x_{1}}$+$\\frac{1}{x_{2}}$）-$\\frac{2}{x_{1}+x_{2}}$<br>=$\\frac{(x_{1}+x_{2})^{2}-4x_{1}x_{2}}{2x_{1}x_{2}(x_{1}+x_{2})}$=<img src=\"assets/images/ch27_inv_lin_q25_img17.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$x_{2}$>$x_{1}$>0，<br>∴$(x_{1}-x_{2})^{2}$＞0，$2x_{1}x_{2}(x_{1}+x_{2})$＞0<br>∴<img src=\"assets/images/ch27_inv_lin_q25_img18.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">＞0<br>∴a＞b<br>考点：正比例函数，反比例函数的图像与性质"
   },
   {
     "id": "ch29_1_2_g_q1",
@@ -98337,7 +98337,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据三角形中线的定义与性质及重心的定义可判定①，②，③，④，而根据已知条件无法判定⑤⑥，据此可求解．",
-    "detail": "解：∵AD和BE是△ABC的中线，<br>∴D、E分别为BC，AC的中点，<br>∴AE＝CE，故①正确；<br>由重心的定义可知O是△ABC的重心，故②正确；<br>∵BD＝CD，<br>∴$\\triangle ABD$和$\\triangle ACD$等高<br>∴S$_{\\triangle}_{ABD}$＝S$_{\\triangle}_{ACD}$，故③正确；<br>由三角形的三条中线交于一点可知过CO的直线平分线段AB，故④正确；<br>根据已知条件无法判定∠ABE＝∠CBE，AD＝BE，故⑤，⑥错误．<br>故选：B．"
+    "detail": "解：∵AD和BE是△ABC的中线，<br>∴D、E分别为BC，AC的中点，<br>∴AE＝CE，故①正确；<br>由重心的定义可知O是△ABC的重心，故②正确；<br>∵BD＝CD，<br>∴$\\triangle ABD$和$\\triangle ACD$等高<br>∴S$_{\\triangle ABD}$＝S$_{\\triangle ACD}$，故③正确；<br>由三角形的三条中线交于一点可知过CO的直线平分线段AB，故④正确；<br>根据已知条件无法判定∠ABE＝∠CBE，AD＝BE，故⑤，⑥错误．<br>故选：B．"
   },
   {
     "id": "ch13_2_2_b_q6",
@@ -99160,8 +99160,8 @@ window.QUESTION_BANK = [
       "D. 7"
     ],
     "answer": "C",
-    "analysis": "可设S$_{\\triangle}_{BDF}_{=}$x，由DC=2BD得S$_{\\triangle}_{CDF}$=2x. 由E是AC的中点，得S$_{\\triangle}_{ABE}$=S$_{\\triangle}_{CBE}$，S$_{\\triangle}_{AFE}$=S$_{\\triangle}_{CFE}$，进一步可得S$_{\\triangle}_{ABF}$=S$_{\\triangle}_{CBF}$=S$_{\\triangle}_{BDF}$+S$_{\\triangle}_{CDF}$=3x，于是S$_{\\triangle}_{ABD}$ =4x，所以S$_{\\triangle}_{ACD}$=8x，所以S$_{\\triangle}_{ABC}$=S$_{\\triangle}_{ABD}$+S$_{\\triangle}_{ACD}$=12x. 由S$_{\\triangle}_{ABC}_{=}$24可得方程12x=24，解出x=2，进一步即可求出结果.",
-    "detail": "解：设S$_{\\triangle}_{BDF}_{=}$x，∵DC=2BD，∴S$_{\\triangle}_{CDF}$=2S$_{\\triangle}_{BDF}$=2x.<br>∵E是AC的中点，∴S$_{\\triangle}_{ABE}$=S$_{\\triangle}_{CBE}$，S$_{\\triangle}_{AFE}$=S$_{\\triangle}_{CFE}$，<br>∴S$_{\\triangle}_{ABE}$－S$_{\\triangle}_{AFE}$=S$_{\\triangle}_{CBE}$－S$_{\\triangle}_{CFE}$，<br>即S$_{\\triangle}_{ABF}$=S$_{\\triangle}_{CBF}$=S$_{\\triangle}_{BDF}$+S$_{\\triangle}_{CDF}$=3x，<br>∴S$_{\\triangle}_{ABD}$=S$_{\\triangle}_{ABF}$+S$_{\\triangle}_{BDF}$=4x，<br>∴S$_{\\triangle}_{ACD}$=2S$_{\\triangle}_{ABD}$=8x，<br>∴S$_{\\triangle}_{ABC}$=S$_{\\triangle}_{ABD}$+S$_{\\triangle}_{ACD}$=12x.<br>∵S$_{\\triangle}_{ABC}_{=}$24，∴12x=24，解得x=2，∴S$_{\\triangle}_{ABF}$=6.<br>∵S$_{\\triangle}_{ABE}$=$\\frac{1}{2}$S$_{\\triangle}_{ABC}$=12，<br>∴S$_{\\triangle}_{AEF}$=S$_{\\triangle}_{ABE}$－S$_{\\triangle}_{ABF}$=12－6=6.<br>故选C.<br><img src=\"assets/images/ch13_2_2_t_q1_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：C．"
+    "analysis": "可设S$_{\\triangle BDF}=$x，由DC=2BD得S$_{\\triangle CDF}$=2x. 由E是AC的中点，得S$_{\\triangle ABE}$=S$_{\\triangle CBE}$，S$_{\\triangle AFE}$=S$_{\\triangle CFE}$，进一步可得S$_{\\triangle ABF}$=S$_{\\triangle CBF}$=S$_{\\triangle BDF}$+S$_{\\triangle CDF}$=3x，于是S$_{\\triangle ABD}$ =4x，所以S$_{\\triangle ACD}$=8x，所以S$_{\\triangle ABC}$=S$_{\\triangle ABD}$+S$_{\\triangle ACD}$=12x. 由S$_{\\triangle ABC}=$24可得方程12x=24，解出x=2，进一步即可求出结果.",
+    "detail": "解：设S$_{\\triangle BDF}=$x，∵DC=2BD，∴S$_{\\triangle CDF}$=2S$_{\\triangle BDF}$=2x.<br>∵E是AC的中点，∴S$_{\\triangle ABE}$=S$_{\\triangle CBE}$，S$_{\\triangle AFE}$=S$_{\\triangle CFE}$，<br>∴S$_{\\triangle ABE}$－S$_{\\triangle AFE}$=S$_{\\triangle CBE}$－S$_{\\triangle CFE}$，<br>即S$_{\\triangle ABF}$=S$_{\\triangle CBF}$=S$_{\\triangle BDF}$+S$_{\\triangle CDF}$=3x，<br>∴S$_{\\triangle ABD}$=S$_{\\triangle ABF}$+S$_{\\triangle BDF}$=4x，<br>∴S$_{\\triangle ACD}$=2S$_{\\triangle ABD}$=8x，<br>∴S$_{\\triangle ABC}$=S$_{\\triangle ABD}$+S$_{\\triangle ACD}$=12x.<br>∵S$_{\\triangle ABC}=$24，∴12x=24，解得x=2，∴S$_{\\triangle ABF}$=6.<br>∵S$_{\\triangle ABE}$=$\\frac{1}{2}$S$_{\\triangle ABC}$=12，<br>∴S$_{\\triangle AEF}$=S$_{\\triangle ABE}$－S$_{\\triangle ABF}$=12－6=6.<br>故选C.<br><img src=\"assets/images/ch13_2_2_t_q1_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：C．"
   },
   {
     "id": "ch13_2_2_t_q2",
@@ -99204,8 +99204,8 @@ window.QUESTION_BANK = [
       "D. 4"
     ],
     "answer": "B",
-    "analysis": "因为S$_{\\triangle}_{ABD}$=$\\frac{1}{2}$S$_{\\triangle}_{ABC}$，S$_{\\triangle}_{BDE}$=$\\frac{1}{2}$S$_{\\triangle}_{ABD}$；所以S$_{\\triangle}_{BDE}$=$\\frac{1}{4}$S$_{\\triangle}_{ABC}$，再根据三角形的面积公式求得即可．",
-    "detail": "解：∵AD是△ABC的中线，S$_{\\triangle}_{ABC}$=12，<br>∴S$_{\\triangle}_{ABD}$=$\\frac{1}{2}$S$_{\\triangle}_{ABC}$=6，<br>同理，BE是△ABD的中线，S$_{\\triangle}_{BDE}$=$\\frac{1}{2}$S$_{\\triangle}_{ABD}$，<br>∴S$_{\\triangle}_{BDE}$=$\\frac{1}{4}$S$_{\\triangle}_{ABC}$，<br>∵S$_{\\triangle}_{BDE}$=$\\frac{1}{2}$BD•EF，<br>∴$\\frac{1}{2}$BD•EF=$\\frac{1}{4}$S$_{\\triangle}_{ABC}$，<br>又∵△ABC的面积为12，BD=3，<br>∴EF=2，<br>故选：B．"
+    "analysis": "因为S$_{\\triangle ABD}$=$\\frac{1}{2}$S$_{\\triangle ABC}$，S$_{\\triangle BDE}$=$\\frac{1}{2}$S$_{\\triangle ABD}$；所以S$_{\\triangle BDE}$=$\\frac{1}{4}$S$_{\\triangle ABC}$，再根据三角形的面积公式求得即可．",
+    "detail": "解：∵AD是△ABC的中线，S$_{\\triangle ABC}$=12，<br>∴S$_{\\triangle ABD}$=$\\frac{1}{2}$S$_{\\triangle ABC}$=6，<br>同理，BE是△ABD的中线，S$_{\\triangle BDE}$=$\\frac{1}{2}$S$_{\\triangle ABD}$，<br>∴S$_{\\triangle BDE}$=$\\frac{1}{4}$S$_{\\triangle ABC}$，<br>∵S$_{\\triangle BDE}$=$\\frac{1}{2}$BD•EF，<br>∴$\\frac{1}{2}$BD•EF=$\\frac{1}{4}$S$_{\\triangle ABC}$，<br>又∵△ABC的面积为12，BD=3，<br>∴EF=2，<br>故选：B．"
   },
   {
     "id": "ch13_2_2_t_q4",
@@ -99292,8 +99292,8 @@ window.QUESTION_BANK = [
       "D. 10"
     ],
     "answer": "D",
-    "analysis": "连接$BF$，过点A作$AH\\perp CB$的延长线于点H，设$S_{\\triangle}_{BDF}=a$，$S_{\\triangle}_{BEF}=b$，根据等高的三角形的面积等于底之比得到$S_{\\triangle}_{CDF}=2S_{\\triangle}_{BDF}=2a$，$S_{\\triangle}_{ACD}=2S_{\\triangle}_{ABD}$，以及$S_{\\triangle}_{AEF}=S_{\\triangle}_{BEF}=b$，$S_{\\triangle}_{ACE}=S_{\\triangle}_{BCE}$，由面积关系得到$S_{\\triangle}_{AFC}=3a$，结合已知得到$3a-4b=0$，$a+b=7$，解方程组得到$a=4$，$b=3$，进而利用三角形的面积求得$AH=10$，利用垂线段最短求解即可．",
-    "detail": "解：如图，连接$BF$，过点A作$AH\\perp CB$的延长线于点H，<br><img src=\"assets/images/ch13_2_2_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>设$S_{\\triangle}_{BDF}=a$，$S_{\\triangle}_{BEF}=b$，<br>∵$CD=2BD$，$AE=BE$，<br>∴$S_{\\triangle}_{CDF}=2S_{\\triangle}_{BDF}=2a$，$S_{\\triangle}_{AEF}=S_{\\triangle}_{BEF}=b$，$S_{\\triangle}_{ACD}=2S_{\\triangle}_{ABD}$，$S_{\\triangle}_{ACE}=S_{\\triangle}_{BCE}$，<br>∴$S_{\\triangle}_{ACE}=S_{\\triangle}_{AEF}+S_{\\triangle}_{AFC}=S_{\\triangle}_{BEF}+S_{\\triangle}_{BDF}+S_{\\triangle}_{CDF}$，<br>∴$b+S_{\\triangle}_{AFC}=b+a+2a$，<br>∴$S_{\\triangle}_{AFC}=3a$，<br>∵$S_{\\triangle}_{ACD}=S_{\\triangle}_{AFC}+S_{\\triangle}_{CDF}=2(S_{\\triangle}_{AEF}+S_{\\triangle}_{BEF}+S_{\\triangle}_{BDF})$，<br>∴$3a+2a=2(b+b+a)$，<br>∴$3a-4b=0$，<br>∵四边形$BEFD$的面积为7，<br>∴$a+b=7$，<br>∴$a=4$，$b=3$，<br>∴$S_{\\triangle}_{ABC}=S_{\\triangle}_{AEF}+S_{四边形}_{BEFD}+S_{\\triangle}_{CDF}+S_{\\triangle}_{AFC}$，<br>=$b+7+2a+3a$<br>=$30$，<br>∴$\\frac{1}{2}BC\\cdot AH=30$，<br>∵$BC=6$，<br>∴$AH=10$，<br>∵$AB\\ge AH$，<br>∴$AB$的最小值为10．故选：D．"
+    "analysis": "连接$BF$，过点A作$AH\\perp CB$的延长线于点H，设$S_{\\triangle BDF}=a$，$S_{\\triangle BEF}=b$，根据等高的三角形的面积等于底之比得到$S_{\\triangle CDF}=2S_{\\triangle BDF}=2a$，$S_{\\triangle ACD}=2S_{\\triangle ABD}$，以及$S_{\\triangle AEF}=S_{\\triangle BEF}=b$，$S_{\\triangle ACE}=S_{\\triangle BCE}$，由面积关系得到$S_{\\triangle AFC}=3a$，结合已知得到$3a-4b=0$，$a+b=7$，解方程组得到$a=4$，$b=3$，进而利用三角形的面积求得$AH=10$，利用垂线段最短求解即可．",
+    "detail": "解：如图，连接$BF$，过点A作$AH\\perp CB$的延长线于点H，<br><img src=\"assets/images/ch13_2_2_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>设$S_{\\triangle BDF}=a$，$S_{\\triangle BEF}=b$，<br>∵$CD=2BD$，$AE=BE$，<br>∴$S_{\\triangle CDF}=2S_{\\triangle BDF}=2a$，$S_{\\triangle AEF}=S_{\\triangle BEF}=b$，$S_{\\triangle ACD}=2S_{\\triangle ABD}$，$S_{\\triangle ACE}=S_{\\triangle BCE}$，<br>∴$S_{\\triangle ACE}=S_{\\triangle AEF}+S_{\\triangle AFC}=S_{\\triangle BEF}+S_{\\triangle BDF}+S_{\\triangle CDF}$，<br>∴$b+S_{\\triangle AFC}=b+a+2a$，<br>∴$S_{\\triangle AFC}=3a$，<br>∵$S_{\\triangle ACD}=S_{\\triangle AFC}+S_{\\triangle CDF}=2(S_{\\triangle AEF}+S_{\\triangle BEF}+S_{\\triangle BDF})$，<br>∴$3a+2a=2(b+b+a)$，<br>∴$3a-4b=0$，<br>∵四边形$BEFD$的面积为7，<br>∴$a+b=7$，<br>∴$a=4$，$b=3$，<br>∴$S_{\\triangle ABC}=S_{\\triangle AEF}+S_{四边形BEFD}+S_{\\triangle CDF}+S_{\\triangle AFC}$，<br>=$b+7+2a+3a$<br>=$30$，<br>∴$\\frac{1}{2}BC\\cdot AH=30$，<br>∵$BC=6$，<br>∴$AH=10$，<br>∵$AB\\ge AH$，<br>∴$AB$的最小值为10．故选：D．"
   },
   {
     "id": "ch13_2_2_t_q8",
@@ -99340,7 +99340,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据三角形中线求面积",
     "chapter": "13.2.2 三角形的中线、角平分线、高",
-    "stem": "如图，△ABC三边的中线AD、BE、CF的公共点为G，若S$_{\\triangle}_{ABC}$=24，请猜想图中阴影部分的面积（△BFG与△CEG的面积之和）是 ______ ．<br><img src=\"assets/images/ch13_2_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，△ABC三边的中线AD、BE、CF的公共点为G，若S$_{\\triangle ABC}$=24，请猜想图中阴影部分的面积（△BFG与△CEG的面积之和）是 ______ ．<br><img src=\"assets/images/ch13_2_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "8",
     "analysis": "根据三角形的中线把三角形的面积分成相等的两部分，知$\\triangle ABC$的面积即为阴影部分的面积的3倍．",
@@ -134309,7 +134309,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "当AC⊥AB时，重叠三角形面积最小，此时△ABC是等腰直角三角形，面积为8cm$^{2}$．",
-    "detail": "解：如图，当AC⊥AB时，三角形面积最小，<br><img src=\"assets/images/ch7_1_2_t_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵∠BAC=90°∠ACB=45°<br>∴AB=AC=4cm，<br>∴S$_{\\triangle}_{ABC}$=$\\frac{1}{2}$×4×4=8cm$^{2}$．<br>故选：B．"
+    "detail": "解：如图，当AC⊥AB时，三角形面积最小，<br><img src=\"assets/images/ch7_1_2_t_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵∠BAC=90°∠ACB=45°<br>∴AB=AC=4cm，<br>∴S$_{\\triangle ABC}$=$\\frac{1}{2}$×4×4=8cm$^{2}$．<br>故选：B．"
   },
   {
     "id": "ch7_1_2_t_q21",
@@ -134348,7 +134348,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）①3;②$\\frac{7}{2}$;③$\\frac{h+t}{2}$;(2) $\\frac{2d_1+d_2}{3},\\frac{d_1+2d_2}{3}$;(3)第$i$个$n$等分点$P_i$到直线$l$的距离：$\\frac{(n-i)d_1+id_2}{n}$.",
     "analysis": "（1）根据题意，在图②、图③中画出图形，观察，从而求得线段AB的中点到直线$l$的距离与点A、B到直线$l$的距离和的关系．<br>（2）设P$_{1}$M=x，由（1）中结论可得$\\frac{AC+P_2N}{2}$ =x，则P$_{2}$N=2x-d$_{1}$，由（1）中结论可得<br>$\\frac{P_1M+BD}{2}$ =P$_{2}$N，即$\\frac{x+d_2}{2}$ =2x-d$_{1}$，易求即点$_{1}$、P$_{2}$到直线l的距离分别为<br>$\\frac{2d_1+d_2}{3}$ 、$\\frac{d_1+2d_2}{3}$ ；<br>（3）根据（1）、（2）的规律总结第i个n等分点P$_{i}$到直线l的距离．",
-    "detail": "（1）①如图②,AB在直线l的同侧,则线段AB的中点P到直线l的距离是$\\frac{1}{2}$×(4+2)=3(cm)；<br>故答案是：3；<br>②如图③,若点A. B到直线l的距离分别是2个单位和5个单位,那么线段AB的中点P到直线l的距离是：$\\frac{2+5}{2}=\\frac{7}{2}$(单位).<br>故答案是：$\\frac{7}{2}$；<br>③由①②可以发现结论：若点A. B到直线l的距离分别是h个单位和t个单位,那么线段AB的中点P到直线l的距离是$\\frac{h+t}{2}$单位．<br>故答案是：$\\frac{h+t}{2}$.<br>（2）如图(4),设P$_{1}$M=x,由(1)中结论可得$\\frac{AC+P_2N}{2}$ =x，<br>∴P$_{2}$N=2x−d$_{1}$，<br>由(1)中结论可得$\\frac{P_1M+BD}{2}$ =P$_{2}$N,即$\\frac{x+d_2}{2}$ =2x−d$_{1}$，<br>解方程得x=$\\frac{2d_1+d_2}{3}$ ，<br>∴P$_{2}$N=$\\frac{d_1+2d_2}{3}$,即点P$_{1}$、P$_{2}$到直线l的距离分别为$\\frac{2d_1+d_2}{3}$ 、$\\frac{d_1+2d_2}{3}$ ，<br>若点A. B到直线l的距离分别是d$_{1}$和d$_{2,}$利用(1)中的结论求线段AB的三等分点P$_{1}$、P$_{2}$到直线l的距离$\\frac{2d_1+d_2}{3}$ 、$\\frac{d_1+2d_2}{3}$.<br>（3）若点A. B到直线l的距离分别是d$_{1}$和d$_{2}$,点P$_{1}$、P$_{2}$、…P$_{n}_{-1}$为线段AB的n等分点,则第i个n等分点Pi到直线l的距离是$\\frac{(n-i)d_1+id_2}{2}$."
+    "detail": "（1）①如图②,AB在直线l的同侧,则线段AB的中点P到直线l的距离是$\\frac{1}{2}$×(4+2)=3(cm)；<br>故答案是：3；<br>②如图③,若点A. B到直线l的距离分别是2个单位和5个单位,那么线段AB的中点P到直线l的距离是：$\\frac{2+5}{2}=\\frac{7}{2}$(单位).<br>故答案是：$\\frac{7}{2}$；<br>③由①②可以发现结论：若点A. B到直线l的距离分别是h个单位和t个单位,那么线段AB的中点P到直线l的距离是$\\frac{h+t}{2}$单位．<br>故答案是：$\\frac{h+t}{2}$.<br>（2）如图(4),设P$_{1}$M=x,由(1)中结论可得$\\frac{AC+P_2N}{2}$ =x，<br>∴P$_{2}$N=2x−d$_{1}$，<br>由(1)中结论可得$\\frac{P_1M+BD}{2}$ =P$_{2}$N,即$\\frac{x+d_2}{2}$ =2x−d$_{1}$，<br>解方程得x=$\\frac{2d_1+d_2}{3}$ ，<br>∴P$_{2}$N=$\\frac{d_1+2d_2}{3}$,即点P$_{1}$、P$_{2}$到直线l的距离分别为$\\frac{2d_1+d_2}{3}$ 、$\\frac{d_1+2d_2}{3}$ ，<br>若点A. B到直线l的距离分别是d$_{1}$和d$_{2,}$利用(1)中的结论求线段AB的三等分点P$_{1}$、P$_{2}$到直线l的距离$\\frac{2d_1+d_2}{3}$ 、$\\frac{d_1+2d_2}{3}$.<br>（3）若点A. B到直线l的距离分别是d$_{1}$和d$_{2}$,点P$_{1}$、P$_{2}$、…P$_{n-1}$为线段AB的n等分点,则第i个n等分点Pi到直线l的距离是$\\frac{(n-i)d_1+id_2}{2}$."
   },
   {
     "id": "ch7_1_2_t_q23",
@@ -142776,7 +142776,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "36",
     "analysis": "根据图形可知图中阴影部分的面积等于梯形ABCD的面积减去梯形EFMD的面积，恰好等于梯形EFGH的面积减去梯形EFMD的面积．",
-    "detail": "根据平移的性质得S$_{梯形}_{ABCD}_{ }$=S$_{梯形}_{EFGH}$，<br>$\\because$DC = HG = 10，MC= 2，MG = 4，<br>$\\therefore$DM = DC - MC = 10 - 2 = 8，<br>$\\therefore$S$_{阴影}$= S$_{梯形}_{ABCD}$-S$_{梯形}_{EFMD}$<br>=S$_{梯形}_{EFGH}$-S$_{梯形}_{EFMD}$<br>=S$_{梯形}_{HGMD}$<br>=$\\frac{1}{2}(DM+HG)\\cdot MG$<br>=$\\frac{1}{2}$×(8+10)×4<br>= 36．<br>故答案为：36．"
+    "detail": "根据平移的性质得S$_{梯形ABCD}$=S$_{梯形EFGH}$，<br>$\\because$DC = HG = 10，MC= 2，MG = 4，<br>$\\therefore$DM = DC - MC = 10 - 2 = 8，<br>$\\therefore$S$_{阴影}$= S$_{梯形ABCD}$-S$_{梯形EFMD}$<br>=S$_{梯形EFGH}$-S$_{梯形EFMD}$<br>=S$_{梯形HGMD}$<br>=$\\frac{1}{2}(DM+HG)\\cdot MG$<br>=$\\frac{1}{2}$×(8+10)×4<br>= 36．<br>故答案为：36．"
   },
   {
     "id": "ch7_4_g_q17",
@@ -145564,7 +145564,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "负整数指数幂、求一个数的算术平方根、求一个数的平方根",
     "chapter": "8.1 平方根（第2课时）",
-    "stem": "$\\sqrt{169}$的算术平方根是 ______ ，3$^{﹣}^{2}$的平方根是 ______ ．",
+    "stem": "$\\sqrt{169}$的算术平方根是 ______ ，3$^{﹣2}$的平方根是 ______ ．",
     "options": [],
     "answer": "$\\sqrt{13}$ $\\pm \\frac{1}{3}$",
     "analysis": "根据算术平方根的计算方法可以解答本题，注意$\\sqrt{169}$＝13．",
@@ -153159,9 +153159,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.2 用坐标描述简单几何图形",
     "stem": "在平面直角坐标系中,顺次连接$A$（-2,1）,$B$（-2,-1）,$C$（2,-2）,$D$（2,3）各点,你会得到一个什么图形?试求出该图形的面积.",
     "options": [],
-    "answer": "梯形，$S_{梯形}_{ABCD}$＝14.",
+    "answer": "梯形，$S_{梯形ABCD}$＝14.",
     "analysis": "将A、B、C、D四点在图中标出来，顺次连接即可得出图形为梯形，结合四点坐标求出梯形的上、下底以及高的长度，再利用梯形的面积公式即可得出结论．",
-    "detail": "解：该四边形ABCD是梯形，<br><img src=\"assets/images/ch9_1_2_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵A（−2，1），B（−2，−1），C（2，−2），D（2，3），<br>∴AB＝2，CD＝5，梯形的高为4，<br>∴$S_{梯形}_{ABCD}$＝$\\frac{(2+5)\\times 4}{2}$＝14."
+    "detail": "解：该四边形ABCD是梯形，<br><img src=\"assets/images/ch9_1_2_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵A（−2，1），B（−2，−1），C（2，−2），D（2，3），<br>∴AB＝2，CD＝5，梯形的高为4，<br>∴$S_{梯形ABCD}$＝$\\frac{(2+5)\\times 4}{2}$＝14."
   },
   {
     "id": "ch9_1_2_t_q1",
@@ -153480,7 +153480,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）（8，6）<br>（2）$\\frac{8}{7}$<br>（3）点Q的坐标为（3，0）或（-3，0）．",
     "analysis": "（1）根据四边形ABCD是长方形，且D点与原点重合，点A在y轴上，点C在x轴上，AB=CD=8，AD=BC=6，可直接写出点B的坐标；<br>（2）由BP=8-3t，CQ=4t，列方程求出t的值即可；<br>（3）设点Q的坐标为（x，0），分两种情况讨论，一是点Q在线段CO上，则OQ=x，二是点Q在线段CO的延长线上，则OQ=-x，根据△ADQ的面积为9分别列方程求出相应的x的值即可．",
-    "detail": "（1）解：∵四边形ABCD是长方形，且D点与原点重合，点A在y轴上，点C在x轴上，AB=CD=8，AD=BC=6，<br>∴点B的坐标为（8，6），<br>故答案为：（8，6）；<br>（2）解：根据题意，AP=3t，CQ=4t，<br>∴BP=8-3t，<br>∵BP=CQ，<br>∴8-3t=4t，<br>解得：t=$\\frac{8}{7}$；<br>故答案为：$\\frac{8}{7}$；<br>（3）解：设点Q的坐标为（x，0），<br>当点Q在线段CO上时，如图2，<br><img src=\"assets/images/ch9_1_2_t_q17_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴OQ=x，<br>∵S$_{\\triangle }_{ADQ}$=$\\frac{1}{2}$AD•OQ=9，<br>∴$\\frac{1}{2}$×6x=9，<br>解得x=3，<br>∴OQ=3，<br>∴Q（3，0）；<br>当点Q在线段CO的延长线上，如图3，<br><img src=\"assets/images/ch9_1_2_t_q17_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴OQ=-x，<br>∵S$_{\\triangle }_{ADQ}$=$\\frac{1}{2}$AD•OQ=9，<br>∴$\\frac{1}{2}$×6（-x）=9，<br>解得x=-3，<br>∴OQ=3，<br>∴Q（-3，0），<br>综上所述，当点Q运动到距原点3个单位长度时，△ADQ的面积为9，此时点Q的坐标为（3，0）或（-3，0）．"
+    "detail": "（1）解：∵四边形ABCD是长方形，且D点与原点重合，点A在y轴上，点C在x轴上，AB=CD=8，AD=BC=6，<br>∴点B的坐标为（8，6），<br>故答案为：（8，6）；<br>（2）解：根据题意，AP=3t，CQ=4t，<br>∴BP=8-3t，<br>∵BP=CQ，<br>∴8-3t=4t，<br>解得：t=$\\frac{8}{7}$；<br>故答案为：$\\frac{8}{7}$；<br>（3）解：设点Q的坐标为（x，0），<br>当点Q在线段CO上时，如图2，<br><img src=\"assets/images/ch9_1_2_t_q17_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴OQ=x，<br>∵S$_{\\triangle ADQ}$=$\\frac{1}{2}$AD•OQ=9，<br>∴$\\frac{1}{2}$×6x=9，<br>解得x=3，<br>∴OQ=3，<br>∴Q（3，0）；<br>当点Q在线段CO的延长线上，如图3，<br><img src=\"assets/images/ch9_1_2_t_q17_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴OQ=-x，<br>∵S$_{\\triangle ADQ}$=$\\frac{1}{2}$AD•OQ=9，<br>∴$\\frac{1}{2}$×6（-x）=9，<br>解得x=-3，<br>∴OQ=3，<br>∴Q（-3，0），<br>综上所述，当点Q运动到距原点3个单位长度时，△ADQ的面积为9，此时点Q的坐标为（3，0）或（-3，0）．"
   },
   {
     "id": "ch9_1_2_t_q18",
@@ -186666,8 +186666,8 @@ window.QUESTION_BANK = [
     "stem": "如图，有一块四边形空地需要测量面积，经技术人员测量，已知∠ABC＝90°，AB＝20米，BC＝15米，CD＝7米，AD＝24米．请用你学过的知识计算出这块空地的面积．<br><img src=\"assets/images/ch20_2_l1_b_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "四边形ABCD的面积为234平方米．",
-    "analysis": "利用勾股定理求出AC，再利用勾股定理的逆定理证明∠ADC＝90°，然后根据S$_{四边形}_{ABCD}$＝S$_{\\triangle }_{ADC}$+S$_{\\triangle }_{ABC}$即可求出空地的面积．",
-    "detail": "连接AC．<br>在Rt△ABC中，<br>∠ABC＝90°，AB＝20，BC＝15，<br>∴AC$^{2}$＝A$^{2}$+BC$^{2}$＝20$^{2}$+15$^{2}$＝25$^{2}$，<br>在△ADC中，<br>CD＝7，AD＝24，AC＝25，<br>∴AD$^{2}$+CD$^{2}$＝24$^{2}$+7$^{2}$＝25$^{2}$＝AC$^{2}$，<br>∴△ADC为直角三角形，∠ADC＝90°，<br>∴S$_{四边形}_{ABCD}$＝S$_{\\triangle }_{ADC}$+S$_{\\triangle }_{ABC}$=$\\frac{1}{2}\\times$15×20$+\\frac{1}{2}\\times$7×24＝234（平方米），<br>∴四边形ABCD的面积为234平方米．<br><img src=\"assets/images/ch20_2_l1_b_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   故答案为：四边形ABCD的面积为234平方米．．"
+    "analysis": "利用勾股定理求出AC，再利用勾股定理的逆定理证明∠ADC＝90°，然后根据S$_{四边形ABCD}$＝S$_{\\triangle ADC}$+S$_{\\triangle ABC}$即可求出空地的面积．",
+    "detail": "连接AC．<br>在Rt△ABC中，<br>∠ABC＝90°，AB＝20，BC＝15，<br>∴AC$^{2}$＝A$^{2}$+BC$^{2}$＝20$^{2}$+15$^{2}$＝25$^{2}$，<br>在△ADC中，<br>CD＝7，AD＝24，AC＝25，<br>∴AD$^{2}$+CD$^{2}$＝24$^{2}$+7$^{2}$＝25$^{2}$＝AC$^{2}$，<br>∴△ADC为直角三角形，∠ADC＝90°，<br>∴S$_{四边形ABCD}$＝S$_{\\triangle ADC}$+S$_{\\triangle ABC}$=$\\frac{1}{2}\\times$15×20$+\\frac{1}{2}\\times$7×24＝234（平方米），<br>∴四边形ABCD的面积为234平方米．<br><img src=\"assets/images/ch20_2_l1_b_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   故答案为：四边形ABCD的面积为234平方米．．"
   },
   {
     "id": "ch20_2_l1_g_q1",
@@ -190975,8 +190975,8 @@ window.QUESTION_BANK = [
       "D. 3"
     ],
     "answer": "B",
-    "analysis": "先证△BOE≌△DOF(AAS)，得S$_{\\triangle }_{BOE}$=S$_{\\triangle }_{DOF}$，所以S$_{阴影}$=2S$_{\\triangle }_{BOE}$，又因为$BE=\\frac{1}{3}AB$，所以S$_{\\triangle }_{BOE}$=$\\frac{1}{3}$S$_{\\triangle }_{AOB}$，再根据平行四边形性质得S$_{\\triangle }_{AOB}$=$\\frac{1}{4}s_{▱ABCD}$，所以S$_{阴影}$=$\\frac{1}{6}s_{▱ABCD}$，把$s_{▱ABCD}$=16代入即可求解．",
-    "detail": "解：∵▱ABCD，<br>∴OB=OD，AB$\\parallel$CD，<br>∴∠EBO=∠FDO，∠BEO=∠DFO，<br>∴△BOE≌△DOF(AAS)，<br>∴S$_{\\triangle }_{BOE}$=S$_{\\triangle }_{DOF}$，<br>∴S$_{阴影}$=2S$_{\\triangle }_{BOE}$，<br>∵$BE=\\frac{1}{3}AB$，<br>∴S$_{\\triangle }_{BOE}$=$\\frac{1}{3}$S$_{\\triangle }_{AOB}$，<br>∵▱ABCD，<br>∴S$_{\\triangle }_{AOB}$=$\\frac{1}{4}s_{▱ABCD}$，<br>∴S$_{阴影}$=2×$\\frac{1}{3}$S$_{\\triangle }_{AOB}$=2×$\\frac{1}{3}$×$\\frac{1}{4}s_{▱ABCD}$＝$\\frac{1}{6}s_{▱ABCD}$＝$\\frac{1}{6}$×16=$\\frac{8}{3}$，<br>故选：B．"
+    "analysis": "先证△BOE≌△DOF(AAS)，得S$_{\\triangle BOE}$=S$_{\\triangle DOF}$，所以S$_{阴影}$=2S$_{\\triangle BOE}$，又因为$BE=\\frac{1}{3}AB$，所以S$_{\\triangle BOE}$=$\\frac{1}{3}$S$_{\\triangle AOB}$，再根据平行四边形性质得S$_{\\triangle AOB}$=$\\frac{1}{4}s_{▱ABCD}$，所以S$_{阴影}$=$\\frac{1}{6}s_{▱ABCD}$，把$s_{▱ABCD}$=16代入即可求解．",
+    "detail": "解：∵▱ABCD，<br>∴OB=OD，AB$\\parallel$CD，<br>∴∠EBO=∠FDO，∠BEO=∠DFO，<br>∴△BOE≌△DOF(AAS)，<br>∴S$_{\\triangle BOE}$=S$_{\\triangle DOF}$，<br>∴S$_{阴影}$=2S$_{\\triangle BOE}$，<br>∵$BE=\\frac{1}{3}AB$，<br>∴S$_{\\triangle BOE}$=$\\frac{1}{3}$S$_{\\triangle AOB}$，<br>∵▱ABCD，<br>∴S$_{\\triangle AOB}$=$\\frac{1}{4}s_{▱ABCD}$，<br>∴S$_{阴影}$=2×$\\frac{1}{3}$S$_{\\triangle AOB}$=2×$\\frac{1}{3}$×$\\frac{1}{4}s_{▱ABCD}$＝$\\frac{1}{6}s_{▱ABCD}$＝$\\frac{1}{6}$×16=$\\frac{8}{3}$，<br>故选：B．"
   },
   {
     "id": "ch21_2_1_l2_g_q4",
@@ -190997,8 +190997,8 @@ window.QUESTION_BANK = [
       "D. 8"
     ],
     "answer": "A",
-    "analysis": "根据等高模型，可知S$_{\\triangle }_{AOB}$＝S$_{\\triangle }_{AOD}$＝S$_{\\triangle }_{COD}$＝S$_{\\triangle }_{BOC}$，求出△AOB的面积即可．",
-    "detail": "解：∵△ABO是等边三角形，AB=$2$，<br>∠AOB=60°，OA=OB=AB=2．<br>作OE⊥AB于点E，则∠AOE=30°，<br>∴AE=1，<br>∴OE=$\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$，<br>∴S$_{\\triangle }_{AOB}$=$\\frac{1}{2}\\times 2\\times \\sqrt{3}$=$\\sqrt{3}$，<br>∵四边形ABCD是平行四边形，<br>∴OB＝OD，<br>∴S$_{\\triangle }_{AOB}$＝S$_{\\triangle }_{AOD}$＝S$_{\\triangle }_{COD}$＝S$_{\\triangle }_{BOC}$=$\\sqrt{3}$．<br>∴$▱ABCD$的面积=$4\\sqrt{3}$<br>故选：A．<br><img src=\"assets/images/ch21_2_1_l2_g_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：A．"
+    "analysis": "根据等高模型，可知S$_{\\triangle AOB}$＝S$_{\\triangle AOD}$＝S$_{\\triangle COD}$＝S$_{\\triangle BOC}$，求出△AOB的面积即可．",
+    "detail": "解：∵△ABO是等边三角形，AB=$2$，<br>∠AOB=60°，OA=OB=AB=2．<br>作OE⊥AB于点E，则∠AOE=30°，<br>∴AE=1，<br>∴OE=$\\sqrt{2^{2}-1^{2}}=\\sqrt{3}$，<br>∴S$_{\\triangle AOB}$=$\\frac{1}{2}\\times 2\\times \\sqrt{3}$=$\\sqrt{3}$，<br>∵四边形ABCD是平行四边形，<br>∴OB＝OD，<br>∴S$_{\\triangle AOB}$＝S$_{\\triangle AOD}$＝S$_{\\triangle COD}$＝S$_{\\triangle BOC}$=$\\sqrt{3}$．<br>∴$▱ABCD$的面积=$4\\sqrt{3}$<br>故选：A．<br><img src=\"assets/images/ch21_2_1_l2_g_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：A．"
   },
   {
     "id": "ch21_2_1_l2_g_q5",
@@ -191075,8 +191075,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在$▱ABCD$中，$E$、$F$分别是$AB$、$DC$边上的点，$AF$与$DE$交于点$P$，$BF$与$CE$交于点$Q$，若$S_{\\triangle APD}=20cm^{2}$，$S_{\\triangle BQC}=30cm^{2}$，则图中阴影部分的面积为 ______ $cm^{2}$．<br><img src=\"assets/images/ch21_2_1_l2_g_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "50",
-    "analysis": "连接E、F两点，由三角形的面积公式我们可以推出S$_{\\triangle }_{EFC}$=S$_{\\triangle }_{BCF}$，S$_{\\triangle }_{EFD}$=S$_{\\triangle }_{ADF}$，所以S$_{\\triangle }_{EFQ}$=S$_{\\triangle }_{BCQ}$，S$_{\\triangle }_{EFP}$=S△$_{APD}$，因此可以推出阴影部分的面积就是S$_{\\triangle }_{APD}$+S$_{\\triangle }_{BQC}$．",
-    "detail": "解：如图，连接E、F两点，<br><img src=\"assets/images/ch21_2_1_l2_g_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵四边形ABCD是平行四边形，<br>∴AB∥CD，<br>∴△EFC的FC边上的高与△BCF的FC边上的高相等，<br>∴S$_{\\triangle }_{EFC}$=S$_{\\triangle }_{BCF}$，<br>∴S$_{\\triangle }_{EFC}$－S$_{\\triangle }_{QFC}_{ }$=S$_{\\triangle }_{BCF}$－S$_{\\triangle }_{QFC}$，<br>即S$_{\\triangle }_{EFQ}$=S$_{\\triangle }_{BCQ}$，<br>同理：S$_{\\triangle }_{EFD}$=S$_{\\triangle }_{ADF}$，<br>∴S$_{\\triangle }_{EFP}$=S$_{\\triangle }_{APD}$，<br>∵S$_{\\triangle }_{APD}$=20cm$^{2}$，S$_{\\triangle }_{BQC}$=30cm$^{2}$，<br>∴S$_{四边形}_{EPFQ}$= S$_{\\triangle }_{APD}$ + S$_{\\triangle }_{BQC}$ =50cm$^{2}$，<br>故答案为：50．"
+    "analysis": "连接E、F两点，由三角形的面积公式我们可以推出S$_{\\triangle EFC}$=S$_{\\triangle BCF}$，S$_{\\triangle EFD}$=S$_{\\triangle ADF}$，所以S$_{\\triangle EFQ}$=S$_{\\triangle BCQ}$，S$_{\\triangle EFP}$=S△$_{APD}$，因此可以推出阴影部分的面积就是S$_{\\triangle APD}$+S$_{\\triangle BQC}$．",
+    "detail": "解：如图，连接E、F两点，<br><img src=\"assets/images/ch21_2_1_l2_g_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵四边形ABCD是平行四边形，<br>∴AB∥CD，<br>∴△EFC的FC边上的高与△BCF的FC边上的高相等，<br>∴S$_{\\triangle EFC}$=S$_{\\triangle BCF}$，<br>∴S$_{\\triangle EFC}$－S$_{\\triangle QFC}$=S$_{\\triangle BCF}$－S$_{\\triangle QFC}$，<br>即S$_{\\triangle EFQ}$=S$_{\\triangle BCQ}$，<br>同理：S$_{\\triangle EFD}$=S$_{\\triangle ADF}$，<br>∴S$_{\\triangle EFP}$=S$_{\\triangle APD}$，<br>∵S$_{\\triangle APD}$=20cm$^{2}$，S$_{\\triangle BQC}$=30cm$^{2}$，<br>∴S$_{四边形EPFQ}$= S$_{\\triangle APD}$ + S$_{\\triangle BQC}$ =50cm$^{2}$，<br>故答案为：50．"
   },
   {
     "id": "ch21_2_1_l2_g_q9",
@@ -195113,7 +195113,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据矩形的性质与判定求角度、等腰三角形的性质和判定、用勾股定理解三角形",
     "chapter": "21.3.1 矩形（第2课时）",
-    "stem": "如图所示，把一张矩形纸片按如图所示方法进行两次折叠，得到等腰Rt△ABC，若S$_{\\triangle }_{ABC}$＝2，则S$_{\\triangle }_{ACD}$＝ ______ ．<br><img src=\"assets/images/ch21_3_1_l2_b_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图所示，把一张矩形纸片按如图所示方法进行两次折叠，得到等腰Rt△ABC，若S$_{\\triangle ABC}$＝2，则S$_{\\triangle ACD}$＝ ______ ．<br><img src=\"assets/images/ch21_3_1_l2_b_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "4$\\sqrt{2}$+4",
     "analysis": "根据折叠的性质可得$S_{\\triangle ACD}=S_{\\triangle DEC}$，分别求出$DE$，$EC$，求出$S_{\\triangle DEC}$，即可得出$S_{\\triangle ACD}$．",
@@ -198285,8 +198285,8 @@ window.QUESTION_BANK = [
     "stem": "如图，正方形$ABCD$的对角线$AC$、$BD$相交于点$O$，点$O$又是正方形$A_{1}B_{1}C_{1}O$的一个顶点，而且这两个正方形的边长相等．设两个正方形重合部分的面积为$S_{1}$，正方形$ABCD$的面积为$S_{2}$，通过探索，我们发现：无论正方形$A_{1}B_{1}C_{1}O$绕点$O$怎样转动，始终有$S_{1}$= ______ $S_{2}$．<br><img src=\"assets/images/ch21_3_3_l1_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$\\frac{1}{4}$",
-    "analysis": "由正方形性质可证△AOE≌△BOF（ASA）由S$_{四边形}_{EOFB}$=S$_{\\triangle }_{EOB}$+S$_{\\triangle BOF}$= S$_{\\triangle }_{EOB}$+S$_{\\triangle }_{AOE}$=S$_{\\triangle }_{AOB}$即可．",
-    "detail": "解：∵正方形$ABCD$的对角线$AC$、$BD$相交于点$O$，<br>∴OA=OB，∠AOB=90°，∠OAB=∠OBC=45°，<br>又∵点$O$又是正方形$A_{1}B_{1}C_{1}O$的一个顶点，<br>∴∠A$_{1}$OC$_{1}$=90°，<br>∴∠AOE+∠EOB=∠EOB+∠BOF=90°，<br>∴∠AOE =∠FOB，<br>在△AOE和△BOF中，<br>$\\begin{cases} \\angle OAE=\\angle OBF \\\\ OA=OB \\\\ \\angle AOE=\\angle BOF \\end{cases}$，<br>∴△AOE≌△BOF（ASA），<br>∴S$_{1}$=S$_{四边形}_{EOFB}$=S$_{\\triangle }_{EOB}$+S$_{\\triangle BOF}$= S$_{\\triangle }_{EOB}$+S$_{\\triangle }_{AOE}$=S$_{\\triangle }_{AOB}$=$\\frac{1}{4}S_{2}$．<br>故答案为：$\\frac{1}{4}$．"
+    "analysis": "由正方形性质可证△AOE≌△BOF（ASA）由S$_{四边形EOFB}$=S$_{\\triangle EOB}$+S$_{\\triangle BOF}$= S$_{\\triangle EOB}$+S$_{\\triangle AOE}$=S$_{\\triangle AOB}$即可．",
+    "detail": "解：∵正方形$ABCD$的对角线$AC$、$BD$相交于点$O$，<br>∴OA=OB，∠AOB=90°，∠OAB=∠OBC=45°，<br>又∵点$O$又是正方形$A_{1}B_{1}C_{1}O$的一个顶点，<br>∴∠A$_{1}$OC$_{1}$=90°，<br>∴∠AOE+∠EOB=∠EOB+∠BOF=90°，<br>∴∠AOE =∠FOB，<br>在△AOE和△BOF中，<br>$\\begin{cases} \\angle OAE=\\angle OBF \\\\ OA=OB \\\\ \\angle AOE=\\angle BOF \\end{cases}$，<br>∴△AOE≌△BOF（ASA），<br>∴S$_{1}$=S$_{四边形EOFB}$=S$_{\\triangle EOB}$+S$_{\\triangle BOF}$= S$_{\\triangle EOB}$+S$_{\\triangle AOE}$=S$_{\\triangle AOB}$=$\\frac{1}{4}S_{2}$．<br>故答案为：$\\frac{1}{4}$．"
   },
   {
     "id": "ch21_3_3_l1_t_q14",
@@ -198972,8 +198972,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在面积为36的四边形ABCD中，∠ADC=∠ABC=90°，AD=CD，DP⊥AB于点P，则DP的长是<br><img src=\"assets/images/ch21_3_3_l2_t_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "6",
-    "analysis": "作DE⊥BC，交BC延长线于E，如图，则四边形BEDP为矩形，再利用等角的余角相等得到∠ADP=∠CDE，则可利用“AAS”证明△ADP≌△CDE，得到DP=DE，S$_{\\triangle }_{ADP}$=S$_{\\triangle }_{CDE}$，所以四边形BEDP为正方形，S$_{四边形}_{ABCD}$=S$_{正方形}_{BEDP}$，根据正方形的面积公式得到DP$^{2}$=36，易得DP=6．",
-    "detail": "<img src=\"assets/images/ch21_3_3_l2_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>如图，作DE⊥BC，交BC延长线于E，<br>∵DP⊥AB，ABC=90°，<br>∴四边形BEDP为矩形，<br>∴∠PDE=90°，即∠CDE+∠PDC=90°，<br>∵∠ADC=90°，即∠ADP+∠PDC=90°，<br>∴∠ADP=∠CDE，<br>在△ADP和△CDE中<br>$\\begin{cases} \\angle APD=\\angle CED \\\\ \\angle ADP=\\angle CDE \\\\ AD=DC \\end{cases}$，<br>∴△ADP≌△CDE，<br>∴DP=DE，S$_{\\triangle }_{ADP}$=S$_{\\triangle }_{CDE}$，<br>∴四边形BEDP为正方形，S$_{四边形}_{ABCD}$=S$_{正方形}_{BEDP}$，<br>∴DP$^{2}$=36，<br>∴DP=6．<br>故答案为：6．"
+    "analysis": "作DE⊥BC，交BC延长线于E，如图，则四边形BEDP为矩形，再利用等角的余角相等得到∠ADP=∠CDE，则可利用“AAS”证明△ADP≌△CDE，得到DP=DE，S$_{\\triangle ADP}$=S$_{\\triangle CDE}$，所以四边形BEDP为正方形，S$_{四边形ABCD}$=S$_{正方形BEDP}$，根据正方形的面积公式得到DP$^{2}$=36，易得DP=6．",
+    "detail": "<img src=\"assets/images/ch21_3_3_l2_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>如图，作DE⊥BC，交BC延长线于E，<br>∵DP⊥AB，ABC=90°，<br>∴四边形BEDP为矩形，<br>∴∠PDE=90°，即∠CDE+∠PDC=90°，<br>∵∠ADC=90°，即∠ADP+∠PDC=90°，<br>∴∠ADP=∠CDE，<br>在△ADP和△CDE中<br>$\\begin{cases} \\angle APD=\\angle CED \\\\ \\angle ADP=\\angle CDE \\\\ AD=DC \\end{cases}$，<br>∴△ADP≌△CDE，<br>∴DP=DE，S$_{\\triangle ADP}$=S$_{\\triangle CDE}$，<br>∴四边形BEDP为正方形，S$_{四边形ABCD}$=S$_{正方形BEDP}$，<br>∴DP$^{2}$=36，<br>∴DP=6．<br>故答案为：6．"
   },
   {
     "id": "ch21_3_3_l2_t_q5",

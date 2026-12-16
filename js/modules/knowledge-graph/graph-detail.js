@@ -456,7 +456,7 @@
         let optionsHtml = '';
         if (q.options && q.options.length > 0) {
           optionsHtml = `
-            <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2.5 text-sm text-[#1D1D1F]">
+            <div class="q-options-grid ${typeof getQuestionOptionsGridClass === 'function' ? getQuestionOptionsGridClass(q.options) : 'is-cols-2'} grid gap-x-4 gap-y-2 mt-2.5 text-sm text-[#1D1D1F]">
               ${q.options.map(opt => `<div class="answer-option ${typeof getOptionLayoutClass === 'function' ? getOptionLayoutClass(opt) : ''}">${formatMathHtml(opt)}</div>`).join('')}
             </div>
           `;
@@ -517,10 +517,13 @@
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
                   <span class="screenshot-btn-text">截图复制</span>
                 </button>
+                ${(typeof window.hasSimilarQuestionsFor === 'function'
+                  ? window.hasSimilarQuestionsFor(q.id)
+                  : (typeof window.getSimilarQuestionsFor === 'function' && window.getSimilarQuestionsFor(q.id, 1).length > 0)) ? `
                 <button class="btn-graph-similar q-aux-btn" data-id="${q.id}" data-number="${qNumber}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                   <span>举一反三</span>
-                </button>
+                </button>` : ''}
               </div>
 
               <button class="btn-graph-toggle-cart ${isSelected ? 'is-remove' : ''} px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center space-x-1.5" data-id="${q.id}">

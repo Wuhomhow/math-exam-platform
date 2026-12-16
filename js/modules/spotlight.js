@@ -52,6 +52,16 @@
     sun: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     camera: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+    moreSettings: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg>',
+    fullscreen: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>',
+    basket: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    splitBoard: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+    draftPlus: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M4 17h16" stroke-dasharray="3 2.5"/><path d="M12 6v8M8 10h8"/></svg>',
+    eyeAns: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    sparkle: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>',
+    bolt: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></svg>',
+    checkSm: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><polyline points="5 12.5 9.8 17.2 19.2 7.2" stroke-width="2.4"/></svg>',
+    crossSm: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><line x1="6.8" y1="6.8" x2="17.2" y2="17.2" stroke-width="2.4"/><line x1="17.2" y1="6.8" x2="6.8" y2="17.2" stroke-width="2.4"/></svg>',
     packExport: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
     packImport: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
     play: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
@@ -74,7 +84,7 @@
     { id: 'circle', label: '圆', title: '圆（圆心拖出半径）' },
     { id: 'axes', label: '坐标系', title: '平面直角坐标系快贴' },
     { id: 'perp', label: '直角 ∟', title: '在垂足点向角内轻拖画出直角框（按住 Shift 对齐水平/竖直）' },
-    { id: 'angle_arc', label: '等角 ⌒', title: '在角顶点向角内拖动画出测角弧线（按住 Shift 画双层等角弧）' },
+    { id: 'angle_arc', label: '角弧 ⌒', title: '从角顶点拖向角内（或直接跨角两边划弧），按住 Shift 画双层等角弧' },
     { id: 'tick_mark', label: '等边 ‖', title: '在线段中点沿线段方向轻拖画等长短截线（按住 Shift 画双短线）' }
   ];
 
@@ -129,6 +139,7 @@
     spaceUsedForPan: false,
     // Popovers & overlays
     navOpen: false,
+    topMoreOpen: false,
     fontMenuOpen: false,
     exportMenuOpen: false,
     shapeMenuOpen: false,
@@ -226,6 +237,50 @@
 
   function isEnglishMode() {
     return spState.subject === 'english';
+  }
+
+  function extractSingleChoiceAnswerIdx(q) {
+    if (!q || isEnglishMode()) return -1;
+    const opts = Array.isArray(q.options) ? q.options : [];
+    if (opts.length === 0) return -1;
+    const rawAns = String(q.answer || '').trim();
+    if (!rawAns) return -1;
+    const clean = rawAns.replace(/^[\s【\[（(]+|[\s】\]）).．]+$/g, '').toUpperCase();
+    if (/^[A-H]$/.test(clean)) {
+      const idx = clean.charCodeAt(0) - 65;
+      return (idx >= 0 && idx < opts.length) ? idx : -1;
+    }
+    return -1;
+  }
+
+  function getOptionFeedbackInfo(q, optIdx, pickedIdx, revealLevel) {
+    const isPicked = pickedIdx === optIdx;
+    if (isEnglishMode()) {
+      return { stateCls: isPicked ? 'is-picked' : '', badgeHtml: '' };
+    }
+    const correctIdx = extractSingleChoiceAnswerIdx(q);
+    if (correctIdx < 0) {
+      return { stateCls: isPicked ? 'is-picked' : '', badgeHtml: '' };
+    }
+    if (isPicked) {
+      if (optIdx === correctIdx) {
+        return {
+          stateCls: 'is-correct',
+          badgeHtml: `<span class="sp-opt-feedback-badge is-correct" aria-hidden="true">${SVG_ICONS.checkSm}</span>`
+        };
+      }
+      return {
+        stateCls: 'is-wrong',
+        badgeHtml: `<span class="sp-opt-feedback-badge is-wrong" aria-hidden="true">${SVG_ICONS.crossSm}</span>`
+      };
+    }
+    if (revealLevel >= 1 && optIdx === correctIdx) {
+      return {
+        stateCls: 'is-correct',
+        badgeHtml: `<span class="sp-opt-feedback-badge is-correct" aria-hidden="true">${SVG_ICONS.checkSm}</span>`
+      };
+    }
+    return { stateCls: '', badgeHtml: '' };
   }
 
   const EN_OPT_LETTERS = 'ABCDEFGH';
@@ -817,6 +872,7 @@
     spState.inkTool = 'cursor';
     spState.spacePanning = false;
     spState.navOpen = false;
+    spState.topMoreOpen = false;
     spState.exportMenuOpen = false;
     spState.handoutModalOpen = false;
     stopBoardReplay({ silent: true });
@@ -857,6 +913,7 @@
     spState.isOpen = false;
     spState.spacePanning = false;
     spState.navOpen = false;
+    spState.topMoreOpen = false;
     spState.exportMenuOpen = false;
     spState.handoutModalOpen = false;
     stopBoardReplay({ silent: true });
@@ -901,6 +958,7 @@
     spState.extraDraftPx = 0;
     spState.imageZoom = 1;
     spState.navOpen = false;
+    spState.topMoreOpen = false;
     spState.exportMenuOpen = false;
     spState.funcPlotEditorOpen = false;
     spState.funcPlotTargetId = null;
@@ -1188,6 +1246,7 @@
   }
 
   function closeAllFloatingMenus() {
+    spState.topMoreOpen = false;
     spState.fontMenuOpen = false;
     spState.exportMenuOpen = false;
     spState.shapeMenuOpen = false;
@@ -1774,6 +1833,15 @@
     const styleMenu = modal.querySelector('#spStylePopover');
     if (styleMenu) {
       styleMenu.classList.toggle('hidden', !spState.styleMenuOpen);
+    }
+
+    const topMoreMenu = modal.querySelector('#spTopMorePopover');
+    if (topMoreMenu) {
+      topMoreMenu.classList.toggle('hidden', !spState.topMoreOpen);
+    }
+    const topMoreBtn = modal.querySelector('#spTopMoreTrigger');
+    if (topMoreBtn) {
+      topMoreBtn.classList.toggle('is-open', spState.topMoreOpen);
     }
 
     const fontMenu = modal.querySelector('#spFontPopover');
@@ -4358,10 +4426,11 @@
       optionsHtml = `
         <div class="grid ${optCols} gap-2 mt-3" style="font-size:${Math.max(13, scale.optPx - 1)}px;">
           ${compareQ.options.map((opt, idx) => {
-            const picked = spState.comparePickedOptionIdx === idx;
+            const fb = getOptionFeedbackInfo(compareQ, idx, spState.comparePickedOptionIdx, spState.compareRevealLevel);
             return `
-              <button type="button" class="sp-compare-option-btn spotlight-option-item text-left px-3.5 py-2 rounded-xl transition ${picked ? 'is-picked' : ''}" data-opt-idx="${idx}">
-                ${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}
+              <button type="button" class="sp-compare-option-btn spotlight-option-item text-left px-3.5 py-2 rounded-xl transition flex items-center justify-between gap-2 ${fb.stateCls}" data-opt-idx="${idx}">
+                <span class="min-w-0 flex-1">${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}</span>
+                ${fb.badgeHtml}
               </button>
             `;
           }).join('')}
@@ -4424,7 +4493,7 @@
     }
 
     const cmpRevealBtnText = spState.compareRevealLevel === 0
-      ? '显示答案'
+      ? '答案'
       : (spState.compareRevealLevel === 1 && hasDetail
         ? (useStepReveal ? '逐行详解' : '展开详解')
         : (spState.compareRevealLevel === 3 && useStepReveal && shownSteps < detailSteps.length
@@ -4442,8 +4511,8 @@
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" id="spReplayCompareStemBtn" class="${compareStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-2 py-0.5 rounded-full font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="回放变式题手写批注">${SVG_ICONS.play}<span>回放</span></button>
               <button type="button" id="spCompareRevealBtn" class="px-2 py-0.5 rounded-full font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}">${cmpRevealBtnText}</button>
-              <button type="button" id="spCompareSwitchMainBtn" class="px-2 py-0.5 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将此变式题切换为主讲题">切换为主讲题</button>
-              <button type="button" id="spCompareExitBtn" class="px-2 py-0.5 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-rose-500/25 text-zinc-300 hover:text-rose-300' : 'bg-black/[0.06] hover:bg-rose-50 text-[#6E6E73] hover:text-rose-600'}" title="退出双题对比">✕ 退出对比</button>
+              <button type="button" id="spCompareSwitchMainBtn" class="px-2 py-0.5 rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="将此变式题切换为主讲题">切换</button>
+              <button type="button" id="spCompareExitBtn" class="w-5 h-5 inline-flex items-center justify-center rounded-full font-medium transition ${isDark ? 'bg-white/10 hover:bg-rose-500/25 text-zinc-300 hover:text-rose-300' : 'bg-black/[0.06] hover:bg-rose-50 text-[#6E6E73] hover:text-rose-600'}" title="退出双题对比" aria-label="退出双题对比">✕</button>
             </div>
           </div>
 
@@ -4657,10 +4726,11 @@
         <div class="grid grid-cols-1 ${isSplit ? '' : 'sm:grid-cols-2'} gap-3 mt-5" style="font-size:${scale.optPx}px; line-height:1.55;">
           ${q.options.map((opt, idx) => {
             const wideCls = (!isSplit && typeof getOptionLayoutClass === 'function' && getOptionLayoutClass(opt)) ? 'sm:col-span-2' : '';
-            const pickedCls = spState.pickedOptionIdx === idx ? 'is-picked' : '';
+            const fb = getOptionFeedbackInfo(q, idx, spState.pickedOptionIdx, spState.revealLevel);
             return `
-              <button type="button" class="spotlight-option-item ${wideCls} ${pickedCls} text-left px-4 py-3 rounded-xl transition flex items-center flex-wrap gap-1.5" data-opt-idx="${idx}">
-                ${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}
+              <button type="button" class="spotlight-option-item ${wideCls} ${fb.stateCls} text-left px-4 py-3 rounded-xl transition flex items-center justify-between gap-2" data-opt-idx="${idx}">
+                <span class="min-w-0 flex-1 flex items-center flex-wrap gap-1.5">${typeof formatMathHtml === 'function' ? formatMathHtml(opt) : escapeHtml(opt)}</span>
+                ${fb.badgeHtml}
               </button>
             `;
           }).join('')}
@@ -4744,10 +4814,10 @@
     const seq = getRevealSequence(q);
     const nextRevealLevel = seq[(seq.indexOf(spState.revealLevel) + 1) % seq.length];
     const revealBtnLabel = (spState.revealLevel === 3 && useStepReveal && shownDetailCount < detailSteps.length)
-      ? `下一行推导 (${shownDetailCount}/${detailSteps.length})`
-      : (nextRevealLevel === 1 ? '显示答案 (Space)' :
-        nextRevealLevel === 2 ? '展开思路 (Space)' :
-        nextRevealLevel === 3 ? '展开详解 (Space)' : '收起解析');
+      ? `推导 (${shownDetailCount}/${detailSteps.length})`
+      : (nextRevealLevel === 1 ? '答案' :
+        nextRevealLevel === 2 ? '思路' :
+        nextRevealLevel === 3 ? '详解' : '收起');
 
     let finalRevealBtnLabel = revealBtnLabel;
     let stemCardContentHtml = '';
@@ -4827,9 +4897,9 @@
       }
 
       finalRevealBtnLabel = (spState.revealLevel === 3 && enUseStep && enShownCnt < enDetailItems.length)
-        ? `下一题详解 (${enShownCnt}/${enDetailItems.length})`
-        : (nextRevealLevel === 1 ? '显示导语与答案 (Space)' :
-          nextRevealLevel === 3 ? '逐题展开详解 (Space)' : '收起解析');
+        ? `详解 (${enShownCnt}/${enDetailItems.length})`
+        : (nextRevealLevel === 1 ? '答案' :
+          nextRevealLevel === 3 ? '详解' : '收起');
 
       if (isEnDualSplit) {
         const enSplitParts = renderEnglishSplitPassageAndQuestions(q, enStartNo, isDark);
@@ -5079,118 +5149,154 @@
       </div>
     ` : `
       <div class="flex-1 overflow-y-auto px-4 sm:px-8 py-5 sm:py-8 flex flex-col items-center">
-        <div id="spStemStageCard" class="spotlight-stage-card relative w-full max-w-4xl rounded-[22px] p-6 sm:p-10 my-auto transition-all">
-          ${stemCardContentHtml}
-        </div>
-        <div class="mt-3 flex items-center flex-wrap justify-center gap-2" data-html2canvas-ignore="true">
-          <button type="button" id="spExpandDraftBtn" class="px-3.5 py-1 rounded-full text-xs font-medium transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-300' : 'bg-black/[0.05] hover:bg-black/10 text-[#6E6E73]'}">
-            + 扩充下方演算草稿空间
-          </button>
-          ${totalScratchStrokesCount > 0 ? `
-            <button type="button" id="spReplayAllSingleBtn" data-rp-always="1" class="sp-replay-all-trigger inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-[#0A84FF] hover:bg-[#3898FF] text-white' : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'}" title="自动展开演算板并按书写顺序串联回放全题板书 (R)">
-              ${SVG_ICONS.play}
-              <span>全题回放板书</span>
+        <div class="w-full max-w-4xl my-auto flex flex-col items-center">
+          <div id="spStemStageCard" class="spotlight-stage-card relative w-full rounded-[22px] p-6 sm:p-10 transition-all">
+            ${stemCardContentHtml}
+          </div>
+          <div class="sp-stage-subbar mt-2.5 flex items-center flex-wrap justify-center gap-1.5" data-html2canvas-ignore="true">
+            <button type="button" id="spExpandDraftBtn" class="sp-subbar-ghost-btn" title="在题目下方追加手写草稿留白空间">
+              ${SVG_ICONS.draftPlus}
+              <span>+ 草稿区</span>
             </button>
-          ` : ''}
-          <button type="button" id="spReplayStemBtn" class="sp-replay-stem-trigger ${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/15 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="智能分步回放本题题干手写批注">
-            ${SVG_ICONS.play}
-            <span>回放批注</span>
-          </button>
-          <button type="button" id="spClearStemInkSingleBtn" class="sp-clear-stem-trigger ${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} items-center px-3 py-1 rounded-full text-xs font-medium text-rose-500 hover:bg-rose-500/10 transition" title="清空题干手写批注（可 Ctrl+Z 撤回）">
-            清题干批注
-          </button>
-          <button type="button" id="spSwitchToSplitHint" class="px-3.5 py-1 rounded-full text-xs font-medium transition ${isDark ? 'bg-[#0A84FF]/20 hover:bg-[#0A84FF]/30 text-[#64D2FF]' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}">
-            ${isEn && hasEnglishSplitPassage(q) ? '◫ 恢复左文右题分屏 (S)' : `◫ 打开右侧无限演算板 (S)${totalScratchStrokesCount > 0 ? ' · 已有板书' : ''}`}
-          </button>
+            ${spState.extraDraftPx > 0 ? `
+              <button type="button" id="spResetDraftBtn" class="sp-subbar-ghost-btn is-subtle" title="收起下方扩充的草稿留白">
+                <span>收起草稿</span>
+              </button>
+            ` : ''}
+            <span class="sp-subbar-dot" aria-hidden="true">·</span>
+            <button type="button" id="spSwitchToSplitHint" class="sp-subbar-ghost-btn ${totalScratchStrokesCount > 0 ? 'has-ink' : ''}" title="${isEn && hasEnglishSplitPassage(q) ? '恢复左文右题双栏对照 (快捷键 S)' : '展开右侧 OneNote 无限演算白板 (快捷键 S)'}">
+              ${SVG_ICONS.splitBoard}
+              <span>${isEn && hasEnglishSplitPassage(q) ? '双栏对照' : '演算板'}</span>
+              ${totalScratchStrokesCount > 0 ? '<span class="sp-subbar-ink-dot" title="右侧演算板已有板书"></span>' : ''}
+            </button>
+            ${totalScratchStrokesCount > 0 ? `
+              <button type="button" id="spReplayAllSingleBtn" data-rp-always="1" class="sp-replay-all-trigger sp-subbar-ghost-btn is-accent inline-flex" title="自动展开演算板并按书写顺序串联回放全题板书 (快捷键 R)">
+                ${SVG_ICONS.play}
+                <span>回放全题</span>
+              </button>
+            ` : ''}
+            <button type="button" id="spReplayStemBtn" class="sp-replay-stem-trigger ${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} sp-subbar-ghost-btn is-accent" title="智能分步回放本题题干手写批注">
+              ${SVG_ICONS.play}
+              <span>回放</span>
+            </button>
+            <button type="button" id="spClearStemInkSingleBtn" class="sp-clear-stem-trigger ${stemStrokesCount > 0 ? 'inline-flex' : 'hidden'} sp-subbar-ghost-btn is-danger" title="清空题干手写批注（可 Ctrl+Z 撤回）">
+              <span>清批注</span>
+            </button>
+          </div>
         </div>
       </div>
     `);
 
     const annotatedInPlaylist = getAnnotatedQuestionIdsInPlaylist().length;
+    const centerKpTitle = (kpText || chapText || '').trim();
+    const centerKpTooltip = [chapText, kpText].filter(Boolean).join(' · ');
+    const layoutToggleLabel = compareQ
+      ? (isSplit ? '◫ 对比+演板' : '◫ 双题大字')
+      : (isEn && hasEnglishSplitPassage(q)
+        ? (isSplit ? (isEnSubQRightActive ? '◫ 左文右题' : '◫ 左文右板') : '▭ 单栏通读')
+        : (isSplit ? '◫ 左题右板' : '▭ 单栏居中'));
+    const layoutToggleTitle = compareQ
+      ? '切换「双题+演算板」/「双题 50/50 大字对比」(快捷键 S)'
+      : (isEn && hasEnglishSplitPassage(q)
+        ? '切换「左文右题双栏对照」/「单栏通栏阅读」(快捷键 S)'
+        : '切换单栏居中 / 左题右板分屏 (快捷键 S)');
 
     modal.innerHTML = `
-      <!-- Top Floating Control Bar -->
-      <header class="spotlight-topbar relative border-b px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30">
-        <div class="flex items-center flex-wrap gap-2 min-w-0">
-          <button type="button" id="spOpenNavBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1 ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="点击展开题号速跳矩阵">
-            <span>${isEn ? `第 ${pos} / ${total} 题组` : `第 ${pos} / ${total} 题`}</span>
+      <!-- Top Floating Control Bar (3-Column Balanced Header: Left Meta | Center Knowledge Point | Right Consolidated Menu + Exit) -->
+      <header class="spotlight-topbar sp-topbar-grid relative border-b px-3 sm:px-6 py-2 gap-2 sm:gap-4 shrink-0 z-30">
+        <!-- Left: Question Navigator & Type/Difficulty -->
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" id="spOpenNavBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1 shrink-0 ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="点击展开题号速跳矩阵">
+            <span>${isEn ? `第 ${pos}/${total} 题组` : `第 ${pos}/${total} 题`}</span>
             <span class="text-[10px] opacity-75">▾</span>
           </button>
-          <span class="px-2.5 py-0.5 rounded-md text-xs font-medium ${isDark ? 'bg-white/5 text-zinc-300' : 'bg-black/5 text-[#6E6E73]'}">${escapeHtml(isEn ? (q.type || '英语') : (q.typeName || ''))} · ${escapeHtml(q.difficulty || '')}</span>
-          <span class="hidden xl:inline text-xs ${isDark ? 'text-zinc-400' : 'text-[#86868B]'} truncate max-w-xs">${escapeHtml(chapText)}${kpText ? ' · ' + escapeHtml(kpText) : ''}</span>
+          <span class="hidden sm:inline-flex px-2.5 py-0.5 rounded-md text-xs font-medium shrink-0 ${isDark ? 'bg-white/5 text-zinc-300' : 'bg-black/5 text-[#6E6E73]'}">${escapeHtml(isEn ? (q.type || '英语') : (q.typeName || ''))} · ${escapeHtml(q.difficulty || '')}</span>
         </div>
 
-        <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
-          <button type="button" id="spToggleLayoutBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition ${isSplit ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="${compareQ ? '切换「双题+演算板」/「双题 50/50 大字对比」(S)' : (isEn && hasEnglishSplitPassage(q) ? '切换「左文右题双栏对照」/「单栏通栏阅读」(S)' : '切换单栏居中 / 左题右板分屏 (S)')}">
-            ${compareQ ? (isSplit ? '◫ 对比+演板' : '◫ 双题大字') : (isEn && hasEnglishSplitPassage(q) ? (isSplit ? (isEnSubQRightActive ? '◫ 左文右题' : '◫ 左文右板') : '▭ 单栏通读') : (isSplit ? '◫ 左题右板' : '▭ 单栏居中'))}
+        <!-- Center: Knowledge Point Title (Centered) -->
+        <div class="min-w-0 flex items-center justify-center px-1">
+          ${centerKpTitle ? `
+            <div class="sp-topbar-kp-pill inline-flex items-center gap-1.5 max-w-full px-3 py-1 rounded-full text-xs font-medium truncate" title="${escapeHtml(centerKpTooltip || centerKpTitle)}">
+              <span class="sp-topbar-kp-dot shrink-0"></span>
+              <span class="truncate">${escapeHtml(centerKpTitle)}</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Right: Layout Quick-Switch + Consolidated Settings/Prep Menu + Exit -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2">
+          <button type="button" id="spToggleLayoutBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${isSplit ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="${layoutToggleTitle}">
+            ${layoutToggleLabel}
           </button>
 
-          <button type="button" id="spToggleThemeBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="切换白板 / 黑板模式 (B)">
-            ${isDark ? SVG_ICONS.moon : SVG_ICONS.sun}
-            <span>${isDark ? '黑板' : '白板'}</span>
-          </button>
-
+          <!-- 收纳菜单：主题 / 字号 / 全屏 / 入篮 / 板书截图与讲义导出 -->
           <div class="relative inline-flex items-center">
-            <button type="button" id="spFontMenuTrigger" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="调整题目字号 (50%-150%，快捷键 - / +)">
-              <span class="font-bold tracking-tight">Aa</span>
-              <span id="spFontTriggerLabel" class="tabular-nums opacity-85">${scale.label}</span>
+            <button type="button" id="spTopMoreTrigger" class="sp-top-more-trigger inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition ${spState.topMoreOpen ? 'is-open' : ''} ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="显示设置、板书截图、讲义导出与入篮">
+              ${SVG_ICONS.moreSettings}
+              <span>设置与板书</span>
+              ${(isInBasket || annotatedInPlaylist > 0) ? `<span class="w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[#64D2FF]' : 'bg-[#0071E3]'}"></span>` : ''}
               ${SVG_ICONS.chevron}
             </button>
-            <div id="spFontPopover" class="${spState.fontMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-3 rounded-2xl border shadow-2xl w-[224px] z-50 space-y-2.5 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] opacity-60 font-medium">题目字号</span>
-                <span id="spFontPopoverLabel" class="text-xs font-semibold tabular-nums ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${scale.label}</span>
+
+            <div id="spTopMorePopover" class="${spState.topMoreOpen ? '' : 'hidden'} sp-top-more-popover absolute right-0 top-full mt-2 p-3 rounded-2xl border shadow-2xl z-50 space-y-2.5 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
+              <!-- 快捷状态栅格：白板/黑板 · 全屏 · 入篮 -->
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" id="spToggleThemeBtn" class="sp-more-tile px-2 py-2 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition ${isDark ? 'bg-white/[0.07] hover:bg-white/15 text-white' : 'bg-black/[0.04] hover:bg-black/10 text-[#1D1D1F]'}" title="切换白板 / 黑板模式 (快捷键 B)">
+                  ${isDark ? SVG_ICONS.moon : SVG_ICONS.sun}
+                  <span>${isDark ? '黑板模式' : '白板模式'}</span>
+                </button>
+                <button type="button" id="spFullscreenBtn" class="sp-more-tile px-2 py-2 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition ${isFs ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/[0.07] hover:bg-white/15 text-white' : 'bg-black/[0.04] hover:bg-black/10 text-[#1D1D1F]')}" title="浏览器原生全屏 (快捷键 F)">
+                  ${SVG_ICONS.fullscreen}
+                  <span id="spFullscreenBtnLabel">${isFs ? '退出全屏' : '全屏显示'}</span>
+                </button>
+                <button type="button" id="spToggleBasket" class="sp-more-tile px-2 py-2 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition ${isInBasket ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/[0.07] hover:bg-white/15 text-white' : 'bg-black/[0.04] hover:bg-black/10 text-[#1D1D1F]')}" title="将本题加入或移出试题篮">
+                  ${SVG_ICONS.basket}
+                  <span>${isInBasket ? '✓ 已入篮' : '+ 入篮'}</span>
+                </button>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" id="spFontDec" class="w-7 h-7 shrink-0 inline-flex items-center justify-center rounded-full text-xs font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.scaleIdx <= 0 ? 'disabled' : ''} title="缩小字号 (-)">−</button>
-                <input type="range" id="spFontRange" min="0" max="${FONT_SCALES.length - 1}" step="1" value="${spState.scaleIdx}" class="flex-1 min-w-0 accent-[#0071E3] cursor-pointer h-1.5">
-                <button type="button" id="spFontInc" class="w-7 h-7 shrink-0 inline-flex items-center justify-center rounded-full text-xs font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.scaleIdx >= FONT_SCALES.length - 1 ? 'disabled' : ''} title="放大字号 (+)">+</button>
+
+              <!-- 题目字号调节 -->
+              <div class="pt-2.5 border-t ${isDark ? 'border-white/10' : 'border-black/5'} space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] opacity-65 font-medium">题目字号 <span class="opacity-70">( - / + )</span></span>
+                  <span id="spFontPopoverLabel" class="text-xs font-semibold tabular-nums ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${scale.label}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="spFontDec" class="w-7 h-7 shrink-0 inline-flex items-center justify-center rounded-full text-xs font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.scaleIdx <= 0 ? 'disabled' : ''} title="缩小字号 (-)">−</button>
+                  <input type="range" id="spFontRange" min="0" max="${FONT_SCALES.length - 1}" step="1" value="${spState.scaleIdx}" class="flex-1 min-w-0 accent-[#0071E3] cursor-pointer h-1.5">
+                  <button type="button" id="spFontInc" class="w-7 h-7 shrink-0 inline-flex items-center justify-center rounded-full text-xs font-bold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} disabled:opacity-30" ${spState.scaleIdx >= FONT_SCALES.length - 1 ? 'disabled' : ''} title="放大字号 (+)">+</button>
+                </div>
+                <div class="grid grid-cols-4 gap-1">
+                  ${[0, 3, 5, 10].map(idx => {
+                    const s = FONT_SCALES[idx];
+                    const active = spState.scaleIdx === idx;
+                    return `<button type="button" class="sp-font-preset px-1.5 py-1 rounded-lg text-[11px] font-medium tabular-nums transition ${active ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/5 hover:bg-white/15 text-zinc-300' : 'bg-black/[0.04] hover:bg-black/10 text-[#1D1D1F]')}" data-scale-idx="${idx}">${s.label}</button>`;
+                  }).join('')}
+                </div>
               </div>
-              <div class="grid grid-cols-4 gap-1 pt-1 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
-                ${[0, 3, 5, 10].map(idx => {
-                  const s = FONT_SCALES[idx];
-                  const active = spState.scaleIdx === idx;
-                  return `<button type="button" class="sp-font-preset px-1.5 py-1 rounded-lg text-[11px] font-medium tabular-nums transition ${active ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/5 hover:bg-white/15 text-zinc-300' : 'bg-black/[0.04] hover:bg-black/10 text-[#1D1D1F]')}" data-scale-idx="${idx}">${s.label}</button>`;
-                }).join('')}
+
+              <!-- 板书截图与备课讲义导出 -->
+              <div class="pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'} space-y-0.5">
+                <div class="px-1 pb-1 text-[11px] opacity-60 font-medium">板书与备课</div>
+                <button type="button" id="spBoardScreenshotBtn" class="w-full px-2.5 py-1.5 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
+                  ${SVG_ICONS.camera}
+                  <span class="screenshot-btn-text">单题板书截图（复制图片）</span>
+                </button>
+                <button type="button" id="spOpenHandoutBtn" class="w-full px-2.5 py-1.5 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
+                  <span class="inline-flex items-center gap-2">${SVG_ICONS.doc}<span>导出整课板书讲义（PDF）</span></span>
+                  ${annotatedInPlaylist > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${annotatedInPlaylist}题</span>` : ''}
+                </button>
+                <button type="button" id="spExportPackBtn" class="w-full px-2.5 py-1.5 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
+                  <span class="inline-flex items-center gap-2">${SVG_ICONS.packExport}<span>导出备课板书包 (.json)</span></span>
+                  ${annotatedInPlaylist > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${annotatedInPlaylist}题</span>` : ''}
+                </button>
+                <button type="button" id="spImportPackBtn" class="w-full px-2.5 py-1.5 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
+                  ${SVG_ICONS.packImport}
+                  <span>导入备课板书包 (.json)</span>
+                </button>
               </div>
             </div>
           </div>
-
-          <!-- 板书/备课 组合菜单（顶栏 0 新增按钮） -->
-          <div class="relative inline-flex items-center">
-            <button type="button" id="spExportMenuTrigger" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="单题板书截图、导出整课板书讲义 PDF 或导入/导出 .json 备课板书包">
-              ${SVG_ICONS.camera}
-              <span class="screenshot-btn-text">板书/备课</span>
-              ${SVG_ICONS.chevron}
-            </button>
-            <div id="spExportMenuPopover" class="${spState.exportMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1.5 p-1.5 rounded-2xl border shadow-2xl w-[238px] z-50 space-y-1 ${isDark ? 'bg-[#222630] border-white/15 text-zinc-100' : 'bg-white border-black/10 text-[#1D1D1F]'}">
-              <button type="button" id="spBoardScreenshotBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
-                ${SVG_ICONS.camera}
-                <span class="screenshot-btn-text">单题板书截图（复制图片）</span>
-              </button>
-              <button type="button" id="spOpenHandoutBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
-                <span class="inline-flex items-center gap-2">${SVG_ICONS.doc}<span>导出整课板书讲义（PDF）</span></span>
-                ${annotatedInPlaylist > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${annotatedInPlaylist}题</span>` : ''}
-              </button>
-              <div class="my-1 border-t ${isDark ? 'border-white/10' : 'border-black/8'}"></div>
-              <button type="button" id="spExportPackBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
-                <span class="inline-flex items-center gap-2">${SVG_ICONS.packExport}<span>导出备课板书包 (.json)</span></span>
-                ${annotatedInPlaylist > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${annotatedInPlaylist}题有板书</span>` : ''}
-              </button>
-              <button type="button" id="spImportPackBtn" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition ${isDark ? 'hover:bg-white/10' : 'hover:bg-[#F2F7FF] hover:text-[#0071E3]'}">
-                ${SVG_ICONS.packImport}
-                <span>导入备课板书包 (.json)</span>
-              </button>
-            </div>
-          </div>
-
-          <button type="button" id="spFullscreenBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'}" title="浏览器原生全屏 (F)">
-            ${isFs ? '退出全屏' : '⛶ 全屏'}
-          </button>
-
-          <button type="button" id="spToggleBasket" class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-xs font-semibold transition ${isInBasket ? (isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF] border border-[#0A84FF]/40' : 'bg-[#E8F2FF] text-[#0071E3]') : (isDark ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}">
-            ${isInBasket ? '✓ 已入篮' : '+ 入篮'}
-          </button>
 
           <button type="button" id="spCloseBtn" class="px-3 py-1 rounded-full text-xs font-semibold ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} transition" title="退出投屏 (Esc)">
             退出
@@ -5230,18 +5336,25 @@
 
         ${renderInkToolbarHtml(isDark)}
 
-        <div class="flex items-center flex-wrap justify-end gap-1.5">
-          <button type="button" id="spRevealBtn" class="btn-primary px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">
-            ${finalRevealBtnLabel}
+        <div class="sp-dock-action-group">
+          <button type="button" id="spRevealBtn" class="sp-dock-action-btn ${spState.revealLevel > 0 ? 'is-active' : 'is-primary-hint'}" title="揭晓答案 / 展开分步详解 (快捷键 Space)">
+            ${SVG_ICONS.eyeAns}
+            <span>${finalRevealBtnLabel}</span>
           </button>
 
-          ${isEn ? '' : `<button type="button" id="spVariantBtn" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition ${spState.variantOpen ? (isDark ? 'bg-[#0A84FF] text-white' : 'bg-[#0071E3] text-white') : (isDark ? 'bg-white/10 text-zinc-200 hover:bg-white/20' : 'bg-black/[0.06] text-[#1D1D1F] hover:bg-black/10')}" title="当堂抽取同考点相似变式题插入讲解">
-            ✦ 变式
-          </button>`}
+          ${isEn ? '' : `
+            <span class="sp-dock-action-sep" aria-hidden="true"></span>
+            <button type="button" id="spVariantBtn" class="sp-dock-action-btn ${spState.variantOpen ? 'is-active' : ''}" title="当堂抽取同考点相似变式题插入或同屏对比讲解">
+              ${SVG_ICONS.sparkle}
+              <span>变式</span>
+            </button>
+          `}
 
           ${primaryProc ? `
-            <button type="button" id="spOpenProcDemo" class="px-2.5 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1 ${isDark ? 'bg-[#0A84FF]/20 text-[#64D2FF] border border-[#0A84FF]/40 hover:bg-[#0A84FF]/30' : 'bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF] hover:bg-[#E8F2FF]'}" data-proc-id="${escapeHtml(primaryProc.id)}" title="在当前投屏上方弹出全屏动态演示（Esc 0秒返回讲题现场）">
-              <span>⚡ 演示</span>
+            <span class="sp-dock-action-sep" aria-hidden="true"></span>
+            <button type="button" id="spOpenProcDemo" class="sp-dock-action-btn" data-proc-id="${escapeHtml(primaryProc.id)}" title="在当前投屏上方弹出全屏动态演示（Esc 0秒返回讲题现场）">
+              ${SVG_ICONS.bolt}
+              <span>演示</span>
             </button>
           ` : ''}
         </div>
@@ -5423,12 +5536,23 @@
 
   function bindSpotlightEvents(modal, q, inkRec) {
     modal.querySelector('#spCloseBtn')?.addEventListener('click', close);
-    modal.querySelector('#spToggleThemeBtn')?.addEventListener('click', () => toggleTheme());
+    modal.querySelector('#spToggleThemeBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleTheme();
+    });
     modal.querySelector('#spToggleLayoutBtn')?.addEventListener('click', toggleLayout);
     modal.querySelector('#spSwitchToSplitHint')?.addEventListener('click', () => {
       spState.layoutOverride = 'split';
       renderSpotlight();
     });
+    modal.querySelector('#spTopMoreTrigger')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !spState.topMoreOpen;
+      closeAllFloatingMenus();
+      spState.topMoreOpen = next;
+      syncInkToolbarUi();
+    });
+    modal.querySelector('#spTopMorePopover')?.addEventListener('click', (e) => e.stopPropagation());
     modal.querySelector('#spFontMenuTrigger')?.addEventListener('click', (e) => {
       e.stopPropagation();
       const next = !spState.fontMenuOpen;
@@ -5500,23 +5624,27 @@
     modal.querySelector('#spExportMenuPopover')?.addEventListener('click', (e) => e.stopPropagation());
     modal.querySelector('#spBoardScreenshotBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
+      spState.topMoreOpen = false;
       spState.exportMenuOpen = false;
       syncInkToolbarUi();
-      const triggerBtn = modal.querySelector('#spExportMenuTrigger') || e.currentTarget;
+      const triggerBtn = modal.querySelector('#spTopMoreTrigger') || modal.querySelector('#spExportMenuTrigger') || e.currentTarget;
       captureSpotlightBoard(triggerBtn);
     });
     modal.querySelector('#spOpenHandoutBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
+      spState.topMoreOpen = false;
       openHandoutModal();
     });
     modal.querySelector('#spExportPackBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
+      spState.topMoreOpen = false;
       spState.exportMenuOpen = false;
       syncInkToolbarUi();
       exportPrepPack();
     });
     modal.querySelector('#spImportPackBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
+      spState.topMoreOpen = false;
       spState.exportMenuOpen = false;
       syncInkToolbarUi();
       triggerPrepPackFilePicker();
@@ -5822,9 +5950,13 @@
       });
     });
 
-    // Expand draft space in single mode
+    // Expand or collapse draft space in single mode
     modal.querySelector('#spExpandDraftBtn')?.addEventListener('click', () => {
       spState.extraDraftPx += 260;
+      renderSpotlight();
+    });
+    modal.querySelector('#spResetDraftBtn')?.addEventListener('click', () => {
+      spState.extraDraftPx = 0;
       renderSpotlight();
     });
 
@@ -6214,7 +6346,7 @@
     if (!modal.dataset.popoverDismissBound) {
       modal.dataset.popoverDismissBound = '1';
       modal.addEventListener('click', () => {
-        if (spState.fontMenuOpen || spState.exportMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
+        if (spState.topMoreOpen || spState.fontMenuOpen || spState.exportMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
           closeAllFloatingMenus();
           syncInkToolbarUi();
         }
@@ -6226,8 +6358,10 @@
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('fullscreenchange', () => {
       if (spState.isOpen) {
+        const fsLbl = document.getElementById('spFullscreenBtnLabel');
+        if (fsLbl) fsLbl.textContent = document.fullscreenElement ? '退出全屏' : '全屏显示';
         const fsBtn = document.getElementById('spFullscreenBtn');
-        if (fsBtn) fsBtn.textContent = document.fullscreenElement ? '退出全屏' : '⛶ 全屏';
+        if (fsBtn && !fsLbl) fsBtn.textContent = document.fullscreenElement ? '退出全屏' : '⛶ 全屏';
         requestAnimationFrame(() => {
           if (spState.stemSurface) spState.stemSurface.syncSize();
           if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncSize();
@@ -6335,7 +6469,7 @@
           spState.activeSelectionSurface.clearSelection();
           return;
         }
-        if (spState.navOpen || spState.variantOpen || spState.fontMenuOpen || spState.exportMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
+        if (spState.navOpen || spState.variantOpen || spState.topMoreOpen || spState.fontMenuOpen || spState.exportMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
           spState.navOpen = false;
           spState.variantOpen = false;
           closeAllFloatingMenus();

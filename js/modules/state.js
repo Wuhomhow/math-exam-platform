@@ -90,6 +90,28 @@
       return loc?.label || chapter;
     }
 
+    function getUnifiedChapterDisplayLabel(questionOrChapter) {
+      const q = (questionOrChapter && typeof questionOrChapter === 'object') ? questionOrChapter : null;
+      const rawChapter = q ? q.chapter : questionOrChapter;
+      if (q && q.id && window.GraphData && typeof window.GraphData.getPrimaryKnowledgeNode === 'function') {
+        if (!window.GraphData.initialized && typeof window.GraphData.init === 'function') {
+          window.GraphData.init();
+        }
+        let cur = window.GraphData.getPrimaryKnowledgeNode(q.id);
+        let guard = 0;
+        while (cur && cur.level > 2 && cur.parentId && guard++ < 6) {
+          cur = window.GraphData.nodeMap ? window.GraphData.nodeMap.get(cur.parentId) : null;
+        }
+        if (cur && cur.level === 2 && cur.name) {
+          return String(cur.name).replace(/\s*综合与实践$/, '').trim() || cur.name;
+        }
+      }
+      const loc = inferAcademicLocation(rawChapter);
+      const grouped = loc && loc.grade ? getChapterGroup(loc.grade, rawChapter) : null;
+      return grouped || getChapterDisplayLabel(rawChapter);
+    }
+    window.getUnifiedChapterDisplayLabel = getUnifiedChapterDisplayLabel;
+
     const FINISHED_PAPER_CHAPTERS = new Set([
       // 六年级成品卷
       '六年级上册 第一章 确定位置单元测试（A卷）',

@@ -13,8 +13,8 @@
     allRelations: [],
     validationReport: null,
 
-    init() {
-      if (this.initialized) return this;
+    init(force = false) {
+      if (this.initialized && !force) return this;
       this.knowledgeById.clear();
       this.childrenByParentId.clear();
       this.questionsByKnowledge.clear();

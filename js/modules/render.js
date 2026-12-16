@@ -127,19 +127,23 @@ function getDifficultyBadgeClass(diff) {
         // Guard race: if user switched to physics while math scripts were downloading, restore physics globals
         if (_activeDataSubject === 'physics') {
           if (window.PHYSICS_QUESTION_BANK) window.QUESTION_BANK = window.PHYSICS_QUESTION_BANK;
-          if (window.PHYSICS_QUESTION_KNOWLEDGE) window.QUESTION_KNOWLEDGE = window.PHYSICS_QUESTION_KNOWLEDGE;
+          if (window.PHYSICS_QUESTION_KNOWLEDGE) {
+            window.QUESTION_KNOWLEDGE = window.PHYSICS_QUESTION_KNOWLEDGE;
+            window.QUESTION_KNOWLEDGE_MAP = window.PHYSICS_QUESTION_KNOWLEDGE_MAP || window.PHYSICS_QUESTION_KNOWLEDGE;
+          }
           if (window.PHYSICS_KNOWLEDGE_RELATIONS) window.KNOWLEDGE_RELATIONS = window.PHYSICS_KNOWLEDGE_RELATIONS;
           if (window.PHYSICS_QUESTION_CATALOG_MAP) window.QUESTION_CATALOG_MAP = window.PHYSICS_QUESTION_CATALOG_MAP;
           return;
         }
-        window._pedagogyTagCache = null;
+        _pedagogyTagCache = null;
         if (typeof window.clearSimilarityCache === 'function') window.clearSimilarityCache();
         if (window.GraphData && typeof window.GraphData.init === 'function') {
-          window.GraphData.init();
+          window.GraphData.initialized = false;
+          window.GraphData.init(true);
           window._graphDataInitialized = true;
         }
-        if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.invalidateCache === 'function') {
-          window.CurriculumCatalogService.invalidateCache();
+        if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.clearCache === 'function') {
+          window.CurriculumCatalogService.clearCache();
         }
         if (typeof window.revalidateMathBasketIds === 'function') {
           window.revalidateMathBasketIds();
@@ -204,12 +208,13 @@ function getDifficultyBadgeClass(diff) {
           if (window.PHYSICS_QUESTION_PROCEDURES) window.QUESTION_PROCEDURES = window.PHYSICS_QUESTION_PROCEDURES;
           return;
         }
-        window._pedagogyTagCache = null;
+        _pedagogyTagCache = null;
         if (typeof window.clearSimilarityCache === 'function') window.clearSimilarityCache();
-        if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.invalidateCache === 'function') {
-          window.CurriculumCatalogService.invalidateCache();
+        if (window.CurriculumCatalogService && typeof window.CurriculumCatalogService.clearCache === 'function') {
+          window.CurriculumCatalogService.clearCache();
         }
         if ((typeof isEnglishSubject !== 'function' || !isEnglishSubject()) && (typeof isPhysicsSubject !== 'function' || !isPhysicsSubject())) {
+          if (typeof buildChapterNavigation === 'function') buildChapterNavigation();
           if (state.currentView === 'bank' && typeof state.chapterFilter === 'string' && (state.chapterFilter.startsWith('proc:') || state.chapterFilter.startsWith('section:') || state.chapterFilter.startsWith('kp:'))) {
             renderQuestionList();
           } else if (state.currentView === 'procedural' && window.ProceduralView && typeof window.ProceduralView.render === 'function') {
@@ -233,7 +238,7 @@ function getDifficultyBadgeClass(diff) {
       if (_spotlightPromise) return _spotlightPromise;
       _spotlightPromise = (async () => {
         await loadScriptAssetOnce('js/modules/spotlight-ink.js');
-        await loadScriptAssetOnce('js/modules/spotlight.js');
+        await loadScriptAssetOnce('js/modules/spotlight.js?v=20261216');
         return window.ClassroomSpotlight;
       })().catch((err) => {
         _spotlightPromise = null;
@@ -1654,7 +1659,7 @@ function getDifficultyBadgeClass(diff) {
         let optionsHtml = '';
         if (q.options && q.options.length > 0) {
           optionsHtml = `
-            <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2.5 text-sm text-[#1D1D1F]">
+            <div class="q-options-grid ${typeof getQuestionOptionsGridClass === 'function' ? getQuestionOptionsGridClass(q.options) : 'is-cols-2'} grid gap-x-4 gap-y-2 mt-2.5 text-sm text-[#1D1D1F]">
               ${q.options.map(opt => `<div class="answer-option ${getOptionLayoutClass(opt)}">${formatMathHtml(opt)}</div>`).join('')}
             </div>
           `;
@@ -1662,13 +1667,16 @@ function getDifficultyBadgeClass(diff) {
 
         const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-40 max-w-xs h-auto rounded object-contain"></div>` : '';
 
-        // 举一反三按钮：轻量级秒开，点击后由 openSimilarQuestionsModal 按需毫秒级即时检索
-        const similarBtnHtml = `
+        // 举一反三按钮：仅当前题目存在可用变式题时展示，无变式题则隐藏该题按钮
+        const hasSimilar = typeof window.hasSimilarQuestionsFor === 'function'
+          ? window.hasSimilarQuestionsFor(q.id)
+          : (typeof window.getSimilarQuestionsFor === 'function' && window.getSimilarQuestionsFor(q.id, 1).length > 0);
+        const similarBtnHtml = hasSimilar ? `
           <button class="btn-open-similar q-aux-btn" data-id="${q.id}" data-number="${qNumber}">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
             <span>举一反三</span>
           </button>
-        `;
+        ` : '';
 
         const pedagogyTag = (hasPedagogyCatalog && activeSectionData) ? activeSectionData.tagByQuestionId.get(q.id) : null;
         const pedagogyBadgeHtml = (pedagogyTag && window.CurriculumCatalogService)
@@ -1681,7 +1689,7 @@ function getDifficultyBadgeClass(diff) {
             <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="q-meta-num">第 ${qNumber} 题</span>
-                <span class="q-meta-chapter ${state.chapterFilter !== 'all' && !state.searchKeyword ? 'hidden' : ''}">${getChapterDisplayLabel(q.chapter)}</span>
+                <span class="q-meta-chapter ${state.chapterFilter !== 'all' && !state.searchKeyword ? 'hidden' : ''}">${typeof getUnifiedChapterDisplayLabel === 'function' ? getUnifiedChapterDisplayLabel(q) : getChapterDisplayLabel(q.chapter)}</span>
                 <span class="q-meta-kp-inline" title="考点：${getDisplayKnowledgeName(q)}">· ${getDisplayKnowledgeName(q)}</span>
                 ${pedagogyBadgeHtml}
                 <span class="q-meta-type">${q.typeName}</span>
@@ -1846,33 +1854,30 @@ function getDifficultyBadgeClass(diff) {
         ? window.getQuestionCognitiveProfile(questionId)
         : null;
 
-      // Update Header & Footer Hint
+      // Update Header
       const titleEl = document.getElementById('similarModalTitle');
-      const badgeEl = document.getElementById('similarModalCountBadge');
-      const footerHintEl = document.getElementById('similarModalFooterHint');
       if (titleEl) {
         titleEl.textContent = currentSimilarReplaceTargetId
-          ? `换一题 · 替换试卷第 ${currentSimilarOriginNumber} 题`
-          : `举一反三 · 第 ${currentSimilarOriginNumber} 题相似变式`;
-      }
-      if (badgeEl) {
-        badgeEl.textContent = `${similarItems.length} 题`;
-      }
-      if (footerHintEl) {
-        footerHintEl.textContent = currentSimilarReplaceTargetId
-          ? `点击【替换原题】将直接原位替换试卷中的第 ${currentSimilarOriginNumber} 题，题序保持不变`
-          : '点击题卡中的【加入试题篮】可直接编入试卷';
+          ? `换一题 · 替换第 ${currentSimilarOriginNumber} 题`
+          : '举一反三';
       }
 
       // Render Origin Cognitive Banner
       const bannerEl = document.getElementById('similarModalOriginBanner');
-      if (bannerEl && cogProfile) {
-        bannerEl.innerHTML = `
-          <span class="font-medium text-[#86868B]">原题考法：</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-white text-[#0071E3] font-semibold border border-[#C7E0FF]">${cogProfile.condTitle}</span>
-          <span class="text-[#8E8E93]">|</span>
-          <span class="text-[#6E6E73] truncate">${cogProfile.procChain}</span>
-        `;
+      if (bannerEl) {
+        if (cogProfile && (cogProfile.condTitle || cogProfile.procChain)) {
+          bannerEl.classList.remove('hidden');
+          bannerEl.innerHTML = `
+            <div class="flex items-start gap-2">
+              <span class="shrink-0 whitespace-nowrap font-semibold text-[#86868B] leading-5">原题考法</span>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#E8F2FF]/80 text-[#0071E3] font-semibold leading-5">${cogProfile.condTitle || ''}</span>
+            </div>
+            ${cogProfile.procChain ? `<div class="text-xs text-[#6E6E73] leading-relaxed">${cogProfile.procChain}</div>` : ''}
+          `;
+        } else {
+          bannerEl.classList.add('hidden');
+          bannerEl.innerHTML = '';
+        }
       }
 
       // Render Similar Question Cards
@@ -1895,7 +1900,7 @@ function getDifficultyBadgeClass(diff) {
         let optionsHtml = '';
         if (sq.options && sq.options.length > 0) {
           optionsHtml = `
-            <div class="q-options-grid grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2.5 text-sm text-[#1D1D1F]">
+            <div class="q-options-grid ${typeof getQuestionOptionsGridClass === 'function' ? getQuestionOptionsGridClass(sq.options) : 'is-cols-2'} grid gap-x-4 gap-y-2 mt-2.5 text-sm text-[#1D1D1F]">
               ${sq.options.map(opt => `<div class="answer-option ${getOptionLayoutClass(opt)}">${formatMathHtml(opt)}</div>`).join('')}
             </div>
           `;
@@ -1925,9 +1930,8 @@ function getDifficultyBadgeClass(diff) {
             <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="q-meta-num">变式 ${idx + 1}</span>
-                <span class="q-meta-chapter">相似度 ${item.similarityPercent}%</span>
+                <span class="q-meta-chapter">${typeof getUnifiedChapterDisplayLabel === 'function' ? getUnifiedChapterDisplayLabel(sq) : getChapterDisplayLabel(sq.chapter)}</span>
                 <span class="q-meta-type">${sq.typeName}</span>
-                <span class="q-meta-type">${getChapterDisplayLabel(sq.chapter)}</span>
                 <span class="${diffColor}">${sq.difficulty}</span>
               </div>
               <div class="q-meta-kp">

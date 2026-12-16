@@ -48298,6 +48298,832 @@
         ]
       }
     }
+  },
+  "P183": {
+    "procedureId": "P183",
+    "title": "整式加减化简后的整体代入求值",
+    "exampleTitle": "若 $3a - 2b = 3$，求 $5(2a^{2}b + a - b) - 2(5a^{2}b - 2a + 2b) + 3b$ 的值",
+    "exampleFormula": "去括号合并消项 $\\to$ 提公因数构造 $(3a - 2b)$ $\\to$ 整体代入求值",
+    "totalDuration": 28,
+    "scratchpadIdleHint": "旁白草稿演算区（同步强调：先去括号合并同类项消去高次项，再提公因数凑出已知整体）",
+    "practiceSectionTitle": "整式化简后整体代入求值跟做练习",
+    "practiceSectionSub": "完成以下两道关键操作练习，检验是否掌握“去括号合并 $\\to$ 构造已知整体 $\\to$ 整体代入”流程",
+    "steps": [
+      {
+        "step": 1,
+        "name": "按去括号法则展开括号（注意负系数逐项变号）",
+        "tStart": 0,
+        "tEnd": 7.5,
+        "explanation": "第一个括号前乘 $5$，展开得 $10a^{2}b + 5a - 5b$；第二个括号前乘 $-2$，各项逐一乘 $-2$ 并变号，展开得 $-10a^{2}b + 4a - 4b$，后面保留 $+3b$。"
+      },
+      {
+        "step": 2,
+        "name": "合并同类项，抵消无关高次项",
+        "tStart": 7.5,
+        "tEnd": 14.5,
+        "explanation": "$10a^{2}b$ 与 $-10a^{2}b$ 恰好抵消为 $0$；一次项合并得 $(5+4)a = 9a$，$(-5-4+3)b = -6b$，化简结果为 $9a - 6b$。"
+      },
+      {
+        "step": 3,
+        "name": "提取公因数 $3$，构造已知整体 $(3a - 2b)$",
+        "tStart": 14.5,
+        "tEnd": 21.5,
+        "explanation": "对比已知条件 $3a - 2b = 3$，发现 $9a - 6b$ 各项系数恰好是 $3a - 2b$ 的 $3$ 倍，提取公因数 $3$ 得 $3(3a - 2b)$。"
+      },
+      {
+        "step": 4,
+        "name": "将 $3a - 2b = 3$ 整体代入算出结果",
+        "tStart": 21.5,
+        "tEnd": 28,
+        "explanation": "把 $3a - 2b = 3$ 整体代入 $3(3a - 2b)$，直接算得 $3 \\times 3 = 9$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 去括号得 $10a^{2}b + 5a - 5b - 10a^{2}b + 4a - 4b + 3b$"
+      },
+      {
+        "time": 8.5,
+        "step": 2,
+        "label": "2.1 $10a^{2}b$ 抵消，合并得 $9a - 6b$"
+      },
+      {
+        "time": 15.5,
+        "step": 3,
+        "label": "3.1 提公因数 $3$ 得 $3(3a - 2b)$"
+      },
+      {
+        "time": 22.5,
+        "step": 4,
+        "label": "4.1 代入 $3a - 2b = 3$ 得 $3 \\times 3 = 9$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p183_row_0",
+        "stepBadge": "原整式",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p183_r0_orig",
+            "math": "$5(2a^{2}b + a - b) - 2(5a^{2}b - 2a + 2b) + 3b$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p183_row_1",
+        "stepBadge": "第 1 步 · 去括号展开",
+        "appearAt": 1.6,
+        "tokens": [
+          {
+            "id": "p183_r1_p1",
+            "math": "$= 10a^{2}b + 5a - 5b$",
+            "appearAt": 1.7,
+            "dur": 0.45
+          },
+          {
+            "id": "p183_r1_p2",
+            "math": "$- 10a^{2}b + 4a - 4b$",
+            "appearAt": 3.6,
+            "dur": 0.45
+          },
+          {
+            "id": "p183_r1_p3",
+            "math": "$+ 3b$",
+            "appearAt": 5.2,
+            "dur": 0.35
+          }
+        ]
+      },
+      {
+        "rowId": "p183_row_2",
+        "stepBadge": "第 2 步 · 合并同类项",
+        "appearAt": 8,
+        "tokens": [
+          {
+            "id": "p183_r2_simp",
+            "math": "$= 9a - 6b$",
+            "appearAt": 8.2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p183_row_3",
+        "stepBadge": "第 3 步 · 提公因数构造整体",
+        "appearAt": 15,
+        "tokens": [
+          {
+            "id": "p183_r3_fact",
+            "math": "$= 3(3a - 2b)$",
+            "appearAt": 15.2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p183_row_4",
+        "stepBadge": "最终结论",
+        "appearAt": 22,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p183_r4_conc",
+            "math": "$\\because 3a - 2b = 3$，$\\therefore \\text{原式} = 3 \\times 3 = 9$。",
+            "appearAt": 22.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p183_sp_1",
+        "title": "核心操作 · 先化简消项，再构造整体",
+        "showStart": 7.5,
+        "showEnd": 27.8,
+        "tokens": [
+          {
+            "id": "p183_sp1_t1",
+            "math": "① 高次项抵消：$10a^{2}b - 10a^{2}b = 0$",
+            "appearAt": 8.2,
+            "dur": 0.4
+          },
+          {
+            "id": "p183_sp1_t2",
+            "math": "② 系数成比例：$9a - 6b = 3(3a - 2b)$",
+            "appearAt": 15.2,
+            "dur": 0.45
+          }
+        ],
+        "note": "括号前为负系数时务必逐项乘系数并变号；提负公因数时括号内也要变号"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p183_r1_p2",
+        "tStart": 3.6,
+        "tEnd": 7.4,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p183_r2_simp",
+        "tStart": 8.2,
+        "tEnd": 14.4,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p183_r3_fact",
+        "tStart": 15.2,
+        "tEnd": 21.4,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "p183_svg_s3",
+        "type": "under-brace",
+        "startToken": "p183_r3_fact",
+        "endToken": "p183_r3_fact",
+        "label": "直接替换 $3a - 2b = 3$",
+        "color": "#D97706",
+        "tStart": 15.6,
+        "tDrawEnd": 16.6,
+        "tFadeStart": 21,
+        "tEnd": 21.5
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7.5,
+        "text": "第一步去括号展开：注意 $-2$ 乘进第二个括号要逐项变号，得 $10a^{2}b + 5a - 5b - 10a^{2}b + 4a - 4b + 3b$。",
+        "focusToken": "p183_r1_p2"
+      },
+      {
+        "tStart": 7.5,
+        "tEnd": 14.5,
+        "text": "第二步合并同类项：$10a^{2}b$ 与 $-10a^{2}b$ 抵消，合并后化简为 $9a - 6b$。",
+        "focusToken": "p183_r2_simp"
+      },
+      {
+        "tStart": 14.5,
+        "tEnd": 21.5,
+        "text": "第三步构造整体：对照 $3a - 2b = 3$，提取公因数 $3$ 得 $3(3a - 2b)$。",
+        "focusToken": "p183_r3_fact"
+      },
+      {
+        "tStart": 21.5,
+        "tEnd": 28,
+        "text": "第四步整体代入：把 $3a - 2b = 3$ 代入，直接算出 $3 \\times 3 = 9$！",
+        "focusToken": "p183_r4_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "已知 $a + 2b = 3$，则 $2(2a - b) + 10b + 4$ 的值为（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $16$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $10$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $12$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！先去括号合并，再提公因数 $4$ 整体代入：",
+          "calcLines": [
+            "$2(2a - b) + 10b + 4 = 4a - 2b + 10b + 4 = 4a + 8b + 4 = 4(a + 2b) + 4 = 4 \\times 3 + 4 = 16$"
+          ],
+          "summary": "去括号合并后，常数项 $4$ 留在括号外，仅对 $4a + 8b$ 提取公因数 $4$。"
+        },
+        "wrongTitle": "提示：先展开 $2(2a - b) = 4a - 2b$ 再合并同类项",
+        "wrongFeedback": "合并得 $4a + 8b + 4 = 4(a + 2b) + 4 = 4 \\times 3 + 4 = 16$。"
+      },
+      "practice2": {
+        "title": "练习二：双整体代入求值",
+        "givenLabel": "已知：",
+        "givenFormula": "$a + b = 7$，$ab = 10$",
+        "questionText": "化简并求 $(5ab + 4a + 7b) + (3a - 4ab)$ 的值（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "结果 $=$",
+        "input1Suffix": "",
+        "expectedX": "59",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "去括号合并得 $ab + 7a + 7b = ab + 7(a + b) = 10 + 7 \\times 7 = 59$。",
+        "wrongFeedback": "先去括号合并同类项得 $ab + 7a + 7b$，再提公因数 $7$ 代入 $ab = 10$ 与 $a + b = 7$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "17",
+            "hint": "合并后是 $ab + 7(a + b)$，不是 $ab + (a + b)$，别忘了给 $a + b$ 乘以 $7$。"
+          }
+        ]
+      }
+    }
+  },
+  "P184": {
+    "procedureId": "P184",
+    "title": "解一元一次方程的错解反求参数与回代求正确解",
+    "exampleTitle": "解方程 $\\frac{2x-1}{3} = \\frac{3x+2a}{4} - 2$ 去分母时，右边 $-2$ 漏乘 $12$ 得错解 $x = 4$，求 $a$ 及原方程正确解",
+    "exampleFormula": "还原错方程 $\\to$ 代入错解 $x = 4$ 求 $a$ $\\to$ 代回原方程正确去分母求解",
+    "totalDuration": 30,
+    "scratchpadIdleHint": "旁白草稿演算区（核心口诀：将错就错求参数，参数回代求正解）",
+    "practiceSectionTitle": "错解反求参数与回代求正解跟做练习",
+    "practiceSectionSub": "完成以下两道练习，检验是否掌握还原错方程求参及回代求正确解",
+    "steps": [
+      {
+        "step": 1,
+        "name": "按“右边 $-2$ 漏乘 $12$”还原错方程",
+        "tStart": 0,
+        "tEnd": 7.5,
+        "explanation": "原方程各分母最小公倍数为 $12$，分数项正常乘 $12$，右边常数项 $-2$ 保持不变，还原出错方程 $4(2x - 1) = 3(3x + 2a) - 2$。"
+      },
+      {
+        "step": 2,
+        "name": "将错解 $x = 4$ 代入错方程，解出参数 $a$",
+        "tStart": 7.5,
+        "tEnd": 15,
+        "explanation": "因为 $x = 4$ 是错方程的解，代入得 $4(8 - 1) = 3(12 + 2a) - 2$，即 $28 = 34 + 6a$，解得 $a = -1$。"
+      },
+      {
+        "step": 3,
+        "name": "将 $a = -1$ 代回原方程并正确去分母",
+        "tStart": 15,
+        "tEnd": 22.5,
+        "explanation": "原方程化为 $\\frac{2x - 1}{3} = \\frac{3x - 2}{4} - 2$，两边所有项同乘 $12$（$-2$ 乘 $12$ 得 $-24$），得 $4(2x - 1) = 3(3x - 2) - 24$。"
+      },
+      {
+        "step": 4,
+        "name": "去括号移项合并，求出正确解 $x$",
+        "tStart": 22.5,
+        "tEnd": 30,
+        "explanation": "展开得 $8x - 4 = 9x - 6 - 24 = 9x - 30$，移项合并得 $-x = -26$，系数化为 $1$ 得 $x = 26$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 错方程：$4(2x - 1) = 3(3x + 2a) - 2$"
+      },
+      {
+        "time": 8.5,
+        "step": 2,
+        "label": "2.1 代入 $x = 4$ 得 $28 = 34 + 6a \\implies a = -1$"
+      },
+      {
+        "time": 16,
+        "step": 3,
+        "label": "3.1 正确去分母：$4(2x - 1) = 3(3x - 2) - 24$"
+      },
+      {
+        "time": 23.5,
+        "step": 4,
+        "label": "4.1 解得正确解 $x = 26$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p184_row_0",
+        "stepBadge": "原方程",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p184_r0_orig",
+            "math": "$\\frac{2x - 1}{3} = \\frac{3x + 2a}{4} - 2$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p184_row_1",
+        "stepBadge": "第 1 步 · 还原错方程",
+        "appearAt": 1.6,
+        "tokens": [
+          {
+            "id": "p184_r1_wrong",
+            "math": "$4(2x - 1) = 3(3x + 2a) - 2$",
+            "appearAt": 1.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p184_row_2",
+        "stepBadge": "第 2 步 · 代入错解求 a",
+        "appearAt": 8,
+        "tokens": [
+          {
+            "id": "p184_r2_sub",
+            "math": "代入 $x = 4$：$28 = 34 + 6a$",
+            "appearAt": 8.2,
+            "dur": 0.5
+          },
+          {
+            "id": "p184_r2_a",
+            "math": "$\\implies a = -1$",
+            "appearAt": 11.2,
+            "dur": 0.45
+          }
+        ]
+      },
+      {
+        "rowId": "p184_row_3",
+        "stepBadge": "第 3 步 · 回代并正确去分母",
+        "appearAt": 15.5,
+        "tokens": [
+          {
+            "id": "p184_r3_eq",
+            "math": "$4(2x - 1) = 3(3x - 2) - 24$",
+            "appearAt": 15.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p184_row_4",
+        "stepBadge": "最终结论",
+        "appearAt": 23,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p184_r4_conc",
+            "math": "$8x - 4 = 9x - 30 \\implies x = 26$（$a = -1$）。",
+            "appearAt": 23.2,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p184_sp_1",
+        "title": "核心铁律 · 将错就错求参数，参数回代求正解",
+        "showStart": 7.5,
+        "showEnd": 29.8,
+        "tokens": [
+          {
+            "id": "p184_sp1_t1",
+            "math": "① 错解只满足“错方程”，绝不能直接代入原方程",
+            "appearAt": 8.2,
+            "dur": 0.45
+          },
+          {
+            "id": "p184_sp1_t2",
+            "math": "② 正确去分母时 $-2 \\times 12 = -24$，切勿再次漏乘",
+            "appearAt": 16,
+            "dur": 0.45
+          }
+        ],
+        "note": "先用错方程求出参数值，再回代原方程完整求解"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p184_r1_wrong",
+        "tStart": 1.8,
+        "tEnd": 7.4,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p184_r2_a",
+        "tStart": 11.2,
+        "tEnd": 15,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p184_r3_eq",
+        "tStart": 15.8,
+        "tEnd": 22.4,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "p184_svg_s2",
+        "type": "under-brace",
+        "startToken": "p184_r2_sub",
+        "endToken": "p184_r2_a",
+        "label": "错解代入错方程反求 $a$",
+        "color": "#D97706",
+        "tStart": 8.5,
+        "tDrawEnd": 9.5,
+        "tFadeStart": 14.5,
+        "tEnd": 15
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7.5,
+        "text": "第一步还原错方程：右边 $-2$ 漏乘 $12$，得到错方程 $4(2x - 1) = 3(3x + 2a) - 2$。",
+        "focusToken": "p184_r1_wrong"
+      },
+      {
+        "tStart": 7.5,
+        "tEnd": 15,
+        "text": "第二步将错解 $x = 4$ 代入错方程：算得 $28 = 34 + 6a$，解出参数 $a = -1$。",
+        "focusToken": "p184_r2_a"
+      },
+      {
+        "tStart": 15,
+        "tEnd": 22.5,
+        "text": "第三步将 $a = -1$ 代回原方程并正确去分母：注意 $-2$ 要乘 $12$ 得 $-24$。",
+        "focusToken": "p184_r3_eq"
+      },
+      {
+        "tStart": 22.5,
+        "tEnd": 30,
+        "text": "第四步展开移项求解：$8x - 4 = 9x - 30$，解得原方程正确解 $x = 26$！",
+        "focusToken": "p184_r4_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "某同学解方程 $\\frac{2x - 1}{3} = \\frac{x + a}{3} - 1$ 去分母时，右边 $-1$ 忘乘 $3$，求得错解 $x = 2$，则 $a$ 的值为（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $2$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $4$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $-2$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！先还原错方程再代入 $x = 2$：",
+          "calcLines": [
+            "错方程：$2x - 1 = x + a - 1$",
+            "代入 $x = 2$：$4 - 1 = 2 + a - 1 \\implies a = 2$"
+          ],
+          "summary": "将错解代入错方程即可直接解出参数 $a$。"
+        },
+        "wrongTitle": "提示：右边 $-1$ 忘乘 $3$，错方程为 $2x - 1 = x + a - 1$",
+        "wrongFeedback": "把 $x = 2$ 代入 $2x - 1 = x + a - 1$，得 $3 = 1 + a$，解得 $a = 2$。"
+      },
+      "practice2": {
+        "title": "练习二：反求参数并回代求正确解",
+        "givenLabel": "已知：",
+        "givenFormula": "解 $\\frac{2x + 1}{3} - \\frac{x - a}{2} = 1$ 去分母时右边 $1$ 忘乘 $6$，得错解 $x = 2$",
+        "questionText": "求原方程的正确解 $x$（填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$x =$",
+        "input1Suffix": "",
+        "expectedX": "7",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "由错方程 $2(2x + 1) - 3(x - a) = 1$ 代入 $x = 2$ 得 $a = -1$；代回原方程同乘 $6$ 得 $2(2x + 1) - 3(x + 1) = 6$，解得 $x = 7$。",
+        "wrongFeedback": "先将 $x = 2$ 代入错方程 $2(2x + 1) - 3(x - a) = 1$ 求得 $a = -1$，再代回原方程正确去分母求解。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "-1",
+            "hint": "$-1$ 是参数 $a$ 的值，题目要求的是把 $a = -1$ 代回原方程后求出的正确解 $x$。"
+          }
+        ]
+      }
+    }
+  },
+  "P185": {
+    "procedureId": "P185",
+    "title": "过拐点作平行线求平行线间折线角（猪蹄型、铅笔型与锯齿型）",
+    "exampleTitle": "已知 $AB \\parallel CD$，$\\angle ABE = 120^{\\circ}$，$\\angle C = 28^{\\circ}$，求拐点角 $\\angle E$ 的度数",
+    "exampleFormula": "过拐点作 $EF \\parallel AB$ $\\to$ 推 $EF \\parallel CD$ $\\to$ 拆分求子角再相加",
+    "totalDuration": 28,
+    "scratchpadIdleHint": "旁白草稿演算区（核心口诀：遇拐点作平行线，一分二转再相加）",
+    "practiceSectionTitle": "平行线拐点作辅助线跟做练习",
+    "practiceSectionSub": "完成以下两道经典拐点模型练习，检验是否掌握猪蹄型与铅笔型的辅助线求角法",
+    "steps": [
+      {
+        "step": 1,
+        "name": "过拐点 $E$ 作 $EF \\parallel AB$，由平行公理推论得 $EF \\parallel CD$",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "因为 $\\angle ABE$ 与 $\\angle C$ 没有直接相连的截线，过拐点 $E$ 作辅助线 $EF \\parallel AB$；又 $AB \\parallel CD$，故 $EF \\parallel CD$。"
+      },
+      {
+        "step": 2,
+        "name": "由 $AB \\parallel EF$，利用同旁内角互补求上方子角 $\\angle BEF$",
+        "tStart": 7,
+        "tEnd": 14,
+        "explanation": "因为 $AB \\parallel EF$，所以 $\\angle ABE + \\angle BEF = 180^{\\circ}$，算得 $\\angle BEF = 180^{\\circ} - 120^{\\circ} = 60^{\\circ}$。"
+      },
+      {
+        "step": 3,
+        "name": "由 $EF \\parallel CD$，利用内错角相等求下方子角 $\\angle CEF$",
+        "tStart": 14,
+        "tEnd": 21,
+        "explanation": "因为 $EF \\parallel CD$，两直线平行，内错角相等，直接得 $\\angle CEF = \\angle C = 28^{\\circ}$。"
+      },
+      {
+        "step": 4,
+        "name": "将上下两子角相加，得出 $\\angle E$",
+        "tStart": 21,
+        "tEnd": 28,
+        "explanation": "由图可知 $\\angle E = \\angle BEF + \\angle CEF = 60^{\\circ} + 28^{\\circ} = 88^{\\circ}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 过 $E$ 作 $EF \\parallel AB \\implies EF \\parallel CD$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 同旁内角互补：$\\angle BEF = 180^{\\circ} - 120^{\\circ} = 60^{\\circ}$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 内错角相等：$\\angle CEF = \\angle C = 28^{\\circ}$"
+      },
+      {
+        "time": 22,
+        "step": 4,
+        "label": "4.1 求和：$\\angle E = 60^{\\circ} + 28^{\\circ} = 88^{\\circ}$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p185_row_0",
+        "stepBadge": "已知条件",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p185_r0_orig",
+            "math": "$AB \\parallel CD$，$\\angle ABE = 120^{\\circ}$，$\\angle C = 28^{\\circ}$",
+            "appearAt": 0,
+            "dur": 0.01
+          }
+        ]
+      },
+      {
+        "rowId": "p185_row_1",
+        "stepBadge": "第 1 步 · 过拐点作平行线",
+        "appearAt": 1.6,
+        "tokens": [
+          {
+            "id": "p185_r1_aux",
+            "math": "过点 $E$ 作 $EF \\parallel AB$，又 $AB \\parallel CD \\implies EF \\parallel CD$",
+            "appearAt": 1.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p185_row_2",
+        "stepBadge": "第 2 步 · 上方同旁内角互补",
+        "appearAt": 7.5,
+        "tokens": [
+          {
+            "id": "p185_r2_top",
+            "math": "$\\because AB \\parallel EF$，$\\therefore \\angle BEF = 180^{\\circ} - 120^{\\circ} = 60^{\\circ}$",
+            "appearAt": 7.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p185_row_3",
+        "stepBadge": "第 3 步 · 下方内错角相等",
+        "appearAt": 14.5,
+        "tokens": [
+          {
+            "id": "p185_r3_bot",
+            "math": "$\\because EF \\parallel CD$，$\\therefore \\angle CEF = \\angle C = 28^{\\circ}$",
+            "appearAt": 14.8,
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "rowId": "p185_row_4",
+        "stepBadge": "最终结论",
+        "appearAt": 21.5,
+        "isConclusion": true,
+        "tokens": [
+          {
+            "id": "p185_r4_conc",
+            "math": "$\\therefore \\angle E = \\angle BEF + \\angle CEF = 60^{\\circ} + 28^{\\circ} = 88^{\\circ}$。",
+            "appearAt": 21.8,
+            "dur": 0.6
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p185_sp_1",
+        "title": "经典拐点模型速记",
+        "showStart": 7,
+        "showEnd": 27.8,
+        "tokens": [
+          {
+            "id": "p185_sp1_t1",
+            "math": "① 猪蹄型（内错角+内错角）：$\\angle M = \\angle B + \\angle D$",
+            "appearAt": 8,
+            "dur": 0.45
+          },
+          {
+            "id": "p185_sp1_t2",
+            "math": "② 铅笔型（同旁内角+同旁内角）：$\\angle A + \\angle C + \\angle D = 360^{\\circ}$",
+            "appearAt": 15,
+            "dur": 0.45
+          }
+        ],
+        "note": "无论哪种拐点，本质都是过拐点作平行线把拐点角一分为二"
+      }
+    ],
+    "tokenHighlights": [
+      {
+        "tokenId": "p185_r1_aux",
+        "tStart": 1.8,
+        "tEnd": 7,
+        "color": "amber"
+      },
+      {
+        "tokenId": "p185_r2_top",
+        "tStart": 7.8,
+        "tEnd": 14,
+        "color": "teal"
+      },
+      {
+        "tokenId": "p185_r3_bot",
+        "tStart": 14.8,
+        "tEnd": 21,
+        "color": "teal"
+      }
+    ],
+    "svgAnnotations": [
+      {
+        "id": "p185_svg_s1",
+        "type": "under-brace",
+        "startToken": "p185_r1_aux",
+        "endToken": "p185_r1_aux",
+        "label": "必写平行公理推论",
+        "color": "#D97706",
+        "tStart": 2.2,
+        "tDrawEnd": 3.2,
+        "tFadeStart": 6.4,
+        "tEnd": 7
+      }
+    ],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "第一步过拐点 $E$ 作辅助线 $EF \\parallel AB$，由平行公理推论立刻得到 $EF \\parallel CD$。",
+        "focusToken": "p185_r1_aux"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14,
+        "text": "第二步在上方平行线 $AB \\parallel EF$ 中，由同旁内角互补算出 $\\angle BEF = 60^{\\circ}$。",
+        "focusToken": "p185_r2_top"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 21,
+        "text": "第三步在下方平行线 $EF \\parallel CD$ 中，由内错角相等直接得到 $\\angle CEF = 28^{\\circ}$。",
+        "focusToken": "p185_r3_bot"
+      },
+      {
+        "tStart": 21,
+        "tEnd": 28,
+        "text": "第四步两子角相加：$\\angle E = 60^{\\circ} + 28^{\\circ} = 88^{\\circ}$！",
+        "focusToken": "p185_r4_conc"
+      }
+    ],
+    "practices": {
+      "practice1": {
+        "title": "练习一",
+        "givenLabel": "",
+        "givenFormula": "如图（铅笔型），已知 $AB \\parallel CD$，$\\angle B = 120^{\\circ}$，$\\angle C = 110^{\\circ}$，则拐点角 $\\angle BEC$ 的度数为（　　）",
+        "extractedLabel": "",
+        "extractedFormula": "",
+        "questionText": "",
+        "options": [
+          {
+            "key": "A",
+            "text": "A. $130^{\\circ}$",
+            "isCorrect": true
+          },
+          {
+            "key": "B",
+            "text": "B. $110^{\\circ}$",
+            "isCorrect": false
+          },
+          {
+            "key": "C",
+            "text": "C. $120^{\\circ}$",
+            "isCorrect": false
+          }
+        ],
+        "correctFeedback": {
+          "title": "回答正确！过拐点 $E$ 作平行线，两次利用同旁内角互补：",
+          "calcLines": [
+            "$\\angle BEC = (180^{\\circ} - 120^{\\circ}) + (180^{\\circ} - 110^{\\circ}) = 60^{\\circ} + 70^{\\circ} = 130^{\\circ}$"
+          ],
+          "summary": "铅笔型满足三内角之和为 $360^{\\circ}$，即 $360^{\\circ} - 120^{\\circ} - 110^{\\circ} = 130^{\\circ}$。"
+        },
+        "wrongTitle": "提示：过 $E$ 作 $EF \\parallel AB$，上下各有一对同旁内角互补",
+        "wrongFeedback": "上方子角 $180^{\\circ} - 120^{\\circ} = 60^{\\circ}$，下方子角 $180^{\\circ} - 110^{\\circ} = 70^{\\circ}$，相加得 $130^{\\circ}$。"
+      },
+      "practice2": {
+        "title": "练习二：猪蹄型求角",
+        "givenLabel": "已知：",
+        "givenFormula": "$AB \\parallel CD$，拐点 $P$ 向内凸出（猪蹄型），$\\angle APC = 75^{\\circ}$，$\\angle PAB = 29^{\\circ}$",
+        "questionText": "求 $\\angle PCD$ 的度数（仅填数字）：",
+        "singleInput": true,
+        "input1Prefix": "$\\angle PCD =$",
+        "input1Suffix": "$^{\\circ}$",
+        "expectedX": "46",
+        "correctFeedback": "完全正确！",
+        "correctDetail": "过 $P$ 作 $PE \\parallel AB \\parallel CD$，由内错角相等得 $\\angle APC = \\angle PAB + \\angle PCD$，故 $\\angle PCD = 75^{\\circ} - 29^{\\circ} = 46^{\\circ}$。",
+        "wrongFeedback": "过 $P$ 作平行线由两对内错角相等得 $\\angle PAB + \\angle PCD = \\angle APC = 75^{\\circ}$。",
+        "specificWrongHints": [
+          {
+            "checkType": "firstVal",
+            "val": "104",
+            "hint": "$\\angle APC$ 是两内错角之和，求 $\\angle PCD$ 应当用 $75^{\\circ} - 29^{\\circ}$ 而不是相加。"
+          }
+        ]
+      }
+    }
   }
 };
 

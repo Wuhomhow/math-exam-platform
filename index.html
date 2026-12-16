@@ -704,7 +704,12 @@
             <span>课堂投屏</span>
           </button>
 
-          <!-- 3. 导出 Word | ▾ 组合主按钮（收纳打印 / PDF 与截图整卷） -->
+          <!-- 3. 导出 PDF + 导出 Word | ▾ 组合主按钮（高频双格式一键直达，下拉收纳打印设置与整卷截图） -->
+          <button id="btnExportPdf" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1D1D1F] transition" title="一键导出矢量高清 A4 PDF（支持快捷键 ⌘P / Ctrl+P）">
+            <svg class="w-3.5 h-3.5 text-[#D70015] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-6 3h4"/></svg>
+            <span class="pdf-export-btn-text">导出 PDF</span>
+          </button>
+
           <div class="relative">
             <div id="paperExportSplitGroup" class="paper-split-primary">
               <button id="btnExportWord" type="button" class="btn-primary inline-flex items-center gap-1.5 pl-3.5 pr-2.5 py-1.5 text-xs font-semibold transition">
@@ -712,17 +717,24 @@
                 <span>导出 Word</span>
               </button>
               <span class="paper-split-divider" aria-hidden="true"></span>
-              <button id="btnPaperExportMenu" type="button" class="paper-split-caret" aria-haspopup="true" aria-expanded="false" aria-label="更多导出方式" title="打印 / PDF 或截图整卷">
+              <button id="btnPaperExportMenu" type="button" class="paper-split-caret" aria-haspopup="true" aria-expanded="false" aria-label="更多导出方式" title="PDF 版式设置、直接打印或截图整卷">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </div>
 
-            <div id="paperExportPopover" class="hidden paper-toolbar-popover absolute right-0 top-full mt-2 w-52 p-1.5 z-40 space-y-0.5 text-xs">
+            <div id="paperExportPopover" class="hidden paper-toolbar-popover absolute right-0 top-full mt-2 w-56 p-1.5 z-40 space-y-0.5 text-xs">
+              <button id="btnOpenPdfModalMenu" type="button" class="paper-menu-item">
+                <svg class="w-4 h-4 text-[#D70015] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-6 3h4"/></svg>
+                <div class="min-w-0">
+                  <div class="font-medium leading-tight">PDF 导出选项…</div>
+                  <div class="text-[11px] text-[#86868B] mt-0.5">自定文件名、学生/教师版与装订线</div>
+                </div>
+              </button>
               <button id="btnPrintPaper" type="button" class="paper-menu-item">
                 <svg class="w-4 h-4 text-[#6E6E73] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 <div class="min-w-0">
-                  <div class="font-medium leading-tight">打印 / 另存 PDF</div>
-                  <div class="text-[11px] text-[#86868B] mt-0.5">调用系统打印或保存 PDF</div>
+                  <div class="font-medium leading-tight"><span class="pdf-export-btn-text">快速打印 / 另存 PDF</span></div>
+                  <div class="text-[11px] text-[#86868B] mt-0.5">按当前预览直接打印 (⌘P / Ctrl+P)</div>
                 </div>
               </button>
               <button id="btnScreenshotPaper" type="button" class="paper-menu-item" title="将当前预览试卷高清截图并复制到剪贴板">
@@ -937,6 +949,7 @@
   <!-- 5. 业务视图渲染模块（课堂投屏 spotlight / spotlight-ink 按需加载） -->
   <script defer src="js/modules/english-bank.js"></script>
   <script defer src="js/modules/paper-word-pages.js"></script>
+  <script defer src="js/modules/pdf-export.js"></script>
   <script defer src="js/modules/render.js"></script>
   <script defer src="js/modules/paper-share.js"></script>
   <script defer src="js/modules/my-papers.js"></script>

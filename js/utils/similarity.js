@@ -253,9 +253,8 @@
     { id: 'phy_force_balance', name: '受力分析并应用二力平衡列式', pattern: /受力分析|二力平衡|重力|摩擦力|支持力|拉力/ }
   ];
 
-  // 缓存每道题的认知特征画像、领域分组索引与相似题结果
+  // 缓存每道题的认知特征画像与相似题结果
   let profileMap = null;
-  let domainMap = null;
   let similarCache = new Map();
 
   function parseKnowledgeSet(q) {
@@ -319,13 +318,10 @@
   function ensureProfilesInitialized() {
     if (profileMap && profileMap.size === QUESTION_BANK.length) return;
     profileMap = new Map();
-    domainMap = new Map();
     similarCache.clear();
     for (const q of QUESTION_BANK) {
       const prof = buildQuestionProfile(q);
       profileMap.set(q.id, prof);
-      if (!domainMap.has(prof.domain)) domainMap.set(prof.domain, []);
-      domainMap.get(prof.domain).push(q);
     }
   }
 
@@ -337,85 +333,6 @@
     }
     const union = setA.size + setB.size - inter;
     return union === 0 ? 0 : inter / union;
-  }
-
-  // 计算两道题的「条件性 + 程序性」综合相似度（返回 score 0~1 及匹配诊断信息）
-  function computeCognitiveSimilarity(q1, q2) {
-    if (!q1 || !q2 || q1.id === q2.id) return null;
-    const p1 = profileMap ? profileMap.get(q1.id) : null;
-    const p2 = profileMap ? profileMap.get(q2.id) : null;
-    if (!p1 || !p2 || p1.domain !== p2.domain) return null;
-
-    // 1. 条件性知识交集
-    const sharedConds = p1.condList.filter(c => p2.condIds.has(c.id));
-    const condSim = jaccardSimilarity(p1.condIds, p2.condIds);
-
-    // 2. 程序性知识重合度
-    const sharedProcs = p1.procList.filter(pr => p2.procSet.has(pr));
-    const procSim = p1.procSet.size && p2.procSet.size
-      ? jaccardSimilarity(p1.procSet, p2.procSet)
-      : 0.5;
-
-    // 3. 基础考点重合度
-    const kSim = jaccardSimilarity(p1.kSet, p2.kSet);
-
-    let score = 0;
-    let matchType = '';
-    let condLabel = '';
-    let triggerDesc = '';
-    const procLabel = (sharedProcs.length ? sharedProcs : p2.procList).slice(0, 3).join(' → ') || '标准法则运算';
-
-    // 情形 A：双方命中相同的【条件性知识（问题情境与解题策略）】
-    if (sharedConds.length > 0) {
-      // 如果其中一题有其他核心条件（如一题是“日历规律”，另一题只是普通“图形面积”），要求条件高度吻合
-      const primaryMatch = p1.condList[0].id === p2.condList[0].id;
-      const baseChapterBonus = p1.chapter === p2.chapter ? 0.85 : (p1.chapterPrefix === p2.chapterPrefix ? 0.65 : 0.45);
-      score = 0.50 * condSim + 0.35 * procSim + 0.15 * Math.max(kSim, baseChapterBonus);
-
-      if (condSim === 1.0 && (sharedProcs.length >= 1 || kSim >= 0.3)) {
-        score = Math.max(score, 0.86 + 0.09 * procSim + 0.05 * kSim);
-      } else if (primaryMatch && sharedProcs.length >= 1) {
-        score = Math.max(score, 0.82 + 0.10 * procSim + 0.05 * kSim);
-      }
-
-      matchType = 'conditional_procedural';
-      condLabel = sharedConds.map(c => c.name).join(' · ');
-      triggerDesc = sharedConds[0].triggerDesc;
-    }
-    // 情形 B：一方属于特殊情境策略题（如无关定值、错解还原、新定义、图形割补），另一方只是普通计算题 → 严格隔离，避免误推！
-    else if ((p1.condIds.size > 0 && p2.condIds.size === 0) || (p1.condIds.size === 0 && p2.condIds.size > 0)) {
-      return null;
-    }
-    // 情形 C：双方属于不同特殊情境策略 → 不匹配
-    else if (p1.condIds.size > 0 && p2.condIds.size > 0 && sharedConds.length === 0) {
-      return null;
-    }
-    // 情形 D：常规标准程序性运算题（双方均无特殊情境陷阱，纯粹比拼【程序性步骤链】+【基础考点】）
-    else {
-      score = 0.45 * procSim + 0.55 * kSim;
-      if (kSim >= 0.80 && procSim >= 0.50) {
-        score = Math.max(score, 0.85 + 0.15 * Math.min(procSim, kSim));
-      }
-      matchType = 'procedural';
-      condLabel = '标准法则直算型';
-      triggerDesc = `直接识别代数/几何基本结构 → 执行「${procLabel}」`;
-    }
-
-    score = Math.min(1.0, score);
-    if (score < 0.80) return null;
-
-    return {
-      question: q2,
-      score,
-      similarityPercent: Math.round(score * 100),
-      matchType,
-      condLabel,
-      triggerDesc,
-      procLabel,
-      sameChapter: p1.chapter === p2.chapter,
-      sameSectionGroup: p1.chapterPrefix === p2.chapterPrefix,
-      sameType: q1.type === q2.type
-    };
   }
 
   // ============================================================
@@ -696,7 +613,6 @@
 
   function clearSimilarityCache() {
     profileMap = null;
-    domainMap = null;
     similarCache.clear();
     procIndexBuilt = false;
   }

@@ -1924,12 +1924,19 @@ function getDifficultyBadgeClass(diff) {
           </button>
         `;
 
+        const isExactProcedural = item.matchType === 'exact_procedural';
+        const simPct = Number.isFinite(item.similarityPercent) ? item.similarityPercent : 100;
+        const simBadgeHtml = isExactProcedural
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]" title="${escapeNavText(item.triggerDesc || '100% 相同程序性知识')}">同程序 100%</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FFF7E6] text-[#B25E09] border border-[#F5D099]" title="${escapeNavText(item.triggerDesc || '同考点近似匹配')}">近似 ${simPct}%</span>`;
+
         return `
           <div class="similar-question-card ${isSelected ? 'is-selected' : ''}" data-id="${sq.id}">
             <!-- Card Top Meta -->
             <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="q-meta-num">变式 ${idx + 1}</span>
+                ${simBadgeHtml}
                 <span class="q-meta-chapter">${typeof getUnifiedChapterDisplayLabel === 'function' ? getUnifiedChapterDisplayLabel(sq) : getChapterDisplayLabel(sq.chapter)}</span>
                 <span class="q-meta-type">${sq.typeName}</span>
                 <span class="${diffColor}">${sq.difficulty}</span>

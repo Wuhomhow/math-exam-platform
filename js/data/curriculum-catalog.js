@@ -55,7 +55,8 @@
         "title": "4.2.2 去括号",
         "procedureIds": [
           "P28",
-          "P50"
+          "P50",
+          "P183"
         ],
         "fallback": false
       },
@@ -679,7 +680,8 @@
         "title": "5.2 解一元一次方程",
         "procedureIds": [
           "P22",
-          "P122"
+          "P122",
+          "P184"
         ],
         "fallback": false
       },
@@ -783,7 +785,8 @@
         "id": "g7_c7_s2",
         "code": "7.2",
         "title": "7.2 平行线",
-        "procedureIds": ["P164", "P165", "P166", "P167"],
+        "procedureIds": ["P164", "P165", "P166", "P167",
+          "P185"],
         "fallback": false
       },
       {

@@ -1548,6 +1548,7 @@
                   </button>
                   <div class="mp-card-more-popover ${isMenuOpen ? '' : 'hidden'} absolute right-0 top-full mt-1 w-52 rounded-xl bg-white border border-black/10 shadow-xl py-1.5 z-30 text-xs">
                     <button type="button" class="mp-btn-spotlight w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">课堂投屏</button>
+                    <button type="button" class="mp-btn-export-pdf w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">导出 PDF / 打印</button>
                     ${isFeatured ? `<button type="button" class="mp-btn-clone-featured w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}">复制为我的组卷</button>` : `<button type="button" class="mp-btn-continue-bank w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}">继续选题</button>`}
                     <button type="button" class="mp-btn-share w-full text-left px-3.5 py-2 hover:bg-[#F5F5F7] text-[#1D1D1F]" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">分享</button>
                     <div class="my-1 border-t border-black/5"></div>
@@ -1588,6 +1589,9 @@
           </div>
           ${!mpState.batchMode ? `
             <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" class="mp-btn-export-pdf btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="导出本卷 PDF">
+                导出 PDF
+              </button>
               <button type="button" class="mp-btn-preview btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">
                 预览排版
               </button>
@@ -2124,6 +2128,20 @@
       });
     });
 
+    root.querySelectorAll('.mp-btn-export-pdf').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mpState.openMenuPaperId = null;
+        const isFeatured = btn.getAttribute('data-featured') === '1';
+        const paper = findPaper(btn.getAttribute('data-id'), isFeatured);
+        if (!paper) return;
+        if (window.PaperPdfExporter && typeof window.PaperPdfExporter.exportSavedPaperToPdf === 'function') {
+          window.PaperPdfExporter.exportSavedPaperToPdf(paper, { openModal: true });
+        } else {
+          loadPaperWithConflictCheck(paper, 'paper');
+        }
+      });
+    });
+
     // Core 4 card footer buttons
     root.querySelectorAll('.mp-btn-preview').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2229,6 +2247,7 @@
   window.MyPapersModule = {
     render,
     openSavePaperModal,
+    applyPaperToWorkspace,
     loadPaperWithConflictCheck,
     openQuickPeekDrawer,
     syncSaveButtonState,

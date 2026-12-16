@@ -82,7 +82,9 @@
       styleEl.id = 'wordPrintPageRule';
       document.head.appendChild(styleEl);
     }
-    styleEl.textContent = `@media print { @page { size: A4 ${isLandscape ? 'landscape' : 'portrait'}; margin: 0; } }`;
+    const pageW = isLandscape ? '297mm' : '210mm';
+    const pageH = isLandscape ? '210mm' : '297mm';
+    styleEl.textContent = `@page { size: ${pageW} ${pageH}; margin: 0 !important; } @media print { @page { size: A4 ${isLandscape ? 'landscape' : 'portrait'}; margin: 0 !important; } }`;
   }
 
   function prepareForRender() {

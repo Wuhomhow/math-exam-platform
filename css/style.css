@@ -734,30 +734,14 @@
 
     /* Print styling */
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #printArea, #printArea * {
-        visibility: visible;
-      }
-      #printArea {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        background: transparent !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
       .no-print {
         display: none !important;
       }
       .page-break {
         page-break-after: always;
       }
-      .question-item {
+      /* 仅非多页 Word 纸张容器内的独立题块避免分页截断；.word-page 已由 JS 段落级精确分页 */
+      :not(.word-page) > .question-item {
         page-break-inside: avoid;
       }
     }
@@ -4095,38 +4079,149 @@
   font-weight: 600;
 }
 
-/* 打印时精确还原 1:1 多页 A4 纸张 */
+/* 打印时精确还原 1:1 多页 A4 纸张（彻底消除右侧截断、多余空白页与移动端/深色模式干扰） */
 @media print {
-  .paper-word-viewport {
+  html:not(:has(body.is-printing-spotlight)),
+  body:not(.is-printing-spotlight) {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    overflow: visible !important;
+    display: block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 彻底脱离文档流隐藏所有非试卷顶层视图与浮层，防止撑高打印页数产生大量空白页（保留独立打印沙箱根节点 #tidianPdfPrintRoot） */
+  body:not(.is-printing-spotlight) > :not(#viewPaperPreview):not(#tidianPdfPrintRoot) {
+    display: none !important;
+  }
+
+  body:not(.is-printing-spotlight) #viewPaperPreview {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  body:not(.is-printing-spotlight) .paper-word-viewport {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    margin: 0 !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
     overflow: visible !important;
   }
-  .paper-zoom-stage {
+
+  body:not(.is-printing-spotlight) .paper-zoom-stage {
+    display: block !important;
+    position: static !important;
     height: auto !important;
     width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
-  #printArea.word-pages-stack {
+
+  body:not(.is-printing-spotlight) #printArea,
+  body:not(.is-printing-spotlight) #printArea.word-pages-stack {
+    display: block !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
     transform: none !important;
     gap: 0 !important;
-    width: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
   }
-  .word-page {
+
+  /* 用真实物理毫米尺寸（210mm × 297mm / 297mm × 210mm）驱动打印纸张，杜绝 px 与可打印区宽度不匹配造成的右侧裁切 */
+  body:not(.is-printing-spotlight) .word-page {
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    height: 296.6mm !important;
+    min-height: 296.6mm !important;
+    max-height: 296.6mm !important;
+    background-color: #FFFFFF !important;
+    color: #111111 !important;
     box-shadow: none !important;
     border: none !important;
     border-radius: 0 !important;
     margin: 0 !important;
     overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid-page !important;
     page-break-after: always;
     break-after: page;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  .word-page:last-child {
-    page-break-after: auto;
-    break-after: auto;
+
+  body:not(.is-printing-spotlight) .word-page.is-landscape {
+    width: 297mm !important;
+    height: 209.6mm !important;
+    min-height: 209.6mm !important;
+    max-height: 209.6mm !important;
   }
+
+  body:not(.is-printing-spotlight) .word-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* 解除通用 .question-item 的 avoid 限制，保持 JS 算好的每页题块与分栏稳定落位 */
+  body:not(.is-printing-spotlight) .word-page .question-item,
+  body:not(.is-printing-spotlight) .word-page .word-question-block {
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+    background: transparent !important;
+  }
+
+  /* 选择题选项网格自适应纸张正文实际可用宽度，防止右侧选项超出纸面 */
+  body:not(.is-printing-spotlight) .word-page .word-options-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 学生版空白答题框在打印/PDF 中隐藏屏幕端提示灰字与拖拽角标，保留干净作答留白 */
+  body:not(.is-printing-spotlight) .word-page .answer-space-resizable {
+    color: transparent !important;
+    border-color: transparent !important;
+    resize: none !important;
+  }
+  body:not(.is-printing-spotlight) .word-page .word-calc-cont-space {
+    color: transparent !important;
+    border-color: transparent !important;
+  }
+
+  /* 标题/副标题编辑框去除屏幕端圆角内边距与占位伪元素 */
+  body:not(.is-printing-spotlight) .word-page #paperEditableTitle,
+  body:not(.is-printing-spotlight) .word-page #paperEditableSubtitle {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
   .word-crop-mark,
+  .paper-q-action-bar,
   .paper-word-statusbar,
   .paper-source-staging {
     display: none !important;

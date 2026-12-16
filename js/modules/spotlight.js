@@ -2907,11 +2907,17 @@
           const sq = item.question || item;
           const alreadyInList = spState.playlistIds.includes(sq.id);
           const isComparingThis = spState.compareQuestionId === sq.id;
+          const isExactProcedural = item.matchType === 'exact_procedural';
+          const simPct = Number.isFinite(item.similarityPercent) ? item.similarityPercent : 100;
+          const simBadgeHtml = isExactProcedural
+            ? `<span class="px-2 py-0.5 rounded-full font-semibold ${isDark ? 'bg-[#0A84FF]/20 text-[#64D2FF] border border-[#0A84FF]/35' : 'bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]'}" title="${escapeHtml(item.triggerDesc || '100% 相同程序性知识')}">同程序 100%</span>`
+            : `<span class="px-2 py-0.5 rounded-full font-semibold ${isDark ? 'bg-amber-500/20 text-amber-300 border border-amber-400/35' : 'bg-[#FFF7E6] text-[#B25E09] border border-[#F5D099]'}" title="${escapeHtml(item.triggerDesc || '同考点近似匹配')}">近似 ${simPct}%</span>`;
           return `
             <div class="p-3.5 rounded-xl border space-y-2 ${isDark ? 'bg-white/5 border-white/10' : 'bg-[#F8F8FA] border-black/5'}">
               <div class="flex items-center justify-between gap-2 text-[11px] flex-wrap">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-full font-semibold ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">变式 ${idx + 1}</span>
+                  ${simBadgeHtml}
                   <span class="opacity-75">${escapeHtml(sq.typeName || '')} · ${escapeHtml(sq.difficulty || '')}</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">

@@ -238,8 +238,8 @@ class HandInHandTour {
       },
       {
         target: '#paperExportSplitGroup',
-        title: '6. 导出与打印',
-        desc: '支持一键导出原生 Word，点右侧箭头可打印 / 另存 PDF 或截图整卷。',
+        title: '6. 导出 PDF / Word 与打印',
+        desc: '支持一键导出矢量高清 PDF 与原生 Word，点右侧箭头可配置导出版本或整卷高清截图。',
         actionBefore: () => {
           closeDrawerGlobal();
           switchView('paper');
@@ -1223,9 +1223,31 @@ function initEvents() {
       });
     }
   });
+  document.getElementById('btnExportPdf')?.addEventListener('click', () => {
+    closePaperToolPopovers();
+    if (window.PaperPdfExporter && typeof window.PaperPdfExporter.openExportModal === 'function') {
+      window.PaperPdfExporter.openExportModal();
+    } else if (window.PaperPdfExporter && typeof window.PaperPdfExporter.exportPdf === 'function') {
+      window.PaperPdfExporter.exportPdf();
+    } else {
+      window.print();
+    }
+  });
+  document.getElementById('btnOpenPdfModalMenu')?.addEventListener('click', () => {
+    closePaperToolPopovers();
+    if (window.PaperPdfExporter && typeof window.PaperPdfExporter.openExportModal === 'function') {
+      window.PaperPdfExporter.openExportModal();
+    } else {
+      window.print();
+    }
+  });
   document.getElementById('btnPrintPaper')?.addEventListener('click', () => {
     closePaperToolPopovers();
-    window.print();
+    if (window.PaperPdfExporter && typeof window.PaperPdfExporter.exportPdf === 'function') {
+      window.PaperPdfExporter.exportPdf();
+    } else {
+      window.print();
+    }
   });
   document.getElementById('btnExportWord')?.addEventListener('click', async () => {
     closePaperToolPopovers();

@@ -1041,21 +1041,21 @@
         "id": "g8_c19_s1",
         "code": "19.1",
         "title": "19.1 二次根式及其性质",
-        "procedureIds": [],
+        "procedureIds": ["P203", "P204"],
         "fallback": false
       },
       {
         "id": "g8_c19_s2",
         "code": "19.2",
         "title": "19.2 二次根式的乘法与除法",
-        "procedureIds": [],
+        "procedureIds": ["P205", "P206", "P207"],
         "fallback": false
       },
       {
         "id": "g8_c19_s3",
         "code": "19.3",
         "title": "19.3 二次根式的加法与减法",
-        "procedureIds": [],
+        "procedureIds": ["P208", "P209"],
         "fallback": false
       },
       {
@@ -1083,14 +1083,14 @@
         "id": "g8_c20_s1",
         "code": "20.1",
         "title": "20.1 勾股定理及其应用",
-        "procedureIds": [],
+        "procedureIds": ["P210", "P211", "P212"],
         "fallback": false
       },
       {
         "id": "g8_c20_s2",
         "code": "20.2",
         "title": "20.2 勾股定理的逆定理及其应用",
-        "procedureIds": [],
+        "procedureIds": ["P213", "P214"],
         "fallback": false
       },
       {
@@ -1118,21 +1118,21 @@
         "id": "g8_c21_s1",
         "code": "21.1",
         "title": "21.1 四边形及多边形",
-        "procedureIds": [],
+        "procedureIds": ["P215"],
         "fallback": false
       },
       {
         "id": "g8_c21_s2",
         "code": "21.2",
         "title": "21.2 平行四边形",
-        "procedureIds": [],
+        "procedureIds": ["P216", "P217", "P218"],
         "fallback": false
       },
       {
         "id": "g8_c21_s3",
         "code": "21.3",
         "title": "21.3 特殊的平行四边形",
-        "procedureIds": [],
+        "procedureIds": ["P219", "P220", "P221", "P222", "P223"],
         "fallback": false
       },
       {

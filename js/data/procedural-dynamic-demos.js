@@ -50619,7 +50619,616 @@
       }
     ],
     "finalAnswer": "周一至周四水位依次为 $360.3$ 米、$360.8$ 米、$360.4$ 米、$360.2$ 米，其中周二水位最高。"
-  }
+  },
+    "P203": {
+      "procedureId": "P203",
+      "title": "利用双重非负性与相反被开方数求代数式的值",
+      "exampleProblem": "已知 $y=\\sqrt{x-4}+\\sqrt{4-x}+3$，求代数式 $x+y$ 的值。",
+      "exampleQuestionId": "ch19_1_l1_b_q15",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "列出两个二次根式有意义的不等式组",
+          "narration": "由二次根式被开方数非负，必须同时满足 $x-4\\ge 0$ 与 $4-x\\ge 0$。",
+          "displayMath": "$\\begin{cases} x-4\\ge 0 \\\\ 4-x\\ge 0 \\end{cases}$",
+          "highlight": "两被开方数互为相反数是解锁 $x$ 的核心信号"
+        },
+        {
+          "stepNumber": 2,
+          "title": "夹逼锁定唯一实数 $x$",
+          "narration": "由 $x\\ge 4$ 且 $x\\le 4$，唯一确定 $x=4$。",
+          "displayMath": "$x\\ge 4\\text{ 且 }x\\le 4 \\implies x=4$",
+          "highlight": "互为相反数的两非负数只能同时为 $0$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "回代求出 $y$ 并计算目标代数式",
+          "narration": "把 $x=4$ 代入原等式得 $y=0+0+3=3$，进而算出 $x+y=4+3=7$。",
+          "displayMath": "$y=\\sqrt{0}+\\sqrt{0}+3=3,\\quad x+y=4+3=7$",
+          "highlight": "求值完成后核对每个根号内均非负"
+        }
+      ]
+    },
+    "P204": {
+      "procedureId": "P204",
+      "title": "结合取值范围运用 $\\sqrt{a^{2}}=|a|$ 去绝对值化简",
+      "exampleProblem": "已知 $-2<x<4$，化简 $\\sqrt{(x+2)^{2}}+\\sqrt{(x-4)^{2}}$。",
+      "exampleQuestionId": "ch19_1_l2_g_q8",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "先按 $\\sqrt{a^{2}}=|a|$ 转化为绝对值",
+          "narration": "遇到根号内是完全平方，第一步一律先写成绝对值，避免直接去根号出错。",
+          "displayMath": "$\\sqrt{(x+2)^{2}}+\\sqrt{(x-4)^{2}} = |x+2|+|x-4|$",
+          "highlight": "内平方先套绝对值，绝不跳过这一步"
+        },
+        {
+          "stepNumber": 2,
+          "title": "根据 $-2<x<4$ 判定两个绝对值内式子的正负",
+          "narration": "因为 $x>-2$，所以 $x+2>0$；因为 $x<4$，所以 $x-4<0$。",
+          "displayMath": "$x+2>0,\\quad x-4<0$",
+          "highlight": "正数绝对值等于本身，负数绝对值等于相反数"
+        },
+        {
+          "stepNumber": 3,
+          "title": "去绝对值并合并同类项",
+          "narration": "把 $|x+2|$ 写成 $x+2$，把 $|x-4|$ 写成 $-(x-4)=4-x$，相加消去 $x$。",
+          "displayMath": "$(x+2)+(4-x) = 6$",
+          "highlight": "最终化简结果为定值 $6$"
+        }
+      ]
+    },
+    "P205": {
+      "procedureId": "P205",
+      "title": "带系数与含字母的二次根式乘法化简",
+      "exampleProblem": "计算：$4\\sqrt{2}\\times(-3\\sqrt{8})$ 与 $\\sqrt{6a^{3}}\\times\\sqrt{\\frac{3a}{2}}\\ (a\\ge 0)$。",
+      "exampleQuestionId": "ch19_2_l1_g_q11",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "根号外系数相乘、根号内被开方数相乘",
+          "narration": "第 1 题先将系数 $4$ 与 $-3$ 相乘得 $-12$，根号内 $2\\times 8=16$。",
+          "displayMath": "$4\\sqrt{2}\\times(-3\\sqrt{8}) = [4\\times(-3)]\\cdot\\sqrt{2\\times 8} = -12\\sqrt{16}$",
+          "highlight": "外乘外、内乘内，先定正负号"
+        },
+        {
+          "stepNumber": 2,
+          "title": "将完全平方数开出根号外",
+          "narration": "$\\sqrt{16}=4$，乘以系数 $-12$ 得 $-48$。",
+          "displayMath": "$-12\\times 4 = -48$",
+          "highlight": "不要停在 $-12\\sqrt{16}$，必须化简到底"
+        },
+        {
+          "stepNumber": 3,
+          "title": "含字母乘法先合并约分再开偶次幂",
+          "narration": "第 2 题合并根号内 $6a^{3}\\cdot\\frac{3a}{2}=9a^{4}$，因 $a\\ge 0$，开方得 $3a^{2}$。",
+          "displayMath": "$\\sqrt{6a^{3}\\cdot\\frac{3a}{2}} = \\sqrt{9a^{4}} = 3a^{2}$",
+          "highlight": "先在根号内约分，计算更简洁"
+        }
+      ]
+    },
+    "P206": {
+      "procedureId": "P206",
+      "title": "二次根式除法与同级乘除混合运算",
+      "exampleProblem": "计算：$4\\sqrt{6x^{3}}\\div 2\\sqrt{\\frac{x}{3}}\\ (x>0)$。",
+      "exampleQuestionId": "ch19_2_l2_b_q13",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "系数与系数相除、被开方数与被开方数相除",
+          "narration": "把根号外系数 $4\\div 2=2$ 单独算出，根号内运用商的算术平方根合并相除。",
+          "displayMath": "$4\\sqrt{6x^{3}}\\div 2\\sqrt{\\frac{x}{3}} = (4\\div 2)\\cdot\\sqrt{6x^{3}\\div\\frac{x}{3}}$",
+          "highlight": "系数与被开方数分开除，结构更清晰"
+        },
+        {
+          "stepNumber": 2,
+          "title": "根号内除转乘倒数并约分",
+          "narration": "除以 $\\frac{x}{3}$ 转化为乘以 $\\frac{3}{x}$，约去 $x$ 得 $18x^{2}$。",
+          "displayMath": "$2\\sqrt{6x^{3}\\cdot\\frac{3}{x}} = 2\\sqrt{18x^{2}}$",
+          "highlight": "化除为乘可有效避免分数除法出错"
+        },
+        {
+          "stepNumber": 3,
+          "title": "拆出完全平方因数开方化最简",
+          "narration": "将 $18x^{2}$ 拆为 $9x^{2}\\cdot 2$，因 $x>0$ 开出 $3x$，与系数 $2$ 相乘得 $6\\sqrt{2}x$。",
+          "displayMath": "$2\\sqrt{9x^{2}\\cdot 2} = 2\\cdot 3x\\sqrt{2} = 6\\sqrt{2}x$",
+          "highlight": "确认被开方数 $2$ 不含平方因数，已化最简"
+        }
+      ]
+    },
+    "P207": {
+      "procedureId": "P207",
+      "title": "小数与分数二次根式化为最简二次根式",
+      "exampleProblem": "化简：（1）$\\sqrt{4.5}$；（2）$\\sqrt{\\frac{9}{5}}$。",
+      "exampleQuestionId": "ch19_2_l3_b_q15",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "把小数化为最简分数",
+          "narration": "第 1 题先把 $4.5$ 化为假分数 $\\frac{9}{2}$，切忌直接对小数开方。",
+          "displayMath": "$\\sqrt{4.5} = \\sqrt{\\frac{9}{2}}$",
+          "highlight": "遇小数、带分数，第一步一律化为假分数"
+        },
+        {
+          "stepNumber": 2,
+          "title": "分子分母同乘配平方因数消去分母根号",
+          "narration": "分母是 $2$，分子分母同乘 $2$ 得 $\\frac{18}{4}$；第 2 题分母是 $5$，分子分母同乘 $5$ 得 $\\frac{45}{25}$。",
+          "displayMath": "$\\sqrt{\\frac{9\\times 2}{2\\times 2}} = \\frac{\\sqrt{18}}{2},\\quad \\sqrt{\\frac{9\\times 5}{5\\times 5}} = \\frac{\\sqrt{45}}{5}$",
+          "highlight": "使分母凑成完全平方数后直接开出根号"
+        },
+        {
+          "stepNumber": 3,
+          "title": "分子再开出完全平方因数得最简结果",
+          "narration": "把 $\\sqrt{18}=3\\sqrt{2}$、$\\sqrt{45}=3\\sqrt{5}$ 化简到底，并检查分子与分母能否再约分。",
+          "displayMath": "$\\frac{3\\sqrt{2}}{2},\\quad \\frac{3\\sqrt{5}}{5}$",
+          "highlight": "最终结果分母无根号、根内无平方因数"
+        }
+      ]
+    },
+    "P208": {
+      "procedureId": "P208",
+      "title": "一化、二找、三合并完成二次根式加减",
+      "exampleProblem": "计算：$\\sqrt{27}-3\\sqrt{12}+\\sqrt{48}$。",
+      "exampleQuestionId": "ch19_3_l1_b_q9",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "把每一项分别化为最简二次根式",
+          "narration": "分别拆出最大完全平方因数：$27=9\\times 3$，$12=4\\times 3$，$48=16\\times 3$。",
+          "displayMath": "$\\sqrt{27}=3\\sqrt{3},\\quad 3\\sqrt{12}=3\\times 2\\sqrt{3}=6\\sqrt{3},\\quad \\sqrt{48}=4\\sqrt{3}$",
+          "highlight": "先化最简才能看出它们都是 $\\sqrt{3}$ 的同类二次根式"
+        },
+        {
+          "stepNumber": 2,
+          "title": "按原符号写回并提取公共根式",
+          "narration": "保留各项符号，只把同类二次根式的系数相加减，根式 $\\sqrt{3}$ 保持不变。",
+          "displayMath": "$3\\sqrt{3}-6\\sqrt{3}+4\\sqrt{3} = (3-6+4)\\sqrt{3}$",
+          "highlight": "切忌把被开方数 $3$ 直接加减"
+        },
+        {
+          "stepNumber": 3,
+          "title": "算出系数得出最简结果",
+          "narration": "$3-6+4=1$，系数 $1$ 省略不写，最终结果为 $\\sqrt{3}$。",
+          "displayMath": "$1\\cdot\\sqrt{3} = \\sqrt{3}$",
+          "highlight": "一化、二找、三合并，三步零失误"
+        }
+      ]
+    },
+    "P209": {
+      "procedureId": "P209",
+      "title": "运用乘法公式与乘除顺序完成二次根式混合运算",
+      "exampleProblem": "计算：$(\\sqrt{3}-1)^{2}-\\sqrt{5}\\times\\sqrt{\\frac{24}{5}}\\div\\frac{\\sqrt{18}}{\\sqrt{3}}$。",
+      "exampleQuestionId": "ch19_3_l2_g_q7",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "前半部分套用完全平方公式展开",
+          "narration": "按 $(a-b)^{2}=a^{2}-2ab+b^{2}$ 展开 $(\\sqrt{3}-1)^{2}$，切勿漏掉中间项 $-2\\sqrt{3}$。",
+          "displayMath": "$(\\sqrt{3}-1)^{2} = (\\sqrt{3})^{2}-2\\sqrt{3}+1^{2} = 4-2\\sqrt{3}$",
+          "highlight": "套公式后立即合并有理数项 $3+1=4$"
+        },
+        {
+          "stepNumber": 2,
+          "title": "后半部分按从左到右完成乘除化简",
+          "narration": "先算 $\\sqrt{5}\\times\\sqrt{\\frac{24}{5}}=\\sqrt{24}=2\\sqrt{6}$，再除以 $\\frac{\\sqrt{18}}{\\sqrt{3}}=\\sqrt{6}$ 得 $2$。",
+          "displayMath": "$\\sqrt{5}\\times\\sqrt{\\frac{24}{5}}\\div\\frac{\\sqrt{18}}{\\sqrt{3}} = \\sqrt{24}\\div\\sqrt{6} = \\sqrt{4} = 2$",
+          "highlight": "乘除先合并约分，避免繁琐开方"
+        },
+        {
+          "stepNumber": 3,
+          "title": "两结果相减并合并同类项",
+          "narration": "用前式 $4-2\\sqrt{3}$ 减去后式 $2$，合并有理数项得 $2-2\\sqrt{3}$。",
+          "displayMath": "$(4-2\\sqrt{3})-2 = 2-2\\sqrt{3}$",
+          "highlight": "有理数与无理数不同类，保留 $2-2\\sqrt{3}$ 即可"
+        }
+      ]
+    },
+    "P210": {
+      "procedureId": "P210",
+      "title": "锁定斜边运用勾股定理求直角三角形第三边",
+      "exampleProblem": "在 $\\text{Rt}\\triangle ABC$ 中，$\\angle C=90^{\\circ}$，$AC=2$，$BC=\\sqrt{5}$，求 $AB$ 的长。",
+      "exampleQuestionId": "ch20_1_l1_b_q5",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "确认直角顶点与斜边",
+          "narration": "由 $\\angle C=90^{\\circ}$ 可知，$\\angle C$ 所对的边 $AB$ 是斜边，$AC$ 和 $BC$ 是两条直角边。",
+          "displayMath": "$\\angle C=90^{\\circ} \\implies AB\\text{ 为斜边},\\quad AC=2,\\quad BC=\\sqrt{5}$",
+          "highlight": "先找 $90^{\\circ}$ 角的对边，绝不把直角边与斜边弄混"
+        },
+        {
+          "stepNumber": 2,
+          "title": "代入勾股定理计算平方和",
+          "narration": "由勾股定理 $AB^{2}=AC^{2}+BC^{2}$，代入两直角边长算出斜边的平方。",
+          "displayMath": "$AB^{2}=AC^{2}+BC^{2}=2^{2}+(\\sqrt{5})^{2}=4+5=9$",
+          "highlight": "利用 $(\\sqrt{5})^{2}=5$ 准确计算含根号的平方"
+        },
+        {
+          "stepNumber": 3,
+          "title": "取算术平方根得出线段长",
+          "narration": "因为线段长度 $AB>0$，对 $9$ 取算术平方根即得 $AB=3$。",
+          "displayMath": "$AB=\\sqrt{9}=3$",
+          "highlight": "边长为正数，舍去负平方根"
+        }
+      ]
+    },
+    "P211": {
+      "procedureId": "P211",
+      "title": "抓住梯子长度不变完成滑动前后两次勾股计算",
+      "exampleProblem": "一架梯子长 $2.5\\text{ m}$，斜靠在墙上，底端离墙 $0.7\\text{ m}$。求顶端离地高度；若顶端下滑 $0.4\\text{ m}$，底端水平滑动多少米？",
+      "exampleQuestionId": "ch20_1_l2_b_q9",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "第一次用勾股定理求初始高度",
+          "narration": "梯子长度 $2.5\\text{ m}$ 为斜边，初始底端距墙 $0.7\\text{ m}$ 为直角边，求出初始顶端高度 $h_{1}$。",
+          "displayMath": "$h_{1}=\\sqrt{2.5^{2}-0.7^{2}}=\\sqrt{6.25-0.49}=\\sqrt{5.76}=2.4\\text{ m}$",
+          "highlight": "识别常见勾股数 $7,24,25$ 的 $0.1$ 倍可快速心算校验"
+        },
+        {
+          "stepNumber": 2,
+          "title": "更新下滑后的竖直高度并求新底距",
+          "narration": "顶端下滑 $0.4\\text{ m}$ 后新高度 $h_{2}=2.4-0.4=2.0\\text{ m}$，斜边仍为 $2.5\\text{ m}$，求新底距 $d_{2}$。",
+          "displayMath": "$d_{2}=\\sqrt{2.5^{2}-2.0^{2}}=\\sqrt{6.25-4}=\\sqrt{2.25}=1.5\\text{ m}$",
+          "highlight": "滑动过程中梯子总长（斜边）始终保持不变"
+        },
+        {
+          "stepNumber": 3,
+          "title": "作差求底端水平滑动距离",
+          "narration": "用滑动后的底距减去初始底距，注意滑动距离不等于顶端下滑量 $0.4\\text{ m}$。",
+          "displayMath": "$\\Delta d=d_{2}-d_{1}=1.5-0.7=0.8\\text{ m}$",
+          "highlight": "最后一步务必用“新底距减原底距”求滑动量"
+        }
+      ]
+    },
+    "P212": {
+      "procedureId": "P212",
+      "title": "构造直角三角形在数轴上画弧表示无理数",
+      "exampleProblem": "在 $\\text{Rt}\\triangle OAB$ 中，$\\angle OAB=90^{\\circ}$，$OA=2$，$AB=1$。以原点 $O$ 为圆心、$OB$ 为半径作弧交数轴正半轴于点 $P$，求点 $P$ 表示的数。",
+      "exampleQuestionId": "ch20_1_l3_b_q1",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "用勾股定理求画弧半径 $OB$",
+          "narration": "在直角三角形 $OAB$ 中，两直角边分别为 $OA=2$ 和 $AB=1$，先算出斜边 $OB$。",
+          "displayMath": "$OB=\\sqrt{OA^{2}+AB^{2}}=\\sqrt{2^{2}+1^{2}}=\\sqrt{5}$",
+          "highlight": "同圆半径相等，所求距离即为斜边长"
+        },
+        {
+          "stepNumber": 2,
+          "title": "确认圆心位置与交点方向",
+          "narration": "圆心 $O$ 对应数轴上的 $0$，且弧交数轴正半轴于点 $P$，故点 $P$ 在圆心右侧。",
+          "displayMath": "$OP=OB=\\sqrt{5},\\quad \\text{点 }P\\text{ 在 }0\\text{ 的右侧}$",
+          "highlight": "若圆心在非原点 $x_{0}$ 处或交在左侧，须写成 $x_{0}\\pm r$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "写出点 $P$ 表示的无理数",
+          "narration": "由圆心坐标 $0$ 加上向右的距离 $\\sqrt{5}$，得点 $P$ 表示的数为 $\\sqrt{5}$。",
+          "displayMath": "$x_{P}=0+\\sqrt{5}=\\sqrt{5}$",
+          "highlight": "定圆心、算斜边、辨左右三步到位"
+        }
+      ]
+    },
+    "P213": {
+      "procedureId": "P213",
+      "title": "先算网格三边平方再用勾股逆定理判定直角三角形",
+      "exampleProblem": "在边长为 $1$ 的正方形网格中，$\\triangle ABC$ 三顶点在格点上，算得三边平方满足 $AB^{2}=5$，$BC^{2}=20$，$AC^{2}=25$，判定 $\\triangle ABC$ 的形状。",
+      "exampleQuestionId": "ch20_2_l1_b_q14",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "在网格中用勾股定理直接求出三边平方",
+          "narration": "分别把 $AB,BC,AC$ 放进格点直角三角形中，保留平方形式避免过早开方。",
+          "displayMath": "$AB^{2}=1^{2}+2^{2}=5,\\quad BC^{2}=2^{2}+4^{2}=20,\\quad AC^{2}=3^{2}+4^{2}=25$",
+          "highlight": "逆定理只需比较三边平方，不必开根号"
+        },
+        {
+          "stepNumber": 2,
+          "title": "挑出最大边并检验平方和关系",
+          "narration": "最大边为 $AC$（平方为 $25$），计算另两较短边的平方和 $AB^{2}+BC^{2}$。",
+          "displayMath": "$AB^{2}+BC^{2}=5+20=25=AC^{2}$",
+          "highlight": "必须把两较短边平方相加与最长边平方比较"
+        },
+        {
+          "stepNumber": 3,
+          "title": "依据勾股定理逆定理写出形状与直角顶点",
+          "narration": "因为 $AB^{2}+BC^{2}=AC^{2}$，由勾股定理逆定理得 $\\triangle ABC$ 是以 $\\angle B$ 为直角的直角三角形。",
+          "displayMath": "$\\angle B=90^{\\circ} \\implies \\triangle ABC\\text{ 是直角三角形}$",
+          "highlight": "最长边 $AC$ 所对的顶点 $B$ 即为直角顶点"
+        }
+      ]
+    },
+    "P214": {
+      "procedureId": "P214",
+      "title": "连对角线联用勾股定理与逆定理求四边形空地面积",
+      "exampleProblem": "四边形空地 $ABCD$ 中，$\\angle A=90^{\\circ}$，$AB=3\\text{ m}$，$DA=4\\text{ m}$，$BC=12\\text{ m}$，$CD=13\\text{ m}$，求四边形 $ABCD$ 的面积。",
+      "exampleQuestionId": "ch20_2_l2_b_q11",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "连对角线 $BD$ 并用勾股定理求桥边长",
+          "narration": "连接 $BD$，在 $\\text{Rt}\\triangle ABD$ 中（$\\angle A=90^{\\circ}$）先求出过渡边 $BD$ 的长度。",
+          "displayMath": "$BD=\\sqrt{AB^{2}+DA^{2}}=\\sqrt{3^{2}+4^{2}}=5\\text{ m}$",
+          "highlight": "连对角线把四边形拆成两个三角形"
+        },
+        {
+          "stepNumber": 2,
+          "title": "用勾股逆定理证明 $\\triangle BCD$ 为直角三角形",
+          "narration": "在 $\\triangle BCD$ 中，最大边 $CD=13$，验证另两边 $BD=5$ 与 $BC=12$ 的平方和。",
+          "displayMath": "$BD^{2}+BC^{2}=5^{2}+12^{2}=25+144=169=13^{2}=CD^{2} \\implies \\angle CBD=90^{\\circ}$",
+          "highlight": "必须写出逆定理验证步骤才能直接套用直角面积公式"
+        },
+        {
+          "stepNumber": 3,
+          "title": "两个直角三角形面积相加得总面积",
+          "narration": "四边形 $ABCD$ 为凸四边形，总面积等于 $S_{\\triangle ABD}+S_{\\triangle BCD}$。",
+          "displayMath": "$S_{ABCD}=\\frac{1}{2}\\times 3\\times 4+\\frac{1}{2}\\times 5\\times 12=6+30=36\\text{ m}^{2}$",
+          "highlight": "若为凹四边形挖空图形，则改为大面积减小面积"
+        }
+      ]
+    },
+    "P215": {
+      "procedureId": "P215",
+      "title": "已知多边形内角和反求边数 $n$",
+      "exampleProblem": "如果一个 $n$ 边形的内角和为 $1260^{\\circ}$，求 $n$ 的值。",
+      "exampleQuestionId": "ch21_1_2_b_q2",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "写出 $n$ 边形内角和公式并列方程",
+          "narration": "由 $n$ 边形内角和公式 $(n-2)\\times 180^{\\circ}$，令其等于已知的 $1260^{\\circ}$。",
+          "displayMath": "$(n-2)\\times 180^{\\circ}=1260^{\\circ}$",
+          "highlight": "多边形内角和公式核心是 $(n-2)$ 个三角形"
+        },
+        {
+          "stepNumber": 2,
+          "title": "两边同除以 $180^{\\circ}$ 求出 $n-2$",
+          "narration": "先把方程两边同时除以 $180^{\\circ}$，避免先去括号展开带来大数计算。",
+          "displayMath": "$n-2=\\frac{1260^{\\circ}}{180^{\\circ}}=7$",
+          "highlight": "先除 $180^{\\circ}$ 再加 $2$ 最快最不易错"
+        },
+        {
+          "stepNumber": 3,
+          "title": "移项加 $2$ 得出边数 $n$",
+          "narration": "将 $-2$ 移到等号右边变为 $+2$，算出 $n=9$，即为九边形。",
+          "displayMath": "$n=7+2=9$",
+          "highlight": "务必加回 $2$，切忌把 $7$ 误作最终边数"
+        }
+      ]
+    },
+    "P216": {
+      "procedureId": "P216",
+      "title": "利用平行四边形邻角互补与对角相等求角度",
+      "exampleProblem": "在平行四边形 $ABCD$ 中，$\\angle A=4\\angle B$，求 $\\angle C$ 的度数。",
+      "exampleQuestionId": "ch21_2_1_l1_b_q2",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "根据邻角互补列出角度关系",
+          "narration": "平行四边形的对边平行，因此相邻两内角互补，即 $\\angle A+\\angle B=180^{\\circ}$。",
+          "displayMath": "$\\angle A+\\angle B=180^{\\circ}$",
+          "highlight": "平行四边形中相邻内角互补，对角相等"
+        },
+        {
+          "stepNumber": 2,
+          "title": "代入倍比关系求出 $\\angle B$ 与 $\\angle A$",
+          "narration": "将 $\\angle A=4\\angle B$ 代入上式得 $5\\angle B=180^{\\circ}$，解出 $\\angle B=36^{\\circ}$，进而得 $\\angle A=144^{\\circ}$。",
+          "displayMath": "$4\\angle B+\\angle B=180^{\\circ} \\implies \\angle B=36^{\\circ},\\quad \\angle A=144^{\\circ}$",
+          "highlight": "倍比角直接代入消元求一份"
+        },
+        {
+          "stepNumber": 3,
+          "title": "由对角相等写出 $\\angle C$",
+          "narration": "因为平行四边形对角相等，所以 $\\angle C=\\angle A=144^{\\circ}$。",
+          "displayMath": "$\\angle C=\\angle A=144^{\\circ}$",
+          "highlight": "看清题目问的是 $\\angle C$ 还是 $\\angle B$"
+        }
+      ]
+    },
+    "P217": {
+      "procedureId": "P217",
+      "title": "利用“一组对边平行且相等”列方程求未知数",
+      "exampleProblem": "在四边形 $ABCD$ 中，$AD\\parallel BC$，$AD=4x-3$，$BC=5-2x$，当 $x$ 为何值时，四边形 $ABCD$ 是平行四边形？",
+      "exampleQuestionId": "ch21_2_2_l2_b_q6",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "选定最直接的平行四边形判定定理",
+          "narration": "题干已给出 $AD\\parallel BC$，只要补充同一组对边相等 $AD=BC$，即可由“一组对边平行且相等”判定为平行四边形。",
+          "displayMath": "$AD\\parallel BC\\text{ 且 }AD=BC \\implies \\text{四边形 }ABCD\\text{ 是平行四边形}$",
+          "highlight": "必须保证“平行”与“相等”是同一组对边"
+        },
+        {
+          "stepNumber": 2,
+          "title": "代入含 $x$ 的表达式列一元一次方程",
+          "narration": "令 $4x-3=5-2x$，移项合并同类项求解。",
+          "displayMath": "$4x-3=5-2x \\implies 6x=8$",
+          "highlight": "移项注意变号"
+        },
+        {
+          "stepNumber": 3,
+          "title": "化简结果并检验边长为正",
+          "narration": "解得 $x=\\frac{4}{3}$，代回检验 $AD=BC=\\frac{7}{3}>0$，符合题意。",
+          "displayMath": "$x=\\frac{8}{6}=\\frac{4}{3}$",
+          "highlight": "几何参数解出后顺手检验边长大于 $0$"
+        }
+      ]
+    },
+    "P218": {
+      "procedureId": "P218",
+      "title": "运用三角形中位线定理估测池塘两岸距离",
+      "exampleProblem": "在 $AB$ 外取一点 $C$，测得 $AC,BC$ 的中点 $D,E$ 之间的距离 $DE=15\\text{ m}$，求 $A,B$ 两点间的距离。",
+      "exampleQuestionId": "ch21_2_3_b_q1",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "识别三角形与中位线",
+          "narration": "在 $\\triangle ABC$ 中，点 $D,E$ 分别是边 $AC,BC$ 的中点，因此线段 $DE$ 是 $\\triangle ABC$ 的中位线。",
+          "displayMath": "$D\\text{ 为 }AC\\text{ 中点},\\quad E\\text{ 为 }BC\\text{ 中点} \\implies DE\\text{ 是 }\\triangle ABC\\text{ 的中位线}$",
+          "highlight": "两端点均为两边中点才是中位线"
+        },
+        {
+          "stepNumber": 2,
+          "title": "套用中位线数量关系",
+          "narration": "根据三角形中位线定理，中位线平行于第三边且等于第三边的一半。",
+          "displayMath": "$DE=\\frac{1}{2}AB \\implies AB=2DE$",
+          "highlight": "已知中位线求第三边要乘以 $2$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "代入数值算出 $AB$",
+          "narration": "把 $DE=15\\text{ m}$ 代入得 $AB=2\\times 15=30\\text{ m}$。",
+          "displayMath": "$AB=2\\times 15=30\\text{ m}$",
+          "highlight": "带单位规范作答"
+        }
+      ]
+    },
+    "P219": {
+      "procedureId": "P219",
+      "title": "利用矩形对角线交点构造等边三角形求对角线长",
+      "exampleProblem": "矩形 $ABCD$ 的两条对角线相交于点 $O$，$\\angle AOB=60^{\\circ}$，$AB=2$，求对角线 $AC$ 的长。",
+      "exampleQuestionId": "ch21_3_1_l1_b_q7",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "由矩形对角线性质得等腰三角形",
+          "narration": "矩形的对角线相等且互相平分，所以 $OA=OB=\\frac{1}{2}AC$，$\\triangle AOB$ 是等腰三角形。",
+          "displayMath": "$AC=BD \\implies OA=OB=\\frac{1}{2}AC$",
+          "highlight": "矩形对角线交点分出四条相等的半对角线"
+        },
+        {
+          "stepNumber": 2,
+          "title": "结合 $60^{\\circ}$ 顶角判定等边三角形",
+          "narration": "因为 $OA=OB$ 且 $\\angle AOB=60^{\\circ}$，所以 $\\triangle AOB$ 是等边三角形，从而 $OA=AB=2$。",
+          "displayMath": "$OA=OB,\\ \\angle AOB=60^{\\circ} \\implies \\triangle AOB\\text{ 为等边三角形} \\implies OA=AB=2$",
+          "highlight": "矩形对角线夹角为 $60^{\\circ}$ 必出等边三角形"
+        },
+        {
+          "stepNumber": 3,
+          "title": "倍增半对角线求整条对角线 $AC$",
+          "narration": "由 $AC=2OA$ 直接算出 $AC=2\\times 2=4$。",
+          "displayMath": "$AC=2OA=2\\times 2=4$",
+          "highlight": "最后别忘乘以 $2$ 得到整条对角线"
+        }
+      ]
+    },
+    "P220": {
+      "procedureId": "P220",
+      "title": "在平行四边形基础上添加条件判定矩形",
+      "exampleProblem": "已知 $AC,BD$ 是平行四边形 $ABCD$ 的对角线，要判定平行四边形 $ABCD$ 为矩形，应添加什么条件？",
+      "exampleQuestionId": "ch21_3_1_l2_b_q2",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "确认已知前提已是平行四边形",
+          "narration": "题目已给定四边形 $ABCD$ 是平行四边形，只需在“角”或“对角线”中任补一项矩形特征。",
+          "displayMath": "$\\text{前提：四边形 }ABCD\\text{ 是平行四边形}$",
+          "highlight": "先看前提，避免重复证明平行四边形"
+        },
+        {
+          "stepNumber": 2,
+          "title": "对照矩形的两条直接升级条件",
+          "narration": "从角看：补一个内角为 $90^{\\circ}$（如 $\\angle ABC=90^{\\circ}$）；从对角线看：补两条对角线相等（$AC=BD$）。",
+          "displayMath": "$\\angle ABC=90^{\\circ}\\quad \\text{或}\\quad AC=BD$",
+          "highlight": "区分矩形（对角线相等）与菱形（对角线垂直）"
+        },
+        {
+          "stepNumber": 3,
+          "title": "排除干扰条件并确定答案",
+          "narration": "排除 $AB=BC$、$AC\\perp BD$（菱形条件）以及 $AB=CD$（平行四边形固有性质），锁定 $AC=BD$ 或直角条件。",
+          "displayMath": "$\\text{平行四边形}+AC=BD \\implies \\text{矩形}$",
+          "highlight": "固有性质不能帮助图形升级"
+        }
+      ]
+    },
+    "P221": {
+      "procedureId": "P221",
+      "title": "运用对角线乘积的一半计算菱形面积",
+      "exampleProblem": "在菱形 $ABCD$ 中，对角线 $AC=6$，$BD=4$，求菱形 $ABCD$ 的面积。",
+      "exampleQuestionId": "ch21_3_2_l1_b_q5",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "调用菱形对角线垂直性质",
+          "narration": "菱形的两条对角线互相垂直，因此可直接套用对角线面积公式。",
+          "displayMath": "$AC\\perp BD \\implies S_{\\text{菱形 }ABCD}=\\frac{1}{2}AC\\cdot BD$",
+          "highlight": "任意对角线互相垂直的四边形面积都等于对角线之积的一半"
+        },
+        {
+          "stepNumber": 2,
+          "title": "代入两条对角线长度计算",
+          "narration": "将 $AC=6$，$BD=4$ 代入公式，注意系数 $\\frac{1}{2}$ 不能遗漏。",
+          "displayMath": "$S=\\frac{1}{2}\\times 6\\times 4=12$",
+          "highlight": "先约分再相乘更简洁"
+        },
+        {
+          "stepNumber": 3,
+          "title": "核对公式合理性",
+          "narration": "也可以按四个全等直角三角形检验：$4\\times(\\frac{1}{2}\\times 3\\times 2)=12$，结果一致。",
+          "displayMath": "$S=4\\times \\frac{1}{2}\\times 3\\times 2=12$",
+          "highlight": "记住“半积”绝不漏除以 $2$"
+        }
+      ]
+    },
+    "P222": {
+      "procedureId": "P222",
+      "title": "在矩形对角线外构平行四边形并判定菱形求周长",
+      "exampleProblem": "矩形 $ABCD$ 的对角线 $AC,BD$ 相交于点 $O$，$DE\\parallel AC$，$CE\\parallel BD$，若 $AC=4$，求四边形 $OCED$ 的周长。",
+      "exampleQuestionId": "ch21_3_2_l2_b_q8",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "先由两组对边平行判定平行四边形",
+          "narration": "由 $DE\\parallel OC$ 且 $CE\\parallel OD$，直接得四边形 $OCED$ 是平行四边形。",
+          "displayMath": "$DE\\parallel OC,\\ CE\\parallel OD \\implies \\text{四边形 }OCED\\text{ 是平行四边形}$",
+          "highlight": "判定菱形常走“先平行四边形、再邻边相等”两步路"
+        },
+        {
+          "stepNumber": 2,
+          "title": "利用矩形对角线相等证邻边相等得菱形",
+          "narration": "在矩形 $ABCD$ 中，$OC=OD=\\frac{1}{2}AC=2$，一组邻边相等的平行四边形是菱形。",
+          "displayMath": "$OC=OD=\\frac{1}{2}AC=2 \\implies \\text{四边形 }OCED\\text{ 是菱形}$",
+          "highlight": "矩形半对角线相等恰好提供菱形所需邻边相等"
+        },
+        {
+          "stepNumber": 3,
+          "title": "由菱形四边相等算出周长",
+          "narration": "菱形 $OCED$ 四边均等于 $2$，故周长为 $4\\times 2=8$。",
+          "displayMath": "$C_{OCED}=4\\times OC=4\\times 2=8$",
+          "highlight": "先证菱形再乘以 $4$，一步出周长"
+        }
+      ]
+    },
+    "P223": {
+      "procedureId": "P223",
+      "title": "已知正方形面积求边长与对角线长",
+      "exampleProblem": "若一个正方形的面积为 $36$，求该正方形的对角线长。",
+      "exampleQuestionId": "ch21_3_3_l1_b_q8",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "由正方形面积求出边长 $a$",
+          "narration": "设正方形边长为 $a$（$a>0$），由 $a^{2}=36$ 取算术平方根得 $a=6$。",
+          "displayMath": "$a^{2}=36 \\implies a=\\sqrt{36}=6$",
+          "highlight": "面积开算术平方根得边长"
+        },
+        {
+          "stepNumber": 2,
+          "title": "用勾股定理或 $\\sqrt{2}$ 倍关系求对角线",
+          "narration": "正方形的对角线与相邻两边构成等腰直角三角形，对角线长 $d=\\sqrt{a^{2}+a^{2}}=\\sqrt{2}a$。",
+          "displayMath": "$d=\\sqrt{6^{2}+6^{2}}=\\sqrt{72}=6\\sqrt{2}$",
+          "highlight": "熟记正方形对角线等于边长的 $\\sqrt{2}$ 倍"
+        },
+        {
+          "stepNumber": 3,
+          "title": "用对角线面积公式交叉验算",
+          "narration": "代入 $S=\\frac{1}{2}d^{2}$ 检验：$\\frac{1}{2}\\times(6\\sqrt{2})^{2}=\\frac{1}{2}\\times 72=36$，准确无误。",
+          "displayMath": "$\\frac{1}{2}d^{2}=\\frac{1}{2}\\times(6\\sqrt{2})^{2}=36$",
+          "highlight": "也可直接由 $\\frac{1}{2}d^{2}=36$ 得 $d=\\sqrt{72}=6\\sqrt{2}$"
+        }
+      ]
+    }
 };
 
   window.PROCEDURAL_DYNAMIC_DEMOS = PROCEDURAL_DYNAMIC_DEMOS;

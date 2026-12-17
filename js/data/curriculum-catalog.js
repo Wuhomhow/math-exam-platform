@@ -964,21 +964,21 @@
         "id": "g7_c11_s1",
         "code": "11.1",
         "title": "11.1 不等式",
-        "procedureIds": [],
+        "procedureIds": ["P192", "P193"],
         "fallback": false
       },
       {
         "id": "g7_c11_s2",
         "code": "11.2",
         "title": "11.2 一元一次不等式",
-        "procedureIds": [],
+        "procedureIds": ["P194", "P195"],
         "fallback": false
       },
       {
         "id": "g7_c11_s3",
         "code": "11.3",
         "title": "11.3 一元一次不等式组",
-        "procedureIds": [],
+        "procedureIds": ["P196", "P197"],
         "fallback": false
       },
       {

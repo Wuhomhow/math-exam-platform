@@ -50212,6 +50212,228 @@
         ]
       }
     ]
+  },
+  "P192": {
+    "procedureId": "P192",
+    "title": "用不等式表示数量关系并在数轴上标示解集",
+    "exampleProblem": "已知 $x$ 与 $1$ 的和不大于 $5$：（1）列出不等式；（2）写出它的解集；（3）说明如何在数轴上表示该解集。",
+    "exampleQuestionId": "ch11_1_1_t_q23",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "抓关键词翻译不等号",
+        "narration": "审读文字“$x$ 与 $1$ 的和”译为 $x+1$，“不大于 $5$”即“小于或等于 $5$”，对应不等号 $\\le$。",
+        "displayMath": "$x + 1 \\le 5$",
+        "highlight": "“不大于”包含等于，必须用 $\\le$ 而非 $<$"
+      },
+      {
+        "stepNumber": 2,
+        "title": "化简求出不等式解集",
+        "narration": "在不等式两边同时减去 $1$，不等号方向不变，得到关于 $x$ 的解集。",
+        "displayMath": "$x + 1 - 1 \\le 5 - 1 \\implies x \\le 4$",
+        "highlight": "解集为所有小于或等于 $4$ 的实数"
+      },
+      {
+        "stepNumber": 3,
+        "title": "判定数轴界点与空实心",
+        "narration": "界点是 $4$；因为不等号是 $\\le$（包含等号），所以在数轴上数字 $4$ 处画实心圆点。",
+        "displayMath": "$\\text{界点 } x = 4 \\text{（含等号，画实心圆点）}$",
+        "highlight": "有等号画实心点，无等号画空心圈"
+      },
+      {
+        "stepNumber": 4,
+        "title": "确定射线方向完成表示",
+        "narration": "因为 $x$ 小于或等于 $4$，从实心圆点 $4$ 出发向左画折线射线覆盖左侧区域，即得解集图示。",
+        "displayMath": "$x \\le 4 \\text{（从 } 4 \\text{ 处实心圆点向左画射线）}$",
+        "highlight": "口诀：大于向右、小于向左，空实看等号"
+      }
+    ],
+    "finalAnswer": "（1）$x+1 \\le 5$；（2）解集为 $x \\le 4$；（3）在数轴上 $4$ 处画实心圆点并向左画射线。"
+  },
+  "P193": {
+    "procedureId": "P193",
+    "title": "用不等式性质比较大小与反求参数范围",
+    "exampleProblem": "（1）已知 $x>y$，比较 $-3x+5$ 与 $-3y+5$ 的大小；（2）若 $x<y$ 且 $(4-a)x>(4-a)y$，求 $a$ 的取值范围。",
+    "exampleQuestionId": "ch11_1_2_g_q9",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "拆解（1）的运算顺序：先乘负数",
+        "narration": "目标式是 $-3x+5$ 与 $-3y+5$，先对 $x>y$ 两边同乘 $-3$；因 $-3<0$，根据不等式性质 3，不等号方向改变。",
+        "displayMath": "$x > y \\implies -3x < -3y$",
+        "highlight": "两边同乘负数 $-3$，不等号 $>$ 翻转为 $<$"
+      },
+      {
+        "stepNumber": 2,
+        "title": "再同加常数得（1）的结论",
+        "narration": "在 $-3x < -3y$ 两边同时加 $5$；根据不等式性质 1，不等号方向不变。",
+        "displayMath": "$-3x + 5 < -3y + 5$",
+        "highlight": "加减同一个数，不等号方向保持不变"
+      },
+      {
+        "stepNumber": 3,
+        "title": "对照（2）的前后方向判定系数符号",
+        "narration": "由 $x<y$ 变为 $(4-a)x>(4-a)y$，两边同乘了 $(4-a)$ 后不等号由 $<$ 变为 $>$，方向发生反转，说明所乘因式必为负数。",
+        "displayMath": "$4 - a < 0$",
+        "highlight": "不等号反向 $\\implies$ 所乘系数严格小于 $0$"
+      },
+      {
+        "stepNumber": 4,
+        "title": "化简求出参数 $a$ 的范围",
+        "narration": "对 $4-a<0$ 两边同加 $a$（或移项变号），解得 $a$ 的取值范围。",
+        "displayMath": "$4 < a \\implies a > 4$",
+        "highlight": "规范写法：$a > 4$"
+      }
+    ],
+    "finalAnswer": "（1）$-3x+5 < -3y+5$；（2）$a > 4$。"
+  },
+  "P194": {
+    "procedureId": "P194",
+    "title": "去分母规范解一元一次不等式",
+    "exampleProblem": "解不等式 $\\frac{2-x}{2} > 1 - \\frac{3-x}{4}$，并在数轴上标出它的解集。",
+    "exampleQuestionId": "ch11_2_l1_g_q20",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "找最小公倍数去分母（不漏乘）",
+        "narration": "分母 $2$ 与 $4$ 的最小公倍数是 $4$；两边同乘正数 $4$，不等号方向不变，整数项 $1$ 同步乘 $4$，分子整体加括号。",
+        "displayMath": "$2(2-x) > 4 - (3-x)$",
+        "highlight": "整数 $1$ 也要乘 $4$，减号后的分子 $(3-x)$ 必须加括号"
+      },
+      {
+        "stepNumber": 2,
+        "title": "去括号并整理各项",
+        "narration": "按乘法分配律和去括号法则展开，特别注意 $-(3-x) = -3+x$。",
+        "displayMath": "$4 - 2x > 4 - 3 + x \\implies 4 - 2x > 1 + x$",
+        "highlight": "括号前是负号，括号内各项全变号"
+      },
+      {
+        "stepNumber": 3,
+        "title": "移项并合并同类项",
+        "narration": "把含 $x$ 的项移到左边、常数项移到右边，移项变号后合并同类项。",
+        "displayMath": "$-2x - x > 1 - 4 \\implies -3x > -3$",
+        "highlight": "化为标准型 $ax > b$"
+      },
+      {
+        "stepNumber": 4,
+        "title": "系数化为 1（除以负数必变号）",
+        "narration": "两边同除以 $-3$，因为 $-3<0$，不等号 $>$ 必须翻转为 $<$；数轴上在 $1$ 处画空心圆圈并向左画射线。",
+        "displayMath": "$x < 1$",
+        "highlight": "除以负数 $-3$ 时不等号反向，界点 $1$ 画空心圈"
+      }
+    ],
+    "finalAnswer": "不等式的解集为 $x < 1$（数轴上在 $1$ 处画空心圆圈并向左画射线）。"
+  },
+  "P195": {
+    "procedureId": "P195",
+    "title": "列一元一次不等式解决采购预算最值问题",
+    "exampleProblem": "显微镜 $880$ 元/台，光照培养箱 $600$ 元/台。学校采购这两种器材共 $15$ 台，且总费用不超过 $12000$ 元，最多可购买多少台显微镜？",
+    "exampleQuestionId": "ch11_2_l2_b_q16",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "设未知数并表示另一类数量",
+        "narration": "设购买显微镜 $x$ 台，因两种器材共 $15$ 台，则购买光照培养箱 $(15-x)$ 台。",
+        "displayMath": "$\\text{显微镜 } x \\text{ 台，光照培养箱 } (15-x) \\text{ 台}$",
+        "highlight": "直接设所求量为 $x$"
+      },
+      {
+        "stepNumber": 2,
+        "title": "按“总费用不超过 12000”列不等式",
+        "narration": "“不超过”对应 $\\le$，将两类器材费用相加不超过预算 $12000$ 元。",
+        "displayMath": "$880x + 600(15 - x) \\le 12000$",
+        "highlight": "预算上限用 $\\le$ 表示"
+      },
+      {
+        "stepNumber": 3,
+        "title": "去括号移项解不等式",
+        "narration": "展开并合并同类项，两边同除以正数 $280$，不等号方向不变。",
+        "displayMath": "$280x + 9000 \\le 12000 \\implies 280x \\le 3000 \\implies x \\le \\frac{75}{7} \\approx 10.71$",
+        "highlight": "算得精确边界 $\\frac{75}{7}$"
+      },
+      {
+        "stepNumber": 4,
+        "title": "按整数语义向下取整作答",
+        "narration": "台数 $x$ 必须为非负整数，在 $x \\le 10.71$ 的范围内最大整数为 $10$（不能四舍五入成 $11$，否则超预算）。",
+        "displayMath": "$x_{\\max} = 10$",
+        "highlight": "求“最多”须向下取整，严禁超预算四舍五入"
+      }
+    ],
+    "finalAnswer": "最多可购买 $10$ 台显微镜。"
+  },
+  "P196": {
+    "procedureId": "P196",
+    "title": "解一元一次不等式组并求特殊整数解",
+    "exampleProblem": "解不等式组 $\\begin{cases} 5x-1 \\le 3(x+1) & ① \\\\ \\frac{2x-1}{2} - \\frac{5x-1}{4} < 1 & ② \\end{cases}$，并写出满足条件的正整数 $x$ 的所有值。",
+    "exampleQuestionId": "ch11_3_t_q16",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "解不等式①",
+        "narration": "对①去括号、移项、合并同类项并系数化为 $1$。",
+        "displayMath": "$5x - 1 \\le 3x + 3 \\implies 2x \\le 4 \\implies x \\le 2$",
+        "highlight": "不等式①的解集：$x \\le 2$"
+      },
+      {
+        "stepNumber": 2,
+        "title": "去分母解不等式②（注意变号）",
+        "narration": "对②两边同乘 $4$ 去分母得 $2(2x-1)-(5x-1)<4$，展开合并得 $-x-1<4$，移项后除以 $-1$ 变号。",
+        "displayMath": "$4x - 2 - 5x + 1 < 4 \\implies -x < 5 \\implies x > -5$",
+        "highlight": "除以 $-1$ 时 $<$ 必须翻转为 $>$"
+      },
+      {
+        "stepNumber": 3,
+        "title": "取两个解集的公共部分",
+        "narration": "结合数轴与“大小小大中间找”，取 $x > -5$ 与 $x \\le 2$ 的重叠区间。",
+        "displayMath": "$-5 < x \\le 2$",
+        "highlight": "左端空心不含 $-5$，右端实心包含 $2$"
+      },
+      {
+        "stepNumber": 4,
+        "title": "筛选正整数解",
+        "narration": "在 $-5 < x \\le 2$ 中只取正整数（$>0$ 且为整数），注意包含右端实心点 $2$，得到 $1$ 和 $2$。",
+        "displayMath": "$\\text{正整数解为 } x = 1, 2$",
+        "highlight": "审清是“整数解”还是“正整数解”并核对端点等号"
+      }
+    ],
+    "finalAnswer": "不等式组的解集为 $-5 < x \\le 2$，所有正整数解为 $x = 1, 2$。"
+  },
+  "P197": {
+    "procedureId": "P197",
+    "title": "列一元一次不等式组解决双约束方案设计问题",
+    "exampleProblem": "学校计划购进电脑（$0.5$ 万元/台）和电子白板（$1.5$ 万元/台）共 $30$ 台，总费用不超过 $30$ 万元且不低于 $28$ 万元。求有哪几种购买方案？",
+    "exampleQuestionId": "ch11_3_g_q23",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "设核心整数元并表示总费用",
+        "narration": "设购进电子白板 $x$ 台，则购进电脑 $(30-x)$ 台，总费用为 $1.5x + 0.5(30-x)$ 万元。",
+        "displayMath": "$\\text{总费用} = 1.5x + 0.5(30 - x) = x + 15$",
+        "highlight": "化简总费用表达式便于列上下界"
+      },
+      {
+        "stepNumber": 2,
+        "title": "按“不低于 28 且不超过 30”列不等式组",
+        "narration": "“不低于”用 $\\ge$，“不超过”用 $\\le$，联立成双约束不等式组。",
+        "displayMath": "$\\begin{cases} x + 15 \\ge 28 \\\\ x + 15 \\le 30 \\end{cases}$",
+        "highlight": "上下界同时约束形成不等式组"
+      },
+      {
+        "stepNumber": 3,
+        "title": "解不等式组得公共区间",
+        "narration": "分别解两条不等式得 $x \\ge 13$ 与 $x \\le 15$，取公共部分。",
+        "displayMath": "$13 \\le x \\le 15$",
+        "highlight": "两端均带等号，含 $13$ 与 $15$"
+      },
+      {
+        "stepNumber": 4,
+        "title": "提取全部整数并写出具体方案",
+        "narration": "因为 $x$ 为正整数，所以 $x$ 可取 $13, 14, 15$，对应电脑台数 $30-x$ 分别为 $17, 16, 15$，共有 $3$ 种方案。",
+        "displayMath": "$(x, 30-x) \\in \\{(13, 17),\\; (14, 16),\\; (15, 15)\\}$",
+        "highlight": "方案设计题务必列出每种具体组合"
+      }
+    ],
+    "finalAnswer": "共有 $3$ 种购买方案：①电子白板 $13$ 台、电脑 $17$ 台；②电子白板 $14$ 台、电脑 $16$ 台；③电子白板 $15$ 台、电脑 $15$ 台。"
   }
 };
 

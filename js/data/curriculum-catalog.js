@@ -905,28 +905,38 @@
         "id": "g7_c10_s1",
         "code": "10.1",
         "title": "10.1 二元一次方程组的概念",
-        "procedureIds": [],
+        "procedureIds": [
+          "P186"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c10_s2",
         "code": "10.2",
         "title": "10.2 消元——解二元一次方程组",
-        "procedureIds": [],
+        "procedureIds": [
+          "P187",
+          "P188"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c10_s3",
         "code": "10.3",
         "title": "10.3 实际问题与二元一次方程组",
-        "procedureIds": [],
+        "procedureIds": [
+          "P189",
+          "P190"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c10_s4",
         "code": "10.4",
         "title": "10.4 三元一次方程组的解法",
-        "procedureIds": [],
+        "procedureIds": [
+          "P191"
+        ],
         "fallback": false
       },
       {

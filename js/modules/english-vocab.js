@@ -76,6 +76,20 @@
   const GL = /(\([^()]*[\u4e00-\u9fff][^()]*\))/;
   const FL = [['all', '全部'], ['star', '收藏'], ['todo', '未掌握'], ['done', '已掌握']];
 
+  const POS_UNIT_SRC =
+    '(?:modal\\s+v\\.|aux\\.\\s*v\\.|(?:n|v|vt|vi|adj|adv|prep|pron|conj|num|art|int|interj|aux|pl|abbr|det|excl|link)\\.)';
+  const POS_COMPOUND_SRC = POS_UNIT_SRC + '(?:\\s*(?:/|&)\\s*' + POS_UNIT_SRC + ')*';
+  const POS_LEAD_RE = new RegExp('^(' + POS_COMPOUND_SRC + ')\\s*(.*)$');
+  const POS_CONT_RE = new RegExp('^([&/]\\s*' + POS_COMPOUND_SRC + ')\\s*(.*)$');
+  const POS_SPLIT_RE = new RegExp('(\\s*(?:[;；/])\\s*)(' + POS_COMPOUND_SRC + ')\\s*', 'g');
+
+  const SVG_SPEAKER =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+      '<path class="ev-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+      '<path class="ev-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
+    '</svg>';
+
   let initialized = false;
   let root = null;
   let W = [];
@@ -85,22 +99,89 @@
   let NT = 0;
   let vcache = {};
   let WORD_ID = {};
+  let MEAN_CACHE = {};
   let availableVoices = [];
   let viewHistory = [];
   let viewHistoryIndex = -1;
   let tipT = null;
+  let activeTipEl = null;
   let tt = null;
   let exampleClickTimer = null;
   let pendingExampleWord = null;
   let pendingExampleAt = 0;
   let exampleJumping = false;
   let tocEl = null;
+  let speakingTarget = null;
+  let speakFallbackTimer = null;
 
-  const EXAMPLE_CLICK_DELAY = 320;
+  const EXAMPLE_CLICK_DELAY = 290;
 
   const $ = (sel) => (root ? root.querySelector(sel) : null);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const plain = (s) => s.replace(/\([^()]*[\u4e00-\u9fff][^()]*\)/g, '').replace(/\s+/g, ' ').trim();
+
+  function isCoarsePointer() {
+    return Boolean(
+      (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) ||
+      navigator.maxTouchPoints > 0
+    );
+  }
+
+  function parenDepth(str) {
+    let d = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === '(' || ch === '（') d++;
+      else if (ch === ')' || ch === '）') d = Math.max(0, d - 1);
+    }
+    return d;
+  }
+
+  function splitMeaningRows(it) {
+    if (!it) return [];
+    if (MEAN_CACHE[it.id]) return MEAN_CACHE[it.id];
+    const out = [];
+    (it.m || []).forEach((pair) => {
+      let pos = String(pair[0] || '').trim();
+      let text = String(pair[1] || '').trim();
+      if (pos === '搭配') {
+        out.push([pos, text]);
+        return;
+      }
+      if (!pos) {
+        const m0 = text.match(POS_LEAD_RE);
+        if (m0) {
+          pos = m0[1].trim();
+          text = m0[2].trim();
+        }
+      } else if (pos === 'modal' && /^v\.\s*/.test(text)) {
+        pos = 'modal v.';
+        text = text.replace(/^v\.\s*/, '').trim();
+      } else if (/^[&/]/.test(text)) {
+        const m0 = text.match(POS_CONT_RE);
+        if (m0) {
+          pos = (pos + ' ' + m0[1]).replace(/\s+/g, ' ').trim();
+          text = m0[2].trim();
+        }
+      }
+      POS_SPLIT_RE.lastIndex = 0;
+      let lastIdx = 0;
+      let curPos = pos;
+      let match;
+      while ((match = POS_SPLIT_RE.exec(text)) !== null) {
+        if (parenDepth(text.slice(0, match.index)) === 0) {
+          const seg = text.slice(lastIdx, match.index).trim();
+          if (seg) out.push([curPos, seg]);
+          curPos = match[2].replace(/\s+/g, ' ').trim();
+          lastIdx = match.index + match[0].length;
+        }
+      }
+      const rem = text.slice(lastIdx).trim();
+      if (rem || !out.length) out.push([curPos, rem]);
+    });
+    MEAN_CACHE[it.id] = out;
+    return out;
+  }
 
   function defaultRanges() {
     const n = W.length;
@@ -135,23 +216,60 @@
     } catch (e) {}
   }
 
-  function showTip(el, ms) {
+  function positionTip(el) {
     const tp = $('#evTip');
-    if (!tp || !el) return;
-    tp.textContent = el.dataset.tip;
-    tp.classList.add('on');
+    if (!tp || !el || !el.isConnected) return;
     const r = el.getBoundingClientRect();
     const w = tp.offsetWidth;
     const h = tp.offsetHeight;
-    tp.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
-    tp.style.top = (r.top - h - 6 < 4 ? r.bottom + 6 : r.top - h - 6) + 'px';
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = document.documentElement.clientHeight || window.innerHeight;
+    const left = Math.max(10, Math.min(vw - w - 10, r.left + r.width / 2 - w / 2));
+    const preferTop = r.top - h - 8;
+    const top = preferTop < 10 ? Math.min(vh - h - 10, r.bottom + 8) : preferTop;
+    tp.style.left = Math.round(left) + 'px';
+    tp.style.top = Math.round(top) + 'px';
+  }
+
+  function showTip(el, ms) {
+    const tp = $('#evTip');
+    if (!tp || !el || !el.dataset.tip) return;
+    if (activeTipEl && activeTipEl !== el) {
+      activeTipEl.classList.remove('is-tip-active');
+    }
+    activeTipEl = el;
+    el.classList.add('is-tip-active');
+
+    const rawTip = el.dataset.tip;
+    const wid = Number(el.dataset.wordId);
+    const canJump = wid > 0 && wid !== st.cur && Boolean(W[wid - 1]);
+    if (canJump && isCoarsePointer()) {
+      tp.innerHTML =
+        '<span class="ev-tip-main">#' + esc(rawTip) + '</span>' +
+        '<button type="button" class="ev-tip-jump" data-jump-id="' + wid + '">跳转 ›</button>';
+      tp.classList.add('is-interactive');
+    } else {
+      tp.innerHTML =
+        '<span class="ev-tip-main">#' + esc(rawTip) + '</span>' +
+        (canJump ? '<em class="ev-tip-hint">双击跳转</em>' : '');
+      tp.classList.remove('is-interactive');
+    }
+
+    tp.classList.add('on');
+    positionTip(el);
     clearTimeout(tipT);
     if (ms) tipT = setTimeout(hideTip, ms);
   }
 
   function hideTip() {
     const tp = $('#evTip');
-    if (tp) tp.classList.remove('on');
+    if (tp) {
+      tp.classList.remove('on', 'is-interactive');
+    }
+    if (activeTipEl) {
+      activeTipEl.classList.remove('is-tip-active');
+      activeTipEl = null;
+    }
     clearTimeout(tipT);
   }
 
@@ -161,7 +279,7 @@
     t.textContent = msg;
     t.classList.add('on');
     clearTimeout(tt);
-    tt = setTimeout(() => t.classList.remove('on'), 1400);
+    tt = setTimeout(() => t.classList.remove('on'), 1500);
   }
 
   function pass(w) {
@@ -199,6 +317,7 @@
     NT = 0;
     vcache = {};
     WORD_ID = {};
+    MEAN_CACHE = {};
     W.forEach((o, i) => {
       if (!o.id) o.id = i + 1;
     });
@@ -282,13 +401,16 @@
           const tip = glossed ? null : tipOf(tok);
           const wordId = wordIdOf(tok);
           let h = esc(tok);
+          let isTargetWord = false;
           if (nt && /n['’]t$/.test(lo)) {
             const cut = tok.length - 3;
             h = esc(tok.slice(0, cut)) + '<mark>' + esc(tok.slice(cut)) + '</mark>';
+            isTargetWord = true;
           } else if (set.has(lo) || set.has(lo.split(/['’]/)[0])) {
             h = '<mark>' + h + '</mark>';
+            isTargetWord = true;
           }
-          const cls = tip ? 'ev-wordToken ev-t' : 'ev-wordToken';
+          const cls = tip ? (isTargetWord ? 'ev-wordToken ev-t is-self' : 'ev-wordToken ev-t') : 'ev-wordToken';
           h =
             '<span class="' +
             cls +
@@ -325,7 +447,22 @@
     }
   }
 
-  function speak(t) {
+  function setSpeakingUi(target) {
+    speakingTarget = target || null;
+    clearTimeout(speakFallbackTimer);
+    if (!root) return;
+    root.querySelectorAll('.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
+    if (!speakingTarget) return;
+    if (speakingTarget === 'word') {
+      $('#evCard .ev-hd')?.classList.add('is-speaking');
+    } else if (speakingTarget.startsWith('ex-')) {
+      const idx = speakingTarget.slice(3);
+      const li = $('#evCard ol.ev-ex li[data-i="' + idx + '"]');
+      if (li) li.classList.add('is-speaking');
+    }
+  }
+
+  function speak(t, targetKey) {
     if (!('speechSynthesis' in window)) return toast('此浏览器不支持朗读');
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(t);
@@ -335,13 +472,22 @@
     u.pitch = Number(st.voicePitch) || 1;
     const voice = availableVoices.find((v) => v.name === st.voiceName);
     if (voice) u.voice = voice;
+    setSpeakingUi(targetKey || null);
+    const clearSpeak = () => {
+      if (speakingTarget === (targetKey || null)) setSpeakingUi(null);
+    };
+    u.onend = clearSpeak;
+    u.onerror = clearSpeak;
+    // 部分浏览器在某些语音引擎下不触发 onend，加兜底超时
+    const estMs = Math.max(1600, Math.min(12000, t.length * 95));
+    speakFallbackTimer = setTimeout(clearSpeak, estMs);
     speechSynthesis.speak(u);
   }
 
   const cur = () => W[st.cur - 1];
   const speakWord = () => {
     const it = cur();
-    if (it) speak(it.w.replace(/\/.*/, ''));
+    if (it) speak(it.w.replace(/\/.*/, ''), 'word');
   };
 
   function applyTheme() {
@@ -382,12 +528,14 @@
     });
     const noneEl = tocEl.querySelector('.ev-none');
     if (noneEl) noneEl.hidden = n > 0;
+    const starCount = Object.keys(st.star).length;
+    const doneCount = Object.keys(st.done).length;
     const cnt = {
       all: W.length,
-      star: Object.keys(st.star).length,
-      done: Object.keys(st.done).length
+      star: starCount,
+      done: doneCount,
+      todo: W.length - doneCount
     };
-    cnt.todo = W.length - cnt.done;
     const chipsEl = $('#evChips');
     if (chipsEl) {
       chipsEl.innerHTML = FL.map(
@@ -403,6 +551,18 @@
           '</button>'
       ).join('');
     }
+    const statEl = $('#evTopStats');
+    if (statEl) {
+      statEl.innerHTML =
+        '<button type="button" class="ev-stat-pill' + (st.filter === 'done' ? ' is-active' : '') + '" data-top-filter="done" title="点击筛选已掌握单词">' +
+          '<span class="ev-stat-dot is-done">✓</span><span>已掌握 ' + doneCount + '</span>' +
+        '</button>' +
+        (starCount > 0
+          ? '<button type="button" class="ev-stat-pill' + (st.filter === 'star' ? ' is-active is-star' : '') + '" data-top-filter="star" title="点击筛选收藏单词">' +
+              '<span class="ev-stat-dot is-star">★</span><span>' + starCount + '</span>' +
+            '</button>'
+          : '');
+    }
   }
 
   function render() {
@@ -412,31 +572,68 @@
     if (!it) return;
     const L = list();
     const k = L.findIndex((x) => x.id === it.id);
+    const meanRows = splitMeaningRows(it);
+    const isStar = !!st.star[it.id];
+    const isDone = !!st.done[it.id];
     const card = $('#evCard');
     if (card) {
       card.innerHTML =
-        '<div class="ev-acts">' +
-        (st.star[it.id] ? '<span class="ev-act-dot is-star" title="已收藏" aria-label="已收藏">★</span>' : '') +
-        (st.done[it.id] ? '<span class="ev-act-dot is-done" title="已掌握" aria-label="已掌握">✓</span>' : '') +
-        '<button type="button" class="ev-acts-trigger" data-a="acts-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="更多操作" title="更多操作">' +
-          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>' +
-        '</button>' +
-        '<div class="ev-acts-menu" role="menu" hidden>' +
-          '<button type="button" role="menuitem" class="s' + (st.star[it.id] ? ' on s' : '') + '" data-a="star">' + (st.star[it.id] ? '★ 已收藏' : '☆ 收藏') + '</button>' +
-          '<button type="button" role="menuitem" data-a="done" class="' + (st.done[it.id] ? 'on' : '') + '">' + (st.done[it.id] ? '✓ 已掌握' : '标记已掌握') + '</button>' +
-          '<button type="button" role="menuitem" data-a="gloss" class="' + (st.nog ? 'on' : '') + '">' + (st.nog ? '显示中文' : '隐藏中文') + '</button>' +
+        '<div class="ev-card-top">' +
+          '<span class="ev-rank-badge" title="高频词序 #' + it.id + ' / 共 ' + W.length + ' 词">#' + it.id + '</span>' +
+          '<div class="ev-acts">' +
+            '<button type="button" class="ev-act-quick ev-act-star' + (isStar ? ' on' : '') + '" data-a="star" aria-pressed="' + isStar + '" aria-label="' + (isStar ? '取消收藏' : '收藏单词') + '" title="' + (isStar ? '取消收藏（F）' : '收藏单词（F）') + '">' +
+              '<svg viewBox="0 0 24 24" fill="' + (isStar ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
+            '</button>' +
+            '<button type="button" class="ev-act-quick ev-act-done' + (isDone ? ' on' : '') + '" data-a="done" aria-pressed="' + isDone + '" aria-label="' + (isDone ? '取消已掌握' : '标记已掌握') + '" title="' + (isDone ? '已掌握，点击取消（M）' : '标记已掌握（M）') + '">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' +
+              '<span>' + (isDone ? '已掌握' : '掌握') + '</span>' +
+            '</button>' +
+            '<button type="button" class="ev-acts-trigger" data-a="acts-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="更多操作" title="更多操作">' +
+              '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>' +
+            '</button>' +
+            '<div class="ev-acts-menu" role="menu" hidden>' +
+              '<button type="button" role="menuitem" class="s' + (isStar ? ' on s' : '') + '" data-a="star">' + (isStar ? '★ 已收藏' : '☆ 收藏单词') + '</button>' +
+              '<button type="button" role="menuitem" data-a="done" class="' + (isDone ? 'on' : '') + '">' + (isDone ? '✓ 已掌握' : '标记已掌握') + '</button>' +
+              '<button type="button" role="menuitem" data-a="gloss" class="' + (st.nog ? 'on' : '') + '">' + (st.nog ? '显示例句中文' : '隐藏例句中文') + '</button>' +
+              '<button type="button" role="menuitem" data-a="rand">随机跳一词</button>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
+        '<div class="ev-hd' + (speakingTarget === 'word' ? ' is-speaking' : '') + '">' +
+          '<h1 class="ev-w" data-a="say" role="button" tabindex="0" title="点击朗读单词（S / 空格）">' + esc(it.w) + '</h1>' +
+          '<button type="button" class="ev-ph-btn" data-a="say" title="点击朗读单词（S / 空格）" aria-label="朗读单词 ' + esc(it.w) + '">' +
+            '<span class="ev-ph">' + esc(it.p) + '</span>' +
+            '<span class="ev-say-ico">' + SVG_SPEAKER + '</span>' +
+          '</button>' +
         '</div>' +
-        '<div class="ev-hd"><h1 class="ev-w" data-a="say" role="button" tabindex="0" title="点击朗读">' + esc(it.w) + '</h1><span class="ev-ph">' + esc(it.p) + '</span></div>' +
         '<div class="ev-ans">' +
         (shown
-          ? '<ul class="ev-mean">' +
-            it.m.map((s) => '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>').join('') +
-            '</ul><button type="button" class="ev-ansbtn hide" data-a="ans">隐藏答案</button>'
-          : '<button type="button" class="ev-ansbtn" data-a="ans">查看中文</button>') +
+          ? '<ul class="ev-mean" data-a="ans" role="button" tabindex="0" aria-expanded="true" aria-label="中文释义（再次点击隐藏）" title="再次点击隐藏中文（A / Enter）">' +
+            meanRows
+              .map(
+                (s) =>
+                  '<li' + (s[0] === '搭配' ? ' class="is-colloc"' : '') + '>' +
+                    '<b>' + esc(s[0]) + '</b>' +
+                    '<span>' + esc(s[1]) + '</span>' +
+                  '</li>'
+              )
+              .join('') +
+            '</ul>'
+          : '<button type="button" class="ev-ansbtn" data-a="ans" aria-expanded="false">查看中文</button>') +
         '</div>' +
         '<ol class="ev-ex">' +
-        it.e.map((e, i) => '<li data-i="' + i + '"><i>' + (i + 1) + '</i><span>' + hl(e, it.w) + '</span></li>').join('') +
+        it.e
+          .map(
+            (e, i) =>
+              '<li data-i="' + i + '"' + (speakingTarget === 'ex-' + i ? ' class="is-speaking"' : '') + '>' +
+                '<i>' + (i + 1) + '</i>' +
+                '<span class="ev-ex-body">' + hl(e, it.w) + '</span>' +
+                '<button type="button" class="ev-ex-say" data-say-ex="' + i + '" aria-label="朗读例句 ' + (i + 1) + '" title="朗读此例句">' +
+                  SVG_SPEAKER +
+                '</button>' +
+              '</li>'
+          )
+          .join('') +
         '</ol>';
     }
     const posN = $('#evPosN');
@@ -469,6 +666,7 @@
   function showWord(id, say) {
     st.cur = id;
     shown = st.showAns;
+    setSpeakingUi(null);
     save();
     syncUrlHashSilently(id);
     render();
@@ -486,9 +684,16 @@
   }
 
   function previousViewed() {
-    if (viewHistoryIndex <= 0) return toast('没有更早的查看记录');
-    viewHistoryIndex--;
-    showWord(viewHistory[viewHistoryIndex], true);
+    if (viewHistoryIndex > 0) {
+      viewHistoryIndex--;
+      showWord(viewHistory[viewHistoryIndex], true);
+      return;
+    }
+    if (st.cur > 1) {
+      step(-1);
+      return;
+    }
+    toast('已是第一个单词');
   }
 
   function step(d) {
@@ -533,6 +738,7 @@
     const sheet = $('#evSheet');
     const mask = $('#evMask');
     if (!drawer || !mask) return;
+    hideTip();
     drawer.classList.toggle('on', on);
     mask.classList.toggle('on', on || (sheet && sheet.classList.contains('on')));
     if (on && tocEl) {
@@ -546,9 +752,40 @@
     const drawer = $('#evDrawer');
     const mask = $('#evMask');
     if (!sheet || !mask) return;
+    hideTip();
     sheet.classList.toggle('on', on);
     sheet.setAttribute('aria-hidden', String(!on));
     mask.classList.toggle('on', on || (drawer && drawer.classList.contains('on')));
+  }
+
+  function openJumpPrompt() {
+    const raw = window.prompt('输入要跳转的单词序号（1 - ' + W.length + '）或英文单词：', String(st.cur));
+    if (raw === null) return;
+    const val = raw.trim();
+    if (!val) return;
+    if (/^\d+$/.test(val)) {
+      const n = parseInt(val, 10);
+      if (n >= 1 && n <= W.length) {
+        go(n, true);
+      } else {
+        toast('请输入 1 至 ' + W.length + ' 之间的序号');
+      }
+      return;
+    }
+    const lo = val.toLowerCase();
+    const exact = W.find((x) => x.w.toLowerCase() === lo);
+    const id = exact ? exact.id : wordIdOf(val);
+    if (id && W[id - 1]) {
+      go(id, true);
+    } else {
+      openDrawer(true);
+      const qEl = $('#evQ');
+      if (qEl) {
+        qEl.value = val;
+        updToc();
+        qEl.focus();
+      }
+    }
   }
 
   function closeActsMenu() {
@@ -571,18 +808,14 @@
     closeActsMenu();
   }
 
-  function jumpFromExampleWord(el) {
-    const id = Number(el && el.dataset.wordId);
-    if (!(id > 0 && W[id - 1])) {
-      const word = el && el.textContent.trim();
-      toast(word ? '词库暂未收录：' + word : '词库中没有对应词条');
-      return;
-    }
+  function jumpToWordWithAnim(id, el) {
+    if (!(id > 0 && W[id - 1])) return;
     if (id === st.cur) {
       toast('当前已经是该单词');
       return;
     }
     if (exampleJumping) return;
+    hideTip();
 
     const card = $('#evCard');
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -592,7 +825,7 @@
     }
 
     exampleJumping = true;
-    el.classList.add('jump-target');
+    if (el) el.classList.add('jump-target');
     card.classList.remove('jump-in', 'jump-out');
     card.classList.add('jump-pending');
 
@@ -612,22 +845,49 @@
     }, 55);
   }
 
+  function jumpFromExampleWord(el) {
+    const id = Number(el && el.dataset.wordId);
+    if (!(id > 0 && W[id - 1])) {
+      const word = el && el.textContent.trim();
+      toast(word ? '词库暂未收录：' + word : '词库中没有对应词条');
+      return;
+    }
+    jumpToWordWithAnim(id, el);
+  }
+
   function mountDom() {
     root.innerHTML =
       '<div id="evBar"></div>' +
       '<div class="ev-topbar">' +
-        '<button id="evBtnToc" type="button" aria-label="打开目录">目录</button>' +
+        '<div class="ev-topbar-left">' +
+          '<button id="evBtnToc" type="button" aria-label="打开目录">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>' +
+            '<span>目录</span>' +
+          '</button>' +
+          '<div id="evTopStats" class="ev-top-stats"></div>' +
+        '</div>' +
         '<div class="ev-topbar-right">' +
           '<button id="evBtnExitFs" type="button" aria-label="退出全屏" title="退出全屏">退出全屏</button>' +
+          '<button id="evBtnRand" type="button" aria-label="随机抽词" title="随机抽词（R）">随机</button>' +
           '<button id="evBtnSet" type="button" aria-label="设置">设置</button>' +
         '</div>' +
       '</div>' +
       '<div id="evMain">' +
-        '<button id="evPrev" type="button" class="ev-arr" aria-label="返回上一个查看的单词" title="上一个查看记录（←）">' +
+        '<button id="evPrev" type="button" class="ev-arr" aria-label="返回上一个查看的单词" title="上一个（←）">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' +
         '</button>' +
         '<article id="evCard" aria-live="polite"></article>' +
-        '<div id="evPos"><b id="evPosN"></b><span id="evPosT"></span></div>' +
+        '<div id="evPosBar">' +
+          '<button id="evMobilePrev" type="button" class="ev-pos-nav" aria-label="上一个单词">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
+            '<span>上一词</span>' +
+          '</button>' +
+          '<button id="evPos" type="button" title="点击输入序号或单词快速跳转" aria-label="当前词频位置，点击快速跳转"><b id="evPosN"></b><span id="evPosT"></span></button>' +
+          '<button id="evMobileNext" type="button" class="ev-pos-nav is-primary" aria-label="下一个单词">' +
+            '<span>下一词</span>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>' +
+          '</button>' +
+        '</div>' +
         '<button id="evNext" type="button" class="ev-arr" aria-label="下一个" title="下一个（→）">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' +
         '</button>' +
@@ -635,7 +895,7 @@
       '<div id="evMask"></div>' +
       '<aside id="evDrawer" aria-label="目录">' +
         '<div class="ev-dh">' +
-          '<input id="evQ" type="search" placeholder="搜索单词或序号" autocomplete="off">' +
+          '<input id="evQ" type="search" placeholder="搜索单词、释义或序号" autocomplete="off">' +
           '<div class="ev-chips" id="evChips"></div>' +
         '</div>' +
         '<div id="evToc"></div>' +
@@ -659,7 +919,7 @@
         '<label class="ev-row">字号<input type="range" id="evOSize" min="0.85" max="1.4" step="0.05"></label>' +
         '<label class="ev-row">主题<select id="evOTheme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>' +
         '<div class="ev-row"><span>清空收藏和已掌握记录</span><button id="evOReset" type="button">清空</button></div>' +
-        '<p class="ev-keys">快捷键：← 返回上一个查看的单词　→ 下一个单词　A 或 Enter 查看中文　S 朗读　F 收藏　M 已掌握　H 中文提示　R 随机　T 目录　Esc 关闭。<br>手机上可左右滑动切换；单击例句可朗读，双击其中的单词可跳转到对应词条（仅限词库已收录的单词）；把鼠标移到例句中没标中文的单词上（手机上点一下），会显示它在词表中的序号。</p>' +
+        '<p class="ev-keys">快捷键：← 上一个单词　→ 下一个单词　A 或 Enter 显示/隐藏中文　S 或空格 朗读　F 收藏　M 已掌握　H 中文提示　R 随机　T 目录　Esc 关闭。<br>交互提示：点击中文释义区即可再次隐藏；桌面端悬停、手机端轻点例句中的无注释单词可查看词频序号并一键跳转，点击例句右侧喇叭或空白处可朗读整句。</p>' +
       '</div>' +
       '<div id="evToast"></div>' +
       '<div id="evTip"></div>';
@@ -667,17 +927,46 @@
 
   function bindEvents() {
     const card = $('#evCard');
+    const tipPopup = $('#evTip');
+    const mn = $('#evMain');
+
     card.addEventListener('mouseover', (e) => {
+      if (isCoarsePointer()) return;
       const x = e.target.closest('.ev-t');
       if (x) showTip(x);
     });
     card.addEventListener('mouseout', (e) => {
+      if (isCoarsePointer()) return;
       if (e.target.closest('.ev-t')) hideTip();
     });
+
+    if (tipPopup) {
+      tipPopup.addEventListener('click', (e) => {
+        const jumpBtn = e.target.closest('[data-jump-id]');
+        if (!jumpBtn) return;
+        e.stopPropagation();
+        const wid = Number(jumpBtn.dataset.jumpId);
+        const targetEl = activeTipEl;
+        jumpToWordWithAnim(wid, targetEl);
+      });
+    }
+
     card.addEventListener('click', (e) => {
+      const sayExBtn = e.target.closest('[data-say-ex]');
+      if (sayExBtn) {
+        e.stopPropagation();
+        const idx = Number(sayExBtn.dataset.sayEx);
+        const item = cur();
+        if (item && item.e[idx]) {
+          speak(plain(item.e[idx]), 'ex-' + idx);
+        }
+        return;
+      }
+
       const li = e.target.closest('ol.ev-ex li[data-i]');
       if (li) {
         const word = e.target.closest('.ev-wordToken');
+        const tipEl = e.target.closest('.ev-t');
         const now = Date.now();
         const isDouble = !!word && word === pendingExampleWord && now - pendingExampleAt <= EXAMPLE_CLICK_DELAY;
         if (exampleClickTimer) {
@@ -692,18 +981,31 @@
         }
         pendingExampleWord = word;
         pendingExampleAt = now;
-        const tip = e.target.closest('.ev-t');
-        const sentence = plain(cur().e[li.dataset.i]);
+
+        // 触屏端（手机/平板）：轻点带序号的例句单词，立即弹出词频序号与“跳转”气泡，不误触整句朗读
+        if (tipEl && isCoarsePointer()) {
+          showTip(tipEl, 3600);
+          exampleClickTimer = setTimeout(() => {
+            exampleClickTimer = null;
+            pendingExampleWord = null;
+            pendingExampleAt = 0;
+          }, EXAMPLE_CLICK_DELAY);
+          return;
+        }
+
+        const idx = li.dataset.i;
+        const sentence = plain(cur().e[idx]);
         exampleClickTimer = setTimeout(() => {
           exampleClickTimer = null;
           pendingExampleWord = null;
           pendingExampleAt = 0;
           if (!isVocabActive()) return;
-          if (tip && tip.isConnected) showTip(tip, 1600);
-          speak(sentence);
-        }, EXAMPLE_CLICK_DELAY);
+          if (tipEl && tipEl.isConnected) showTip(tipEl, 2400);
+          speak(sentence, 'ex-' + idx);
+        }, word ? EXAMPLE_CLICK_DELAY : 0);
         return;
       }
+
       const a = e.target.closest('[data-a]');
       if (!a) return;
       if (a.dataset.a === 'acts-toggle') {
@@ -715,15 +1017,31 @@
         }
         return;
       }
+      if (a.dataset.a === 'ans') {
+        // 如果用户在释义区内拖拽选中文本进行复制，不误触收起
+        const sel = window.getSelection && window.getSelection();
+        if (shown && sel && !sel.isCollapsed && String(sel).trim().length > 0) return;
+      }
       const actions = {
         ans: () => {
           shown = !shown;
           render();
         },
-        star: () => toggle(st.star),
-        done: () => toggle(st.done),
+        star: () => {
+          closeActsMenu();
+          toggle(st.star);
+        },
+        done: () => {
+          closeActsMenu();
+          toggle(st.done);
+        },
         say: speakWord,
+        rand: () => {
+          closeActsMenu();
+          rand();
+        },
         gloss: () => {
+          closeActsMenu();
           st.nog = !st.nog;
           const nogEl = $('#evONog');
           if (nogEl) nogEl.checked = st.nog;
@@ -733,13 +1051,38 @@
       };
       if (actions[a.dataset.a]) actions[a.dataset.a]();
     });
+
     card.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ev-w')) {
-        e.preventDefault();
-        e.stopPropagation();
-        speakWord();
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target.matches('.ev-w')) {
+          e.preventDefault();
+          e.stopPropagation();
+          speakWord();
+        } else if (e.target.matches('.ev-mean')) {
+          e.preventDefault();
+          e.stopPropagation();
+          shown = !shown;
+          render();
+        }
       }
     });
+
+    if (mn) {
+      mn.addEventListener(
+        'scroll',
+        () => {
+          if (activeTipEl) positionTip(activeTipEl);
+        },
+        { passive: true }
+      );
+    }
+    window.addEventListener(
+      'resize',
+      () => {
+        if (activeTipEl && isVocabActive()) positionTip(activeTipEl);
+      },
+      { passive: true }
+    );
 
     tocEl.addEventListener('click', (e) => {
       const b = e.target.closest('button');
@@ -756,20 +1099,36 @@
         render();
       }
     });
+    $('#evTopStats').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-top-filter]');
+      if (!b) return;
+      const targetFilter = b.dataset.topFilter;
+      st.filter = st.filter === targetFilter ? 'all' : targetFilter;
+      save();
+      render();
+      toast(st.filter === 'all' ? '已恢复显示全部单词' : '已切换为「' + (targetFilter === 'done' ? '已掌握' : '收藏') + '」筛选');
+    });
     $('#evQ').addEventListener('input', updToc);
     $('#evBtnToc').onclick = () => openDrawer(true);
+    $('#evBtnRand').onclick = () => rand();
     $('#evBtnSet').onclick = () => openSheet(true);
     $('#evBtnExitFs').onclick = () => {
       if (typeof window.exitAppFullscreen === 'function') window.exitAppFullscreen();
     };
+    $('#evPos').onclick = openJumpPrompt;
     $('#evCloseSheet').onclick = closeAll;
     $('#evMask').onclick = closeAll;
     document.addEventListener('click', (e) => {
       if (!isVocabActive()) return;
       if (!e.target.closest('#evCard .ev-acts')) closeActsMenu();
+      if (activeTipEl && !e.target.closest('.ev-t') && !e.target.closest('#evTip')) {
+        hideTip();
+      }
     });
     $('#evPrev').onclick = previousViewed;
     $('#evNext').onclick = () => step(1);
+    $('#evMobilePrev').onclick = previousViewed;
+    $('#evMobileNext').onclick = () => step(1);
 
     function setRange(i) {
       let a = parseInt($('#evR' + i + 'Min').value, 10);
@@ -864,6 +1223,8 @@
         const menuOpen = $('#evCard .ev-acts-menu') && !$('#evCard .ev-acts-menu').hidden;
         if (drawerOpen || sheetOpen || menuOpen) {
           closeAll();
+        } else if (activeTipEl) {
+          hideTip();
         } else if (document.body.classList.contains('is-ev-fullscreen') && typeof window.exitAppFullscreen === 'function') {
           window.exitAppFullscreen();
         }
@@ -898,7 +1259,6 @@
 
     let sx = 0;
     let sy = 0;
-    const mn = $('#evMain');
     mn.addEventListener(
       'touchstart',
       (e) => {
@@ -910,7 +1270,7 @@
     mn.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].clientX - sx;
       const dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 60 && Math.abs(dy) < 50) {
+      if (Math.abs(dx) > 60 && Math.abs(dy) < 48) {
         if (dx < 0) step(1);
         else previousViewed();
       }
@@ -1005,6 +1365,7 @@
       pendingExampleWord = null;
       pendingExampleAt = 0;
     }
+    setSpeakingUi(null);
     if ('speechSynthesis' in window) {
       try {
         speechSynthesis.cancel();

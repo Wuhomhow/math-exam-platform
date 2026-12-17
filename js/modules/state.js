@@ -113,9 +113,6 @@
     window.getUnifiedChapterDisplayLabel = getUnifiedChapterDisplayLabel;
 
     const FINISHED_PAPER_CHAPTERS = new Set([
-      // 六年级成品卷
-      '六年级上册 第一章 确定位置单元测试（A卷）',
-      '六年级上册 第一章 确定位置单元测试（B卷）',
       // 初一成品卷
       '2.3.1 有理数的加法',
       '2.3.2 有理数的减法',
@@ -143,52 +140,7 @@
     }
 
     // 自定义成品试卷配置（原题库索引模式：零重复题目、保留原知识点）
-    window.CUSTOM_FINISHED_PAPERS = [
-      {
-        id: 'algebra_part1_foundation_paper',
-        title: '初一代数式前半部分（基础与巩固·34题）',
-        grade: '初一',
-        semester: '上册',
-        questionIds: [
-          'ch3_1_1_1', 'ch3_1_1_2', 'ch3_1_1_12', 'ch3_1_1_13',
-          'ch3_1_2_1', 'ch3_1_2_2', 'ch3_1_2_6', 'ch3_1_3_3', 'ch3_1_3_4', 'ch3_2_1_1',
-          'alg_oct30_20', 'ch3_1_3_10', 'ch3_2_1_5', 'alg_oct30_10',
-          'ch3_1_1_4', 'ch3_1_2_11', 'ch3_1_2_12', 'ch3_1_3_1', 'ch3_1_3_2', 'ch3_2_1_7', 'ch3_2_1_8',
-          'alg_oct30_9', 'ch3_1_2_20', 'alg_oct30_24',
-          'ch3_1_1_18', 'ch3_1_1_20', 'alg_oct30_7', 'alg_oct30_13', 'g7_2_9',
-          'ch3_1_2_16', 'alg_oct30_17', 'op_oct30_13', 'ch3_2_1_14', 'alg_oct30_11'
-        ]
-      },
-      {
-        id: 'algebra_part1_paper',
-        title: '初一代数式前半部分（中等与中上强化·34题）',
-        grade: '初一',
-        semester: '上册',
-        questionIds: [
-          'alg_oct30_9', 'alg_oct30_20', 'ch3_1_2_16', 'ch3_1_2_17', 'ch3_1_2_20',
-          'ch3_1_2_21', 'ch3_1_2_23', 'alg_oct30_6', 'alg_oct30_15', 'alg_oct30_17',
-          'alg_oct30_21', 'alg_oct30_24', 'alg_oct30_27', 'alg_oct30_30', 'alg_oct30_32',
-          'ch3_1_3_10', 'ch3_1_3_15', 'op_oct30_13', 'alg_oct30_5', 'ch3_2_1_5',
-          'ch3_2_1_6', 'ch3_2_1_14', 'ch3_2_1_15', 'op_oct30_21', 'op_oct30_26',
-          'alg_oct30_1', 'alg_oct30_10', 'alg_oct30_11', 'alg_oct30_14', 'alg_oct30_16',
-          'alg_oct30_22', 'alg_oct30_31', 'alg_oct30_34', 'g7_2_40'
-        ]
-      },
-      {
-        id: 'div_pow_paper',
-        title: '有理数除法和乘方',
-        grade: '初一',
-        semester: '上册',
-        questionIds: [
-          'div_2', 'div_3', 'div_4', 'div_8', 'div_10', 'div_11',
-          'op_oct30_3', 'op_oct30_34', 'op_oct30_43',
-          'exp_1', 'exp_2', 'exp_3', 'exp_4', 'exp_8', 'exp_10', 'exp_13', 'exp_14',
-          'op_oct30_28', 'op_oct30_29',
-          'mix_2', 'mix_6', 'mix_9', 'mix_11', 'mix_12', 'mix_13', 'mix_14',
-          'op_oct30_10', 'op_oct30_17', 'op_oct30_22', 'op_oct30_50'
-        ]
-      }
-    ];
+    window.CUSTOM_FINISHED_PAPERS = [];
 
     function getCustomPaperById(id) {
       return (window.CUSTOM_FINISHED_PAPERS || []).find(p => p.id === id);
@@ -561,15 +513,6 @@
     // Lightweight metadata index of the 8 Guangdong famous English exam papers
     // so "平台精选卷" can display them immediately without eagerly loading the 2.8MB English bank.
     window.ENGLISH_FAMOUS_PAPERS_META = [
-      {
-        id: 'paper_zs_yz_7a',
-        title: '广东中山市第一中学2026-2027学年第一学期中段抽查调研七年级英语试题',
-        shortTitle: '中山市第一中学 2026-2027 七上中段抽查调研',
-        school: '中山市第一中学', city: '中山市', year: '2026-2027学年',
-        grade: '初一', gradeLabel: '七年级', semester: '上册', fullSemester: '七年级上册',
-        paperType: '期中考试', subject: 'english',
-        itemIds: ['paper_zs_yz_7a_1','paper_zs_yz_7a_2','paper_zs_yz_7a_3','paper_zs_yz_7a_4','paper_zs_yz_7a_5','paper_zs_yz_7a_6','paper_zs_yz_7a_7','paper_zs_yz_7a_8','paper_zs_yz_7a_9']
-      },
       {
         id: 'paper_hy_gm_7a',
         title: '广东河源市源城区光明学校2026-2027学年第一学期第一次学情调研七年级英语试题',

@@ -1160,14 +1160,14 @@
         "id": "g8_c22_s1",
         "code": "22.1",
         "title": "22.1 函数的概念",
-        "procedureIds": [],
+        "procedureIds": ["P224", "P225", "P226"],
         "fallback": false
       },
       {
         "id": "g8_c22_s2",
         "code": "22.2",
         "title": "22.2 函数的表示",
-        "procedureIds": [],
+        "procedureIds": ["P227", "P228", "P229"],
         "fallback": false
       },
       {
@@ -1195,28 +1195,28 @@
         "id": "g8_c23_s1",
         "code": "23.1",
         "title": "23.1 一次函数的概念",
-        "procedureIds": [],
+        "procedureIds": ["P230"],
         "fallback": false
       },
       {
         "id": "g8_c23_s2",
         "code": "23.2",
         "title": "23.2 一次函数的图象和性质",
-        "procedureIds": [],
+        "procedureIds": ["P231", "P232", "P233", "P234"],
         "fallback": false
       },
       {
         "id": "g8_c23_s3",
         "code": "23.3",
         "title": "23.3 一次函数与方程（组）、不等式",
-        "procedureIds": [],
+        "procedureIds": ["P235", "P236", "P237"],
         "fallback": false
       },
       {
         "id": "g8_c23_s4",
         "code": "23.4",
         "title": "23.4 实际问题与一次函数",
-        "procedureIds": [],
+        "procedureIds": ["P238"],
         "fallback": false
       },
       {

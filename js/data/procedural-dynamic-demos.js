@@ -51228,6 +51228,441 @@
           "highlight": "也可直接由 $\\frac{1}{2}d^{2}=36$ 得 $d=\\sqrt{72}=6\\sqrt{2}$"
         }
       ]
+    },
+    "P224": {
+      "procedureId": "P224",
+      "title": "在圆周长公式 $C=2\\pi r$ 中准确区分常量与变量",
+      "exampleProblem": "湖面涟漪半径为 $r$，圆周长 $C$ 与 $r$ 的关系式为 $C=2\\pi r$，指出其中的变量与常量。",
+      "exampleQuestionId": "ch22_1_l1_b_q8",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "明确变化过程与公式中的全部元素",
+          "narration": "在涟漪向外扩散的过程中，公式 $C=2\\pi r$ 包含 $C$、$2$、$\\pi$、$r$ 四个部分。",
+          "displayMath": "$C = 2\\pi \\cdot r$",
+          "highlight": "先拆出公式里所有数字、符号与字母"
+        },
+        {
+          "stepNumber": 2,
+          "title": "识别数值保持不变的常量",
+          "narration": "数字 $2$ 与圆周率 $\\pi$ 的值固定不变，因此 $2\\pi$ 是常量（注意 $\\pi$ 不是变量）。",
+          "displayMath": "$\\text{常量：} 2\\pi$",
+          "highlight": "圆周率 $\\pi$ 永远是常量，不是变量"
+        },
+        {
+          "stepNumber": 3,
+          "title": "识别随过程改变的变量",
+          "narration": "半径 $r$ 不断增大，周长 $C$ 随之增大，故 $C$ 和 $r$ 是变量（其中 $r$ 为自变量，$C$ 为因变量）。",
+          "displayMath": "$\\text{变量：} C,\\ r$",
+          "highlight": "紧扣“是否随过程改变”即可一秒区分"
+        }
+      ]
+    },
+    "P225": {
+      "procedureId": "P225",
+      "title": "由函数解析式代入自变量求函数值",
+      "exampleProblem": "在两个变量 $y$ 与 $x$ 的关系式 $y=\\frac{14}{x}$ 中，求当 $x=2$ 时 $y$ 的值。",
+      "exampleQuestionId": "ch22_1_l2_b_q8",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "核对给定自变量是否使解析式有意义",
+          "narration": "对于 $y=\\frac{14}{x}$，分母 $x\\neq 0$，给定的 $x=2$ 满足条件。",
+          "displayMath": "$x=2 \\neq 0$",
+          "highlight": "代入前先顺手检查是否在取值范围内"
+        },
+        {
+          "stepNumber": 2,
+          "title": "将 $x=2$ 代入函数解析式",
+          "narration": "把解析式中的自变量 $x$ 替换为 $2$。",
+          "displayMath": "$y=\\frac{14}{2}$",
+          "highlight": "看清代入的是自变量 $x$ 还是函数值 $y$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "化简得出对应的唯一函数值",
+          "narration": "计算得 $y=7$，即当 $x=2$ 时对应的函数值为 $7$。",
+          "displayMath": "$y=7$",
+          "highlight": "一个合法的 $x$ 对应唯一一个函数值 $y$"
+        }
+      ]
+    },
+    "P226": {
+      "procedureId": "P226",
+      "title": "联立分母非零与二次根式非负求复合函数取值范围",
+      "exampleProblem": "求函数 $y=\\frac{2}{x-3}+\\sqrt{x+2}$ 中自变量 $x$ 的取值范围。",
+      "exampleQuestionId": "ch22_1_l3_b_q10",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "拆出式子中全部有意义的限制条件",
+          "narration": "分式 $\\frac{2}{x-3}$ 要求分母不为 $0$；二次根式 $\\sqrt{x+2}$ 要求被开方数非负。",
+          "displayMath": "$\\begin{cases} x-3\\neq 0 \\\\ x+2\\ge 0 \\end{cases}$",
+          "highlight": "复合解析式必须把每一项的限制都列齐"
+        },
+        {
+          "stepNumber": 2,
+          "title": "分别解出每个不等式与不等关系",
+          "narration": "由 $x-3\\neq 0$ 得 $x\\neq 3$；由 $x+2\\ge 0$ 得 $x\\ge -2$。",
+          "displayMath": "$x\\neq 3 \\quad \\text{且} \\quad x\\ge -2$",
+          "highlight": "注意不等号方向及是否包含等号"
+        },
+        {
+          "stepNumber": 3,
+          "title": "取公共解集并规范书写结果",
+          "narration": "因为 $3$ 落在 $x\\ge -2$ 范围内，必须显式排除，故最终范围为 $x\\ge -2$ 且 $x\\neq 3$。",
+          "displayMath": "$x\\ge -2 \\text{ 且 } x\\neq 3$",
+          "highlight": "排除点落在区间内时，务必用“且”连接写全"
+        }
+      ]
+    },
+    "P227": {
+      "procedureId": "P227",
+      "title": "按“出发—停留—返回”三阶段匹配距离-时间图象",
+      "exampleProblem": "小明从家出发走 $20\\text{ min}$ 到离家 $900\\text{ m}$ 的菜市场，买菜花 $10\\text{ min}$，再用 $15\\text{ min}$ 返回家，判断离家距离 $y$ 与外出时间 $x$ 的图象特征。",
+      "exampleQuestionId": "ch22_2_l1_b_q3",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "确定起点与去程上升段",
+          "narration": "纵轴为离家距离 $y$：出发时 $(0,0)$，用 $20\\text{ min}$ 走到 $900\\text{ m}$ 处，图象从 $(0,0)$ 匀速上升至 $(20,900)$。",
+          "displayMath": "$(0,0) \\to (20,900)\\quad (\\text{上升段，耗时 }20\\text{ min})$",
+          "highlight": "先核对纵轴起点是否为 $0$ 以及到达时间坐标"
+        },
+        {
+          "stepNumber": 2,
+          "title": "锁定买菜停留的水平线段",
+          "narration": "在菜市场买菜 $10\\text{ min}$ 期间离家距离恒为 $900\\text{ m}$，对应从 $x=20$ 到 $x=30$ 的水平线段。",
+          "displayMath": "$(20,900) \\to (30,900)\\quad (\\text{水平段，时长 }10\\text{ min})$",
+          "highlight": "停留时间等于水平段两端横坐标之差"
+        },
+        {
+          "stepNumber": 3,
+          "title": "核对返程下降段与总耗时终点",
+          "narration": "用 $15\\text{ min}$ 返回家，离家距离由 $900\\text{ m}$ 降至 $0$，终点坐标为 $(45,0)$（且返程比去程更陡）。",
+          "displayMath": "$(30,900) \\to (45,0)\\quad (\\text{下降段，总时长 }45\\text{ min})$",
+          "highlight": "检查三段拐点时间 $20,30,45$ 即可唯一锁定图象"
+        }
+      ]
+    },
+    "P228": {
+      "procedureId": "P228",
+      "title": "从行程折线图象中读取拐点计算停留时长",
+      "exampleProblem": "在同学们前往羑里城参观的行程图中，去程到达时刻为 $x_{1}$、返程离开时刻为 $x_{2}$，求在羑里城参观的时长。",
+      "exampleQuestionId": "ch22_2_l2_b_q4",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "在图象中锁定对应“参观停留”的水平线段",
+          "narration": "参观期间离出发地的距离保持不变，因此对应行程折线图中间的水平线段。",
+          "displayMath": "$\\text{距离 }y\\text{ 不变} \\iff \\text{图象呈水平线段}$",
+          "highlight": "停留过程一定对应水平段"
+        },
+        {
+          "stepNumber": 2,
+          "title": "读取水平段左右两端的横坐标",
+          "narration": "对照横轴（时间轴）读出到达景区时刻 $x_{1}$ 与结束参观出发时刻 $x_{2}$。",
+          "displayMath": "$x_{\\text{始}}=x_{1},\\quad x_{\\text{终}}=x_{2}$",
+          "highlight": "读数时沿竖直网格线对齐横轴刻度"
+        },
+        {
+          "stepNumber": 3,
+          "title": "用两横坐标作差得出停留时长",
+          "narration": "参观时长等于结束时刻减去开始时刻 $\\Delta t=x_{2}-x_{1}$。",
+          "displayMath": "$\\Delta t=x_{2}-x_{1}$",
+          "highlight": "切忌把右端点时刻 $x_{2}$ 直接当成停留时长"
+        }
+      ]
+    },
+    "P229": {
+      "procedureId": "P229",
+      "title": "由实验数据表格归纳单位变化率写出关系式并预测",
+      "exampleProblem": "实验测得空气中音速 $y\\text{ (m/s)}$ 与气温 $x\\ (^{\\circ}\\text{C})$ 的对应数据：$x=0,5,10,15,20$ 时，$y=331,334,337,340,343$，写出 $y$ 与 $x$ 的关系式并求特定气温下的音速。",
+      "exampleQuestionId": "ch22_2_l3_b_q4",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "计算自变量每增加 $1^{\\circ}\\text{C}$ 的单位变化率",
+          "narration": "观察表格，气温每升高 $\\Delta x=5^{\\circ}\\text{C}$，音速均匀增加 $\\Delta y=3\\text{ m/s}$，故每升高 $1^{\\circ}\\text{C}$ 音速增加 $\\frac{3}{5}=0.6\\text{ m/s}$。",
+          "displayMath": "$k=\\frac{\\Delta y}{\\Delta x}=\\frac{334-331}{5-0}=0.6$",
+          "highlight": "务必除以自变量步长 $\\Delta x=5$，不能直接写 $3$"
+        },
+        {
+          "stepNumber": 2,
+          "title": "结合 $x=0$ 的初始值写出函数关系式",
+          "narration": "当 $x=0$ 时 $y_{0}=331$，故关系式为 $y=331+0.6x$。",
+          "displayMath": "$y=331+0.6x$",
+          "highlight": "关系式结构：初始值 $+$ 单位变化率 $\\times$ 自变量"
+        },
+        {
+          "stepNumber": 3,
+          "title": "用表格另一组数据验算后再代入预测",
+          "narration": "代入 $x=20$ 验算得 $331+0.6\\times 20=343$，与表格完全吻合，即可放心代入目标气温求音速。",
+          "displayMath": "$x=20 \\implies y=331+12=343\\text{ (验算吻合)}$",
+          "highlight": "用第三组数据验算能彻底杜绝公式写错"
+        }
+      ]
+    },
+    "P230": {
+      "procedureId": "P230",
+      "title": "依据正比例函数定义求参数并舍去系数为零的增根",
+      "exampleProblem": "当 $m$ 为何值时，函数 $y=(m-2)x^{|m|-1}$ 是正比例函数？",
+      "exampleQuestionId": "ch23_1_b_q2",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "同时列出次数为 $1$ 与系数不为 $0$ 两个条件",
+          "narration": "正比例函数 $y=kx$ 要求自变量 $x$ 的指数等于 $1$，且比例系数 $k\\neq 0$。",
+          "displayMath": "$\\begin{cases} |m|-1=1 \\\\ m-2\\neq 0 \\end{cases}$",
+          "highlight": "两个条件缺一不可，绝不能漏写 $m-2\\neq 0$"
+        },
+        {
+          "stepNumber": 2,
+          "title": "分别求解方程与不等式",
+          "narration": "由 $|m|-1=1$ 得 $|m|=2$，即 $m=2$ 或 $m=-2$；由 $m-2\\neq 0$ 得 $m\\neq 2$。",
+          "displayMath": "$m=\\pm 2 \\quad \\text{且} \\quad m\\neq 2$",
+          "highlight": "绝对值方程有两个解，须逐个检验"
+        },
+        {
+          "stepNumber": 3,
+          "title": "舍去增根确定唯一答案",
+          "narration": "舍去使系数为 $0$ 的 $m=2$，最终得 $m=-2$（此时函数为 $y=-4x$）。",
+          "displayMath": "$m=-2$",
+          "highlight": "回代验证 $y=-4x$ 确为正比例函数"
+        }
+      ]
+    },
+    "P231": {
+      "procedureId": "P231",
+      "title": "由正比例函数所过一点坐标求比例系数 $k$",
+      "exampleProblem": "平面直角坐标系中，正比例函数 $y=kx$ 的图象经过点 $P(-1,3)$，求 $k$ 的值。",
+      "exampleQuestionId": "ch23_2_l1_b_q2",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "把点 $P(-1,3)$ 代入正比例函数解析式",
+          "narration": "点在图象上意味着其横纵坐标满足解析式，将 $x=-1,y=3$ 代入 $y=kx$。",
+          "displayMath": "$3 = k\\cdot(-1)$",
+          "highlight": "注意 $x=-1$ 在右边，$y=3$ 在左边"
+        },
+        {
+          "stepNumber": 2,
+          "title": "解关于 $k$ 的一元一次方程",
+          "narration": "两边同除以 $-1$，直接求得 $k=-3$。",
+          "displayMath": "$k=\\frac{3}{-1}=-3$",
+          "highlight": "也可直接记公式 $k=\\frac{y}{x}$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "用象限特征顺手验算符号",
+          "narration": "点 $P(-1,3)$ 在第二象限，正比例函数过二、四象限必有 $k<0$，与 $k=-3$ 吻合。",
+          "displayMath": "$k=-3<0 \\implies \\text{过第二、四象限}$",
+          "highlight": "用象限符号复核能瞬间发现正负号失误"
+        }
+      ]
+    },
+    "P232": {
+      "procedureId": "P232",
+      "title": "按“上加下减”法则求一次函数向下平移后的解析式",
+      "exampleProblem": "将函数 $y=2x+1$ 的图象向下平移 $3$ 个单位长度，求所得图象对应的函数表达式。",
+      "exampleQuestionId": "ch23_2_l2_b_q6",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "判断平移方向并锁定不变的斜率 $k$",
+          "narration": "直线的平移不改变倾斜程度，因此一次项系数 $k=2$ 保持不变；“向下平移”只需在常数项上做减法。",
+          "displayMath": "$\\text{原直线：}y=2x+1 \\implies y=2x+1-3$",
+          "highlight": "口诀：上下平移改常数（上加下减），斜率 $k$ 不变"
+        },
+        {
+          "stepNumber": 2,
+          "title": "合并常数项写出新解析式",
+          "narration": "计算常数项 $1-3=-2$，得到平移后的函数表达式为 $y=2x-2$。",
+          "displayMath": "$y=2x-2$",
+          "highlight": "若是左右平移，则须对 $x$ 加括号“左加右减”"
+        },
+        {
+          "stepNumber": 3,
+          "title": "取 $y$ 轴交点检验平移结果",
+          "narration": "原直线与 $y$ 轴交于 $(0,1)$，向下移 $3$ 个单位到 $(0,-2)$，正好是 $y=2x-2$ 的截距。",
+          "displayMath": "$(0,1) \\to (0,1-3)=(0,-2)$",
+          "highlight": "用特殊点 $(0,b)$ 检验平移最直观可靠"
+        }
+      ]
+    },
+    "P233": {
+      "procedureId": "P233",
+      "title": "利用一次函数单调性免计算比较两点纵坐标大小",
+      "exampleProblem": "已知点 $A(-3,y_{1})$，$B(-4,y_{2})$ 是一次函数 $y=-5x+6$ 图象上的两点，比较 $y_{1}$ 与 $y_{2}$ 的大小。",
+      "exampleQuestionId": "ch23_2_l3_b_q5",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "看一次项系数 $k$ 的符号判断增减性",
+          "narration": "在 $y=-5x+6$ 中，$k=-5<0$，因此 $y$ 随 $x$ 的增大而减小（大小关系反转）。",
+          "displayMath": "$k=-5<0 \\implies y\\text{ 随 }x\\text{ 的增大而减小}$",
+          "highlight": "增减性只取决于 $k$，与常数项 $6$ 无关"
+        },
+        {
+          "stepNumber": 2,
+          "title": "准确比较两点横坐标的大小",
+          "narration": "两负数比较大小，绝对值大的反而小，所以 $-3>-4$。",
+          "displayMath": "$x_{A}=-3 > -4=x_{B}$",
+          "highlight": "负数比大小切忌看反方向"
+        },
+        {
+          "stepNumber": 3,
+          "title": "因 $k<0$ 反转不等号得出 $y_{1},y_{2}$ 大小",
+          "narration": "因为 $y$ 随 $x$ 增大而减小，且 $-3>-4$，所以 $y_{1}<y_{2}$。",
+          "displayMath": "$-3>-4 \\text{ 且 } k<0 \\implies y_{1}<y_{2}$",
+          "highlight": "$k>0$ 同向保号，$k<0$ 反向变号"
+        }
+      ]
+    },
+    "P234": {
+      "procedureId": "P234",
+      "title": "用待定系数法由两点坐标求一次函数解析式",
+      "exampleProblem": "已知一次函数的图象经过点 $(1,1)$ 和 $(2,-4)$，求该一次函数的表达式。",
+      "exampleQuestionId": "ch23_2_l4_b_q1",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "设出一般式并代入两点坐标列方程组",
+          "narration": "设一次函数为 $y=kx+b\\ (k\\neq 0)$，分别把 $(1,1)$ 和 $(2,-4)$ 代入得到方程组。",
+          "displayMath": "$\\begin{cases} k+b=1 \\\\ 2k+b=-4 \\end{cases}$",
+          "highlight": "两点定一直线，列二元一次方程组求 $k,b$"
+        },
+        {
+          "stepNumber": 2,
+          "title": "两式相减消去 $b$ 算出 $k$ 与 $b$",
+          "narration": "用第二式减第一式直接消去 $b$：$(2k+b)-(k+b)=-4-1$，得 $k=-5$；回代 $k+b=1$ 得 $b=6$。",
+          "displayMath": "$k=-5,\\quad b=1-(-5)=6$",
+          "highlight": "两式直接相减必消去常数 $b$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "写回完整解析式并代入另一点验算",
+          "narration": "解析式为 $y=-5x+6$；验算 $x=2$ 时 $y=-10+6=-4$，完全正确。",
+          "displayMath": "$y=-5x+6$",
+          "highlight": "最后一步务必写出完整的函数表达式"
+        }
+      ]
+    },
+    "P235": {
+      "procedureId": "P235",
+      "title": "由一次函数与 $x$ 轴交点直接读取一元一次方程的解",
+      "exampleProblem": "已知直线 $y=kx+b$ 与 $x$ 轴交于点 $(-5,0)$，求关于 $x$ 的方程 $kx+b=0$ 的解。",
+      "exampleQuestionId": "ch23_3_l1_b_q7",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "把方程 $kx+b=0$ 转化为函数值为 $0$ 的点",
+          "narration": "令函数 $y=kx+b$ 中的 $y=0$，即寻找直线与 $x$ 轴的交点。",
+          "displayMath": "$kx+b=0 \\iff y=0\\text{ 时对应的 }x\\text{ 值}$",
+          "highlight": "方程的解等价于函数图象与 $x$ 轴交点的横坐标"
+        },
+        {
+          "stepNumber": 2,
+          "title": "读取交点 $(-5,0)$ 的横坐标",
+          "narration": "已知交点为 $(-5,0)$，当 $x=-5$ 时函数值 $y=0$。",
+          "displayMath": "$\\text{交点 }(-5,0) \\implies x=-5$",
+          "highlight": "无需算出 $k,b$ 的具体数值"
+        },
+        {
+          "stepNumber": 3,
+          "title": "规范写出方程的解",
+          "narration": "方程 $kx+b=0$ 的解为 $x=-5$（注意写 $x=-5$ 而非点坐标）。",
+          "displayMath": "$x=-5$",
+          "highlight": "方程的解是单个实数值，只取横坐标"
+        }
+      ]
+    },
+    "P236": {
+      "procedureId": "P236",
+      "title": "用数形结合法由直线与 $x$ 轴交点求不等式 $kx+b>0$ 的解集",
+      "exampleProblem": "直线 $y=kx+b$ 与 $x$ 轴交于点 $A(-3,0)$，与 $y$ 轴交于点 $B(0,2)$，求不等式 $kx+b>0$ 的解集。",
+      "exampleQuestionId": "ch23_3_l2_b_q2",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "锁定直线与 $x$ 轴交点的横坐标作分界",
+          "narration": "直线与 $x$ 轴交于 $A(-3,0)$，故分界横坐标为 $x=-3$。",
+          "displayMath": "$\\text{分界点：}A(-3,0) \\implies x_{0}=-3$",
+          "highlight": "解集分界数一定是 $x$ 轴交点的横坐标，不是 $y$ 轴截距 $2$"
+        },
+        {
+          "stepNumber": 2,
+          "title": "在图象上找出 $y>0$（$x$ 轴上方）的部分",
+          "narration": "由 $A(-3,0)$ 到 $B(0,2)$ 直线向右上方倾斜，位于 $x$ 轴上方的射线在点 $A$ 的右侧。",
+          "displayMath": "$kx+b>0 \\iff \\text{直线位于 }x\\text{ 轴上方（点 }A\\text{ 右侧）}$",
+          "highlight": "$y>0$ 看 $x$ 轴上方，$y<0$ 看 $x$ 轴下方"
+        },
+        {
+          "stepNumber": 3,
+          "title": "写出对应的 $x$ 取值范围",
+          "narration": "点 $A$ 右侧对应 $x>-3$，且原不等式不含等号，故解集为 $x>-3$。",
+          "displayMath": "$x>-3$",
+          "highlight": "看清是否含等号，避免多写或漏写等号"
+        }
+      ]
+    },
+    "P237": {
+      "procedureId": "P237",
+      "title": "先求两坐标轴交点再算直线围成直角三角形的面积",
+      "exampleProblem": "求直线 $y=-2x+4$ 与两坐标轴围成的三角形的面积。",
+      "exampleQuestionId": "ch23_3_l3_b_q5",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "分别令 $x=0$ 与 $y=0$ 求两坐标轴交点",
+          "narration": "令 $x=0$ 得 $y=4$，与 $y$ 轴交于 $B(0,4)$；令 $y=0$ 得 $-2x+4=0\\implies x=2$，与 $x$ 轴交于 $A(2,0)$。",
+          "displayMath": "$A(2,0),\\quad B(0,4)$",
+          "highlight": "两坐标轴交点直接给出直角三角形两条直角边"
+        },
+        {
+          "stepNumber": 2,
+          "title": "取坐标绝对值确定两条直角边长",
+          "narration": "在 $\\text{Rt}\\triangle AOB$ 中，$OA=|2|=2$，$OB=|4|=4$。",
+          "displayMath": "$OA=|2|=2,\\quad OB=|4|=4$",
+          "highlight": "若交点在负半轴，务必取绝对值保证边长为正"
+        },
+        {
+          "stepNumber": 3,
+          "title": "代入三角形面积公式求解",
+          "narration": "由 $S_{\\triangle AOB}=\\frac{1}{2}OA\\cdot OB$ 算出面积为 $4$。",
+          "displayMath": "$S=\\frac{1}{2}\\times 2\\times 4=4$",
+          "highlight": "面积公式别忘乘以 $\\frac{1}{2}$"
+        }
+      ]
+    },
+    "P238": {
+      "procedureId": "P238",
+      "title": "按“起步价 $+$ 超出部分费用”建立分段一次函数",
+      "exampleProblem": "出租车起步价 $10$ 元（含 $3\\text{ km}$），超出部分每千米加收 $2$ 元。写出当 $x>3$ 时车费 $y$（元）与行驶里程 $x$（$\\text{km}$）的函数解析式。",
+      "exampleQuestionId": "ch23_4_l1_b_q1",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "把总里程拆成“起步里程”与“超出里程”两段",
+          "narration": "当 $x>3$ 时，前 $3\\text{ km}$ 固定收起步价 $10$ 元，超出 $3\\text{ km}$ 的部分为 $(x-3)\\text{ km}$。",
+          "displayMath": "$\\text{超出里程}=x-3\\quad (x>3)$",
+          "highlight": "切忌把全部 $x$ 都乘以 $2$，只有 $(x-3)$ 按每千米 $2$ 元计费"
+        },
+        {
+          "stepNumber": 2,
+          "title": "按“基础费 $+$ 超出单价 $\\times$ 超出量”列式化简",
+          "narration": "列出 $y=10+2(x-3)$，去括号合并同类项得 $y=2x+4$。",
+          "displayMath": "$y=10+2(x-3)=2x+4\\quad (x>3)$",
+          "highlight": "化简后保留自变量取值范围 $x>3$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "代入边界值 $x=3$ 验算两段衔接",
+          "narration": "把 $x=3$ 代入 $y=2x+4$ 得 $y=2\\times 3+4=10$，恰好等于起步价 $10$ 元，说明分段公式无误。",
+          "displayMath": "$x=3 \\implies y=2\\times 3+4=10\\text{ (与起步价衔接)}$",
+          "highlight": "用分界点验算衔接是分段函数零失误利器"
+        }
+      ]
     }
 };
 

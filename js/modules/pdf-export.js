@@ -421,6 +421,12 @@
       const desiredDouble = typeof exportOpts.isDouble === 'boolean' ? exportOpts.isDouble : initialCtx.isDouble;
       const desiredBinding = typeof exportOpts.showBindingLine === 'boolean' ? exportOpts.showBindingLine : initialCtx.showBindingLine;
 
+      const isPhyPdf = shared ? (shared.subject === 'physics') : (typeof isPhysicsSubject === 'function' && isPhysicsSubject());
+      if (desiredViewMode === 'teacher' && !isEn && !isPhyPdf && !window.__MATH_EXPLANATIONS_LOADED__ && typeof window.ensureMathExplanationsLoaded === 'function') {
+        await window.ensureMathExplanationsLoaded().catch(() => {});
+        if (typeof renderPaper === 'function') renderPaper();
+      }
+
       const curViewMode = initialCtx.isTeacher ? 'teacher' : 'student';
       const needTempRender = (desiredViewMode !== curViewMode)
         || (desiredDouble !== initialCtx.isDouble)

@@ -865,13 +865,34 @@ function initEvents() {
     const expand = isEn ? state.englishPageAnalysisExpanded : state.pageAnalysisExpanded;
     const labelEl = document.getElementById('togglePageAnalysisText');
     if (labelEl) labelEl.textContent = expand ? '收起本页解析' : '展开本页解析';
-    document.querySelectorAll('#questionList .question-card').forEach(card => {
-      const panel = card.querySelector('.q-analysis-panel');
-      const btnText = card.querySelector('.analysis-btn-text');
-      if (panel) panel.classList.toggle('hidden', !expand);
-      if (btnText) btnText.textContent = expand ? '收起答案解析' : '查看答案解析';
-    });
-    if (!isEn) renderMath();
+    const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+    const hydrateDomPanels = () => {
+      document.querySelectorAll('#questionList .question-card').forEach(card => {
+        const qid = card.getAttribute('data-id');
+        const panel = card.querySelector('.q-analysis-panel');
+        const btnText = card.querySelector('.analysis-btn-text');
+        if (expand && !isEn && panel && panel.getAttribute('data-rendered') !== '1' && qid) {
+          const qObj = Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK.find(item => item.id === qid) : null;
+          if (qObj && typeof window.renderQuestionAnalysisBoxHtml === 'function') {
+            panel.innerHTML = window.renderQuestionAnalysisBoxHtml(qObj);
+            panel.setAttribute('data-rendered', '1');
+          }
+        }
+        if (panel) panel.classList.toggle('hidden', !expand);
+        if (btnText) btnText.textContent = expand ? '收起答案解析' : '查看答案解析';
+      });
+      if (!isEn) renderMath();
+    };
+    if (expand && !isEn && !isPhy && !window.__MATH_EXPLANATIONS_LOADED__ && typeof window.ensureMathExplanationsLoaded === 'function') {
+      hydrateDomPanels();
+      window.ensureMathExplanationsLoaded().then(() => {
+        if (!state.pageAnalysisExpanded) return;
+        document.querySelectorAll('#questionList .question-card .q-analysis-panel').forEach(p => p.setAttribute('data-rendered', '0'));
+        hydrateDomPanels();
+      }).catch(() => {});
+      return;
+    }
+    hydrateDomPanels();
   });
 
   // Select All (Current Page Only — subject-aware)
@@ -1527,17 +1548,25 @@ function bootstrapApp() {
   }
   setTimeout(renderMath, 80);
 
-  // 首屏数学 30 题渲染完成后，下一帧静默启动完整数学题库后台流式加载
+  // 首屏数学 30 题与全站目录渲染完成后，延迟到 window.load 之后再后台静默加载题库（除非当前有激活的非默认筛选条件需要立即拉取）
   if (state.currentSubject === 'math' && !window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
     const startBgFullBank = () => {
       if (state.currentSubject === 'math' && !window.__MATH_FULL_BANK_LOADED__) {
         window.ensureFullMathBankLoaded().catch(() => {});
       }
     };
-    if (typeof requestAnimationFrame === 'function') {
-      requestAnimationFrame(() => setTimeout(startBgFullBank, 0));
-    } else {
+    const needsImmediateFullBank = (
+      state.currentView !== 'bank' ||
+      state.chapterFilter !== 'all' ||
+      state.typeFilter !== 'all' ||
+      state.diffFilter !== 'all' ||
+      Boolean(state.searchKeyword) ||
+      state.currentPage > 1
+    );
+    if (needsImmediateFullBank || document.readyState === 'complete') {
       setTimeout(startBgFullBank, 0);
+    } else {
+      window.addEventListener('load', () => setTimeout(startBgFullBank, 120), { once: true });
     }
   }
 

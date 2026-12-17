@@ -15,12 +15,13 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071E3'/%3E%3Cpath d='M16 9.5v13m0-13C14.6 8.6 12.7 8 10.6 8S6.6 8.6 5.2 9.5v13C6.6 21.6 8.5 21 10.6 21s4 .6 5.4 1.5m0-13C17.4 8.6 19.3 8 21.4 8s4 .6 5.4 1.5v13c-1.4-.9-3.3-1.5-5.4-1.5s-4 .6-5.4 1.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/tailwind.css">
-  <!-- KaTeX for Math rendering (non-blocking CSS + deferred JS; fallback math renders immediately) -->
-  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous"></noscript>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.renderMath && window.renderMath()"></script>
+  <!-- KaTeX for Math rendering (local self-hosted non-blocking CSS + deferred JS; zero external CDN latency) -->
+  <link rel="preload" as="style" href="assets/vendor/katex/katex.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"></noscript>
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/contrib/auto-render.min.js" onload="window.renderMath && window.renderMath()"></script>
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/design-tokens.css">
@@ -925,36 +926,21 @@
   </div>
 
   <!-- INLINE DATA & APPLICATION LOGIC -->
-  <!-- 1. 首屏轻量数据（完整 16.6MB 题库、图谱关联、程序性知识数据均在首屏渲染后按需/后台加载） -->
+  <!-- 1. 首屏极速数据（30 题首屏切片 + 全年级完整章节目录计数索引，轻量题库与详解包在首屏可交互后异步按需加载） -->
   <script defer src="js/data/questions-bootstrap.js"></script>
   <script defer src="js/data/knowledge-nodes.js"></script>
   <script defer src="js/data/curriculum-catalog.js"></script>
 
-  <!-- 2. 状态管理与存储 -->
-  <script defer src="js/modules/state.js"></script>
+  <!-- 2. 首屏核心业务单文件合并包（由 scripts/build-app-bundle.py 生成，消除 17 个零散 JS 的跨境 RTT 损耗） -->
+  <script defer src="js/app.bundle.js"></script>
 
-  <!-- 3. 通用工具库与数学渲染 -->
-  <script defer src="js/utils/icons.js"></script>
-  <script defer src="js/utils/popover.js"></script>
-  <script defer src="js/utils/theme.js"></script>
-  <script defer src="js/utils/toast.js"></script>
-  <script defer src="js/utils/math.js"></script>
-  <script defer src="js/utils/similarity.js"></script>
-  <script defer src="js/modules/command-palette.js"></script>
-
-  <!-- 4. 知识图谱核心索引与题卡标签支持 -->
-  <script defer src="js/modules/knowledge-graph/graph-data.js"></script>
-  <script defer src="js/modules/knowledge-graph/graph-detail.js"></script>
-
-  <!-- 5. 业务视图渲染模块（课堂投屏 spotlight / spotlight-ink 按需加载） -->
-  <script defer src="js/modules/english-bank.js"></script>
-  <script defer src="js/modules/paper-word-pages.js"></script>
-  <script defer src="js/modules/pdf-export.js"></script>
-  <script defer src="js/modules/render.js"></script>
-  <script defer src="js/modules/paper-share.js"></script>
-  <script defer src="js/modules/my-papers.js"></script>
-
-  <!-- 6. 事件绑定与主程序启动 -->
-  <script defer src="js/main.js"></script>
+  <!-- 3. Service Worker 本地持久缓存（解决 GitHub Pages max-age=600 10分钟缓存过期问题，二次打开 <200ms 秒开） -->
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

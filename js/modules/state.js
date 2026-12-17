@@ -270,6 +270,11 @@
         return gradeMap.get(g);
       }
 
+      const isPhyNav = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      const bootstrapNavIndex = (!isPhyNav && window.__MATH_BOOTSTRAP_MODE__ && !window.__MATH_FULL_BANK_LOADED__ && window.__MATH_BOOTSTRAP_META__ && window.__MATH_BOOTSTRAP_META__.navIndex)
+        ? window.__MATH_BOOTSTRAP_META__.navIndex
+        : null;
+
       const procQuestionIdSet = new Set();
       (Array.isArray(window.QUESTION_PROCEDURES) ? window.QUESTION_PROCEDURES : []).forEach(r => {
         if (r && r.questionId) procQuestionIdSet.add(r.questionId);
@@ -284,8 +289,15 @@
           const sem = (Array.isArray(mod.semester) && mod.semester.length ? mod.semester[0] : '上册') || '上册';
           const kps = window.GraphData.getChildren(mod.id)
             .map(kp => {
+              if (bootstrapNavIndex && bootstrapNavIndex.kp) {
+                const stat = bootstrapNavIndex.kp[kp.id];
+                const cnt = Array.isArray(stat) ? stat[0] : 0;
+                const hasProc = Array.isArray(stat) ? Boolean(stat[1]) : false;
+                return { node: kp, count: cnt, questions: [], hasProcedural: hasProc };
+              }
               const qs = window.GraphData.getPrimaryQuestionsForNode(kp.id, true);
-              const hasProcedural = qs.some(q => procQuestionIdSet.has(q.id));
+              const hasProcedural = qs.some(q => procQuestionIdSet.has(q.id))
+                || Boolean(window.__MATH_BOOTSTRAP_META__?.navIndex?.kp?.[kp.id]?.[1]);
               return { node: kp, count: qs.length, questions: qs, hasProcedural };
             })
             .filter(item => item.count > 0);
@@ -293,7 +305,7 @@
 
           const gradeEntry = ensureGradeEntry(navGrade);
           if (!gradeEntry.semesters.has(sem)) {
-            gradeEntry.semesters.set(sem, { chapters: new Map(), uniqueIds: new Set() });
+            gradeEntry.semesters.set(sem, { chapters: new Map(), uniqueIds: new Set(), semKey: `${navGrade}|${sem}` });
           }
           const semEntry = gradeEntry.semesters.get(sem);
           const baseTitle = String(mod.name || '').replace(/\s*综合与实践$/, '').trim() || mod.name;
@@ -331,6 +343,10 @@
       gradeMap.forEach((gEntry) => {
         gEntry.semesters.forEach((sEntry) => {
           sEntry.chapters.forEach((chEntry) => {
+            const effectiveChapCount = (bootstrapNavIndex && bootstrapNavIndex.chap && bootstrapNavIndex.chap[chEntry.groupKey])
+              ? bootstrapNavIndex.chap[chEntry.groupKey]
+              : chEntry.uniqueIds.size;
+            chEntry.displayCount = effectiveChapCount;
             window._bankChapterGroupMap.set(chEntry.groupKey, {
               key: chEntry.groupKey,
               grade: chEntry.grade,
@@ -338,7 +354,7 @@
               title: chEntry.title,
               kpIds: [...chEntry.kpIdSet],
               questions: [...chEntry.questionMap.values()],
-              count: chEntry.uniqueIds.size
+              count: effectiveChapCount
             });
           });
         });
@@ -430,9 +446,9 @@
             chapterCards.push(`
               <div class="nav-chapter-group-card ${isGroupActive ? 'is-group-selected' : ''}" data-group-key="${escapeNavText(ch.groupKey)}">
                 <div class="nav-chapter-header-row">
-                  <button type="button" class="chapter-tree-btn nav-chapter-select-btn ${isGroupActive ? 'is-active' : ''}" data-chapter="${escapeNavText(ch.groupKey)}" title="点击筛选「${escapeNavText(ch.title)}」整章共 ${ch.uniqueIds.size} 题">
+                  <button type="button" class="chapter-tree-btn nav-chapter-select-btn ${isGroupActive ? 'is-active' : ''}" data-chapter="${escapeNavText(ch.groupKey)}" title="点击筛选「${escapeNavText(ch.title)}」整章共 ${ch.displayCount ?? ch.uniqueIds.size} 题">
                     <span class="truncate">${escapeNavText(ch.title)}</span>
-                    <span class="nav-chapter-group-badge">${ch.uniqueIds.size} 题</span>
+                    <span class="nav-chapter-group-badge">${ch.displayCount ?? ch.uniqueIds.size} 题</span>
                   </button>
                   <button type="button" class="nav-chapter-expand-btn" data-toggle-group="${escapeNavText(ch.groupKey)}" aria-label="展开或收起考点" title="展开/收起本章 ${ch.kps.length} 个考点">
                     <svg class="w-3.5 h-3.5 transition-transform duration-150 ${isExpanded ? '' : '-rotate-90'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -463,9 +479,12 @@
             const semHeader = (searchKw || selectedGradePill === 'all')
               ? `${escapeNavText(grade)} · ${escapeNavText(semester)}`
               : `${escapeNavText(semester)}`;
+            const effectiveSemCount = (bootstrapNavIndex && bootstrapNavIndex.sem && semEntry.semKey && bootstrapNavIndex.sem[semEntry.semKey])
+              ? bootstrapNavIndex.sem[semEntry.semKey]
+              : semEntry.uniqueIds.size;
             semesterBlocks.push(`
               <div class="mb-3 last:mb-0">
-                <div class="nav-semester-label"><span>${semHeader}</span><span>${semEntry.uniqueIds.size} 题</span></div>
+                <div class="nav-semester-label"><span>${semHeader}</span><span>${effectiveSemCount} 题</span></div>
                 <div class="space-y-1.5">${chapterCards.join('')}</div>
               </div>
             `);

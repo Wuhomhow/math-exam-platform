@@ -548,6 +548,19 @@
           const textSpan = btn.querySelector('.analysis-btn-text');
           if (!panel) return;
           const isHidden = panel.classList.contains('hidden');
+          const refreshGraphPanel = () => {
+            const qObj = Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK.find(item => item.id === id) : null;
+            if (!qObj) return;
+            panel.innerHTML = typeof window.renderQuestionAnalysisBoxHtml === 'function'
+              ? window.renderQuestionAnalysisBoxHtml(qObj)
+              : panel.innerHTML;
+            if (typeof renderMath === 'function') renderMath(panel);
+          };
+          if (isHidden && !(typeof isPhysicsSubject === 'function' && isPhysicsSubject()) && !window.__MATH_EXPLANATIONS_LOADED__ && typeof window.ensureMathExplanationsLoaded === 'function') {
+            window.ensureMathExplanationsLoaded().then(() => {
+              if (!panel.classList.contains('hidden')) refreshGraphPanel();
+            }).catch(() => {});
+          }
           panel.classList.toggle('hidden', !isHidden);
           if (textSpan) textSpan.textContent = isHidden ? '收起答案解析' : '查看答案解析';
         });

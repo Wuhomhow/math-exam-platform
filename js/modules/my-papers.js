@@ -1329,8 +1329,11 @@
 
     wrap.querySelector('#mpQuickPeekOverlay')?.addEventListener('click', close);
     wrap.querySelector('#mpQuickPeekClose')?.addEventListener('click', close);
-    wrap.querySelector('#mpQuickPeekAnswerToggle')?.addEventListener('change', e => {
+    wrap.querySelector('#mpQuickPeekAnswerToggle')?.addEventListener('change', async e => {
       showAnswers = Boolean(e.target.checked);
+      if (showAnswers && pSub === 'math' && !window.__MATH_EXPLANATIONS_LOADED__ && typeof window.ensureMathExplanationsLoaded === 'function') {
+        try { await window.ensureMathExplanationsLoaded(); } catch (_) {}
+      }
       renderQuestions();
     });
     wrap.querySelector('#mpQuickPeekShareBtn')?.addEventListener('click', () => {

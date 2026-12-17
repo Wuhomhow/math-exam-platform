@@ -165,7 +165,7 @@
   },
   "ch15_1_2_1": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_2": {
     "sectionId": "g8_c15_s1_2",
@@ -173,7 +173,7 @@
   },
   "ch15_1_2_6": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_8": {
     "sectionId": "g8_c15_s1_2",
@@ -193,7 +193,7 @@
   },
   "ch15_3_1_4": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_8": {
     "sectionId": "g8_c15_s3_1",
@@ -217,7 +217,7 @@
   },
   "g8_df_mid_q8": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "g8_lh_mid_q10": {
     "sectionId": "g8_c15_s3_1",
@@ -261,7 +261,7 @@
   },
   "ch15_3_5_11": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_5_12": {
     "sectionId": "g8_c15_s3_3",
@@ -321,19 +321,19 @@
   },
   "jjym_q3": {
     "sectionId": "g8_c15_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "jjym_q5": {
     "sectionId": "g8_c15_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "jjym_q8": {
     "sectionId": "g8_c15_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "jjym_q9": {
     "sectionId": "g8_c15_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_test_b_q1": {
     "sectionId": "g8_c15_fallback",
@@ -441,15 +441,15 @@
   },
   "ch15_1_1_b_q10": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_b_q13": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_b_q15": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_g_q3": {
     "sectionId": "g8_c15_s1_1",
@@ -465,15 +465,15 @@
   },
   "ch15_1_1_g_q10": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_g_q11": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_g_q13": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_g_q14": {
     "sectionId": "g8_c15_s1_1",
@@ -485,7 +485,7 @@
   },
   "ch15_1_2_l1_b_q12": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_b_q13": {
     "sectionId": "g8_c15_s1_2",
@@ -577,7 +577,7 @@
   },
   "ch15_1_2_l2_g_q4": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l2_g_q5": {
     "sectionId": "g8_c15_s1_2",
@@ -1329,15 +1329,15 @@
   },
   "ch16_1_1_9": {
     "sectionId": "g8_c16_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_1_1_14": {
     "sectionId": "g8_c16_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_1_1_15": {
     "sectionId": "g8_c16_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "g8_df_mid_q18": {
     "sectionId": "g8_c16_s1",
@@ -1345,11 +1345,11 @@
   },
   "ch16_1_2_3": {
     "sectionId": "g8_c16_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_1_2_4": {
     "sectionId": "g8_c16_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_1_2_5": {
     "sectionId": "g8_c16_s1",
@@ -1364,12 +1364,12 @@
     "pedagogyTag": "comprehensive"
   },
   "ch16_1_2_14": {
-    "sectionId": "g8_c16_s1",
+    "sectionId": "g8_c16_s2",
     "pedagogyTag": "procedural_bank"
   },
   "ch16_2_1_2": {
-    "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_1_5": {
     "sectionId": "g8_c16_s2",
@@ -1393,11 +1393,11 @@
   },
   "ch16_2_1_17": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_5": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_7": {
     "sectionId": "g8_c16_s2",
@@ -1409,19 +1409,19 @@
   },
   "ch16_2_3_3": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_5": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_6": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_9": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_10": {
     "sectionId": "g8_c16_s2",
@@ -1433,11 +1433,11 @@
   },
   "ch16_2_3_12": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_14": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_15": {
     "sectionId": "g8_c16_s2",
@@ -1449,11 +1449,11 @@
   },
   "ch16_2_4_4": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_4_8": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_4_9": {
     "sectionId": "g8_c16_s2",
@@ -1461,11 +1461,11 @@
   },
   "ch16_2_5_5": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_q2": {
     "sectionId": "g8_c16_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_q5": {
     "sectionId": "g8_c16_s3_1",
@@ -1473,7 +1473,7 @@
   },
   "ch16_3_1_q6": {
     "sectionId": "g8_c16_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_q7": {
     "sectionId": "g8_c16_s3_1",
@@ -1501,7 +1501,7 @@
   },
   "ch16_3_2_q11": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_q12": {
     "sectionId": "g8_c16_s3_2",
@@ -1509,7 +1509,7 @@
   },
   "ch16_3_2_q14": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_q15": {
     "sectionId": "g8_c16_s3_2",
@@ -1517,7 +1517,7 @@
   },
   "ch16_3_2_2_q4": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_2_q5": {
     "sectionId": "g8_c16_s3_2",
@@ -1540,36 +1540,36 @@
     "pedagogyTag": "comprehensive"
   },
   "ch16_test_b_q1": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q2": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q3": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s3_1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q5": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s3_1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q6": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s3_2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q7": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q8": {
     "sectionId": "g8_c16_fallback",
     "pedagogyTag": "comprehensive"
   },
   "ch16_test_b_q10": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q11": {
     "sectionId": "g8_c16_fallback",
@@ -1580,36 +1580,36 @@
     "pedagogyTag": "comprehensive"
   },
   "ch16_test_b_q14": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q15": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s3_1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q16": {
     "sectionId": "g8_c16_fallback",
     "pedagogyTag": "comprehensive"
   },
   "ch16_test_b_q17": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q18": {
     "sectionId": "g8_c16_fallback",
     "pedagogyTag": "comprehensive"
   },
   "ch16_test_b_q19": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q20": {
     "sectionId": "g8_c16_fallback",
     "pedagogyTag": "comprehensive"
   },
   "ch16_test_b_q21": {
-    "sectionId": "g8_c16_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c16_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_test_b_q22": {
     "sectionId": "g8_c16_fallback",
@@ -1720,76 +1720,76 @@
     "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q1": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q2": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q3": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q4": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q5": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q6": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q7": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q8": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q10": {
     "sectionId": "g8_c17_fallback",
     "pedagogyTag": "comprehensive"
   },
   "ch17_test_b_q11": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q12": {
     "sectionId": "g8_c17_fallback",
     "pedagogyTag": "comprehensive"
   },
   "ch17_test_b_q13": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q14": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q15": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q17": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q18": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q19": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q20": {
-    "sectionId": "g8_c17_fallback",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_test_b_q21": {
     "sectionId": "g8_c17_fallback",
@@ -1849,11 +1849,11 @@
   },
   "ch18_1_3_q15": {
     "sectionId": "g8_c18_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_1_4_q4": {
     "sectionId": "g8_c18_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_1_4_q9": {
     "sectionId": "g8_c18_s1",
@@ -1861,15 +1861,15 @@
   },
   "ch18_2_1_q4": {
     "sectionId": "g8_c18_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_1_q2": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_2_q2": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_2_q3": {
     "sectionId": "g8_c18_s3",
@@ -1877,11 +1877,11 @@
   },
   "ch18_3_2_q5": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_2_q7": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_2_q8": {
     "sectionId": "g8_c18_s3",
@@ -1889,7 +1889,7 @@
   },
   "ch18_3_3_q5": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_3_q6": {
     "sectionId": "g8_c18_s3",
@@ -5061,7 +5061,7 @@
   },
   "ch18_1_1_g_q1": {
     "sectionId": "g8_c18_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_1_1_g_q2": {
     "sectionId": "g8_c18_s1",
@@ -5089,7 +5089,7 @@
   },
   "ch18_1_1_t_q8": {
     "sectionId": "g8_c18_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_1_1_t_q13": {
     "sectionId": "g8_c18_s1",
@@ -5097,7 +5097,7 @@
   },
   "ch18_1_1_t_q14": {
     "sectionId": "g8_c18_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_1_1_t_q15": {
     "sectionId": "g8_c18_s1",
@@ -5113,7 +5113,7 @@
   },
   "ch18_1_2_l1_g_q10": {
     "sectionId": "g8_c18_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_1_2_l1_g_q14": {
     "sectionId": "g8_c18_s1",
@@ -5125,7 +5125,7 @@
   },
   "ch18_1_2_l1_t_q10": {
     "sectionId": "g8_c18_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_1_2_l1_t_q13": {
     "sectionId": "g8_c18_s1",
@@ -5137,7 +5137,7 @@
   },
   "ch18_1_2_l2_t_q5": {
     "sectionId": "g8_c18_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "quad25_2_9": {
     "sectionId": "g9_c25_s2",
@@ -5153,19 +5153,19 @@
   },
   "ch18_2_l1_b_q15": {
     "sectionId": "g8_c18_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_2_l1_g_q4": {
     "sectionId": "g8_c18_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_2_l1_g_q5": {
     "sectionId": "g8_c18_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_2_l1_g_q8": {
     "sectionId": "g8_c18_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_2_l1_g_q15": {
     "sectionId": "g8_c18_s2",
@@ -5173,11 +5173,11 @@
   },
   "ch18_2_l1_t_q2": {
     "sectionId": "g8_c18_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_2_l1_t_q3": {
     "sectionId": "g8_c18_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_2_l1_t_q13": {
     "sectionId": "g8_c18_s2",
@@ -5185,7 +5185,7 @@
   },
   "ch18_2_l1_t_q14": {
     "sectionId": "g8_c18_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_2_l1_t_q15": {
     "sectionId": "g8_c18_s2",
@@ -5193,23 +5193,23 @@
   },
   "ch18_3_l1_g_q10": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l1_g_q12": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l1_g_q13": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l1_t_q3": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l1_t_q5": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l1_t_q10": {
     "sectionId": "g8_c18_s3",
@@ -5217,7 +5217,7 @@
   },
   "ch18_3_l1_t_q12": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l1_t_q13": {
     "sectionId": "g8_c18_s3",
@@ -5229,55 +5229,55 @@
   },
   "ch18_3_l2_b_q5": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_b_q8": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_b_q10": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_g_q2": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_g_q3": {
-    "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c18_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_g_q4": {
-    "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c18_s2",
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_g_q5": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_g_q6": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_g_q9": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_g_q10": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_g_q15": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_t_q1": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_t_q2": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_t_q5": {
     "sectionId": "g8_c18_s3",
@@ -5297,7 +5297,7 @@
   },
   "ch18_3_l2_t_q9": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_t_q10": {
     "sectionId": "g8_c18_s3",
@@ -5305,7 +5305,7 @@
   },
   "ch18_3_l2_t_q11": {
     "sectionId": "g8_c18_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_3_l2_t_q14": {
     "sectionId": "g8_c18_s3",
@@ -5317,111 +5317,111 @@
   },
   "ch18_4_l1_b_q15": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_g_q3": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_g_q9": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_g_q14": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_g_q15": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_t_q2": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_t_q3": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_t_q7": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_t_q8": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_t_q9": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_t_q11": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_t_q14": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l1_t_q15": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_b_q12": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_b_q14": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_b_q15": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_g_q5": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_g_q6": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_g_q10": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_g_q11": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_g_q12": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_g_q13": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_g_q14": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_g_q15": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q2": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q3": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q4": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q5": {
     "sectionId": "g8_c18_s4",
@@ -5429,31 +5429,31 @@
   },
   "ch18_4_l2_t_q6": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q8": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q9": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q11": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q12": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q13": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q14": {
     "sectionId": "g8_c18_s4",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_4_l2_t_q15": {
     "sectionId": "g8_c18_s4",
@@ -5461,67 +5461,67 @@
   },
   "ch18_5_l1_b_q3": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_g_q3": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_g_q14": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_g_q15": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_t_q3": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_t_q6": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_t_q11": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_t_q12": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_t_q13": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l1_t_q14": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q1": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q2": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q3": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q4": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q5": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q6": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q7": {
     "sectionId": "g8_c18_s5",
@@ -5533,11 +5533,11 @@
   },
   "ch18_5_l2_t_q9": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q10": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q11": {
     "sectionId": "g8_c18_s5",
@@ -5545,7 +5545,7 @@
   },
   "ch18_5_l2_t_q12": {
     "sectionId": "g8_c18_s5",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch18_5_l2_t_q13": {
     "sectionId": "g8_c18_s5",
@@ -5561,27 +5561,27 @@
   },
   "ch16_2_2_6": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_14": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_12": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_11": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_4": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_1_1_g_q5": {
     "sectionId": "g8_c16_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_1_1_g_q15": {
     "sectionId": "g8_c16_s1",
@@ -5589,15 +5589,15 @@
   },
   "ch16_1_2_g_q2": {
     "sectionId": "g8_c16_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_1_b_q9": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_1_g_q9": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_1_g_q10": {
     "sectionId": "g8_c16_s2",
@@ -5609,23 +5609,23 @@
   },
   "ch16_2_2_b_q4": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_b_q5": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_g_q2": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_g_q4": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_g_q5": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_2_g_q9": {
     "sectionId": "g8_c16_s2",
@@ -5637,35 +5637,35 @@
   },
   "ch16_2_2_g_q15": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_b_q4": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_b_q5": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_b_q15": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_g_q4": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_g_q5": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_g_q7": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_g_q9": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_g_q10": {
     "sectionId": "g8_c16_s2",
@@ -5673,11 +5673,11 @@
   },
   "ch16_2_3_g_q13": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_g_q14": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_3_g_q15": {
     "sectionId": "g8_c16_s2",
@@ -5685,11 +5685,11 @@
   },
   "ch16_2_4_b_q14": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_4_g_q13": {
     "sectionId": "g8_c16_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_2_4_g_q15": {
     "sectionId": "g8_c16_s2",
@@ -6181,7 +6181,7 @@
   },
   "ch13_1_b_q10": {
     "sectionId": "g8_c13_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_1_b_q22": {
     "sectionId": "g8_c13_s1",
@@ -6205,7 +6205,7 @@
   },
   "ch13_1_t_q6": {
     "sectionId": "g8_c13_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_1_t_q11": {
     "sectionId": "g8_c13_s1",
@@ -6225,35 +6225,35 @@
   },
   "ch13_2_1_b_q22": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_g_q9": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_g_q12": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_g_q18": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q4": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q5": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q8": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q9": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q10": {
     "sectionId": "g8_c13_s2_1",
@@ -6261,11 +6261,11 @@
   },
   "ch13_2_1_t_q12": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q13": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q14": {
     "sectionId": "g8_c13_s2_1",
@@ -6273,7 +6273,7 @@
   },
   "ch13_2_1_t_q15": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q16": {
     "sectionId": "g8_c13_s2_1",
@@ -6281,7 +6281,7 @@
   },
   "ch13_2_1_t_q17": {
     "sectionId": "g8_c13_s2_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_1_t_q18": {
     "sectionId": "g8_c13_s2_1",
@@ -6289,11 +6289,11 @@
   },
   "ch13_2_2_b_q5": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_b_q11": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_b_q13": {
     "sectionId": "g8_c13_s2_2",
@@ -6305,19 +6305,19 @@
   },
   "ch13_2_2_b_q18": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_b_q19": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_b_q20": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_b_q22": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_g_q9": {
     "sectionId": "g8_c13_s2_2",
@@ -6325,11 +6325,11 @@
   },
   "ch13_2_2_g_q13": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_g_q19": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_g_q21": {
     "sectionId": "g8_c13_s2_2",
@@ -6353,7 +6353,7 @@
   },
   "ch13_2_2_t_q18": {
     "sectionId": "g8_c13_s2_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_2_2_t_q23": {
     "sectionId": "g8_c13_s2_2",
@@ -6365,7 +6365,7 @@
   },
   "ch13_3_1_l1_b_q23": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l1_g_q5": {
     "sectionId": "g8_c13_s3",
@@ -6377,11 +6377,11 @@
   },
   "ch13_3_1_l1_g_q22": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l1_t_q1": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l1_t_q3": {
     "sectionId": "g8_c13_s3",
@@ -6413,11 +6413,11 @@
   },
   "ch13_3_1_l1_t_q18": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l1_t_q21": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l1_t_q23": {
     "sectionId": "g8_c13_s3",
@@ -6429,7 +6429,7 @@
   },
   "ch13_3_1_l2_b_q23": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l2_g_q9": {
     "sectionId": "g8_c13_s3",
@@ -6441,19 +6441,19 @@
   },
   "ch13_3_1_l2_g_q18": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l2_t_q6": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l2_t_q14": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l2_t_q15": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_1_l2_t_q16": {
     "sectionId": "g8_c13_s3",
@@ -6485,15 +6485,15 @@
   },
   "ch13_3_2_g_q17": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_2_g_q19": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_2_g_q20": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_2_t_q3": {
     "sectionId": "g8_c13_s3",
@@ -6509,11 +6509,11 @@
   },
   "ch13_3_2_t_q21": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_2_t_q22": {
     "sectionId": "g8_c13_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch13_3_2_t_q23": {
     "sectionId": "g8_c13_s3",
@@ -6521,11 +6521,11 @@
   },
   "ch14_1_b_q5": {
     "sectionId": "g8_c14_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_1_b_q8": {
     "sectionId": "g8_c14_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_1_t_q22": {
     "sectionId": "g8_c14_s2",
@@ -6537,7 +6537,7 @@
   },
   "ch14_2_l1_b_q8": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_2_l1_g_q16": {
     "sectionId": "g8_c14_s3",
@@ -6581,7 +6581,7 @@
   },
   "ch14_2_l2_t_q9": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_2_l2_t_q21": {
     "sectionId": "g8_c14_s3",
@@ -6601,7 +6601,7 @@
   },
   "ch14_2_l3_g_q17": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_2_l3_t_q9": {
     "sectionId": "g8_c14_s3",
@@ -6617,11 +6617,11 @@
   },
   "ch14_2_l4_g_q23": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_2_l4_t_q7": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_2_l4_t_q10": {
     "sectionId": "g8_c14_s3",
@@ -6629,7 +6629,7 @@
   },
   "ch14_2_l4_t_q14": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_2_l4_t_q15": {
     "sectionId": "g8_c14_s3",
@@ -6637,11 +6637,11 @@
   },
   "ch14_2_l4_t_q20": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_2_l5_g_q23": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_2_l5_t_q8": {
     "sectionId": "g8_c14_s3",
@@ -6653,15 +6653,15 @@
   },
   "ch14_2_l5_t_q23": {
     "sectionId": "g8_c14_s3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_3_l1_t_q3": {
     "sectionId": "g8_c14_s7",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_3_l1_t_q5": {
     "sectionId": "g8_c14_s7",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_3_l1_t_q8": {
     "sectionId": "g8_c14_s7",
@@ -6669,7 +6669,7 @@
   },
   "ch14_3_l1_t_q9": {
     "sectionId": "g8_c14_s7",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_3_l1_t_q15": {
     "sectionId": "g8_c14_s7",
@@ -6689,7 +6689,7 @@
   },
   "ch14_3_l2_g_q21": {
     "sectionId": "g8_c14_s7",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch14_3_l2_g_q23": {
     "sectionId": "g8_c14_s7",
@@ -6705,15 +6705,15 @@
   },
   "ch15_1_1_t2_q1": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_t2_q2": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_t2_q3": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_t2_q4": {
     "sectionId": "g8_c15_s1_1",
@@ -6721,11 +6721,11 @@
   },
   "ch15_1_1_t2_q5": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_t2_q6": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_t2_q7": {
     "sectionId": "g8_c15_s1_1",
@@ -6745,7 +6745,7 @@
   },
   "ch15_1_1_t2_q11": {
     "sectionId": "g8_c15_s1_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_1_t2_q12": {
     "sectionId": "g8_c15_s1_1",
@@ -6765,39 +6765,39 @@
   },
   "ch15_1_2_l1_t_q1": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q2": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q3": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q4": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q5": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q6": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q7": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q8": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q9": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l1_t_q10": {
     "sectionId": "g8_c15_s1_2",
@@ -6825,7 +6825,7 @@
   },
   "ch15_1_2_l2_t_q1": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l2_t_q2": {
     "sectionId": "g8_c15_s1_2",
@@ -6833,7 +6833,7 @@
   },
   "ch15_1_2_l2_t_q3": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l2_t_q4": {
     "sectionId": "g8_c15_s1_2",
@@ -6841,11 +6841,11 @@
   },
   "ch15_1_2_l2_t_q5": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l2_t_q6": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l2_t_q7": {
     "sectionId": "g8_c15_s1_2",
@@ -6861,7 +6861,7 @@
   },
   "ch15_1_2_l2_t_q10": {
     "sectionId": "g8_c15_s1_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_1_2_l2_t_q11": {
     "sectionId": "g8_c15_s1_2",
@@ -6921,15 +6921,15 @@
   },
   "ch15_2_l2_g_q3": {
     "sectionId": "g8_c15_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_2_l2_g_q5": {
     "sectionId": "g8_c15_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_2_l2_t_q2": {
     "sectionId": "g8_c15_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_2_l2_t_q3": {
     "sectionId": "g8_c15_s2",
@@ -6937,7 +6937,7 @@
   },
   "ch15_2_l2_t_q4": {
     "sectionId": "g8_c15_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_2_l2_t_q5": {
     "sectionId": "g8_c15_s2",
@@ -6945,11 +6945,11 @@
   },
   "ch15_2_l2_t_q8": {
     "sectionId": "g8_c15_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_2_l2_t_q9": {
     "sectionId": "g8_c15_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_2_l2_t_q10": {
     "sectionId": "g8_c15_s2",
@@ -6957,35 +6957,35 @@
   },
   "ch15_2_l2_t_q14": {
     "sectionId": "g8_c15_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_2_l2_t_q15": {
     "sectionId": "g8_c15_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_b_q1": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_b_q2": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_b_q4": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_g_q4": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_g_q6": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_g_q8": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_g_q12": {
     "sectionId": "g8_c15_s3_1",
@@ -6993,15 +6993,15 @@
   },
   "ch15_3_1_l1_g_q14": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_t_q1": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_t_q2": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_t_q4": {
     "sectionId": "g8_c15_s3_1",
@@ -7009,15 +7009,15 @@
   },
   "ch15_3_1_l1_t_q6": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_t_q7": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_t_q9": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_t_q10": {
     "sectionId": "g8_c15_s3_1",
@@ -7029,11 +7029,11 @@
   },
   "ch15_3_1_l1_t_q12": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_t_q13": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l1_t_q14": {
     "sectionId": "g8_c15_s3_1",
@@ -7045,19 +7045,19 @@
   },
   "ch15_3_1_l2_b_q1": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_b_q4": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_b_q8": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_b_q9": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_b_q10": {
     "sectionId": "g8_c15_s3_1",
@@ -7065,11 +7065,11 @@
   },
   "ch15_3_1_l2_b_q14": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_g_q2": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_g_q3": {
     "sectionId": "g8_c15_s3_1",
@@ -7077,7 +7077,7 @@
   },
   "ch15_3_1_l2_g_q4": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_g_q6": {
     "sectionId": "g8_c15_s3_1",
@@ -7085,15 +7085,15 @@
   },
   "ch15_3_1_l2_g_q7": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_g_q8": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_g_q10": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_g_q12": {
     "sectionId": "g8_c15_s3_1",
@@ -7105,7 +7105,7 @@
   },
   "ch15_3_1_l2_t_q3": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_t_q4": {
     "sectionId": "g8_c15_s3_1",
@@ -7129,7 +7129,7 @@
   },
   "ch15_3_1_l2_t_q11": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_t_q12": {
     "sectionId": "g8_c15_s3_1",
@@ -7137,11 +7137,11 @@
   },
   "ch15_3_1_l2_t_q13": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_t_q14": {
     "sectionId": "g8_c15_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_1_l2_t_q15": {
     "sectionId": "g8_c15_s3_1",
@@ -7149,15 +7149,15 @@
   },
   "ch15_3_2_l1_b_q14": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_g_q3": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_g_q6": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_g_q9": {
     "sectionId": "g8_c15_s3_3",
@@ -7173,23 +7173,23 @@
   },
   "ch15_3_2_l1_g_q13": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_g_q14": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_g_q15": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_t_q1": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_t_q2": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_t_q3": {
     "sectionId": "g8_c15_s3_3",
@@ -7225,7 +7225,7 @@
   },
   "ch15_3_2_l1_t_q11": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l1_t_q12": {
     "sectionId": "g8_c15_s3_3",
@@ -7245,47 +7245,47 @@
   },
   "ch15_3_2_l2_b_q3": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_b_q7": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_g_q1": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_g_q4": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_g_q5": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_g_q6": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_g_q7": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_g_q11": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_g_q15": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_t_q2": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_t_q3": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_t_q4": {
     "sectionId": "g8_c15_s3_3",
@@ -7297,7 +7297,7 @@
   },
   "ch15_3_2_l2_t_q8": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_t_q9": {
     "sectionId": "g8_c15_s3_3",
@@ -7305,7 +7305,7 @@
   },
   "ch15_3_2_l2_t_q10": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_t_q12": {
     "sectionId": "g8_c15_s3_3",
@@ -7313,7 +7313,7 @@
   },
   "ch15_3_2_l2_t_q13": {
     "sectionId": "g8_c15_s3_3",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch15_3_2_l2_t_q14": {
     "sectionId": "g8_c15_s3_3",
@@ -7325,11 +7325,11 @@
   },
   "ch16_3_1_b_q3": {
     "sectionId": "g8_c16_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_b_q4": {
     "sectionId": "g8_c16_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_b_q15": {
     "sectionId": "g8_c16_s3_1",
@@ -7337,11 +7337,11 @@
   },
   "ch16_3_1_g_q2": {
     "sectionId": "g8_c16_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_g_q9": {
     "sectionId": "g8_c16_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_g_q10": {
     "sectionId": "g8_c16_s3_1",
@@ -7353,7 +7353,7 @@
   },
   "ch16_3_1_t_q4": {
     "sectionId": "g8_c16_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_t_q5": {
     "sectionId": "g8_c16_s3_1",
@@ -7369,7 +7369,7 @@
   },
   "ch16_3_1_t_q14": {
     "sectionId": "g8_c16_s3_1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_1_t_q15": {
     "sectionId": "g8_c16_s3_1",
@@ -7381,11 +7381,11 @@
   },
   "ch16_3_2_l1_b_q10": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l1_b_q14": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l1_g_q5": {
     "sectionId": "g8_c16_s3_2",
@@ -7409,7 +7409,7 @@
   },
   "ch16_3_2_l1_t_q3": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l1_t_q4": {
     "sectionId": "g8_c16_s3_2",
@@ -7437,7 +7437,7 @@
   },
   "ch16_3_2_l1_t_q12": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l1_t_q13": {
     "sectionId": "g8_c16_s3_2",
@@ -7453,11 +7453,11 @@
   },
   "ch16_3_2_l2_b_q10": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l2_g_q4": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l2_g_q5": {
     "sectionId": "g8_c16_s3_2",
@@ -7481,7 +7481,7 @@
   },
   "ch16_3_2_l2_g_q14": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l2_g_q15": {
     "sectionId": "g8_c16_s3_2",
@@ -7493,15 +7493,15 @@
   },
   "ch16_3_2_l2_t_q6": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l2_t_q7": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l2_t_q8": {
     "sectionId": "g8_c16_s3_2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch16_3_2_l2_t_q9": {
     "sectionId": "g8_c16_s3_2",
@@ -7537,11 +7537,11 @@
   },
   "ch17_1_l2_b_q15": {
     "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_1_l2_g_q3": {
     "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_1_l2_g_q4": {
     "sectionId": "g8_c17_s1",
@@ -7549,11 +7549,11 @@
   },
   "ch17_1_l2_g_q12": {
     "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_1_l2_g_q13": {
     "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_1_l2_g_q14": {
     "sectionId": "g8_c17_s1",
@@ -7573,19 +7573,19 @@
   },
   "ch17_1_l2_t_q10": {
     "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_1_l2_t_q11": {
     "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_1_l2_t_q12": {
     "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_1_l2_t_q13": {
     "sectionId": "g8_c17_s1",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_1_l2_t_q14": {
     "sectionId": "g8_c17_s1",
@@ -7597,15 +7597,15 @@
   },
   "ch17_2_l1_b_q14": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l1_g_q4": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l1_g_q5": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l1_g_q10": {
     "sectionId": "g8_c17_s2",
@@ -7625,11 +7625,11 @@
   },
   "ch17_2_l1_t_q2": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l1_t_q3": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l1_t_q4": {
     "sectionId": "g8_c17_s2",
@@ -7653,7 +7653,7 @@
   },
   "ch17_2_l1_t_q14": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l1_t_q15": {
     "sectionId": "g8_c17_s2",
@@ -7713,11 +7713,11 @@
   },
   "ch17_2_l3_b_q10": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l3_b_q11": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l3_g_q4": {
     "sectionId": "g8_c17_s2",
@@ -7725,15 +7725,15 @@
   },
   "ch17_2_l3_g_q8": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l3_g_q9": {
     "sectionId": "g8_c17_s2",
     "pedagogyTag": "comprehensive"
   },
   "ch17_2_l3_g_q10": {
-    "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "sectionId": "g8_c17_s1",
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l3_g_q11": {
     "sectionId": "g8_c17_s2",
@@ -7761,7 +7761,7 @@
   },
   "ch17_2_l3_t_q8": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l3_t_q9": {
     "sectionId": "g8_c17_s2",
@@ -7777,7 +7777,7 @@
   },
   "ch17_2_l3_t_q13": {
     "sectionId": "g8_c17_s2",
-    "pedagogyTag": "comprehensive"
+    "pedagogyTag": "procedural_bank"
   },
   "ch17_2_l3_t_q14": {
     "sectionId": "g8_c17_s2",

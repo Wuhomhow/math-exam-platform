@@ -56,6 +56,11 @@ function getDifficultyBadgeClass(diff) {
     }
     // On-demand lazy module loader with caching (keeps initial page load light)
     const _lazyScriptCache = new Map();
+    function withDataVersion(src) {
+      const ver = window.__MATH_DATA_VERSION__;
+      if (!ver || !src || !src.startsWith('js/data/') || src.includes('?')) return src;
+      return `${src}?v=${ver}`;
+    }
     function setLazyLoadingStatus(targetId, message, active) {
       const target = document.getElementById(targetId);
       if (!target) return;
@@ -74,43 +79,70 @@ function getDifficultyBadgeClass(diff) {
       }
     }
     function loadScriptAssetOnce(src) {
-      if (_lazyScriptCache.has(src)) return _lazyScriptCache.get(src);
-      const existing = document.querySelector(`script[src="${src}"]`);
+      const effectiveSrc = withDataVersion(src);
+      if (_lazyScriptCache.has(effectiveSrc)) return _lazyScriptCache.get(effectiveSrc);
+      const existing = document.querySelector(`script[src="${effectiveSrc}"], script[src="${src}"]`);
       if (existing && existing.dataset.loaded === 'true') {
         const done = Promise.resolve();
-        _lazyScriptCache.set(src, done);
+        _lazyScriptCache.set(effectiveSrc, done);
         return done;
       }
       const promise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = src;
-        script.async = false;
+        script.src = effectiveSrc;
+        script.async = true;
         script.onload = () => {
           script.dataset.loaded = 'true';
           resolve();
         };
         script.onerror = () => {
-          _lazyScriptCache.delete(src);
+          _lazyScriptCache.delete(effectiveSrc);
           if (script.parentNode) script.parentNode.removeChild(script);
-          reject(new Error(`Failed to load module: ${src}`));
+          reject(new Error(`Failed to load module: ${effectiveSrc}`));
         };
         document.body.appendChild(script);
       });
-      _lazyScriptCache.set(src, promise);
+      _lazyScriptCache.set(effectiveSrc, promise);
       return promise;
     }
+
+    let _mathExplanationsPromise = null;
+    function ensureMathExplanationsLoaded() {
+      if (window.__MATH_EXPLANATIONS_LOADED__) return Promise.resolve();
+      if (typeof isPhysicsSubject === 'function' && isPhysicsSubject()) return Promise.resolve();
+      if (typeof isEnglishSubject === 'function' && isEnglishSubject()) return Promise.resolve();
+      if (_mathExplanationsPromise) return _mathExplanationsPromise;
+      _mathExplanationsPromise = loadScriptAssetOnce('js/data/questions-explanations.js')
+        .then(() => {
+          window.__MATH_EXPLANATIONS_LOADED__ = true;
+          if (typeof window.clearSimilarityCache === 'function') window.clearSimilarityCache();
+        })
+        .catch((err) => {
+          _mathExplanationsPromise = null;
+          console.error(err);
+          throw err;
+        });
+      return _mathExplanationsPromise;
+    }
+    window.ensureMathExplanationsLoaded = ensureMathExplanationsLoaded;
 
     let _fullMathBankPromise = null;
     function ensureFullMathBankLoaded() {
       if (window.__MATH_FULL_BANK_LOADED__) return Promise.resolve();
       if (_fullMathBankPromise) return _fullMathBankPromise;
-      const assets = [
-        'js/data/questions.js',
+      const loadLiteOrFull = () => loadScriptAssetOnce('js/data/questions-lite.js').catch(() => {
+        window.__MATH_EXPLANATIONS_LOADED__ = true;
+        return loadScriptAssetOnce('js/data/questions.js');
+      });
+      const otherAssets = [
         'js/data/question-knowledge.js',
         'js/data/knowledge-relations.js',
         'js/data/question-catalog-map.js'
       ];
-      _fullMathBankPromise = Promise.all(assets.map(src => loadScriptAssetOnce(src))).then(() => {
+      _fullMathBankPromise = Promise.all([
+        loadLiteOrFull(),
+        ...otherAssets.map(src => loadScriptAssetOnce(src))
+      ]).then(() => {
         window.__MATH_FULL_BANK_LOADED__ = true;
         const loadedBank = window.QUESTION_BANK;
         if (typeof window.normalizeMissingOptionLetters === 'function') {
@@ -237,7 +269,11 @@ function getDifficultyBadgeClass(diff) {
       }
       if (_spotlightPromise) return _spotlightPromise;
       _spotlightPromise = (async () => {
-        await loadScriptAssetOnce('js/modules/spotlight-ink.js');
+        const isMathSub = !(typeof isPhysicsSubject === 'function' && isPhysicsSubject()) && !(typeof isEnglishSubject === 'function' && isEnglishSubject());
+        await Promise.all([
+          loadScriptAssetOnce('js/modules/spotlight-ink.js'),
+          isMathSub ? ensureMathExplanationsLoaded().catch(() => {}) : Promise.resolve()
+        ]);
         await loadScriptAssetOnce('js/modules/spotlight.js?v=20261216');
         return window.ClassroomSpotlight;
       })().catch((err) => {
@@ -388,10 +424,11 @@ function getDifficultyBadgeClass(diff) {
         if (wasPhysics && window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS) {
           window.PROCEDURAL_DYNAMIC_DEMOS = window.PHYSICS_PROCEDURAL_DYNAMIC_DEMOS;
         }
-        // 并行加载：完整数学题库/程序性数据（如未就绪） + procedural-view.js + 当前小节 JSON 分片
+        // 并行加载：完整数学题库/程序性数据/详解包（如未就绪） + procedural-view.js + 当前小节 JSON 分片
         await Promise.all([
           !wasPhysics ? ensureFullMathBankLoaded() : Promise.resolve(),
           !wasPhysics ? ensureProceduralDataLoaded() : Promise.resolve(),
+          !wasPhysics ? ensureMathExplanationsLoaded().catch(() => {}) : Promise.resolve(),
           loadScriptAssetOnce('js/modules/procedural/procedural-view.js'),
           pid ? loadProceduralDemoById(pid) : Promise.resolve()
         ]);
@@ -430,9 +467,13 @@ function getDifficultyBadgeClass(diff) {
 
     let _docxExportPromise = null;
     function ensureDocxExportLoaded() {
-      if (typeof window.exportWordDoc === 'function' || typeof exportWordDoc === 'function') return Promise.resolve();
+      const needMathExp = !(typeof isPhysicsSubject === 'function' && isPhysicsSubject()) && !(typeof isEnglishSubject === 'function' && isEnglishSubject()) && !window.__MATH_EXPLANATIONS_LOADED__;
+      if ((typeof window.exportWordDoc === 'function' || typeof exportWordDoc === 'function') && !needMathExp) return Promise.resolve();
       if (_docxExportPromise) return _docxExportPromise;
-      _docxExportPromise = loadScriptAssetOnce('js/modules/docx-export.js').catch((err) => {
+      _docxExportPromise = Promise.all([
+        loadScriptAssetOnce('js/modules/docx-export.js'),
+        needMathExp ? ensureMathExplanationsLoaded().catch(() => {}) : Promise.resolve()
+      ]).then(() => {}).catch((err) => {
         _docxExportPromise = null;
         console.error(err);
         if (typeof showToast === 'function') showToast('Word 导出模块加载失败，请重试', 'warn');
@@ -1665,12 +1706,15 @@ function getDifficultyBadgeClass(diff) {
           `;
         }
 
-        const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" class="max-h-40 max-w-xs h-auto rounded object-contain"></div>` : '';
+        const imgHtml = q.image ? `<div class="my-1.5"><img src="${q.image}" loading="lazy" decoding="async" class="max-h-40 max-w-xs h-auto rounded object-contain"></div>` : '';
 
-        // 举一反三按钮：仅当前题目存在可用变式题时展示，无变式题则隐藏该题按钮
-        const hasSimilar = typeof window.hasSimilarQuestionsFor === 'function'
-          ? window.hasSimilarQuestionsFor(q.id)
-          : (typeof window.getSimilarQuestionsFor === 'function' && window.getSimilarQuestionsFor(q.id, 1).length > 0);
+        // 举一反三按钮：首屏极速态或未加载程序性索引前跳过 O(N) 全库扫描；加载完后精确展示
+        const isMathUnreadyForSim = !isPhySub && (!window.__MATH_FULL_BANK_LOADED__ || !window.__MATH_PROCEDURAL_DATA_LOADED__);
+        const hasSimilar = isMathUnreadyForSim
+          ? Boolean(window.__MATH_BOOTSTRAP_META__?.navIndex)
+          : (typeof window.hasSimilarQuestionsFor === 'function'
+              ? window.hasSimilarQuestionsFor(q.id)
+              : (typeof window.getSimilarQuestionsFor === 'function' && window.getSimilarQuestionsFor(q.id, 1).length > 0));
         const similarBtnHtml = hasSimilar ? `
           <button class="btn-open-similar q-aux-btn" data-id="${q.id}" data-number="${qNumber}">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
@@ -1705,8 +1749,10 @@ function getDifficultyBadgeClass(diff) {
             </div>
 
             <!-- Analysis Accordion Drawer -->
-            <div id="analysis_${q.id}" class="${state.pageAnalysisExpanded ? '' : 'hidden'} q-analysis-panel text-sm space-y-1.5">
-              ${typeof window.renderQuestionAnalysisBoxHtml === 'function' ? window.renderQuestionAnalysisBoxHtml(q) : renderFallbackAnalysisBoxHtml(q)}
+            <div id="analysis_${q.id}" class="${state.pageAnalysisExpanded ? '' : 'hidden'} q-analysis-panel text-sm space-y-1.5" data-rendered="${state.pageAnalysisExpanded ? '1' : '0'}">
+              ${state.pageAnalysisExpanded
+                ? (typeof window.renderQuestionAnalysisBoxHtml === 'function' ? window.renderQuestionAnalysisBoxHtml(q) : renderFallbackAnalysisBoxHtml(q))
+                : ''}
             </div>
 
             <!-- Bottom Actions -->
@@ -1750,15 +1796,54 @@ function getDifficultyBadgeClass(diff) {
         });
       });
 
+      if (state.pageAnalysisExpanded && !isPhySub && !window.__MATH_EXPLANATIONS_LOADED__ && typeof window.ensureMathExplanationsLoaded === 'function') {
+        window.ensureMathExplanationsLoaded().then(() => {
+          if (state.currentView === 'bank' && state.pageAnalysisExpanded) renderQuestionList();
+        }).catch(() => {});
+      }
+
       // Attach event listeners
       container.querySelectorAll('.btn-toggle-analysis').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-id');
           const panel = document.getElementById(`analysis_${id}`);
           const textSpan = btn.querySelector('.analysis-btn-text');
+          if (!panel) return;
           const isHidden = panel.classList.contains('hidden');
+          const renderOnePanel = () => {
+            const qObj = QUESTION_BANK.find(item => item.id === id);
+            if (!qObj) return;
+            panel.innerHTML = typeof window.renderQuestionAnalysisBoxHtml === 'function'
+              ? window.renderQuestionAnalysisBoxHtml(qObj)
+              : renderFallbackAnalysisBoxHtml(qObj);
+            panel.setAttribute('data-rendered', '1');
+            renderMath(panel);
+          };
+          if (isHidden) {
+            const needExp = !(typeof isPhysicsSubject === 'function' && isPhysicsSubject())
+              && !window.__MATH_EXPLANATIONS_LOADED__
+              && typeof window.ensureMathExplanationsLoaded === 'function';
+            if (needExp) {
+              const qObj = QUESTION_BANK.find(item => item.id === id);
+              if (qObj && !qObj.analysis && !qObj.detail) {
+                panel.innerHTML = `<div class="text-xs text-[#6E6E73]">参考答案：<b class="text-[#0071E3]">${formatMathHtml(qObj.answer || '')}</b> · 正在加载详解…</div>`;
+                panel.classList.remove('hidden');
+                if (textSpan) textSpan.textContent = '收起答案解析';
+                renderMath(panel);
+                window.ensureMathExplanationsLoaded().then(() => {
+                  if (!panel.classList.contains('hidden')) renderOnePanel();
+                }).catch(() => {
+                  renderOnePanel();
+                });
+                return;
+              }
+            }
+            if (panel.getAttribute('data-rendered') !== '1') {
+              renderOnePanel();
+            }
+          }
           panel.classList.toggle('hidden', !isHidden);
-          textSpan.textContent = isHidden ? '收起答案解析' : '查看答案解析';
+          if (textSpan) textSpan.textContent = isHidden ? '收起答案解析' : '查看答案解析';
         });
       });
 
@@ -1824,11 +1909,12 @@ function getDifficultyBadgeClass(diff) {
       const modal = document.getElementById('similarQuestionsModal');
       if (!modal) return;
       const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
-      if (!isPhy && (!window.__MATH_FULL_BANK_LOADED__ || !window.__MATH_PROCEDURAL_DATA_LOADED__)) {
+      if (!isPhy && (!window.__MATH_FULL_BANK_LOADED__ || !window.__MATH_PROCEDURAL_DATA_LOADED__ || !window.__MATH_EXPLANATIONS_LOADED__)) {
         if (typeof showToast === 'function') showToast('正在加载完整题库与变式索引…', 'info');
         Promise.all([
           typeof window.ensureFullMathBankLoaded === 'function' ? window.ensureFullMathBankLoaded() : Promise.resolve(),
-          typeof window.ensureProceduralDataLoaded === 'function' ? window.ensureProceduralDataLoaded() : Promise.resolve()
+          typeof window.ensureProceduralDataLoaded === 'function' ? window.ensureProceduralDataLoaded() : Promise.resolve(),
+          typeof window.ensureMathExplanationsLoaded === 'function' ? window.ensureMathExplanationsLoaded() : Promise.resolve()
         ]).then(() => {
           if (typeof isPhysicsSubject === 'function' && isPhysicsSubject()) return;
           openSimilarQuestionsModal(questionId, qNumber, options);
@@ -3336,6 +3422,13 @@ function getDifficultyBadgeClass(diff) {
           });
         }
       };
+
+      const isPhyPaper = !isEnPaper && (isShared ? (shared.subject === 'physics') : (typeof isPhysicsSubject === 'function' && isPhysicsSubject()));
+      if (isTeacher && !isEnPaper && !isPhyPaper && !window.__MATH_EXPLANATIONS_LOADED__ && typeof window.ensureMathExplanationsLoaded === 'function') {
+        window.ensureMathExplanationsLoaded().then(() => {
+          if (state.currentView === 'paper') renderPaper();
+        }).catch(() => {});
+      }
 
       renderSharedPaperBanner(shared);
       renderPaperHeader(isTeacher, shared);

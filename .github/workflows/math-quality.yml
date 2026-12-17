@@ -35,6 +35,12 @@ jobs:
       - name: Check shared CSS theme tokens
         run: python3 scripts/check-css-tokens.py
 
+      - name: Verify generated bootstrap, lite bank & app bundle are in sync
+        run: |
+          python3 scripts/build-questions-bootstrap.py
+          python3 scripts/build-app-bundle.py
+          git diff --exit-code -- js/data/questions-bootstrap.js js/data/questions-lite.js js/data/questions-explanations.js js/app.bundle.js
+
       - name: Build Tailwind CSS and verify generated stylesheet
         run: |
           ./scripts/build-css.sh

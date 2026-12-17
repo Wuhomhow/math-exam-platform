@@ -1006,14 +1006,14 @@
         "id": "g7_c12_s1",
         "code": "12.1",
         "title": "12.1 统计调查",
-        "procedureIds": [],
+        "procedureIds": ["P198", "P199"],
         "fallback": false
       },
       {
         "id": "g7_c12_s2",
         "code": "12.2",
         "title": "12.2 用统计图描述数据",
-        "procedureIds": [],
+        "procedureIds": ["P200", "P201", "P202"],
         "fallback": false
       },
       {

@@ -1,5 +1,6 @@
 // 题典网 · 英语高频词句核心模块 (js/modules/english-vocab.js)
-// 单例闭包封装：100% 保留原版零超纲高频词句交互，严格隔离 DOM/主题/快捷键/语音生命周期。
+// 网页端（桌面端）为「教师课堂版」：极简投影界面，去除个人刷词噪音，聚焦带读、释义、中文提示开关与出词；
+// 手机端（移动端）为「学生版」：纯粹掌上背词体验，聚焦看词查义、收藏/掌握标记与单手切词。
 (function () {
   if (window.EnglishVocabModule) return;
 
@@ -74,7 +75,7 @@
 
   const TOK = /[A-Za-z]+(?:['’][A-Za-z]+)*/g;
   const GL = /(\([^()]*[\u4e00-\u9fff][^()]*\))/;
-  const FL = [['all', '全部'], ['star', '收藏'], ['todo', '未掌握'], ['done', '已掌握']];
+  const FL_STUDENT = [['all', '全部'], ['star', '收藏'], ['todo', '未掌握'], ['done', '已掌握']];
 
   const POS_UNIT_SRC =
     '(?:modal\\s+v\\.|aux\\.\\s*v\\.|(?:n|v|vt|vi|adj|adv|prep|pron|conj|num|art|int|interj|aux|pl|abbr|det|excl|link)\\.)';
@@ -113,17 +114,22 @@
   let tocEl = null;
   let speakingTarget = null;
   let speakFallbackTimer = null;
+  let lastMobileMode = false;
 
-  const EXAMPLE_CLICK_DELAY = 290;
+  const EXAMPLE_CLICK_DELAY = 280;
 
   const $ = (sel) => (root ? root.querySelector(sel) : null);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const plain = (s) => s.replace(/\([^()]*[\u4e00-\u9fff][^()]*\)/g, '').replace(/\s+/g, ' ').trim();
 
+  function isMobileStudent() {
+    return Boolean(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+  }
+
   function isCoarsePointer() {
     return Boolean(
-      (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) ||
-      navigator.maxTouchPoints > 0
+      isMobileStudent() ||
+      (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches)
     );
   }
 
@@ -240,21 +246,7 @@
     activeTipEl = el;
     el.classList.add('is-tip-active');
 
-    const rawTip = el.dataset.tip;
-    const wid = Number(el.dataset.wordId);
-    const canJump = wid > 0 && wid !== st.cur && Boolean(W[wid - 1]);
-    if (canJump && isCoarsePointer()) {
-      tp.innerHTML =
-        '<span class="ev-tip-main">#' + esc(rawTip) + '</span>' +
-        '<button type="button" class="ev-tip-jump" data-jump-id="' + wid + '">跳转 ›</button>';
-      tp.classList.add('is-interactive');
-    } else {
-      tp.innerHTML =
-        '<span class="ev-tip-main">#' + esc(rawTip) + '</span>' +
-        (canJump ? '<em class="ev-tip-hint">双击跳转</em>' : '');
-      tp.classList.remove('is-interactive');
-    }
-
+    tp.textContent = el.dataset.tip;
     tp.classList.add('on');
     positionTip(el);
     clearTimeout(tipT);
@@ -263,9 +255,7 @@
 
   function hideTip() {
     const tp = $('#evTip');
-    if (tp) {
-      tp.classList.remove('on', 'is-interactive');
-    }
+    if (tp) tp.classList.remove('on');
     if (activeTipEl) {
       activeTipEl.classList.remove('is-tip-active');
       activeTipEl = null;
@@ -279,15 +269,20 @@
     t.textContent = msg;
     t.classList.add('on');
     clearTimeout(tt);
-    tt = setTimeout(() => t.classList.remove('on'), 1500);
+    tt = setTimeout(() => t.classList.remove('on'), 1400);
+  }
+
+  function activeFilter() {
+    return isMobileStudent() ? st.filter : 'all';
   }
 
   function pass(w) {
+    const f = activeFilter();
     return (
-      st.filter === 'all' ||
-      (st.filter === 'star' && st.star[w.id]) ||
-      (st.filter === 'todo' && !st.done[w.id]) ||
-      (st.filter === 'done' && st.done[w.id])
+      f === 'all' ||
+      (f === 'star' && st.star[w.id]) ||
+      (f === 'todo' && !st.done[w.id]) ||
+      (f === 'done' && st.done[w.id])
     );
   }
 
@@ -478,7 +473,6 @@
     };
     u.onend = clearSpeak;
     u.onerror = clearSpeak;
-    // 部分浏览器在某些语音引擎下不触发 onend，加兜底超时
     const estMs = Math.max(1600, Math.min(12000, t.length * 95));
     speakFallbackTimer = setTimeout(clearSpeak, estMs);
     speechSynthesis.speak(u);
@@ -507,6 +501,7 @@
 
   function updToc() {
     if (!tocEl || !root) return;
+    const student = isMobileStudent();
     const qInput = $('#evQ');
     const q = qInput ? qInput.value.trim().toLowerCase() : '';
     let n = 0;
@@ -523,45 +518,38 @@
       b.hidden = !ok;
       if (ok) n++;
       b.classList.toggle('cur', w.id === st.cur);
-      b.classList.toggle('d', !!st.done[w.id]);
-      b.lastChild.textContent = (st.star[w.id] ? '★' : '') + (st.done[w.id] ? '✓' : '');
+      b.classList.toggle('d', student && !!st.done[w.id]);
+      b.lastChild.textContent = student ? (st.star[w.id] ? '★' : '') + (st.done[w.id] ? '✓' : '') : '';
     });
     const noneEl = tocEl.querySelector('.ev-none');
     if (noneEl) noneEl.hidden = n > 0;
-    const starCount = Object.keys(st.star).length;
-    const doneCount = Object.keys(st.done).length;
-    const cnt = {
-      all: W.length,
-      star: starCount,
-      done: doneCount,
-      todo: W.length - doneCount
-    };
+
     const chipsEl = $('#evChips');
     if (chipsEl) {
-      chipsEl.innerHTML = FL.map(
-        (f) =>
-          '<button type="button" data-f="' +
-          f[0] +
-          '" class="' +
-          (st.filter === f[0] ? 'on' : '') +
-          '">' +
-          f[1] +
-          ' ' +
-          cnt[f[0]] +
-          '</button>'
-      ).join('');
-    }
-    const statEl = $('#evTopStats');
-    if (statEl) {
-      statEl.innerHTML =
-        '<button type="button" class="ev-stat-pill' + (st.filter === 'done' ? ' is-active' : '') + '" data-top-filter="done" title="点击筛选已掌握单词">' +
-          '<span class="ev-stat-dot is-done">✓</span><span>已掌握 ' + doneCount + '</span>' +
-        '</button>' +
-        (starCount > 0
-          ? '<button type="button" class="ev-stat-pill' + (st.filter === 'star' ? ' is-active is-star' : '') + '" data-top-filter="star" title="点击筛选收藏单词">' +
-              '<span class="ev-stat-dot is-star">★</span><span>' + starCount + '</span>' +
+      if (!student) {
+        chipsEl.innerHTML = '';
+      } else {
+        const starCount = Object.keys(st.star).length;
+        const doneCount = Object.keys(st.done).length;
+        const cnt = {
+          all: W.length,
+          star: starCount,
+          done: doneCount,
+          todo: W.length - doneCount
+        };
+        chipsEl.innerHTML = FL_STUDENT.map(
+          (f) =>
+            '<button type="button" data-f="' +
+            f[0] +
+            '" class="' +
+            (st.filter === f[0] ? 'on' : '') +
+            '">' +
+            f[1] +
+            ' ' +
+            cnt[f[0]] +
             '</button>'
-          : '');
+        ).join('');
+      }
     }
   }
 
@@ -570,45 +558,51 @@
     hideTip();
     const it = cur();
     if (!it) return;
+    const student = isMobileStudent();
+    lastMobileMode = student;
+    root.dataset.evEdition = student ? 'student' : 'teacher';
+
     const L = list();
     const k = L.findIndex((x) => x.id === it.id);
     const meanRows = splitMeaningRows(it);
     const isStar = !!st.star[it.id];
     const isDone = !!st.done[it.id];
+
+    const btnGlossTop = $('#evBtnGloss');
+    if (btnGlossTop) {
+      btnGlossTop.textContent = st.nog ? '显示提示' : '隐藏提示';
+      btnGlossTop.classList.toggle('is-active', st.nog);
+    }
+
     const card = $('#evCard');
     if (card) {
-      card.innerHTML =
-        '<div class="ev-card-top">' +
-          '<span class="ev-rank-badge" title="高频词序 #' + it.id + ' / 共 ' + W.length + ' 词">#' + it.id + '</span>' +
-          '<div class="ev-acts">' +
-            '<button type="button" class="ev-act-quick ev-act-star' + (isStar ? ' on' : '') + '" data-a="star" aria-pressed="' + isStar + '" aria-label="' + (isStar ? '取消收藏' : '收藏单词') + '" title="' + (isStar ? '取消收藏（F）' : '收藏单词（F）') + '">' +
-              '<svg viewBox="0 0 24 24" fill="' + (isStar ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
-            '</button>' +
-            '<button type="button" class="ev-act-quick ev-act-done' + (isDone ? ' on' : '') + '" data-a="done" aria-pressed="' + isDone + '" aria-label="' + (isDone ? '取消已掌握' : '标记已掌握') + '" title="' + (isDone ? '已掌握，点击取消（M）' : '标记已掌握（M）') + '">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' +
-              '<span>' + (isDone ? '已掌握' : '掌握') + '</span>' +
-            '</button>' +
-            '<button type="button" class="ev-acts-trigger" data-a="acts-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="更多操作" title="更多操作">' +
-              '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>' +
-            '</button>' +
-            '<div class="ev-acts-menu" role="menu" hidden>' +
-              '<button type="button" role="menuitem" class="s' + (isStar ? ' on s' : '') + '" data-a="star">' + (isStar ? '★ 已收藏' : '☆ 收藏单词') + '</button>' +
-              '<button type="button" role="menuitem" data-a="done" class="' + (isDone ? 'on' : '') + '">' + (isDone ? '✓ 已掌握' : '标记已掌握') + '</button>' +
-              '<button type="button" role="menuitem" data-a="gloss" class="' + (st.nog ? 'on' : '') + '">' + (st.nog ? '显示例句中文' : '隐藏例句中文') + '</button>' +
-              '<button type="button" role="menuitem" data-a="rand">随机跳一词</button>' +
+      const studentTopHtml = student
+        ? '<div class="ev-student-bar">' +
+            '<span class="ev-rank-badge">#' + it.id + '</span>' +
+            '<div class="ev-acts">' +
+              '<button type="button" class="ev-act-quick ev-act-star' + (isStar ? ' on' : '') + '" data-a="star" aria-pressed="' + isStar + '" aria-label="收藏">' +
+                '<svg viewBox="0 0 24 24" fill="' + (isStar ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
+              '</button>' +
+              '<button type="button" class="ev-act-quick ev-act-done' + (isDone ? ' on' : '') + '" data-a="done" aria-pressed="' + isDone + '">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' +
+                '<span>' + (isDone ? '已掌握' : '掌握') + '</span>' +
+              '</button>' +
             '</div>' +
-          '</div>' +
-        '</div>' +
+          '</div>'
+        : '';
+
+      card.innerHTML =
+        studentTopHtml +
         '<div class="ev-hd' + (speakingTarget === 'word' ? ' is-speaking' : '') + '">' +
-          '<h1 class="ev-w" data-a="say" role="button" tabindex="0" title="点击朗读单词（S / 空格）">' + esc(it.w) + '</h1>' +
-          '<button type="button" class="ev-ph-btn" data-a="say" title="点击朗读单词（S / 空格）" aria-label="朗读单词 ' + esc(it.w) + '">' +
+          '<h1 class="ev-w" data-a="say" role="button" tabindex="0">' + esc(it.w) + '</h1>' +
+          '<button type="button" class="ev-ph-btn" data-a="say" aria-label="朗读 ' + esc(it.w) + '">' +
             '<span class="ev-ph">' + esc(it.p) + '</span>' +
             '<span class="ev-say-ico">' + SVG_SPEAKER + '</span>' +
           '</button>' +
         '</div>' +
         '<div class="ev-ans">' +
         (shown
-          ? '<ul class="ev-mean" data-a="ans" role="button" tabindex="0" aria-expanded="true" aria-label="中文释义（再次点击隐藏）" title="再次点击隐藏中文（A / Enter）">' +
+          ? '<ul class="ev-mean" data-a="ans" role="button" tabindex="0" aria-expanded="true">' +
             meanRows
               .map(
                 (s) =>
@@ -628,20 +622,22 @@
               '<li data-i="' + i + '"' + (speakingTarget === 'ex-' + i ? ' class="is-speaking"' : '') + '>' +
                 '<i>' + (i + 1) + '</i>' +
                 '<span class="ev-ex-body">' + hl(e, it.w) + '</span>' +
-                '<button type="button" class="ev-ex-say" data-say-ex="' + i + '" aria-label="朗读例句 ' + (i + 1) + '" title="朗读此例句">' +
-                  SVG_SPEAKER +
-                '</button>' +
+                (student
+                  ? '<button type="button" class="ev-ex-say" data-say-ex="' + i + '" aria-label="朗读例句 ' + (i + 1) + '">' + SVG_SPEAKER + '</button>'
+                  : '') +
               '</li>'
           )
           .join('') +
         '</ol>';
     }
+
     const posN = $('#evPosN');
     const posT = $('#evPosT');
     const bar = $('#evBar');
     if (posN) posN.textContent = it.id;
     if (posT) {
-      posT.textContent = ' / ' + W.length + (st.filter !== 'all' && k >= 0 ? '　（筛选内 ' + (k + 1) + '/' + L.length + '）' : '');
+      const filterInfo = student && st.filter !== 'all' && k >= 0 ? '　（' + (k + 1) + '/' + L.length + '）' : '';
+      posT.textContent = ' / ' + W.length + filterInfo;
     }
     if (bar) bar.style.width = (it.id / W.length) * 100 + '%';
     if (isVocabActive()) {
@@ -699,7 +695,7 @@
   function step(d) {
     const L = list();
     if (!L.length) return toast('当前筛选下没有单词');
-    if (st.shuf && d > 0) return rand();
+    if (!isMobileStudent() && st.shuf && d > 0) return rand();
     let i = L.findIndex((x) => x.id === st.cur);
     if (i < 0) {
       const j = d > 0 ? L.findIndex((x) => x.id > st.cur) : L.map((x) => x.id).reverse().findIndex((x) => x < st.cur);
@@ -719,8 +715,13 @@
 
   function rand() {
     const base = list().filter((x) => x.id !== st.cur);
+    if (isMobileStudent()) {
+      if (!base.length) return toast('当前筛选下没有其他单词');
+      go(base[Math.floor(Math.random() * base.length)].id, true);
+      return;
+    }
     const pools = st.ranges.map(([a, b]) => base.filter((x) => x.id >= a && x.id <= b)).filter((x) => x.length);
-    if (!pools.length) return toast('当前筛选和随机范围内没有其他单词');
+    if (!pools.length) return toast('当前随机范围内没有其他单词');
     const pool = pools[Math.floor(Math.random() * pools.length)];
     go(pool[Math.floor(Math.random() * pool.length)].id, true);
   }
@@ -729,6 +730,14 @@
     const id = st.cur;
     if (map[id]) delete map[id];
     else map[id] = 1;
+    save();
+    render();
+  }
+
+  function toggleGloss() {
+    st.nog = !st.nog;
+    const nogEl = $('#evONog');
+    if (nogEl) nogEl.checked = st.nog;
     save();
     render();
   }
@@ -759,7 +768,7 @@
   }
 
   function openJumpPrompt() {
-    const raw = window.prompt('输入要跳转的单词序号（1 - ' + W.length + '）或英文单词：', String(st.cur));
+    const raw = window.prompt('输入序号（1 - ' + W.length + '）或英文单词：', String(st.cur));
     if (raw === null) return;
     const val = raw.trim();
     if (!val) return;
@@ -788,13 +797,6 @@
     }
   }
 
-  function closeActsMenu() {
-    const menu = $('#evCard .ev-acts-menu');
-    const trigger = $('#evCard .ev-acts-trigger');
-    if (menu) menu.hidden = true;
-    if (trigger) trigger.setAttribute('aria-expanded', 'false');
-  }
-
   function closeAll() {
     const drawer = $('#evDrawer');
     const sheet = $('#evSheet');
@@ -805,7 +807,6 @@
       sheet.setAttribute('aria-hidden', 'true');
     }
     if (mask) mask.classList.remove('on');
-    closeActsMenu();
   }
 
   function jumpToWordWithAnim(id, el) {
@@ -864,31 +865,31 @@
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>' +
             '<span>目录</span>' +
           '</button>' +
-          '<div id="evTopStats" class="ev-top-stats"></div>' +
         '</div>' +
         '<div class="ev-topbar-right">' +
-          '<button id="evBtnExitFs" type="button" aria-label="退出全屏" title="退出全屏">退出全屏</button>' +
-          '<button id="evBtnRand" type="button" aria-label="随机抽词" title="随机抽词（R）">随机</button>' +
+          '<button id="evBtnGloss" type="button" class="ev-only-teacher" aria-label="切换例句中文提示">隐藏提示</button>' +
+          '<button id="evBtnRand" type="button" class="ev-only-teacher" aria-label="随机抽词">随机抽词</button>' +
+          '<button id="evBtnExitFs" type="button" aria-label="退出全屏">退出全屏</button>' +
           '<button id="evBtnSet" type="button" aria-label="设置">设置</button>' +
         '</div>' +
       '</div>' +
       '<div id="evMain">' +
-        '<button id="evPrev" type="button" class="ev-arr" aria-label="返回上一个查看的单词" title="上一个（←）">' +
+        '<button id="evPrev" type="button" class="ev-arr" aria-label="上一个">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' +
         '</button>' +
         '<article id="evCard" aria-live="polite"></article>' +
         '<div id="evPosBar">' +
-          '<button id="evMobilePrev" type="button" class="ev-pos-nav" aria-label="上一个单词">' +
+          '<button id="evMobilePrev" type="button" class="ev-pos-nav" aria-label="上一词">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
             '<span>上一词</span>' +
           '</button>' +
-          '<button id="evPos" type="button" title="点击输入序号或单词快速跳转" aria-label="当前词频位置，点击快速跳转"><b id="evPosN"></b><span id="evPosT"></span></button>' +
-          '<button id="evMobileNext" type="button" class="ev-pos-nav is-primary" aria-label="下一个单词">' +
+          '<button id="evPos" type="button" aria-label="词频位置"><b id="evPosN"></b><span id="evPosT"></span></button>' +
+          '<button id="evMobileNext" type="button" class="ev-pos-nav is-primary" aria-label="下一词">' +
             '<span>下一词</span>' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>' +
           '</button>' +
         '</div>' +
-        '<button id="evNext" type="button" class="ev-arr" aria-label="下一个" title="下一个（→）">' +
+        '<button id="evNext" type="button" class="ev-arr" aria-label="下一个">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' +
         '</button>' +
       '</div>' +
@@ -896,30 +897,30 @@
       '<aside id="evDrawer" aria-label="目录">' +
         '<div class="ev-dh">' +
           '<input id="evQ" type="search" placeholder="搜索单词、释义或序号" autocomplete="off">' +
-          '<div class="ev-chips" id="evChips"></div>' +
+          '<div class="ev-chips ev-only-student" id="evChips"></div>' +
         '</div>' +
         '<div id="evToc"></div>' +
       '</aside>' +
       '<div id="evSheet" role="dialog" aria-label="设置" aria-modal="true" aria-hidden="true">' +
-        '<div class="ev-sheetHead"><h2>设置</h2><button id="evCloseSheet" type="button" aria-label="关闭设置" title="关闭">×</button></div>' +
+        '<div class="ev-sheetHead"><h2>设置</h2><button id="evCloseSheet" type="button" aria-label="关闭设置">×</button></div>' +
         '<label class="ev-row">隐藏例句中的中文提示<input type="checkbox" id="evONog"></label>' +
-        '<label class="ev-row">切换单词时直接显示答案<input type="checkbox" id="evOAns"></label>' +
+        '<label class="ev-row">切换单词时直接显示中文<input type="checkbox" id="evOAns"></label>' +
         '<label class="ev-row">切换单词时自动朗读<input type="checkbox" id="evOAuto"></label>' +
-        '<h3 class="ev-setTitle">语音调节</h3>' +
-        '<label class="ev-row ev-voiceRow"><span>发音人</span><select id="evOVoice"><option value="">系统默认英语语音</option></select></label>' +
-        '<label class="ev-row ev-voiceRow"><span>朗读速度 <output id="evVoiceRateVal">0.9×</output></span><input type="range" id="evOVoiceRate" min="0.6" max="1.4" step="0.1" value="0.9"></label>' +
-        '<label class="ev-row ev-voiceRow"><span>音量 <output id="evVoiceVolumeVal">100%</output></span><input type="range" id="evOVoiceVolume" min="0" max="1" step="0.1" value="1"></label>' +
-        '<label class="ev-row ev-voiceRow"><span>音调 <output id="evVoicePitchVal">100%</output></span><input type="range" id="evOVoicePitch" min="0.7" max="1.3" step="0.1" value="1"></label>' +
-        '<div class="ev-row"><span>试听当前语音</span><button id="evVoiceTest" type="button">试听</button></div>' +
-        '<label class="ev-row">“下一个”随机出词<input type="checkbox" id="evOShuf"></label>' +
-        '<div class="ev-row"><span>随机范围 1</span><div class="ev-rng"><input id="evR1Min" type="number" min="1" inputmode="numeric" aria-label="范围1起始序号"><span>至</span><input id="evR1Max" type="number" min="1" inputmode="numeric" aria-label="范围1结束序号"></div></div>' +
-        '<div class="ev-row"><span>随机范围 2</span><div class="ev-rng"><input id="evR2Min" type="number" min="1" inputmode="numeric" aria-label="范围2起始序号"><span>至</span><input id="evR2Max" type="number" min="1" inputmode="numeric" aria-label="范围2结束序号"></div></div>' +
-        '<div class="ev-row"><span>随机范围 3</span><div class="ev-rng"><input id="evR3Min" type="number" min="1" inputmode="numeric" aria-label="范围3起始序号"><span>至</span><input id="evR3Max" type="number" min="1" inputmode="numeric" aria-label="范围3结束序号"></div></div>' +
-        '<div class="ev-row"><span>恢复默认范围</span><button id="evRAll" type="button" title="恢复为三个均分范围">恢复默认</button></div>' +
+        '<label class="ev-row"><span>朗读速度 <output id="evVoiceRateVal">0.9×</output></span><input type="range" id="evOVoiceRate" min="0.6" max="1.4" step="0.1" value="0.9"></label>' +
+        '<div class="ev-only-teacher">' +
+          '<label class="ev-row ev-voiceRow"><span>发音人</span><select id="evOVoice"><option value="">系统默认英语语音</option></select></label>' +
+          '<label class="ev-row"><span>音量 <output id="evVoiceVolumeVal">100%</output></span><input type="range" id="evOVoiceVolume" min="0" max="1" step="0.1" value="1"></label>' +
+          '<label class="ev-row"><span>音调 <output id="evVoicePitchVal">100%</output></span><input type="range" id="evOVoicePitch" min="0.7" max="1.3" step="0.1" value="1"></label>' +
+          '<div class="ev-row"><span>试听语音</span><button id="evVoiceTest" type="button">试听</button></div>' +
+          '<label class="ev-row">“下一个”随机抽词<input type="checkbox" id="evOShuf"></label>' +
+          '<div class="ev-row"><span>课堂抽词范围 1</span><div class="ev-rng"><input id="evR1Min" type="number" min="1" inputmode="numeric" aria-label="范围1起始"><span>至</span><input id="evR1Max" type="number" min="1" inputmode="numeric" aria-label="范围1结束"></div></div>' +
+          '<div class="ev-row"><span>课堂抽词范围 2</span><div class="ev-rng"><input id="evR2Min" type="number" min="1" inputmode="numeric" aria-label="范围2起始"><span>至</span><input id="evR2Max" type="number" min="1" inputmode="numeric" aria-label="范围2结束"></div></div>' +
+          '<div class="ev-row"><span>课堂抽词范围 3</span><div class="ev-rng"><input id="evR3Min" type="number" min="1" inputmode="numeric" aria-label="范围3起始"><span>至</span><input id="evR3Max" type="number" min="1" inputmode="numeric" aria-label="范围3结束"></div></div>' +
+          '<div class="ev-row"><span>抽词范围</span><button id="evRAll" type="button">恢复默认</button></div>' +
+        '</div>' +
         '<label class="ev-row">字号<input type="range" id="evOSize" min="0.85" max="1.4" step="0.05"></label>' +
         '<label class="ev-row">主题<select id="evOTheme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>' +
-        '<div class="ev-row"><span>清空收藏和已掌握记录</span><button id="evOReset" type="button">清空</button></div>' +
-        '<p class="ev-keys">快捷键：← 上一个单词　→ 下一个单词　A 或 Enter 显示/隐藏中文　S 或空格 朗读　F 收藏　M 已掌握　H 中文提示　R 随机　T 目录　Esc 关闭。<br>交互提示：点击中文释义区即可再次隐藏；桌面端悬停、手机端轻点例句中的无注释单词可查看词频序号并一键跳转，点击例句右侧喇叭或空白处可朗读整句。</p>' +
+        '<div class="ev-row ev-only-student"><span>清空收藏和已掌握记录</span><button id="evOReset" type="button">清空</button></div>' +
       '</div>' +
       '<div id="evToast"></div>' +
       '<div id="evTip"></div>';
@@ -927,7 +928,6 @@
 
   function bindEvents() {
     const card = $('#evCard');
-    const tipPopup = $('#evTip');
     const mn = $('#evMain');
 
     card.addEventListener('mouseover', (e) => {
@@ -939,17 +939,6 @@
       if (isCoarsePointer()) return;
       if (e.target.closest('.ev-t')) hideTip();
     });
-
-    if (tipPopup) {
-      tipPopup.addEventListener('click', (e) => {
-        const jumpBtn = e.target.closest('[data-jump-id]');
-        if (!jumpBtn) return;
-        e.stopPropagation();
-        const wid = Number(jumpBtn.dataset.jumpId);
-        const targetEl = activeTipEl;
-        jumpToWordWithAnim(wid, targetEl);
-      });
-    }
 
     card.addEventListener('click', (e) => {
       const sayExBtn = e.target.closest('[data-say-ex]');
@@ -982,9 +971,9 @@
         pendingExampleWord = word;
         pendingExampleAt = now;
 
-        // 触屏端（手机/平板）：轻点带序号的例句单词，立即弹出词频序号与“跳转”气泡，不误触整句朗读
+        // 手机学生端：轻点例句中无注释单词，立即显示纯净词频序号浮窗，不误触整句朗读
         if (tipEl && isCoarsePointer()) {
-          showTip(tipEl, 3600);
+          showTip(tipEl, 2600);
           exampleClickTimer = setTimeout(() => {
             exampleClickTimer = null;
             pendingExampleWord = null;
@@ -1000,7 +989,7 @@
           pendingExampleWord = null;
           pendingExampleAt = 0;
           if (!isVocabActive()) return;
-          if (tipEl && tipEl.isConnected) showTip(tipEl, 2400);
+          if (tipEl && tipEl.isConnected) showTip(tipEl, 2000);
           speak(sentence, 'ex-' + idx);
         }, word ? EXAMPLE_CLICK_DELAY : 0);
         return;
@@ -1008,17 +997,7 @@
 
       const a = e.target.closest('[data-a]');
       if (!a) return;
-      if (a.dataset.a === 'acts-toggle') {
-        const menu = $('#evCard .ev-acts-menu');
-        if (menu) {
-          const willOpen = menu.hidden;
-          menu.hidden = !willOpen;
-          a.setAttribute('aria-expanded', String(willOpen));
-        }
-        return;
-      }
       if (a.dataset.a === 'ans') {
-        // 如果用户在释义区内拖拽选中文本进行复制，不误触收起
         const sel = window.getSelection && window.getSelection();
         if (shown && sel && !sel.isCollapsed && String(sel).trim().length > 0) return;
       }
@@ -1027,27 +1006,10 @@
           shown = !shown;
           render();
         },
-        star: () => {
-          closeActsMenu();
-          toggle(st.star);
-        },
-        done: () => {
-          closeActsMenu();
-          toggle(st.done);
-        },
+        star: () => toggle(st.star),
+        done: () => toggle(st.done),
         say: speakWord,
-        rand: () => {
-          closeActsMenu();
-          rand();
-        },
-        gloss: () => {
-          closeActsMenu();
-          st.nog = !st.nog;
-          const nogEl = $('#evONog');
-          if (nogEl) nogEl.checked = st.nog;
-          save();
-          render();
-        }
+        gloss: toggleGloss
       };
       if (actions[a.dataset.a]) actions[a.dataset.a]();
     });
@@ -1079,7 +1041,13 @@
     window.addEventListener(
       'resize',
       () => {
-        if (activeTipEl && isVocabActive()) positionTip(activeTipEl);
+        if (!isVocabActive()) return;
+        const nowMobile = isMobileStudent();
+        if (nowMobile !== lastMobileMode) {
+          render();
+        } else if (activeTipEl) {
+          positionTip(activeTipEl);
+        }
       },
       { passive: true }
     );
@@ -1099,17 +1067,9 @@
         render();
       }
     });
-    $('#evTopStats').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-top-filter]');
-      if (!b) return;
-      const targetFilter = b.dataset.topFilter;
-      st.filter = st.filter === targetFilter ? 'all' : targetFilter;
-      save();
-      render();
-      toast(st.filter === 'all' ? '已恢复显示全部单词' : '已切换为「' + (targetFilter === 'done' ? '已掌握' : '收藏') + '」筛选');
-    });
     $('#evQ').addEventListener('input', updToc);
     $('#evBtnToc').onclick = () => openDrawer(true);
+    $('#evBtnGloss').onclick = toggleGloss;
     $('#evBtnRand').onclick = () => rand();
     $('#evBtnSet').onclick = () => openSheet(true);
     $('#evBtnExitFs').onclick = () => {
@@ -1120,7 +1080,6 @@
     $('#evMask').onclick = closeAll;
     document.addEventListener('click', (e) => {
       if (!isVocabActive()) return;
-      if (!e.target.closest('#evCard .ev-acts')) closeActsMenu();
       if (activeTipEl && !e.target.closest('.ev-t') && !e.target.closest('#evTip')) {
         hideTip();
       }
@@ -1154,7 +1113,7 @@
         $('#evR' + i + 'Max').value = st.ranges[i - 1][1];
       });
       save();
-      toast('已恢复三个默认范围');
+      toast('已恢复默认范围');
     };
     $('#evONog').onchange = (e) => {
       st.nog = e.target.checked;
@@ -1220,8 +1179,7 @@
       if (k === 'escape') {
         const drawerOpen = $('#evDrawer')?.classList.contains('on');
         const sheetOpen = $('#evSheet')?.classList.contains('on');
-        const menuOpen = $('#evCard .ev-acts-menu') && !$('#evCard .ev-acts-menu').hidden;
-        if (drawerOpen || sheetOpen || menuOpen) {
+        if (drawerOpen || sheetOpen) {
           closeAll();
         } else if (activeTipEl) {
           hideTip();
@@ -1239,21 +1197,17 @@
         e.preventDefault();
         shown = !shown;
         render();
-      } else if (k === 'f') {
-        toggle(st.star);
-      } else if (k === 'm') {
-        toggle(st.done);
       } else if (k === 'h') {
-        st.nog = !st.nog;
-        const nogEl = $('#evONog');
-        if (nogEl) nogEl.checked = st.nog;
-        save();
-        render();
+        toggleGloss();
       } else if (k === 'r') {
         rand();
       } else if (k === 't') {
         e.preventDefault();
         openDrawer(!$('#evDrawer').classList.contains('on'));
+      } else if (isMobileStudent() && k === 'f') {
+        toggle(st.star);
+      } else if (isMobileStudent() && k === 'm') {
+        toggle(st.done);
       }
     });
 

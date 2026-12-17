@@ -49124,6 +49124,1095 @@
         ]
       }
     }
+  },
+,
+  "P186": {
+    "procedureId": "P186",
+    "title": "识别二元一次方程（组）、利用定义求参数及检验或代入解求参数",
+    "exampleTitle": "若 $(k+2)x + y^{|k|-1} = 0$ 是关于 $x, y$ 的二元一次方程，求 $k$ 的值",
+    "exampleFormula": "指数 $= 1$ 且系数 $\\neq 0 \\to$ 解绝对值方程 $\\to$ 舍增根定解",
+    "totalDuration": 28,
+    "scratchpadIdleHint": "旁白草稿演算区（核心口诀：二元一次整式齐，指数为 1 系数非 0）",
+    "practiceSectionTitle": "二元一次方程概念与代入求参跟做练习",
+    "practiceSectionSub": "完成以下两道练习，巩固定义求参（检验系数非零）与已知解代入求参",
+    "steps": [
+      {
+        "step": 1,
+        "name": "抓住二元一次方程定义，列指数条件",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "方程是关于 $x, y$ 的二元一次方程，则 $y$ 的指数必须为 $1$，即 $|k|-1=1$。"
+      },
+      {
+        "step": 2,
+        "name": "解绝对值方程得候选参数值",
+        "tStart": 7,
+        "tEnd": 14,
+        "explanation": "由 $|k|-1=1$ 得 $|k|=2$，因此 $k=2$ 或 $k=-2$。"
+      },
+      {
+        "step": 3,
+        "name": "核验未知数系数不为 0，排除增根",
+        "tStart": 14,
+        "tEnd": 21,
+        "explanation": "同时 $x$ 的系数 $k+2$ 不能为 $0$，即 $k \\neq -2$，故舍去 $k=-2$。"
+      },
+      {
+        "step": 4,
+        "name": "确定唯一合法参数值",
+        "tStart": 21,
+        "tEnd": 28,
+        "explanation": "综上，满足二元一次方程定义的唯一参数值为 $k=2$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 列指数方程 $|k|-1=1$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 解得 $k=2$ 或 $k=-2$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 验 $k+2 \\neq 0$，舍 $-2$"
+      },
+      {
+        "time": 22,
+        "step": 4,
+        "label": "4.1 得 $k=2$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p186_r0",
+        "stepBadge": "原方程",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p186_t0",
+            "math": "$(k+2)x + y^{|k|-1} = 0$"
+          }
+        ]
+      },
+      {
+        "rowId": "p186_r1",
+        "stepBadge": "指数为 1",
+        "appearAt": 7,
+        "tokens": [
+          {
+            "id": "p186_t1",
+            "math": "$|k|-1 = 1 \\implies |k| = 2 \\implies k = \\pm 2$"
+          }
+        ]
+      },
+      {
+        "rowId": "p186_r2",
+        "stepBadge": "系数非 0",
+        "appearAt": 14,
+        "tokens": [
+          {
+            "id": "p186_t2",
+            "math": "$k + 2 \\neq 0 \\implies k \\neq -2$"
+          }
+        ]
+      },
+      {
+        "rowId": "p186_r3",
+        "stepBadge": "最终答案",
+        "appearAt": 21,
+        "tokens": [
+          {
+            "id": "p186_t3",
+            "math": "$k = 2$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p186_c1",
+        "appearAt": 7,
+        "step": 2,
+        "title": "绝对值双解",
+        "formula": "$|k|=2 \\implies k=2 \\text{ 或 } k=-2$",
+        "note": "切记先写出两个候选值"
+      },
+      {
+        "id": "p186_c2",
+        "appearAt": 14,
+        "step": 3,
+        "title": "防坑校验",
+        "formula": "$k=-2$ 时 $(k+2)x=0$，退化为一元方程",
+        "note": "必须检验系数非 0"
+      }
+    ],
+    "tokenHighlights": [],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "方程是关于 $x, y$ 的二元一次方程，则 $y$ 的指数必须为 $1$，即 $|k|-1=1$。"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14,
+        "text": "由 $|k|-1=1$ 得 $|k|=2$，因此 $k=2$ 或 $k=-2$。"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 21,
+        "text": "同时 $x$ 的系数 $k+2$ 不能为 $0$，即 $k \\neq -2$，故舍去 $k=-2$。"
+      },
+      {
+        "tStart": 21,
+        "tEnd": 28,
+        "text": "综上，满足二元一次方程定义的唯一参数值为 $k=2$。"
+      }
+    ],
+    "practices": [
+      {
+        "id": "p186_p1",
+        "title": "变式 1：定义求参",
+        "prompt": "若 $(m-2)x + 2y^{|m-3|} + 8 = 0$ 是关于 $x, y$ 的二元一次方程，则 $m =$（ ）。",
+        "options": [
+          "$2$",
+          "$4$",
+          "$2$ 或 $4$",
+          "$-2$"
+        ],
+        "correctIndex": 1,
+        "steps": [
+          {
+            "step": 1,
+            "text": "由 $|m-3|=1$ 得 $m=4$ 或 $m=2$；又 $m-2 \\neq 0$，故 $m=4$。"
+          }
+        ]
+      },
+      {
+        "id": "p186_p2",
+        "title": "变式 2：已知解代入求参",
+        "prompt": "已知 $\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$ 是方程 $x-ay=1$ 的解，则 $a =$（ ）。",
+        "options": [
+          "$1$",
+          "$-1$",
+          "$3$",
+          "$-3$"
+        ],
+        "correctIndex": 1,
+        "steps": [
+          {
+            "step": 1,
+            "text": "代入得 $2 - a(-1) = 1 \\implies 2+a=1 \\implies a=-1$。"
+          }
+        ]
+      }
+    ]
+  },
+  "P187": {
+    "procedureId": "P187",
+    "title": "用代入消元法解二元一次方程组（含未知数互表与整体代入）",
+    "exampleTitle": "用代入消元法解方程组 $\\begin{cases} y = x + 2① \\\\ 2x + y = 8② \\end{cases}$",
+    "exampleFormula": "用一元表另一元 $\\to$ 加括号代入另一式 $\\to$ 解一元 $\\to$ 回代求另一元",
+    "totalDuration": 28,
+    "scratchpadIdleHint": "旁白草稿演算区（核心口诀：选简变形加括号，代入另一式消一元）",
+    "practiceSectionTitle": "代入消元法跟做练习",
+    "practiceSectionSub": "完成以下两道练习，掌握未知数互表与加括号代入消元",
+    "steps": [
+      {
+        "step": 1,
+        "name": "观察方程结构，锁定代入表达式",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "方程①已经是 $y = x + 2$ 的形式，可直接把 $y$ 整体替换为 $(x+2)$。"
+      },
+      {
+        "step": 2,
+        "name": "将①加括号代入②，消去未知数 y",
+        "tStart": 7,
+        "tEnd": 14,
+        "explanation": "把①代入②得 $2x + (x + 2) = 8$，转化为只含 $x$ 的一元一次方程。"
+      },
+      {
+        "step": 3,
+        "name": "解一元一次方程求出 x",
+        "tStart": 14,
+        "tEnd": 21,
+        "explanation": "去括号合并同类项得 $3x + 2 = 8$，移项得 $3x = 6$，解得 $x = 2$。"
+      },
+      {
+        "step": 4,
+        "name": "回代①求出 y 并写出方程组的解",
+        "tStart": 21,
+        "tEnd": 28,
+        "explanation": "将 $x = 2$ 代入①得 $y = 2 + 2 = 4$，故原方程组的解为 $\\begin{cases} x=2 \\\\ y=4 \\end{cases}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 锁定①式 $y = x+2$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 代入②得 $2x+(x+2)=8$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 解得 $x = 2$"
+      },
+      {
+        "time": 22,
+        "step": 4,
+        "label": "4.1 回代得 $y = 4$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p187_r0",
+        "stepBadge": "原方程组",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p187_t0",
+            "math": "$\\begin{cases} y = x+2 ① \\\\ 2x+y = 8 ② \\end{cases}$"
+          }
+        ]
+      },
+      {
+        "rowId": "p187_r1",
+        "stepBadge": "代入消元",
+        "appearAt": 7,
+        "tokens": [
+          {
+            "id": "p187_t1",
+            "math": "$2x + (x+2) = 8$"
+          }
+        ]
+      },
+      {
+        "rowId": "p187_r2",
+        "stepBadge": "解出一元",
+        "appearAt": 14,
+        "tokens": [
+          {
+            "id": "p187_t2",
+            "math": "$3x = 6 \\implies x = 2$"
+          }
+        ]
+      },
+      {
+        "rowId": "p187_r3",
+        "stepBadge": "回代写解",
+        "appearAt": 21,
+        "tokens": [
+          {
+            "id": "p187_t3",
+            "math": "$y = 2+2 = 4 \\implies \\begin{cases} x=2 \\\\ y=4 \\end{cases}$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p187_c1",
+        "appearAt": 7,
+        "step": 2,
+        "title": "防漏括号提醒",
+        "formula": "若遇减号如 $2x-y=5$，代入必须写成 $2x-(x+2)=5$",
+        "note": "整体加括号防符号出错"
+      }
+    ],
+    "tokenHighlights": [],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "方程①已经是 $y = x + 2$ 的形式，可直接把 $y$ 整体替换为 $(x+2)$。"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14,
+        "text": "把①代入②得 $2x + (x + 2) = 8$，转化为只含 $x$ 的一元一次方程。"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 21,
+        "text": "去括号合并同类项得 $3x + 2 = 8$，移项得 $3x = 6$，解得 $x = 2$。"
+      },
+      {
+        "tStart": 21,
+        "tEnd": 28,
+        "text": "将 $x = 2$ 代入①得 $y = 2 + 2 = 4$，故原方程组的解为 $\\begin{cases} x=2 \\\\ y=4 \\end{cases}$。"
+      }
+    ],
+    "practices": [
+      {
+        "id": "p187_p1",
+        "title": "变式 1：未知数互表",
+        "prompt": "将方程 $x + 2y = 11$ 变形为用含 $x$ 的式子表示 $y$，正确的是（ ）。",
+        "options": [
+          "$y = 11 - x$",
+          "$y = \\frac{11-x}{2}$",
+          "$y = \\frac{x-11}{2}$",
+          "$y = 11 - 2x$"
+        ],
+        "correctIndex": 1,
+        "steps": [
+          {
+            "step": 1,
+            "text": "移项得 $2y = 11 - x$，两边同除以 $2$ 得 $y = \\frac{11-x}{2}$。"
+          }
+        ]
+      },
+      {
+        "id": "p187_p2",
+        "title": "变式 2：直接代入消元",
+        "prompt": "解方程组 $\\begin{cases} y = 2x - 3 \\\\ 3x + 4y = 10 \\end{cases}$ 的解是（ ）。",
+        "options": [
+          "$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$",
+          "$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$",
+          "$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$",
+          "$\\begin{cases} x=-2 \\\\ y=-7 \\end{cases}$"
+        ],
+        "correctIndex": 0,
+        "steps": [
+          {
+            "step": 1,
+            "text": "代入得 $3x+4(2x-3)=10 \\implies 11x=22 \\implies x=2$，回代得 $y=1$。"
+          }
+        ]
+      }
+    ]
+  },
+  "P188": {
+    "procedureId": "P188",
+    "title": "用加减消元法解二元一次方程组（含配系数消元与去分母整理）",
+    "exampleTitle": "用加减消元法解方程组 $\\begin{cases} x - y = 5① \\\\ 3x + y = 3② \\end{cases}$",
+    "exampleFormula": "对齐系数 $\\to$ 同号相减、异号相加 $\\to$ 解一元 $\\to$ 回代求另一元",
+    "totalDuration": 28,
+    "scratchpadIdleHint": "旁白草稿演算区（核心口诀：系数对齐看符号，同减异加一键消）",
+    "practiceSectionTitle": "加减消元法跟做练习",
+    "practiceSectionSub": "完成以下两道练习，巩固“同减异加”与最小公倍数配系数消元",
+    "steps": [
+      {
+        "step": 1,
+        "name": "观察同类项系数，选定消元目标",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "两方程已按 $ax+by=c$ 对齐，$y$ 的系数分别为 $-1$ 和 $+1$，互为相反数，最适合直接相加消去 $y$。"
+      },
+      {
+        "step": 2,
+        "name": "两式相加消去 y，得一元一次方程",
+        "tStart": 7,
+        "tEnd": 14,
+        "explanation": "将①与②左右两边分别相加：$(x+3x)+(-y+y)=5+3$，即 $4x = 8$。"
+      },
+      {
+        "step": 3,
+        "name": "解一元一次方程求出 x",
+        "tStart": 14,
+        "tEnd": 21,
+        "explanation": "两边同除以 $4$，立即求得 $x = 2$。"
+      },
+      {
+        "step": 4,
+        "name": "回代最简原方程求 y 并验根写解",
+        "tStart": 21,
+        "tEnd": 28,
+        "explanation": "把 $x = 2$ 代入①得 $2 - y = 5 \\implies y = -3$；代入②验算 $3(2)+(-3)=3$ 成立。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 锁定消去 $y$（异号）"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 $①+②$ 得 $4x = 8$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 解得 $x = 2$"
+      },
+      {
+        "time": 22,
+        "step": 4,
+        "label": "4.1 回代得 $y = -3$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p188_r0",
+        "stepBadge": "原方程组",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p188_t0",
+            "math": "$\\begin{cases} x - y = 5 ① \\\\ 3x + y = 3 ② \\end{cases}$"
+          }
+        ]
+      },
+      {
+        "rowId": "p188_r1",
+        "stepBadge": "异号相加",
+        "appearAt": 7,
+        "tokens": [
+          {
+            "id": "p188_t1",
+            "math": "$① + ②: (x+3x) = 5+3 \\implies 4x = 8$"
+          }
+        ]
+      },
+      {
+        "rowId": "p188_r2",
+        "stepBadge": "解出一元",
+        "appearAt": 14,
+        "tokens": [
+          {
+            "id": "p188_t2",
+            "math": "$x = 2$"
+          }
+        ]
+      },
+      {
+        "rowId": "p188_r3",
+        "stepBadge": "回代写解",
+        "appearAt": 21,
+        "tokens": [
+          {
+            "id": "p188_t3",
+            "math": "$2 - y = 5 \\implies y = -3, \\; \\begin{cases} x=2 \\\\ y=-3 \\end{cases}$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p188_c1",
+        "appearAt": 7,
+        "step": 2,
+        "title": "配系数提醒",
+        "formula": "若系数不等，先乘最小公倍数（常数项同乘），再同减异加",
+        "note": "切勿漏乘等号右边常数"
+      }
+    ],
+    "tokenHighlights": [],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "两方程已按 $ax+by=c$ 对齐，$y$ 的系数分别为 $-1$ 和 $+1$，互为相反数，最适合直接相加消去 $y$。"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14,
+        "text": "将①与②左右两边分别相加：$(x+3x)+(-y+y)=5+3$，即 $4x = 8$。"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 21,
+        "text": "两边同除以 $4$，立即求得 $x = 2$。"
+      },
+      {
+        "tStart": 21,
+        "tEnd": 28,
+        "text": "把 $x = 2$ 代入①得 $2 - y = 5 \\implies y = -3$；代入②验算 $3(2)+(-3)=3$ 成立。"
+      }
+    ],
+    "practices": [
+      {
+        "id": "p188_p1",
+        "title": "变式 1：配系数消元",
+        "prompt": "用加减法解 $\\begin{cases} 4x+3y=7① \\\\ 6x-5y=-1② \\end{cases}$ 时，要消去 $y$，应选择（ ）。",
+        "options": [
+          "$①\\times 5 - ②\\times 3$",
+          "$①\\times 3 + ②\\times 5$",
+          "$①\\times 5 + ②\\times 3$",
+          "$①\\times 3 - ②\\times 2$"
+        ],
+        "correctIndex": 2,
+        "steps": [
+          {
+            "step": 1,
+            "text": "$y$ 的系数为 $+3$ 与 $-5$，异号，取最小公倍数 $15$，故 $①\\times 5 + ②\\times 3$。"
+          }
+        ]
+      },
+      {
+        "id": "p188_p2",
+        "title": "变式 2：直接加减求解",
+        "prompt": "方程组 $\\begin{cases} x + y = 5 \\\\ 2x - y = 1 \\end{cases}$ 的解为（ ）。",
+        "options": [
+          "$\\begin{cases} x=2 \\\\ y=3 \\end{cases}$",
+          "$\\begin{cases} x=3 \\\\ y=2 \\end{cases}$",
+          "$\\begin{cases} x=1 \\\\ y=4 \\end{cases}$",
+          "$\\begin{cases} x=4 \\\\ y=1 \\end{cases}$"
+        ],
+        "correctIndex": 0,
+        "steps": [
+          {
+            "step": 1,
+            "text": "两式相加得 $3x=6 \\implies x=2$，回代得 $y=3$。"
+          }
+        ]
+      }
+    ]
+  },
+  "P189": {
+    "procedureId": "P189",
+    "title": "列二元一次方程组解决和差倍分、古算盈不足与配套工程问题",
+    "exampleTitle": "《九章算术》共买羊：每人出 5 钱差 45 钱，每人出 7 钱差 3 钱，求人数与羊价",
+    "exampleFormula": "设人数 $x$、羊价 $y \\to$ 按“盈减亏加”列两式 $\\to$ 相减消 $y$ 求解",
+    "totalDuration": 28,
+    "scratchpadIdleHint": "旁白草稿演算区（核心口诀：双元直设两关系，盈不足对齐总价钱）",
+    "practiceSectionTitle": "古算盈不足与配套问题跟做练习",
+    "practiceSectionSub": "完成以下两道练习，巩固盈不足列式与产品配套比例方程组",
+    "steps": [
+      {
+        "step": 1,
+        "name": "审题直接设两个未知数",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "设合伙买羊的人数为 $x$ 人，羊价为 $y$ 钱。"
+      },
+      {
+        "step": 2,
+        "name": "由两条盈不足信息列方程组",
+        "tStart": 7,
+        "tEnd": 14,
+        "explanation": "每人出 $5$ 钱还差 $45$ 钱，即 $5x + 45 = y$；每人出 $7$ 钱还差 $3$ 钱，即 $7x + 3 = y$。"
+      },
+      {
+        "step": 3,
+        "name": "两式相减消去 y 求出人数 x",
+        "tStart": 14,
+        "tEnd": 21,
+        "explanation": "用②减①得 $(7x+3)-(5x+45)=0 \\implies 2x = 42 \\implies x = 21$。"
+      },
+      {
+        "step": 4,
+        "name": "回代求出羊价 y 并检验作答",
+        "tStart": 21,
+        "tEnd": 28,
+        "explanation": "将 $x = 21$ 代入①得 $y = 5\\times 21 + 45 = 150$；检验 $7\\times 21+3=150$ 成立。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 设人数 $x$，羊价 $y$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 列 $\\begin{cases} 5x+45=y \\\\ 7x+3=y \\end{cases}$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 解得 $x = 21$"
+      },
+      {
+        "time": 22,
+        "step": 4,
+        "label": "4.1 得 $y = 150$，检验作答"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p189_r0",
+        "stepBadge": "设未知数",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p189_t0",
+            "math": "设合伙人数 $x$ 人，羊价 $y$ 钱"
+          }
+        ]
+      },
+      {
+        "rowId": "p189_r1",
+        "stepBadge": "列方程组",
+        "appearAt": 7,
+        "tokens": [
+          {
+            "id": "p189_t1",
+            "math": "$\\begin{cases} 5x + 45 = y ① \\\\ 7x + 3 = y ② \\end{cases}$"
+          }
+        ]
+      },
+      {
+        "rowId": "p189_r2",
+        "stepBadge": "相减消元",
+        "appearAt": 14,
+        "tokens": [
+          {
+            "id": "p189_t2",
+            "math": "$② - ①: 2x - 42 = 0 \\implies x = 21$"
+          }
+        ]
+      },
+      {
+        "rowId": "p189_r3",
+        "stepBadge": "回代作答",
+        "appearAt": 21,
+        "tokens": [
+          {
+            "id": "p189_t3",
+            "math": "$y = 5\\times 21 + 45 = 150$（21 人，150 钱）"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p189_c1",
+        "appearAt": 7,
+        "step": 2,
+        "title": "盈不足口诀",
+        "formula": "钱不够（不足）要加上差额才等于物价；钱多出（盈）要减去多余额",
+        "note": "牢记等号右边始终是物价 $y$"
+      }
+    ],
+    "tokenHighlights": [],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "设合伙买羊的人数为 $x$ 人，羊价为 $y$ 钱。"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14,
+        "text": "每人出 $5$ 钱还差 $45$ 钱，即 $5x + 45 = y$；每人出 $7$ 钱还差 $3$ 钱，即 $7x + 3 = y$。"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 21,
+        "text": "用②减①得 $(7x+3)-(5x+45)=0 \\implies 2x = 42 \\implies x = 21$。"
+      },
+      {
+        "tStart": 21,
+        "tEnd": 28,
+        "text": "将 $x = 21$ 代入①得 $y = 5\\times 21 + 45 = 150$；检验 $7\\times 21+3=150$ 成立。"
+      }
+    ],
+    "practices": [
+      {
+        "id": "p189_p1",
+        "title": "变式 1：产品配套",
+        "prompt": "车间有 $60$ 人，每人每天做镜片 $200$ 片或镜架 $50$ 个，$2$ 片镜片配 $1$ 个镜架。设做镜片 $x$ 人、镜架 $y$ 人，方程组为（ ）。",
+        "options": [
+          "$\\begin{cases} x+y=60 \\\\ 200x=50y \\end{cases}$",
+          "$\\begin{cases} x+y=60 \\\\ 2\\times 200x=50y \\end{cases}$",
+          "$\\begin{cases} x+y=60 \\\\ 200x=2\\times 50y \\end{cases}$",
+          "$\\begin{cases} x+y=60 \\\\ 50x=200y \\end{cases}$"
+        ],
+        "correctIndex": 2,
+        "steps": [
+          {
+            "step": 1,
+            "text": "镜片数应是镜架数的 $2$ 倍，故 $200x = 2\\times 50y$。"
+          }
+        ]
+      },
+      {
+        "id": "p189_p2",
+        "title": "变式 2：绳索量木",
+        "prompt": "用绳量木余 $4.5$ 尺，绳对折再量木余 $1$ 尺。设木长 $x$ 尺、绳长 $y$ 尺，方程组为（ ）。",
+        "options": [
+          "$\\begin{cases} y-x=4.5 \\\\ x-\\frac{1}{2}y=1 \\end{cases}$",
+          "$\\begin{cases} x-y=4.5 \\\\ \\frac{1}{2}y-x=1 \\end{cases}$",
+          "$\\begin{cases} y-x=4.5 \\\\ \\frac{1}{2}y-x=1 \\end{cases}$",
+          "$\\begin{cases} y+x=4.5 \\\\ x-\\frac{1}{2}y=1 \\end{cases}$"
+        ],
+        "correctIndex": 0,
+        "steps": [
+          {
+            "step": 1,
+            "text": "绳比木长 $4.5$ 得 $y-x=4.5$；对折后木比半绳长 $1$ 得 $x-\\frac{1}{2}y=1$。"
+          }
+        ]
+      }
+    ]
+  },
+  "P190": {
+    "procedureId": "P190",
+    "title": "列二元一次方程组解决行程顺逆流、销售利润、拼图与数位问题",
+    "exampleTitle": "某船顺流航行 $36\\text{ km}$ 用 $3\\text{ h}$，逆流航行 $24\\text{ km}$ 也用 $3\\text{ h}$，求船静水速与水速",
+    "exampleFormula": "设静水速 $x$、水速 $y \\to$ 顺速 $x+y$、逆速 $x-y \\to$ 化简加减求解",
+    "totalDuration": 28,
+    "scratchpadIdleHint": "旁白草稿演算区（核心口诀：顺水相加逆水减，拼图对边数位展）",
+    "practiceSectionTitle": "顺逆流、销售与数位拼图跟做练习",
+    "practiceSectionSub": "完成以下两道练习，掌握顺逆流公式与两位数数位对调建模",
+    "steps": [
+      {
+        "step": 1,
+        "name": "设船在静水中的速度与水流速度",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "设船在静水中的速度为 $x\\text{ km/h}$，水流速度为 $y\\text{ km/h}$。"
+      },
+      {
+        "step": 2,
+        "name": "按顺流速度相加、逆流速度相减列式",
+        "tStart": 7,
+        "tEnd": 14,
+        "explanation": "顺流速度 $x+y$，逆流速度 $x-y$，列方程组 $\\begin{cases} 3(x+y)=36 \\\\ 3(x-y)=24 \\end{cases}$。"
+      },
+      {
+        "step": 3,
+        "name": "先约分简化再加减消元",
+        "tStart": 14,
+        "tEnd": 21,
+        "explanation": "两式同除以 $3$ 得 $\\begin{cases} x+y=12① \\\\ x-y=8② \\end{cases}$，$①+②$ 得 $2x=20 \\implies x=10$。"
+      },
+      {
+        "step": 4,
+        "name": "回代求水速 y 并作答",
+        "tStart": 21,
+        "tEnd": 28,
+        "explanation": "将 $x=10$ 代入①得 $y=2$，答：静水速 $10\\text{ km/h}$，水速 $2\\text{ km/h}$。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 设静水速 $x$，水速 $y$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 列顺逆流方程组"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 约分加减得 $x=10$"
+      },
+      {
+        "time": 22,
+        "step": 4,
+        "label": "4.1 得 $y=2$，作答"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p190_r0",
+        "stepBadge": "设未知数",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p190_t0",
+            "math": "设静水速 $x\\text{ km/h}$，水速 $y\\text{ km/h}$"
+          }
+        ]
+      },
+      {
+        "rowId": "p190_r1",
+        "stepBadge": "列方程组",
+        "appearAt": 7,
+        "tokens": [
+          {
+            "id": "p190_t1",
+            "math": "$\\begin{cases} 3(x+y)=36 \\\\ 3(x-y)=24 \\end{cases} \\implies \\begin{cases} x+y=12① \\\\ x-y=8② \\end{cases}$"
+          }
+        ]
+      },
+      {
+        "rowId": "p190_r2",
+        "stepBadge": "加减求解",
+        "appearAt": 14,
+        "tokens": [
+          {
+            "id": "p190_t2",
+            "math": "$①+②: 2x=20 \\implies x=10$"
+          }
+        ]
+      },
+      {
+        "rowId": "p190_r3",
+        "stepBadge": "回代作答",
+        "appearAt": 21,
+        "tokens": [
+          {
+            "id": "p190_t3",
+            "math": "$y=2$（静水速 $10\\text{ km/h}$，水速 $2\\text{ km/h}$）"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p190_c1",
+        "appearAt": 7,
+        "step": 2,
+        "title": "先约分再消元",
+        "formula": "$3(x+y)=36 \\implies x+y=12$",
+        "note": "先除以时间 $3$，计算更简洁"
+      }
+    ],
+    "tokenHighlights": [],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "设船在静水中的速度为 $x\\text{ km/h}$，水流速度为 $y\\text{ km/h}$。"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14,
+        "text": "顺流速度 $x+y$，逆流速度 $x-y$，列方程组 $\\begin{cases} 3(x+y)=36 \\\\ 3(x-y)=24 \\end{cases}$。"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 21,
+        "text": "两式同除以 $3$ 得 $\\begin{cases} x+y=12① \\\\ x-y=8② \\end{cases}$，$①+②$ 得 $2x=20 \\implies x=10$。"
+      },
+      {
+        "tStart": 21,
+        "tEnd": 28,
+        "text": "将 $x=10$ 代入①得 $y=2$，答：静水速 $10\\text{ km/h}$，水速 $2\\text{ km/h}$。"
+      }
+    ],
+    "practices": [
+      {
+        "id": "p190_p1",
+        "title": "变式 1：两位数数位对调",
+        "prompt": "两位数十位数字 $x$ 与个位数字 $y$ 之和为 $8$，对调后新数比原数大 $18$，原两位数是（ ）。",
+        "options": [
+          "$26$",
+          "$35$",
+          "$53$",
+          "$62$"
+        ],
+        "correctIndex": 1,
+        "steps": [
+          {
+            "step": 1,
+            "text": "由 $x+y=8$ 与 $(10y+x)-(10x+y)=18 \\implies y-x=2$，解得 $x=3, y=5$，原数 $35$。"
+          }
+        ]
+      },
+      {
+        "id": "p190_p2",
+        "title": "变式 2：打折销售",
+        "prompt": "甲、乙标价和为 $210$ 元，分别按八折和九折各买 $1$ 件共付 $182$ 元，则甲、乙标价分别为（ ）。",
+        "options": [
+          "$70$ 元、$140$ 元",
+          "$80$ 元、$130$ 元",
+          "$100$ 元、$110$ 元",
+          "$140$ 元、$70$ 元"
+        ],
+        "correctIndex": 0,
+        "steps": [
+          {
+            "step": 1,
+            "text": "列 $\\begin{cases} x+y=210 \\\\ 0.8x+0.9y=182 \\end{cases}$，解得 $x=70, y=140$。"
+          }
+        ]
+      }
+    ]
+  },
+  "P191": {
+    "procedureId": "P191",
+    "title": "用代入或加减消元法解三元一次方程组（含轮换对称型）",
+    "exampleTitle": "解三元一次方程组 $\\begin{cases} x = 2y① \\\\ x + y - z = 5② \\\\ y + z = 3③ \\end{cases}$",
+    "exampleFormula": "选缺项元消去 $x \\to$ 化二元方程组 $\\to$ 加减求 $y \\to$ 逐级回代求 $x, z$",
+    "totalDuration": 28,
+    "scratchpadIdleHint": "旁白草稿演算区（核心口诀：三元降二元，统一消同元；对称整体加）",
+    "practiceSectionTitle": "三元一次方程组跟做练习",
+    "practiceSectionSub": "完成以下两道练习，巩固降维消元与轮换对称型整体相加技巧",
+    "steps": [
+      {
+        "step": 1,
+        "name": "观察缺项，确定首消未知数 x",
+        "tStart": 0,
+        "tEnd": 7,
+        "explanation": "方程③不含 $x$，且方程①已给出 $x = 2y$，只需把①代入②即可立刻消去 $x$ 降为二元。"
+      },
+      {
+        "step": 2,
+        "name": "代入降维，得到二元一次方程组",
+        "tStart": 7,
+        "tEnd": 14,
+        "explanation": "把①代入②得 $2y + y - z = 5$，即 $3y - z = 5$④，与③组成关于 $y, z$ 的二元方程组。"
+      },
+      {
+        "step": 3,
+        "name": "加减消去 z 求出 y",
+        "tStart": 14,
+        "tEnd": 21,
+        "explanation": "④与③中 $z$ 的系数互为相反数，$④+③$ 得 $4y = 8 \\implies y = 2$。"
+      },
+      {
+        "step": 4,
+        "name": "逐级回代求出 x 与 z",
+        "tStart": 21,
+        "tEnd": 28,
+        "explanation": "把 $y = 2$ 代入①得 $x = 4$，代入③得 $z = 3 - 2 = 1$，写出三元解。"
+      }
+    ],
+    "microBeats": [
+      {
+        "time": 1,
+        "step": 1,
+        "label": "1.1 选消去 $x$"
+      },
+      {
+        "time": 8,
+        "step": 2,
+        "label": "2.1 得 $\\begin{cases} 3y-z=5④ \\\\ y+z=3③ \\end{cases}$"
+      },
+      {
+        "time": 15,
+        "step": 3,
+        "label": "3.1 $④+③$ 得 $y=2$"
+      },
+      {
+        "time": 22,
+        "step": 4,
+        "label": "4.1 得 $x=4, y=2, z=1$"
+      }
+    ],
+    "boardRows": [
+      {
+        "rowId": "p191_r0",
+        "stepBadge": "原方程组",
+        "appearAt": 0,
+        "tokens": [
+          {
+            "id": "p191_t0",
+            "math": "$\\begin{cases} x=2y① \\\\ x+y-z=5② \\\\ y+z=3③ \\end{cases}$"
+          }
+        ]
+      },
+      {
+        "rowId": "p191_r1",
+        "stepBadge": "三元降二元",
+        "appearAt": 7,
+        "tokens": [
+          {
+            "id": "p191_t1",
+            "math": "①代入②得 $3y-z=5④$"
+          }
+        ]
+      },
+      {
+        "rowId": "p191_r2",
+        "stepBadge": "加减求 y",
+        "appearAt": 14,
+        "tokens": [
+          {
+            "id": "p191_t2",
+            "math": "$④+③: 4y=8 \\implies y=2$"
+          }
+        ]
+      },
+      {
+        "rowId": "p191_r3",
+        "stepBadge": "逐级回代",
+        "appearAt": 21,
+        "tokens": [
+          {
+            "id": "p191_t3",
+            "math": "$\\begin{cases} x=4 \\\\ y=2 \\\\ z=1 \\end{cases}$"
+          }
+        ]
+      }
+    ],
+    "scratchpadCards": [
+      {
+        "id": "p191_c1",
+        "appearAt": 7,
+        "step": 2,
+        "title": "轮换对称速解",
+        "formula": "$x+y=a,\\; y+z=b,\\; z+x=c \\implies x+y+z=\\frac{a+b+c}{2}$",
+        "note": "三式相加再分别回减最快"
+      }
+    ],
+    "tokenHighlights": [],
+    "svgAnnotations": [],
+    "subtitles": [
+      {
+        "tStart": 0,
+        "tEnd": 7,
+        "text": "方程③不含 $x$，且方程①已给出 $x = 2y$，只需把①代入②即可立刻消去 $x$ 降为二元。"
+      },
+      {
+        "tStart": 7,
+        "tEnd": 14,
+        "text": "把①代入②得 $2y + y - z = 5$，即 $3y - z = 5$④，与③组成关于 $y, z$ 的二元方程组。"
+      },
+      {
+        "tStart": 14,
+        "tEnd": 21,
+        "text": "④与③中 $z$ 的系数互为相反数，$④+③$ 得 $4y = 8 \\implies y = 2$。"
+      },
+      {
+        "tStart": 21,
+        "tEnd": 28,
+        "text": "把 $y = 2$ 代入①得 $x = 4$，代入③得 $z = 3 - 2 = 1$，写出三元解。"
+      }
+    ],
+    "practices": [
+      {
+        "id": "p191_p1",
+        "title": "变式 1：轮换对称型",
+        "prompt": "三元一次方程组 $\\begin{cases} x+y=2 \\\\ y+z=5 \\\\ z+x=3 \\end{cases}$ 的解是（ ）。",
+        "options": [
+          "$\\begin{cases} x=1 \\\\ y=1 \\\\ z=4 \\end{cases}$",
+          "$\\begin{cases} x=2 \\\\ y=0 \\\\ z=5 \\end{cases}$",
+          "$\\begin{cases} x=0 \\\\ y=2 \\\\ z=3 \\end{cases}$",
+          "$\\begin{cases} x=1 \\\\ y=2 \\\\ z=3 \\end{cases}$"
+        ],
+        "correctIndex": 2,
+        "steps": [
+          {
+            "step": 1,
+            "text": "三式相加得 $2(x+y+z)=10 \\implies x+y+z=5$，分别减三式得 $z=3, x=0, y=2$。"
+          }
+        ]
+      },
+      {
+        "id": "p191_p2",
+        "title": "变式 2：选首消未知数",
+        "prompt": "解 $\\begin{cases} 2x-y+5z=8 \\\\ 3x+y-8z=9 \\\\ 6x-y+3z=6 \\end{cases}$ 时，最简便的消元目标是先消去（ ）。",
+        "options": [
+          "$x$",
+          "$y$",
+          "$z$",
+          "任意一个都一样"
+        ],
+        "correctIndex": 1,
+        "steps": [
+          {
+            "step": 1,
+            "text": "$y$ 的系数仅为 $-1, +1, -1$，直接加减即可消去 $y$。"
+          }
+        ]
+      }
+    ]
   }
 };
 

@@ -199,10 +199,13 @@ function getDifficultyBadgeClass(diff) {
             setTimeout(renderMath, 50);
           }
         }
-        // Idle-warm procedural data after full bank settles so 举一反三 & 程序性知识 feel instant
+        // Idle-warm procedural data & question board demos after full bank settles
         const warmProc = () => {
           if (!window.__MATH_PROCEDURAL_DATA_LOADED__) {
             ensureProceduralDataLoaded().catch(() => {});
+          }
+          if (!window.__MATH_BOARD_DEMOS_LOADED__) {
+            ensureQuestionBoardDemosLoaded().catch(() => {});
           }
         };
         if (typeof window.requestIdleCallback === 'function') {
@@ -261,6 +264,50 @@ function getDifficultyBadgeClass(diff) {
       return _proceduralDataPromise;
     }
     window.ensureProceduralDataLoaded = ensureProceduralDataLoaded;
+
+    let _questionBoardDemosPromise = null;
+    function ensureQuestionBoardDemosLoaded() {
+      if (window.__MATH_BOARD_DEMOS_LOADED__) return Promise.resolve();
+      if (typeof isPhysicsSubject === 'function' && isPhysicsSubject()) return Promise.resolve();
+      if (typeof isEnglishSubject === 'function' && isEnglishSubject()) return Promise.resolve();
+      if (_questionBoardDemosPromise) return _questionBoardDemosPromise;
+      _questionBoardDemosPromise = loadScriptAssetOnce('js/data/question-board-demos.js').then(() => {
+        window.__MATH_BOARD_DEMOS_LOADED__ = true;
+        if (state.currentView === 'bank' && !(typeof isPhysicsSubject === 'function' && isPhysicsSubject()) && !(typeof isEnglishSubject === 'function' && isEnglishSubject())) {
+          const hasVisibleMatch = Array.from(document.querySelectorAll('#questionList .question-card')).some(el => {
+            const qid = el.getAttribute('data-id');
+            return Boolean(qid && window.QUESTION_BOARD_DEMOS && Array.isArray(window.QUESTION_BOARD_DEMOS[qid]) && window.QUESTION_BOARD_DEMOS[qid].length > 0);
+          });
+          if (hasVisibleMatch) renderQuestionList();
+        }
+      }).catch((err) => {
+        _questionBoardDemosPromise = null;
+        console.error(err);
+        throw err;
+      });
+      return _questionBoardDemosPromise;
+    }
+    window.ensureQuestionBoardDemosLoaded = ensureQuestionBoardDemosLoaded;
+
+    async function openQuestionBoardDemo(questionId) {
+      if (!questionId) return;
+      try {
+        await Promise.all([
+          ensureQuestionBoardDemosLoaded(),
+          window.ProceduralView ? Promise.resolve() : loadScriptAssetOnce('js/modules/procedural/procedural-view.js')
+        ]);
+        if (window.ProceduralView && typeof window.ProceduralView.openQuestionBoardDemoOverlay === 'function') {
+          const opened = window.ProceduralView.openQuestionBoardDemoOverlay(questionId);
+          if (!opened && typeof showToast === 'function') {
+            showToast('该题暂未配置动态板书', 'info');
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        if (typeof showToast === 'function') showToast('动态板书模块加载失败，请重试', 'warn');
+      }
+    }
+    window.openQuestionBoardDemo = openQuestionBoardDemo;
 
     let _spotlightPromise = null;
     function ensureSpotlightLoaded() {
@@ -1485,6 +1532,9 @@ function getDifficultyBadgeClass(diff) {
                 return q.chapter === state.chapterFilter;
               });
       const isPhySub = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
+      if (!isPhySub && !window.__MATH_BOARD_DEMOS_LOADED__) {
+        ensureQuestionBoardDemosLoaded().catch(() => {});
+      }
       const bootstrapMeta = (!isPhySub && !window.__MATH_FULL_BANK_LOADED__ && window.__MATH_BOOTSTRAP_META__)
         ? window.__MATH_BOOTSTRAP_META__
         : null;
@@ -1727,6 +1777,18 @@ function getDifficultyBadgeClass(diff) {
           ? window.CurriculumCatalogService.renderPedagogyBadgeHtml(pedagogyTag)
           : '';
 
+        const boardDemos = (!isPhySub && window.QUESTION_BOARD_DEMOS && Array.isArray(window.QUESTION_BOARD_DEMOS[q.id]))
+          ? window.QUESTION_BOARD_DEMOS[q.id]
+          : null;
+        const boardDemoBtnHtml = (boardDemos && boardDemos.length > 0) ? `
+          <button class="btn-board-demo-question q-aux-btn text-[#0071E3] font-semibold" data-id="${q.id}" title="观看本题动态板书演示${boardDemos.length > 1 ? `（含 ${boardDemos.length} 种解法）` : ''}">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>动态板书${boardDemos.length > 1 ? ` (${boardDemos.length})` : ''}</span>
+          </button>
+        ` : '';
+
+        const refSub = (typeof isPhysicsSubject === 'function' && isPhysicsSubject()) ? 'physics' : 'math';
+        const refBadgeHtml = window.PaperRefIndex ? window.PaperRefIndex.renderBadgeHtml(refSub, q.id, { excludePaperId: state.activePaperId }) : '';
         return `
           <div class="question-card ${isSelected ? 'is-selected' : ''}" data-id="${q.id}">
             <!-- Header Row -->
@@ -1739,6 +1801,7 @@ function getDifficultyBadgeClass(diff) {
                 <span class="q-meta-type">${q.typeName}</span>
                 <span class="${diffColor}">${q.difficulty}</span>
               </div>
+              ${refBadgeHtml}
             </div>
 
             <!-- Stem & Options -->
@@ -1766,6 +1829,7 @@ function getDifficultyBadgeClass(diff) {
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                   <span>投屏讲题</span>
                 </button>
+                ${boardDemoBtnHtml}
                 <button class="btn-screenshot-question q-aux-btn" data-id="${q.id}" data-number="${qNumber}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
                   <span class="screenshot-btn-text">截图复制</span>
@@ -1853,6 +1917,13 @@ function getDifficultyBadgeClass(diff) {
           if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
             window.ClassroomSpotlight.open(id, filtered.map(item => item.id), { scopeKey: 'bank' });
           }
+        });
+      });
+
+      container.querySelectorAll('.btn-board-demo-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          if (id) openQuestionBoardDemo(id);
         });
       });
 
@@ -2016,6 +2087,8 @@ function getDifficultyBadgeClass(diff) {
           ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#E8F2FF] text-[#0071E3] border border-[#C7E0FF]" title="${escapeNavText(item.triggerDesc || '100% 相同程序性知识')}">同程序 100%</span>`
           : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#FFF7E6] text-[#B25E09] border border-[#F5D099]" title="${escapeNavText(item.triggerDesc || '同考点近似匹配')}">近似 ${simPct}%</span>`;
 
+        const simRefSub = (typeof isPhysicsSubject === 'function' && isPhysicsSubject()) ? 'physics' : 'math';
+        const simRefBadgeHtml = window.PaperRefIndex ? window.PaperRefIndex.renderBadgeHtml(simRefSub, sq.id, { excludePaperId: state.activePaperId }) : '';
         return `
           <div class="similar-question-card ${isSelected ? 'is-selected' : ''}" data-id="${sq.id}">
             <!-- Card Top Meta -->
@@ -2026,6 +2099,7 @@ function getDifficultyBadgeClass(diff) {
                 <span class="q-meta-chapter">${typeof getUnifiedChapterDisplayLabel === 'function' ? getUnifiedChapterDisplayLabel(sq) : getChapterDisplayLabel(sq.chapter)}</span>
                 <span class="q-meta-type">${sq.typeName}</span>
                 <span class="${diffColor}">${sq.difficulty}</span>
+                ${simRefBadgeHtml}
               </div>
               <div class="q-meta-kp">
                 <span>考点：</span><span class="q-meta-kp-text">${getDisplayKnowledgeName(sq)}</span>

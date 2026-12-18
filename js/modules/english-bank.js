@@ -706,6 +706,7 @@
       const subCnt = getSubCount(it);
       const kpTags = (it.kp || []).filter(k => k && !/^[七八九]年级/.test(k)).slice(0, 3);
 
+      const enRefBadgeHtml = window.PaperRefIndex ? window.PaperRefIndex.renderBadgeHtml('english', it.id, { excludePaperId: state.englishActivePaperId }) : '';
       return `
         <div class="question-card ${isSelected ? 'is-selected' : ''}" data-id="${esc(it.id)}">
           <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
@@ -715,6 +716,7 @@
               <span class="q-meta-chapter">${esc(it.grade)} · ${esc(it.semester)}</span>
               <span class="${diffCls}">难度：${esc(it.difficulty)}</span>
               <span class="text-xs text-[#86868B]">共 ${subCnt} 小题</span>
+              ${enRefBadgeHtml}
             </div>
             <div class="q-meta-kp">
               <span class="q-meta-kp-text">${esc(shortTitle(it))}${kpTags.length ? ' · ' + esc(kpTags.join(' / ')) : ''}</span>
@@ -1234,7 +1236,7 @@
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-black/5">
             <div class="min-w-0">
               <div class="font-semibold text-[#1D1D1F]">${esc(t)}</div>
-              <div class="text-xs text-[#86868B]">可选上限：<span class="en-auto-max font-semibold text-emerald-700" data-max-type="${esc(t)}">0</span> 组</div>
+              <div class="text-xs text-[#86868B]" data-max-wrap="${esc(t)}">未用 <span class="en-auto-max font-semibold text-emerald-700" data-max-type="${esc(t)}">0</span> 组</div>
             </div>
             <input type="number" min="0" max="20" value="0" data-en-auto-type="${esc(t)}" class="w-16 text-center py-1 rounded-lg border border-black/10 text-xs font-semibold">
           </div>
@@ -1242,7 +1244,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/5 text-xs">
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
             <input type="radio" name="enAutoMode" value="replace" checked>
             <span class="font-medium text-[#1D1D1F]">替换当前英语试题篮</span>
@@ -1252,6 +1254,10 @@
             <span class="font-medium text-[#1D1D1F]">追加到英语试题篮</span>
           </label>
         </div>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" id="enAutoIncludeUsed">
+          <span class="font-medium text-[#1D1D1F]">包含已组试卷中的题目（我的组卷）</span>
+        </label>
       </div>
     `;
 
@@ -1259,6 +1265,10 @@
       const g = document.getElementById('enAutoGrade')?.value || '';
       const s = document.getElementById('enAutoSemester')?.value || '';
       const d = document.getElementById('enAutoDiff')?.value || '';
+      const includeUsed = Boolean(document.getElementById('enAutoIncludeUsed')?.checked);
+      const usedSet = window.PaperRefIndex
+        ? window.PaperRefIndex.getUsedQuestionIds('english', { includeFeatured: false })
+        : new Set();
       const pool = getMainBank().filter(it =>
         (!g || it.grade === g) &&
         (!s || it.semester === s) &&
@@ -1266,29 +1276,39 @@
       );
       let totalPicked = 0;
       TYPES.forEach(t => {
-        const avail = pool.filter(it => it.type === t).length;
-        const maxEl = body.querySelector(`[data-max-type="${t}"]`);
-        if (maxEl) maxEl.textContent = String(avail);
+        const typeItems = pool.filter(it => it.type === t);
+        const avail = typeItems.length;
+        const unusedAvail = typeItems.filter(it => !usedSet.has(it.id)).length;
         const inp = body.querySelector(`[data-en-auto-type="${t}"]`);
+        let val = 0;
         if (inp) {
           inp.max = String(avail);
-          let val = parseInt(inp.value, 10) || 0;
+          val = parseInt(inp.value, 10) || 0;
           if (val > avail) {
             val = avail;
             inp.value = String(val);
           }
           totalPicked += val;
         }
+        const maxWrap = body.querySelector(`[data-max-wrap="${t}"]`);
+        if (maxWrap) {
+          if (includeUsed) {
+            maxWrap.innerHTML = `共 <span class="en-auto-max font-semibold text-emerald-700" data-max-type="${esc(t)}">${avail}</span> 组`;
+          } else {
+            const cls = unusedAvail < val ? 'text-amber-600' : 'text-emerald-700';
+            maxWrap.innerHTML = `未用 <span class="en-auto-max font-semibold ${cls}" data-max-type="${esc(t)}">${unusedAvail}</span> / 共 ${avail} 组`;
+          }
+        }
       });
       const sumEl = document.getElementById('englishAutoModalSummary');
       if (sumEl) {
         sumEl.innerHTML = totalPicked > 0
-          ? `预计随机抽取 <b class="text-emerald-700">${totalPicked}</b> 个题组`
+          ? `预计随机抽取 <b class="text-emerald-700">${totalPicked}</b> 个题组${includeUsed ? '' : '（默认排除我的组卷已用题）'}`
           : '请设置至少 1 个题组数量，或点击「标准套卷配比」';
       }
     };
 
-    ['enAutoGrade', 'enAutoSemester', 'enAutoDiff'].forEach(id => {
+    ['enAutoGrade', 'enAutoSemester', 'enAutoDiff', 'enAutoIncludeUsed'].forEach(id => {
       document.getElementById(id)?.addEventListener('change', refreshMaxCounts);
     });
     body.querySelectorAll('[data-en-auto-type]').forEach(inp => {
@@ -1316,50 +1336,27 @@
   }
 
   function closeAutoPaperModal() {
+    document.getElementById('enAutoShortageModal')?.remove();
     const modal = document.getElementById('englishAutoPaperModal');
     if (!modal) return;
     modal.classList.add('hidden');
     modal.classList.remove('flex');
   }
 
-  function runAutoPaperGenerate() {
-    const body = document.getElementById('englishAutoModalBody');
-    if (!body) return;
-    const g = document.getElementById('enAutoGrade')?.value || '';
-    const s = document.getElementById('enAutoSemester')?.value || '';
-    const d = document.getElementById('enAutoDiff')?.value || '';
-    const mode = body.querySelector('input[name="enAutoMode"]:checked')?.value || 'replace';
+  function shuffleCopy(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
 
-    const pool = getMainBank().filter(it =>
-      (!g || it.grade === g) &&
-      (!s || it.semester === s) &&
-      (!d || it.difficulty === d)
-    );
-
-    const pickedIds = [];
-    const existingSet = mode === 'append' ? new Set(state.englishSelectedIds) : new Set();
-
-    TYPES.forEach(t => {
-      const inp = body.querySelector(`[data-en-auto-type="${t}"]`);
-      const count = parseInt(inp?.value, 10) || 0;
-      if (count <= 0) return;
-      const candidates = pool.filter(it => it.type === t && !existingSet.has(it.id));
-      // Fisher-Yates shuffle
-      for (let i = candidates.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-      }
-      candidates.slice(0, count).forEach(it => {
-        pickedIds.push(it.id);
-        existingSet.add(it.id);
-      });
-    });
-
+  function commitAutoPickedIds(pickedIds, mode, g, s) {
     if (!pickedIds.length) {
       if (typeof showToast === 'function') showToast('未抽取到符合条件的英语题组，请调整数量或筛选条件', 'warn');
       return;
     }
-
     if (mode === 'replace') {
       state.englishSelectedIds = new Set(pickedIds);
       state.englishActivePaperId = null;
@@ -1369,7 +1366,6 @@
     } else {
       pickedIds.forEach(id => state.englishSelectedIds.add(id));
     }
-
     state.englishPaperOrderMode = 'type';
     state.englishPaperViewMode = 'student';
     saveUiPreferences();
@@ -1380,6 +1376,120 @@
     if (typeof showToast === 'function') {
       showToast(`已智能抽取 ${pickedIds.length} 个英语题组，可自由调整顺序或导出 Word`, 'success');
     }
+  }
+
+  function openAutoShortageModal(shortages, plan, { mode, g, s }) {
+    document.getElementById('enAutoShortageModal')?.remove();
+    const totalUnusedCanPick = plan.reduce((acc, item) => acc + Math.min(item.count, item.unusedCandidates.length), 0);
+    const modal = document.createElement('div');
+    modal.id = 'enAutoShortageModal';
+    modal.className = 'fixed inset-0 z-[70] flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4 no-print';
+    modal.innerHTML = `
+      <div class="bg-white rounded-2xl border border-black/10 shadow-2xl max-w-md w-full overflow-hidden">
+        <div class="px-5 py-3.5 bg-amber-50 border-b border-amber-200/70 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-amber-900">未用题数量不足</h3>
+          <button type="button" class="en-shortage-close text-amber-800/70 hover:text-amber-900 text-lg leading-none px-1">✕</button>
+        </div>
+        <div class="p-5 space-y-3 text-xs sm:text-sm text-[#424245]">
+          <p>当前未勾选「包含已组试卷中的题目」，以下题型的未用题数量少于设定值：</p>
+          <ul class="space-y-1.5 bg-[#F5F5F7] rounded-xl p-3 text-xs">
+            ${shortages.map(item => `
+              <li class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-[#1D1D1F]">${esc(item.type)}</span>
+                <span class="text-[#6E6E73]">需 <b class="text-[#1D1D1F]">${item.count}</b> 组，剩余未用 <b class="text-amber-600">${item.unusedCandidates.length}</b> 组（共 ${item.allCandidates.length} 组）</span>
+              </li>
+            `).join('')}
+          </ul>
+          <p class="text-xs text-[#6E6E73]">请选择处理方式：</p>
+        </div>
+        <div class="px-5 py-3.5 bg-[#F5F5F7] border-t border-black/10 flex flex-col sm:flex-row justify-end gap-2">
+          <button type="button" id="btnEnShortageBack" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">返回调整</button>
+          <button type="button" id="btnEnShortageUnusedOnly" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold text-emerald-700 disabled:opacity-40" ${totalUnusedCanPick === 0 ? 'disabled' : ''}>按现有未用题生成 (${totalUnusedCanPick})</button>
+          <button type="button" id="btnEnShortageFillUsed" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold">改用已用题补足</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const closeShortage = () => modal.remove();
+    modal.querySelector('.en-shortage-close')?.addEventListener('click', closeShortage);
+    modal.querySelector('#btnEnShortageBack')?.addEventListener('click', closeShortage);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeShortage(); });
+
+    modal.querySelector('#btnEnShortageUnusedOnly')?.addEventListener('click', () => {
+      const pickedIds = [];
+      plan.forEach(item => {
+        shuffleCopy(item.unusedCandidates).slice(0, item.count).forEach(it => pickedIds.push(it.id));
+      });
+      closeShortage();
+      commitAutoPickedIds(pickedIds, mode, g, s);
+    });
+
+    modal.querySelector('#btnEnShortageFillUsed')?.addEventListener('click', () => {
+      const pickedIds = [];
+      plan.forEach(item => {
+        const chosen = shuffleCopy(item.unusedCandidates).slice(0, item.count);
+        const remain = item.count - chosen.length;
+        if (remain > 0) {
+          shuffleCopy(item.usedCandidates).slice(0, remain).forEach(it => chosen.push(it));
+        }
+        chosen.forEach(it => pickedIds.push(it.id));
+      });
+      closeShortage();
+      commitAutoPickedIds(pickedIds, mode, g, s);
+    });
+  }
+
+  function runAutoPaperGenerate() {
+    const body = document.getElementById('englishAutoModalBody');
+    if (!body) return;
+    const g = document.getElementById('enAutoGrade')?.value || '';
+    const s = document.getElementById('enAutoSemester')?.value || '';
+    const d = document.getElementById('enAutoDiff')?.value || '';
+    const mode = body.querySelector('input[name="enAutoMode"]:checked')?.value || 'replace';
+    const includeUsed = Boolean(document.getElementById('enAutoIncludeUsed')?.checked);
+    const usedSet = window.PaperRefIndex
+      ? window.PaperRefIndex.getUsedQuestionIds('english', { includeFeatured: false })
+      : new Set();
+
+    const pool = getMainBank().filter(it =>
+      (!g || it.grade === g) &&
+      (!s || it.semester === s) &&
+      (!d || it.difficulty === d)
+    );
+
+    const existingSet = mode === 'append' ? new Set(state.englishSelectedIds) : new Set();
+    const plan = [];
+
+    TYPES.forEach(t => {
+      const inp = body.querySelector(`[data-en-auto-type="${t}"]`);
+      const count = parseInt(inp?.value, 10) || 0;
+      if (count <= 0) return;
+      const allCandidates = pool.filter(it => it.type === t && !existingSet.has(it.id));
+      const unusedCandidates = allCandidates.filter(it => !usedSet.has(it.id));
+      const usedCandidates = allCandidates.filter(it => usedSet.has(it.id));
+      plan.push({ type: t, count, allCandidates, unusedCandidates, usedCandidates });
+    });
+
+    if (!plan.length) {
+      if (typeof showToast === 'function') showToast('请先设置至少 1 个题组数量', 'warn');
+      return;
+    }
+
+    if (!includeUsed) {
+      const shortages = plan.filter(item => item.count > item.unusedCandidates.length);
+      if (shortages.length > 0) {
+        openAutoShortageModal(shortages, plan, { mode, g, s });
+        return;
+      }
+    }
+
+    const pickedIds = [];
+    plan.forEach(item => {
+      const source = includeUsed ? item.allCandidates : item.unusedCandidates;
+      shuffleCopy(source).slice(0, item.count).forEach(it => pickedIds.push(it.id));
+    });
+    commitAutoPickedIds(pickedIds, mode, g, s);
   }
 
   // Bind English modal & delegated filter/catalog events once

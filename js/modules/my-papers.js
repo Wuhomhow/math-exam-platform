@@ -1174,6 +1174,8 @@
       await window.ensureEnglishBankLoaded();
     } else if (pSub === 'physics' && typeof window.ensurePhysicsDataLoaded === 'function') {
       await window.ensurePhysicsDataLoaded();
+    } else if (pSub === 'math' && !window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+      await window.ensureFullMathBankLoaded();
     }
     document.getElementById('mpQuickPeekDrawerWrap')?.remove();
 
@@ -1182,7 +1184,7 @@
 
     const wrap = document.createElement('div');
     wrap.id = 'mpQuickPeekDrawerWrap';
-    wrap.className = 'fixed inset-0 z-50 flex justify-end no-print';
+    wrap.className = 'fixed inset-0 z-[75] flex justify-end no-print';
     wrap.innerHTML = `
       <div id="mpQuickPeekOverlay" class="fixed inset-0 bg-black/40 backdrop-blur-[2px]"></div>
       <div class="relative z-10 w-full max-w-xl bg-[#F5F5F7] h-full shadow-2xl border-l border-black/10 flex flex-col">
@@ -1762,6 +1764,13 @@
               <span>打开分享链接</span>
             </button>
 
+            ${!isFeaturedTab ? `
+              <button type="button" id="mpBtnBatchImportShare" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition" title="批量粘贴题典网分享链接或微信文案，直接导入到我的组卷并计入题目引用">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+                <span>批量导入链接</span>
+              </button>
+            ` : ''}
+
             ${!isFeaturedTab && myPapers.length > 0 ? `
               <button type="button" id="mpBtnToggleBatch" class="px-3 py-1.5 rounded-lg font-medium transition border ${mpState.batchMode ? 'bg-[#0071E3] text-white border-[#0071E3]' : 'btn-secondary border-black/10'}">
                 ${mpState.batchMode ? '退出批量管理' : '批量管理'}
@@ -1890,6 +1899,10 @@
 
     root.querySelector('#mpBtnOpenShareLink')?.addEventListener('click', () => {
       if (window.PaperShareModule) window.PaperShareModule.openReceiveShareModal();
+    });
+
+    root.querySelector('#mpBtnBatchImportShare')?.addEventListener('click', () => {
+      openBatchImportShareModal();
     });
 
     root.querySelector('#mpBtnToggleBatch')?.addEventListener('click', () => {
@@ -2227,6 +2240,151 @@
     }
   }
 
+  function openBatchImportShareModal() {
+    document.getElementById('mpBatchImportShareModal')?.remove();
+    const folders = getFolders();
+    const defaultFolderId = (mpState.activeFolderId !== 'all' && mpState.activeFolderId !== 'unfiled' && getFolderById(mpState.activeFolderId))
+      ? mpState.activeFolderId
+      : '';
+
+    const modal = document.createElement('div');
+    modal.id = 'mpBatchImportShareModal';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4 no-print';
+    modal.innerHTML = `
+      <div class="bg-white rounded-2xl border border-black/10 shadow-2xl max-w-lg w-full overflow-hidden">
+        <div class="px-5 py-4 border-b border-black/5 flex items-center justify-between">
+          <div class="min-w-0">
+            <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">批量导入分享链接</h3>
+            <p class="text-xs text-[#6E6E73] mt-0.5">粘贴 1 条或多条题典网分享链接 / 微信文案，批量存入「我的组卷」并自动计入题目引用</p>
+          </div>
+          <button type="button" class="mp-modal-close text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition text-lg leading-none shrink-0">✕</button>
+        </div>
+        <form id="mpBatchShareForm" class="p-5 space-y-4 text-xs">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="font-semibold text-[#1D1D1F]">粘贴分享链接或完整微信文案</label>
+              <span id="mpBatchShareCount" class="text-[#6E6E73]">已识别 <b class="text-[#0071E3]">0</b> 条链接</span>
+            </div>
+            <textarea id="mpBatchShareInput" rows="6" required placeholder="支持一次粘贴多段微信分享文案或多条 #/share/... 链接，系统将自动提取并去重导入..." class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs leading-relaxed focus:outline-none focus:border-[#0071E3] resize-y"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <label class="block font-semibold text-[#1D1D1F]">导入到文件夹</label>
+            <select id="mpBatchShareFolder" class="w-full px-3 py-2 rounded-lg border border-black/10 text-xs bg-white focus:outline-none focus:border-[#0071E3]">
+              <option value="" ${!defaultFolderId ? 'selected' : ''}>未归档</option>
+              ${folders.map(f => `<option value="${escapeHtml(f.id)}" ${f.id === defaultFolderId ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="pt-2 border-t border-black/5 flex items-center justify-end gap-2">
+            <button type="button" class="mp-modal-close btn-secondary px-4 py-1.5 rounded-lg text-xs font-semibold">取消</button>
+            <button type="submit" id="mpBatchShareSubmit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">开始批量导入</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => modal.remove();
+    modal.querySelectorAll('.mp-modal-close').forEach(btn => btn.addEventListener('click', close));
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+    const inputEl = modal.querySelector('#mpBatchShareInput');
+    const countEl = modal.querySelector('#mpBatchShareCount');
+    const submitBtn = modal.querySelector('#mpBatchShareSubmit');
+    const updateCount = () => {
+      const hashes = (window.PaperShareModule && typeof window.PaperShareModule.extractAllShareHashesFromText === 'function')
+        ? window.PaperShareModule.extractAllShareHashesFromText(inputEl?.value || '')
+        : [];
+      if (countEl) countEl.innerHTML = `已识别 <b class="text-[#0071E3]">${hashes.length}</b> 条链接`;
+      return hashes;
+    };
+    inputEl?.addEventListener('input', updateCount);
+    setTimeout(() => inputEl?.focus(), 30);
+
+    modal.querySelector('#mpBatchShareForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const hashes = updateCount();
+      if (!hashes.length) {
+        if (typeof showToast === 'function') showToast('未识别到有效的题典网分享链接（需包含 #/share/...）', 'warn');
+        return;
+      }
+      if (!window.PaperShareModule || typeof window.PaperShareModule.decodeShareHash !== 'function') {
+        if (typeof showToast === 'function') showToast('分享解析模块未就绪', 'warn');
+        return;
+      }
+
+      const folderId = modal.querySelector('#mpBatchShareFolder')?.value || null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '正在解析导入...';
+      }
+
+      const existingPapers = (state.myPapers || []).slice();
+      const newlyImported = [];
+      let skippedDup = 0;
+      let failedCount = 0;
+      const baseTs = Date.now();
+
+      for (let i = 0; i < hashes.length; i++) {
+        try {
+          const decoded = await window.PaperShareModule.decodeShareHash(hashes[i]);
+          if (!decoded || !Array.isArray(decoded.questionIds) || !decoded.questionIds.length) {
+            failedCount++;
+            continue;
+          }
+          const pSub = normSubject(decoded.subject);
+          const isDup = existingPapers.some(p => normSubject(p.subject) === pSub && isSameIdSequence(p.questionIds, decoded.questionIds))
+            || newlyImported.some(p => normSubject(p.subject) === pSub && isSameIdSequence(p.questionIds, decoded.questionIds));
+          if (isDup) {
+            skippedDup++;
+            continue;
+          }
+          const ts = baseTs + (hashes.length - i);
+          newlyImported.push({
+            id: `${generatePaperId()}_${i}`,
+            subject: pSub,
+            title: String(decoded.title || '导入组卷').trim().slice(0, 80),
+            subtitle: String(decoded.subtitle || '').trim().slice(0, 100),
+            grade: String(decoded.grade || '综合'),
+            folderId,
+            tags: Array.isArray(decoded.tags) ? decoded.tags.filter(t => t && t !== '平台精选').slice(0, 8) : [],
+            pinned: false,
+            questionIds: decoded.questionIds.slice(),
+            paperOrderMode: (decoded.paperOrderMode === 'type' || decoded.paperOrderMode === 'kp') ? decoded.paperOrderMode : 'added',
+            paperViewMode: decoded.paperViewMode === 'teacher' ? 'teacher' : 'student',
+            isDoubleColumn: Boolean(decoded.isDoubleColumn),
+            showPaperKp: typeof decoded.showPaperKp === 'boolean' ? decoded.showPaperKp : (decoded.paperOrderMode === 'kp'),
+            answerSpaceHeights: { ...(decoded.answerSpaceHeights || {}) },
+            createdAt: ts,
+            updatedAt: ts
+          });
+        } catch (_) {
+          failedCount++;
+        }
+      }
+
+      if (newlyImported.length > 0) {
+        state.myPapers = [...newlyImported, ...(state.myPapers || [])];
+        saveMyPapersToStorage();
+        mpState.activeTab = 'mine';
+        render();
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '开始批量导入';
+      }
+
+      const parts = [];
+      if (newlyImported.length > 0) parts.push(`成功导入 ${newlyImported.length} 份`);
+      if (skippedDup > 0) parts.push(`跳过重复 ${skippedDup} 份`);
+      if (failedCount > 0) parts.push(`解析失败 ${failedCount} 份`);
+      if (newlyImported.length > 0 || skippedDup > 0) close();
+      if (typeof showToast === 'function') {
+        showToast(parts.join('，') || '未能导入任何试卷', newlyImported.length > 0 ? 'success' : 'warn');
+      }
+    });
+  }
+
   function setActiveTab(tab, options = {}) {
     const next = tab === 'featured' ? 'featured' : 'mine';
     if (mpState.activeTab === next && !options.force) return;
@@ -2250,6 +2408,7 @@
   window.MyPapersModule = {
     render,
     openSavePaperModal,
+    openBatchImportShareModal,
     applyPaperToWorkspace,
     loadPaperWithConflictCheck,
     openQuickPeekDrawer,

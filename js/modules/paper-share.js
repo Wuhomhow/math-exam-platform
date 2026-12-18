@@ -125,6 +125,28 @@
     return '';
   }
 
+  function extractAllShareHashesFromText(input) {
+    const text = String(input || '');
+    if (!text.trim()) return [];
+    const seen = new Set();
+    const out = [];
+    const pushUnique = (h) => {
+      const clean = String(h || '').trim().replace(/[.,;!?，。；！？]+$/, '');
+      if (!clean || seen.has(clean)) return;
+      seen.add(clean);
+      out.push(clean);
+    };
+    const matches = text.match(/#\/share\/[^\s"'<>）)】]+/g) || [];
+    matches.forEach(pushUnique);
+    text.split(/[\r\n]+/).forEach((line) => {
+      const trimmed = line.trim();
+      if (/^(?:f\/|[zu]\.)[A-Za-z0-9._%-]+$/.test(trimmed)) {
+        pushUnique(`#/share/${trimmed}`);
+      }
+    });
+    return out;
+  }
+
   async function decodeShareHash(hashStr) {
     const extracted = extractShareHashFromText(hashStr);
     if (!extracted) return null;
@@ -512,6 +534,7 @@
     buildShareHash,
     buildShareUrl,
     extractShareHashFromText,
+    extractAllShareHashesFromText,
     decodeShareHash,
     openShareModal,
     openReceiveShareModal,

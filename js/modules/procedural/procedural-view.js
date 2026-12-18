@@ -1286,12 +1286,96 @@
     // =========================================================================
     // 60fps 网课级互动演算白板（默认直接展开，含单步精准停止与防重叠排版）
     // =========================================================================
+    buildDiagramOverlayHtml(overlay) {
+      if (!overlay || !overlay.imageSrc) return '';
+      const strokes = Array.isArray(overlay.strokes) ? overlay.strokes : [];
+      const svgParts = [];
+      const labelParts = [];
+
+      strokes.forEach((s) => {
+        if (!s || !s.kind) return;
+        const appearAt = Number(s.appearAt || 0);
+        const dur = Number(s.dur || 0.5);
+        const color = escapeHtml(s.color || '#EF4444');
+
+        if (s.kind === 'circle') {
+          const cx = (Number(s.cx || 0) * 1000).toFixed(1);
+          const cy = (Number(s.cy || 0) * 1000).toFixed(1);
+          const rxVal = Number(s.rx || 0) * 1000;
+          const ryVal = Number(s.ry || 0) * 1000;
+          const perim = Math.max(40, Math.PI * (3 * (rxVal + ryVal) - Math.sqrt(Math.max(1, (3 * rxVal + ryVal) * (rxVal + 3 * ryVal)))) + 12);
+          const sw = Number(s.width || 8);
+          svgParts.push(`<ellipse class="proc-geo-anim" cx="${cx}" cy="${cy}" rx="${rxVal.toFixed(1)}" ry="${ryVal.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" data-appear-at="${appearAt}" data-dur="${dur}" data-dash-len="${perim.toFixed(1)}" style="opacity:0;" />`);
+        } else if (s.kind === 'dot') {
+          const x = (Number(s.x || 0) * 1000).toFixed(1);
+          const y = (Number(s.y || 0) * 1000).toFixed(1);
+          const r = Number(s.r || 12);
+          svgParts.push(`<circle class="proc-geo-anim" cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="#FFFFFF" stroke-width="4" data-appear-at="${appearAt}" data-dur="${dur}" style="opacity:0;" />`);
+        } else if (s.kind === 'pen' && Array.isArray(s.points) && s.points.length >= 2) {
+          let len = 0;
+          const dParts = s.points.map((pt, idx) => {
+            const px = Number(pt[0] || 0) * 1000;
+            const py = Number(pt[1] || 0) * 1000;
+            if (idx > 0) {
+              const prev = s.points[idx - 1];
+              len += Math.hypot(px - Number(prev[0] || 0) * 1000, py - Number(prev[1] || 0) * 1000);
+            }
+            return `${idx === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`;
+          });
+          const dashLen = Math.max(24, len + 10);
+          const sw = Number(s.width || 9);
+          svgParts.push(`<path class="proc-geo-anim" d="${dParts.join(' ')}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" data-appear-at="${appearAt}" data-dur="${dur}" data-dash-len="${dashLen.toFixed(1)}" style="opacity:0;" />`);
+        } else if (s.kind === 'line' || s.kind === 'dashed') {
+          const x1 = Number(s.x1 || 0) * 1000;
+          const y1 = Number(s.y1 || 0) * 1000;
+          const x2 = Number(s.x2 || 0) * 1000;
+          const y2 = Number(s.y2 || 0) * 1000;
+          const sw = Number(s.width || 8);
+          if (s.kind === 'dashed') {
+            svgParts.push(`<line class="proc-geo-anim" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${sw}" stroke-dasharray="18 12" stroke-linecap="round" data-appear-at="${appearAt}" data-dur="${dur}" style="opacity:0;" />`);
+          } else {
+            const dashLen = Math.max(20, Math.hypot(x2 - x1, y2 - y1) + 8);
+            svgParts.push(`<line class="proc-geo-anim" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" data-appear-at="${appearAt}" data-dur="${dur}" data-dash-len="${dashLen.toFixed(1)}" style="opacity:0;" />`);
+          }
+        } else if (s.kind === 'label' && s.text) {
+          const lx = (Number(s.x || 0) * 100).toFixed(2);
+          const ly = (Number(s.y || 0) * 100).toFixed(2);
+          labelParts.push(`<div class="proc-geo-anim proc-diagram-label" style="left:${lx}%; top:${ly}%; color:${color}; border:1px solid ${color}; opacity:0;" data-appear-at="${appearAt}" data-dur="${dur}">${renderMathText(s.text)}</div>`);
+        }
+      });
+
+      return `
+        <div class="p-3.5 rounded-xl bg-white border border-[#C7E0FF] shadow-sm space-y-2">
+          <div class="flex items-center justify-between pb-1.5 border-b border-teal-100">
+            <span class="text-xs font-bold text-[#0071E3] inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
+              <span>${renderMathText(overlay.title || '原图动态辅助线')}</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] text-xs font-bold">原图叠加联动</span>
+          </div>
+          <div class="proc-diagram-stage">
+            <div class="proc-diagram-canvas">
+              <img src="${escapeHtml(overlay.imageSrc)}" alt="原题几何图" class="proc-diagram-img">
+              <svg class="proc-diagram-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                ${svgParts.join('')}
+              </svg>
+              <div class="proc-diagram-labels">
+                ${labelParts.join('')}
+              </div>
+            </div>
+          </div>
+          ${overlay.caption ? `<div class="text-xs text-[#6E6E73] text-center leading-relaxed">${renderMathText(overlay.caption)}</div>` : ''}
+        </div>
+      `;
+    },
+
     buildDynamicTeachingModuleHtml(demoData) {
       if (!demoData) return '';
       const totalSteps = demoData.steps.length;
       const curStep = ProceduralState.dynamicStep || 1;
-      const prac1 = demoData.practices.practice1;
-      const prac2 = demoData.practices.practice2;
+      const hasPractices = Boolean(demoData.practices && demoData.practices.practice1 && demoData.practices.practice2);
+      const prac1 = hasPractices ? demoData.practices.practice1 : null;
+      const prac2 = hasPractices ? demoData.practices.practice2 : null;
 
       const totalDur = demoData.totalDuration || 30.0;
       const allRows = demoData.boardRows || [];
@@ -1369,9 +1453,10 @@
         </span>
       `).join('');
 
+      const hasDiagramOverlay = Boolean(demoData.diagramOverlay && demoData.diagramOverlay.imageSrc);
       const hasGeoDiagram = Boolean(demoData.geometryDiagram && demoData.geometryDiagram.svgHtml);
       const hasScratchpads = Array.isArray(demoData.scratchpadCards) && demoData.scratchpadCards.length > 0;
-      const hasRightPanel = hasGeoDiagram || hasScratchpads;
+      const hasRightPanel = hasDiagramOverlay || hasGeoDiagram || hasScratchpads;
       const idleFormulaHtml = renderMathText(demoData.exampleFormula || demoData.exampleTitle || '');
       const scratchpadHintText = demoData.scratchpadIdleHint || '旁白草稿演算区（关键演算步骤将在此同步展开）';
 
@@ -1403,7 +1488,7 @@
             <!-- 顶栏：示范例题标题 + 全屏投屏 / 截图复制 / 跟着操作 -->
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-teal-100/80 relative z-10">
               <div class="flex flex-wrap items-center gap-2 min-w-0">
-                <span class="proc-section-label shrink-0">动态演示</span>
+                <span class="proc-section-label shrink-0">${escapeHtml(demoData.modeBadge || '动态演示')}</span>
                 <span class="text-xs sm:text-sm font-bold text-[#1D1D1F]">${renderMathText(demoData.exampleTitle)}</span>
               </div>
               <div data-html2canvas-ignore="true" class="flex flex-wrap items-center gap-1.5 shrink-0">
@@ -1415,9 +1500,10 @@
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
                   <span class="screenshot-btn-text">截图复制</span>
                 </button>
+                ${hasPractices ? `
                 <button type="button" id="btnProcDynGoPractice" class="q-aux-btn text-[#0071E3] font-semibold" title="跳转到下方跟着操作练习">
                   <span>✎ 跟着操作</span>
-                </button>
+                </button>` : ''}
               </div>
             </div>
 
@@ -1464,6 +1550,7 @@
 
               ${hasRightPanel ? `
                 <div class="xl:col-span-4 xl:sticky xl:top-4 space-y-2.5">
+                  ${hasDiagramOverlay ? this.buildDiagramOverlayHtml(demoData.diagramOverlay) : ''}
                   ${hasGeoDiagram ? `
                     <div class="p-3.5 rounded-xl bg-white border border-[#C7E0FF] shadow-sm space-y-2">
                       <div class="flex items-center justify-between pb-1.5 border-b border-teal-100">
@@ -1549,6 +1636,7 @@
             </p>
           </div>
 
+          ${hasPractices ? `
           <!-- 跟着操作（默认展示在动态演示下方） -->
           <section id="procDynPracticeSection" class="scroll-mt-20 p-5 rounded-xl bg-white border border-[#C7E0FF] space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/5">
@@ -1658,7 +1746,7 @@
                 </div>
               </div>
             </div>
-          </section>
+          </section>` : ''}
         </div>
       `;
     },
@@ -2346,6 +2434,7 @@
         }
       });
 
+      if (demoData.practices && demoData.practices.practice1 && demoData.practices.practice2) {
       // 练习一交互
       const prac1CorrectEl = container.querySelector('#prac1FeedbackCorrect');
       const prac1WrongEl = container.querySelector('#prac1FeedbackWrong');
@@ -2505,15 +2594,6 @@
       container.querySelector('#btnPrac1ReviewDemo')?.addEventListener('click', reviewDemoFromPractice);
       container.querySelector('#btnPrac2ReviewDemo')?.addEventListener('click', reviewDemoFromPractice);
 
-      // 白板与跟做练习一键截图复制
-      container.querySelector('#btnProcWbScreenshot')?.addEventListener('click', (e) => {
-        if (wbStage && typeof window.captureElementScreenshot === 'function') {
-          window.captureElementScreenshot(wbStage, e.currentTarget, {
-            label: '演示白板',
-            fileName: `演示白板_${demoData.title || '步骤'}.png`
-          });
-        }
-      });
       container.querySelector('#btnPrac1Screenshot')?.addEventListener('click', (e) => {
         const card = container.querySelector('#procPrac1Card');
         if (card && typeof window.captureElementScreenshot === 'function') {
@@ -2529,6 +2609,17 @@
           window.captureElementScreenshot(card, e.currentTarget, {
             label: demoData.practices.practice2.title || '跟做练习二',
             fileName: `${demoData.practices.practice2.title || '跟做练习二'}.png`
+          });
+        }
+      });
+      }
+
+      // 白板一键截图复制
+      container.querySelector('#btnProcWbScreenshot')?.addEventListener('click', (e) => {
+        if (wbStage && typeof window.captureElementScreenshot === 'function') {
+          window.captureElementScreenshot(wbStage, e.currentTarget, {
+            label: '演示白板',
+            fileName: `演示白板_${demoData.title || '步骤'}.png`
           });
         }
       });
@@ -3133,6 +3224,100 @@
         cloned.className = 'px-3 py-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1';
         cloned.title = '返回投屏讲题现场（快捷键 Esc）';
         cloned.innerHTML = '<span id="procWbFullscreenText">← 返回讲题现场（Esc）</span>';
+        fsBtn.replaceWith(cloned);
+        cloned.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          this.closeFullscreenDemoOverlay();
+        });
+      }
+
+      if (typeof ProceduralState.activeTimelineRenderFn === 'function') {
+        requestAnimationFrame(() => ProceduralState.activeTimelineRenderFn(ProceduralState.currentTime, true));
+      }
+      return true;
+    },
+
+    openQuestionBoardDemoOverlay(questionId, options = {}) {
+      ensureQuestionDrawerDom();
+      const rawEntry = window.QUESTION_BOARD_DEMOS ? window.QUESTION_BOARD_DEMOS[questionId] : null;
+      const demos = Array.isArray(rawEntry) ? rawEntry : (rawEntry ? [rawEntry] : []);
+      if (demos.length === 0) return false;
+
+      const rawIdx = Number(options.solutionIndex || 0);
+      const activeIdx = Math.max(0, Math.min(demos.length - 1, Number.isFinite(rawIdx) ? rawIdx : 0));
+      const demoData = Object.assign({ modeBadge: '动态板书' }, demos[activeIdx]);
+
+      if (document.getElementById('spProcDemoOverlayHost')) {
+        this.closeFullscreenDemoOverlay(true);
+      }
+
+      stopDynamicPlayback();
+      this._overlayPrevState = {
+        dynamicStep: ProceduralState.dynamicStep,
+        currentTime: ProceduralState.currentTime,
+        targetStopTime: ProceduralState.targetStopTime,
+        playbackRate: ProceduralState.playbackRate,
+        isContinuousMode: ProceduralState.isContinuousMode,
+        activeTimelineRenderFn: ProceduralState.activeTimelineRenderFn
+      };
+      this._overlayOnClose = typeof options.onClose === 'function' ? options.onClose : null;
+
+      ProceduralState.dynamicStep = 1;
+      ProceduralState.currentTime = 0.0;
+      ProceduralState.targetStopTime = demoData.steps?.[0]?.tEnd || 6.5;
+      ProceduralState.isContinuousMode = false;
+
+      const host = document.createElement('div');
+      host.id = 'spProcDemoOverlayHost';
+      host.className = 'fixed inset-0 z-[9999] no-print';
+      host.innerHTML = this.buildDynamicTeachingModuleHtml(demoData);
+      document.body.prepend(host);
+
+      // 一题多解 Tab 切换栏（仅当该题存在 2 个及以上解法时渲染）
+      if (demos.length > 1) {
+        const stepNav = host.querySelector('#procStepTabsContainer')?.parentElement;
+        if (stepNav && stepNav.parentElement) {
+          const solBar = document.createElement('div');
+          solBar.setAttribute('data-html2canvas-ignore', 'true');
+          solBar.className = 'relative z-10 flex flex-wrap items-center gap-1.5 pb-1';
+          solBar.innerHTML = `
+            <span class="text-xs font-semibold text-[#6E6E73] mr-0.5">解法切换：</span>
+            ${demos.map((d, idx) => `
+              <button type="button" class="proc-board-sol-tab px-2.5 py-1 rounded-lg border text-xs transition ${idx === activeIdx ? 'bg-[#0071E3] text-white border-[#0071E3] font-bold shadow-sm' : 'bg-white/90 text-[#1D1D1F] border-black/10 hover:bg-[#F2F7FF] hover:border-[#C7E0FF]'}" data-sol-idx="${idx}">
+                ${escapeHtml(d.title || `解法 ${idx + 1}`)}
+              </button>
+            `).join('')}
+          `;
+          stepNav.parentElement.insertBefore(solBar, stepNav);
+          solBar.querySelectorAll('.proc-board-sol-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const nextIdx = Number(btn.getAttribute('data-sol-idx') || '0');
+              if (nextIdx !== activeIdx) {
+                this.openQuestionBoardDemoOverlay(questionId, Object.assign({}, options, { solutionIndex: nextIdx }));
+              }
+            });
+          });
+        }
+      }
+
+      if (typeof renderMath === 'function') {
+        renderMath(host);
+      }
+      this.bindDynamicTeachingEvents(host, demoData);
+
+      const wbStage = host.querySelector('#procWhiteboardStage');
+      if (wbStage) {
+        wbStage.classList.add('is-fullscreen', 'is-spotlight-overlay');
+      }
+
+      const fsBtn = host.querySelector('#btnProcWbFullscreen');
+      if (fsBtn) {
+        const cloned = fsBtn.cloneNode(false);
+        cloned.id = 'btnProcWbFullscreen';
+        cloned.className = 'px-3 py-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1';
+        cloned.title = '返回题库选题（快捷键 Esc）';
+        cloned.innerHTML = '<span id="procWbFullscreenText">← 返回题库（Esc）</span>';
         fsBtn.replaceWith(cloned);
         cloned.addEventListener('click', (e) => {
           e.preventDefault();

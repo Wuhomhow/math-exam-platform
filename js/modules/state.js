@@ -782,6 +782,9 @@
     function saveMyPapersToStorage() {
       try {
         localStorage.setItem(MY_PAPERS_STORAGE_KEY, JSON.stringify(state.myPapers || []));
+        if (window.PaperRefIndex && typeof window.PaperRefIndex.invalidate === 'function') {
+          window.PaperRefIndex.invalidate();
+        }
         return true;
       } catch (error) {
         if (typeof showToast === 'function') {
@@ -806,6 +809,9 @@
     function savePaperFoldersToStorage() {
       try {
         localStorage.setItem(MY_FOLDERS_STORAGE_KEY, JSON.stringify(state.paperFolders || []));
+        if (window.PaperRefIndex && typeof window.PaperRefIndex.invalidate === 'function') {
+          window.PaperRefIndex.invalidate();
+        }
         return true;
       } catch (error) {
         return false;

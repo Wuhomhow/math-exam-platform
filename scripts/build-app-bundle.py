@@ -15,6 +15,7 @@ APP_FILES = [
     "js/modules/state.js",
     "js/utils/icons.js",
     "js/utils/popover.js",
+    "js/utils/paper-references.js",
     "js/utils/theme.js",
     "js/utils/toast.js",
     "js/utils/math.js",

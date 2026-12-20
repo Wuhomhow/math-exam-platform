@@ -4700,6 +4700,16 @@
     const scratchPages = inkRec ? inkRec.scratchPages : [];
     const activeScratchIdx = inkRec ? Math.min(inkRec.activeScratchPage, Math.max(0, scratchPages.length - 1)) : 0;
     const activeScratchZoom = scratchPages[activeScratchIdx]?.camera?.zoom || 1;
+    const activeScratchStrokesCount = (inkRec && inkRec.scratchPages && inkRec.scratchPages[activeScratchIdx]?.strokes?.length) || 0;
+    const stemStrokesCount = (inkRec && inkRec.stem?.strokes?.length) || 0;
+    const subQuestionsStrokesCount = (inkRec && inkRec.subQuestions?.strokes?.length) || 0;
+    const nonEmptyScratchPagesCount = (inkRec && Array.isArray(inkRec.scratchPages))
+      ? inkRec.scratchPages.filter(pg => pg && Array.isArray(pg.strokes) && pg.strokes.length > 0).length
+      : 0;
+    const totalScratchStrokesCount = (inkRec && Array.isArray(inkRec.scratchPages))
+      ? inkRec.scratchPages.reduce((sum, pg) => sum + ((pg && Array.isArray(pg.strokes)) ? pg.strokes.length : 0), 0)
+      : 0;
+    const nonEmptyRegionCount = (stemStrokesCount > 0 ? 1 : 0) + (subQuestionsStrokesCount > 0 ? 1 : 0) + nonEmptyScratchPagesCount;
 
     const procRecords = (!isEn && window.ProceduralKnowledgeService && typeof window.ProceduralKnowledgeService.getProceduresForQuestion === 'function')
       ? window.ProceduralKnowledgeService.getProceduresForQuestion(q.id)
@@ -4971,16 +4981,6 @@
     const compareInkRec = (compareQ && window.SpotlightInk)
       ? window.SpotlightInk.ensureQuestionInkRecord(compareQ.id, spState.scopeKey)
       : null;
-    const activeScratchStrokesCount = (inkRec && inkRec.scratchPages && inkRec.scratchPages[activeScratchIdx]?.strokes?.length) || 0;
-    const stemStrokesCount = (inkRec && inkRec.stem?.strokes?.length) || 0;
-    const subQuestionsStrokesCount = (inkRec && inkRec.subQuestions?.strokes?.length) || 0;
-    const nonEmptyScratchPagesCount = (inkRec && Array.isArray(inkRec.scratchPages))
-      ? inkRec.scratchPages.filter(pg => pg && Array.isArray(pg.strokes) && pg.strokes.length > 0).length
-      : 0;
-    const totalScratchStrokesCount = (inkRec && Array.isArray(inkRec.scratchPages))
-      ? inkRec.scratchPages.reduce((sum, pg) => sum + ((pg && Array.isArray(pg.strokes)) ? pg.strokes.length : 0), 0)
-      : 0;
-    const nonEmptyRegionCount = (stemStrokesCount > 0 ? 1 : 0) + (subQuestionsStrokesCount > 0 ? 1 : 0) + nonEmptyScratchPagesCount;
     const compareStrokesCount = (compareInkRec && compareInkRec.stem?.strokes?.length) || 0;
     const compareCardHtml = compareQ ? renderCompareCardHtml(compareQ, isDark, scale, isSplit, compareStrokesCount) : '';
     const effectiveLeftPct = isEnDualSplit ? spState.enPassageLeftPct : spState.splitLeftPct;

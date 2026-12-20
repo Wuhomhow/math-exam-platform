@@ -321,7 +321,7 @@ function getDifficultyBadgeClass(diff) {
           loadScriptAssetOnce('js/modules/spotlight-ink.js'),
           isMathSub ? ensureMathExplanationsLoaded().catch(() => {}) : Promise.resolve()
         ]);
-        await loadScriptAssetOnce('js/modules/spotlight.js?v=20261216');
+        await loadScriptAssetOnce('js/modules/spotlight.js?v=20261219');
         return window.ClassroomSpotlight;
       })().catch((err) => {
         _spotlightPromise = null;

@@ -91,10 +91,10 @@ function syncUiToState(options = {}) {
 
   // 1.5 Sidebar search input & clear button
   const catSearchEl = document.getElementById('bankCatalogSearchInput');
-  if (catSearchEl && catSearchEl.value !== (state.sidebarSearch || '')) {
+  if (catSearchEl && document.activeElement !== catSearchEl && catSearchEl.value !== (state.sidebarSearch || '')) {
     catSearchEl.value = state.sidebarSearch || '';
   }
-  document.getElementById('btnClearBankCatalogSearch')?.classList.toggle('hidden', !state.sidebarSearch);
+  document.getElementById('btnClearBankCatalogSearch')?.classList.toggle('hidden', !(catSearchEl ? catSearchEl.value : state.sidebarSearch));
 
   // 2. Type filter buttons
   document.querySelectorAll('#typeFilters .filter-type-btn').forEach(btn => {
@@ -116,10 +116,10 @@ function syncUiToState(options = {}) {
 
   // 4. Search input & clear button & page analysis label
   const searchEl = document.getElementById('searchInput');
-  if (searchEl && searchEl.value !== (state.searchKeyword || '')) {
+  if (searchEl && document.activeElement !== searchEl && searchEl.value !== (state.searchKeyword || '')) {
     searchEl.value = state.searchKeyword || '';
   }
-  document.getElementById('btnClearSearchInput')?.classList.toggle('hidden', !state.searchKeyword);
+  document.getElementById('btnClearSearchInput')?.classList.toggle('hidden', !(searchEl ? searchEl.value : state.searchKeyword));
 
   const toggleAnalysisTextEl = document.getElementById('togglePageAnalysisText');
   if (toggleAnalysisTextEl) {

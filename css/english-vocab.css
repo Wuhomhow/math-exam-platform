@@ -262,6 +262,7 @@ body.is-ev-fullscreen #viewEnglishVocab #evBtnExitFs {
 
 /* 教师课堂版书页词卡（大空间、无右上角琐碎操作栏） */
 #viewEnglishVocab #evCard {
+  position: relative;
   width: min(860px, calc(100vw - 148px));
   margin-top: auto;
   flex-shrink: 0;
@@ -270,6 +271,11 @@ body.is-ev-fullscreen #viewEnglishVocab #evBtnExitFs {
   border-top: 5px solid var(--ev-acc);
   padding: 30px clamp(24px, 5vw, 52px) 30px;
   box-shadow: 0 1px 0 var(--ev-line), 0 14px 34px -18px rgba(10, 32, 27, 0.32);
+}
+
+#viewEnglishVocab.ev-ink-drawing #evCard {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* 手机学生版专属顶栏：词频序号 + 收藏 / 掌握 */
@@ -1092,5 +1098,326 @@ body.is-ev-fullscreen #viewEnglishVocab .ev-arr {
   #viewEnglishVocab #evCard.jump-in {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+ * 精简手写批注工具栏（视觉与交互统一对齐数学投屏 SpotlightInk）
+ * ========================================================================== */
+#viewEnglishVocab #evBtnInk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#viewEnglishVocab #evBtnInk .sp-svg {
+  width: 15px;
+  height: 15px;
+}
+
+#viewEnglishVocab .ev-ink-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 9px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--ev-ink) 12%, transparent);
+  background: color-mix(in srgb, var(--ev-card) 94%, transparent);
+  color: var(--ev-ink);
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#viewEnglishVocab .ev-ink-dock[hidden] {
+  display: none;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark {
+  background: rgba(28, 31, 38, 0.94);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #D4D4D8;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+}
+
+#viewEnglishVocab .ev-ink-icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+#viewEnglishVocab .ev-ink-icon-btn:disabled {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-light .ev-ink-icon-btn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #1D1D1F;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-light .ev-ink-icon-btn.is-active {
+  background-color: #E8F2FF;
+  color: #0071E3;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-light .ev-ink-icon-btn.is-danger:hover {
+  background-color: rgba(225, 29, 72, 0.10);
+  color: #E11D48;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark .ev-ink-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark .ev-ink-icon-btn.is-active {
+  background-color: rgba(10, 132, 255, 0.28);
+  color: #64D2FF;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark .ev-ink-icon-btn.is-danger:hover {
+  background-color: rgba(255, 92, 119, 0.18);
+  color: #FF5C77;
+}
+
+#viewEnglishVocab .ev-ink-sep {
+  width: 1px;
+  height: 16px;
+  background-color: rgba(128, 128, 140, 0.24);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+#viewEnglishVocab .ev-ink-style-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+#viewEnglishVocab .ev-ink-swatch-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 9999px;
+  background: transparent;
+  border: 1.5px solid rgba(128, 128, 140, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+#viewEnglishVocab .ev-ink-swatch-btn:hover {
+  border-color: rgba(0, 113, 227, 0.55);
+  transform: scale(1.05);
+}
+
+#viewEnglishVocab .ev-ink-swatch-btn.is-open {
+  border-color: #0071E3;
+  background-color: rgba(0, 113, 227, 0.10);
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark .ev-ink-swatch-btn.is-open {
+  border-color: #64D2FF;
+  background-color: rgba(100, 210, 255, 0.15);
+}
+
+#viewEnglishVocab .ev-ink-preview-dot {
+  display: block;
+  border-radius: 9999px;
+  transition: width 0.14s ease, height 0.14s ease, background-color 0.14s ease;
+}
+
+#viewEnglishVocab .ev-ink-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 232px;
+  padding: 13px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--ev-ink) 12%, transparent);
+  background: var(--ev-card);
+  color: var(--ev-ink);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.30);
+  z-index: 50;
+}
+
+#viewEnglishVocab .ev-ink-popover[hidden] {
+  display: none;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark .ev-ink-popover {
+  background: #222630;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #F4F4F5;
+  box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.60);
+}
+
+#viewEnglishVocab .ev-ink-pop-sec + .ev-ink-pop-div {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(128, 128, 140, 0.16);
+}
+
+#viewEnglishVocab .ev-ink-pop-label {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.65;
+  margin-bottom: 7px;
+}
+
+#viewEnglishVocab .ev-ink-colors {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 3px;
+}
+
+#viewEnglishVocab .ev-ink-color-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+#viewEnglishVocab .ev-ink-color-dot:hover {
+  transform: scale(1.12);
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-light .ev-ink-color-dot.is-active {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--ev-card), 0 0 0 4px #0071E3;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark .ev-ink-color-dot.is-active {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #222630, 0 0 0 4px #64D2FF;
+}
+
+#viewEnglishVocab .ev-ink-widths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#viewEnglishVocab .ev-ink-width-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#viewEnglishVocab .ev-ink-width-dot {
+  display: block;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-light .ev-ink-width-pill {
+  background-color: color-mix(in srgb, var(--ev-ink) 6%, transparent);
+  color: #424245;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-light .ev-ink-width-pill.is-active {
+  background-color: #E8F2FF;
+  color: #0071E3;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark .ev-ink-width-pill {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #D1D1D6;
+}
+
+#viewEnglishVocab .ev-ink-dock.ev-ink-dark .ev-ink-width-pill.is-active {
+  background-color: rgba(10, 132, 255, 0.28);
+  color: #64D2FF;
+}
+
+#viewEnglishVocab .ev-ink-switch-row {
+  width: 100%;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+#viewEnglishVocab .ev-ink-switch {
+  width: 34px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: rgba(128, 128, 140, 0.32);
+  position: relative;
+  transition: background-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+#viewEnglishVocab .ev-ink-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: var(--ev-card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease;
+}
+
+#viewEnglishVocab .ev-ink-switch-row.is-on .ev-ink-switch {
+  background-color: #0071E3;
+}
+
+#viewEnglishVocab .ev-ink-switch-row.is-on .ev-ink-switch::after {
+  transform: translateX(14px);
+}
+
+@media (max-width: 767px) {
+  #viewEnglishVocab .ev-ink-dock {
+    max-width: calc(100vw - 16px);
+    padding: 4px 6px;
+    gap: 1px;
+  }
+  #viewEnglishVocab .ev-ink-icon-btn,
+  #viewEnglishVocab .ev-ink-swatch-btn {
+    width: 30px;
+    height: 30px;
+  }
+  #viewEnglishVocab .ev-ink-sep {
+    margin: 0 2px;
   }
 }

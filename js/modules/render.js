@@ -582,14 +582,15 @@ function getDifficultyBadgeClass(diff) {
 
     let _englishVocabPromise = null;
     function ensureEnglishVocabLoaded() {
-      if (window.EnglishVocabModule && Array.isArray(window.ENGLISH_VOCAB_WORDS) && window.ENGLISH_VOCAB_WORDS.length > 0) {
+      if (window.EnglishVocabModule && window.SpotlightInk && Array.isArray(window.ENGLISH_VOCAB_WORDS) && window.ENGLISH_VOCAB_WORDS.length > 0) {
         return Promise.resolve();
       }
       if (_englishVocabPromise) return _englishVocabPromise;
       _englishVocabPromise = (async () => {
         await Promise.all([
           loadStylesheetAssetOnce('css/english-vocab.css'),
-          loadScriptAssetOnce('js/data/english-vocab-words.js')
+          loadScriptAssetOnce('js/data/english-vocab-words.js'),
+          loadScriptAssetOnce('js/modules/spotlight-ink.js')
         ]);
         await loadScriptAssetOnce('js/modules/english-vocab.js');
       })().catch((err) => {

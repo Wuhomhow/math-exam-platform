@@ -1110,7 +1110,8 @@
 
       const filteredCols = this.getFilteredCollections();
       if (totalBadgeEl) {
-        totalBadgeEl.textContent = `${filteredCols.length} 项`;
+        const uniqueSections = new Set(filteredCols.map(c => getCatalogAlignment(c.procedure).sectionId));
+        totalBadgeEl.textContent = `${uniqueSections.size} 节`;
       }
 
       // 性能优化：学科、年级、搜索词均未变化且目录 DOM 已构建时，原地切换高亮，零重建！
@@ -1235,6 +1236,7 @@
             `;
           }).join('');
 
+          const gradeSectionCount = orderedChapters.reduce((sum, ch) => sum + ch.sections.size, 0);
           return `
             <details class="nav-grade-card" ${shouldOpenGrade ? 'open' : ''}>
               <summary>
@@ -1244,7 +1246,7 @@
                   </svg>
                   <span class="truncate">${escapeHtml(gMeta.title)}</span>
                 </span>
-                <span class="text-xs font-semibold text-[#6E6E73] shrink-0">${gCols.length} 项</span>
+                <span class="proc-nav-count-badge shrink-0">${gradeSectionCount} 节</span>
               </summary>
               <div class="nav-grade-content">
                 ${groupCardsHtml}
@@ -1467,9 +1469,9 @@
       `).join('');
 
       return `
-        <div id="procDynamicDemoModule" class="space-y-3.5">
-          <!-- 一体化「网课互动演算白板」工作台（步骤条 + 演算画布 + 字幕 + 控制栏整合为一屏） -->
-          <div id="procWhiteboardStage" class="proc-wb-stage proc-wb-grid-bg p-4 space-y-3">
+        <div id="procDynamicDemoModule" class="proc-demo-stack">
+          <!-- 一体化「网课互动演算白板」工作台（步骤条 + 演算画布 + 字幕 + 本步原理 + 控制栏整合为一屏） -->
+          <div id="procWhiteboardStage" class="proc-wb-stage proc-wb-grid-bg">
             <svg id="procBoardSvgOverlay" class="proc-wb-svg-overlay" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <marker id="procArrowTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -1485,25 +1487,30 @@
             <div id="procBoardLabelLayer" class="proc-wb-label-layer"></div>
             <div id="procTeacherPen" class="proc-teacher-pen" style="left: 48px; top: 48px; opacity: 0;"></div>
 
-            <!-- 顶栏：示范例题标题 + 全屏投屏 / 截图复制 / 跟着操作 -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-teal-100/80 relative z-10">
-              <div class="flex flex-wrap items-center gap-2 min-w-0">
-                <span class="proc-section-label shrink-0">${escapeHtml(demoData.modeBadge || '动态演示')}</span>
-                <span class="text-xs sm:text-sm font-bold text-[#1D1D1F]">${renderMathText(demoData.exampleTitle)}</span>
+            <!-- 顶栏：统一区块标题（图标 + 动态演示 · 例题） + 右侧纯图标工具组 -->
+            <div class="proc-wb-topbar relative z-10">
+              <div class="proc-block-title-group min-w-0">
+                <svg class="proc-block-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="proc-block-title shrink-0">${escapeHtml(demoData.modeBadge || '动态演示')}</span>
+                <span class="proc-wb-title-sep" aria-hidden="true">·</span>
+                <span class="proc-wb-example-title truncate">${renderMathText(demoData.exampleTitle)}</span>
               </div>
-              <div data-html2canvas-ignore="true" class="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button type="button" id="btnProcWbFullscreen" class="q-aux-btn text-[#0071E3] font-semibold" title="全屏放大投屏演示（Esc 退出）">
-                  <span>⛶</span>
-                  <span id="procWbFullscreenText">全屏投屏</span>
-                </button>
-                <button type="button" id="btnProcWbScreenshot" class="q-aux-btn" title="将当前演示白板画面高清截图并复制到剪贴板">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                  <span class="screenshot-btn-text">截图复制</span>
-                </button>
+              <div data-html2canvas-ignore="true" class="proc-icon-actions shrink-0">
                 ${hasPractices ? `
-                <button type="button" id="btnProcDynGoPractice" class="q-aux-btn text-[#0071E3] font-semibold" title="跳转到下方跟着操作练习">
-                  <span>✎ 跟着操作</span>
+                <button type="button" id="btnProcDynGoPractice" class="proc-icon-btn" title="跳转到下方跟做练习" aria-label="跳转到下方跟做练习">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </button>` : ''}
+                <button type="button" id="btnProcWbScreenshot" class="proc-icon-btn" title="高清截图并复制当前白板画面" aria-label="截图复制白板">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span class="screenshot-btn-text sr-only">截图复制</span>
+                </button>
+                <button type="button" id="btnProcWbFullscreen" class="proc-icon-btn is-accent" title="全屏放大投屏演示（Esc 退出）" aria-label="全屏投屏">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                  <span id="procWbFullscreenText" class="sr-only">全屏投屏</span>
+                </button>
               </div>
             </div>
 
@@ -1513,14 +1520,8 @@
                 ${demoData.steps.map(st => {
                   const isAct = st.step === curStep;
                   return `
-                    <button type="button" class="proc-dyn-step-tab shrink-0 whitespace-nowrap px-3 py-1 rounded-lg border text-left text-xs transition-all flex items-center gap-1.5 ${
-                      isAct
-                        ? 'bg-[#0071E3] text-white border-[#0071E3] font-bold'
-                        : 'bg-white/90 text-[#1D1D1F] border-black/10 hover:bg-[#F2F7FF] hover:border-[#C7E0FF]'
-                    }" data-step="${st.step}" title="${escapeHtml(st.name)}">
-                      <span class="w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                        isAct ? 'bg-white text-[#0071E3]' : 'bg-[#F5F5F7] text-[#6E6E73] border border-black/10'
-                      }">${st.step}</span>
+                    <button type="button" class="proc-dyn-step-tab ${isAct ? 'is-active' : ''}" data-step="${st.step}" title="${escapeHtml(st.name)}">
+                      <span class="proc-dyn-step-num">${st.step}</span>
                       <span>${renderMathText(st.name)}</span>
                     </button>
                   `;
@@ -1528,37 +1529,33 @@
               </div>
             </div>
 
-            <!-- 主演算画布区（自适应全宽或 8:4 双栏） -->
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start relative z-10 min-h-[220px]">
-              <div class="${hasRightPanel ? 'xl:col-span-8' : 'xl:col-span-12'} space-y-2.5 relative" id="procWbMainEquations">
-                <div id="procWbIdlePlaceholder" class="min-h-[168px] p-5 rounded-xl border border-dashed border-[#C7E0FF] bg-white/85 flex flex-col items-center justify-center text-center gap-3">
-                  <div class="text-xs font-semibold text-[#6E6E73]">当前示范例题</div>
-                  <div class="text-base sm:text-lg font-bold text-[#1D1D1F] leading-relaxed max-w-full overflow-x-auto px-2">${idleFormulaHtml}</div>
-                  <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                    <button type="button" id="btnProcIdleStart" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
-                      <span>▶</span>
-                      <span>开始逐步推演</span>
-                    </button>
-                    <button type="button" id="btnProcIdleExpandAll" class="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] inline-flex items-center gap-1">
-                      <span>展开完整板书</span>
-                    </button>
-                  </div>
-                  <div class="text-xs text-[#6E6E73] hidden sm:block">快捷键：Space 播放/暂停 · ← / → 切换步骤 · R 重播本步</div>
-                </div>
+            <!-- 主演算画布区（去除多余固定高度，空闲态居中展示，推演态自适应全宽或 8:4 双栏） -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 ${(hasDiagramOverlay || hasGeoDiagram) ? 'items-stretch' : 'items-start'} relative z-10" id="procWbCanvasGrid">
+              <div id="procWbIdlePlaceholder" class="${(hasDiagramOverlay || hasGeoDiagram) ? 'xl:col-span-8 is-paired-diagram' : 'xl:col-span-12'} proc-wb-idle-box">
+                <div class="proc-wb-idle-eyebrow">示范例题</div>
+                <div class="proc-wb-idle-formula">${idleFormulaHtml}</div>
+                <button type="button" id="btnProcIdleStart" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+                  <span>▶</span>
+                  <span>开始逐步推演</span>
+                </button>
+                <div class="proc-wb-idle-keys hidden sm:block">Space 播放/暂停 · ← / → 切换步骤 · R 重播本步</div>
+              </div>
+
+              <div class="${hasRightPanel ? 'xl:col-span-8' : 'xl:col-span-12'} space-y-2 relative hidden" id="procWbMainEquations">
                 ${boardRowsHtml}
               </div>
 
               ${hasRightPanel ? `
-                <div class="xl:col-span-4 xl:sticky xl:top-4 space-y-2.5">
+                <div id="procWbRightColumn" class="xl:col-span-4 xl:sticky xl:top-4 space-y-2.5 ${(!hasDiagramOverlay && !hasGeoDiagram) ? 'hidden' : ''}">
                   ${hasDiagramOverlay ? this.buildDiagramOverlayHtml(demoData.diagramOverlay) : ''}
                   ${hasGeoDiagram ? `
                     <div class="p-3.5 rounded-xl bg-white border border-[#C7E0FF] shadow-sm space-y-2">
-                      <div class="flex items-center justify-between pb-1.5 border-b border-teal-100">
-                        <span class="text-xs font-bold text-[#0071E3] inline-flex items-center gap-1.5">
-                          <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
-                          <span>${renderMathText(demoData.geometryDiagram.title || '动态几何图形')}</span>
+                      <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-black/5">
+                        <span class="text-xs font-bold text-[#0071E3] inline-flex items-center gap-1.5 min-w-0">
+                          <span class="w-2 h-2 rounded-full bg-[#0071E3] shrink-0"></span>
+                          <span class="truncate" title="${escapeHtml(demoData.geometryDiagram.title || '动态几何图形')}">${renderMathText(demoData.geometryDiagram.title || '动态几何图形')}</span>
                         </span>
-                        <span class="px-1.5 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] text-xs font-bold">实时几何联动</span>
+                        <span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-[#F2F7FF] text-[#0071E3] text-xs font-semibold">几何联动</span>
                       </div>
                       <div class="flex justify-center items-center bg-[#F8FAFC] rounded-lg p-2 border border-black/5">
                         ${demoData.geometryDiagram.svgHtml}
@@ -1568,7 +1565,7 @@
                   ` : ''}
                   ${scratchpadCardsHtml}
                   ${hasScratchpads ? `
-                    <div id="procScratchpadIdleHint" class="min-h-[52px] p-3.5 rounded-xl border border-dashed border-black/10 bg-white/75 text-xs text-[#6E6E73] leading-relaxed flex items-center">
+                    <div id="procScratchpadIdleHint" class="proc-scratchpad-note">
                       <span>${renderMathText(scratchpadHintText)}</span>
                     </div>
                   ` : ''}
@@ -1576,16 +1573,24 @@
               ` : ''}
             </div>
 
-            <!-- 底部讲解字幕条 -->
-            <div class="proc-wb-subtitle-bar flex items-center gap-3 relative z-10">
+            <!-- 底部讲解字幕条（空闲未播放时自动收起，避免重复例题） -->
+            <div id="procWbSubtitleBar" class="proc-wb-subtitle-bar is-idle flex items-center gap-3 relative z-10">
               <span class="px-2 py-0.5 rounded bg-white/20 text-white text-xs font-bold shrink-0">讲解</span>
               <div class="text-xs sm:text-sm font-medium leading-relaxed flex-1">
                 ${subtitlesHtml}
               </div>
             </div>
 
-            <!-- 底部一体化时间轴与精简播放控制栏（全屏投屏时同步可用） -->
-            <div data-html2canvas-ignore="true" class="pt-2.5 border-t border-black/10 space-y-2 relative z-10">
+            <!-- 本步核心原理（内嵌于舞台底部，紧随步骤切换） -->
+            <div class="proc-wb-principle relative z-10">
+              <span class="proc-wb-principle-tag">本步原理</span>
+              <p class="proc-wb-principle-text">
+                ${stepExplanationsHtml}
+              </p>
+            </div>
+
+            <!-- 底部两行控制栏：第 1 行进度轴，第 2 行左主控 + 右完整板书与倍速 -->
+            <div data-html2canvas-ignore="true" class="proc-wb-controls relative z-10">
               <div class="flex items-center gap-3">
                 <span id="procTimeCurrentLabel" class="text-xs font-mono font-bold text-[#0071E3] w-14 shrink-0">00:00.0</span>
                 <div class="relative flex-1 flex items-center">
@@ -1601,23 +1606,23 @@
                     <span id="procDynPlayBtnText">开始</span>
                   </button>
                   <button type="button" id="btnProcDynPrev" class="proc-dyn-ctrl-btn proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-semibold" disabled title="上一步 (←)">
-                    ← 上一步
+                    ‹ 上一步
                   </button>
                   <button type="button" id="btnProcDynNext" class="proc-dyn-ctrl-btn proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-semibold" title="下一步 (→)">
-                    下一步 →
+                    下一步 ›
                   </button>
-                  <button type="button" id="btnProcDynReplayStep" class="proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-medium" title="重播当前步骤 (R)">
-                    ↻ 重播
+                  <button type="button" id="btnProcDynReplayStep" class="proc-ghost-ctrl proc-ctrl-icon-btn" title="重播当前步骤 (R)" aria-label="重播当前步骤">
+                    ↻
                   </button>
-                  <button type="button" id="btnProcDynRestart" class="proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-medium" title="回到开头">
-                    ↺ 开头
-                  </button>
-                  <button type="button" id="btnProcDynExpandAll" class="proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3]" title="一键展开完整板书（讲义模式）">
-                    完整板书
+                  <button type="button" id="btnProcDynRestart" class="proc-ghost-ctrl proc-ctrl-icon-btn" title="回到开头" aria-label="回到开头">
+                    ↺
                   </button>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="btnProcDynExpandAll" class="proc-ghost-ctrl px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3]" title="一键展开完整板书（讲义模式）">
+                    完整板书
+                  </button>
                   <div class="inline-flex items-center apple-seg-track" role="group" aria-label="演示速度">
                     ${[0.75, 1.0, 1.5, 2.0].map(rate => `
                       <button type="button" class="proc-speed-btn seg-btn ${ProceduralState.playbackRate === rate ? 'is-active' : ''}" data-rate="${rate}">${rate}x</button>
@@ -1628,56 +1633,53 @@
             </div>
           </div>
 
-          <!-- C. 原理解释区 -->
-          <div class="p-3.5 rounded-xl bg-[#F2F7FF] border border-[#E8F2FF] flex items-start gap-2.5">
-            <span class="proc-section-label shrink-0 mt-0.5">本步核心原理</span>
-            <p class="text-xs sm:text-sm text-[#005BB5] font-medium leading-relaxed">
-              ${stepExplanationsHtml}
-            </p>
-          </div>
-
           ${hasPractices ? `
-          <!-- 跟着操作（默认展示在动态演示下方） -->
-          <section id="procDynPracticeSection" class="scroll-mt-20 p-5 rounded-xl bg-white border border-[#C7E0FF] space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/5">
-              <div class="flex items-center gap-2">
-                <span class="proc-section-label">跟着操作</span>
-                <h4 class="text-sm sm:text-base font-bold text-[#1D1D1F]">${renderMathText(String(demoData.practiceSectionTitle || demoData.title || '').replace(/(?:关键动作)?跟做练习$/, ''))}</h4>
+          <!-- 跟做练习（单层卡片扁平化，去除灰底套白框多层嵌套） -->
+          <section id="procDynPracticeSection" class="scroll-mt-20 ui-card proc-block-card">
+            <div class="proc-block-head">
+              <div class="proc-block-title-group">
+                <svg class="proc-block-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                <h3 class="proc-block-title">跟着操作</h3>
+                <span class="proc-block-sub">${renderMathText(String(demoData.practiceSectionTitle || demoData.title || '').replace(/(?:关键动作)?跟做练习$/, ''))}</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-stretch">
               <!-- 练习一 -->
-              <div id="procPrac1Card" class="p-4 rounded-xl bg-[#F5F5F7] border border-black/10 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs sm:text-sm font-bold text-[#1D1D1F]">${escapeHtml(prac1.title)}</span>
-                  <div data-html2canvas-ignore="true" class="flex items-center gap-2 shrink-0">
-                    <button type="button" id="btnPrac1Screenshot" class="q-aux-btn" title="截图复制练习一">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                      <span class="screenshot-btn-text">截图复制</span>
+              <div id="procPrac1Card" class="proc-prac-card">
+                <div class="proc-prac-head">
+                  <span class="proc-prac-title">${escapeHtml(prac1.title)}</span>
+                  <div data-html2canvas-ignore="true" class="proc-icon-actions shrink-0">
+                    <button type="button" id="btnPrac1Screenshot" class="proc-icon-btn" title="截图复制练习一" aria-label="截图复制练习一">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                      <span class="screenshot-btn-text sr-only">截图复制</span>
                     </button>
-                    <button type="button" id="btnPrac1Reset" class="text-xs text-[#0071E3] hover:underline font-medium">重新作答</button>
+                    <button type="button" id="btnPrac1Reset" class="proc-icon-btn" title="重新作答" aria-label="重新作答">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </button>
                   </div>
                 </div>
 
-                <div class="p-3 rounded-lg bg-white border border-black/10 space-y-1.5 text-xs sm:text-sm text-[#1D1D1F]">
+                <div class="proc-prac-stem">
                   ${prac1.givenFormula ? `<div>${escapeHtml(prac1.givenLabel !== undefined ? prac1.givenLabel : '已知：')}${renderMathText(prac1.givenFormula)}</div>` : ''}
                   ${prac1.extractedFormula ? `<div>${escapeHtml(prac1.extractedLabel !== undefined ? prac1.extractedLabel : '整理变形后：')}${renderMathText(prac1.extractedFormula)}</div>` : ''}
-                  ${prac1.questionText ? `<div class="font-bold text-[#1D1D1F] pt-1">${renderMathText(prac1.questionText)}</div>` : ''}
-                  ${prac1.diagramSvg ? `<div class="flex justify-center items-center bg-[#F8FAFC] rounded-lg p-2.5 mt-2 border border-black/5">${prac1.diagramSvg}</div>` : ''}
-                  ${prac1.diagramImage ? `<div class="flex justify-center items-center bg-[#F8FAFC] rounded-lg p-2 mt-2 border border-black/5"><img src="${escapeHtml(prac1.diagramImage)}" alt="练习配图" class="max-w-[260px] max-h-[180px] h-auto rounded"></div>` : ''}
+                  ${prac1.questionText ? `<div class="proc-prac-question">${renderMathText(prac1.questionText)}</div>` : ''}
+                  ${prac1.diagramSvg ? `<div class="proc-prac-diagram">${prac1.diagramSvg}</div>` : ''}
+                  ${prac1.diagramImage ? `<div class="proc-prac-diagram"><img src="${escapeHtml(prac1.diagramImage)}" alt="练习配图" class="max-w-[260px] max-h-[180px] h-auto rounded"></div>` : ''}
                 </div>
 
                 <div class="space-y-2" id="prac1OptionsList">
                   ${prac1.options.map(opt => `
-                    <button type="button" class="prac1-opt-btn w-full text-left px-3.5 py-2.5 rounded-lg border border-black/10 bg-white hover:bg-[#F2F7FF] hover:border-[#C7E0FF] text-xs sm:text-sm text-[#1D1D1F] transition flex items-center justify-between" data-opt-key="${opt.key}">
+                    <button type="button" class="prac1-opt-btn proc-prac-opt" data-opt-key="${opt.key}">
                       <span>${renderMathText(opt.text)}</span>
                       <span class="prac1-opt-indicator text-xs font-bold text-[#6E6E73]"></span>
                     </button>
                   `).join('')}
                 </div>
 
-                <div id="prac1FeedbackCorrect" class="hidden p-3.5 rounded-lg bg-[#F2F7FF] border border-[#0071E3] space-y-1.5 text-xs sm:text-sm text-[#005BB5]">
+                <div id="prac1FeedbackCorrect" class="hidden p-3 rounded-lg bg-[#F2F7FF] border border-[#0071E3] space-y-1.5 text-xs sm:text-sm text-[#005BB5]">
                   <div class="font-bold text-[#0071E3]">✓ ${escapeHtml(prac1.correctFeedback.title)}</div>
                   <div class="pl-3 border-l-2 border-[#0071E3] space-y-1 font-semibold text-[#1D1D1F]">
                     ${prac1.correctFeedback.calcLines.map(line => `<div>${renderMathText(line)}</div>`).join('')}
@@ -1685,7 +1687,7 @@
                   <div class="text-xs text-[#1D1D1F] pt-0.5">${renderMathText(prac1.correctFeedback.summary)}</div>
                 </div>
 
-                <div id="prac1FeedbackWrong" class="hidden p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-2">
+                <div id="prac1FeedbackWrong" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-2">
                   <div class="font-bold">${escapeHtml(prac1.wrongTitle || '提示：请留意当前步骤的核心法则')}</div>
                   <div>${renderMathText(prac1.wrongFeedback)}</div>
                   <button type="button" id="btnPrac1ReviewDemo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-800 hover:bg-amber-100/70 text-xs font-semibold transition">
@@ -1695,26 +1697,28 @@
               </div>
 
               <!-- 练习二 -->
-              <div id="procPrac2Card" class="p-4 rounded-xl bg-[#F5F5F7] border border-black/10 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs sm:text-sm font-bold text-[#1D1D1F]">${escapeHtml(prac2.title)}</span>
-                  <div data-html2canvas-ignore="true" class="flex items-center gap-2 shrink-0">
-                    <button type="button" id="btnPrac2Screenshot" class="q-aux-btn" title="截图复制练习二">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                      <span class="screenshot-btn-text">截图复制</span>
+              <div id="procPrac2Card" class="proc-prac-card">
+                <div class="proc-prac-head">
+                  <span class="proc-prac-title">${escapeHtml(prac2.title)}</span>
+                  <div data-html2canvas-ignore="true" class="proc-icon-actions shrink-0">
+                    <button type="button" id="btnPrac2Screenshot" class="proc-icon-btn" title="截图复制练习二" aria-label="截图复制练习二">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                      <span class="screenshot-btn-text sr-only">截图复制</span>
                     </button>
-                    <button type="button" id="btnPrac2Reset" class="text-xs text-[#0071E3] hover:underline font-medium">重新作答</button>
+                    <button type="button" id="btnPrac2Reset" class="proc-icon-btn" title="重新作答" aria-label="重新作答">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </button>
                   </div>
                 </div>
 
-                <div class="p-3 rounded-lg bg-white border border-black/10 space-y-1.5 text-xs sm:text-sm text-[#1D1D1F]">
+                <div class="proc-prac-stem">
                   ${prac2.givenFormula ? `<div>${escapeHtml(prac2.givenLabel !== undefined ? prac2.givenLabel : '给出条件：')}${renderMathText(prac2.givenFormula)}</div>` : ''}
-                  ${prac2.questionText ? `<div class="font-bold text-[#1D1D1F] pt-1">${renderMathText(prac2.questionText)}</div>` : ''}
-                  ${prac2.diagramSvg ? `<div class="flex justify-center items-center bg-[#F8FAFC] rounded-lg p-2.5 mt-2 border border-black/5">${prac2.diagramSvg}</div>` : ''}
-                  ${prac2.diagramImage ? `<div class="flex justify-center items-center bg-[#F8FAFC] rounded-lg p-2 mt-2 border border-black/5"><img src="${escapeHtml(prac2.diagramImage)}" alt="练习配图" class="max-w-[260px] max-h-[180px] h-auto rounded"></div>` : ''}
+                  ${prac2.questionText ? `<div class="proc-prac-question">${renderMathText(prac2.questionText)}</div>` : ''}
+                  ${prac2.diagramSvg ? `<div class="proc-prac-diagram">${prac2.diagramSvg}</div>` : ''}
+                  ${prac2.diagramImage ? `<div class="proc-prac-diagram"><img src="${escapeHtml(prac2.diagramImage)}" alt="练习配图" class="max-w-[260px] max-h-[180px] h-auto rounded"></div>` : ''}
                 </div>
 
-                <div class="p-3.5 rounded-lg bg-white border border-black/10 space-y-3 text-xs sm:text-sm">
+                <div class="proc-prac-answer-area">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[#1D1D1F] font-medium">${renderMathText(prac2.input1Prefix !== undefined ? prac2.input1Prefix : '当 $x =$')}</span>
                     <input type="text" id="prac2InputX" placeholder="填写答案" autocomplete="off" class="proc-prac-input w-28 px-3 py-1.5 text-center font-bold text-sm">
@@ -1725,19 +1729,19 @@
                     ${prac2.input2Suffix ? `<span class="text-xs text-[#6E6E73]">${escapeHtml(prac2.input2Suffix)}</span>` : ''}`}
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <div class="pt-1">
                     <button type="button" id="btnPrac2Submit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">
                       提交答案
                     </button>
                   </div>
                 </div>
 
-                <div id="prac2FeedbackCorrect" class="hidden p-3.5 rounded-lg bg-[#F2F7FF] border border-[#0071E3] space-y-1.5 text-xs sm:text-sm text-[#005BB5]">
+                <div id="prac2FeedbackCorrect" class="hidden p-3 rounded-lg bg-[#F2F7FF] border border-[#0071E3] space-y-1.5 text-xs sm:text-sm text-[#005BB5]">
                   <div class="font-bold text-[#0071E3]">✓ 回答正确！${renderMathText(prac2.correctFeedback)}</div>
                   <div class="text-xs text-[#1D1D1F] leading-relaxed">${renderMathText(prac2.correctDetail)}</div>
                 </div>
 
-                <div id="prac2FeedbackWrong" class="hidden p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-2">
+                <div id="prac2FeedbackWrong" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-2">
                   <div class="font-bold">提示：请再检查一下</div>
                   <div id="prac2WrongHintText">${renderMathText(prac2.wrongFeedback)}</div>
                   <button type="button" id="btnPrac2ReviewDemo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-800 hover:bg-amber-100/70 text-xs font-semibold transition">
@@ -1762,6 +1766,10 @@
       const timelineRange = container.querySelector('#procTimelineRange');
       const timeCurrentLabel = container.querySelector('#procTimeCurrentLabel');
       const idlePlaceholder = container.querySelector('#procWbIdlePlaceholder');
+      const mainEquationsBox = container.querySelector('#procWbMainEquations');
+      const rightColumnBox = container.querySelector('#procWbRightColumn');
+      const subtitleBarEl = container.querySelector('#procWbSubtitleBar');
+      const hasPersistentDiagram = Boolean((demoData.diagramOverlay && demoData.diagramOverlay.imageSrc) || (demoData.geometryDiagram && demoData.geometryDiagram.svgHtml));
 
       const annPillElsMap = new Map();
       if (labelLayer) {
@@ -2015,8 +2023,18 @@
         const step = getStepAtTime(t);
         ProceduralState.dynamicStep = step;
 
+        const isIdle = t <= 0.02;
         if (idlePlaceholder) {
-          idlePlaceholder.classList.toggle('hidden', t > 0.02);
+          idlePlaceholder.classList.toggle('hidden', !isIdle);
+        }
+        if (mainEquationsBox) {
+          mainEquationsBox.classList.toggle('hidden', isIdle);
+        }
+        if (rightColumnBox && !hasPersistentDiagram) {
+          rightColumnBox.classList.toggle('hidden', isIdle);
+        }
+        if (subtitleBarEl) {
+          subtitleBarEl.classList.toggle('is-idle', isIdle);
         }
 
         if (timelineRange && document.activeElement !== timelineRange) {
@@ -2026,22 +2044,10 @@
           timeCurrentLabel.textContent = formatTimeSec(t);
         }
 
-
-
         container.querySelectorAll('.proc-dyn-step-tab').forEach(tab => {
           const sNum = Number(tab.getAttribute('data-step'));
           const isAct = sNum === step;
-          tab.className = `proc-dyn-step-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg border text-left text-xs transition-all flex items-center gap-1.5 ${
-            isAct
-              ? 'bg-[#0071E3] text-white border-[#0071E3] font-bold'
-              : 'bg-[#F5F5F7] text-[#1D1D1F] border-black/10 hover:bg-[#F2F7FF] hover:border-[#C7E0FF]'
-          }`;
-          const badge = tab.querySelector('span:first-child');
-          if (badge) {
-            badge.className = `w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-              isAct ? 'bg-white text-[#0071E3]' : 'bg-white text-[#6E6E73] border border-black/10'
-            }`;
-          }
+          tab.classList.toggle('is-active', isAct);
           if (isAct && forceRefreshStepUI) {
             tab.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
           }
@@ -2450,16 +2456,16 @@
           prac1Btns.forEach(b => {
             const bKey = b.getAttribute('data-opt-key');
             const ind = b.querySelector('.prac1-opt-indicator');
+            b.classList.remove('is-correct', 'is-wrong');
             if (bKey === key) {
               if (optObj.isCorrect) {
-                b.className = 'prac1-opt-btn w-full text-left px-3.5 py-2.5 rounded-lg border-2 border-[#0071E3] bg-[#F2F7FF] text-xs sm:text-sm text-[#005BB5] font-bold transition flex items-center justify-between';
+                b.classList.add('is-correct');
                 if (ind) { ind.textContent = '✓ 正确'; ind.className = 'prac1-opt-indicator text-xs font-bold text-[#0071E3]'; }
               } else {
-                b.className = 'prac1-opt-btn w-full text-left px-3.5 py-2.5 rounded-lg border-2 border-amber-400 bg-amber-50 text-xs sm:text-sm text-amber-900 font-semibold transition flex items-center justify-between';
+                b.classList.add('is-wrong');
                 if (ind) { ind.textContent = '请再试一次'; ind.className = 'prac1-opt-indicator text-xs font-bold text-amber-700'; }
               }
             } else {
-              b.className = 'prac1-opt-btn w-full text-left px-3.5 py-2.5 rounded-lg border border-black/10 bg-white hover:bg-[#F2F7FF] hover:border-[#C7E0FF] text-xs sm:text-sm text-[#1D1D1F] transition flex items-center justify-between';
               if (ind) { ind.textContent = ''; ind.className = 'prac1-opt-indicator text-xs font-bold text-[#6E6E73]'; }
             }
           });
@@ -2479,8 +2485,8 @@
         prac1CorrectEl?.classList.add('hidden');
         prac1WrongEl?.classList.add('hidden');
         prac1Btns.forEach(b => {
+          b.classList.remove('is-correct', 'is-wrong');
           const ind = b.querySelector('.prac1-opt-indicator');
-          b.className = 'prac1-opt-btn w-full text-left px-3.5 py-2.5 rounded-lg border border-black/10 bg-white hover:bg-[#F2F7FF] hover:border-[#C7E0FF] text-xs sm:text-sm text-[#1D1D1F] transition flex items-center justify-between';
           if (ind) { ind.textContent = ''; ind.className = 'prac1-opt-indicator text-xs font-bold text-[#6E6E73]'; }
         });
       });
@@ -2737,9 +2743,8 @@
           <div class="question-card ${isSelected ? 'is-selected' : ''}" data-id="${escapeHtml(q.id)}">
             <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">#${seqNum}</span>
+                <span class="proc-q-seq-num">#${seqNum}</span>
                 ${partBadgeHtml}
-                <span class="q-meta-chapter">${renderMathText(col.procedure.name)}</span>
                 <span class="q-meta-type">${escapeHtml(q.typeName)}</span>
                 <span class="${diffColor}">${escapeHtml(q.difficulty)}</span>
               </div>
@@ -2795,7 +2800,7 @@
 
       const remainingCount = filteredItems.length - visibleItems.length;
       const expandFooterHtml = filteredItems.length > RELATED_PAGE_SIZE ? `
-        <div class="pt-1 text-center">
+        <div class="proc-related-more">
           <button type="button" id="btnProcToggleExpandRelated" class="btn-secondary px-5 py-2 rounded-lg text-xs font-semibold text-[#0071E3]">
             ${ProceduralState.relatedExpanded ? `收起至前 ${RELATED_PAGE_SIZE} 题` : `展开剩余 ${remainingCount} 题（共 ${filteredItems.length} 题）`}
           </button>
@@ -2803,29 +2808,32 @@
       ` : '';
 
       blockEl.innerHTML = `
-        <div class="ui-card p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">
-                精选代表题
-              </h3>
-              <span class="px-2 py-0.5 rounded-full bg-[#F2F7FF] text-[#0071E3] border border-[#E8F2FF] text-xs font-semibold">共 ${allItems.length} 题</span>
+        <div class="ui-card proc-block-card proc-related-shell">
+          <div class="proc-block-head">
+            <div class="proc-block-title-group">
+              <svg class="proc-block-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+              <h3 class="proc-block-title">精选代表题</h3>
+              <span class="proc-block-count-pill">共 ${allItems.length} 题</span>
             </div>
             <button type="button" id="btnProcAddAllToBasket" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold">
               + ${filteredItems.length < allItems.length ? `当前筛选 ${filteredItems.length} 题入篮` : '全部选入试题篮'}
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-black/5">
-            ${filterPillsHtml}
+          <div class="proc-related-filters">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${filterPillsHtml}
+            </div>
+            ${subTypePillsHtml}
           </div>
-          ${subTypePillsHtml}
-        </div>
 
-        <div class="space-y-3" id="procDetailQuestionList">
-          ${cardsHtml || '<div class="ui-card py-10 text-center text-xs text-[#6E6E73]">当前筛选条件下暂无精选代表题</div>'}
+          <div class="proc-related-list" id="procDetailQuestionList">
+            ${cardsHtml || '<div class="py-10 text-center text-xs text-[#6E6E73]">当前筛选条件下暂无精选代表题</div>'}
+          </div>
+          ${expandFooterHtml}
         </div>
-        ${expandFooterHtml}
       `;
 
       blockEl.querySelectorAll('[data-rel-type]').forEach(btn => {
@@ -2962,19 +2970,13 @@
       }
 
       const sectionTabsHtml = sameSectionProcs.length > 1 ? `
-        <div class="pt-2.5 border-t border-black/5">
+        <div class="proc-hero-tabs-wrap">
           <div class="proc-section-tabs-scroll">
             ${sameSectionProcs.map((sp, idx) => {
               const isAct = sp.id === p.id;
               return `
-                <button type="button" class="proc-sec-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg border text-xs transition flex items-center gap-1.5 ${
-                  isAct
-                    ? 'bg-[#0071E3] text-white border-[#0071E3] font-bold shadow-sm'
-                    : 'bg-[#F5F5F7] text-[#1D1D1F] border-black/10 hover:bg-[#F2F7FF] hover:border-[#C7E0FF]'
-                }" data-switch-proc="${escapeHtml(sp.id)}">
-                  <span class="w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${
-                    isAct ? 'bg-white text-[#0071E3]' : 'bg-white text-[#6E6E73] border border-black/10'
-                  }">${idx + 1}</span>
+                <button type="button" class="proc-sec-tab ${isAct ? 'is-active' : ''}" data-switch-proc="${escapeHtml(sp.id)}">
+                  <span class="proc-sec-tab-num">${idx + 1}</span>
                   <span>${renderMathText(sp.name)}</span>
                 </button>
               `;
@@ -2990,110 +2992,116 @@
       const prevProcObj = prevHistorySnap ? getPublishedProcedureById(prevHistorySnap.procedureId) : null;
       const prevCat = prevProcObj ? getCatalogAlignment(prevProcObj) : null;
 
-      // 前置知识与后续进阶知识（位于动态演示之上：前置逐行可跳，后续紧凑胶囊直达）
+      // 学习路径条（内嵌于头卡：前置 chip × N → 本节 → 后续 chip；超 3 条折叠为 +N；同小节自动区分序号与简称）
+      const formatLinkedProcChipLabel = (linkedProc) => {
+        const linkedCat = getCatalogAlignment(linkedProc);
+        if (linkedCat.sectionId && linkedCat.sectionId === curCat.sectionId && sameSectionProcs.length > 1) {
+          const sIdx = sameSectionProcs.findIndex(item => item.id === linkedProc.id);
+          const prefix = sIdx >= 0 ? `#${sIdx + 1} ` : '';
+          return `${prefix}${linkedProc.name}`;
+        }
+        return linkedCat.sectionTitle || getGraphAlignment(linkedProc).nodeName || linkedProc.name;
+      };
+
       const prereqs = Array.isArray(p.prerequisites) ? p.prerequisites : [];
-      const prereqRowsHtml = prereqs.map(pr => {
+      const MAX_VISIBLE_PREREQS = 3;
+      const buildPrereqChip = (pr, idx) => {
         const linkedProc = pr.id ? getPublishedProcedureById(pr.id) : null;
+        const hiddenCls = idx >= MAX_VISIBLE_PREREQS ? ' is-extra hidden' : '';
         if (linkedProc) {
-          const targetLabel = getCatalogAlignment(linkedProc).sectionTitle || getGraphAlignment(linkedProc).nodeName;
+          const targetLabel = formatLinkedProcChipLabel(linkedProc);
+          const fullDesc = pr.name || linkedProc.name || targetLabel;
           return `
-            <button type="button" class="proc-prereq-row is-clickable" data-nav-proc="${escapeHtml(linkedProc.id)}" title="点击直达该前置知识的动态演示">
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3] shrink-0"></span>
-                <span class="font-medium truncate">${renderMathText(pr.name || linkedProc.name)}</span>
-              </span>
-              <span class="inline-flex items-center gap-1.5 shrink-0 text-xs font-semibold text-[#0071E3]">
-                <span class="px-1.5 py-0.5 rounded bg-white/90 border border-[#C7E0FF] text-xs">${escapeHtml(targetLabel)}</span>
-                <span>&rarr;</span>
-              </span>
+            <button type="button" class="proc-path-chip is-prereq${hiddenCls}" data-nav-proc="${escapeHtml(linkedProc.id)}" title="${escapeHtml(fullDesc)}">
+              <span>${renderMathText(targetLabel)}</span>
             </button>
           `;
         }
+        const rawText = String(pr.name || '');
+        const shortText = rawText.replace(/\s*[（(][^）)]*[）)]\s*/g, '').trim() || rawText;
         return `
-          <div class="proc-prereq-row is-disabled" aria-disabled="true">
-            <span class="flex items-center gap-2 min-w-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
-              <span class="truncate">${renderMathText(pr.name)}</span>
-            </span>
-          </div>
+          <span class="proc-path-chip is-muted${hiddenCls}" title="${escapeHtml(rawText)}">
+            <span>${renderMathText(shortText)}</span>
+          </span>
         `;
-      }).join('');
+      };
+      const prereqChipsHtml = prereqs.map((pr, idx) => buildPrereqChip(pr, idx)).join('');
+      const extraPrereqCount = Math.max(0, prereqs.length - MAX_VISIBLE_PREREQS);
+      const prereqMoreBtnHtml = extraPrereqCount > 0 ? `
+        <button type="button" id="btnProcExpandPrereqs" class="proc-path-more-btn" data-extra-count="${extraPrereqCount}" title="展开其余 ${extraPrereqCount} 项前置知识">
+          +${extraPrereqCount}
+        </button>
+      ` : '';
 
       const subsequentProcs = (Array.isArray(p.subsequentProcedureIds) ? p.subsequentProcedureIds : [])
         .map(sid => getPublishedProcedureById(sid))
         .filter(Boolean);
+      const subsequentChipsHtml = subsequentProcs.map(sp => {
+        const nextLabel = formatLinkedProcChipLabel(sp);
+        return `
+          <button type="button" class="proc-path-chip is-next" data-nav-proc="${escapeHtml(sp.id)}" title="后续进阶：${escapeHtml(sp.name)}">
+            <span>${renderMathText(nextLabel)}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        `;
+      }).join('');
 
-      const subsequentHtml = subsequentProcs.length > 0 ? `
-        <div class="${prereqs.length > 0 ? 'pt-2.5 border-t border-black/5' : ''} space-y-1.5">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <h3 class="text-xs sm:text-sm font-bold text-[#1D1D1F]">后续进阶</h3>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${subsequentProcs.map(sp => `
-              <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-800 border border-emerald-200/80 text-xs font-medium transition" data-nav-proc="${escapeHtml(sp.id)}" title="点击进入后续进阶知识：${escapeHtml(sp.name)}">
-                <span>${renderMathText(sp.name)}</span>
-                <span class="text-emerald-600 font-bold">&rarr;</span>
-              </button>
-            `).join('')}
-          </div>
+      const hasPathBar = prereqs.length > 0 || subsequentProcs.length > 0;
+      const curInSecIdx = sameSectionProcs.length > 1 ? sameSectionProcs.findIndex(item => item.id === p.id) : -1;
+      const curSectionShort = curInSecIdx >= 0
+        ? `#${curInSecIdx + 1} 本卡`
+        : (curCat.sectionTitle || curAlign.nodeName || '本节');
+      const learningPathHtml = hasPathBar ? `
+        <div class="proc-path" aria-label="学习路径">
+          ${prereqs.length > 0 ? `
+            <span class="proc-path-label">前置</span>
+            ${prereqChipsHtml}
+            ${prereqMoreBtnHtml}
+            <span class="proc-path-arrow" aria-hidden="true">→</span>
+          ` : ''}
+          <span class="proc-path-chip is-current" title="当前小节：${escapeHtml(p.name)}">${escapeHtml(curSectionShort)}</span>
+          ${subsequentProcs.length > 0 ? `
+            <span class="proc-path-arrow" aria-hidden="true">→</span>
+            <span class="proc-path-label is-next-label">进阶</span>
+            ${subsequentChipsHtml}
+          ` : ''}
         </div>
       ` : '';
 
-      const prereqSectionHtml = (prereqs.length > 0 || subsequentProcs.length > 0) ? `
-        <section class="ui-card p-4 space-y-2.5">
-          ${prereqs.length > 0 ? `
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
-                  <h3 class="text-xs sm:text-sm font-bold text-[#1D1D1F]">前置知识</h3>
-                </div>
-              </div>
-              <div class="space-y-1.5">
-                ${prereqRowsHtml}
-              </div>
-            </div>
-          ` : ''}
-          ${subsequentHtml}
-        </section>
-      ` : '';
+      const gradeShort = ({ '七年级': '初一', '八年级': '初二', '九年级': '初三' })[p.grade] || p.grade;
 
       container.innerHTML = `
-        <!-- 右侧吸顶工具条（含返回上一知识点、标准小节标识与同小节 Tab） -->
-        <div class="proc-sticky-header ui-card px-4 py-3 space-y-2.5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0 flex-1">
-              ${prevProcObj ? `
-                <button type="button" id="btnProcBackPrevKnowledge" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#F2F7FF] text-[#0071E3] border border-[#C7E0FF] text-xs font-semibold hover:bg-[#E8F2FF]/60 transition inline-flex items-center gap-1" title="返回上一个浏览的知识点：${escapeHtml(prevProcObj.name)}">
-                  <span>← 返回</span>
-                  <span class="hidden sm:inline">${escapeHtml(prevCat ? prevCat.sectionTitle : prevProcObj.name)}</span>
-                </button>
-              ` : ''}
-              <span class="shrink-0 px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">${escapeHtml(curCat.sectionTitle || curAlign.nodeName)}</span>
-              <span class="shrink-0 px-2 py-0.5 rounded bg-[#F2F7FF] text-[#005BB5] border border-[#E8F2FF] text-xs font-semibold">${escapeHtml(({ '七年级': '初一', '八年级': '初二', '九年级': '初三' })[p.grade] || p.grade)}</span>
-              <h2 class="text-sm sm:text-base font-bold text-[#1D1D1F] truncate" title="${escapeHtml(p.name)}">${renderMathText(p.name)}</h2>
+        <!-- 区块 1：一体化头卡（小节标识 + 标题 + 描述 + 学习路径条 + 同小节 Tab） -->
+        <section class="ui-card proc-hero-card">
+          <div class="proc-hero-meta">
+            <div class="proc-hero-badges">
+              <span class="proc-hero-sec-badge">${escapeHtml(curCat.sectionTitle || curAlign.nodeName)}</span>
+              <span class="proc-hero-grade-badge">${escapeHtml(gradeShort)}</span>
             </div>
+            ${prevProcObj ? `
+              <button type="button" id="btnProcBackPrevKnowledge" class="proc-hero-back-btn" title="返回上一个浏览的知识点：${escapeHtml(prevProcObj.name)}">
+                <span>← 返回</span>
+                <span class="hidden sm:inline">${escapeHtml(prevCat ? prevCat.sectionTitle : prevProcObj.name)}</span>
+              </button>
+            ` : ''}
           </div>
 
-          ${p.description ? `<p class="text-xs text-[#6E6E73] leading-relaxed">${renderMathText(p.description)}</p>` : ''}
+          <h2 class="proc-hero-title">${renderMathText(p.name)}</h2>
+          ${p.description ? `<p class="proc-hero-desc">${renderMathText(p.description)}</p>` : ''}
+          ${learningPathHtml}
           ${sectionTabsHtml}
-        </div>
-
-        <!-- 区块 1：前置知识（位于动态演示之上，逐行排列） -->
-        ${prereqSectionHtml}
+        </section>
 
         <!-- 区块 2 & 3：默认展开的动态演示白板 + 跟着操作 -->
-        <section id="procDemoAnchor" class="scroll-mt-36">
+        <section id="procDemoAnchor" class="scroll-mt-24">
           ${demoData ? this.buildDynamicTeachingModuleHtml(demoData) : `
-            <div id="procStaticStepsCard" class="ui-card p-5 space-y-4">
-              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-black/5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded bg-[#0071E3] text-white text-xs font-bold">核心操作步骤</span>
-                  <h3 class="text-sm font-bold text-[#1D1D1F]">${renderMathText(p.name)}</h3>
+            <div id="procStaticStepsCard" class="ui-card proc-block-card">
+              <div class="proc-block-head">
+                <div class="proc-block-title-group">
+                  <svg class="proc-block-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                  <h3 class="proc-block-title">核心操作步骤</h3>
                 </div>
                 <div data-html2canvas-ignore="true" class="flex items-center gap-2 shrink-0">
-                  <span class="text-xs text-[#6E6E73] hidden sm:inline">标准程序性操作指引</span>
                   <button type="button" id="btnProcStaticStepsScreenshot" class="q-aux-btn" title="截图复制核心操作步骤">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
                     <span class="screenshot-btn-text">截图复制</span>
@@ -3103,10 +3111,10 @@
               ${Array.isArray(p.steps) && p.steps.length > 0 ? `
                 <ol class="space-y-2.5">
                   ${p.steps.map(st => `
-                    <li class="p-3 rounded-xl bg-[#F5F5F7] border border-black/10 space-y-1">
+                    <li class="proc-static-step-item">
                       <div class="flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-[#0071E3] text-white text-xs font-bold flex items-center justify-center shrink-0">${escapeHtml(st.step)}</span>
-                        <span class="text-xs sm:text-sm font-bold text-[#1D1D1F]">${renderMathText(st.title)}</span>
+                        <span class="proc-static-step-num">${escapeHtml(st.step)}</span>
+                        <span class="text-xs sm:text-sm font-semibold text-[#1D1D1F]">${renderMathText(st.title)}</span>
                       </div>
                       ${st.description ? `<p class="text-xs text-[#6E6E73] leading-relaxed pl-7">${renderMathText(st.description)}</p>` : ''}
                       ${st.formula ? `<div class="text-xs text-[#0071E3] font-medium pl-7">${renderMathText(st.formula)}</div>` : ''}
@@ -3126,8 +3134,8 @@
           `}
         </section>
 
-        <!-- 区块 4：关联题目（题型筛选 + 分批展开 + 原题抽屉） -->
-        <section id="procRelatedQuestionsBlock" class="scroll-mt-36 space-y-3"></section>
+        <!-- 区块 4：关联题目（标题筛选与列表一体化） -->
+        <section id="procRelatedQuestionsBlock" class="scroll-mt-24"></section>
       `;
 
       if (demoData) {
@@ -3146,10 +3154,21 @@
 
       this.renderRelatedQuestionsBlock();
 
-      // 绑定吸顶工具条事件
+      // 绑定头卡返回、前置折叠展开与同小节/路径跳转事件
       container.querySelector('#btnProcBackPrevKnowledge')?.addEventListener('click', () => {
         this.goBackDetail();
       });
+
+      const expandPrereqBtn = container.querySelector('#btnProcExpandPrereqs');
+      if (expandPrereqBtn) {
+        expandPrereqBtn.addEventListener('click', () => {
+          const extras = container.querySelectorAll('.proc-path-chip.is-extra');
+          const willShow = Array.from(extras).some(el => el.classList.contains('hidden'));
+          extras.forEach(el => el.classList.toggle('hidden', !willShow));
+          const extraCnt = expandPrereqBtn.getAttribute('data-extra-count') || '';
+          expandPrereqBtn.textContent = willShow ? '收起' : `+${extraCnt}`;
+        });
+      }
 
       container.querySelectorAll('.proc-sec-tab').forEach(btn => {
         btn.addEventListener('click', () => {

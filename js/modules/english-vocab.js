@@ -91,6 +91,18 @@
       '<path class="ev-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
     '</svg>';
 
+  const INK_SCOPE = 'en_vocab';
+  const SVG_INK = {
+    cursor: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.8L9.5 19.5 5 3z"/></svg>',
+    pen: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M16.86 3.49a2.1 2.1 0 0 1 2.97 2.97L7.5 18.8 3 20l1.2-4.5L16.86 3.49z"/><path d="M14.5 5.85l3.65 3.65"/></svg>',
+    highlighter: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M15.5 3.5l5 5-8.5 8.5-5-5 8.5-8.5z"/><path d="M7 12l-3.5 5.5 3 3L12 17"/><path d="M4 21h16" opacity="0.45"/></svg>',
+    eraser: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M16.2 4.8l4 4a1.5 1.5 0 0 1 0 2.1L11.6 19.5H7.2l-3.4-3.4a1.5 1.5 0 0 1 0-2.1l10.3-9.2a1.5 1.5 0 0 1 2.1 0z"/><path d="M9.5 9.2l6.2 6.2M11.6 19.5h8.4"/></svg>',
+    undo: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    redo: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>',
+    clear: '<svg class="sp-svg" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg>',
+    close: '<svg class="sp-svg-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+  };
+
   let initialized = false;
   let root = null;
   let W = [];
@@ -114,7 +126,16 @@
   let tocEl = null;
   let speakingTarget = null;
   let speakFallbackTimer = null;
+  let activeUtterance = null;
   let lastMobileMode = false;
+  let inkSurface = null;
+  let inkDockOpen = false;
+  let inkStyleMenuOpen = false;
+  let inkTool = 'cursor';
+  let inkColorKey = 'red';
+  let inkWidthIdx = 1;
+  let inkPressureEnabled = true;
+  let inkHydrateBound = false;
 
   const EXAMPLE_CLICK_DELAY = 280;
 
@@ -422,24 +443,43 @@
       .join('');
   }
 
+  function findSamanthaVoice(voices) {
+    if (!Array.isArray(voices) || !voices.length) return null;
+    return (
+      voices.find((v) => v.name === 'Samantha') ||
+      voices.find((v) => /^samantha\b/i.test(v.name)) ||
+      voices.find((v) => /samantha/i.test(v.name)) ||
+      null
+    );
+  }
+
   function loadVoices() {
     if (!('speechSynthesis' in window) || !root) return;
     availableVoices = speechSynthesis.getVoices().filter((v) => /^en(-|_)/i.test(v.lang));
     const sel = $('#evOVoice');
     if (!sel) return;
-    const current = st.voiceName;
     sel.innerHTML =
       '<option value="">系统默认英语语音</option>' +
       availableVoices
         .map((v) => '<option value="' + esc(v.name) + '">' + esc(v.name) + '（' + esc(v.lang) + '）</option>')
         .join('');
-    if (current && availableVoices.some((v) => v.name === current)) {
-      sel.value = current;
-    } else if (current) {
-      st.voiceName = '';
-      sel.value = '';
-      save();
+    if (!availableVoices.length) return;
+    const current = st.voiceName;
+    const matchedCurrent = current ? availableVoices.find((v) => v.name === current) : null;
+    if (matchedCurrent) {
+      sel.value = matchedCurrent.name;
+      return;
     }
+    if (!st.voiceExplicitDefault) {
+      const samantha = findSamanthaVoice(availableVoices);
+      if (samantha) {
+        st.voiceName = samantha.name;
+        sel.value = samantha.name;
+        save();
+        return;
+      }
+    }
+    sel.value = '';
   }
 
   function setSpeakingUi(target) {
@@ -457,25 +497,59 @@
     }
   }
 
-  function speak(t, targetKey) {
-    if (!('speechSynthesis' in window)) return toast('此浏览器不支持朗读');
-    speechSynthesis.cancel();
+  function speak(t, targetKey, retryWithoutVoice) {
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+      return toast('此浏览器不支持朗读');
+    }
+    const synth = window.speechSynthesis;
+    try {
+      if (synth.speaking || synth.pending) synth.cancel();
+      if (synth.paused) synth.resume();
+    } catch (e) {}
+    if (!availableVoices.length) {
+      try {
+        availableVoices = synth.getVoices().filter((v) => /^en(-|_)/i.test(v.lang));
+      } catch (e) {}
+    }
     const u = new SpeechSynthesisUtterance(t);
-    u.lang = 'en-US';
-    u.rate = Number(st.voiceRate) || 0.9;
-    u.volume = Number(st.voiceVolume);
-    u.pitch = Number(st.voicePitch) || 1;
-    const voice = availableVoices.find((v) => v.name === st.voiceName);
-    if (voice) u.voice = voice;
+    const rate = Number(st.voiceRate);
+    const vol = Number(st.voiceVolume);
+    const pitch = Number(st.voicePitch);
+    u.rate = Number.isFinite(rate) ? Math.max(0.3, Math.min(2, rate)) : 0.9;
+    u.volume = Number.isFinite(vol) ? Math.max(0, Math.min(1, vol)) : 1;
+    u.pitch = Number.isFinite(pitch) ? Math.max(0.5, Math.min(2, pitch)) : 1;
+    const voice = retryWithoutVoice
+      ? null
+      : (availableVoices.find((v) => v.name === st.voiceName) ||
+         (!st.voiceExplicitDefault ? findSamanthaVoice(availableVoices) : null));
+    if (voice) {
+      u.voice = voice;
+      u.lang = (voice.lang || 'en-US').replace('_', '-');
+    } else {
+      u.lang = 'en-US';
+    }
+    activeUtterance = u;
     setSpeakingUi(targetKey || null);
     const clearSpeak = () => {
+      if (activeUtterance === u) activeUtterance = null;
       if (speakingTarget === (targetKey || null)) setSpeakingUi(null);
     };
     u.onend = clearSpeak;
-    u.onerror = clearSpeak;
-    const estMs = Math.max(1600, Math.min(12000, t.length * 95));
+    u.onerror = () => {
+      if (!retryWithoutVoice && voice) {
+        speak(t, targetKey, true);
+        return;
+      }
+      clearSpeak();
+    };
+    const estMs = Math.max(1600, Math.min(30000, (t.length * 95) / Math.max(0.3, u.rate)));
     speakFallbackTimer = setTimeout(clearSpeak, estMs);
-    speechSynthesis.speak(u);
+    try {
+      synth.speak(u);
+      if (synth.paused) synth.resume();
+    } catch (e) {
+      clearSpeak();
+    }
   }
 
   const cur = () => W[st.cur - 1];
@@ -484,10 +558,180 @@
     if (it) speak(it.w.replace(/\/.*/, ''), 'word');
   };
 
+  function isDarkTheme() {
+    if (st && st.theme === 'dark') return true;
+    if (st && st.theme === 'light') return false;
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function getInkColorMeta() {
+    return (window.SpotlightInk && Array.isArray(window.SpotlightInk.COLOR_META))
+      ? window.SpotlightInk.COLOR_META
+      : [
+          { key: 'primary', label: '主墨色 (1)', lightHex: '#1D1D1F', darkHex: '#F5F5F7' },
+          { key: 'red', label: '批注红 (2)', lightHex: '#E11D48', darkHex: '#FF5C77' },
+          { key: 'blue', label: '演算蓝 (3)', lightHex: '#0071E3', darkHex: '#64D2FF' },
+          { key: 'green', label: '重点绿 (4)', lightHex: '#15803D', darkHex: '#4ADE80' },
+          { key: 'orange', label: '辅助橙 (5)', lightHex: '#EA580C', darkHex: '#FBBF24' }
+        ];
+  }
+
+  function getInkWidthPresets() {
+    return (window.SpotlightInk && Array.isArray(window.SpotlightInk.WIDTH_PRESETS))
+      ? window.SpotlightInk.WIDTH_PRESETS
+      : [
+          { id: 'thin', label: '细', width: 2.2 },
+          { id: 'medium', label: '中', width: 3.8 },
+          { id: 'thick', label: '粗', width: 6.4 }
+        ];
+  }
+
+  function getInkColorHex(key) {
+    const dark = isDarkTheme();
+    const meta = getInkColorMeta().find((c) => c.key === key) || getInkColorMeta()[1];
+    return dark ? meta.darkHex : meta.lightHex;
+  }
+
+  function getInkConfig() {
+    const widths = getInkWidthPresets();
+    const preset = widths[inkWidthIdx] || widths[1] || { width: 3.8 };
+    return {
+      tool: inkTool,
+      colorKey: inkColorKey,
+      width: preset.width,
+      pressureEnabled: inkPressureEnabled,
+      theme: isDarkTheme() ? 'dark' : 'light',
+      pattern: 'blank',
+      eraserMode: 'stroke',
+      eraserSizeIdx: 1,
+      holdToShape: false,
+      snapToGrid: false,
+      spacePanning: false
+    };
+  }
+
+  function destroyInkSurface() {
+    if (inkSurface) {
+      try {
+        inkSurface.destroy();
+      } catch (e) {}
+      inkSurface = null;
+    }
+  }
+
+  function syncInkToolbarUi() {
+    if (!root) return;
+    const dark = isDarkTheme();
+    root.classList.toggle('ev-ink-drawing', inkTool !== 'cursor');
+    const btnInk = $('#evBtnInk');
+    if (btnInk) {
+      btnInk.classList.toggle('is-active', inkDockOpen);
+      btnInk.setAttribute('aria-pressed', String(inkDockOpen));
+    }
+    const dock = $('#evInkDock');
+    if (!dock) return;
+    dock.hidden = !inkDockOpen;
+    dock.classList.toggle('ev-ink-dark', dark);
+    dock.classList.toggle('ev-ink-light', !dark);
+
+    dock.querySelectorAll('[data-ev-ink-tool]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.evInkTool === inkTool);
+    });
+
+    const styleBtn = $('#evInkStyleBtn');
+    const stylePop = $('#evInkStylePopover');
+    const previewDot = $('#evInkPreviewDot');
+    if (styleBtn) styleBtn.classList.toggle('is-open', inkStyleMenuOpen);
+    if (stylePop) stylePop.hidden = !inkStyleMenuOpen;
+    if (previewDot) {
+      const dotPx = [8, 11, 14][inkWidthIdx] || 11;
+      previewDot.style.width = dotPx + 'px';
+      previewDot.style.height = dotPx + 'px';
+      previewDot.style.backgroundColor = getInkColorHex(inkColorKey);
+    }
+
+    const colors = getInkColorMeta();
+    dock.querySelectorAll('[data-ev-ink-color]').forEach((dot) => {
+      const key = dot.dataset.evInkColor;
+      const meta = colors.find((c) => c.key === key);
+      if (meta) dot.style.backgroundColor = dark ? meta.darkHex : meta.lightHex;
+      dot.classList.toggle('is-active', key === inkColorKey);
+    });
+    dock.querySelectorAll('[data-ev-ink-width]').forEach((pill) => {
+      pill.classList.toggle('is-active', Number(pill.dataset.evInkWidth) === inkWidthIdx);
+    });
+    const pressBtn = $('#evInkPressureBtn');
+    if (pressBtn) pressBtn.classList.toggle('is-on', inkPressureEnabled);
+
+    const bd = inkSurface && inkSurface.boardData;
+    const undoBtn = $('#evInkUndo');
+    const redoBtn = $('#evInkRedo');
+    const clearBtn = $('#evInkClear');
+    if (undoBtn) undoBtn.disabled = !(bd && bd.undoStack && bd.undoStack.length > 0);
+    if (redoBtn) redoBtn.disabled = !(bd && bd.redoStack && bd.redoStack.length > 0);
+    if (clearBtn) clearBtn.disabled = !(bd && bd.strokes && bd.strokes.length > 0);
+  }
+
+  function setInkTool(nextTool) {
+    inkTool = nextTool || 'cursor';
+    if (inkTool !== 'cursor') hideTip();
+    if (inkSurface) inkSurface.syncPointerInteraction();
+    syncInkToolbarUi();
+  }
+
+  function toggleInkDock(force) {
+    const next = typeof force === 'boolean' ? force : !inkDockOpen;
+    inkDockOpen = next;
+    inkStyleMenuOpen = false;
+    if (inkDockOpen) {
+      if (inkTool === 'cursor') inkTool = 'pen';
+      hideTip();
+    } else {
+      inkTool = 'cursor';
+    }
+    if (inkSurface) inkSurface.syncPointerInteraction();
+    syncInkToolbarUi();
+  }
+
+  function mountInkSurface(it) {
+    destroyInkSurface();
+    if (!it || !root || !window.SpotlightInk || !window.SpotlightInk.InkSurface) {
+      syncInkToolbarUi();
+      return;
+    }
+    const card = $('#evCard');
+    if (!card) return;
+    const wordKey = 'vocab_' + it.id;
+    const rec = window.SpotlightInk.ensureQuestionInkRecord(wordKey, INK_SCOPE);
+    if (!rec || !rec.stem) return;
+    inkSurface = new window.SpotlightInk.InkSurface(card, {
+      mode: 'anchored',
+      boardData: rec.stem,
+      getConfig: getInkConfig,
+      autoPenOnStylus: false,
+      onMutated: () => {
+        if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
+          window.SpotlightInk.scheduleSave(window.SpotlightInk.makeBoardKey(wordKey, INK_SCOPE));
+        }
+        syncInkToolbarUi();
+      }
+    });
+    if (!inkHydrateBound && typeof window.SpotlightInk.onHydrated === 'function') {
+      inkHydrateBound = true;
+      window.SpotlightInk.onHydrated(() => {
+        if (inkSurface) inkSurface.redrawStatic();
+        syncInkToolbarUi();
+      });
+    }
+    syncInkToolbarUi();
+  }
+
   function applyTheme() {
     if (!root) return;
     if (st.theme === 'auto') root.removeAttribute('data-vocab-theme');
     else root.setAttribute('data-vocab-theme', st.theme);
+    if (inkSurface) inkSurface.redrawStatic();
+    syncInkToolbarUi();
   }
 
   function syncUrlHashSilently(id) {
@@ -574,6 +818,7 @@
       btnGlossTop.classList.toggle('is-active', st.nog);
     }
 
+    destroyInkSurface();
     const card = $('#evCard');
     if (card) {
       const studentTopHtml = student
@@ -629,6 +874,7 @@
           )
           .join('') +
         '</ol>';
+      mountInkSurface(it);
     }
 
     const posN = $('#evPosN');
@@ -867,6 +1113,7 @@
           '</button>' +
         '</div>' +
         '<div class="ev-topbar-right">' +
+          '<button id="evBtnInk" type="button" aria-label="手写批注" aria-pressed="false" title="开启/关闭手写批注">' + SVG_INK.pen + '<span>手写</span></button>' +
           '<button id="evBtnGloss" type="button" class="ev-only-teacher" aria-label="切换例句中文提示">隐藏提示</button>' +
           '<button id="evBtnRand" type="button" class="ev-only-teacher" aria-label="随机抽词">随机抽词</button>' +
           '<button id="evBtnExitFs" type="button" aria-label="退出全屏">退出全屏</button>' +
@@ -893,6 +1140,42 @@
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' +
         '</button>' +
       '</div>' +
+      '<div id="evInkDock" class="ev-ink-dock" hidden role="toolbar" aria-label="手写工具栏">' +
+        '<button type="button" class="ev-ink-icon-btn" data-ev-ink-tool="cursor" title="指针模式 (V)：点击朗读与查词">' + SVG_INK.cursor + '</button>' +
+        '<span class="ev-ink-sep"></span>' +
+        '<button type="button" class="ev-ink-icon-btn" data-ev-ink-tool="pen" title="书写笔 (P)：再次点击调色与粗细，按住 Shift 拉直线">' + SVG_INK.pen + '</button>' +
+        '<button type="button" class="ev-ink-icon-btn" data-ev-ink-tool="highlighter" title="荧光笔：半透明标出重点词句">' + SVG_INK.highlighter + '</button>' +
+        '<button type="button" class="ev-ink-icon-btn" data-ev-ink-tool="eraser" title="橡皮擦 (E)：整笔擦除">' + SVG_INK.eraser + '</button>' +
+        '<span class="ev-ink-sep"></span>' +
+        '<div class="ev-ink-style-wrap">' +
+          '<button type="button" id="evInkStyleBtn" class="ev-ink-swatch-btn" title="笔触颜色 (1~5) 与粗细">' +
+            '<span id="evInkPreviewDot" class="ev-ink-preview-dot"></span>' +
+          '</button>' +
+          '<div id="evInkStylePopover" class="ev-ink-popover" hidden>' +
+            '<div class="ev-ink-pop-sec">' +
+              '<div class="ev-ink-pop-label">墨水颜色（快捷键 1–5）</div>' +
+              '<div class="ev-ink-colors">' +
+                getInkColorMeta().map((c) => '<button type="button" class="ev-ink-color-dot" data-ev-ink-color="' + c.key + '" title="' + esc(c.label) + '"></button>').join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="ev-ink-pop-sec ev-ink-pop-div">' +
+              '<div class="ev-ink-pop-label">笔触粗细</div>' +
+              '<div class="ev-ink-widths">' +
+                getInkWidthPresets().map((w, idx) => '<button type="button" class="ev-ink-width-pill" data-ev-ink-width="' + idx + '"><span class="ev-ink-width-dot" style="width:' + (4 + idx * 3) + 'px;height:' + (4 + idx * 3) + 'px;"></span><span>' + esc(w.label) + '</span></button>').join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="ev-ink-pop-sec ev-ink-pop-div">' +
+              '<button type="button" id="evInkPressureBtn" class="ev-ink-switch-row"><span>数位板压感笔锋</span><span class="ev-ink-switch"></span></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<span class="ev-ink-sep"></span>' +
+        '<button type="button" id="evInkUndo" class="ev-ink-icon-btn" title="撤销 (Ctrl/Cmd + Z)">' + SVG_INK.undo + '</button>' +
+        '<button type="button" id="evInkRedo" class="ev-ink-icon-btn" title="重做 (Ctrl/Cmd + Shift + Z)">' + SVG_INK.redo + '</button>' +
+        '<button type="button" id="evInkClear" class="ev-ink-icon-btn is-danger" title="清空当前词卡手写（可 Ctrl+Z 撤回）">' + SVG_INK.clear + '</button>' +
+        '<span class="ev-ink-sep"></span>' +
+        '<button type="button" id="evInkClose" class="ev-ink-icon-btn" title="收起手写栏 (Esc)">' + SVG_INK.close + '</button>' +
+      '</div>' +
       '<div id="evMask"></div>' +
       '<aside id="evDrawer" aria-label="目录">' +
         '<div class="ev-dh">' +
@@ -906,7 +1189,7 @@
         '<label class="ev-row">隐藏例句中的中文提示<input type="checkbox" id="evONog"></label>' +
         '<label class="ev-row">切换单词时直接显示中文<input type="checkbox" id="evOAns"></label>' +
         '<label class="ev-row">切换单词时自动朗读<input type="checkbox" id="evOAuto"></label>' +
-        '<label class="ev-row"><span>朗读速度 <output id="evVoiceRateVal">0.9×</output></span><input type="range" id="evOVoiceRate" min="0.6" max="1.4" step="0.1" value="0.9"></label>' +
+        '<label class="ev-row"><span>朗读速度 <output id="evVoiceRateVal">0.9×</output></span><input type="range" id="evOVoiceRate" min="0.3" max="1.4" step="0.1" value="0.9"></label>' +
         '<div class="ev-only-teacher">' +
           '<label class="ev-row ev-voiceRow"><span>发音人</span><select id="evOVoice"><option value="">系统默认英语语音</option></select></label>' +
           '<label class="ev-row"><span>音量 <output id="evVoiceVolumeVal">100%</output></span><input type="range" id="evOVoiceVolume" min="0" max="1" step="0.1" value="1"></label>' +
@@ -931,16 +1214,17 @@
     const mn = $('#evMain');
 
     card.addEventListener('mouseover', (e) => {
-      if (isCoarsePointer()) return;
+      if (isCoarsePointer() || inkTool !== 'cursor') return;
       const x = e.target.closest('.ev-t');
       if (x) showTip(x);
     });
     card.addEventListener('mouseout', (e) => {
-      if (isCoarsePointer()) return;
+      if (isCoarsePointer() || inkTool !== 'cursor') return;
       if (e.target.closest('.ev-t')) hideTip();
     });
 
     card.addEventListener('click', (e) => {
+      if (inkTool !== 'cursor') return;
       const sayExBtn = e.target.closest('[data-say-ex]');
       if (sayExBtn) {
         e.stopPropagation();
@@ -984,6 +1268,12 @@
 
         const idx = li.dataset.i;
         const sentence = plain(cur().e[idx]);
+        if (!word || isCoarsePointer()) {
+          pendingExampleWord = null;
+          pendingExampleAt = 0;
+          speak(sentence, 'ex-' + idx);
+          return;
+        }
         exampleClickTimer = setTimeout(() => {
           exampleClickTimer = null;
           pendingExampleWord = null;
@@ -991,7 +1281,7 @@
           if (!isVocabActive()) return;
           if (tipEl && tipEl.isConnected) showTip(tipEl, 2000);
           speak(sentence, 'ex-' + idx);
-        }, word ? EXAMPLE_CLICK_DELAY : 0);
+        }, EXAMPLE_CLICK_DELAY);
         return;
       }
 
@@ -1069,6 +1359,7 @@
     });
     $('#evQ').addEventListener('input', updToc);
     $('#evBtnToc').onclick = () => openDrawer(true);
+    $('#evBtnInk').onclick = () => toggleInkDock();
     $('#evBtnGloss').onclick = toggleGloss;
     $('#evBtnRand').onclick = () => rand();
     $('#evBtnSet').onclick = () => openSheet(true);
@@ -1078,12 +1369,91 @@
     $('#evPos').onclick = openJumpPrompt;
     $('#evCloseSheet').onclick = closeAll;
     $('#evMask').onclick = closeAll;
+
+    const inkDock = $('#evInkDock');
+    if (inkDock) {
+      inkDock.addEventListener('click', (e) => {
+        const toolBtn = e.target.closest('[data-ev-ink-tool]');
+        if (toolBtn) {
+          const t = toolBtn.dataset.evInkTool;
+          if (t === inkTool && (t === 'pen' || t === 'highlighter')) {
+            inkStyleMenuOpen = !inkStyleMenuOpen;
+            syncInkToolbarUi();
+          } else {
+            inkStyleMenuOpen = false;
+            setInkTool(t);
+          }
+          return;
+        }
+        if (e.target.closest('#evInkStyleBtn')) {
+          inkStyleMenuOpen = !inkStyleMenuOpen;
+          syncInkToolbarUi();
+          return;
+        }
+        const colorBtn = e.target.closest('[data-ev-ink-color]');
+        if (colorBtn) {
+          inkColorKey = colorBtn.dataset.evInkColor;
+          if (inkTool === 'cursor' || inkTool === 'eraser') setInkTool('pen');
+          else syncInkToolbarUi();
+          return;
+        }
+        const widthBtn = e.target.closest('[data-ev-ink-width]');
+        if (widthBtn) {
+          inkWidthIdx = Number(widthBtn.dataset.evInkWidth) || 0;
+          if (inkTool === 'cursor' || inkTool === 'eraser') setInkTool('pen');
+          else syncInkToolbarUi();
+          return;
+        }
+        if (e.target.closest('#evInkPressureBtn')) {
+          inkPressureEnabled = !inkPressureEnabled;
+          syncInkToolbarUi();
+          return;
+        }
+        if (e.target.closest('#evInkUndo')) {
+          if (inkSurface) inkSurface.undo();
+          syncInkToolbarUi();
+          return;
+        }
+        if (e.target.closest('#evInkRedo')) {
+          if (inkSurface) inkSurface.redo();
+          syncInkToolbarUi();
+          return;
+        }
+        if (e.target.closest('#evInkClear')) {
+          if (inkSurface && inkSurface.clearAll()) {
+            toast('已清空当前词卡手写（Ctrl+Z 可撤回）');
+          }
+          syncInkToolbarUi();
+          return;
+        }
+        if (e.target.closest('#evInkClose')) {
+          toggleInkDock(false);
+        }
+      });
+    }
+
     document.addEventListener('click', (e) => {
       if (!isVocabActive()) return;
+      if (inkStyleMenuOpen && !e.target.closest('.ev-ink-style-wrap') && !e.target.closest('[data-ev-ink-tool]')) {
+        inkStyleMenuOpen = false;
+        syncInkToolbarUi();
+      }
       if (activeTipEl && !e.target.closest('.ev-t') && !e.target.closest('#evTip')) {
         hideTip();
       }
     });
+
+    if (window.matchMedia) {
+      const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+      const onSchemeChange = () => {
+        if (st && st.theme === 'auto') {
+          if (inkSurface) inkSurface.redrawStatic();
+          syncInkToolbarUi();
+        }
+      };
+      if (mqDark.addEventListener) mqDark.addEventListener('change', onSchemeChange);
+      else if (mqDark.addListener) mqDark.addListener(onSchemeChange);
+    }
     $('#evPrev').onclick = previousViewed;
     $('#evNext').onclick = () => step(1);
     $('#evMobilePrev').onclick = previousViewed;
@@ -1140,6 +1510,7 @@
     }
     $('#evOVoice').onchange = (e) => {
       st.voiceName = e.target.value;
+      st.voiceExplicitDefault = e.target.value === '';
       save();
     };
     $('#evOVoiceRate').oninput = (e) => updateVoiceSetting('voiceRate', e.target.value);
@@ -1174,17 +1545,53 @@
     document.addEventListener('keydown', (e) => {
       if (!isVocabActive() || hasBlockingGlobalOverlay()) return;
       if (e.target && (e.target.matches('input,select,textarea') || e.target.isContentEditable)) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        if (k === 'z' && !e.shiftKey && inkSurface) {
+          if (inkSurface.undo()) {
+            e.preventDefault();
+            syncInkToolbarUi();
+          }
+          return;
+        }
+        if (((k === 'z' && e.shiftKey) || k === 'y') && inkSurface) {
+          if (inkSurface.redo()) {
+            e.preventDefault();
+            syncInkToolbarUi();
+          }
+          return;
+        }
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (k === 'escape') {
         const drawerOpen = $('#evDrawer')?.classList.contains('on');
         const sheetOpen = $('#evSheet')?.classList.contains('on');
         if (drawerOpen || sheetOpen) {
           closeAll();
+        } else if (inkStyleMenuOpen) {
+          inkStyleMenuOpen = false;
+          syncInkToolbarUi();
+        } else if (inkTool !== 'cursor') {
+          setInkTool('cursor');
+        } else if (inkDockOpen) {
+          toggleInkDock(false);
         } else if (activeTipEl) {
           hideTip();
         } else if (document.body.classList.contains('is-ev-fullscreen') && typeof window.exitAppFullscreen === 'function') {
           window.exitAppFullscreen();
+        }
+      } else if (inkDockOpen && (k === 'v' || k === 'p' || k === 'e')) {
+        e.preventDefault();
+        inkStyleMenuOpen = false;
+        setInkTool(k === 'v' ? 'cursor' : k === 'p' ? 'pen' : 'eraser');
+      } else if (inkDockOpen && k >= '1' && k <= '5') {
+        const colors = getInkColorMeta();
+        const picked = colors[Number(k) - 1];
+        if (picked) {
+          e.preventDefault();
+          inkColorKey = picked.key;
+          if (inkTool === 'cursor' || inkTool === 'eraser') setInkTool('pen');
+          else syncInkToolbarUi();
         }
       } else if (e.key === 'ArrowRight') {
         step(1);
@@ -1216,12 +1623,14 @@
     mn.addEventListener(
       'touchstart',
       (e) => {
+        if (inkTool !== 'cursor') return;
         sx = e.touches[0].clientX;
         sy = e.touches[0].clientY;
       },
       { passive: true }
     );
     mn.addEventListener('touchend', (e) => {
+      if (inkTool !== 'cursor') return;
       const dx = e.changedTouches[0].clientX - sx;
       const dy = e.changedTouches[0].clientY - sy;
       if (Math.abs(dx) > 60 && Math.abs(dy) < 48) {
@@ -1254,11 +1663,13 @@
       voiceRate: 0.9,
       voiceVolume: 1,
       voicePitch: 1,
-      voiceName: ''
+      voiceName: 'Samantha',
+      voiceExplicitDefault: false
     };
     try {
       Object.assign(st, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
     } catch (e) {}
+    if (!st.voiceName && !st.voiceExplicitDefault) st.voiceName = 'Samantha';
     if (!Array.isArray(st.ranges) || st.ranges.length !== 3) st.ranges = defaultRanges();
     st.ranges = st.ranges.map((r) => (Array.isArray(r) && r.length === 2 ? r : [1, W.length]));
     if (!(st.cur >= 1 && st.cur <= W.length)) st.cur = 1;
@@ -1313,6 +1724,16 @@
   }
 
   function onLeaveView() {
+    destroyInkSurface();
+    inkStyleMenuOpen = false;
+    inkTool = 'cursor';
+    inkDockOpen = false;
+    syncInkToolbarUi();
+    if (window.SpotlightInk && typeof window.SpotlightInk.flushPendingSaves === 'function') {
+      try {
+        window.SpotlightInk.flushPendingSaves();
+      } catch (e) {}
+    }
     if (exampleClickTimer) {
       clearTimeout(exampleClickTimer);
       exampleClickTimer = null;

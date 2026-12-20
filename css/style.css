@@ -1911,11 +1911,15 @@
        ========================================================================== */
     .proc-wb-stage {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      padding: 1.25rem;
       background-color: var(--color-card-bg);
       background-image: radial-gradient(circle at 20% 15%, var(--color-elevated-bg) 0%, var(--color-subtle-bg) 100%);
-      border: 1px solid rgba(0, 113, 227, 0.20);
+      border: 1px solid var(--color-border);
       border-radius: 16px;
-      box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 20px rgba(0, 113, 227, 0.05);
+      box-shadow: var(--shadow-card, 0 1px 3px rgba(0, 0, 0, 0.04));
       overflow: hidden;
     }
 
@@ -2049,9 +2053,12 @@
     .proc-wb-subtitle-bar {
       background: linear-gradient(90deg, #1D1D1F 0%, #2C2C2E 100%);
       color: #FFFFFF;
-      border-radius: 12px;
-      padding: 0.72rem 1rem;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      border-radius: 11px;
+      padding: 0.62rem 0.9rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+    }
+    .proc-wb-subtitle-bar.is-idle {
+      display: none !important;
     }
 
     .proc-wb-subtitle-bar .katex {
@@ -2189,6 +2196,19 @@
       border-color: var(--color-primary) !important;
       box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16) !important;
     }
+    #viewProceduralKnowledge input.proc-prac-input[type="text"] {
+      background-color: var(--color-card-bg) !important;
+      border: 1.5px solid var(--color-border) !important;
+      border-bottom-color: #94A3B8 !important;
+      border-radius: 8px !important;
+    }
+    #viewProceduralKnowledge input.proc-prac-input[type="text"]:hover {
+      border-color: var(--color-primary-border) !important;
+    }
+    #viewProceduralKnowledge input.proc-prac-input[type="text"]:focus {
+      border-color: var(--color-primary) !important;
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16) !important;
+    }
 
     /* 程序性知识左侧章节目录树：年级分组 + 章节折叠卡（解决默认 details/summary 拥挤问题） */
     .nav-grade-card {
@@ -2228,26 +2248,34 @@
       transform: rotate(-90deg);
     }
     .nav-grade-content {
-      padding: 0.4rem 0 0.25rem 0.25rem;
+      padding: 0.2rem 0 0.25rem 0.35rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.15rem;
+    }
+
+    .proc-sidebar-panel .proc-nav-count-badge,
+    .proc-sidebar-panel #procChapterSidebar .nav-chapter-group-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.1rem 0.45rem;
+      border-radius: 9999px;
+      background-color: rgba(118, 118, 128, 0.10);
+      color: var(--color-text-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
     }
 
     #procChapterSidebar details.nav-chapter-group-card {
       margin-bottom: 0;
-      border: 1px solid rgba(0, 0, 0, 0.07);
-      border-radius: 11px;
-      overflow: hidden;
-      background: var(--color-card-bg);
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-    }
-    #procChapterSidebar details.nav-chapter-group-card:hover {
-      border-color: rgba(0, 113, 227, 0.24);
-    }
-    #procChapterSidebar details.nav-chapter-group-card[open] {
-      border-color: rgba(0, 113, 227, 0.22);
-      box-shadow: 0 2px 8px rgba(0, 113, 227, 0.04);
+      border: none;
+      border-radius: 9px;
+      overflow: visible;
+      background: transparent;
+      box-shadow: none;
     }
     #procChapterSidebar details.nav-chapter-group-card > summary {
       list-style: none;
@@ -2255,10 +2283,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.58rem 0.72rem;
-      background: var(--color-subtle-bg);
+      padding: 0.44rem 0.56rem;
+      border-radius: 8px;
+      background: transparent;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.4;
       color: var(--color-text-main);
       cursor: pointer;
@@ -2269,16 +2298,21 @@
       display: none;
     }
     #procChapterSidebar details.nav-chapter-group-card > summary:hover {
-      background-color: var(--color-primary-bg);
-      color: var(--color-primary);
+      background-color: rgba(118, 118, 128, 0.08);
+      color: var(--color-text-main);
     }
     #procChapterSidebar details.nav-chapter-group-card[open] > summary {
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+    #procChapterSidebar details.nav-chapter-group-card:has(.is-active) > summary {
       background-color: var(--color-primary-bg);
-      color: var(--color-primary-dark);
+      color: var(--color-primary);
+      font-weight: 600;
     }
     #procChapterSidebar details.nav-chapter-group-card > summary .proc-nav-chevron {
-      width: 0.8rem;
-      height: 0.8rem;
+      width: 0.78rem;
+      height: 0.78rem;
       color: var(--color-text-muted);
       flex-shrink: 0;
       transition: transform var(--transition-fast);
@@ -2287,12 +2321,14 @@
       transform: rotate(-90deg);
     }
     #procChapterSidebar details.nav-chapter-group-card > .nav-chapter-group-content {
-      padding: 0.42rem 0.48rem 0.48rem;
+      padding: 0.22rem 0.2rem 0.35rem 0.65rem;
+      margin-left: 0.45rem;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-      background: var(--color-card-bg);
-      border-top: 1px solid var(--color-border-light);
+      gap: 0.15rem;
+      background: transparent;
+      border-top: none;
+      border-left: 1px solid var(--color-border-light);
     }
 
     @media (max-width: 1023px) {
@@ -2392,13 +2428,629 @@
       flex-shrink: 0;
     }
 
-    .proc-sticky-header {
-      position: sticky;
-      top: 4rem;
-      z-index: 30;
-      background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    /* ==========================================================================
+       程序性知识工作台统一排版体系（统一 20px 间距 / 头卡学习路径 / 区块标题 / 扁平化练习与关联题）
+       ========================================================================== */
+    #procDetailSection > * + *,
+    .proc-demo-stack > * + * {
+      margin-top: 20px !important;
+    }
+
+    .proc-block-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .proc-block-head,
+    .proc-wb-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .proc-block-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .proc-block-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .proc-block-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--color-text-main);
+    }
+
+    .proc-block-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      padding-left: 0.45rem;
+      border-left: 1px solid var(--color-border);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .proc-block-count-pill {
+      padding: 0.12rem 0.52rem;
+      border-radius: 9999px;
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 一体化头卡与学习路径条 */
+    .proc-hero-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .proc-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .proc-hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .proc-hero-sec-badge {
+      padding: 0.16rem 0.52rem;
+      border-radius: 6px;
+      background-color: var(--color-primary-bg);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .proc-hero-grade-badge {
+      padding: 0.16rem 0.48rem;
+      border-radius: 6px;
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .proc-hero-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 7px;
+      background-color: var(--color-primary-bg);
+      color: var(--color-primary);
+      border: 1px solid var(--color-primary-border);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color var(--transition-fast);
+    }
+    .proc-hero-back-btn:hover {
+      background-color: rgba(0, 113, 227, 0.14);
+    }
+
+    .proc-hero-title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--color-text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .proc-hero-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+    }
+
+    .proc-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.38rem;
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .proc-path-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-right: 2px;
+    }
+    .proc-path-label.is-next-label {
+      color: #059669;
+    }
+
+    .proc-path-arrow {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin: 0 1px;
+      user-select: none;
+    }
+
+    .proc-path-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      max-width: 240px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+    .proc-path-chip > span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .proc-path-chip.hidden {
+      display: none !important;
+    }
+    .proc-path-chip.is-prereq {
+      background-color: var(--color-primary-bg);
+      color: var(--color-primary);
+      border-color: var(--color-primary-border);
+      cursor: pointer;
+    }
+    .proc-path-chip.is-prereq:hover {
+      background-color: rgba(0, 113, 227, 0.14);
+      border-color: var(--color-primary);
+    }
+    .proc-path-chip.is-muted {
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-secondary);
+      border-color: var(--color-border-light);
+      cursor: default;
+    }
+    .proc-path-chip.is-current {
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-main);
+      border-color: var(--color-border);
+      font-weight: 600;
+      cursor: default;
+    }
+    .proc-path-chip.is-next {
+      background-color: rgba(16, 185, 129, 0.10);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.28);
+      cursor: pointer;
+    }
+    .proc-path-chip.is-next:hover {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .proc-path-more-btn {
+      padding: 0.18rem 0.46rem;
+      border-radius: 9999px;
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+    .proc-path-more-btn:hover {
+      background-color: var(--color-primary-bg);
+      color: var(--color-primary);
+    }
+
+    .proc-hero-tabs-wrap {
+      padding-top: 10px;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .proc-sec-tab,
+    .proc-dyn-step-tab {
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.32rem 0.68rem;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-elevated-bg);
+      color: var(--color-text-main);
+      font-size: 12px;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+    .proc-sec-tab:hover,
+    .proc-dyn-step-tab:hover {
+      background-color: var(--color-primary-bg);
+      border-color: var(--color-primary-border);
+      color: var(--color-primary);
+    }
+    .proc-sec-tab.is-active,
+    .proc-dyn-step-tab.is-active {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .proc-sec-tab-num,
+    .proc-dyn-step-num {
+      width: 17px;
+      height: 17px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+    }
+    .proc-sec-tab.is-active .proc-sec-tab-num,
+    .proc-dyn-step-tab.is-active .proc-dyn-step-num {
+      background-color: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* 演示舞台内部精简样式 */
+    .proc-wb-title-sep {
+      color: var(--color-text-muted);
+      font-weight: 400;
+    }
+    .proc-wb-example-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+
+    .proc-icon-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .proc-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      background-color: transparent;
+      border: 1px solid transparent;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .proc-icon-btn:hover {
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-main);
+      border-color: var(--color-border-light);
+    }
+    .proc-icon-btn.is-accent {
+      color: var(--color-primary);
+    }
+    .proc-icon-btn.is-accent:hover {
+      background-color: var(--color-primary-bg);
+      border-color: var(--color-primary-border);
+    }
+    .proc-icon-btn .screenshot-btn-text,
+    .proc-icon-btn #procWbFullscreenText {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .proc-wb-idle-box {
+      padding: 1.35rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--color-border-light);
+      background-color: var(--color-elevated-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.6rem;
+    }
+    .proc-wb-idle-box.is-paired-diagram {
+      height: 100%;
+    }
+    .proc-wb-idle-eyebrow {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+    .proc-wb-idle-formula {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-text-main);
+      line-height: 1.6;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 0 0.5rem;
+    }
+    .proc-wb-idle-keys {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    .proc-scratchpad-note {
+      padding: 0.35rem 0.25rem;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--color-text-muted);
+    }
+
+    .proc-wb-principle {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      background-color: var(--color-primary-bg);
+      border: 1px solid var(--color-primary-border);
+    }
+    .proc-wb-principle-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+    .proc-wb-principle-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--color-text-main);
+    }
+
+    .proc-wb-controls {
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .proc-ctrl-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* 修复倍速分段按钮缺少内边距粘连在一起的问题 */
+    #viewProceduralKnowledge .proc-speed-btn,
+    .proc-speed-btn {
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 静态步骤回退卡单项 */
+    .proc-static-step-item {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-light);
+      background-color: var(--color-subtle-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .proc-static-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 跟做练习扁平化单层卡片 */
+    .proc-prac-card {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-elevated-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .proc-prac-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .proc-prac-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+    .proc-prac-stem {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--color-text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .proc-prac-question {
+      font-weight: 600;
+    }
+    .proc-prac-diagram {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.6rem;
+      margin-top: 0.25rem;
+      border-radius: 10px;
+      background-color: var(--color-subtle-bg);
+      border: 1px solid var(--color-border-light);
+    }
+    .proc-prac-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-card-bg);
+      color: var(--color-text-main);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .proc-prac-opt:hover {
+      background-color: var(--color-primary-bg);
+      border-color: var(--color-primary-border);
+    }
+    .proc-prac-opt.is-correct {
+      border-width: 1.5px;
+      border-color: var(--color-primary);
+      background-color: var(--color-primary-bg);
+      font-weight: 600;
+    }
+    .proc-prac-opt.is-wrong {
+      border-width: 1.5px;
+      border-color: #F59E0B;
+      background-color: rgba(245, 158, 11, 0.10);
+      font-weight: 600;
+    }
+    .proc-prac-answer-area {
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 13.5px;
+    }
+
+    /* 精选代表题一体化容器与去重题卡 */
+    .proc-related-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding-bottom: 0.35rem;
+    }
+    .proc-related-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--color-border-light);
+    }
+    #procDetailQuestionList > .question-card {
+      border: none;
+      border-bottom: 1px solid var(--color-border-light);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 16px 2px;
+      background-color: var(--color-card-bg);
+    }
+    #procDetailQuestionList > .question-card:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+    #procDetailQuestionList > .question-card.is-selected {
+      background-color: var(--color-primary-bg);
+      border-radius: 10px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    .proc-q-seq-num {
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      background-color: var(--color-subtle-bg);
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .proc-related-more {
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--color-border-light);
+      text-align: center;
+    }
+
+    /* 深色主题适配 */
+    [data-theme="dark"] .proc-sidebar-panel .proc-nav-count-badge,
+    [data-theme="dark"] .proc-sidebar-panel #procChapterSidebar .nav-chapter-group-badge {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--color-text-secondary);
+    }
+    [data-theme="dark"] #procChapterSidebar details.nav-chapter-group-card > summary:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    [data-theme="dark"] .proc-path-chip.is-next {
+      background-color: rgba(16, 185, 129, 0.14);
+      color: #34D399;
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+    [data-theme="dark"] .proc-path-label.is-next-label {
+      color: #34D399;
+    }
+    [data-theme="dark"] .proc-subtype-pill {
+      border-color: var(--color-border);
+      color: var(--color-text-secondary);
+    }
+    [data-theme="dark"] .proc-subtype-pill.is-active {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .proc-timeline-range {
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* 课堂全屏投屏模式 */

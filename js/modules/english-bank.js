@@ -261,11 +261,11 @@
     const catSearchEl = document.getElementById('bankCatalogSearchInput');
     if (catSearchEl) {
       catSearchEl.placeholder = '搜题型、话题或名校卷...';
-      if (catSearchEl.value !== (state.englishSidebarSearch || '')) {
+      if (document.activeElement !== catSearchEl && catSearchEl.value !== (state.englishSidebarSearch || '')) {
         catSearchEl.value = state.englishSidebarSearch || '';
       }
     }
-    document.getElementById('btnClearBankCatalogSearch')?.classList.toggle('hidden', !state.englishSidebarSearch);
+    document.getElementById('btnClearBankCatalogSearch')?.classList.toggle('hidden', !(catSearchEl ? catSearchEl.value : state.englishSidebarSearch));
 
     const kw = String(state.englishSidebarSearch || '').trim().toLowerCase();
     const activeGrade = state.englishSidebarGrade || '初一';
@@ -448,11 +448,11 @@
     const searchInp = document.getElementById('searchInput');
     if (searchInp) {
       searchInp.placeholder = '搜索英语篇章、题干、词汇、名校卷（按 / 快捷聚焦）...';
-      if (searchInp.value !== (state.englishSearchKeyword || '')) {
+      if (document.activeElement !== searchInp && searchInp.value !== (state.englishSearchKeyword || '')) {
         searchInp.value = state.englishSearchKeyword || '';
       }
     }
-    document.getElementById('btnClearSearchInput')?.classList.toggle('hidden', !state.englishSearchKeyword);
+    document.getElementById('btnClearSearchInput')?.classList.toggle('hidden', !(searchInp ? searchInp.value : state.englishSearchKeyword));
 
     const toggleText = document.getElementById('togglePageAnalysisText');
     if (toggleText) {

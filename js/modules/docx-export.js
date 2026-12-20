@@ -704,7 +704,9 @@
           }
           if (depth === 0) {
             const innerStr = s.slice(i + 1, k - 1);
-            if (/\\(?:frac|dfrac|tfrac|sqrt|begin)(?![a-zA-Z])/.test(innerStr)) {
+            if (begChr === '(' && innerStr.trim() === '') {
+              atoms.push(ommlRun('(\u00A0\u00A0)', true));
+            } else if (/\\(?:frac|dfrac|tfrac|sqrt|begin)(?![a-zA-Z])/.test(innerStr)) {
               atoms.push(ommlDelim(begChr, endChr, parseLatexInner(innerStr)));
             } else {
               atoms.push(ommlRun(begChr) + parseLatexInner(innerStr) + ommlRun(endChr));
@@ -786,6 +788,9 @@
           const unitMatch = s.slice(i).match(/^(?:kWh|km\/h|m\/min|m\/s|cm|dm|mm|km|nm|kg|mg|min|mL|ml|kW|Rt)(?![a-zA-Z])/);
           atoms.push(ommlRun(unitMatch[0], true));
           i += unitMatch[0].length;
+        } else if (s[i] === 'L' && !/[a-zA-Z]/.test(s[i + 1] || '') && /[0-9}]\s*$/.test(s.slice(0, i))) {
+          atoms.push(ommlRun('L', true));
+          i++;
         } else if (/[0-9a-zA-Z.]/.test(s[i])) {
           let start = i;
           if (/[0-9.]/.test(s[i])) {
@@ -1301,12 +1306,27 @@
                 if (blankToLine) {
                   t = t.replace(/[（(][\s\u00A0\u3000_＿]*[）)]/g, '______');
                 } else {
-                  t = t
-                    .replace(/（[\s\u3000]+）/g, '（\u2060\u00A0\u00A0\u00A0\u00A0\u2060）')
-                    .replace(/\([\s\u3000]+\)/g, '(\u2060\u00A0\u00A0\u00A0\u00A0\u2060)');
+                  t = t.replace(/[（(][\s\u00A0\u3000]*[）)]/g, '（\u2060\u00A0\u00A0\u00A0\u00A0\u2060）');
                 }
+                t = t
+                  .replace(/([\u4e00-\u9fff：，。；])[ \t]+(_{3,})/g, '$1$2')
+                  .replace(/(_{3,})[ \t]+([，。；？！、%])/g, '$1$2');
                 if (t) {
-                  xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(t)}</w:t></w:r>`;
+                  if (/[ \u00A0\u3000][○◯][ \u00A0\u3000]/.test(t)) {
+                    const circleSz = Math.max(36, sz + 14);
+                    const circleRPr = `<w:rPr><w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:eastAsia="宋体" w:cs="宋体"/>${bold}${color}<w:sz w:val="${circleSz}"/><w:szCs w:val="${circleSz}"/><w:position w:val="-4"/></w:rPr>`;
+                    const cParts = t.split(/([ \u00A0\u3000]+[○◯][ \u00A0\u3000]+)/g);
+                    for (const cp of cParts) {
+                      if (!cp) continue;
+                      if (/^[ \u00A0\u3000]+[○◯][ \u00A0\u3000]+$/.test(cp)) {
+                        xml += `<w:r>${rPr}<w:t xml:space="preserve"> </w:t></w:r><w:r>${circleRPr}<w:t xml:space="preserve">○</w:t></w:r><w:r>${rPr}<w:t xml:space="preserve"> </w:t></w:r>`;
+                      } else {
+                        xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(cp)}</w:t></w:r>`;
+                      }
+                    }
+                  } else {
+                    xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(t)}</w:t></w:r>`;
+                  }
                 }
               } else {
                 let expr = parts[i].trim();
@@ -1381,7 +1401,41 @@
         return s.split('\n').map(l => l.trim()).filter(Boolean);
       }
 
+      function extractOptionCellsFromTableHtml(tableHtml) {
+        const trMatches = [...String(tableHtml || '').matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)];
+        if (trMatches.length === 0) return null;
+        const cells = [];
+        for (const trM of trMatches) {
+          const tds = [...trM[1].matchAll(/<t([hd])([^>]*)>([\s\S]*?)<\/t\1>/gi)];
+          for (const tdM of tds) {
+            const raw = tdM[3].trim();
+            if (!raw) continue;
+            cells.push(raw);
+          }
+        }
+        if (cells.length < 2 || cells.length > 6) return null;
+        const optionLabelRe = /^\s*(?:<[^>]+>\s*)*([A-F])[.．、]/;
+        const labels = [];
+        for (const c of cells) {
+          const m = c.match(optionLabelRe);
+          if (!m) return null;
+          labels.push(m[1]);
+        }
+        if (labels[0] !== 'A' || labels[1] !== 'B') return null;
+        return cells;
+      }
+
+      function isOptionTableInHtml(htmlStr) {
+        const tables = [...String(htmlStr || '').matchAll(/<table[\s\S]*?<\/table>/gi)];
+        return tables.some(m => Boolean(extractOptionCellsFromTableHtml(m[0])));
+      }
+
       function htmlTableToWordTbl(tableHtml) {
+        const optCells = extractOptionCellsFromTableHtml(tableHtml);
+        if (optCells) {
+          return makeOptionsTable(optCells);
+        }
+
         const trMatches = [...tableHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)];
         if (trMatches.length === 0) return '';
         let maxCols = 1;
@@ -1405,22 +1459,61 @@
         let rowsXml = '';
         for (const tds of parsedRows) {
           let cellsXml = '';
+          let usedCols = 0;
           for (const td of tds) {
+            usedCols += td.span;
             const w = baseColW * td.span;
             const gridSpanXml = td.span > 1 ? `<w:gridSpan w:val="${td.span}"/>` : '';
             const cellLines = splitHtmlLinesPreserveImg(td.content);
             const pXml = cellLines.length > 0
               ? cellLines.map(cl => makeParagraph(textWithMathAndImgToRuns(cl, { sz: 19, bold: td.isHeader, maxCx: Math.max(800000, w * 550) }), { align: 'center', before: 20, after: 20, line: 260 })).join('')
               : makeParagraph('', { align: 'center', before: 20, after: 20, line: 260 });
-            cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${gridSpanXml}</w:tcPr>${pXml}</w:tc>`;
+            cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${gridSpanXml}<w:vAlign w:val="center"/></w:tcPr>${pXml}</w:tc>`;
+          }
+          while (usedCols < maxCols) {
+            cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${baseColW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${makeParagraph('', { align: 'center', before: 20, after: 20, line: 260 })}</w:tc>`;
+            usedCols++;
           }
           rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellsXml}</w:tr>`;
         }
 
-        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:left w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:right w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="64748B"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
+        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:left w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:right w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="64748B"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
+      }
+
+      function tryMakeMultiExprGridTable(line, textOpts) {
+        const trimmed = String(line || '').trim();
+        if (!trimmed || /<img/i.test(trimmed)) return '';
+        // Match lines consisting strictly of 2..4 standalone $...$ math expressions separated by spaces
+        const exprRe = /^\$([^$]+)\$(?:[ \t\u00A0\u3000]+\$([^$]+)\$){1,3}$/;
+        if (!exprRe.test(trimmed)) return '';
+        const exprs = [...trimmed.matchAll(/\$([^$]+)\$/g)].map(m => m[0]);
+        if (exprs.length < 2 || exprs.length > 4) return '';
+        // Only apply when expressions look like standalone calculation items (contain operators)
+        if (!exprs.every(e => /[+\-×÷=]|\\(?:times|div|cdot)/.test(e))) return '';
+        const maxW = Math.max(...exprs.map(estimateOptionVisualWidth));
+        const cols = isDouble ? (maxW > 18 ? 1 : 2) : (exprs.length <= 3 && maxW <= 26 ? exprs.length : 2);
+        const totalTblW = isDouble ? 6600 : 9000;
+        const tblInd = isDouble ? 240 : 360;
+        const colWidth = Math.floor(totalTblW / cols);
+        const tblGridXml = `<w:tblGrid>${Array.from({ length: cols }, () => `<w:gridCol w:w="${colWidth}"/>`).join('')}</w:tblGrid>`;
+        let rowsXml = '';
+        for (let r = 0; r < exprs.length; r += cols) {
+          const slice = exprs.slice(r, r + cols);
+          let cellsXml = '';
+          for (let c = 0; c < cols; c++) {
+            const item = slice[c] || '';
+            const pXml = item
+              ? makeParagraph(textWithMathAndImgToRuns(item, textOpts), { before: 40, after: 40, line: 300, textAlign: 'center' })
+              : makeParagraph('', { before: 20, after: 20, line: 280 });
+            cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${colWidth}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${pXml}</w:tc>`;
+          }
+          rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellsXml}</w:tr>`;
+        }
+        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
       }
 
       function renderRichContentToWordXml(htmlStr, firstPrefixXml = '', firstSuffixText = '', textOpts = { sz: 21 }, pOpts = {}) {
+        const subQBlankLines = pOpts.subQuestionBlankLines || 0;
         const blocks = String(htmlStr).split(/(<table[\s\S]*?<\/table>)/gi);
         let outXml = '';
         let usedFirst = false;
@@ -1446,7 +1539,17 @@
                 }
                 usedFirst = true;
               } else {
-                outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: 360, before: 20, after: 20 });
+                const multiExprTbl = tryMakeMultiExprGridTable(lines[i], textOpts);
+                if (multiExprTbl) {
+                  outXml += multiExprTbl;
+                } else {
+                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: 360, before: 20, after: 20 });
+                }
+              }
+              if (subQBlankLines > 0 && /^[（(]\s*[1-9]\s*[）)]/.test(lines[i].trim())) {
+                for (let b = 0; b < subQBlankLines; b++) {
+                  outXml += makeParagraph('', { before: 0, after: 0, line: 340 });
+                }
               }
             }
           }
@@ -1473,32 +1576,34 @@
 
       function makeOptionsTable(options) {
         // 4 columns for short text options, 2 columns for medium options, 1 column for long options.
-        const hasImg = options.some(option => /<img/i.test(option));
-        const maxVisualW = Math.max(...options.map(estimateOptionVisualWidth));
+        const normOptions = options.map(opt => String(opt || '').replace(/^\s*([A-F])[．、]\s*/, '$1. '));
+        const hasImg = normOptions.some(option => /<img/i.test(option));
+        const maxVisualW = Math.max(...normOptions.map(estimateOptionVisualWidth));
         const fourColLimit = isDouble ? 13 : 18;
         const oneColLimit = isDouble ? 26 : 38;
         const rawCols = (!hasImg && maxVisualW <= fourColLimit) ? 4 : (maxVisualW > oneColLimit ? 1 : 2);
-        const cols = Math.max(1, Math.min(rawCols, options.length));
+        const cols = Math.max(1, Math.min(rawCols, normOptions.length));
         const totalTblW = isDouble ? 6600 : 9000;
         const tblInd = isDouble ? 240 : 360;
         const colWidth = Math.floor(totalTblW / cols);
         const maxImgCx = cols === 1 ? (isDouble ? 1650000 : 2100000) : (cols === 4 ? 1100000 : (isDouble ? 1300000 : 1550000));
         const maxImgCy = cols === 1 ? 1450000 : (cols === 4 ? 950000 : 1250000);
+        const minOptImgCx = (hasImg && cols <= 2) ? (isDouble ? 620000 : 720000) : 0;
         const tblGridXml = `<w:tblGrid>${Array.from({ length: cols }, () => `<w:gridCol w:w="${colWidth}"/>`).join('')}</w:tblGrid>`;
 
         let rowsXml = '';
-        for (let r = 0; r < options.length; r += cols) {
-          const slice = options.slice(r, r + cols);
+        for (let r = 0; r < normOptions.length; r += cols) {
+          const slice = normOptions.slice(r, r + cols);
+          const rowNeedsCenter = slice.some(opt => /<img/i.test(opt) || /\\(?:dfrac|tfrac|frac)(?![a-zA-Z])/.test(opt));
           let cellsXml = '';
           for (let c = 0; c < cols; c++) {
             const optText = slice[c] || '';
             const optLines = splitHtmlLinesPreserveImg(optText);
-            const cellHasImg = /<img/i.test(optText);
-            const pOpts = cellHasImg ? { before: 30, after: 30, line: 280, textAlign: 'center' } : { before: 20, after: 20, line: 280 };
+            const pOpts = rowNeedsCenter ? { before: 30, after: 30, line: 280, textAlign: 'center' } : { before: 20, after: 20, line: 280 };
             const cellContentXml = optLines.length > 0
-              ? optLines.map(line => makeParagraph(textWithMathAndImgToRuns(line, { sz: 21, maxCx: maxImgCx, maxCy: maxImgCy }), pOpts)).join('')
+              ? optLines.map(line => makeParagraph(textWithMathAndImgToRuns(line, { sz: 21, maxCx: maxImgCx, maxCy: maxImgCy, minCx: minOptImgCx }), pOpts)).join('')
               : makeParagraph('', { before: 20, after: 20, line: 280 });
-            const vAlignXml = cellHasImg ? '<w:vAlign w:val="center"/>' : '';
+            const vAlignXml = rowNeedsCenter ? '<w:vAlign w:val="center"/>' : '';
             cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${colWidth}" w:type="dxa"/>${vAlignXml}</w:tcPr>${cellContentXml}</w:tc>`;
           }
           rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellsXml}</w:tr>`;
@@ -1592,13 +1697,21 @@
         for (const q of list) {
           const num = questionIndex++;
           const qType = getNormType(q);
-          const qIsChoice = isChoice !== null ? isChoice : qType === 'choice';
+          const stemStr = String(q.stem || '');
+          const hasOptTblInStem = isOptionTableInHtml(stemStr);
+          const qIsChoice = isChoice !== null ? isChoice : (qType === 'choice' || hasOptTblInStem);
           const hasCustomH = Boolean(answerHeightsMap && answerHeightsMap[q.id]);
-          const hasStemImg = Boolean(q.image || /<img\b/i.test(String(q.stem || '')));
+          const hasStemImg = Boolean(q.image || /<img\b/i.test(stemStr));
+          const hasStemTbl = /<table\b/i.test(stemStr);
+          const isInPlaceTask = !hasCustomH && (
+            ((hasStemImg || hasStemTbl) && /用阴影表示|按要求涂阴影|涂出对应|涂(?:色|阴影|一涂)|连一连/.test(stemStr)) ||
+            (hasStemTbl && !hasOptTblInStem && /把表格补充完整|补全表格|填表|完成下表|填写下表/.test(stemStr)) ||
+            (!hasStemImg && !/[？?]/.test(stemStr) && /选择合适的.*填入|填入下列/.test(stemStr) && /[（(][\s\u00A0\u3000_＿]+[）)]/.test(stemStr))
+          );
           const qIsCalc = isCalc !== null
-            ? isCalc
-            : (qType === 'calc' || qType === 'comprehensive' || (qType === 'draw' && (!hasStemImg || hasCustomH)));
-          const isBlankSlotToLine = qType === 'blank' && !/^[√×对错✓✗]$/.test(String(q.answer || '').trim());
+            ? (isCalc && !isInPlaceTask)
+            : (!isInPlaceTask && (qType === 'calc' || qType === 'comprehensive' || (qType === 'draw' && (!hasStemImg || hasCustomH))));
+          const isBlankSlotToLine = qType === 'blank' && !hasOptTblInStem && !/^[√×对错✓✗]$/.test(String(q.answer || '').trim());
           const stemImgMinCx = isDouble ? 1050000 : 1235000;
           const inlineKpRuns = (orderMode !== 'kp' && showPaperKp)
             ? (() => {
@@ -1608,12 +1721,25 @@
                 return kpName ? textWithMathAndImgToRuns(`【考点：${kpName}】`, { sz: 19, bold: true, color: '0071E3' }) : '';
               })()
             : '';
+
+          // Multi-subquestion calc items: distribute blank lines under each sub-question instead of dumping all at the end
+          let distributedSubBlankLines = 0;
+          if (qIsCalc && !isTeacher) {
+            const stemLinesForSub = splitHtmlLinesPreserveImg(stemStr.replace(/<table[\s\S]*?<\/table>/gi, ''));
+            const subQCount = stemLinesForSub.filter(l => /^[（(]\s*[1-9]\s*[）)]/.test(l)).length;
+            if (subQCount >= 2) {
+              const answerSpaceTwips = Math.round((answerHeightsMap[q.id] || 168) * 15);
+              const totalLines = Math.max(4, Math.round(answerSpaceTwips / 360));
+              distributedSubBlankLines = Math.max(2, Math.round(totalLines / subQCount));
+            }
+          }
+
           out += renderRichContentToWordXml(
             q.stem,
             textWithMathAndImgToRuns(`${num}．`, { sz: 21, bold: true }) + inlineKpRuns,
             '',
             { sz: 21, minCx: stemImgMinCx, blankToLine: isBlankSlotToLine },
-            { before: 120, after: 40 }
+            { before: 120, after: 40, subQuestionBlankLines: distributedSubBlankLines }
           );
 
           if (q.image) {
@@ -1624,7 +1750,7 @@
             out += makeOptionsTable(q.options);
           }
 
-          if (qIsCalc && !isTeacher) {
+          if (qIsCalc && !isTeacher && distributedSubBlankLines === 0) {
             const answerSpaceTwips = Math.round((answerHeightsMap[q.id] || 168) * 15);
             const blankLineCount = Math.max(3, Math.round(answerSpaceTwips / 360));
             for (let b = 0; b < blankLineCount; b++) {
@@ -1785,7 +1911,7 @@
     ${buildBindingLinePictXml(includeStudentFields)}
     <w:r>
       <w:rPr>
-        <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:eastAsia="宋体"/>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体" w:cs="Times New Roman"/>
         <w:sz w:val="18"/>
         <w:szCs w:val="18"/>
         <w:color w:val="666666"/>

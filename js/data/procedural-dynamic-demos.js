@@ -51663,8 +51663,443 @@
           "highlight": "用分界点验算衔接是分段函数零失误利器"
         }
       ]
+    },
+    "P239": {
+      "procedureId": "P239",
+      "title": "按百分比权重计算学期数学加权平均成绩",
+      "exampleProblem": "某校学期数学成绩由研究性学习占 $30\\%$、期末卷面占 $70\\%$ 组成。小明两项成绩依次为 $80$ 分、$90$ 分，求小明这学期的数学成绩。",
+      "exampleQuestionId": "ch24_1_1_l1_b_q3",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "确认各单项成绩与对应百分比权重",
+          "narration": "研究性学习 $80$ 分对应权重 $30\\%$，期末卷面 $90$ 分对应权重 $70\\%$，且权重之和 $30\\%+70\\%=1$。",
+          "displayMath": "$x_{1}=80,\\ w_{1}=30\\%,\\quad x_{2}=90,\\ w_{2}=70\\%$",
+          "highlight": "百分比权之和为 $1$ 时，分母为 $1$ 可直接加权求和"
+        },
+        {
+          "stepNumber": 2,
+          "title": "按“成绩 $\\times$ 权重”逐项相乘再相加",
+          "narration": "代入加权平均数公式算出每一项的贡献得分再求和。",
+          "displayMath": "$\\overline{x}=80\\times 30\\%+90\\times 70\\%=24+63=87$",
+          "highlight": "切忌把 $80$ 与 $90$ 直接相加除以 $2$ 得 $85$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "用取值区间快速验算合理性",
+          "narration": "结果 $87$ 分介于 $80$ 与 $90$ 之间且更偏向权重更大的 $90$ 分，合理无误。",
+          "displayMath": "$80 \\lt 87 \\lt 90\\quad (\\text{答：}87\\text{ 分})$",
+          "highlight": "加权平均数必偏向权重更大的一侧"
+        }
+      ]
+    },
+    "P240": {
+      "procedureId": "P240",
+      "title": "先求样本单棵产量均值再乘总棵数估计总产量",
+      "exampleProblem": "小红家有 $100$ 棵苹果树，随机采摘 $5$ 棵称得产量（单位：$\\text{kg}$）为 $50,49,51,52,48$，估计今年苹果总产量。",
+      "exampleQuestionId": "ch24_1_1_l3_b_q6",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "计算这 $5$ 棵样本树的平均产量",
+          "narration": "把 $5$ 个样本数据相加除以样本容量 $5$，求出单棵平均产量。",
+          "displayMath": "$\\overline{x}_{\\text{样}}=\\frac{50+49+51+52+48}{5}=\\frac{250}{5}=50\\text{ (kg)}$",
+          "highlight": "也可看出数据以 $50$ 为基准对称分布，口算即得 $50$"
+        },
+        {
+          "stepNumber": 2,
+          "title": "用样本平均数估计总体平均产量",
+          "narration": "由此估计果园内全部 $100$ 棵苹果树的平均每棵产量约为 $50\\text{ kg}$。",
+          "displayMath": "$\\overline{x}_{\\text{总}}\\approx 50\\text{ kg}$",
+          "highlight": "随机抽样的样本均值是总体均值的合理估计"
+        },
+        {
+          "stepNumber": 3,
+          "title": "乘以总棵数 $100$ 估计总产量",
+          "narration": "用估计的单棵均值乘以总体容量 $100$ 棵，得出总产量约为 $5000\\text{ kg}$。",
+          "displayMath": "$\\text{总产量}\\approx 50\\times 100=5000\\text{ (kg)}$",
+          "highlight": "注意区分题目问的是“平均产量”还是“总产量”"
+        }
+      ]
+    },
+    "P241": {
+      "procedureId": "P241",
+      "title": "先排序再按偶数个数取中间两数平均求中位数",
+      "exampleProblem": "六名裁判给某位歌手的评分（单位：分）为 $94,96,97,94,96,96$，求这组数据的中位数。",
+      "exampleQuestionId": "ch24_1_2_l1_b_q5",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "将全部 $6$ 个数据从小到大排序（保留重复值）",
+          "narration": "求中位数的铁律是先排序，且重复出现的 $94$ 与 $96$ 都必须按次数写齐。",
+          "displayMath": "$94,\\ 94,\\ 96,\\ 96,\\ 96,\\ 97$",
+          "highlight": "排序后核对总个数仍为 $6$ 个，不能合并去重"
+        },
+        {
+          "stepNumber": 2,
+          "title": "因个数 $n=6$ 为偶数，锁定第 $3$ 与第 $4$ 个数",
+          "narration": "由 $\\frac{6}{2}=3$，定位最中间的两个数据分别是第 $3$ 个数 $96$ 和第 $4$ 个数 $96$。",
+          "displayMath": "$x_{(3)}=96,\\quad x_{(4)}=96$",
+          "highlight": "偶数个数取第 $\\frac{n}{2}$ 个与第 $\\frac{n}{2}+1$ 个的平均数"
+        },
+        {
+          "stepNumber": 3,
+          "title": "求出两中间数的平均数得中位数",
+          "narration": "计算 $\\frac{96+96}{2}=96$，即这组评分的中位数为 $96$ 分。",
+          "displayMath": "$\\text{中位数}=\\frac{96+96}{2}=96$",
+          "highlight": "先排后找，奇中偶均，永不出错"
+        }
+      ]
+    },
+    "P242": {
+      "procedureId": "P242",
+      "title": "按定义三步计算一组数据的方差",
+      "exampleProblem": "求一组数据 $2,3,3,4$ 的方差。",
+      "exampleQuestionId": "ch24_2_l1_b_q4",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "第一步：先求出这组数据的平均数 $\\overline{x}$",
+          "narration": "将 $4$ 个数据相加再除以 $4$，得平均数 $\\overline{x}=3$。",
+          "displayMath": "$\\overline{x}=\\frac{2+3+3+4}{4}=3$",
+          "highlight": "算方差前必须先算准平均数"
+        },
+        {
+          "stepNumber": 2,
+          "title": "第二步：计算每个数据与平均数之差的平方和",
+          "narration": "分别求 $(2-3)^{2},(3-3)^{2},(3-3)^{2},(4-3)^{2}$ 并相加。",
+          "displayMath": "$(2-3)^{2}+(3-3)^{2}+(3-3)^{2}+(4-3)^{2}=1+0+0+1=2$",
+          "highlight": "这一步算出的 $2$ 就是离差平方和"
+        },
+        {
+          "stepNumber": 3,
+          "title": "第三步：除以数据总个数 $n=4$ 得方差",
+          "narration": "用离差平方和 $2$ 除以 $4$，算出方差 $s^{2}=0.5$（即 $\\frac{1}{2}$）。",
+          "displayMath": "$s^{2}=\\frac{1}{4}\\times 2=0.5$",
+          "highlight": "千万别忘最后一步除以个数 $n$"
+        }
+      ]
+    },
+    "P243": {
+      "procedureId": "P243",
+      "title": "平均数相同时通过比较方差大小选出最稳定选手",
+      "exampleProblem": "甲、乙、丙、丁四位同学跳绳测试的平均成绩均为每分钟 $180$ 个，方差分别为 $s_{\\text{甲}}^{2}=65,s_{\\text{乙}}^{2}=56,s_{\\text{丙}}^{2}=50,s_{\\text{丁}}^{2}=68$，应选谁代表班级参赛？",
+      "exampleQuestionId": "ch24_2_l2_b_q4",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "先比较四人的平均成绩",
+          "narration": "四人的平均成绩均为每分钟 $180$ 个，说明四人的平均水平完全相同。",
+          "displayMath": "$\\overline{x}_{\\text{甲}}=\\overline{x}_{\\text{乙}}=\\overline{x}_{\\text{丙}}=\\overline{x}_{\\text{丁}}=180$",
+          "highlight": "平均数相同时，胜负完全看发挥稳定性"
+        },
+        {
+          "stepNumber": 2,
+          "title": "将四个方差从小到大排序比较",
+          "narration": "比较 $50 \\lt 56 \\lt 65 \\lt 68$，可知丙的方差最小。",
+          "displayMath": "$s_{\\text{丙}}^{2}=50 \\lt s_{\\text{乙}}^{2}=56 \\lt s_{\\text{甲}}^{2}=65 \\lt s_{\\text{丁}}^{2}=68$",
+          "highlight": "方差越小代表波动越小、成绩越稳定"
+        },
+        {
+          "stepNumber": 3,
+          "title": "结合双指标写出最终选拔结论",
+          "narration": "丙与其余三人平均成绩相同且方差最小、发挥最稳定，故最合适人选为丙。",
+          "displayMath": "$\\text{结论：选择丙参赛}$",
+          "highlight": "牢记：方差小才稳定，切忌选成方差最大的"
+        }
+      ]
+    },
+    "P244": {
+      "procedureId": "P244",
+      "title": "排序分半计算一组数据的下四分位数",
+      "exampleProblem": "已知一组数据 $8,4,2,6,4,5,1,2$，求这组数据的下四分位数（$m_{25}$）。",
+      "exampleQuestionId": "ch24_3_b_q3",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "把全部 $8$ 个数据从小到大排序",
+          "narration": "排序并核对个数为 $8$ 个（重复数据 $2,4$ 均保留）。",
+          "displayMath": "$1,\\ 2,\\ 2,\\ 4,\\ 4,\\ 5,\\ 6,\\ 8$",
+          "highlight": "求四分位数与求中位数一样，第一步必先排序"
+        },
+        {
+          "stepNumber": 2,
+          "title": "按总个数 $n=8$ 均分前后两半，锁定前半部分",
+          "narration": "$n=8$ 为偶数，直接均分为前半部分 $4$ 个数与后半部分 $4$ 个数。",
+          "displayMath": "$\\text{前半部分：}1,\\ 2,\\ 2,\\ 4\\quad \\Big|\\quad \\text{后半部分：}4,\\ 5,\\ 6,\\ 8$",
+          "highlight": "下四分位数 $m_{25}$ 即前半部分数据的中位数"
+        },
+        {
+          "stepNumber": 3,
+          "title": "求前半部分 $4$ 个数的中位数得下四分位数",
+          "narration": "前半部分中间两数是第 $2$ 个与第 $3$ 个（均为 $2$），取平均得下四分位数为 $2$。",
+          "displayMath": "$m_{25}=\\frac{2+2}{2}=2$",
+          "highlight": "同理可得上四分位数 $m_{75}=\\frac{5+6}{2}=5.5$"
+        }
+      ]
+    },
+    "P245": {
+      "procedureId": "P245",
+      "title": "按定义计算一组数据的离差平方和",
+      "exampleProblem": "$6$ 名同学体能测试成绩（单位：分）为 $80,80,90,75,75,80$，求这组数据的离差平方和。",
+      "exampleQuestionId": "ch24_4_b_q1",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "先求出这组数据的平均数 $\\overline{x}$",
+          "narration": "将 $6$ 个成绩相加除以 $6$，得平均数 $\\overline{x}=80$。",
+          "displayMath": "$\\overline{x}=\\frac{80+80+90+75+75+80}{6}=\\frac{480}{6}=80$",
+          "highlight": "先算准平均数是求离差平方和的前提"
+        },
+        {
+          "stepNumber": 2,
+          "title": "算出每个数据与平均数 $80$ 的离差平方",
+          "narration": "三个 $80$ 的离差平方均为 $0$；$90$ 的离差平方为 $(90-80)^{2}=100$；两个 $75$ 的离差平方均为 $(75-80)^{2}=25$。",
+          "displayMath": "$d^{2}=3\\times 0^{2}+(90-80)^{2}+2\\times(75-80)^{2}$",
+          "highlight": "每个数据都必须计入，重复数据乘以频数即可"
+        },
+        {
+          "stepNumber": 3,
+          "title": "求和得出离差平方和（切勿除以 $n$）",
+          "narration": "将所有离差平方相加得 $0+100+50=150$，即为该组数据的离差平方和。",
+          "displayMath": "$d^{2}=100+2\\times 25=150$",
+          "highlight": "离差平方和不除以 $n$；若求方差才再除以 $6$"
+        }
+      ]
+    },
+    "P246": {
+      "exampleTitle": "典型例题：计算 $\\frac{3}{4}\\times\\frac{8}{9}$ 并识读 $\\frac{3}{4}\\times\\frac{1}{5}$ 的图示意义",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "识别“先分再取”的面积图示",
+          "narration": "表示 $\\frac{3}{4}\\times\\frac{1}{5}$ 时，先把整个长方形平均分成 $4$ 份涂出 $3$ 份，再把这 $3$ 份平均分成 $5$ 份取其中 $1$ 份，双层阴影占整体的 $\\frac{3}{20}$。",
+          "displayMath": "$\\frac{3}{4}\\times\\frac{1}{5}=\\frac{3\\times 1}{4\\times 5}=\\frac{3}{20}$",
+          "highlight": "第二次划分必须针对第一次取出的 $\\frac{3}{4}$ 进行"
+        },
+        {
+          "stepNumber": 2,
+          "title": "分子分母优先交叉约分",
+          "narration": "计算 $\\frac{3}{4}\\times\\frac{8}{9}$ 时，分子 $3$ 与分母 $9$ 同时除以 $3$ 得 $1$ 和 $3$；分子 $8$ 与分母 $4$ 同时除以 $4$ 得 $2$ 和 $1$。",
+          "displayMath": "$\\frac{3}{4}\\times\\frac{8}{9}=\\frac{1}{1}\\times\\frac{2}{3}$",
+          "highlight": "只能在分子与分母之间交叉约分，切勿同层约分"
+        },
+        {
+          "stepNumber": 3,
+          "title": "分子乘分子、分母乘分母得最简结果",
+          "narration": "将约分后的分子 $1\\times 2=2$ 作分子，分母 $1\\times 3=3$ 作分母，直接得到最简分数 $\\frac{2}{3}$。",
+          "displayMath": "$\\frac{3}{4}\\times\\frac{8}{9}=\\frac{2}{3}$",
+          "highlight": "先约分再相乘，结果自动最简且零大数运算"
+        }
+      ]
+    },
+    "P247": {
+      "exampleTitle": "典型例题：不计算，比较 $\\frac{5}{6}\\times\\frac{9}{7}$ 与 $\\frac{5}{6}$、$\\frac{1}{8}\\div\\frac{3}{4}$ 与 $\\frac{1}{8}$ 的大小",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "锁定非零正基准数并辨清运算",
+          "narration": "两组比较的共同基准数分别是 $\\frac{5}{6}$ 与 $\\frac{1}{8}$，均大于 $0$，第一组为乘法，第二组为除法。",
+          "displayMath": "$\\frac{5}{6}\\gt 0,\\quad \\frac{1}{8}\\gt 0$",
+          "highlight": "基准数大于 $0$ 是应用缩放规律的前提"
+        },
+        {
+          "stepNumber": 2,
+          "title": "乘法看乘数与 $1$ 的大小关系",
+          "narration": "第一组中乘数 $\\frac{9}{7}\\gt 1$，一个正数乘大于 $1$ 的数，积大于原数。",
+          "displayMath": "$\\because \\frac{9}{7}\\gt 1 \\implies \\frac{5}{6}\\times\\frac{9}{7}\\gt\\frac{5}{6}$",
+          "highlight": "乘大于 $1$ 变大，乘小于 $1$ 变小"
+        },
+        {
+          "stepNumber": 3,
+          "title": "除法转乘倒数或看除数与 $1$ 的大小",
+          "narration": "第二组中除数 $\\frac{3}{4}\\lt 1$（等价于乘倒数 $\\frac{4}{3}\\gt 1$），一个正数除以小于 $1$ 的正数，商大于原数。",
+          "displayMath": "$\\frac{1}{8}\\div\\frac{3}{4}=\\frac{1}{8}\\times\\frac{4}{3}\\gt\\frac{1}{8}$",
+          "highlight": "除变乘倒数可把所有除法比较统一成乘法规律"
+        }
+      ]
+    },
+    "P248": {
+      "exampleTitle": "典型例题：简便计算 $\\frac{7}{8}\\div\\frac{11}{6}+\\frac{7}{8}\\times\\frac{5}{11}$ 与 $12\\times\\left(\\frac{5}{6}+\\frac{3}{4}-\\frac{2}{3}\\right)$",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "先除变乘倒数，显露隐藏公因数",
+          "narration": "第一题把 $\\div\\frac{11}{6}$ 改写为 $\\times\\frac{6}{11}$，立刻看到两项都含有公因数 $\\frac{7}{8}$。",
+          "displayMath": "$\\frac{7}{8}\\times\\frac{6}{11}+\\frac{7}{8}\\times\\frac{5}{11}$",
+          "highlight": "遇到乘除加减混合时，先统一成乘法再找公因数"
+        },
+        {
+          "stepNumber": 2,
+          "title": "逆用乘法分配律凑整求和",
+          "narration": "提取公因数 $\\frac{7}{8}$，括号内 $\\frac{6}{11}+\\frac{5}{11}=1$，直接口算得 $\\frac{7}{8}$。",
+          "displayMath": "$\\frac{7}{8}\\times\\left(\\frac{6}{11}+\\frac{5}{11}\\right)=\\frac{7}{8}\\times 1=\\frac{7}{8}$",
+          "highlight": "同类项缺显式系数时记得补写 $\\times 1$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "顺用乘法分配律逐项约分",
+          "narration": "第二题中 $12$ 是分母 $6,4,3$ 的公倍数，将 $12$ 分别乘括号内三项再按原符号加减。",
+          "displayMath": "$12\\times\\frac{5}{6}+12\\times\\frac{3}{4}-12\\times\\frac{2}{3}=10+9-8=11$",
+          "highlight": "顺用分配律时括号内每一项都必须乘到且保留原符号"
+        }
+      ]
+    },
+    "P249": {
+      "exampleTitle": "典型例题：$360$ 名同学参加校运会，$\\frac{1}{4}$ 参加径赛，接力赛占径赛的 $\\frac{2}{3}$，求参加接力赛人数",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "锁定第一步单位“1”求径赛人数",
+          "narration": "“其中的 $\\frac{1}{4}$”以全体 $360$ 名同学为单位“1”且已知，用乘法先求径赛人数。",
+          "displayMath": "$360\\times\\frac{1}{4}=90\\text{（人）}$",
+          "highlight": "单位“1”已知，直接用单位“1”乘对应分率"
+        },
+        {
+          "stepNumber": 2,
+          "title": "切换第二步单位“1”求接力赛人数",
+          "narration": "“占径赛的 $\\frac{2}{3}$”以径赛人数 $90$ 人为新的单位“1”，再乘 $\\frac{2}{3}$ 得接力赛人数。",
+          "displayMath": "$90\\times\\frac{2}{3}=60\\text{（人）}$",
+          "highlight": "连续求几分之几时，注意每一步单位“1”的切换"
+        },
+        {
+          "stepNumber": 3,
+          "title": "合并为连乘算式一步约分验算",
+          "narration": "也可列综合连乘式 $360\\times\\frac{1}{4}\\times\\frac{2}{3}$，先约分后得 $60$ 人，与分步结果一致。",
+          "displayMath": "$360\\times\\frac{1}{4}\\times\\frac{2}{3}=60\\text{（人）}$",
+          "highlight": "连乘时可整体先约分，一步到位且不易出错"
+        }
+      ]
+    },
+    "P250": {
+      "exampleTitle": "典型例题：故事书有 $48$ 本，绘本比故事书少 $\\frac{1}{6}$，求绘本本数",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "锁定“比”字后面的单位“1”",
+          "narration": "“绘本比故事书少 $\\frac{1}{6}$”把故事书本数 $48$ 本看作单位“1”，且单位“1”已知，$\\frac{1}{6}$ 不带单位是分率。",
+          "displayMath": "$\\text{单位“1”}=48\\text{ 本}$",
+          "highlight": "先辨清分率不带单位，再确认单位“1”已知"
+        },
+        {
+          "stepNumber": 2,
+          "title": "构造绘本对应的分率",
+          "narration": "比单位“1”少 $\\frac{1}{6}$，说明绘本本数是故事书的 $1-\\frac{1}{6}=\\frac{5}{6}$。",
+          "displayMath": "$1-\\frac{1}{6}=\\frac{5}{6}$",
+          "highlight": "“多几分之几”用 $1+$，“少几分之几”或“求剩余”用 $1-$"
+        },
+        {
+          "stepNumber": 3,
+          "title": "用单位“1”乘对应分率求得结果",
+          "narration": "用故事书本数 $48$ 乘绘本对应分率 $\\frac{5}{6}$，约分后得 $40$ 本。",
+          "displayMath": "$48\\times\\left(1-\\frac{1}{6}\\right)=48\\times\\frac{5}{6}=40\\text{（本）}$",
+          "highlight": "结果 $40\\lt 48$，符合“少 $\\frac{1}{6}$”的题意"
+        }
+      ]
+    },
+,
+    "P251": {
+      "exampleTitle": "典型例题：点 $A$ 用数对 $(5,6)$ 表示，向上平移 $4$ 格再向左平移 $3$ 格后用数对怎样表示？",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "按“先列后行”解读原数对",
+          "narration": "数对 $(5,6)$ 中第一个数 $5$ 表示第 $5$ 列，第二个数 $6$ 表示第 $6$ 行。",
+          "displayMath": "$A(5,6)\\implies \\text{列}=5,\\quad \\text{行}=6$",
+          "highlight": "记住顺序：第一个数是列，第二个数是行"
+        },
+        {
+          "stepNumber": 2,
+          "title": "向上平移 $4$ 格：列不变，行加 $4$",
+          "narration": "向上平移只改变行数，原行数 $6$ 增加 $4$ 变为 $10$，列数保持 $5$ 不变。",
+          "displayMath": "$(5,6)\\implies (5,6+4)=(5,10)$",
+          "highlight": "上下平移改行（上加下减），列数不变"
+        },
+        {
+          "stepNumber": 3,
+          "title": "再向左平移 $3$ 格：行不变，列减 $3$",
+          "narration": "向左平移只改变列数，列数 $5$ 减少 $3$ 变为 $2$，行数保持 $10$ 不变，得到新数对 $(2,10)$。",
+          "displayMath": "$(5,10)\\implies (5-3,10)=(2,10)$",
+          "highlight": "左右平移改列（右加左减），行数不变"
+        }
+      ]
+    },
+    "P252": {
+      "exampleTitle": "典型例题：王老师家在学校东偏北 $60^{\\circ}$ 方向 $45\\text{ km}$ 处，图上 $1\\text{ cm}$ 表示 $15\\text{ km}$，如何确定其位置？",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "锁定观测点“学校”并确定主偏方向",
+          "narration": "“在学校东偏北 $60^{\\circ}$”以学校为观测点，按“上北下南、左西右东”以正东为起始边，向正北偏转 $60^{\\circ}$ 画出射线。",
+          "displayMath": "$\\text{观测点：学校，方向：东偏北 }60^{\\circ}\\text{（等价于北偏东 }30^{\\circ}\\text{）}$",
+          "highlight": "两角和为 $90^{\\circ}$ 的两种表述指向同一条射线"
+        },
+        {
+          "stepNumber": 2,
+          "title": "按图例比例尺换算图上距离",
+          "narration": "图上 $1\\text{ cm}$ 代表实际 $15\\text{ km}$，用实际距离 $45\\text{ km}$ 除以 $15\\text{ km/cm}$ 得图上长度 $3\\text{ cm}$。",
+          "displayMath": "$45\\div 15=3\\text{（cm）}$",
+          "highlight": "图上距离 $=$ 实际距离 $\\div$ 每厘米代表的实际距离"
+        },
+        {
+          "stepNumber": 3,
+          "title": "沿方向射线截取 $3\\text{ cm}$ 并标注位置",
+          "narration": "从学校出发沿东偏北 $60^{\\circ}$ 射线截取 $3\\text{ cm}$，在终点标出“王老师家”并注明 $60^{\\circ}$ 与分段刻度。",
+          "displayMath": "$\\text{位置：学校东偏北 }60^{\\circ}\\text{，图上 }3\\text{ cm（实际 }45\\text{ km）}$",
+          "highlight": "观测点、方向角、图上距离三要素齐备即唯一确定位置"
+        }
+      ]
+    },
+    "P253": {
+      "exampleTitle": "典型例题：乐乐家在学校的东偏南 $30^{\\circ}$ 方向 $500\\text{ m}$ 处，学校在乐乐家的什么方向与距离？",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "确认观测点由“学校”互换为“乐乐家”",
+          "narration": "已知条件以学校为观测点，所求问题以乐乐家为观测点，两者正好互换观测点与目标点。",
+          "displayMath": "$\\text{学校}\\to\\text{乐乐家} \\iff \\text{乐乐家}\\to\\text{学校}$",
+          "highlight": "观测点互换适用位置相对性规律"
+        },
+        {
+          "stepNumber": 2,
+          "title": "将主方向与偏转方向同时取反",
+          "narration": "把“东”反为“西”，把“南”反为“北”，原“东偏南”变为相反方向“西偏北”。",
+          "displayMath": "$\\text{东偏南} \\implies \\text{西偏北}$",
+          "highlight": "两个方向字必须同时取反，缺一不可"
+        },
+        {
+          "stepNumber": 3,
+          "title": "保持角度与距离不变并核对余角表述",
+          "narration": "夹角仍为 $30^{\\circ}$、距离仍为 $500\\text{ m}$，故学校在乐乐家西偏北 $30^{\\circ}$（或北偏西 $60^{\\circ}$）方向 $500\\text{ m}$ 处。",
+          "displayMath": "$\\text{西偏北 }30^{\\circ}\\text{（即北偏西 }60^{\\circ}\\text{），距离 }500\\text{ m}$",
+          "highlight": "口诀：方向相反、角度相等、距离不变"
+        }
+      ]
+    },
+    "P254": {
+      "exampleTitle": "典型例题：从起点向东偏南 $30^{\\circ}$ 走 $30\\text{ m}$，再向东走 $40\\text{ m}$，最后向南偏西 $45^{\\circ}$ 走 $20\\text{ m}$ 到达终点（$1\\text{ cm}$ 代表 $10\\text{ m}$）",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "换算三段路线的图上长度",
+          "narration": "依据图上 $1\\text{ cm}$ 表示 $10\\text{ m}$，分别算出三段在图上应画的厘米数。",
+          "displayMath": "$30\\div 10=3\\text{ cm},\\quad 40\\div 10=4\\text{ cm},\\quad 20\\div 10=2\\text{ cm}$",
+          "highlight": "先统一换算所有段长，画图更连贯不易错"
+        },
+        {
+          "stepNumber": 2,
+          "title": "以起点与第一转折点分别作前两段",
+          "narration": "从起点向东偏南 $30^{\\circ}$ 画 $3\\text{ cm}$ 到达第一转折点；再把方向标移至该转折点，向正东画 $4\\text{ cm}$ 到达第二转折点。",
+          "displayMath": "$\\text{第 1 段：东偏南 }30^{\\circ}\\text{ 画 }3\\text{ cm} \\implies \\text{第 2 段：正东画 }4\\text{ cm}$",
+          "highlight": "每到新转折点都要以该点为新观测点定方向"
+        },
+        {
+          "stepNumber": 3,
+          "title": "以第二转折点为观测点画末段并标终点",
+          "narration": "以第二转折点为观测点，从正南向西偏转 $45^{\\circ}$ 画 $2\\text{ cm}$ 并标出终点与角度、距离。",
+          "displayMath": "$\\text{第 3 段：南偏西 }45^{\\circ}\\text{ 画 }2\\text{ cm（到达终点）}$",
+          "highlight": "全程逐段切换观测点，核对三段方向与刻度即完成"
+        }
+      ]
     }
 };
-
-  window.PROCEDURAL_DYNAMIC_DEMOS = PROCEDURAL_DYNAMIC_DEMOS;
-})();

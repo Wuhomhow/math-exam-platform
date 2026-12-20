@@ -4534,9 +4534,54 @@
 .word-options-grid.is-cols-1 {
   grid-template-columns: minmax(0, 1fr);
 }
+.word-options-grid.is-has-tall {
+  align-items: center;
+}
 .word-options-grid .answer-option {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* 多算式等宽网格（对齐 docx-export.js 的 tryMakeMultiExprGridTable） */
+.word-multi-expr-grid {
+  display: grid;
+  box-sizing: border-box;
+  width: 600px;
+  max-width: 100%;
+  gap: 6px 12px;
+  margin: 4px 0;
+  align-items: center;
+}
+.word-page.is-double-col .word-multi-expr-grid,
+.paper-source-staging.is-double-col .word-multi-expr-grid {
+  width: 440px;
+  max-width: 100%;
+}
+.word-multi-expr-grid.is-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.word-multi-expr-grid.is-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.word-multi-expr-grid.is-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.word-multi-expr-grid.is-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.word-multi-expr-cell {
+  text-align: center;
+  min-width: 0;
+}
+
+/* 比较大小圆圈放大（对齐 Word 导出 18pt 宋体、下沉 2pt） */
+.word-cmp-circle {
+  display: inline-block;
+  font-family: "SimSun", "Songti SC", serif;
+  font-size: 24px;
+  line-height: 1;
+  vertical-align: -2px;
+  margin: 0 4px;
+}
+
+/* 多小问解答题的分散作答留白 */
+.word-sub-answer-space {
+  margin: 4px 0 4px 24px;
+  border: 1px dashed rgba(148, 163, 184, 0.30);
+  border-radius: 4px;
+  box-sizing: border-box;
 }
 
 /* 教师版无底框五段式解析（对齐 Word 9.5pt = 12.7px、左缩进 24px） */
@@ -4848,14 +4893,16 @@
     background: transparent !important;
   }
 
-  /* 选择题选项网格自适应纸张正文实际可用宽度，防止右侧选项超出纸面 */
-  body:not(.is-printing-spotlight) .word-page .word-options-grid {
+  /* 选择题选项网格与多算式网格自适应纸张正文实际可用宽度，防止右侧超出纸面 */
+  body:not(.is-printing-spotlight) .word-page .word-options-grid,
+  body:not(.is-printing-spotlight) .word-page .word-multi-expr-grid {
     width: 100% !important;
     max-width: 100% !important;
   }
 
   /* 学生版空白答题框在打印/PDF 中隐藏屏幕端提示灰字与拖拽角标，保留干净作答留白 */
-  body:not(.is-printing-spotlight) .word-page .answer-space-resizable {
+  body:not(.is-printing-spotlight) .word-page .answer-space-resizable,
+  body:not(.is-printing-spotlight) .word-page .word-sub-answer-space {
     color: transparent !important;
     border-color: transparent !important;
     resize: none !important;

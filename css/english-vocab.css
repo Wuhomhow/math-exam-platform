@@ -175,6 +175,7 @@ body.is-ev-fullscreen #viewEnglishVocab {
   background: color-mix(in srgb, var(--ev-card) 72%, transparent);
   font-size: 0.9rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 #viewEnglishVocab .ev-topbar button:hover {
@@ -316,6 +317,8 @@ body.is-ev-fullscreen #viewEnglishVocab #evBtnExitFs {
   border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--ev-mute);
   border-color: color-mix(in srgb, var(--ev-line) 85%, transparent);
 }

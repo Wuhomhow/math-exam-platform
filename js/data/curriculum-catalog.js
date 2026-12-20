@@ -1244,28 +1244,28 @@
         "id": "g8_c24_s1",
         "code": "24.1",
         "title": "24.1 数据的集中趋势",
-        "procedureIds": [],
+        "procedureIds": ["P239", "P240", "P241"],
         "fallback": false
       },
       {
         "id": "g8_c24_s2",
         "code": "24.2",
         "title": "24.2 数据的离散程度",
-        "procedureIds": [],
+        "procedureIds": ["P242", "P243"],
         "fallback": false
       },
       {
         "id": "g8_c24_s3",
         "code": "24.3",
         "title": "24.3 数据的四分位数",
-        "procedureIds": [],
+        "procedureIds": ["P244"],
         "fallback": false
       },
       {
         "id": "g8_c24_s4",
         "code": "24.4",
         "title": "24.4 数据的分组",
-        "procedureIds": [],
+        "procedureIds": ["P245"],
         "fallback": false
       },
       {
@@ -1727,6 +1727,110 @@
         "id": "g9_c30_fallback",
         "code": "30.综合",
         "title": "第三十章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g6_c1",
+    "grade": "六年级",
+    "procGrade": "六年级",
+    "semester": "上册",
+    "chapterGroup": "第一章 分数乘法与应用",
+    "aliases": [
+      "六年级上册 1. 分数乘法与应用",
+      "第一章 分数乘法与应用"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g6_c1_s1",
+        "code": "1.1",
+        "title": "1.1 分数乘法的意义与计算",
+        "procedureIds": [
+          "P246",
+          "P247"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c1_s2",
+        "code": "1.2",
+        "title": "1.2 分数乘法运算律与简算",
+        "procedureIds": [
+          "P248"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c1_s3",
+        "code": "1.3",
+        "title": "1.3 分数乘法的实际应用",
+        "procedureIds": [
+          "P249",
+          "P250"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c1_fallback",
+        "code": "1.综合",
+        "title": "第一章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g6_c2",
+    "grade": "六年级",
+    "procGrade": "六年级",
+    "semester": "上册",
+    "chapterGroup": "第二章 位置与方向（二）",
+    "aliases": [
+      "六年级上册 2. 位置与方向（二）",
+      "六年级上册 第一章 确定位置单元测试（A卷）",
+      "六年级上册 第一章 确定位置单元测试（B卷）",
+      "第二章 位置与方向（二）"
+    ],
+    "includeFinishedPapers": [
+      "六年级上册 第一章 确定位置单元测试（A卷）",
+      "六年级上册 第一章 确定位置单元测试（B卷）"
+    ],
+    "sections": [
+      {
+        "id": "g6_c2_s1",
+        "code": "2.1",
+        "title": "2.1 用有序数对确定位置与平移",
+        "procedureIds": [
+          "P251"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c2_s2",
+        "code": "2.2",
+        "title": "2.2 用方向、角度与距离确定位置",
+        "procedureIds": [
+          "P252",
+          "P253"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c2_s3",
+        "code": "2.3",
+        "title": "2.3 描述与绘制简单路线图",
+        "procedureIds": [
+          "P254"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c2_fallback",
+        "code": "2.综合",
+        "title": "第二章 综合与待细化",
         "procedureIds": [],
         "fallback": true
       }

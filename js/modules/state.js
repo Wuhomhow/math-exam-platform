@@ -271,7 +271,19 @@
       }
 
       const isPhyNav = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
-      const bootstrapNavIndex = (!isPhyNav && window.__MATH_BOOTSTRAP_MODE__ && !window.__MATH_FULL_BANK_LOADED__ && window.__MATH_BOOTSTRAP_META__ && window.__MATH_BOOTSTRAP_META__.navIndex)
+      if (window.GraphData && typeof window.GraphData.init === 'function') {
+        const needForceInit = !window.GraphData.initialized
+          || ((window.GraphData.allNodes || []).length === 0 && Array.isArray(window.KNOWLEDGE_NODES) && window.KNOWLEDGE_NODES.length > 0)
+          || (window.GraphData.knowledgeByQuestion && window.GraphData.knowledgeByQuestion.size === 0
+              && Array.isArray(window.QUESTION_KNOWLEDGE) && window.QUESTION_KNOWLEDGE.length > 0
+              && Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0);
+        if (needForceInit) {
+          window.GraphData.init(true);
+        }
+      }
+      const hasMappedQuestions = Boolean(window.GraphData && window.GraphData.knowledgeByQuestion && window.GraphData.knowledgeByQuestion.size > 0);
+      const bootstrapNavIndex = (!isPhyNav && window.__MATH_BOOTSTRAP_META__ && window.__MATH_BOOTSTRAP_META__.navIndex
+        && ((window.__MATH_BOOTSTRAP_MODE__ && !window.__MATH_FULL_BANK_LOADED__) || !hasMappedQuestions))
         ? window.__MATH_BOOTSTRAP_META__.navIndex
         : null;
 
@@ -281,7 +293,6 @@
       });
 
       if (window.GraphData) {
-        if (!window.GraphData.initialized) window.GraphData.init();
         const l2Nodes = (window.GraphData.allNodes || []).filter(n => n.level === 2);
         l2Nodes.forEach((mod, modIdx) => {
           const rawGrade = Array.isArray(mod.grade) && mod.grade.length ? mod.grade[0] : '其他年级';

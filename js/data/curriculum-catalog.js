@@ -785,22 +785,32 @@
         "id": "g7_c7_s2",
         "code": "7.2",
         "title": "7.2 平行线",
-        "procedureIds": ["P164", "P165", "P166", "P167",
-          "P185"],
+        "procedureIds": [
+          "P164",
+          "P165",
+          "P166",
+          "P167",
+          "P185"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c7_s3",
         "code": "7.3",
         "title": "7.3 定义、命题、定理",
-        "procedureIds": ["P168"],
+        "procedureIds": [
+          "P168"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c7_s4",
         "code": "7.4",
         "title": "7.4 平移",
-        "procedureIds": ["P169", "P170"],
+        "procedureIds": [
+          "P169",
+          "P170"
+        ],
         "fallback": false
       },
       {
@@ -828,21 +838,31 @@
         "id": "g7_c8_s1",
         "code": "8.1",
         "title": "8.1 平方根",
-        "procedureIds": ["P171", "P172", "P173"],
+        "procedureIds": [
+          "P171",
+          "P172",
+          "P173"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c8_s2",
         "code": "8.2",
         "title": "8.2 立方根",
-        "procedureIds": ["P174"],
+        "procedureIds": [
+          "P174"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c8_s3",
         "code": "8.3",
         "title": "8.3 实数及其简单运算",
-        "procedureIds": ["P175", "P176", "P177"],
+        "procedureIds": [
+          "P175",
+          "P176",
+          "P177"
+        ],
         "fallback": false
       },
       {
@@ -870,14 +890,21 @@
         "id": "g7_c9_s1",
         "code": "9.1",
         "title": "9.1 用坐标描述平面内点的位置",
-        "procedureIds": ["P178", "P179", "P180"],
+        "procedureIds": [
+          "P178",
+          "P179",
+          "P180"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c9_s2",
         "code": "9.2",
         "title": "9.2 坐标方法的简单应用",
-        "procedureIds": ["P181", "P182"],
+        "procedureIds": [
+          "P181",
+          "P182"
+        ],
         "fallback": false
       },
       {
@@ -964,21 +991,30 @@
         "id": "g7_c11_s1",
         "code": "11.1",
         "title": "11.1 不等式",
-        "procedureIds": ["P192", "P193"],
+        "procedureIds": [
+          "P192",
+          "P193"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c11_s2",
         "code": "11.2",
         "title": "11.2 一元一次不等式",
-        "procedureIds": ["P194", "P195"],
+        "procedureIds": [
+          "P194",
+          "P195"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c11_s3",
         "code": "11.3",
         "title": "11.3 一元一次不等式组",
-        "procedureIds": ["P196", "P197"],
+        "procedureIds": [
+          "P196",
+          "P197"
+        ],
         "fallback": false
       },
       {
@@ -1006,14 +1042,21 @@
         "id": "g7_c12_s1",
         "code": "12.1",
         "title": "12.1 统计调查",
-        "procedureIds": ["P198", "P199"],
+        "procedureIds": [
+          "P198",
+          "P199"
+        ],
         "fallback": false
       },
       {
         "id": "g7_c12_s2",
         "code": "12.2",
         "title": "12.2 用统计图描述数据",
-        "procedureIds": ["P200", "P201", "P202"],
+        "procedureIds": [
+          "P200",
+          "P201",
+          "P202"
+        ],
         "fallback": false
       },
       {
@@ -1041,21 +1084,31 @@
         "id": "g8_c19_s1",
         "code": "19.1",
         "title": "19.1 二次根式及其性质",
-        "procedureIds": ["P203", "P204"],
+        "procedureIds": [
+          "P203",
+          "P204"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c19_s2",
         "code": "19.2",
         "title": "19.2 二次根式的乘法与除法",
-        "procedureIds": ["P205", "P206", "P207"],
+        "procedureIds": [
+          "P205",
+          "P206",
+          "P207"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c19_s3",
         "code": "19.3",
         "title": "19.3 二次根式的加法与减法",
-        "procedureIds": ["P208", "P209"],
+        "procedureIds": [
+          "P208",
+          "P209"
+        ],
         "fallback": false
       },
       {
@@ -1083,14 +1136,21 @@
         "id": "g8_c20_s1",
         "code": "20.1",
         "title": "20.1 勾股定理及其应用",
-        "procedureIds": ["P210", "P211", "P212"],
+        "procedureIds": [
+          "P210",
+          "P211",
+          "P212"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c20_s2",
         "code": "20.2",
         "title": "20.2 勾股定理的逆定理及其应用",
-        "procedureIds": ["P213", "P214"],
+        "procedureIds": [
+          "P213",
+          "P214"
+        ],
         "fallback": false
       },
       {
@@ -1118,21 +1178,33 @@
         "id": "g8_c21_s1",
         "code": "21.1",
         "title": "21.1 四边形及多边形",
-        "procedureIds": ["P215"],
+        "procedureIds": [
+          "P215"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c21_s2",
         "code": "21.2",
         "title": "21.2 平行四边形",
-        "procedureIds": ["P216", "P217", "P218"],
+        "procedureIds": [
+          "P216",
+          "P217",
+          "P218"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c21_s3",
         "code": "21.3",
         "title": "21.3 特殊的平行四边形",
-        "procedureIds": ["P219", "P220", "P221", "P222", "P223"],
+        "procedureIds": [
+          "P219",
+          "P220",
+          "P221",
+          "P222",
+          "P223"
+        ],
         "fallback": false
       },
       {
@@ -1160,14 +1232,22 @@
         "id": "g8_c22_s1",
         "code": "22.1",
         "title": "22.1 函数的概念",
-        "procedureIds": ["P224", "P225", "P226"],
+        "procedureIds": [
+          "P224",
+          "P225",
+          "P226"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c22_s2",
         "code": "22.2",
         "title": "22.2 函数的表示",
-        "procedureIds": ["P227", "P228", "P229"],
+        "procedureIds": [
+          "P227",
+          "P228",
+          "P229"
+        ],
         "fallback": false
       },
       {
@@ -1195,28 +1275,41 @@
         "id": "g8_c23_s1",
         "code": "23.1",
         "title": "23.1 一次函数的概念",
-        "procedureIds": ["P230"],
+        "procedureIds": [
+          "P230"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c23_s2",
         "code": "23.2",
         "title": "23.2 一次函数的图象和性质",
-        "procedureIds": ["P231", "P232", "P233", "P234"],
+        "procedureIds": [
+          "P231",
+          "P232",
+          "P233",
+          "P234"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c23_s3",
         "code": "23.3",
         "title": "23.3 一次函数与方程（组）、不等式",
-        "procedureIds": ["P235", "P236", "P237"],
+        "procedureIds": [
+          "P235",
+          "P236",
+          "P237"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c23_s4",
         "code": "23.4",
         "title": "23.4 实际问题与一次函数",
-        "procedureIds": ["P238"],
+        "procedureIds": [
+          "P238"
+        ],
         "fallback": false
       },
       {
@@ -1244,28 +1337,39 @@
         "id": "g8_c24_s1",
         "code": "24.1",
         "title": "24.1 数据的集中趋势",
-        "procedureIds": ["P239", "P240", "P241"],
+        "procedureIds": [
+          "P239",
+          "P240",
+          "P241"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c24_s2",
         "code": "24.2",
         "title": "24.2 数据的离散程度",
-        "procedureIds": ["P242", "P243"],
+        "procedureIds": [
+          "P242",
+          "P243"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c24_s3",
         "code": "24.3",
         "title": "24.3 数据的四分位数",
-        "procedureIds": ["P244"],
+        "procedureIds": [
+          "P244"
+        ],
         "fallback": false
       },
       {
         "id": "g8_c24_s4",
         "code": "24.4",
         "title": "24.4 数据的分组",
-        "procedureIds": ["P245"],
+        "procedureIds": [
+          "P245"
+        ],
         "fallback": false
       },
       {
@@ -1835,23 +1939,297 @@
         "fallback": true
       }
     ]
+  },
+  {
+    "id": "g6_c3",
+    "grade": "六年级",
+    "procGrade": "六年级",
+    "semester": "上册",
+    "chapterGroup": "第三章 分数除法与混合运算",
+    "aliases": [
+      "六年级上册 3. 分数除法与混合运算",
+      "第三章 分数除法与混合运算"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g6_c3_s1",
+        "code": "3.1",
+        "title": "3.1 倒数的认识",
+        "procedureIds": [
+          "P255"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c3_s2",
+        "code": "3.2",
+        "title": "3.2 分数除法计算、混合运算与解方程",
+        "procedureIds": [
+          "P256",
+          "P257",
+          "P258"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c3_s3",
+        "code": "3.3",
+        "title": "3.3 分数除法实际应用与工程问题",
+        "procedureIds": [
+          "P259",
+          "P260"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c3_fallback",
+        "code": "3.综合",
+        "title": "第三章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g6_c4",
+    "grade": "六年级",
+    "procGrade": "六年级",
+    "semester": "上册",
+    "chapterGroup": "第四章 圆",
+    "aliases": [
+      "六年级上册 4.1.1 圆的认识",
+      "六年级上册 4.1.2 扇形的认识",
+      "六年级上册 4.2.1 圆的周长",
+      "六年级上册 4.2.2 圆的周长的应用",
+      "六年级上册 4.3.1 圆的面积",
+      "六年级上册 4.3.2 圆的面积的应用",
+      "六年级上册 4.3.3 圆环的面积",
+      "六年级上册 4.3.4 含圆的组合图形的面积",
+      "六年级上册 4.3.5 “外方内圆”和“外圆内方”的面积问题",
+      "六年级上册 4.4 圆的认识与周长（综合）",
+      "六年级上册 4.5 圆的面积与扇形（综合）",
+      "六年级上册 第四章 圆单元测试（A卷）",
+      "六年级上册 第四章 圆单元测试（B卷）",
+      "第四章 圆"
+    ],
+    "includeFinishedPapers": [
+      "六年级上册 第四章 圆单元测试（A卷）",
+      "六年级上册 第四章 圆单元测试（B卷）"
+    ],
+    "sections": [
+      {
+        "id": "g6_c4_s1",
+        "code": "4.1",
+        "title": "4.1 圆与扇形的认识",
+        "procedureIds": [
+          "P261",
+          "P262"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c4_s2",
+        "code": "4.2",
+        "title": "4.2 圆的周长及其应用",
+        "procedureIds": [
+          "P263",
+          "P264"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c4_s3",
+        "code": "4.3",
+        "title": "4.3 圆与圆环的面积",
+        "procedureIds": [
+          "P265",
+          "P266"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c4_s4",
+        "code": "4.4",
+        "title": "4.4 组合图形与方圆关系面积",
+        "procedureIds": [
+          "P267",
+          "P268"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c4_fallback",
+        "code": "4.综合",
+        "title": "第四章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g6_c5",
+    "grade": "六年级",
+    "procGrade": "六年级",
+    "semester": "上册",
+    "chapterGroup": "第五章 百分数",
+    "aliases": [
+      "六年级上册 5. 百分数（一）",
+      "六年级上册 5.1.1 百分数的意义和读、写法",
+      "六年级上册 5.1.2 求百分率以及小数、分数化成百分数",
+      "六年级上册 5.1.3 求一个数的百分之几是多少以及百分数化成小数、分数",
+      "六年级上册 5.2.1 折扣",
+      "六年级上册 5.2.2 利率",
+      "六年级上册 5.2.3 求一个数比另一个数多（少）百分之几",
+      "六年级上册 5.2.4 已知比一个数多（少）百分之几是多少，求这个数",
+      "六年级上册 5.2.5 变化幅度问题",
+      "六年级上册 5.1 百分数的意义（作业好题集锦）",
+      "六年级上册 5.2 百分数的应用（作业好题集锦）",
+      "六年级上册 第五章 百分数单元素养作业（一）",
+      "六年级上册 第五章 百分数单元素养作业（二）",
+      "六年级上册 第五章 百分数单元测试（A卷）",
+      "六年级上册 第五章 百分数单元测试（B卷）",
+      "六年级上册 第五章 百分数考点考题点点通",
+      "第五章 百分数"
+    ],
+    "includeFinishedPapers": [
+      "六年级上册 第五章 百分数单元素养作业（一）",
+      "六年级上册 第五章 百分数单元素养作业（二）",
+      "六年级上册 第五章 百分数单元测试（A卷）",
+      "六年级上册 第五章 百分数单元测试（B卷）",
+      "六年级上册 第五章 百分数考点考题点点通"
+    ],
+    "sections": [
+      {
+        "id": "g6_c5_s1",
+        "code": "5.1",
+        "title": "5.1 百分数的意义、互化与百分率",
+        "procedureIds": [
+          "P269",
+          "P270"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c5_s2",
+        "code": "5.2",
+        "title": "5.2 百分数乘除与解含百分数方程",
+        "procedureIds": [
+          "P271"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c5_s3",
+        "code": "5.3",
+        "title": "5.3 增减百分数与变化幅度问题",
+        "procedureIds": [
+          "P272",
+          "P273",
+          "P274"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c5_s4",
+        "code": "5.4",
+        "title": "5.4 折扣、成数与利率实际应用",
+        "procedureIds": [
+          "P275",
+          "P276"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c5_fallback",
+        "code": "5.综合",
+        "title": "第五章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g6_c6",
+    "grade": "六年级",
+    "procGrade": "六年级",
+    "semester": "上册",
+    "chapterGroup": "第六章 扇形统计图与数与形",
+    "aliases": [
+      "六年级上册 6. 扇形统计图与数与形",
+      "第六章 扇形统计图与数与形"
+    ],
+    "includeFinishedPapers": [],
+    "sections": [
+      {
+        "id": "g6_c6_s1",
+        "code": "6.1",
+        "title": "6.1 扇形统计图与数与形",
+        "procedureIds": [
+          "P277",
+          "P278"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c6_fallback",
+        "code": "6.综合",
+        "title": "第六章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
+  },
+  {
+    "id": "g6_c7",
+    "grade": "六年级",
+    "procGrade": "六年级",
+    "semester": "上册",
+    "chapterGroup": "第七章 生活中的负数",
+    "aliases": [
+      "六年级上册 7.1.1 正负数的概念及辨认",
+      "六年级上册 7.1.2 正负数在数轴上的表示",
+      "六年级上册 7.1.3 温度的认识及比较",
+      "六年级上册 7.2.1 正负数的意义及应用",
+      "六年级上册 7.3.1 正负数的意义及应用（小讲堂）",
+      "六年级上册 第七章 生活中的负数单元测试（A卷）",
+      "六年级上册 第七章 生活中的负数单元测试（B卷）",
+      "第七章 生活中的负数"
+    ],
+    "includeFinishedPapers": [
+      "六年级上册 第七章 生活中的负数单元测试（A卷）",
+      "六年级上册 第七章 生活中的负数单元测试（B卷）"
+    ],
+    "sections": [
+      {
+        "id": "g6_c7_s1",
+        "code": "7.1",
+        "title": "7.1 正负数的认识与数轴表示",
+        "procedureIds": [
+          "P279",
+          "P280"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c7_s2",
+        "code": "7.2",
+        "title": "7.2 基准数记录与负数的实际应用",
+        "procedureIds": [
+          "P281"
+        ],
+        "fallback": false
+      },
+      {
+        "id": "g6_c7_fallback",
+        "code": "7.综合",
+        "title": "第七章 综合与待细化",
+        "procedureIds": [],
+        "fallback": true
+      }
+    ]
   }
 ];
-
-  const PEDAGOGY_TAG_META = {
-    procedural_featured: {
-      label: '程序性精选',
-      badgeClass: 'q-meta-pedagogy is-featured'
-    },
-    procedural_bank: {
-      label: '程序性扩充',
-      badgeClass: 'q-meta-pedagogy is-bank'
-    },
-    comprehensive: {
-      label: '综合拓展',
-      badgeClass: 'q-meta-pedagogy is-comprehensive'
-    }
-  };
 
   function getBank() {
     return Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : [];

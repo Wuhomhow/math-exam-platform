@@ -108029,204 +108029,7 @@
     subType: "P250_G3_求比一个数多少几分之几",
     operationSummary: "以牛肉干 $\\frac{3}{4}$ 千克为单位“1”，列式 $\\frac{3}{4}\\times(1+\\frac{1}{3})=1$ 千克。",
     status: "published"
-  }
-];
-
-  function getQuestionBankSource() {
-    if (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0) {
-      return window.QUESTION_BANK;
-    }
-    if (typeof initialQuestions !== 'undefined' && Array.isArray(initialQuestions)) {
-      return initialQuestions;
-    }
-    return [];
-  }
-
-  const GRADE_ORDER_MAP = { '七年级': 1, '八年级': 2, '九年级': 3 };
-
-  function parseSectionNumbers(chapterStr) {
-    const m = String(chapterStr || '').match(/^\s*(\d+(?:\.\d+)*)/);
-    if (!m) return [9999];
-    return m[1].split('.').map(n => parseInt(n, 10));
-  }
-
-  function parseProcedureNumericId(idStr) {
-    const m = String(idStr || '').match(/(\d+)/);
-    return m ? parseInt(m[1], 10) : 9999;
-  }
-
-  function compareProceduresByCurriculum(a, b) {
-    const gA = GRADE_ORDER_MAP[a.grade] || 99;
-    const gB = GRADE_ORDER_MAP[b.grade] || 99;
-    if (gA !== gB) return gA - gB;
-
-    const secA = parseSectionNumbers(a.chapter);
-    const secB = parseSectionNumbers(b.chapter);
-    const maxLen = Math.max(secA.length, secB.length);
-    for (let i = 0; i < maxLen; i++) {
-      const vA = i < secA.length ? secA[i] : -1;
-      const vB = i < secB.length ? secB[i] : -1;
-      if (vA !== vB) return vA - vB;
-    }
-
-    return parseProcedureNumericId(a.id) - parseProcedureNumericId(b.id);
-  }
-
-  function getQuestionProceduresSource() {
-    return Array.isArray(window.QUESTION_PROCEDURES) ? window.QUESTION_PROCEDURES : QUESTION_PROCEDURES;
-  }
-
-  const ProceduralKnowledgeService = {
-    getAllProcedures() {
-      const list = Array.isArray(window.PROCEDURAL_KNOWLEDGE) ? window.PROCEDURAL_KNOWLEDGE : [];
-      const qpList = getQuestionProceduresSource();
-      // Dynamically attach ordered questionIds from QUESTION_PROCEDURES and sort strictly by textbook curriculum order
-      return list.map(proc => {
-        const seen = new Set();
-        const orderedRecords = qpList
-          .filter(r => r.procedureId === proc.id)
-          .slice()
-          .sort((a, b) => ((a.sortOrder ?? a.order ?? 0) - (b.sortOrder ?? b.order ?? 0)) || a.questionId.localeCompare(b.questionId, 'en'));
-        const qIds = [];
-        orderedRecords.forEach(r => {
-          if (!seen.has(r.questionId)) {
-            seen.add(r.questionId);
-            qIds.push(r.questionId);
-          }
-        });
-        proc.questionIds = qIds;
-        return proc;
-      }).sort(compareProceduresByCurriculum);
-    },
-
-    getProcedureById(procedureId) {
-      return this.getAllProcedures().find(p => p.id === procedureId) || null;
-    },
-
-    getProceduresForQuestion(questionId, partId = undefined) {
-      const records = getQuestionProceduresSource().filter(r => {
-        if (r.questionId !== questionId) return false;
-        if (partId !== undefined && r.partId !== partId) return false;
-        return true;
-      });
-      return records
-        .slice()
-        .sort((a, b) => (a.partOrder || 0) - (b.partOrder || 0) || ((a.sortOrder ?? a.order ?? 0) - (b.sortOrder ?? b.order ?? 0)))
-        .map(r => ({
-          ...r,
-          procedure: this.getProcedureById(r.procedureId)
-        }));
-    },
-
-    getQuestionCollectionByProcedure(procedureId, options = {}) {
-      const proc = this.getProcedureById(procedureId);
-      if (!proc) return null;
-
-      const includeBankOnly = Boolean(options && options.includeBankOnly);
-      const bank = getQuestionBankSource();
-      const questionMap = new Map(bank.map(q => [q.id, q]));
-
-      const rawRecords = getQuestionProceduresSource().filter(r =>
-        r && r.procedureId === procedureId && (includeBankOnly || r.visibility !== 'bank_only')
-      );
-
-      const groupedByQuestion = new Map();
-      rawRecords.forEach(record => {
-        const q = questionMap.get(record.questionId);
-        if (!q) return;
-        const sortOrd = record.sortOrder ?? record.order ?? 999;
-        const recVis = record.visibility === 'bank_only' ? 'bank_only' : 'featured';
-
-        if (!groupedByQuestion.has(record.questionId)) {
-          groupedByQuestion.set(record.questionId, {
-            questionId: record.questionId,
-            procedureId: procedureId,
-            sortOrder: sortOrd,
-            order: sortOrd,
-            primaryPartId: record.inCollectionOrder ? record.partId : null,
-            role: record.role,
-            visibility: recVis,
-            status: record.status,
-            question: q,
-            parts: []
-          });
-        }
-
-        const group = groupedByQuestion.get(record.questionId);
-        if (recVis === 'featured') {
-          group.visibility = 'featured';
-        }
-        if (typeof sortOrd === 'number' && sortOrd < group.sortOrder) {
-          group.sortOrder = sortOrd;
-          group.order = sortOrd;
-        }
-        if (record.inCollectionOrder && record.partId) {
-          group.primaryPartId = record.partId;
-        }
-        group.parts.push({
-          partId: record.partId,
-          partOrder: record.partOrder || 1,
-          role: record.role,
-          visibility: recVis,
-          subType: record.subType || null,
-          inCollectionOrder: record.inCollectionOrder !== false,
-          operationSummary: record.operationSummary || '',
-          notes: record.notes || null,
-          status: record.status
-        });
-      });
-
-      const items = Array.from(groupedByQuestion.values()).sort((a, b) => {
-        if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
-        return a.questionId.localeCompare(b.questionId, 'en');
-      });
-
-      items.forEach(item => {
-        item.parts.sort((a, b) => (a.partOrder || 0) - (b.partOrder || 0));
-      });
-
-      return {
-        procedure: proc,
-        totalQuestions: items.length,
-        questionIds: items.map(it => it.questionId),
-        items: items
-      };
-    },
-
-    getAllCollections() {
-      return this.getAllProcedures().map(proc => this.getQuestionCollectionByProcedure(proc.id)).filter(Boolean);
-    },
-
-    validateData() {
-      const errors = [];
-      const warnings = [];
-
-      const procedures = this.getAllProcedures();
-      const procIds = new Set();
-      const requiredProcFields = ['id', 'name', 'grade', 'subject', 'chapter', 'description', 'applicability', 'prerequisites', 'steps', 'pitfalls', 'status'];
-
-      procedures.forEach((p, idx) => {
-        requiredProcFields.forEach(f => {
-          if (p[f] === undefined || p[f] === null || p[f] === '') {
-            errors.push(`PROCEDURAL_KNOWLEDGE[${idx}] 缺少必填字段: ${f}`);
-          }
-        });
-        if (procIds.has(p.id)) {
-          errors.push(`PROCEDURAL_KNOWLEDGE 存在重复 ID: ${p.id}`);
-        }
-        procIds.add(p.id);
-      });
-
-      const bank = getQuestionBankSource();
-      const validQuestionIds = new Set(bank.map(q => q.id));
-
-      procedures.forEach((p, idx) => {
-        if (p.exampleQuestionId && !validQuestionIds.has(p.exampleQuestionId)) {
-          errors.push(`PROCEDURAL_KNOWLEDGE[${idx}] 的典型例题 ID 不存在: ${p.exampleQuestionId}`);
-        }
-      });
-
-      const requiredAssocFields = ['questionId', 'procedureId', 'sortOrder', 'role', 'status',
+  },
 ,
   {
     questionId: "g6_pos_a_10",
@@ -108863,5 +108666,8308 @@
     subType: "P254_G1_读路线图分段描述行走路线",
     operationSummary: "按每格 $300\\text{ m}$ 换算各段实际距离，逐段切换观测点描述步行路线。",
     status: "published"
+  },
+  {
+    questionId: "g6_2_24",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P255_G1_求分数整数小数带分数的倒数",
+    operationSummary: "先把带分数 $1\\frac{1}{3}$ 化为假分数 $\\frac{4}{3}$ 再颠倒，并求最小质数 $2$ 的倒数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_87",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P255_G1_求分数整数小数带分数的倒数",
+    operationSummary: "把小数 $0.5$ 化为最简分数 $\\frac{1}{2}$，交换分子分母求得倒数 $2$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_57",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P255_G1_求分数整数小数带分数的倒数",
+    operationSummary: "把带分数 $1\\frac{3}{8}$ 化为假分数 $\\frac{11}{8}$ 求倒数，并辨认 $1$ 的倒数是它本身。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_19",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P255_G2_倒数的概念辨析与性质求值",
+    operationSummary: "由 $x,y$ 互为倒数得 $xy=1$，整体代入 $2xy+5$ 求得结果为 $7$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_61",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P255_G2_倒数的概念辨析与性质求值",
+    operationSummary: "根据真分数小于 $1$ 的性质判断真分数的倒数一定大于 $1$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q6",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P255_G2_倒数的概念辨析与性质求值",
+    operationSummary: "结合图形面积或线段关系检验哪幅图中 $a$ 与 $b$ 的乘积为 $1$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_17",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P255_G1_求分数整数小数带分数的倒数",
+    operationSummary: "直接交换 $\\frac{1}{8}$ 的分子与分母求得其倒数为 $8$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_21",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P255_G1_求分数整数小数带分数的倒数",
+    operationSummary: "交换 $\\frac{5}{8}$ 的分子分母得 $\\frac{8}{5}$，并由 $3\\times\\frac{1}{3}=1$ 求得 $\\frac{1}{3}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_62",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P255_G1_求分数整数小数带分数的倒数",
+    operationSummary: "分别求整数 $6$ 与小数 $0.2=\\frac{1}{5}$ 的倒数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_64",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P255_G2_倒数的概念辨析与性质求值",
+    operationSummary: "逐项检验各组数的乘积是否等于 $1$，筛选出互为倒数的一组。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_65",
+    procedureId: "P255",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P255_G2_倒数的概念辨析与性质求值",
+    operationSummary: "当 $a\\gt 1$ 时其倒数 $\\frac{1}{a}\\lt 1$，故判断 $a$ 大于 $a$ 的倒数正确。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q15",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G1_分数除法转化乘倒数与口算",
+    operationSummary: "按“被除数不变、除以分数变乘倒数”将 $\\frac{3}{4}\\div\\frac{5}{8}$ 转化为等价算式。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_59",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G1_分数除法转化乘倒数与口算",
+    operationSummary: "将分数除法转化为乘倒数并先约分，快速完成一组分数乘除口算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q1",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G1_分数除法转化乘倒数与口算",
+    operationSummary: "运用分数除以整数与除以分数法则直接写出各题最简得数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q14",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G2_利用除数与1的大小关系比商",
+    operationSummary: "依据除数、因数与 $1$ 的大小关系不经通分直接比较三组分数乘除式大小。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q16",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G2_利用除数与1的大小关系比商",
+    operationSummary: "比较同被除数在不同乘除运算下的结果放缩趋势，选出得数最大项。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q1",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G2_利用除数与1的大小关系比商",
+    operationSummary: "结合除数小于 $1$ 商变大、乘数小于 $1$ 积变小规律快速判定最大结果。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_93",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G3_等分包含除与单一量防除反",
+    operationSummary: "区分具体长度 $\\frac{3}{5}\\div 3=\\frac{1}{5}\\text{ m}$ 与占比 $1\\div 3=\\frac{1}{3}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q12",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G3_等分包含除与单一量防除反",
+    operationSummary: "对比按具体质量分杯 $\\frac{3}{4}\\div\\frac{1}{8}=6$ 与按分率分杯 $1\\div\\frac{1}{8}=8$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q15",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "featured",
+    subType: "P256_G3_等分包含除与单一量防除反",
+    operationSummary: "按“求谁为单位 $1$ 谁做除数”分别算 $\\frac{3}{5}\\div\\frac{3}{4}$ 与 $\\frac{3}{4}\\div\\frac{3}{5}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_69",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P256_G1_分数除法转化乘倒数与口算",
+    operationSummary: "综合运用分数除整数、$1$ 除以分数及约分技巧直接写出得数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q21",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P256_G1_分数除法转化乘倒数与口算",
+    operationSummary: "按分数乘除基本法则逐题先约分后口算得出最简结果。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q21",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P256_G1_分数除法转化乘倒数与口算",
+    operationSummary: "将除法转化为乘倒数并先交叉约分完成整组分数乘除口算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_68",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P256_G3_等分包含除与单一量防除反",
+    operationSummary: "用乘法求 $30$ 个 $\\frac{1}{6}$，用分数除以整数 $\\frac{2}{5}\\div 2$ 求原数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_88",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P256_G3_等分包含除与单一量防除反",
+    operationSummary: "分别用 $1\\div 8$ 求每次占比、用 $\\frac{16}{11}\\div 8$ 求每次运走的具体吨数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q23",
+    procedureId: "P256",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P256_G3_等分包含除与单一量防除反",
+    operationSummary: "按包含除意义列式 $\\frac{9}{10}\\div\\frac{3}{20}=6$ 求出可剪段数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_51",
+    procedureId: "P257",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P257_G1_分数四则脱式计算与除转乘简算",
+    operationSummary: "将 $\\div 8$ 转化为 $\\times\\frac{1}{8}$ 提取公因数，并配合加减凑整与分配律完成脱式简算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_57",
+    procedureId: "P257",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P257_G1_分数四则脱式计算与除转乘简算",
+    operationSummary: "把 $\\div\\frac{5}{6}$ 化为 $\\times\\frac{6}{5}$ 逆用分配律，并结合小数与括号按序脱式计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q22",
+    procedureId: "P257",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P257_G1_分数四则脱式计算与除转乘简算",
+    operationSummary: "综合运用连乘除约分、除变乘逆用分配律及拆数法完成四道脱式简算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q8",
+    procedureId: "P257",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P257_G2_除转乘等值变形与分配律判断",
+    operationSummary: "把 $\\square\\div\\frac{5}{2}$ 改写为 $\\square\\times\\frac{2}{5}$，提取公因数 $\\frac{2}{5}$ 代入 $\\triangle+\\square=\\frac{5}{7}$ 验证。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_62",
+    procedureId: "P257",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P257_G1_分数四则脱式计算与除转乘简算",
+    operationSummary: "按先括号内通分、再同级从左到右乘除约分的顺序完成递等式计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_77",
+    procedureId: "P257",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P257_G1_分数四则脱式计算与除转乘简算",
+    operationSummary: "灵活运用拆数与乘法分配律进行分数小数混合简便计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q20",
+    procedureId: "P257",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P257_G1_分数四则脱式计算与除转乘简算",
+    operationSummary: "严格按括号优先与乘除化乘倒数约分的顺序完成四道脱式计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q22",
+    procedureId: "P257",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P257_G1_分数四则脱式计算与除转乘简算",
+    operationSummary: "综合运用括号优先、同级从左到右及除转乘简算完成整组脱式计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_11",
+    procedureId: "P258",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P258_G1_一步乘除与合并同类项解方程",
+    operationSummary: "分别用同乘系数倒数、先消除数再消乘数、合并同类项三类方法解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_99",
+    procedureId: "P258",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P258_G1_一步乘除与合并同类项解方程",
+    operationSummary: "综合训练一步乘除、$x-\\frac{1}{4}x$ 合并及先消常数加项再除系数的标准步骤。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_100",
+    procedureId: "P258",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P258_G1_一步乘除与合并同类项解方程",
+    operationSummary: "覆盖未知数作除数 $\\frac{3}{16}\\div x=\\frac{9}{4}$、合并同类项及先算常数乘积再移项求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_18",
+    procedureId: "P258",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P258_G1_一步乘除与合并同类项解方程",
+    operationSummary: "先将带分数化假分数或先算括号内系数，再用等式性质解出 $x$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_100",
+    procedureId: "P258",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P258_G1_一步乘除与合并同类项解方程",
+    operationSummary: "分别通过合并 $x+\\frac{1}{2}x$ 与先两边同减 $1$ 再除以 $\\frac{2}{5}$ 解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_24",
+    procedureId: "P258",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P258_G1_一步乘除与合并同类项解方程",
+    operationSummary: "依次运用等式性质消去整数系数、分数除数及常数减项解出三道方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_31",
+    procedureId: "P258",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P258_G1_一步乘除与合并同类项解方程",
+    operationSummary: "两边同除以 $5$ 解一步方程，以及先乘 $\\frac{1}{6}$ 再除以 $\\frac{2}{3}$ 解连乘除方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_48",
+    procedureId: "P258",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P258_G1_一步乘除与合并同类项解方程",
+    operationSummary: "统一分数与小数形态并合并含 $x$ 项，按等式性质解出三道分数方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_76",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "画线段图锁定全书为单位“1”，用已看 $210$ 页除以对应分率 $\\frac{3}{7}$ 得 $490$ 页。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q5",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "识别“比单位‘1’少 $\\frac{1}{4}$”的量率对应结构，匹配算式 $60\\div(1-\\frac{1}{4})$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q11",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "对比具体量加法 $30+\\frac{2}{3}$ 与求未知单位“1”除法 $30\\div(1+\\frac{2}{3})=18$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_46",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P259_G2_分数和倍与差倍问题求两量",
+    operationSummary: "设篮球为单位“1”（$x$ 个），按 $x+\\frac{2}{3}x=250$ 解出篮球与足球数量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_97",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P259_G2_分数和倍与差倍问题求两量",
+    operationSummary: "设成人票价为 $x$ 元，根据差倍关系 $x-\\frac{5}{7}x=40$ 求出两种票价。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_66",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P259_G2_分数和倍与差倍问题求两量",
+    operationSummary: "分别用方程法与量率对应法 $252\\div(1+\\frac{5}{7})$ 求桌子单价并进而求椅子单价。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_72",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "画线段图表示五年级为单位“1”，再用 $180\\div\\frac{2}{3}=270$ 求五年级人数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_99",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "锁定六（2）班为单位“1”，写出等量关系并分别用方程法与算术法求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q6",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "用 $60\\div\\frac{3}{4}=80$ 元求出年桔售价，再求两盆售价之差 $20$ 元。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q21",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "以绿道全长为单位“1”，用已修 $45$ 米除以对应分率 $\\frac{3}{8}$ 求全长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q3",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "以天安门广场面积为单位“1”，列式 $72\\div\\frac{18}{11}=44$ 公顷求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q25",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P259_G1_已知部分量与对应分率求单位1",
+    operationSummary: "以第二天卖出个数为单位“1”，用第一天数量除以对应分率求第二天销量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_61",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P259_G2_分数和倍与差倍问题求两量",
+    operationSummary: "以六年级人数为单位“1”，按和倍关系 $54\\div(1+\\frac{4}{5})=30$ 求两年级人数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_99",
+    procedureId: "P259",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P259_G2_分数和倍与差倍问题求两量",
+    operationSummary: "设爸爸年龄为 $x$ 岁，依差倍关系 $x-\\frac{1}{3}x=24$ 解出爸爸与笑笑年龄。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_84",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P260_G1_单位1全程合作工程问题",
+    operationSummary: "设水泥总量为“1”，用 $1\\div(\\frac{1}{8}+\\frac{1}{10})=\\frac{40}{9}$ 小时求两车合运时间。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_51",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P260_G1_单位1全程合作工程问题",
+    operationSummary: "识别路长 $245$ 米为冗余具体量，直接设总量为“1”选出 $1\\div(\\frac{1}{5}+\\frac{1}{7})$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q13",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P260_G1_单位1全程合作工程问题",
+    operationSummary: "先求合作效率 $\\frac{1}{15}+\\frac{1}{10}=\\frac{1}{6}$，再用目标工作量 $\\frac{3}{4}\\div\\frac{1}{6}=4.5$ 小时。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q29",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P260_G2_分段工程先单做或合做求剩余",
+    operationSummary: "先减去甲单做 $3$ 小时的 $\\frac{3}{12}$，再用剩余 $\\frac{3}{4}$ 除以效率和得还需 $5$ 小时。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_83",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P260_G2_分段工程先单做或合做求剩余",
+    operationSummary: "先算合作 $2$ 个月完成量 $\\frac{9}{20}$，再用剩余 $\\frac{11}{20}$ 除以乙效 $\\frac{1}{10}$ 求剩余月数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q27",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P260_G2_分段工程先单做或合做求剩余",
+    operationSummary: "先算合修 $3$ 天完成 $\\frac{1}{2}$，再用剩余 $\\frac{1}{2}$ 除以乙效 $\\frac{1}{10}$ 得还需 $5$ 天。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_7",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P260_G1_单位1全程合作工程问题",
+    operationSummary: "设零件总数为“1”或用 $80$ 算具体日产，求得两人合作需 $\\frac{12}{5}$ 天。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_30",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P260_G1_单位1全程合作工程问题",
+    operationSummary: "直接由两人日效率相加 $\\frac{1}{30}+\\frac{1}{15}=\\frac{1}{10}$，用 $1\\div\\frac{1}{10}=10$ 天求完。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q20",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P260_G1_单位1全程合作工程问题",
+    operationSummary: "先算合作每小时完成 $\\frac{1}{6}+\\frac{1}{4}=\\frac{5}{12}$，再取倒数得 $\\frac{12}{5}$ 小时完成。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_13",
+    procedureId: "P260",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P260_G1_单位1全程合作工程问题",
+    operationSummary: "先用单位“1”求合修时间 $\\frac{40}{9}$ 天，再由乙承担分率 $1-\\frac{3}{5}$ 反求公路全长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_411_02",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "先由正方形周长 $36\\text{ cm}$ 求边长即圆直径 $9\\text{ cm}$，再求半径 $4.5\\text{ cm}$ 与 $4$ 条对称轴。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_411_06",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "由长方形较短边 $9\\text{ cm}$ 确定最大圆直径，再除以 $2$ 得圆规两脚间距 $4.5\\text{ cm}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q24",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "先将直径 $2\\text{ cm}$ 除以 $2$ 定圆规半径 $1\\text{ cm}$ 画圆，并规范标注 $O,r,d$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q20",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P261_G2_定位圆心与画组合图形对称轴",
+    operationSummary: "利用外接正方形对角线交点或两条互相垂直直径交点准确标出铜钱圆心 $O$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q21",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P261_G2_定位圆心与画组合图形对称轴",
+    operationSummary: "以圆上点 $A$ 为圆心画等圆，再画出连心线与公共弦垂直平分线两条对称轴。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q19",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P261_G2_定位圆心与画组合图形对称轴",
+    operationSummary: "以长方形中心为圆心、宽为直径画最大圆，使组合图形恰有 $2$ 条对称轴。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_411_03",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_411_04",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_411_07",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_411_09",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q14",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q4",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q1",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q2",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q18",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_22",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_96",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_88",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q10",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q14",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q01",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q02",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q11",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q14",
+    procedureId: "P261",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P261_G1_圆的要素与d等于2r尺寸换算",
+    operationSummary: "运用圆心、半径与直径关系 $d=2r$ 及圆的轴对称性完成尺寸换算或作图判断。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_02",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣“顶点在圆心、两边是半径”两要素辨认正确的圆心角图形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_03",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "由对折 $3$ 次得 $2^3=8$ 个扇形，求出半径 $2\\text{ cm}$ 与圆心角 $360^\\circ\\div 8=45^\\circ$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_05",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "辨析 $4$ 个 $90^\\circ$ 扇形拼圆必须满足“半径相等”前提，故判断错误。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_08",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P262_G2_按指定半径与圆心角画扇形",
+    operationSummary: "先按半径 $1.5\\text{ cm}$ 画圆标出 $O,r$，再用量角器画出圆心角 $120^\\circ$ 的扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q13",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P262_G2_按指定半径与圆心角画扇形",
+    operationSummary: "在方格纸定圆心 $(7,5)$、半径 $4\\text{ cm}$ 画圆，并画出圆心角 $150^\\circ$ 的扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q04",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P262_G2_按指定半径与圆心角画扇形",
+    operationSummary: "利用三角形内角和 $180^\\circ$，把三个半径均为 $r$ 的扇形拼成一个半圆求面积之和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_01",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_04",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_06",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_07",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_09",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_fan_412_10",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q1",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q22",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q12",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q14",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q15",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q13",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_5",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_8",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_10",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_85",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_91",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_83",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q02",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q06",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q18",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q13",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q20",
+    procedureId: "P262",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P262_G1_识别圆心角与对折求度数",
+    operationSummary: "紧扣扇形与圆心角定义，完成圆心角辨认、度数换算或规范画扇形。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q02",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "由周长 $18.84\\text{ cm}$ 用 $r=C\\div\\pi\\div 2$ 反求圆规两脚张开距离为 $3\\text{ cm}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q03",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "利用 $\\Delta C=2\\pi\\Delta r$ 算出半径由 $3\\text{ cm}$ 增至 $5\\text{ cm}$ 时周长增加 $12.56\\text{ cm}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q06",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "先由圆周长 $62.8\\text{ cm}$ 反求直径 $20\\text{ cm}$ 即正方形边长，再算正方形周长 $80\\text{ cm}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q19",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P263_G2_半圆周长公式与反求半径",
+    operationSummary: "套用 $C_{\\text{半圆}}=\\pi r+2r=5.14\\times 3=15.42\\text{ dm}$，牢记加上直径。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q04",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P263_G2_半圆周长公式与反求半径",
+    operationSummary: "在长 $16$、宽 $8$ 的长方形内定最大半圆半径为 $8\\text{ dm}$，求封闭半圆周长 $41.12\\text{ dm}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q23",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P263_G2_半圆周长公式与反求半径",
+    operationSummary: "由封闭半圆周长 $20.56\\text{ dm}$ 用 $r=20.56\\div 5.14$ 反求得半径 $4\\text{ dm}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q04",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q05",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q07",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q08",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q09",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_421_q10",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q4",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q13",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q05",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q06",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q07",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q08",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q9",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q3",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q25",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q26",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_4",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_9",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_16",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_26",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_74",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_78",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_85",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q12",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q05",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q09",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q10",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q16",
+    procedureId: "P263",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P263_G1_圆周长正求与由周长反求半径",
+    operationSummary: "运用 $C=\\pi d=2\\pi r$ 或半圆周长公式 $C_{\\text{半圆}}=\\pi r+2r$ 完成正反计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q34",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "先算车轮外周长 $2\\pi r=3.14\\text{ m}$，再用桥长 $2817\\text{ m}$ 除以单圈周长求滚动圈数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q03",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "先将 $12.56\\text{ m}$ 除以 $10$ 圈得单圈周长 $1.256\\text{ m}$，再反求树干半径 $0.2\\text{ m}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q24",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "先统一厘米与米算每分钟前进路程 $100\\pi d$，再用 $1100\\text{ m}$ 除以速度求过桥分钟数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q12",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P264_G2_钟表指针跑道与捆扎周长模型",
+    operationSummary: "识别一昼夜时针走 $2$ 圈，列式 $2\\times 2\\times 3.14\\times 5=62.8\\text{ cm}$ 求针尖走程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_81",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P264_G2_钟表指针跑道与捆扎周长模型",
+    operationSummary: "将操场跑道拆为两条直道与两端半圆合成的一个整圆周长，避免重复加内部边。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q30",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P264_G2_钟表指针跑道与捆扎周长模型",
+    operationSummary: "先统一米与分米算圆形基座周长，再按封闭圆周“盆数等于间隔数”除以 $3.14\\text{ dm}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q01",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q02",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q09",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_422_q10",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q2",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q29",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q31",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q36",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_2",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_12",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_19",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_81",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_85",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q05",
+    procedureId: "P264",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P264_G1_车轮滚动与绕树干圈数模型",
+    operationSummary: "把生活情境拆解为单圈圆周长与圈数或直段加圆弧，统一单位求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q10",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先由周长 $25.12\\text{ m}$ 反求半径 $4\\text{ m}$，再代入 $S=\\pi r^2=50.24\\text{ m}^2$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q18",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "由等分圆拼长方形周长增加 $2r=10\\text{ cm}$ 得 $r=5\\text{ cm}$，进而求长方形周长与圆面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q09",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "以喷灌射程 $8\\text{ m}$ 为半径算单台喷灌面积 $\\pi\\times 8^2$，再乘 $20$ 台求总面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_3",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P265_G2_面积平方倍比与指针扫过面积",
+    operationSummary: "由半径比 $1:3$ 直接写出直径比、周长比均为 $1:3$，面积比为 $1^2:3^2=1:9$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q03",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P265_G2_面积平方倍比与指针扫过面积",
+    operationSummary: "对比直径 $12\\text{ cm}$ 大披萨与 $2$ 个直径 $6\\text{ cm}$ 小披萨的面积比 $4:2$，判断吃亏。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q01",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P265_G2_面积平方倍比与指针扫过面积",
+    operationSummary: "时针一昼夜扫过 $2$ 个整圆，列式 $2\\times 3.14\\times 2.8^2$ 求扫过总面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q01",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q02",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q05",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q06",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q07",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q08",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q09",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q17",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q9",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q4",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q02",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q04",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q05",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q06",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q07",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q08",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_432_q10",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q16",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q5",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q24",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q9",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q15",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_6",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_13",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_21",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_41",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_86",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_73",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_76",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_80",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_81",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 37,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_82",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 38,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_86",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 39,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q08",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 40,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q09",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 41,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q11",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 42,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q13",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 43,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q16",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 44,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q20",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 45,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q21",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 46,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q24",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 47,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q04",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 48,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q08",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 49,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q12",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 50,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q15",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 51,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q22",
+    procedureId: "P265",
+    partId: null,
+    sortOrder: 52,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P265_G1_由半径直径周长求圆的面积",
+    operationSummary: "先求核心量半径 $r$ 再代入 $S=\\pi r^2$，或利用半径与面积平方倍比快速求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q09",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "先由花坛周长 $62.8\\text{ m}$ 求内半径 $10\\text{ m}$、外半径 $11\\text{ m}$，再算 $\\pi(11^2-10^2)$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q05",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "先将玉瑗外径 $14\\text{ cm}$、内径 $8\\text{ cm}$ 分别除以 $2$ 得 $R=7,r=4$，再套用 $\\pi(R^2-r^2)$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q22",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "由直径 $6\\text{ m}$ 得内半径 $3\\text{ m}$、加路宽 $2\\text{ m}$ 得外半径 $5\\text{ m}$，求环形草坪面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_75",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P266_G2_半圆环面积与R方减r方整体代换",
+    operationSummary: "先确定半圆形草坪内外半径，再用 $\\frac{1}{2}\\pi(R^2-r^2)$ 求半环形小路面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q7",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P266_G2_半圆环面积与R方减r方整体代换",
+    operationSummary: "识别图中阴影面积 $20\\text{ cm}^2$ 恰好等于 $R^2-r^2$，整体代入 $\\pi(R^2-r^2)=62.8\\text{ cm}^2$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q29",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P266_G2_半圆环面积与R方减r方整体代换",
+    operationSummary: "先由半圆周长 $35.98\\text{ m}$ 反求原半径 $7\\text{ m}$，再算半径增加 $1\\text{ m}$ 后的半圆环增量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q01",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q02",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q03",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q04",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q06",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q07",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q08",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_433_q10",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q5",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q19",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_27",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_82",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_84",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_90",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q23",
+    procedureId: "P266",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P266_G1_已知内外尺寸求圆环与小路面积",
+    operationSummary: "找准外圆半径 $R$ 与内圆半径 $r$，套用 $S_{\\text{环}}=\\pi(R^2-r^2)$ 计算环形面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q09",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "用大半圆减空白小半圆求面积，并沿阴影外圈把两弧与底边直段相加求周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q10",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "将正方形面积与四周 $4$ 个 $\\frac{3}{4}$ 圆（合成 $3$ 个整圆）面积相加求花坛总面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q39",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "将养鸡圈拆为长方形与半圆求占地面积，再按一面靠墙只算三边与半圆弧求篱笆长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q35",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P267_G2_割补转化与圆长等面积阴影模型",
+    operationSummary: "通过旋转或平移将分散弓形割补成规则图形，再列式算出阴影面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q25",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P267_G2_割补转化与圆长等面积阴影模型",
+    operationSummary: "由圆与长方形等面积推得阴影面积为 $\\frac{3}{4}S_{\\text{圆}}$，阴影周长为 $\\frac{5}{4}C_{\\text{圆}}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q18",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P267_G2_割补转化与圆长等面积阴影模型",
+    operationSummary: "把四角四个 $90^\\circ$ 扇形合成一个整圆，用外正方形面积减整圆面积求中间阴影。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q01",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q02",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q03",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q04",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q05",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q06",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q07",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_434_q08",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q23",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q9",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q10",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q17",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q28",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q38",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q40",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q10",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q14",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q18",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q12",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q23",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q26",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_87",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_11",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_18",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_20",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_25",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_80",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q17",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q03",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q17",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q21",
+    procedureId: "P267",
+    partId: null,
+    sortOrder: 37,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P267_G1_和差法求含圆组合图形面积与周长",
+    operationSummary: "通过规则图形和差或割补转化计算含圆组合图形的阴影面积或外圈周长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q31",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "紧扣内接正方形面积 $=2r^2$ 与外切正方形面积 $=4r^2$，分别算夹缝面积 $1.14r^2$ 与 $0.86r^2$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q19",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "由直径 $20\\text{ cm}$ 得 $r=10\\text{ cm}$，分别算内方 $2r^2=200\\text{ cm}^2$ 与外方 $4r^2=400\\text{ cm}^2$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_a_q07",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "在半径 $4\\text{ cm}$ 圆内画最大正方形，用 $\\pi r^2-2r^2=1.14\\times 16=18.24\\text{ cm}^2$ 求阴影。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q25",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P268_G2_已知正方形面积整体代换r²求圆面积",
+    operationSummary: "由外切正方形面积 $4r^2=28$ 得 $r^2=7$，无需开方直接算阴影 $28-3.14\\times 7=6.02\\text{ cm}^2$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q06",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P268_G2_已知正方形面积整体代换r²求圆面积",
+    operationSummary: "由圆内接正方形中直角三角形面积求得 $r^2$，再整体代入 $\\pi r^2$ 求圆面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_up_q19",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P268_G2_已知正方形面积整体代换r²求圆面积",
+    operationSummary: "由内方 $2r^2=20$ 得 $r^2=10$，利用外方与圆的面积差 $(4-\\pi)r^2$ 一步求阴影。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q01",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q02",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q03",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q04",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q05",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q07",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q08",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q09",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_435_q10",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_431_q04",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q10",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_zy_q20",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good1_q10",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_con_q24",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q5",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q10",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_circle_good2_q33",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_24",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_ch4_b_q07",
+    procedureId: "P268",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P268_G1_外方内圆与外圆内方夹缝面积",
+    operationSummary: "利用外方边长 $=2r$、内方对角线 $=2r$ 及 $r^2$ 整体代换求解方圆嵌套面积。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P269_G1_百分数的意义读写与单位辨析",
+    operationSummary: "正确读出 $90\\%$ 并表述其“首次参加阅兵官兵占仪仗方队总人数分率”的含义。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q1_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P269_G1_百分数的意义读写与单位辨析",
+    operationSummary: "依据“百分数只表示倍比关系、不能带具体单位”筛选出可改写为百分数的分数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q4",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P269_G1_百分数的意义读写与单位辨析",
+    operationSummary: "辨析 $\\frac{3}{5}$ 吨与 $0.6$ 吨是具体质量，不能写成带单位的 $60\\%$ 吨。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "把分数与百分数统一化成小数展开至万分位比较，再还原原数排序。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q5",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "掌握除不尽分数保留三位小数再化百分数及小数右移两位添 $\\%$ 的标准步骤。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "以最简分数 $\\frac{6}{25}$ 为桥梁贯通除法、百分数与小数四态等价转化。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q1",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q4",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q5",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q6",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q2_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q3_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q5_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q6_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q7",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q8",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q9",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q10",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q1_3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q2_3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q3_3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q4_3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q5_3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q6_3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q7_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q8_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q9_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q10_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q4",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q10",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q6_3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q9_2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q1",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q2",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q7",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q8",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 37,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q9",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 38,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q10",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 39,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q11",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 40,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q12",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 41,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q17",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 42,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q6",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 43,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q9",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 44,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q12",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 45,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q3",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 46,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q12",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 47,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q7",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 48,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q8",
+    procedureId: "P269",
+    partId: null,
+    sortOrder: 49,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P269_G2_百分数分数小数三态互化与排序",
+    operationSummary: "按百分数意义与小数、分数、百分数三态互化规则完成读写、互化或大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q1",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "先算总人数 $24+1=25$ 人，再由 $\\frac{24}{25}\\times 100\\%=96\\%$ 求达标率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q2_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "先求出全班总人数 $45+5=50$ 人算得周一出勤率 $90\\%$，再算未到校占到校分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q6",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "将补种 $20$ 棵同时计入分子与分母，按 $\\frac{180}{200}\\times 100\\%=90\\%$ 求总成活率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q1_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P270_G2_百分率上限100%辨析与纠错",
+    operationSummary: "区分部分占整体类百分率（上限 $100\\%$）与增长率/完成率（可超 $100\\%$）。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q4_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P270_G2_百分率上限100%辨析与纠错",
+    operationSummary: "纠偏“$102-2=100$ 即成活率 $100\\%$”的典型误区，明确只要有未成活必小于 $100\\%$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_511_q4_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P270_G2_百分率上限100%辨析与纠错",
+    operationSummary: "依据树苗成活棵数不可能超过总棵数，直接判定成活率高达 $101\\%$ 错误。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_49",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_65",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_41",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_53",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q3_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q5_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q6_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q7",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q8",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q9",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q1_3",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q2_3",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q3_3",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q4_3",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q5_3",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q7_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q8_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_512_q10_2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q3",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q13",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q14",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q15",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q18",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q19",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q22",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q23",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q24",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q16",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q18",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q26",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 37,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q28",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 38,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q33",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 39,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q34",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 40,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q36",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 41,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q1",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 42,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 43,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q7",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 44,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q15",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 45,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q1",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 46,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q2",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 47,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q16",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 48,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q3",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 49,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q5",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 50,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q6",
+    procedureId: "P270",
+    partId: null,
+    sortOrder: 51,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P270_G1_套用公式求常见百分率与总量核对",
+    operationSummary: "找准部分量与对应总量，套用“部分量 $\\div$ 总量 $\\times 100\\%$”计算百分率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q1",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "锁定全天 $24$ 小时为单位“1”，用 $24\\times 25\\%=6$ 小时求在校学习时间。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q2_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "先算前 $3$ 天共看 $120\\times 60\\%=72$ 页，再加 $1$ 页得第 $4$ 天从第 $73$ 页看起。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q6",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认故事书 $400$ 本为单位“1”已知，列式 $400\\times(1+25\\%)=500$ 本求科技书。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q1",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P271_G2_成数乘法与百分率单位1辨析",
+    operationSummary: "将“增长三成”译为 $+30\\%$，以 $3$ 月份 $8000$ 分为单位“1”选出乘法算式。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q3_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P271_G2_成数乘法与百分率单位1辨析",
+    operationSummary: "分别算出 $1\\times 75\\%=0.75\\text{ m}$ 与 $3\\times\\frac{1}{4}=0.75\\text{ m}$，判定二者一样长。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q4_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P271_G2_成数乘法与百分率单位1辨析",
+    operationSummary: "把识别正确率“九成”转化为 $90\\%$，列式 $250\\times 90\\%=225$ 张求正确数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_44",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_45",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_98",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_43",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_59",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_98",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q5",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q1_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q5_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q6_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q7",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q8",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q9",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q10",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q1_3",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q2_3",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q3_3",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q4_3",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q5_3",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q6_3",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q7_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q8_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q9_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q10_2",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q4",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q6",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q20",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q25",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q26",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q28",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 37,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q29",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 38,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_51_ht_q30",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 39,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q21",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 40,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q22",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 41,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q38",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 42,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q39",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 43,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q11",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 44,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q19",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 45,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q23",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 46,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q5",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 47,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q6",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 48,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q4",
+    procedureId: "P271",
+    partId: null,
+    sortOrder: 49,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P271_G1_已知单位1求百分之几是多少",
+    operationSummary: "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q6",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定进价 $800$ 元为基准量，算 $(1100-800)\\div 800=37.5\\%$ 求提高幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q7",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "以原计划投资 $400$ 万元为单位“1”，算 $(400-360)\\div 400=10\\%$ 求节约率。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q2_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "先求今年比去年增加 $(2000-1600)\\div 1600=25\\%$，再换算为二成五。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q4",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P272_G2_基准量互换辨析与速度提高百分之几",
+    operationSummary: "以“比”后 $100$ 为除数算 $(100-80)\\div 100=20\\%$，判别 $25\\%$ 错误。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q1_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P272_G2_基准量互换辨析与速度提高百分之几",
+    operationSummary: "由分母为甲数 $30$ 逆向识别 $(30-15)\\div 30$ 表示“乙数比甲数少百分之几”。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q1",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P272_G2_基准量互换辨析与速度提高百分之几",
+    operationSummary: "先把时间转化为速度 $5\\text{ m/s}$ 与 $6.25\\text{ m/s}$，再算速度提高 $25\\%$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_47",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q5",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q3_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q4_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q5_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q6_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q7_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q8",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q9",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q10",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q1_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q2_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q3_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q4_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q5_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q6_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q7_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q8_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q9_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_523_q10_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q5",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q1_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q2_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q4_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q5_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q6_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q7_2",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q9",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q10",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 37,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q6_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 38,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q7_3",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 39,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q10",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 40,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q17",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 41,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q18",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 42,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q19",
+    procedureId: "P272",
+    partId: null,
+    sortOrder: 43,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P272_G1_相差量除以基准量求多或少百分之几",
+    operationSummary: "锁定“比”字后面的基准量，用两数之差除以单位“1”求多或少百分之几。",
+    status: "published"
+  },
+  {
+    questionId: "g6_513_q6",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "锁定 $4$ 月份营业额为单位“1”未知，用 $1858.5\\div 88.5\\%=2100$ 万元求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q5",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "以去年销量为单位“1”，用量率对应 $1800\\div(1+50\\%)=1200$ 千克求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q2_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "以广州塔高度为单位“1”，由 $528\\div(1-12\\%)=600$ 米反求广州塔高度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q1_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P273_G2_已知盈亏或增减百分率反求原价进价",
+    operationSummary: "锁定进价为单位“1”，用售价 $24\\div(1+20\\%)=20$ 元反求进价。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q3",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P273_G2_已知盈亏或增减百分率反求原价进价",
+    operationSummary: "纠偏“直接用现价乘 $20\\%$”的错法，先反求原价 $40\\div(1-20\\%)=50$ 元知降了 $10$ 元。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q3_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P273_G2_已知盈亏或增减百分率反求原价进价",
+    operationSummary: "以去年人数为单位“1”，算 $660\\div(1+10\\%)=600$ 人判定 $560$ 人错误。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_48",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q4",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q4_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q5_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q6_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q7",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q8",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q9",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q10",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q1_3",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q2_3",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q3_3",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q4_3",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q5_3",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q6_3",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q7_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q8_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q9_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q10_2",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q25",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q27",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q29",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q30",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q31",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q3",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q10",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q17",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q15",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q17",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q21",
+    procedureId: "P273",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P273_G1_已知部分量占百分之几求单位1",
+    operationSummary: "在单位“1”未知时建立量率对应，用已知量除以对应百分率或列方程反求基准量。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q1",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P274_G1_等幅先涨后降或先降后涨判断",
+    operationSummary: "设 $10$ 月价格为 $1$，算 $1\\times(1+10\\%)\\times(1-10\\%)=0.99$，知最终降了 $1\\%$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q6",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P274_G1_等幅先涨后降或先降后涨判断",
+    operationSummary: "先按具体原价 $200$ 元算 $5$ 月价格，再算 $6$ 月较 $4$ 月降低了 $9\\%$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_524_q2",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P274_G1_等幅先涨后降或先降后涨判断",
+    operationSummary: "按顺序连乘 $400\\times(1+15\\%)\\times(1-15\\%)=391$ 元，体会两次单位“1”不同。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q2",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设 $5$ 月价为 $1$，算 $1.3\\times 0.8=1.04$，判定较 $5$ 月涨了 $4\\%$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q4",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设 $9$ 月蛋价为 $1$，算 $1.1\\times 0.88=0.968$，得降了 $3.2\\%$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q7",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设机票原价为 $1$，算 $1.15\\times 0.8=0.92$，得出今天比原价下降了 $8\\%$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_29",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q3",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q3_2",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q8",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q1_3",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q2_3",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q3_3",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q4_3",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q5_3",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q8_2",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q9_2",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_525_q10_2",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q23",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q24",
+    procedureId: "P274",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P274_G2_不等幅连续涨跌求最终变化幅度",
+    operationSummary: "设初始量为单位“1”，通过连乘 $(1\\pm a\\%)(1\\pm b\\%)$ 求出最终涨跌幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "把九折转化为 $90\\%$，列式 $400\\times 90\\%=360$ 元求现价。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q5",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "辨析“打六五折”是按原价的 $65\\%$ 出售（降价 $35\\%$），而非降价 $65\\%$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q6",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "已知八折现价 $12$ 元，用 $12\\div 80\\%=15$ 元反求故事书原价并核验。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q7",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P275_G2_折上折连乘与优惠幅度计算",
+    operationSummary: "按八折再九五折连乘 $500\\times 80\\%\\times 95\\%=380$ 元算出会员实付价。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q3_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P275_G2_折上折连乘与优惠幅度计算",
+    operationSummary: "将七五折转化为 $75\\%$，再用 $1-75\\%=25\\%$ 求出实际优惠幅度。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q4",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P275_G2_折上折连乘与优惠幅度计算",
+    operationSummary: "把门票原价 $60$ 元乘八折（$80\\%$）直接求出优惠后现价 $48$ 元。",
+    status: "published"
+  },
+  {
+    questionId: "g6_3_6",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q1",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q1_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q2_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q4_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q5_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q6_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q7_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q8",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q9",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q10",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q1_3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q2_3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q3_3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q4_3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q5_3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q6_3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q7_3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q8_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q9_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_521_q10_2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q1",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q2",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q3",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q4",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q5",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q6",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q7",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q8",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q19",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 37,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q32",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 38,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q4",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 39,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q5",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 40,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q8",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 41,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q4",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 42,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q7",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 43,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q11",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 44,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q13",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 45,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q20",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 46,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q25",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 47,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q9",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 48,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q10",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 49,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q11",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 50,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q12",
+    procedureId: "P275",
+    partId: null,
+    sortOrder: 51,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P275_G1_折扣含义与现价原价正反求",
+    operationSummary: "依据折扣与百分数等价关系，求解现价、原价、折上折或促销方案比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q1",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P276_G1_套用利息公式与查表求利息",
+    operationSummary: "直接代入“本金 $\\times$ 年利率 $\\times$ 存期”计算 $6000\\times 1.4\\%\\times 3=252$ 元。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q6",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P276_G1_套用利息公式与查表求利息",
+    operationSummary: "从利率表匹配 $3$ 年定期年利率并统一万元单位，代入公式求到期利息。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q3_2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P276_G1_套用利息公式与查表求利息",
+    operationSummary: "套用国债利息公式 $40000\\times 1.65\\%\\times 2=1320$ 元求解到期利息。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "识别“一共能取回多少钱”须把本金加回，选出 $25000+25000\\times 1.25\\%\\times 3$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q3",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "先算 $2$ 年定期利息 $168$ 元，再加本金 $4000$ 元得共取回 $4168$ 元。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q7",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "将助农贷款 $50000$ 元按 $3$ 年期 $3.1\\%$ 算利息 $4650$ 元，加本金得总还款 $54650$ 元。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q4",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q5",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q1_2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q2_2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q4_2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q5_2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q6_2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q7_2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q8",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q1_3",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q2_3",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q3_3",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q4_3",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q5_3",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q6_3",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q7_3",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q8_2",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q9",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_522_q10",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q9",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q10",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 27,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q11",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 28,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_52_ht_q12",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 29,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q13",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 30,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q21",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 31,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testA_q22",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 32,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q8",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 33,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q14",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 34,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_testB_q22",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 35,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q13",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 36,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q14",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 37,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q15",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 38,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_5_kd_q16",
+    procedureId: "P276",
+    partId: null,
+    sortOrder: 39,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P276_G2_区分利息与本息和求解取回总额",
+    operationSummary: "对齐存期与年利率，套用“利息 $=$ 本金 $\\times$ 利率 $\\times$ 存期”求利息或本息和。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_68",
+    procedureId: "P277",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P277_G1_扇形统计图读图与双图联动反求总量",
+    operationSummary: "先用 $100\\%$ 减已知扇区得骑单车占比，再由 $5\\div$ 对应百分比反求全班人数并补条形图。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_42",
+    procedureId: "P277",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P277_G1_扇形统计图读图与双图联动反求总量",
+    operationSummary: "由条形图与扇形图共同项的具体人数和百分比相除求总人数，进而推算其余项目。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_64",
+    procedureId: "P277",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P277_G1_扇形统计图读图与双图联动反求总量",
+    operationSummary: "将四人得票数除以总人数 $40$ 化为占比 $50\\%,25\\%,15\\%,10\\%$，匹配对应扇形图。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_26",
+    procedureId: "P277",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P277_G1_扇形统计图读图与双图联动反求总量",
+    operationSummary: "依据扇形统计图各部分占比之和为 $100\\%$ 与量率对应关系读图计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_27",
+    procedureId: "P277",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P277_G1_扇形统计图读图与双图联动反求总量",
+    operationSummary: "依据扇形统计图各部分占比之和为 $100\\%$ 与量率对应关系读图计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_28",
+    procedureId: "P277",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P277_G1_扇形统计图读图与双图联动反求总量",
+    operationSummary: "依据扇形统计图各部分占比之和为 $100\\%$ 与量率对应关系读图计算。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q8",
+    procedureId: "P278",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P278_G1_数与形共边小棒及点阵通项正反求",
+    operationSummary: "观察共边三角形每次增 $2$ 根写出通项 $2n+1$，再由 $2n+1=41$ 反求可摆 $20$ 个。",
+    status: "published"
+  },
+  {
+    questionId: "g6_2_6",
+    procedureId: "P278",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P278_G1_数与形共边小棒及点阵通项正反求",
+    operationSummary: "由共边六边形通项 $5n+1$ 代入 $n=21$，算得共用 $5\\times 21+1=106$ 根小棒。",
+    status: "published"
+  },
+  {
+    questionId: "g6_sd_q25",
+    procedureId: "P278",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P278_G1_数与形共边小棒及点阵通项正反求",
+    operationSummary: "画出第 $4$ 个共边正方形图并归纳通项 $3n+1$，完成画图与规律表达。",
+    status: "published"
+  },
+  {
+    questionId: "g6_up_82",
+    procedureId: "P278",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P278_G1_数与形共边小棒及点阵通项正反求",
+    operationSummary: "观察图形递推规律写出通项关系式，代入序号求点子或小棒总数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_711_02",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "先将 $0$ 排除在正负数之外，再按正负号准确将给定数分为正数和负数两组。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_09",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "规范完成正负数读作与写作互转，牢记负数前必须带“$-$”。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_16",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "依据“$0$ 既不是正数也不是负数”，判定“$-9.5,-\\frac{4}{3},0$ 都是负数”错误。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_02",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P279_G2_用正负数表示相反意义的量",
+    operationSummary: "以盈利为正，把相反意义的“亏损 $360$ 元”准确记作 $-360$ 元。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q11",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P279_G2_用正负数表示相反意义的量",
+    operationSummary: "以向南行驶为正，写出向南 $8\\text{ km}$ 为 $+8\\text{ km}$ 及 $-2\\text{ km}$ 表示向北行驶 $2\\text{ km}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_04",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P279_G2_用正负数表示相反意义的量",
+    operationSummary: "依据“同类属性、方向相反”标准筛选出不构成相反意义的量的选项。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_711_01",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_711_03",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_731_05",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_731_08",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_02",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_04",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_06",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_09",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_10",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_13",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_14",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_02",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_08",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_13",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_14",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_16",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q7",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q9",
+    procedureId: "P279",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P279_G1_正负数分类读写与0的分界",
+    operationSummary: "按正负数定义（$0$ 既非正也非负）与规定正方向完成分类、读写或相反意义的量表示。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_12",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P280_G1_数轴描点读数与平移定位",
+    operationSummary: "在直线上按原点与单位格标出各正负数，再按从左到右顺序从小到大排列。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_712_02",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P280_G1_数轴描点读数与平移定位",
+    operationSummary: "先由已知点反推每小格代表的单位长度，再按左右方向读出其余各点数值。",
+    status: "published"
+  },
+  {
+    questionId: "g6_hf_q13",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P280_G1_数轴描点读数与平移定位",
+    operationSummary: "从 $-2$ 出发右移 $4$ 格至 $+2$，再左移 $7$ 格跨过 $0$ 到达 $-5$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_18",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "运用“正数 $\\gt 0 \\gt$ 负数”及“负号后数字越大值越小”完成四组数大小比较。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_713_02",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "将零下 $5^\\circ\\text{C}$ 记作 $-5^\\circ\\text{C}$，并跨 $0^\\circ\\text{C}$ 两段相加算出温差 $5+3=8^\\circ\\text{C}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_23",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "从早上 $-3^\\circ\\text{C}$ 上升 $8^\\circ\\text{C}$ 得中午 $5^\\circ\\text{C}$，再下降 $6^\\circ\\text{C}$ 得傍晚 $-1^\\circ\\text{C}$。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_712_01",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_712_03",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_712_04",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_713_01",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_713_03",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_01",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_03",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_15",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_17",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_19",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_23",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_01",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_03",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_06",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_12",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 21,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_15",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 22,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_17",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 23,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_18",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 24,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_19",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 25,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_25",
+    procedureId: "P280",
+    partId: null,
+    sortOrder: 26,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P280_G2_负数大小比较与跨零温差计算",
+    operationSummary: "借助数轴描点读数、右大左小比大小及跨 $0^\\circ\\text{C}$ 温差法则求解。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_07",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 1,
+    role: "primary",
+    visibility: "featured",
+    subType: "P281_G1_净重误差合格范围与基准反求",
+    operationSummary: "由“$25\\pm 0.25\\text{ kg}$”算得合格区间 $[24.75, 25.25]\\text{ kg}$，判定 $24.7\\text{ kg}$ 不合格。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_07",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 2,
+    role: "primary",
+    visibility: "featured",
+    subType: "P281_G1_净重误差合格范围与基准反求",
+    operationSummary: "由“$400\\pm 5$ 克”直接算出最多不大于 $405$ 克、最少不少于 $395$ 克。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_05",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 3,
+    role: "primary",
+    visibility: "featured",
+    subType: "P281_G1_净重误差合格范围与基准反求",
+    operationSummary: "先由 $6.64-0.8=5.84$ 米反求原纪录基准，再按 $-1.2$ 米偏差求小泽实际成绩。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_03",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 4,
+    role: "primary",
+    visibility: "featured",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "先算偏差净和 $+2-4+3-5=-4\\text{ kg}$，再用 $25\\times 4-4=96\\text{ kg}$ 求总重。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_05",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 5,
+    role: "primary",
+    visibility: "featured",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "先算偏差总和 $-2+3+5=+6$，除以 $3$ 得 $+2$，加回基准 $90$ 得平均分 $92$ 分。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_04",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 6,
+    role: "primary",
+    visibility: "featured",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "分别汇总带“$+$”的收入与带“$-$”的支出，算出 $6$ 月份总收入、总支出与结余。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_01",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 7,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_06",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 8,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_08",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 9,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_09",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 10,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_721_10",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 11,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_05",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 12,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_07",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 13,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_08",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 14,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_20",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 15,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testA_22",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 16,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_11",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 17,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_20",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 18,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_22",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 19,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
+  },
+  {
+    questionId: "g6_neg_testB_24",
+    procedureId: "P281",
+    partId: null,
+    sortOrder: 20,
+    role: "primary",
+    visibility: "bank_only",
+    subType: "P281_G2_基准数正负偏差求和平均与收支汇总",
+    operationSummary: "以基准数为 $0$ 读写正负偏差，判定合格区间或用偏差抵消法求总和与平均数。",
+    status: "published"
   }
+
 ];
+
+  function getQuestionBankSource() {
+    if (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0) {
+      return window.QUESTION_BANK;
+    }
+    if (typeof initialQuestions !== 'undefined' && Array.isArray(initialQuestions)) {
+      return initialQuestions;
+    }
+    return [];
+  }
+
+  const GRADE_ORDER_MAP = { '七年级': 1, '八年级': 2, '九年级': 3 };
+
+  function parseSectionNumbers(chapterStr) {
+    const m = String(chapterStr || '').match(/^\s*(\d+(?:\.\d+)*)/);
+    if (!m) return [9999];
+    return m[1].split('.').map(n => parseInt(n, 10));
+  }
+
+  function parseProcedureNumericId(idStr) {
+    const m = String(idStr || '').match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : 9999;
+  }
+
+  function compareProceduresByCurriculum(a, b) {
+    const gA = GRADE_ORDER_MAP[a.grade] || 99;
+    const gB = GRADE_ORDER_MAP[b.grade] || 99;
+    if (gA !== gB) return gA - gB;
+
+    const secA = parseSectionNumbers(a.chapter);
+    const secB = parseSectionNumbers(b.chapter);
+    const maxLen = Math.max(secA.length, secB.length);
+    for (let i = 0; i < maxLen; i++) {
+      const vA = i < secA.length ? secA[i] : -1;
+      const vB = i < secB.length ? secB[i] : -1;
+      if (vA !== vB) return vA - vB;
+    }
+
+    return parseProcedureNumericId(a.id) - parseProcedureNumericId(b.id);
+  }
+
+  function getQuestionProceduresSource() {
+    return Array.isArray(window.QUESTION_PROCEDURES) ? window.QUESTION_PROCEDURES : QUESTION_PROCEDURES;
+  }
+
+  const ProceduralKnowledgeService = {
+    getAllProcedures() {
+      const list = Array.isArray(window.PROCEDURAL_KNOWLEDGE) ? window.PROCEDURAL_KNOWLEDGE : [];
+      const qpList = getQuestionProceduresSource();
+      // Dynamically attach ordered questionIds from QUESTION_PROCEDURES and sort strictly by textbook curriculum order
+      return list.map(proc => {
+        const seen = new Set();
+        const orderedRecords = qpList
+          .filter(r => r.procedureId === proc.id)
+          .slice()
+          .sort((a, b) => ((a.sortOrder ?? a.order ?? 0) - (b.sortOrder ?? b.order ?? 0)) || a.questionId.localeCompare(b.questionId, 'en'));
+        const qIds = [];
+        orderedRecords.forEach(r => {
+          if (!seen.has(r.questionId)) {
+            seen.add(r.questionId);
+            qIds.push(r.questionId);
+          }
+        });
+        proc.questionIds = qIds;
+        return proc;
+      }).sort(compareProceduresByCurriculum);
+    },
+
+    getProcedureById(procedureId) {
+      return this.getAllProcedures().find(p => p.id === procedureId) || null;
+    },
+
+    getProceduresForQuestion(questionId, partId = undefined) {
+      const records = getQuestionProceduresSource().filter(r => {
+        if (r.questionId !== questionId) return false;
+        if (partId !== undefined && r.partId !== partId) return false;
+        return true;
+      });
+      return records
+        .slice()
+        .sort((a, b) => (a.partOrder || 0) - (b.partOrder || 0) || ((a.sortOrder ?? a.order ?? 0) - (b.sortOrder ?? b.order ?? 0)))
+        .map(r => ({
+          ...r,
+          procedure: this.getProcedureById(r.procedureId)
+        }));
+    },
+
+    getQuestionCollectionByProcedure(procedureId, options = {}) {
+      const proc = this.getProcedureById(procedureId);
+      if (!proc) return null;
+
+      const includeBankOnly = Boolean(options && options.includeBankOnly);
+      const bank = getQuestionBankSource();
+      const questionMap = new Map(bank.map(q => [q.id, q]));
+
+      const rawRecords = getQuestionProceduresSource().filter(r =>
+        r && r.procedureId === procedureId && (includeBankOnly || r.visibility !== 'bank_only')
+      );
+
+      const groupedByQuestion = new Map();
+      rawRecords.forEach(record => {
+        const q = questionMap.get(record.questionId);
+        if (!q) return;
+        const sortOrd = record.sortOrder ?? record.order ?? 999;
+        const recVis = record.visibility === 'bank_only' ? 'bank_only' : 'featured';
+
+        if (!groupedByQuestion.has(record.questionId)) {
+          groupedByQuestion.set(record.questionId, {
+            questionId: record.questionId,
+            procedureId: procedureId,
+            sortOrder: sortOrd,
+            order: sortOrd,
+            primaryPartId: record.inCollectionOrder ? record.partId : null,
+            role: record.role,
+            visibility: recVis,
+            status: record.status,
+            question: q,
+            parts: []
+          });
+        }
+
+        const group = groupedByQuestion.get(record.questionId);
+        if (recVis === 'featured') {
+          group.visibility = 'featured';
+        }
+        if (typeof sortOrd === 'number' && sortOrd < group.sortOrder) {
+          group.sortOrder = sortOrd;
+          group.order = sortOrd;
+        }
+        if (record.inCollectionOrder && record.partId) {
+          group.primaryPartId = record.partId;
+        }
+        group.parts.push({
+          partId: record.partId,
+          partOrder: record.partOrder || 1,
+          role: record.role,
+          visibility: recVis,
+          subType: record.subType || null,
+          inCollectionOrder: record.inCollectionOrder !== false,
+          operationSummary: record.operationSummary || '',
+          notes: record.notes || null,
+          status: record.status
+        });
+      });
+
+      const items = Array.from(groupedByQuestion.values()).sort((a, b) => {
+        if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+        return a.questionId.localeCompare(b.questionId, 'en');
+      });
+
+      items.forEach(item => {
+        item.parts.sort((a, b) => (a.partOrder || 0) - (b.partOrder || 0));
+      });
+
+      return {
+        procedure: proc,
+        totalQuestions: items.length,
+        questionIds: items.map(it => it.questionId),
+        items: items
+      };
+    },
+
+    getAllCollections() {
+      return this.getAllProcedures().map(proc => this.getQuestionCollectionByProcedure(proc.id)).filter(Boolean);
+    },
+
+    validateData() {
+      const errors = [];
+      const warnings = [];
+
+      const procedures = this.getAllProcedures();
+      const procIds = new Set();
+      const requiredProcFields = ['id', 'name', 'grade', 'subject', 'chapter', 'description', 'applicability', 'prerequisites', 'steps', 'pitfalls', 'status'];
+
+      procedures.forEach((p, idx) => {
+        requiredProcFields.forEach(f => {
+          if (p[f] === undefined || p[f] === null || p[f] === '') {
+            errors.push(`PROCEDURAL_KNOWLEDGE[${idx}] 缺少必填字段: ${f}`);
+          }
+        });
+        if (procIds.has(p.id)) {
+          errors.push(`PROCEDURAL_KNOWLEDGE 存在重复 ID: ${p.id}`);
+        }
+        procIds.add(p.id);
+      });
+
+      const bank = getQuestionBankSource();
+      const validQuestionIds = new Set(bank.map(q => q.id));
+
+      procedures.forEach((p, idx) => {
+        if (p.exampleQuestionId && !validQuestionIds.has(p.exampleQuestionId)) {
+          errors.push(`PROCEDURAL_KNOWLEDGE[${idx}] 的典型例题 ID 不存在: ${p.exampleQuestionId}`);
+        }
+      });
+
+      const requiredAssocFields = ['questionId', 'procedureId', 'sortOrder', 'role', 'status'];
+      const seenAssocKeys = new Set();
+      const distinctQuestionIds = new Set();
+
+      QUESTION_PROCEDURES.forEach((r, idx) => {
+        requiredAssocFields.forEach(f => {
+          if (r[f] === undefined) {
+            errors.push(`QUESTION_PROCEDURES[${idx}] 缺少必填字段: ${f}`);
+          }
+        });
+
+        if (!validQuestionIds.has(r.questionId)) {
+          errors.push(`QUESTION_PROCEDURES[${idx}] 引用了不存在的 questionId: ${r.questionId}`);
+        } else {
+          distinctQuestionIds.add(r.questionId);
+        }
+
+        if (!procIds.has(r.procedureId)) {
+          errors.push(`QUESTION_PROCEDURES[${idx}] 引用了不存在的 procedureId: ${r.procedureId}`);
+        }
+
+        const sortVal = r.sortOrder ?? r.order;
+        if (typeof sortVal !== 'number' || !Number.isFinite(sortVal)) {
+          errors.push(`QUESTION_PROCEDURES[${idx}] 的 sortOrder 字段不是有效数字: ${sortVal}`);
+        }
+
+        const dedupKey = `${r.questionId}::${r.procedureId}::${r.partId === null ? '__WHOLE__' : r.partId}`;
+        if (seenAssocKeys.has(dedupKey)) {
+          errors.push(`QUESTION_PROCEDURES 存在重复关联记录: ${dedupKey}`);
+        }
+        seenAssocKeys.add(dedupKey);
+      });
+
+      procedures.forEach(p => {
+        const col = this.getQuestionCollectionByProcedure(p.id);
+        const orderMap = new Map();
+        (col?.items || []).forEach(item => {
+          if (orderMap.has(item.sortOrder)) {
+            errors.push(`集合 ${p.id} 中存在相同 sortOrder (${item.sortOrder}) 的不同题目: ${orderMap.get(item.sortOrder)} 与 ${item.questionId}`);
+          }
+          orderMap.set(item.sortOrder, item.questionId);
+        });
+      });
+
+      return {
+        valid: errors.length === 0,
+        totalProcedures: procedures.length,
+        totalAssociationRecords: QUESTION_PROCEDURES.length,
+        totalDistinctQuestions: distinctQuestionIds.size,
+        collectionsSummary: this.getAllCollections().map(c => ({
+          procedureId: c.procedure.id,
+          name: c.procedure.name,
+          count: c.totalQuestions,
+          questionIds: c.questionIds
+        })),
+        errors,
+        warnings
+      };
+    }
+  };
+
+  // Compact badge inside Question Bank / Graph question cards to jump to the independent Procedural Knowledge Detail Page
+  window.renderQuestionProceduralTagsHtml = function (questionId) {
+    const records = ProceduralKnowledgeService.getProceduresForQuestion(questionId);
+    if (!records || records.length === 0) return '';
+
+    const byProc = new Map();
+    records.forEach(r => {
+      if (!r.procedure) return;
+      if (!byProc.has(r.procedureId)) {
+        byProc.set(r.procedureId, { procedure: r.procedure, sortOrder: r.sortOrder ?? r.order, parts: [] });
+      }
+      if (r.partId) byProc.get(r.procedureId).parts.push(r.partId);
+    });
+
+    const pills = Array.from(byProc.values()).map(({ procedure, sortOrder, parts }) => {
+      const partText = parts.length > 0 ? ` · 小问${parts.join('')}` : '';
+      return `
+        <button type="button" class="btn-jump-to-proc inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F2F7FF] hover:bg-[#E8F2FF] text-[#0071E3] border border-[#E8F2FF] transition" data-jump-proc="${escapeHtml(procedure.id)}" title="点击进入程序性知识详情页：${escapeHtml(procedure.name)}">
+          <span class="px-1 rounded bg-[#0071E3] text-white text-[10px] font-bold">${escapeHtml(procedure.id)}</span>
+          <span>${escapeHtml(procedure.name)}</span>
+          <span class="text-[10px] text-[#005BB5] opacity-80">[#${sortOrder}${escapeHtml(partText)}]</span>
+        </button>
+      `;
+    }).join('');
+
+    return `
+      <div data-html2canvas-ignore="true" class="mt-2 pt-2 border-t border-dashed border-slate-200/80 flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          <span>程序性知识：</span>
+        </span>
+        ${pills}
+      </div>
+    `;
+  };
+
+  window.jumpToProceduralCollection = async function (procedureId) {
+    if (!ProceduralKnowledgeService.getProcedureById(procedureId)) return;
+    if ((!window.ProceduralView || !window._proceduralModulesInitialized) && typeof window.ensureProceduralModulesLoaded === 'function') {
+      try {
+        await window.ensureProceduralModulesLoaded();
+      } catch (_) {
+        return;
+      }
+    }
+    if (window.ProceduralView && typeof window.ProceduralView.openDetailFromExternal === 'function') {
+      window.ProceduralView.openDetailFromExternal(procedureId);
+      return;
+    }
+    if (typeof switchView === 'function') {
+      switchView('procedural');
+    }
+    if (window.ProceduralView && typeof window.ProceduralView.openDetail === 'function') {
+      window.ProceduralView.openDetail(procedureId);
+    }
+  };
+
+  window.QUESTION_PROCEDURES = QUESTION_PROCEDURES;
+  window.ProceduralKnowledgeService = ProceduralKnowledgeService;
+})();

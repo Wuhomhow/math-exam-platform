@@ -887,8 +887,9 @@
       const after = pOpts.after !== undefined ? ` w:after="${pOpts.after}"` : ' w:after="60"';
       const line = pOpts.line || 320;
       const indent = pOpts.indent ? `<w:ind w:left="${pOpts.indent}"/>` : '';
+      const keepNext = pOpts.keepNext ? '<w:keepNext/>' : '';
       const borderBottom = pOpts.borderBottom ? `<w:pBdr><w:bottom w:val="${pOpts.borderBottom}" w:sz="6" w:space="4" w:color="333333"/></w:pBdr>` : '';
-      return `<w:p><w:pPr>${borderBottom}<w:spacing${before}${after} w:line="${line}" w:lineRule="auto"/>${indent}${align}${textAlign}</w:pPr>${runsXml}</w:p>`;
+      return `<w:p><w:pPr>${keepNext}${borderBottom}<w:spacing${before}${after} w:line="${line}" w:lineRule="auto"/>${indent}${align}${textAlign}</w:pPr>${runsXml}</w:p>`;
     }
 
     function makeDrawingXml(rId, cx = '2232000', cy = '600923', docPrId = 1) {
@@ -1224,7 +1225,7 @@
       const defaultMaxCx = isDouble ? 1650000 : 2500000;
       const defaultMaxCy = isDouble ? 1450000 : 2100000;
 
-      function registerImageTag(imgTag, maxCx = defaultMaxCx, maxCy = defaultMaxCy, minCx = 0) {
+      function registerImageTag(imgTag, maxCx = defaultMaxCx, maxCy = defaultMaxCy, minCx = 0, forceMinCx = false) {
         const srcM = imgTag.match(/src=["']([^"']+)["']/i);
         if (!srcM) return '';
         const src = srcM[1];
@@ -1247,6 +1248,11 @@
         if (cxM && cyM) {
           cx = parseInt(cxM[1], 10);
           cy = parseInt(cyM[1], 10);
+          if (forceMinCx && minCx > 0 && cx > 0 && cx < minCx) {
+            const up = minCx / cx;
+            cx = minCx;
+            cy = Math.round(cy * up);
+          }
         } else {
           const dims = getImageDimensionsFromBytes(imgBytes);
           const styleWidthM = imgTag.match(/(?:max-)?width\s*:\s*(\d+)px/i);
@@ -1257,7 +1263,9 @@
           } else {
             cx = maxCx;
           }
-          if (minCx > 0 && cx < minCx && (!dims || dims.width >= 60)) {
+          if (forceMinCx && minCx > 0 && cx < minCx) {
+            cx = minCx;
+          } else if (minCx > 0 && cx < minCx && (!dims || dims.width >= 60)) {
             cx = Math.min(minCx, Math.round(cx * 1.45));
           }
           if (dims && dims.width > 0 && dims.height > 0) {
@@ -1288,16 +1296,19 @@
         const maxCx = opts.maxCx || defaultMaxCx;
         const maxCy = opts.maxCy || defaultMaxCy;
         const minCx = opts.minCx || 0;
+        const forceMinCx = Boolean(opts.forceMinCx);
         const blankToLine = Boolean(opts.blankToLine);
         const rPr = `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="${font}" w:cs="Times New Roman"/>${bold}${color}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
 
-        const normalizedText = String(text).replace(/\$\$([^$]+)\$\$/g, (_, inner) => `$${inner}$`);
+        const normalizedText = String(text)
+          .replace(/\$\$([^$]+)\$\$/g, (_, inner) => `$${inner}$`)
+          .replace(/\$([^$]+)\$[ \t]*=([ \t]*(?:[（(]|_{2,}))/g, (_, inner, tail) => `$${inner}=$${tail}`);
         const imgSplit = normalizedText.split(/(<img[^>]+>)/g);
         let xml = '';
         for (const seg of imgSplit) {
           if (!seg) continue;
           if (seg.startsWith('<img')) {
-            xml += registerImageTag(seg, maxCx, maxCy, minCx);
+            xml += registerImageTag(seg, maxCx, maxCy, minCx, forceMinCx);
           } else {
             const parts = seg.split(/\$([^$]+)\$/g);
             for (let i = 0; i < parts.length; i++) {
@@ -1306,7 +1317,7 @@
                 if (blankToLine) {
                   t = t.replace(/[（(][\s\u00A0\u3000_＿]*[）)]/g, '______');
                 } else {
-                  t = t.replace(/[（(][\s\u00A0\u3000]*[）)]/g, '（\u2060\u00A0\u00A0\u00A0\u00A0\u2060）');
+                  t = t.replace(/[（(][\s\u00A0\u3000]*[）)]/g, '（\u2060\u3000\u3000\u2060）');
                 }
                 t = t
                   .replace(/([\u4e00-\u9fff：，。；])[ \t]+(_{3,})/g, '$1$2')
@@ -1355,18 +1366,12 @@
                   expr = expr.replace(/(\d+(?:\.\d+)?\s*)m/g, '$1\\mathrm{m}');
                 }
                 let prefixText = '';
-                let suffixText = '';
                 if (expr.startsWith('=')) {
                   prefixText = ' = ';
                   expr = expr.slice(1).trim();
                 }
-                if (expr.endsWith('=')) {
-                  suffixText = ' = ';
-                  expr = expr.slice(0, -1).trim();
-                }
                 if (prefixText) xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(prefixText)}</w:t></w:r>`;
                 if (expr) xml += latexToOmml(expr);
-                if (suffixText) xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(suffixText)}</w:t></w:r>`;
               }
             }
           }
@@ -1529,13 +1534,15 @@
           } else {
             const lines = splitHtmlLinesPreserveImg(blk);
             for (let i = 0; i < lines.length; i++) {
+              const nextLineIsImg = (i + 1 < lines.length) && lines[i + 1].trim().startsWith('<img');
+              const lineKeepNext = Boolean(pOpts.keepNext || nextLineIsImg);
               if (!usedFirst) {
                 if (firstPrefixXml && lines[i].trim().startsWith('<img')) {
-                  outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(firstSuffixText, textOpts), pOpts);
-                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: 360, before: 20, after: 20 });
+                  outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(firstSuffixText, textOpts), { ...pOpts, keepNext: true });
+                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: 360, before: 20, after: 20, keepNext: lineKeepNext });
                 } else {
                   const lineStr = lines[i] + (firstSuffixText ? ` ${firstSuffixText}` : '');
-                  outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(lineStr, textOpts), pOpts);
+                  outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(lineStr, textOpts), { ...pOpts, keepNext: lineKeepNext });
                 }
                 usedFirst = true;
               } else {
@@ -1543,7 +1550,7 @@
                 if (multiExprTbl) {
                   outXml += multiExprTbl;
                 } else {
-                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: 360, before: 20, after: 20 });
+                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: 360, before: 20, after: 20, keepNext: lineKeepNext });
                 }
               }
               if (subQBlankLines > 0 && /^[（(]\s*[1-9]\s*[）)]/.test(lines[i].trim())) {
@@ -1712,7 +1719,12 @@
             ? (isCalc && !isInPlaceTask)
             : (!isInPlaceTask && (qType === 'calc' || qType === 'comprehensive' || (qType === 'draw' && (!hasStemImg || hasCustomH))));
           const isBlankSlotToLine = qType === 'blank' && !hasOptTblInStem && !/^[√×对错✓✗]$/.test(String(q.answer || '').trim());
-          const stemImgMinCx = isDouble ? 1050000 : 1235000;
+          const isGridDrawQuestion = (/<img/i.test(stemStr) || Boolean(q.image)) && /网格|方格|格点|坐标系/.test(stemStr) && /画|作图/.test(stemStr);
+          const stemImgMinCx = isGridDrawQuestion ? (isDouble ? 1900000 : 2450000) : (isDouble ? 1050000 : 1235000);
+          const stemImgMaxCx = isGridDrawQuestion ? (isDouble ? 2400000 : 3200000) : defaultMaxCx;
+          const stemImgMaxCy = isGridDrawQuestion ? (isDouble ? 2200000 : 2800000) : defaultMaxCy;
+          const keepChoiceTogether = Boolean(qIsChoice && q.options && q.options.length > 0);
+          const keepStemWithNext = Boolean(keepChoiceTogether || q.image);
           const inlineKpRuns = (orderMode !== 'kp' && showPaperKp)
             ? (() => {
                 const kpName = typeof window.getQuestionPrimaryKpMeta === 'function'
@@ -1738,12 +1750,12 @@
             q.stem,
             textWithMathAndImgToRuns(`${num}．`, { sz: 21, bold: true }) + inlineKpRuns,
             '',
-            { sz: 21, minCx: stemImgMinCx, blankToLine: isBlankSlotToLine },
-            { before: 120, after: 40, subQuestionBlankLines: distributedSubBlankLines }
+            { sz: 21, maxCx: stemImgMaxCx, maxCy: stemImgMaxCy, minCx: stemImgMinCx, forceMinCx: isGridDrawQuestion, blankToLine: isBlankSlotToLine },
+            { before: 120, after: 40, keepNext: keepStemWithNext, subQuestionBlankLines: distributedSubBlankLines }
           );
 
           if (q.image) {
-            out += makeParagraph(registerImageTag(`<img src="${q.image}">`, defaultMaxCx, defaultMaxCy, stemImgMinCx), { indent: 360, before: 60, after: 60 });
+            out += makeParagraph(registerImageTag(`<img src="${q.image}">`, stemImgMaxCx, stemImgMaxCy, stemImgMinCx, isGridDrawQuestion), { indent: 360, before: 60, after: 60, keepNext: keepChoiceTogether });
           }
 
           if (qIsChoice && q.options && q.options.length > 0) {
@@ -1847,7 +1859,7 @@
           const secNo = cnSectionNums[sectionIdx++] || String(sectionIdx);
           bodyXml += makeParagraph(
             textWithMathAndImgToRuns(`${secNo}、${sec.title}`, { sz: 22, bold: true, font: '黑体' }),
-            { before: sectionIdx === 1 ? 180 : 200, after: 80 }
+            { before: sectionIdx === 1 ? 180 : 200, after: 80, keepNext: true }
           );
           bodyXml += renderQuestionListXml(sec.list, sec.isChoice, sec.isCalc, runningQNum);
           runningQNum += sec.list.length;

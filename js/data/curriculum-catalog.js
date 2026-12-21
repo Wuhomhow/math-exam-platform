@@ -2231,6 +2231,21 @@
   }
 ];
 
+  const PEDAGOGY_TAG_META = {
+    procedural_featured: {
+      label: '程序性精选',
+      badgeClass: 'q-meta-pedagogy is-featured'
+    },
+    procedural_bank: {
+      label: '程序性扩充',
+      badgeClass: 'q-meta-pedagogy is-bank'
+    },
+    comprehensive: {
+      label: '综合拓展',
+      badgeClass: 'q-meta-pedagogy is-comprehensive'
+    }
+  };
+
   function getBank() {
     return Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : [];
   }

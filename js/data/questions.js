@@ -11,14 +11,14 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 1. 分数乘法与应用",
     "stem": "对于算式$\\frac{3}{4}\\times \\frac{1}{5}$，以下图示表示不正确的是（　　）。",
     "options": [
-      "A. <img src=\"assets/images/img_docx_9f93ac2b2d64.png\" data-cx=\"790575\" data-cy=\"457200\" style=\"width:83px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
-      "B. <img src=\"assets/images/img_docx_787c9a14988b.png\" data-cx=\"819150\" data-cy=\"409575\" style=\"width:86px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
-      "C. <img src=\"assets/images/img_docx_41b0d40ba167.png\" data-cx=\"533400\" data-cy=\"419100\" style=\"width:56px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
-      "D. <img src=\"assets/images/img_docx_75b1145e24d2.png\" data-cx=\"581025\" data-cy=\"438150\" style=\"width:61px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">"
+      "A. <img src=\"assets/images/img_docx_9f93ac2b2d64.png\" data-cx=\"790575\" data-cy=\"457200\" style=\"width:130px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+      "B. <img src=\"assets/images/img_docx_787c9a14988b.png\" data-cx=\"819150\" data-cy=\"409575\" style=\"width:130px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+      "C. <img src=\"assets/images/img_docx_41b0d40ba167.png\" data-cx=\"533400\" data-cy=\"419100\" style=\"width:130px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+      "D. <img src=\"assets/images/img_docx_75b1145e24d2.png\" data-cx=\"581025\" data-cy=\"438150\" style=\"width:130px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">"
     ],
     "answer": "B",
-    "analysis": "A．<img src=\"assets/images/img_docx_9f93ac2b2d64.png\" data-cx=\"790575\" data-cy=\"457200\" style=\"width:83px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">，将上面的线段看作单位“1”，平均分成4份，下面的线段占4份的3份，即下面的线段是上面线段的$\\frac{3}{4}$，又把下面的线段平均分成5份，“？”处的线段占5份中的1份，即“？”处的线段是下面线段的$\\frac{1}{5}$，则列式为$\\frac{3}{4}\\times \\frac{1}{5}$。<br>B．<img src=\"assets/images/img_docx_787c9a14988b.png\" data-cx=\"819150\" data-cy=\"409575\" style=\"width:86px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">，把大长方形横向平均分成4份，涂色部分占其中的3份，即涂色部分是整个大长方形的$\\frac{3}{4}$，又把涂色部分横向平均分成3份，涂深色部分的占其中的1份，即涂深色部分的占涂色部分的$\\frac{1}{3}$，则列式为$\\frac{3}{4}\\times \\frac{1}{3}$。<br>C．<img src=\"assets/images/img_docx_41b0d40ba167.png\" data-cx=\"571500\" data-cy=\"419100\" style=\"width:60px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">，把大长方形纵向平均分成4份，划线的占其中的3份，即划线部分是整个大长方形的$\\frac{3}{4}$，又把划线部分横向平均分成5份，涂色部分占其中的1份，即涂色部分占划线部分的$\\frac{1}{5}$，则列式为$\\frac{3}{4}\\times \\frac{1}{5}$。<br>D．<img src=\"assets/images/img_docx_75b1145e24d2.png\" data-cx=\"581025\" data-cy=\"438150\" style=\"width:61px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">，把整体横向平均分成4份，圈起来的占其中的3份，即圈起来的占整体的$\\frac{3}{4}$，又把圈起来的纵向平均分成5份，涂色的占其中的1份，即涂色部分占圈起来的$\\frac{1}{5}$，则列式为$\\frac{3}{4}\\times \\frac{1}{5}$。",
-    "detail": "A．<img src=\"assets/images/img_docx_9f93ac2b2d64.png\" data-cx=\"790575\" data-cy=\"457200\" style=\"width:83px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">，列式为$\\frac{3}{4}\\times \\frac{1}{5}$，表示正确。<br>B．<img src=\"assets/images/img_docx_787c9a14988b.png\" data-cx=\"819150\" data-cy=\"409575\" style=\"width:86px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">，列式为$\\frac{3}{4}\\times \\frac{1}{3}$，表示不正确。<br>C．<img src=\"assets/images/img_docx_41b0d40ba167.png\" data-cx=\"571500\" data-cy=\"419100\" style=\"width:60px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">，列式为$\\frac{3}{4}\\times \\frac{1}{5}$，表示正确。<br>D．<img src=\"assets/images/img_docx_75b1145e24d2.png\" data-cx=\"581025\" data-cy=\"438150\" style=\"width:61px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">，列式为$\\frac{3}{4}\\times \\frac{1}{5}$，表示正确。<br>表示不正确的是<img src=\"assets/images/img_docx_787c9a14988b.png\" data-cx=\"819150\" data-cy=\"409575\" style=\"width:86px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">。"
+    "analysis": "A．将上面的线段看作单位“1”，平均分成4份，下面的线段占4份的3份，即下面的线段是上面线段的$\\frac{3}{4}$，又把下面的线段平均分成5份，“？”处的线段占5份中的1份，即“？”处的线段是下面线段的$\\frac{1}{5}$，则列式为$\\frac{3}{4}\\times \\frac{1}{5}$。<br>B．把大长方形横向平均分成4份，涂色部分占其中的3份，即涂色部分是整个大长方形的$\\frac{3}{4}$，又把涂色部分横向平均分成3份，涂深色部分的占其中的1份，即涂深色部分的占涂色部分的$\\frac{1}{3}$，则列式为$\\frac{3}{4}\\times \\frac{1}{3}$。<br>C．把大长方形纵向平均分成4份，划线的占其中的3份，即划线部分是整个大长方形的$\\frac{3}{4}$，又把划线部分横向平均分成5份，涂色部分占其中的1份，即涂色部分占划线部分的$\\frac{1}{5}$，则列式为$\\frac{3}{4}\\times \\frac{1}{5}$。<br>D．把整体横向平均分成4份，圈起来的占其中的3份，即圈起来的占整体的$\\frac{3}{4}$，又把圈起来的纵向平均分成5份，涂色的占其中的1份，即涂色部分占圈起来的$\\frac{1}{5}$，则列式为$\\frac{3}{4}\\times \\frac{1}{5}$。",
+    "detail": "A．列式为 $\\frac{3}{4}\\times \\frac{1}{5}$，表示正确。<br>B．列式为 $\\frac{3}{4}\\times \\frac{1}{3}$，表示不正确。<br>C．列式为 $\\frac{3}{4}\\times \\frac{1}{5}$，表示正确。<br>D．列式为 $\\frac{3}{4}\\times \\frac{1}{5}$，表示正确。<br>故答案为：B"
   },
   {
     "id": "g6_3_1",
@@ -30,15 +30,15 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "当a是大于0的数时，下面各式的计算结果最大的是（　　）。",
+    "stem": "当 $a$ 是大于0的数时，下面各式的计算结果最大的是（　　）。",
     "options": [
       "A. $a\\times \\frac{5}{9}$",
       "B. $a\\div \\frac{5}{9}$",
       "C. $a\\div 1\\frac{5}{9}$"
     ],
     "answer": "B",
-    "analysis": "一个数（0除外）乘一个小于1的数，积比原来的数小；<br>一个数（0除外）除以一个小于1（0除外）的数，商比原来的数大；<br>一个数（0除外）除以一个大于1的数，商比原来的数小。<br>据此一一分析选项中各式和a的大小关系，从而推出计算结果最大的式子是哪一个即可。<br>",
-    "detail": "A．$\\frac{5}{9}$＜1，所以$a\\times \\frac{5}{9}$＜a；<br>B．$\\frac{5}{9}$＜1，所以$a\\div \\frac{5}{9}$＞a；<br>C．$1\\frac{5}{9}$＞1，所以$a\\div 1\\frac{5}{9}$＜a。<br>所以，可以推出$a\\div \\frac{5}{9}$是计算结果最大的式子。<br>故答案为：B<br>【点睛】<br>本题也可采用赋值法，将a取值为一个具体的数，比如1，从而计算出各式的结果，最终找出结果最大的式子。"
+    "analysis": "一个数（0除外）乘一个小于1的数，积比原来的数小；<br>一个数（0除外）除以一个小于1（0除外）的数，商比原来的数大；<br>一个数（0除外）除以一个大于1的数，商比原来的数小。<br>据此一一分析选项中各式和 $a$ 的大小关系，从而推出计算结果最大的式子是哪一个即可。<br>",
+    "detail": "A．$\\frac{5}{9}\\lt 1$，所以 $a\\times \\frac{5}{9}\\lt a$；<br>B．$\\frac{5}{9}\\lt 1$，所以 $a\\div \\frac{5}{9}\\gt a$；<br>C．$1\\frac{5}{9}\\gt 1$，所以 $a\\div 1\\frac{5}{9}\\lt a$。<br>所以，可以推出 $a\\div \\frac{5}{9}$ 是计算结果最大的式子。<br>故答案为：B"
   },
   {
     "id": "g6_up_60",
@@ -54,7 +54,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "7",
     "analysis": "已知妈妈今年的年龄，以及再过3年淘气年龄与妈妈年龄的关系。先求出再过3年妈妈的年龄，再根据比例求出再过3年淘气的年龄，最后减去3就得到淘气今年的年龄。",
-    "detail": "计算再过3年妈妈的年龄：$32+3=35(岁)$<br>计算再过3年淘气的年龄：$35\\times \\frac{2}{7}=10(岁)$<br>计算淘气今年的年龄：$10-3=7(岁)$<br>所以，淘气今年7岁。"
+    "detail": "计算再过3年妈妈的年龄：$32+3=35$（岁）<br>计算再过3年淘气的年龄：$35\\times \\frac{2}{7}=10$（岁）<br>计算淘气今年的年龄：$10-3=7$（岁）<br>所以，淘气今年7岁。"
   },
   {
     "id": "g6_up_63",
@@ -70,7 +70,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "12.375千米",
     "analysis": "根据题意爸爸开车前10分钟走完全长的$\\frac{3}{8}$，中间10分钟走完全长的$\\frac{2}{5}$，可知全长为单位“1”，求一个数的几分之几是多少，用乘法计算。还需要开的路程就用全长减去前两次走的路程，据此解决此题。",
-    "detail": "$55\\times \\frac{3}{8}=20.625$（千米）<br>$55\\times \\frac{2}{5}=22$（千米）<br>$55-20.625-22=34.375-22=12.375(千米)$<br>答：还要12.375千米才能开完全程。"
+    "detail": "$55\\times \\frac{3}{8}=20.625$（千米）<br>$55\\times \\frac{2}{5}=22$（千米）<br>$55-20.625-22=34.375-22=12.375$（千米）<br>答：还要12.375千米才能开完全程。"
   },
   {
     "id": "g6_3_3",
@@ -86,7 +86,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "＞；＞；＝；＜",
     "analysis": "一个数（0除外）乘一个比1小的数，积比这个数小；<br>一个数（0除外）除以一个比1小的数，商反而比这个数大；<br>计算分数除法时，被除数不变，除号变乘号，乘除数的倒数，由此进行解答即可。<br>",
-    "detail": "①$\\frac{9}{7}$＞1，所以$\\frac{5}{6}\\times \\frac{9}{7}$＞$\\frac{5}{6}$；<br>②$\\frac{1}{8}\\div \\frac{3}{4}$＝$\\frac{1}{8}\\times \\frac{4}{3}$，$\\frac{4}{3}$＞1，所以$\\frac{1}{8}\\div \\frac{3}{4}$＞$\\frac{1}{8}$；<br>③$\\frac{11}{12}\\div 3$＝$\\frac{11}{12}\\times \\frac{1}{3}$，所以$\\frac{11}{12}\\div 3$＝$\\frac{11}{12}\\times \\frac{1}{3}$；<br>④$\\frac{3}{5}\\div 0.5$＝$\\frac{3}{5}\\times 2$，所以$\\frac{3}{5}\\div 1$＜$\\frac{3}{5}\\div 0.5$<br>【点睛】<br>本题考查不用计算判断积与因数之间大小关系、商与被除数之间大小关系的方法。"
+    "detail": "①$\\frac{9}{7}$＞1，所以$\\frac{5}{6}\\times \\frac{9}{7}$＞$\\frac{5}{6}$；<br>②$\\frac{1}{8}\\div \\frac{3}{4}$＝$\\frac{1}{8}\\times \\frac{4}{3}$，$\\frac{4}{3}$＞1，所以$\\frac{1}{8}\\div \\frac{3}{4}$＞$\\frac{1}{8}$；<br>③$\\frac{11}{12}\\div 3$＝$\\frac{11}{12}\\times \\frac{1}{3}$，所以$\\frac{11}{12}\\div 3$＝$\\frac{11}{12}\\times \\frac{1}{3}$；<br>④$\\frac{3}{5}\\div 0.5$＝$\\frac{3}{5}\\times 2$，所以$\\frac{3}{5}\\div 1$＜$\\frac{3}{5}\\div 0.5$"
   },
   {
     "id": "g6_up_67",
@@ -118,7 +118,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "490万人",
     "analysis": "先把上半年接待的游客量看作单位“1”，用乘法求出它的$\\frac{7}{8}$就是下半年游客量。<br>",
-    "detail": "560×$\\frac{7}{8}$＝490（万人）<br>答：2019年长隆海洋王国下半年接待游客490万人。<br>【点睛】<br>解答此题的关键是找到单位“1”，已知单位“1”的量，求它的几分之几是多少用乘法。"
+    "detail": "560×$\\frac{7}{8}$＝490（万人）<br>答：2019年长隆海洋王国下半年接待游客490万人。"
   },
   {
     "id": "g6_up_71",
@@ -130,10 +130,10 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "分数乘分数、分数的意义、求一个数的几分之几的问题",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "看图计算。<br><img src=\"assets/images/img_docx_4e7e6851c4c8.png\" data-cx=\"1228725\" data-cy=\"371475\" style=\"width:129px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">$\\frac{4}{5}\\times$（　　）$=$（　　）。",
+    "stem": "看图计算。<br><img src=\"assets/images/img_docx_4e7e6851c4c8.png\" data-cx=\"1228725\" data-cy=\"371475\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">$\\frac{4}{5}\\times$（　　）$=$（　　）。",
     "options": [],
-    "answer": "$\\frac{4}{5}$×$\\frac{3}{4}$＝$\\frac{3}{5}$",
-    "analysis": "根据图可知，是把整个长方体平均分成5份，取其中的4分，即$\\frac{4}{5}$，再把这4份看作一个整体，平均分成4份，取3份，即取了这4份的$\\frac{3}{4}$，也就是$\\frac{4}{5}$的$\\frac{3}{4}$，根据求一个数的几分之几是多少，用这个数×几分之几，即用$\\frac{4}{5}$×$\\frac{3}{4}$，算出结果即可。",
+    "answer": "$\\frac{3}{4}$；$\\frac{3}{5}$",
+    "analysis": "根据图可知，是把整个长方形平均分成5份，取其中的4份，即$\\frac{4}{5}$，再把这4份看作一个整体，平均分成4份，取3份，即取了这4份的$\\frac{3}{4}$，也就是$\\frac{4}{5}$的$\\frac{3}{4}$，根据求一个数的几分之几是多少，用这个数×几分之几，即用$\\frac{4}{5}$×$\\frac{3}{4}$，算出结果即可。",
     "detail": "由分析可知：<br>$\\frac{4}{5}$×$\\frac{3}{4}$＝$\\frac{3}{5}$"
   },
   {
@@ -162,7 +162,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "连续求一个数的几分之几是多少的问题、求一个数的几分之几的问题",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "将相应的条件和算式连起来。<br>某企业积极响应“节能减排”活动，一月份用水420吨，二月份的用水量是一月份的$\\frac{6}{7}$，_____，三月份用水多少吨？<br>①三月份的用水量是一月份的$\\frac{5}{6}$      $420\\times \\frac{6}{7}\\times \\frac{5}{6}$<br>②三月份的用水量是二月份的$\\frac{5}{6}$    $420\\times \\frac{5}{6}$<br>③三月份的用水量比二月份少8吨   $420\\times \\frac{6}{7}-8$",
+    "stem": "将相应的条件和算式连起来。<br>某企业积极响应“节能减排”活动，一月份用水420吨，二月份的用水量是一月份的$\\frac{6}{7}$，_____，三月份用水多少吨？<br>①三月份的用水量是一月份的$\\frac{5}{6}$　　$420\\times \\frac{6}{7}\\times \\frac{5}{6}$<br>②三月份的用水量是二月份的$\\frac{5}{6}$　　$420\\times \\frac{5}{6}$<br>③三月份的用水量比二月份少8吨　　$420\\times \\frac{6}{7}-8$",
     "options": [],
     "answer": "见详解",
     "analysis": "根据题干可知，让求三月份用水多少吨，先看①，三月份的用水量是一月份的$\\frac{5}{6}$，单位“1”是一月份的用水量，单位“1”已知，用乘法，即420×$\\frac{5}{6}$；②先根据题干，二月份的用水量是一月份的$\\frac{6}{7}$，单位“1”是一月份的用水量，单位“1”已知，用乘法，即420×$\\frac{6}{7}$求出二月份的用水量，由于第二个说三月份的用水量是二月份的$\\frac{5}{6}$，单位“1”是二月份的用水量，单位“1”已知，用乘法，即用二月份的用水量×$\\frac{5}{6}$，即420×$\\frac{6}{7}$×$\\frac{5}{6}$；③由于二月份的用水量是420×$\\frac{6}{7}$，三月份的比二月份的少8吨，用2月份的用水量减8即可求解，据此即可连线。",
@@ -218,7 +218,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "2250千克",
     "analysis": "把这批大米的总质量看作单位“1”，剩下大米的质量占大米总质量的（1－$\\frac{2}{5}$－$\\frac{4}{9}$），根据“量÷对应的分率”求出这批大米的总质量。<br>",
-    "detail": "350÷（1－$\\frac{2}{5}$－$\\frac{4}{9}$）<br>＝350÷$\\frac{7}{45}$<br>＝2250（千克）<br>答：食堂这批大米原有2250千克。<br>【点睛】<br>本题主要考查分数除法的应用，找出量和对应的分率是解答题目的关键。"
+    "detail": "350÷（1－$\\frac{2}{5}$－$\\frac{4}{9}$）<br>＝350÷$\\frac{7}{45}$<br>＝2250（千克）<br>答：食堂这批大米原有2250千克。"
   },
   {
     "id": "g6_up_78",
@@ -230,7 +230,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "求一个数的几分之几的问题",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "看图形式计算。<br><img src=\"assets/images/img_docx_4d50cc0e2231.png\" data-cx=\"2400300\" data-cy=\"885825\" style=\"width:252px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+    "stem": "看图列式计算。<br><img src=\"assets/images/img_docx_4d50cc0e2231.png\" data-cx=\"2400300\" data-cy=\"885825\" style=\"width:252px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
     "options": [],
     "answer": "105米",
     "analysis": "观察线段图，将总长度看作单位“1”，所求部分占总长度的$\\frac{7}{8}$，总长度×所求部分对应分率＝所求部分的长度，据此列式计算。",
@@ -250,7 +250,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "男工250人；女工200人",
     "analysis": "把男工人数看作单位“1”，女工人数是男工人数的$\\frac{4}{5}$，则男女工人数一共的分率为（1＋$\\frac{4}{5}$），根据“量÷对应的分率”求出男工人数，最后用分数乘法求出女工人数，据此解答。<br>",
-    "detail": "男工人数：450÷（1＋$\\frac{4}{5}$）<br>＝450÷$\\frac{9}{5}$<br>＝250（人）<br>女工人数：250×$\\frac{4}{5}$＝200（人）<br>答：这条生产线上有男工250人，女工200人。<br>【点睛】<br>找出题目中的单位“1”，用分数除法求出男工的人数是解答题目的关键。"
+    "detail": "男工人数：450÷（1＋$\\frac{4}{5}$）<br>＝450÷$\\frac{9}{5}$<br>＝250（人）<br>女工人数：250×$\\frac{4}{5}$＝200（人）<br>答：这条生产线上有男工250人，女工200人。"
   },
   {
     "id": "g6_up_79",
@@ -262,11 +262,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "时、分的认识、平方厘米、平方分米、平方米之间的进率与换算、分数乘整数",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "$\\frac{3}{5}$时＝（　　）分            30cm$^{2}$＝（　　）dm$^{2}$",
+    "stem": "$\\frac{3}{5}$ 时 $=$（　　）分　　　$30\\text{ cm}^2=$（　　）$\\text{dm}^2$",
     "options": [],
     "answer": "36；0.3",
-    "analysis": "1时＝60分；1dm$^{2}$＝100cm$^{2}$；高级单位换算成低级单位，乘进率；低级单位换算成高级单位，除以进率，据此解答。",
-    "detail": "$\\frac{3}{5}$时＝$\\frac{3}{5}$×60＝36分<br>30cm$^{2}$＝30÷100＝0.3dm$^{2}$"
+    "analysis": "$1$ 时 $=60$ 分；$1\\text{ dm}^2=100\\text{ cm}^2$；高级单位换算成低级单位，乘进率；低级单位换算成高级单位，除以进率，据此解答。",
+    "detail": "$\\frac{3}{5}$ 时 $=\\frac{3}{5}\\times 60=36$ 分<br>$30\\text{ cm}^2=30\\div 100=0.3\\text{ dm}^2$"
   },
   {
     "id": "g6_up_80",
@@ -287,15 +287,15 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据题意，2米彩带中，“？”可以表示1米彩带的是？把彩带总长度看作单位“1”，从ABCD选项中 “？”所标示的线段占了总线段的几分之几，分别用总长度乘占了几分之几，即可得“？”是否可以表示1米彩带。",
-    "detail": "A． <img src=\"assets/images/img_docx_4e825c1f2aff.png\" data-cx=\"1428750\" data-cy=\"676275\" style=\"width:150px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">2米分成3段，根据题示，“？”选了其中1段，每一段代表占了2米的$\\frac{1}{3}$，用2×$\\frac{1}{3}$≈0.67米（保留2位），不可表示1米彩带。<br>B．<img src=\"assets/images/img_docx_7fa178cfcad3.png\" data-cx=\"1428750\" data-cy=\"647700\" style=\"width:150px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">2米分成3段，根据题示，“？”选了其中2段，2×$\\frac{2}{3}$≈1.33米（保留2位），不能表示1米彩带。<br>C．<img src=\"assets/images/img_docx_0275841e6e72.png\" data-cx=\"1438275\" data-cy=\"685800\" style=\"width:151px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">2米分成4段，根据题示，“？”选了其中2段，2×$\\frac{2}{4}$＝1米，可以表示1米彩带。<br>D．<img src=\"assets/images/img_docx_7c307e392e6e.png\" data-cx=\"1438275\" data-cy=\"657225\" style=\"width:151px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">2米分成4段，根据题示，“？”选了其中3段，2×$\\frac{3}{4}$＝1.5米，不能表示1米彩带。<br>故答案为：C"
+    "detail": "A．2米分成3段，根据题意，“？”选了其中1段，每一段代表占了2米的$\\frac{1}{3}$，用2×$\\frac{1}{3}$≈0.67米（保留2位），不可表示1米彩带。<br>B．2米分成3段，根据题意，“？”选了其中2段，2×$\\frac{2}{3}$≈1.33米（保留2位），不能表示1米彩带。<br>C．2米分成4段，根据题意，“？”选了其中2段，2×$\\frac{2}{4}$＝1米，可以表示1米彩带。<br>D．2米分成4段，根据题意，“？”选了其中3段，2×$\\frac{3}{4}$＝1.5米，不能表示1米彩带。<br>故答案为：C"
   },
   {
     "id": "g6_up_91",
     "number": 18,
     "origNumber": 91,
     "sectionNumber": 91,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "容易",
     "knowledge": "单位“1”的认识与确定",
     "chapter": "六年级上册 1. 分数乘法与应用",
@@ -319,7 +319,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "黄花朵数",
     "analysis": "由题意可知，红花朵数＝黄花朵数×$\\frac{2}{3}$，这里把黄花朵数看作单位“1”。<br>",
-    "detail": "<img src=\"assets/images/img_docx_752f69005802.png\" data-cx=\"1876425\" data-cy=\"1266825\" style=\"width:197px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>由图可知，把黄花朵数看作单位“1”。<br>【点睛】<br>分析题意找出等量关系是解答题目的关键。"
+    "detail": "<img src=\"assets/images/img_docx_752f69005802.png\" data-cx=\"1876425\" data-cy=\"1266825\" style=\"width:197px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>由图可知，把黄花朵数看作单位“1”。"
   },
   {
     "id": "g6_up_92",
@@ -347,11 +347,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "直接写得数。<br>$\\frac{4}{7}\\times 2.1=$             0.6×14＝             $\\frac{1}{10}\\times 6=$             $\\frac{5}{8}\\div 5=$<br>$\\frac{4}{9}\\times 0=$                 $5\\div \\frac{5}{13}=$             $\\frac{5}{14}\\times 7\\frac{7}{5}=$<br>1.25×8＝             $\\frac{6}{13}\\div 8=$             $\\frac{4}{15}\\div \\frac{28}{45}=$",
+    "stem": "直接写得数。<br>$\\frac{4}{7}\\times 2.1=$　　　$0.6\\times 14=$　　　$\\frac{1}{10}\\times 6=$　　　$\\frac{5}{8}\\div 5=$<br>$\\frac{4}{9}\\times 0=$　　　$5\\div \\frac{5}{13}=$　　　$\\frac{5}{14}\\times 8\\frac{2}{5}=$<br>$1.25\\times 8=$　　　$\\frac{6}{13}\\div 8=$　　　$\\frac{4}{15}\\div \\frac{28}{45}=$",
     "options": [],
     "answer": "1.2；8.4；$\\frac{3}{5}$；$\\frac{1}{8}$；<br>0；13；3；<br>10；$\\frac{3}{52}$；$\\frac{3}{7}$",
-    "analysis": "",
-    "detail": "略"
+    "analysis": "根据分数乘除法与小数乘法的运算法则直接口算：除以一个非零数等于乘这个数的倒数，带分数先化成假分数再约分计算，任何数乘 $0$ 都得 $0$。",
+    "detail": "$\\frac{4}{7}\\times 2.1=1.2$；$0.6\\times 14=8.4$；$\\frac{1}{10}\\times 6=\\frac{3}{5}$；$\\frac{5}{8}\\div 5=\\frac{1}{8}$；<br>$\\frac{4}{9}\\times 0=0$；$5\\div \\frac{5}{13}=13$；$\\frac{5}{14}\\times 8\\frac{2}{5}=\\frac{5}{14}\\times \\frac{42}{5}=3$；<br>$1.25\\times 8=10$；$\\frac{6}{13}\\div 8=\\frac{3}{52}$；$\\frac{4}{15}\\div \\frac{28}{45}=\\frac{3}{7}$。"
   },
   {
     "id": "g6_2_8",
@@ -367,7 +367,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "5∶4",
     "analysis": "根据速度＝路程÷时间，求出小明的速度和小亮的速度，然后写出他们的速度比，再化简即可，化简比根据比的基本性质作答，即比的前项和后项同时乘或除以一个数（0除外），比值不变。<br>",
-    "detail": "100÷16＝6.25（米）<br>100÷20＝5（米）<br>6.25∶5<br>＝（6.25×0.8）∶（5×0.8）<br>＝5∶4<br>小明与小亮的速度比是5∶4。<br>【点睛】<br>此题主要考查了化简比的方法，要注意化简比的结果是一个比，它的前项和后项都是整数，并且是互质数。"
+    "detail": "100÷16＝6.25（米/秒）<br>100÷20＝5（米/秒）<br>6.25∶5<br>＝（6.25×0.8）∶（5×0.8）<br>＝5∶4<br>小明与小亮的速度比是5∶4。"
   },
   {
     "id": "g6_3_14",
@@ -383,7 +383,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "减；除",
     "analysis": "四则运算分为两级：加减法为第一级运算，乘除法为第二级运算；在一个有括号的算式里，要先算小括号里的，再算中括号里的，最后算括号外面的，据此计算。<br>",
-    "detail": "$42\\div \\left(\\frac{2}{5}-\\frac{1}{4}\\right)$<br>$=42\\div \\frac{3}{20}$<br>$=42\\times \\frac{20}{3}$<br>$=280$<br>由上可知，在计算$42\\div \\left(\\frac{2}{5}-\\frac{1}{4}\\right)$时，应先算（     减     ）法，再算（     除     ）法。<br>【点睛】<br>掌握分数四则混合运算的计算顺序是解答题目的关键。"
+    "detail": "$42\\div \\left(\\frac{2}{5}-\\frac{1}{4}\\right)$<br>$=42\\div \\frac{3}{20}$<br>$=42\\times \\frac{20}{3}$<br>$=280$<br>由上可知，在计算$42\\div \\left(\\frac{2}{5}-\\frac{1}{4}\\right)$时，应先算（减）法，再算（除）法。"
   },
   {
     "id": "g6_2_11",
@@ -404,7 +404,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "速度＝路程÷时间，据此分别求出米老鼠和唐老鸭的速度，再比较出谁走得快一些即可。<br>",
-    "detail": "米老鼠：$\\frac{1}{2}$÷10＝$\\frac{1}{20}$（千米）<br>唐老鸭：$\\frac{2}{3}$÷20＝$\\frac{1}{30}$（千米）<br>$\\frac{1}{20}$＞$\\frac{1}{30}$，所以米老鼠走得快一些。<br>故答案为：A<br>【点睛】<br>本题考查了行程问题，掌握速度、时间和路程之间的关系是解题的关键。"
+    "detail": "米老鼠：$\\frac{1}{2}$÷10＝$\\frac{1}{20}$（千米/分）<br>唐老鸭：$\\frac{2}{3}$÷20＝$\\frac{1}{30}$（千米/分）<br>$\\frac{1}{20}$＞$\\frac{1}{30}$，所以米老鼠走得快一些。<br>故答案为：A"
   },
   {
     "id": "g6_3_15",
@@ -424,7 +424,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "根据两个数的和与一个数相乘，可以把它们与这个数分别相乘再相加。据此解答即可。<br>",
-    "detail": "$\\left(\\frac{4}{7}+\\frac{1}{3}\\right)\\times 28$<br>＝$\\frac{4}{7}\\times 28+\\frac{1}{3}\\times 28$<br>＝16＋$9\\frac{1}{3}$<br>＝$25\\frac{1}{3}$<br>这是运用了乘法分配律。<br>故选：A<br>【点睛】<br>，本题考查了分数乘法运算定律，熟练运用乘法运算定律是解题的关键。"
+    "detail": "$\\left(\\frac{4}{7}+\\frac{1}{3}\\right)\\times 28$<br>＝$\\frac{4}{7}\\times 28+\\frac{1}{3}\\times 28$<br>＝16＋$9\\frac{1}{3}$<br>＝$25\\frac{1}{3}$<br>这是运用了乘法分配律。<br>故选：A"
   },
   {
     "id": "g6_2_12",
@@ -436,7 +436,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "芳芳从一楼走到三楼要$\\frac{6}{11}$分钟。照这样计算，她从一楼走到六楼要（　　）分铈。",
+    "stem": "芳芳从一楼走到三楼要$\\frac{6}{11}$分钟。照这样计算，她从一楼走到六楼要（　　）分钟。",
     "options": [
       "A. $\\frac{3}{11}$",
       "B. $\\frac{12}{11}$",
@@ -445,7 +445,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据“芳芳从一楼走到三楼要$\\frac{6}{11}$分钟”知道走了（3－1）个楼梯间距用了$\\frac{6}{11}$分钟，由此求出走一个间距所用的时间；再根据“从一楼到六楼”，知道是走了（6－1）个楼梯间距，由此可用$\\frac{6}{11}$÷（3－1）×（6－1）即可求出需要多少时间。<br>",
-    "detail": "$\\frac{6}{11}$÷（3－1）×（6－1）<br>＝$\\frac{6}{11}$÷2×5<br>＝$\\frac{3}{11}$×5<br>＝$\\frac{15}{11}$（分钟）<br>答：芳芳从一楼到六楼需要$\\frac{15}{11}$分钟。<br>故答案为：C<br>【点睛】<br>本题考查了植树问题，关键是明确楼梯的间隔数＝楼层层数－1。"
+    "detail": "$\\frac{6}{11}$÷（3－1）×（6－1）<br>＝$\\frac{6}{11}$÷2×5<br>＝$\\frac{3}{11}$×5<br>＝$\\frac{15}{11}$（分钟）<br>答：芳芳从一楼到六楼需要$\\frac{15}{11}$分钟。<br>故答案为：C"
   },
   {
     "id": "g6_3_16",
@@ -457,11 +457,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "把4米长的绳子剪成同样长的9段，每段是全长的，每段长是（　　）米。",
+    "stem": "把4米长的绳子剪成同样长的9段，每段是全长的（　　），每段长是（　　）米。",
     "options": [],
     "answer": "$\\frac{1}{9}$；$\\frac{4}{9}$",
     "analysis": "（1）把这根绳子总长度看作单位“1”，把单位“1”平均分成9份，则其中的1份占单位“1”的$\\frac{1}{9}$；<br>（2）每段绳子的长度＝这根绳子的总长度×每段绳子占全长的分率，据此解答。<br>",
-    "detail": "（1）1÷9＝$\\frac{1}{9}$<br>（2）4×$\\frac{1}{9}$＝$\\frac{4}{9}$（米）<br>【点睛】<br>已知一个数，求这个数的几分之几是多少用分数乘法计算。"
+    "detail": "（1）1÷9＝$\\frac{1}{9}$<br>（2）4×$\\frac{1}{9}$＝$\\frac{4}{9}$（米）"
   },
   {
     "id": "g6_2_16",
@@ -482,7 +482,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "把这个蛋糕看作单位“1”，吃了$\\frac{2}{5}$，则还剩下这个蛋糕的（1－$\\frac{2}{5}$），据此解答即可。<br>",
-    "detail": "1－$\\frac{2}{5}$＝$\\frac{3}{5}$<br>则还剩下$\\frac{3}{5}$。<br>故答案为：B<br>【点睛】<br>本题考查分数的意义，明确分数带单位表示具体的量，分数不带单位表示分率是解题的关键。"
+    "detail": "1－$\\frac{2}{5}$＝$\\frac{3}{5}$<br>则还剩下$\\frac{3}{5}$。<br>故答案为：B"
   },
   {
     "id": "g6_3_17",
@@ -498,7 +498,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "＞；＜；＝",
     "analysis": "一个数（0除外）乘大于1的数，结果比原来的数大；一个数（0除外）乘小于1的数，结果比原来的数小。一个数（0除外）除以大于1的数，结果比原来的数小；一个数（0除外）除以小于1的数，结果比原来的数大。据此解答即可。<br>",
-    "detail": "由分析可知：<br>$80\\div \\frac{2}{3}$（   ＞   ）80          $\\frac{3}{4}\\times \\frac{2}{3}$（   ＜   ）$\\frac{2}{3}$          $\\frac{5}{8}\\times 1$（   ＝   ）$\\frac{5}{8}$<br>【点睛】<br>本题考查分数乘除法，明确分数乘除法的计算方法是解题的关键。"
+    "detail": "由分析可知：<br>$80\\div \\frac{2}{3}$（＞）80　　$\\frac{3}{4}\\times \\frac{2}{3}$（＜）$\\frac{2}{3}$　　$\\frac{5}{8}\\times 1$（＝）$\\frac{5}{8}$"
   },
   {
     "id": "g6_2_22",
@@ -519,7 +519,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "把这根铁丝的长度当作单位“1”，第二段占全长的$\\frac{5}{7}$，说明第一段占全长的（1－$\\frac{5}{7}$），据此比较即可。<br>",
-    "detail": "1－$\\frac{5}{7}$＝$\\frac{2}{7}$<br>$\\frac{5}{7}$＞$\\frac{2}{7}$<br>说明第二段长。<br>故答案为：C<br>【点睛】<br>解决此题关键是弄清分数代表的是“分率”还是“具体的数量”。"
+    "detail": "1－$\\frac{5}{7}$＝$\\frac{2}{7}$<br>$\\frac{5}{7}$＞$\\frac{2}{7}$<br>说明第二段长。<br>故答案为：C"
   },
   {
     "id": "g6_2_25",
@@ -535,7 +535,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{4}{5}$；$1\\frac{4}{5}$",
     "analysis": "把这根彩带的总长度看作单位“1”，用去部分占全长的$\\frac{1}{5}$，则剩下部分占全长的（1－$\\frac{1}{5}$）；剩下的长度＝彩带的总长度－用去部分的长度；据此解答。<br>",
-    "detail": "1－$\\frac{1}{5}$＝$\\frac{4}{5}$<br>2－$\\frac{1}{5}$＝$1\\frac{4}{5}$（m）<br>【点睛】<br>题中前者求的是剩下部分占全长的分率，后者求的是剩下部分的具体长度，注意二者的区别。"
+    "detail": "1－$\\frac{1}{5}$＝$\\frac{4}{5}$<br>2－$\\frac{1}{5}$＝$1\\frac{4}{5}$（m）"
   },
   {
     "id": "g6_3_19",
@@ -547,7 +547,7 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "用你喜欢的方法计算。<br>$\\frac{4}{9}\\times 4\\times 27$<br>$\\frac{7}{9}\\times \\frac{2}{3}+\\frac{2}{9}\\times \\frac{2}{3}$<br>$\\frac{7}{10}\\times \\frac{1}{6}+\\frac{3}{10}\\div 6$",
+    "stem": "用你喜欢的方法计算。<br>（1）$\\frac{4}{9}\\times 4\\times 27$<br>（2）$\\frac{7}{9}\\times \\frac{2}{3}+\\frac{2}{9}\\times \\frac{2}{3}$<br>（3）$\\frac{7}{10}\\times \\frac{1}{6}+\\frac{3}{10}\\div 6$",
     "options": [],
     "answer": "48；$\\frac{2}{3}$；$\\frac{1}{6}$",
     "analysis": "（1）利用乘法交换律简便计算；<br>（2）（3）利用乘法分配律简便计算。<br>",
@@ -567,7 +567,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "300",
     "analysis": "把这本课外读物总页数看作单位“1”，已经读了120页，占全书$\\frac{2}{5}$，即等量关系式：已经读了的页数＝这本课外读物总页数×$\\frac{2}{5}$，求这本课外读物总页数，即求单位“1”用除法。<br>",
-    "detail": "120÷$\\frac{2}{5}$＝300（页）<br>因此这本课外读物一共有300页。<br>【点睛】<br>本题属于分数除法应用题，关键是找准单位“1”，找出题中的等量关系式。"
+    "detail": "120÷$\\frac{2}{5}$＝300（页）<br>因此这本课外读物一共有300页。"
   },
   {
     "id": "g6_2_34",
@@ -583,7 +583,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "25；$\\frac{1}{3}$",
     "analysis": "求一个数的几分之几是多少用乘法，据此列式计算。<br>",
-    "detail": "45×$\\frac{5}{9}$＝25（千米）<br>$\\frac{7}{12}$×$\\frac{4}{7}$＝$\\frac{1}{3}$（小时）<br>45千米的$\\frac{5}{9}$是25千米；$\\frac{7}{12}$小时的$\\frac{4}{7}$是$\\frac{1}{3}$小时。<br>【点睛】<br>关键是理解分数乘法的意义，掌握分数乘法的计算方法。"
+    "detail": "45×$\\frac{5}{9}$＝25（千米）<br>$\\frac{7}{12}$×$\\frac{4}{7}$＝$\\frac{1}{3}$（小时）<br>45千米的$\\frac{5}{9}$是25千米；$\\frac{7}{12}$小时的$\\frac{4}{7}$是$\\frac{1}{3}$小时。"
   },
   {
     "id": "g6_3_21",
@@ -604,7 +604,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "将故事书本数看作单位“1”，用科技书本数÷对应分率即可。<br>",
-    "detail": "300÷$\\frac{3}{4}$＝400（本）<br>故答案为：A<br>【点睛】<br>关键是确定单位“1”，部分数量÷对应分率＝整体数量。"
+    "detail": "300÷$\\frac{3}{4}$＝400（本）<br>故答案为：A"
   },
   {
     "id": "g6_2_35",
@@ -620,7 +620,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "150人",
     "analysis": "根据求一个数的几分之几是多少，用乘法计算，用女生的人数乘$\\frac{3}{4}$即可求出参加活动的男生人数。<br>",
-    "detail": "200×$\\frac{3}{4}$＝150（人）<br>答：参加活动的男生有150人。<br>【点睛】<br>本题考查求一个数的几分之几是多少，明确用乘法是解题的关键。"
+    "detail": "200×$\\frac{3}{4}$＝150（人）<br>答：参加活动的男生有150人。"
   },
   {
     "id": "g6_3_22",
@@ -640,7 +640,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "求24千克土豆的$\\frac{3}{8}$是多少千克，用24×$\\frac{3}{8}$即可求解。<br>",
-    "detail": "24×$\\frac{3}{8}$＝9（千克）<br>故答案为：B。<br>【点睛】<br>此题考查分数乘法的意义的应用，求一个数的几分之几是多少用分数乘法。"
+    "detail": "24×$\\frac{3}{8}$＝9（千克）<br>故答案为：B。"
   },
   {
     "id": "g6_2_36",
@@ -652,11 +652,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "计算下面各题，能简算的要简算。<br>$\\frac{4}{5}\\times \\frac{7}{11}\\times \\frac{5}{8}$<br>$4\\div \\frac{10}{3}-\\frac{3}{5}$<br>$17\\times \\frac{4}{9}+\\frac{4}{9}\\times 19$<br>$(\\frac{1}{4}+\\frac{2}{3}+\\frac{1}{6})\\div \\frac{1}{12}$",
+    "stem": "计算下面各题，能简算的要简算。<br>（1）$\\frac{4}{5}\\times \\frac{7}{11}\\times \\frac{5}{8}$<br>（2）$4\\div \\frac{10}{3}-\\frac{3}{5}$<br>（3）$17\\times \\frac{4}{9}+\\frac{4}{9}\\times 19$<br>（4）$(\\frac{1}{4}+\\frac{2}{3}+\\frac{1}{6})\\div \\frac{1}{12}$",
     "options": [],
     "answer": "$\\frac{7}{22}$；$\\frac{3}{5}$<br>16；13",
-    "analysis": "$\\frac{7}{22}$；$\\frac{3}{5}$<br>16；13<br><br><br>（1）利用乘法交换律、乘法结合律简算。<br>（2）先算除法，再算减法。<br>（3）逆用乘法分配律简算。<br>（4）先将除法转化为乘法，再利用乘法分配律简算。<br>",
-    "detail": "<br>$\\frac{4}{5}\\times \\frac{7}{11}\\times \\frac{5}{8}$               <br>＝$\\frac{7}{11}$×$\\frac{4}{5}$×$\\frac{5}{8}$<br>＝$\\frac{7}{11}$×（$\\frac{4}{5}$×$\\frac{5}{8}$）<br>＝$\\frac{7}{11}$×$\\frac{1}{2}$<br>＝$\\frac{7}{22}$<br>4$\\div \\frac{10}{3}-\\frac{3}{5}$<br>＝4×$\\frac{3}{10}$－$\\frac{3}{5}$<br>＝$\\frac{6}{5}-\\frac{3}{5}$ <br>＝$\\frac{3}{5}$<br>$17\\times \\frac{4}{9}+\\frac{4}{9}\\times 19$            <br>＝$\\frac{4}{9}$×（17＋19）<br>＝$\\frac{4}{9}$×36<br>＝16<br>（$\\frac{1}{4}+\\frac{2}{3}+\\frac{1}{6}$）÷$\\frac{1}{12}$<br>＝（$\\frac{1}{4}+\\frac{2}{3}+\\frac{1}{6}$）×12<br>＝$\\frac{1}{4}$×12＋$\\frac{2}{3}$×12＋$\\frac{1}{6}$×12<br>＝3＋8＋2<br>＝13"
+    "analysis": "（1）利用乘法交换律、乘法结合律简算。<br>（2）先算除法，再算减法。<br>（3）逆用乘法分配律简算。<br>（4）先将除法转化为乘法，再利用乘法分配律简算。",
+    "detail": "（1）$\\frac{4}{5}\\times \\frac{7}{11}\\times \\frac{5}{8}$<br>$=\\frac{7}{11}\\times \\frac{4}{5}\\times \\frac{5}{8}$<br>$=\\frac{7}{11}\\times (\\frac{4}{5}\\times \\frac{5}{8})$<br>$=\\frac{7}{11}\\times \\frac{1}{2}$<br>$=\\frac{7}{22}$<br>（2）$4\\div \\frac{10}{3}-\\frac{3}{5}$<br>$=4\\times \\frac{3}{10}-\\frac{3}{5}$<br>$=\\frac{6}{5}-\\frac{3}{5}$<br>$=\\frac{3}{5}$<br>（3）$17\\times \\frac{4}{9}+\\frac{4}{9}\\times 19$<br>$=\\frac{4}{9}\\times (17+19)$<br>$=\\frac{4}{9}\\times 36$<br>$=16$<br>（4）$(\\frac{1}{4}+\\frac{2}{3}+\\frac{1}{6})\\div \\frac{1}{12}$<br>$=(\\frac{1}{4}+\\frac{2}{3}+\\frac{1}{6})\\times 12$<br>$=\\frac{1}{4}\\times 12+\\frac{2}{3}\\times 12+\\frac{1}{6}\\times 12$<br>$=3+8+2$<br>$=13$"
   },
   {
     "id": "g6_3_23",
@@ -670,9 +670,9 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 1. 分数乘法与应用",
     "stem": "一套衣服共300元，裤子的价钱是上衣的$\\frac{2}{3}$，裤子的价钱是（　　）元，上衣的价钱是（　　）元。",
     "options": [],
-    "answer": "120元；180元",
+    "answer": "120；180",
     "analysis": "由题意可知，衣服的总价钱是上衣的（1＋$\\frac{2}{3}$），再根据“上衣的价格×（1＋$\\frac{2}{3}$）＝衣服的总价钱”求出上衣的价格即可；再用上衣的价格乘$\\frac{2}{3}$即可求出裤子的价格。<br>",
-    "detail": "300÷（1＋$\\frac{2}{3}$）<br>＝300÷$\\frac{5}{3}$<br>＝180（元）<br>180×$\\frac{2}{3}$＝120（元）<br>【点睛】<br>求出衣服的总价钱是上衣的几分之几是解答本题的关键。"
+    "detail": "300÷（1＋$\\frac{2}{3}$）<br>＝300÷$\\frac{5}{3}$<br>＝180（元）<br>180×$\\frac{2}{3}$＝120（元）"
   },
   {
     "id": "g6_2_37",
@@ -684,11 +684,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "直接写出得数。<br>$\\frac{1}{8}\\times 4=$             $\\frac{5}{7}\\div 5=$            $\\frac{2}{3}\\div \\frac{1}{6}=$            $2.5\\times \\frac{3}{5}=$<br>$\\frac{2}{3}\\times \\frac{4}{3}=$             $9\\div \\frac{3}{4}=$            $\\frac{8}{9}\\div 4=$            $1.2\\times \\frac{5}{6}=$",
+    "stem": "直接写出得数。<br>$\\frac{1}{8}\\times 4=$　　　$\\frac{5}{7}\\div 5=$　　　$\\frac{2}{3}\\div \\frac{1}{6}=$　　　$2.5\\times \\frac{3}{5}=$<br>$\\frac{2}{3}\\times \\frac{4}{3}=$　　　$9\\div \\frac{3}{4}=$　　　$\\frac{8}{9}\\div 4=$　　　$1.2\\times \\frac{5}{6}=$",
     "options": [],
     "answer": "$\\frac{1}{2}$；$\\frac{1}{7}$；4；1.5<br>$\\frac{8}{9}$；12；$\\frac{2}{9}$；1",
-    "analysis": "",
-    "detail": "略"
+    "analysis": "根据分数乘除法的计算法则直接口算：分数乘分数用分子相乘的积作分子、分母相乘的积作分母，能约分的先约分；除以一个非零数等于乘这个数的倒数。",
+    "detail": "$\\frac{1}{8}\\times 4=\\frac{1}{2}$；$\\frac{5}{7}\\div 5=\\frac{1}{7}$；$\\frac{2}{3}\\div \\frac{1}{6}=4$；$2.5\\times \\frac{3}{5}=1.5$；<br>$\\frac{2}{3}\\times \\frac{4}{3}=\\frac{8}{9}$；$9\\div \\frac{3}{4}=12$；$\\frac{8}{9}\\div 4=\\frac{2}{9}$；$1.2\\times \\frac{5}{6}=1$。"
   },
   {
     "id": "g6_2_38",
@@ -702,14 +702,14 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 1. 分数乘法与应用",
     "stem": "计算$\\frac{4}{5}\\div 2$可以用图（　　）表示。",
     "options": [
-      "A. <img src=\"assets/images/img_docx_697c3ca23824.png\" data-cx=\"800100\" data-cy=\"371475\" style=\"width:84px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
-      "B. <img src=\"assets/images/img_docx_520c889e7015.png\" data-cx=\"771525\" data-cy=\"361950\" style=\"width:81px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
-      "C. <img src=\"assets/images/img_docx_2bd612237b4e.png\" data-cx=\"809625\" data-cy=\"361950\" style=\"width:85px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
-      "D. <img src=\"assets/images/img_docx_cefe702e0b76.png\" data-cx=\"790575\" data-cy=\"342900\" style=\"width:83px;max-width:100%;height:auto\" class=\"block my-2 rounded\">"
+      "A. <img src=\"assets/images/img_docx_697c3ca23824.png\" data-cx=\"800100\" data-cy=\"371475\" style=\"width:130px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
+      "B. <img src=\"assets/images/img_docx_520c889e7015.png\" data-cx=\"771525\" data-cy=\"361950\" style=\"width:130px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
+      "C. <img src=\"assets/images/img_docx_2bd612237b4e.png\" data-cx=\"809625\" data-cy=\"361950\" style=\"width:130px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
+      "D. <img src=\"assets/images/img_docx_cefe702e0b76.png\" data-cx=\"790575\" data-cy=\"342900\" style=\"width:130px;max-width:100%;height:auto\" class=\"block my-2 rounded\">"
     ],
     "answer": "B",
     "analysis": "$\\frac{4}{5}\\div 2$＝$\\frac{4}{5}\\times \\frac{1}{2}$，$\\frac{4}{5}\\times \\frac{1}{2}$表示$\\frac{4}{5}$的$\\frac{1}{2}$是多少。即把长方形看作单位“1”，平均分成5份，其中的4份用分数表示是$\\frac{4}{5}$，再把$\\frac{4}{5}$平均分成2份，取其中的1份。也就是把长方形平均分成（5×2）份，取其中的4份。即<img src=\"assets/images/img_docx_520c889e7015.png\" data-cx=\"771525\" data-cy=\"361950\" style=\"width:81px;max-width:100%;height:auto\" class=\"block my-2 rounded\">。<br>",
-    "detail": "A．图A表示了1的$\\frac{5}{10}$是多少，A选项错误。<br>B．图B表示$\\frac{4}{5}$的$\\frac{1}{2}$是多少，B选项正确。<br>C．图C无意义，C选项错误。<br>D．图D表示了1的$\\frac{1}{10}$是多少，D选项错误。<br>故答案为：B<br>【点睛】<br>此题考查了分数除以整数的计算方法、分数乘分数的画图方法。"
+    "detail": "A．图A表示了1的$\\frac{5}{10}$是多少，A选项错误。<br>B．图B表示$\\frac{4}{5}$的$\\frac{1}{2}$是多少，B选项正确。<br>C．图C无意义，C选项错误。<br>D．图D表示了1的$\\frac{1}{10}$是多少，D选项错误。<br>故答案为：B"
   },
   {
     "id": "g6_3_25",
@@ -725,7 +725,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "＞；＜；＜",
     "analysis": "一个数（0除外）除以小于1的数，商大于这个数；一个数（0除外）除以大于1的数，商小于这个数；一个数（0除外）乘小于1的数，积小于这个数；一个数（0除外）乘大于1的数，积大于这个数，由此解答即可。<br>",
-    "detail": "$\\frac{5}{6}\\div \\frac{1}{3}$＞$\\frac{5}{6}\\times \\frac{1}{3}$ <br>$\\frac{4}{9}$＜$\\frac{4}{9}\\div \\frac{2}{7}$ <br>$\\frac{6}{7}$＜$\\frac{6}{7}\\times \\frac{7}{3}$<br>【点睛】<br>本题属于基础性题目，也可以计算出来再比较。"
+    "detail": "$\\frac{5}{6}\\div \\frac{1}{3}$＞$\\frac{5}{6}\\times \\frac{1}{3}$ <br>$\\frac{4}{9}$＜$\\frac{4}{9}\\div \\frac{2}{7}$ <br>$\\frac{6}{7}$＜$\\frac{6}{7}\\times \\frac{7}{3}$"
   },
   {
     "id": "g6_2_39",
@@ -741,7 +741,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{15}{4}$；$\\frac{4}{15}$",
     "analysis": "求每升汽油行驶的千米数，用千米数除以汽油的升数，列式为$\\frac{3}{4}$÷$\\frac{3}{15}$；求行驶1千米需要汽油的升数，用升数除以行驶的千米数，列式为$\\frac{3}{15}$÷$\\frac{3}{4}$，据此解答。<br>",
-    "detail": "$\\frac{3}{4}$÷$\\frac{3}{15}$<br>＝$\\frac{3}{4}$×$\\frac{15}{3}$<br>＝$\\frac{15}{4}$（千米）<br>$\\frac{3}{15}$÷$\\frac{3}{4}$<br>＝$\\frac{3}{15}$×$\\frac{4}{3}$<br>＝$\\frac{4}{15}$（升）<br>所以，这辆汽车每升汽油可行驶$\\frac{15}{4}$千米，行驶1千米需要汽油$\\frac{4}{15}$升。<br>【点睛】<br>解题时明确所求结果的单位和除法算式中被除数的单位保持一致是解答题目的关键。"
+    "detail": "$\\frac{3}{4}$÷$\\frac{3}{15}$<br>＝$\\frac{3}{4}$×$\\frac{15}{3}$<br>＝$\\frac{15}{4}$（千米）<br>$\\frac{3}{15}$÷$\\frac{3}{4}$<br>＝$\\frac{3}{15}$×$\\frac{4}{3}$<br>＝$\\frac{4}{15}$（升）<br>所以，这辆汽车每升汽油可行驶$\\frac{15}{4}$千米，行驶1千米需要汽油$\\frac{4}{15}$升。"
   },
   {
     "id": "g6_3_26",
@@ -757,7 +757,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "3.5；$\\frac{2}{3}$；45；25",
     "analysis": "求一个数的几分之几是多少，用乘法解答；<br>已知一个数的几分之几是多少，求这个数，用除法解答；<br>求比一个数多几分之几的数是多少，用“这个数×（1＋几分之几）”；<br>已知一个数比另一个数多几分之几，求另一个数，用“这个数÷（1＋几分之几）”。<br>",
-    "detail": "4.5×$\\frac{7}{9}$＝3.5（吨）；<br>$\\frac{12}{21}$÷$\\frac{6}{7}$＝$\\frac{2}{3}$（米）；<br>40×（1＋$\\frac{1}{8}$）<br>＝40×$\\frac{9}{8}$<br>＝45（千米）；<br>30÷（1＋$\\frac{1}{5}$）<br>＝30÷$\\frac{6}{5}$<br>＝25（千克）<br>【点睛】<br>熟练掌握分数乘、除法的意义是解答本题的关键。"
+    "detail": "4.5×$\\frac{7}{9}$＝3.5（吨）；<br>$\\frac{12}{21}$÷$\\frac{6}{7}$＝$\\frac{2}{3}$（米）；<br>40×（1＋$\\frac{1}{8}$）<br>＝40×$\\frac{9}{8}$<br>＝45（千米）；<br>30÷（1＋$\\frac{1}{5}$）<br>＝30÷$\\frac{6}{5}$<br>＝25（千克）"
   },
   {
     "id": "g6_2_42",
@@ -773,7 +773,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "＞；＜",
     "analysis": "一个数（0除外）乘小于1的数，积小于这个数；一个数（0除外）乘大于1的数，积大于这个数；一个数（0除外）除以大于1的数，商小于这个数；一个数（0除外）除以小于1的数（0除外），商大于这个数；据此解答。<br>",
-    "detail": "$\\frac{6}{7}\\div \\frac{1}{4}$＞$\\frac{6}{7}$<br>$\\frac{5}{12}\\times \\frac{6}{5}$＜$\\frac{6}{5}$<br>【点睛】<br>此题主要考查了不用计算判断因数与积之间大小关系、商与被除数之间大小关系的方法。"
+    "detail": "$\\frac{6}{7}\\div \\frac{1}{4}$＞$\\frac{6}{7}$<br>$\\frac{5}{12}\\times \\frac{6}{5}$＜$\\frac{6}{5}$"
   },
   {
     "id": "g6_3_27",
@@ -789,7 +789,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "漫画书的本数×（1－$\\frac{1}{3}$）＝故事书的本数",
     "analysis": "根据题意可知，故事书的本数是漫画书的（1－$\\frac{1}{3}$），根据此关系列出数量关系式即可。<br>",
-    "detail": "漫画书的本数×（1－$\\frac{1}{3}$）＝故事书的本数。<br>【点睛】<br>明确故事书的本数是漫画书的几分之几是解答本题的关键。"
+    "detail": "漫画书的本数×（1－$\\frac{1}{3}$）＝故事书的本数。"
   },
   {
     "id": "g6_2_52",
@@ -801,11 +801,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "一面墙的面积是27m$^{2}$，已经刷完了这面墙的$\\frac{1}{3}$，还剩这面墙的（　　）没有刷，已经刷完的面积是（　　）m$^{2}$。",
+    "stem": "一面墙的面积是 $27\\text{ m}^2$，已经刷完了这面墙的 $\\frac{1}{3}$，还剩这面墙的（　　）没有刷，已经刷完的面积是（　　）$\\text{m}^2$。",
     "options": [],
     "answer": "$\\frac{2}{3}$；9",
     "analysis": "将这面墙的面积看作单位“1”，已经刷完了这面墙的$\\frac{1}{3}$，还剩这面墙的（1－$\\frac{1}{3}$）；这面墙的面积×已经刷完的对应分率＝已经刷完的面积，据此列式计算。<br>",
-    "detail": "1－$\\frac{1}{3}$＝$\\frac{2}{3}$<br>27×$\\frac{1}{3}$＝9（m$^{2}$）<br>还剩这面墙的$\\frac{2}{3}$没有刷，已经刷完的面积是9m$^{2}$。<br>【点睛】<br>关键是确定单位“1”，理解分数乘法的意义。"
+    "detail": "1－$\\frac{1}{3}$＝$\\frac{2}{3}$<br>$27\\times \\frac{1}{3}=9$（$\\text{m}^2$）<br>还剩这面墙的 $\\frac{2}{3}$ 没有刷，已经刷完的面积是 $9\\text{ m}^2$。"
   },
   {
     "id": "g6_3_28",
@@ -817,11 +817,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "能简算的要简算。<br>$\\frac{5}{9}\\times 7+\\frac{5}{9}\\times 11$<br>$(\\frac{5}{6}+\\frac{3}{8})\\div \\frac{1}{48}$<br>$\\frac{4}{25}\\times 99+\\frac{4}{25}$<br>2－$\\frac{9}{26}\\div \\frac{6}{13}-\\frac{2}{3}$",
+    "stem": "能简算的要简算。<br>（1）$\\frac{5}{9}\\times 7+\\frac{5}{9}\\times 11$<br>（2）$(\\frac{5}{6}+\\frac{3}{8})\\div \\frac{1}{48}$<br>（3）$\\frac{4}{25}\\times 99+\\frac{4}{25}$<br>（4）$2-\\frac{9}{26}\\div \\frac{6}{13}-\\frac{2}{3}$",
     "options": [],
     "answer": "10；58<br>16；$\\frac{7}{12}$",
     "analysis": "第一题利用乘法分配律进行简算即可；<br>第二题将÷$\\frac{1}{48}$转化成×48，再利用乘法分配律进行简算即可；<br>第三题将$\\frac{4}{25}$看成$\\frac{4}{25}$×1，再利用乘法分配律进行简算即可；<br>第四题先计算出$\\frac{9}{26}\\div \\frac{6}{13}$，再按照从左到右的顺序计算即可。<br>",
-    "detail": "$\\frac{5}{9}\\times 7+\\frac{5}{9}\\times 11$<br>＝$\\frac{5}{9}\\times (7+11)$<br>＝$\\frac{5}{9}\\times 18$<br>＝10；<br>$(\\frac{5}{6}+\\frac{3}{8})\\div \\frac{1}{48}$<br>＝$(\\frac{5}{6}+\\frac{3}{8})\\times 48$<br>＝$\\frac{5}{6}\\times 48+\\frac{3}{8}\\times 48$<br>＝40＋18<br>＝58；<br>$\\frac{4}{25}\\times 99+\\frac{4}{25}$<br>＝$\\frac{4}{25}\\times 99+\\frac{4}{25}\\times 1$<br>＝$\\frac{4}{25}\\times 100$<br>＝16；<br>2－$\\frac{9}{26}\\div \\frac{6}{13}-\\frac{2}{3}$<br>＝2－$\\frac{3}{4}$－$\\frac{2}{3}$<br>＝$\\frac{7}{12}$"
+    "detail": "（1）$\\frac{5}{9}\\times 7+\\frac{5}{9}\\times 11$<br>$=\\frac{5}{9}\\times (7+11)=\\frac{5}{9}\\times 18=10$<br>（2）$(\\frac{5}{6}+\\frac{3}{8})\\div \\frac{1}{48}$<br>$=(\\frac{5}{6}+\\frac{3}{8})\\times 48=\\frac{5}{6}\\times 48+\\frac{3}{8}\\times 48=40+18=58$<br>（3）$\\frac{4}{25}\\times 99+\\frac{4}{25}$<br>$=\\frac{4}{25}\\times (99+1)=\\frac{4}{25}\\times 100=16$<br>（4）$2-\\frac{9}{26}\\div \\frac{6}{13}-\\frac{2}{3}$<br>$=2-\\frac{3}{4}-\\frac{2}{3}=\\frac{7}{12}$"
   },
   {
     "id": "g6_2_58",
@@ -833,16 +833,16 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "若a是非零自然数，下面算式计算结果最大的是（　　）。",
+    "stem": "若 $a$ 是非零自然数，下面算式计算结果最大的是（　　）。",
     "options": [
-      "A. a÷$\\frac{3}{7}$",
-      "B. a×$\\frac{3}{7}$",
-      "C. a÷$\\frac{7}{3}$",
-      "D. a÷$\\frac{8}{3}$"
+      "A. $a\\div \\frac{3}{7}$",
+      "B. $a\\times \\frac{3}{7}$",
+      "C. $a\\div \\frac{7}{3}$",
+      "D. $a\\div \\frac{8}{3}$"
     ],
     "answer": "A",
-    "analysis": "假设a＝21，然后把a＝21分别代入到各项中，根据分数除法的计算方法分别求出各项的结果，再进行比较即可。<br>",
-    "detail": "假设a＝21<br>A．a÷$\\frac{3}{7}$＝21÷$\\frac{3}{7}$＝21×$\\frac{7}{3}$＝49；<br>B．a×$\\frac{3}{7}$＝21×$\\frac{3}{7}$＝9；<br>C．a÷$\\frac{7}{3}$＝21÷$\\frac{7}{3}$＝21×$\\frac{3}{7}$＝9；<br>D．a÷$\\frac{8}{3}$＝21÷$\\frac{8}{3}$＝21×$\\frac{3}{8}$＝$7\\frac{7}{8}$。<br>故答案为：A<br>【点睛】<br>本题考查分数除法，明确分数除法的计算方法是解题的关键。"
+    "analysis": "假设 $a=21$，然后把 $a=21$ 分别代入到各项中，根据分数除法的计算方法分别求出各项的结果，再进行比较即可。",
+    "detail": "假设 $a=21$：<br>A．$a\\div \\frac{3}{7}=21\\div \\frac{3}{7}=21\\times \\frac{7}{3}=49$；<br>B．$a\\times \\frac{3}{7}=21\\times \\frac{3}{7}=9$；<br>C．$a\\div \\frac{7}{3}=21\\div \\frac{7}{3}=21\\times \\frac{3}{7}=9$；<br>D．$a\\div \\frac{8}{3}=21\\div \\frac{8}{3}=21\\times \\frac{3}{8}=7\\frac{7}{8}$。<br>故答案为：A"
   },
   {
     "id": "g6_3_29",
@@ -854,7 +854,7 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "有30本连环画，连环画是故事书的$\\frac{5}{6}$，故事书有（　　）。",
+    "stem": "有30本连环画，连环画是故事书的$\\frac{5}{6}$，故事书有（　　）本。",
     "options": [
       "A. 36",
       "B. 30",
@@ -862,7 +862,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "根据“故事书的本数×$\\frac{5}{6}$＝连环画的本数”进行解答即可。<br>",
-    "detail": "30÷$\\frac{5}{6}$＝36（本）<br>故答案为：A。<br>【点睛】<br>已知一个数的几分之几是多少，求这个数，用除法解答。"
+    "detail": "30÷$\\frac{5}{6}$＝36（本）<br>故答案为：A。"
   },
   {
     "id": "g6_2_60",
@@ -878,7 +878,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "2∶5；8",
     "analysis": "将乙数看作单位“1”，那么甲数是$\\frac{2}{5}$，根据比的意义求出甲数和乙数的比；<br>如果乙数是20，那么用20乘$\\frac{2}{5}$，即可求出甲数。<br>",
-    "detail": "$\\frac{2}{5}$∶1＝2∶5<br>20×$\\frac{2}{5}$＝8<br>所以，甲数和乙数的比是2∶5；如果乙数是20，那么甲数是8。<br>【点睛】<br>本题考查了比，明确比的意义，掌握比的化简方法是解题的关键。"
+    "detail": "$\\frac{2}{5}$∶1＝2∶5<br>20×$\\frac{2}{5}$＝8<br>所以，甲数和乙数的比是2∶5；如果乙数是20，那么甲数是8。"
   },
   {
     "id": "g6_2_61",
@@ -899,7 +899,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据题意，这根绳子的$\\frac{1}{3}$是12米。将这根绳子看作单位“1”，单位“1”未知，利用除法求出这根绳子长多少米即可。<br>",
-    "detail": "12÷$\\frac{1}{3}$＝36（米）<br>所以，这根绳子长36米。<br>故答案为：C<br>【点睛】<br>本题考查了分数除法的应用，解题关键是根据题意正确列式。"
+    "detail": "12÷$\\frac{1}{3}$＝36（米）<br>所以，这根绳子长36米。<br>故答案为：C"
   },
   {
     "id": "g6_3_31",
@@ -911,11 +911,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "直接写得数。<br>$\\frac{3}{4}\\times 16$＝     $12\\div \\frac{3}{5}$＝     $0.3\\times \\frac{5}{6}$＝     $0\\times \\frac{7}{12}+\\frac{1}{8}$＝<br>$\\frac{3}{5}\\div \\frac{9}{10}$＝     $1\\div \\frac{7}{8}$＝     $\\frac{1}{3}\\div 2$＝     $\\frac{5}{7}\\times \\frac{2}{3}\\div \\frac{5}{7}$＝",
+    "stem": "直接写得数。<br>$\\frac{3}{4}\\times 16=$　　　$12\\div \\frac{3}{5}=$　　　$0.3\\times \\frac{5}{6}=$　　　$0\\times \\frac{7}{12}+\\frac{1}{8}=$<br>$\\frac{3}{5}\\div \\frac{9}{10}=$　　　$1\\div \\frac{7}{8}=$　　　$\\frac{1}{3}\\div 2=$　　　$\\frac{5}{7}\\times \\frac{2}{3}\\div \\frac{5}{7}=$",
     "options": [],
     "answer": "12；20；$\\frac{1}{4}$；$\\frac{1}{8}$<br>$\\frac{2}{3}$；$\\frac{8}{7}$；$\\frac{1}{6}$；$\\frac{2}{3}$",
-    "analysis": "",
-    "detail": "略"
+    "analysis": "按分数乘除法和四则混合运算顺序口算：先乘除后加减，同级运算可带符号交换位置约分简算。",
+    "detail": "$\\frac{3}{4}\\times 16=12$；$12\\div \\frac{3}{5}=20$；$0.3\\times \\frac{5}{6}=\\frac{1}{4}$；$0\\times \\frac{7}{12}+\\frac{1}{8}=\\frac{1}{8}$；<br>$\\frac{3}{5}\\div \\frac{9}{10}=\\frac{2}{3}$；$1\\div \\frac{7}{8}=\\frac{8}{7}$；$\\frac{1}{3}\\div 2=\\frac{1}{6}$；$\\frac{5}{7}\\times \\frac{2}{3}\\div \\frac{5}{7}=\\frac{2}{3}$。"
   },
   {
     "id": "g6_2_63",
@@ -952,7 +952,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "把这根彩带的长度看作单位“1”，把它平均分成4份，每份是全长的$\\frac{1}{4}$，用去全长的$\\frac{3}{4}$后，还剩下全长的1－$\\frac{3}{4}$＝$\\frac{1}{4}$。再把剩下的长度看作单位“1”，用去$\\frac{1}{4}$，还剩下1－$\\frac{1}{4}$＝$\\frac{3}{4}$。这样这根彩带就是剩下全长的$\\frac{1}{4}$的$\\frac{3}{4}$，根据分数乘法的意义，还剩下全长的$\\frac{1}{4}$×$\\frac{3}{4}$＝$\\frac{3}{16}$。<br>",
-    "detail": "先把全长看作单位“1”，用去全长的$\\frac{3}{4}$后，还剩下全长的1－$\\frac{3}{4}$＝$\\frac{1}{4}$<br>再把剩下的长度看作单位“1”，用去$\\frac{1}{4}$，还剩下1－$\\frac{1}{4}$＝$\\frac{3}{4}$<br>$\\frac{1}{4}$×$\\frac{3}{4}$＝$\\frac{3}{16}$<br>故答案为：C<br>【点睛】<br>相当于把这根彩带平均分成4×4＝16份，第一次用去4×3＝12份，第二次用去1份，还剩下16－12－1＝3份，占全长的$\\frac{3}{16}$。"
+    "detail": "先把全长看作单位“1”，用去全长的$\\frac{3}{4}$后，还剩下全长的1－$\\frac{3}{4}$＝$\\frac{1}{4}$<br>再把剩下的长度看作单位“1”，用去$\\frac{1}{4}$，还剩下1－$\\frac{1}{4}$＝$\\frac{3}{4}$<br>$\\frac{1}{4}$×$\\frac{3}{4}$＝$\\frac{3}{16}$<br>故答案为：C"
   },
   {
     "id": "g6_2_64",
@@ -967,8 +967,8 @@ window.QUESTION_BANK = [
     "stem": "“绿水青山就是金山银山”，植树节种树能减少噪音，保护环境和生态。在植树节这一天，六年级三个班级植树，六（2）班植树18棵，是六（1）班植树棵数的$\\frac{9}{10}$，六（3）班植树棵数比六（1）班多$\\frac{1}{4}$，六（3）班植树多少棵？",
     "options": [],
     "answer": "25棵",
-    "analysis": "把是六（1）班植树棵数看作单位“1”，已知六（2）班植树18棵，是六（1）班植树棵数的$\\frac{9}{10}$，根据分数除法的意义，用18÷$\\frac{9}{10}$即可求出六（1）班植树棵数；又因为六（3）班植树棵数比六（1）班多$\\frac{1}{4}$，则六（3）班植树棵数占六（1）班的（1＋$\\frac{1}{4}$），根据分数乘法的意义，用六（1）班植树棵数乘（1＋$\\frac{1}{4}$）即可求出六（3）班植树棵数。<br>",
-    "detail": "18÷$\\frac{9}{10}$＝20（棵）<br>20×（1＋$\\frac{1}{4}$）<br>＝20×$\\frac{5}{4}$<br>＝25（棵）<br>答：六（3）班植树25棵。<br>【点睛】<br>本题考查了分数乘除法的混合应用，关键是明确已知一个数的几分之几是多少，求这个数用除法计算，求比一个数多几分之几的数是多少，用乘法计算。"
+    "analysis": "把六（1）班植树棵数看作单位“1”，已知六（2）班植树18棵，是六（1）班植树棵数的$\\frac{9}{10}$，根据分数除法的意义，用18÷$\\frac{9}{10}$即可求出六（1）班植树棵数；又因为六（3）班植树棵数比六（1）班多$\\frac{1}{4}$，则六（3）班植树棵数占六（1）班的（1＋$\\frac{1}{4}$），根据分数乘法的意义，用六（1）班植树棵数乘（1＋$\\frac{1}{4}$）即可求出六（3）班植树棵数。<br>",
+    "detail": "18÷$\\frac{9}{10}$＝20（棵）<br>20×（1＋$\\frac{1}{4}$）<br>＝20×$\\frac{5}{4}$<br>＝25（棵）<br>答：六（3）班植树25棵。"
   },
   {
     "id": "g6_3_33",
@@ -989,7 +989,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "先把40看成单位“1”，用乘法求出它的$\\frac{4}{5}$，再把80看成单位“1”，用求出的积除以80即可解答。<br>",
-    "detail": "40×$\\frac{4}{5}$＝32<br>32÷80＝$\\frac{2}{5}$<br>故答案为：D<br>【点睛】<br>解决本题关键是分清楚不同的单位“1”，已知单位“1”的量求它的几分之几是多少用乘法；求一个数是另一个数的几分之几，用除法。"
+    "detail": "40×$\\frac{4}{5}$＝32<br>32÷80＝$\\frac{2}{5}$<br>故答案为：D"
   },
   {
     "id": "g6_2_65",
@@ -1010,7 +1010,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "假设$a\\div \\frac{2}{3}=b\\div \\frac{1}{6}=c=1$，根据被除数＝除数×商，据此解答。<br>",
-    "detail": "假设$a\\div \\frac{2}{3}=b\\div \\frac{1}{6}=c=1$<br>a：1×$\\frac{2}{3}$＝$\\frac{2}{3}$<br>b：1×$\\frac{1}{6}$＝$\\frac{1}{6}$<br>c＝1<br>$\\frac{1}{6}$＜$\\frac{2}{3}$＜1<br>所以b＜a＜c。<br>故答案为：C<br>【点睛】<br>本题可假设结果为1，然后求出a、b和c的值是解题的关键。"
+    "detail": "假设 $a\\div \\frac{2}{3}=b\\div \\frac{1}{6}=c=1$，<br>$a=1\\times \\frac{2}{3}=\\frac{2}{3}$，<br>$b=1\\times \\frac{1}{6}=\\frac{1}{6}$，<br>$c=1$。<br>因为 $\\frac{1}{6}\\lt \\frac{2}{3}\\lt 1$，所以 $b\\lt a\\lt c$。<br>故答案为：C"
   },
   {
     "id": "g6_3_34",
@@ -1026,7 +1026,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "100；48",
     "analysis": "把0.6化为分数形式，然后根据求一个数的几分之几是多少，用乘法计算；已知一个数的几分之几是多少，求这个数。用除法计算即可。<br>",
-    "detail": "0.6＝$\\frac{3}{5}$<br>60÷$\\frac{3}{5}$＝100，80×$\\frac{3}{5}$＝48<br>100千克的0.6是60千克，80千克的0.6是48千克。<br>【点睛】<br>本题考查分数乘除法，明确分数乘除法的计算方法是解题的关键。"
+    "detail": "0.6＝$\\frac{3}{5}$<br>60÷$\\frac{3}{5}$＝100，80×$\\frac{3}{5}$＝48<br>100千克的0.6是60千克，80千克的0.6是48千克。"
   },
   {
     "id": "g6_2_66",
@@ -1038,27 +1038,27 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "直接写出得数。<br>$\\frac{8}{9}\\div 4=$          $\\frac{5}{12}\\times 8=$       $\\frac{2}{5}\\div 0.4=$        $1.1\\times \\frac{5}{33}=$<br>$\\frac{16}{35}\\div \\frac{4}{7}=$       $\\frac{10}{21}\\times \\frac{3}{5}=$       ${0.5}^{2}=$            $478\\div 83\\approx$<br>判断题",
+    "stem": "直接写出得数。<br>$\\frac{8}{9}\\div 4=$　　　$\\frac{5}{12}\\times 8=$　　　$\\frac{2}{5}\\div 0.4=$　　　$1.1\\times \\frac{5}{33}=$<br>$\\frac{16}{35}\\div \\frac{4}{7}=$　　　$\\frac{10}{21}\\times \\frac{3}{5}=$　　　$0.5^2=$　　　$478\\div 83\\approx$",
     "options": [],
     "answer": "$\\frac{2}{9}$；$\\frac{10}{3}$；$1$；$\\frac{1}{6}$；<br>$\\frac{4}{5}$；$\\frac{2}{7}$；0.25；$6$",
-    "analysis": "",
-    "detail": "略"
+    "analysis": "根据分数乘除法、小数平方及除法估算方法口算：除以一个非零数等于乘它的倒数；$0.5^2=0.5\\times 0.5$；估算 $478\\div 83$ 时可将 $478$ 看作 $480$、$83$ 看作 $80$。",
+    "detail": "$\\frac{8}{9}\\div 4=\\frac{2}{9}$；$\\frac{5}{12}\\times 8=\\frac{10}{3}$；$\\frac{2}{5}\\div 0.4=1$；$1.1\\times \\frac{5}{33}=\\frac{1}{6}$；<br>$\\frac{16}{35}\\div \\frac{4}{7}=\\frac{4}{5}$；$\\frac{10}{21}\\times \\frac{3}{5}=\\frac{2}{7}$；$0.5^2=0.25$；$478\\div 83\\approx 480\\div 80=6$。"
   },
   {
     "id": "g6_3_35",
     "number": 61,
     "origNumber": 35,
     "sectionNumber": 35,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "中等",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
-    "stem": "5米长的绳子，减去$\\frac{1}{5}$米后，还剩下4米。（　　）",
+    "stem": "5米长的绳子，剪去$\\frac{1}{5}$米后，还剩下4米。（　　）",
     "options": [],
     "answer": "×",
     "analysis": "根据题意，用5－$\\frac{1}{5}$即可解答。<br>",
-    "detail": "5－$\\frac{1}{5}$＝$4\\frac{4}{5}$（米）<br>故答案为：×<br>【点睛】<br>此题主要考查学生对分数减法的理解与应用。"
+    "detail": "5－$\\frac{1}{5}$＝$4\\frac{4}{5}$（米）<br>故答案为：×"
   },
   {
     "id": "g6_2_67",
@@ -1074,7 +1074,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "×",
     "analysis": "根据分数乘除混合运算计算法则求出结果，即可判断。<br>",
-    "detail": "$\\frac{1}{3}\\times \\frac{1}{4}\\div \\frac{1}{3}\\times \\frac{1}{4}$<br>＝$\\frac{1}{12}\\div \\frac{1}{3}\\times \\frac{1}{4}$<br>＝$\\frac{1}{4}\\times \\frac{1}{4}$<br>＝$\\frac{1}{16}$<br>$\\frac{1}{3}\\times \\frac{1}{4}\\div \\frac{1}{3}\\times \\frac{1}{4}$＝1，此说法错误。<br>故答案为：×<br>【点睛】<br>此题主要考查分数乘除混合运算的计算方法。"
+    "detail": "$\\frac{1}{3}\\times \\frac{1}{4}\\div \\frac{1}{3}\\times \\frac{1}{4}$<br>＝$\\frac{1}{12}\\div \\frac{1}{3}\\times \\frac{1}{4}$<br>＝$\\frac{1}{4}\\times \\frac{1}{4}$<br>＝$\\frac{1}{16}$<br>$\\frac{1}{3}\\times \\frac{1}{4}\\div \\frac{1}{3}\\times \\frac{1}{4}$＝1，此说法错误。<br>故答案为：×"
   },
   {
     "id": "g6_3_36",
@@ -1089,7 +1089,7 @@ window.QUESTION_BANK = [
     "stem": "人的血液大约占体重的$\\frac{1}{13}$，血液里大约有$\\frac{2}{3}$是水。王壮的体重是39千克，他的血液里大约含水多少千克？",
     "options": [],
     "answer": "2千克",
-    "analysis": "",
+    "analysis": "先把王壮的体重看作单位“1”，用体重乘 $\\frac{1}{13}$ 求出血液的质量；再把血液质量看作单位“1”，乘 $\\frac{2}{3}$ 即可求出血液中含水的质量。",
     "detail": "39×$\\frac{1}{13}$×$\\frac{2}{3}$＝2（千克）<br>答：他的血液里大约含水2千克。"
   },
   {
@@ -1106,7 +1106,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{2}{3}$",
     "analysis": "根据长方体的体积公式可知，长方体的高＝长方体体积÷长÷宽，据此解答。<br>",
-    "detail": "$\\frac{16}{75}$÷$\\frac{4}{5}$÷$\\frac{2}{5}$<br>＝$\\frac{4}{15}$÷$\\frac{2}{5}$<br>＝$\\frac{2}{3}$（米）<br>水深$\\frac{2}{3}$米。<br>【点睛】<br>本题主要考查了分数除法的应用，关键是熟记长方体的体积公式。"
+    "detail": "$\\frac{16}{75}$÷$\\frac{4}{5}$÷$\\frac{2}{5}$<br>＝$\\frac{4}{15}$÷$\\frac{2}{5}$<br>＝$\\frac{2}{3}$（米）<br>水深$\\frac{2}{3}$米。"
   },
   {
     "id": "g6_3_37",
@@ -1127,15 +1127,15 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "把整本小说的页数看作单位“1”，第一天看完之后还剩下全书的（1－$\\frac{1}{3}$），用分数乘法计算出第二天看的部分占全书的分率，最后利用分数减法计算出剩下的分率即可。<br>",
-    "detail": "1－$\\frac{1}{3}$－（1－$\\frac{1}{3}$）×$\\frac{1}{3}$<br>＝1－$\\frac{1}{3}$－$\\frac{2}{3}$×$\\frac{1}{3}$<br>＝1－$\\frac{1}{3}$－$\\frac{2}{9}$<br>＝$\\frac{4}{9}$<br>所以，还剩全书的$\\frac{4}{9}$没有看。<br>故答案为：B<br>【点睛】<br>解题时注意题中两个$\\frac{1}{3}$的单位“1”不相同。"
+    "detail": "1－$\\frac{1}{3}$－（1－$\\frac{1}{3}$）×$\\frac{1}{3}$<br>＝1－$\\frac{1}{3}$－$\\frac{2}{3}$×$\\frac{1}{3}$<br>＝1－$\\frac{1}{3}$－$\\frac{2}{9}$<br>＝$\\frac{4}{9}$<br>所以，还剩全书的$\\frac{4}{9}$没有看。<br>故答案为：B"
   },
   {
     "id": "g6_3_38",
     "number": 66,
     "origNumber": 38,
     "sectionNumber": 38,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "中等",
     "knowledge": "分数乘法的意义、法则与实际应用",
     "chapter": "六年级上册 1. 分数乘法与应用",
@@ -1143,7 +1143,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "×",
     "analysis": "10千克减少$\\frac{1}{10}$，是把10千克看作单位“1”，根据乘法的意义减少后为10的（1－$\\frac{1}{10}$）千克，再增加$\\frac{1}{10}$，再把减少后的千克数看作单位“1”，则增加后的数量是10的（1－$\\frac{1}{10}$）千克的（1＋$\\frac{1}{10}$），进一步解答即可。<br>",
-    "detail": "10×（1－$\\frac{1}{10}$）×（1＋$\\frac{1}{10}$）<br>＝10×$\\frac{9}{10}$×$\\frac{11}{10}$<br>＝9×$\\frac{11}{10}$<br>＝9.9（千克）<br>所以，10千克减少$\\frac{1}{10}$后，又增加$\\frac{1}{10}$，这时是9.9千克，故原题干说法错误。<br>故答案为：×<br>【点睛】<br>解答此题的关键是分清两个不同的单位“1”，已知单位“1”的量，求它的几分之几是多少用乘法。"
+    "detail": "10×（1－$\\frac{1}{10}$）×（1＋$\\frac{1}{10}$）<br>＝10×$\\frac{9}{10}$×$\\frac{11}{10}$<br>＝9×$\\frac{11}{10}$<br>＝9.9（千克）<br>所以，10千克减少$\\frac{1}{10}$后，又增加$\\frac{1}{10}$，这时是9.9千克，故原题干说法错误。<br>故答案为：×"
   },
   {
     "id": "g6_3_39",
@@ -1200,7 +1200,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "6天",
     "analysis": "把植树总棵数看作单位“1”，根据“工作效率＝工作总量÷工作时间”表示甲队和乙队的工作效率，两队合种的工作天数＝工作总量÷（甲队的工作效率＋乙队的工作效率），据此解答。<br>",
-    "detail": "假设工作总量为1。<br>1÷（$\\frac{1}{10}+\\frac{1}{15}$）<br>＝1÷$\\frac{1}{6}$<br>＝6（天）<br>答：现在两队合种需要6天完成。<br>【点睛】<br>本题主要考查分数除法的应用，掌握工作总量、工作时间、工作效率之间的关系是解答题目的关键。"
+    "detail": "假设工作总量为1。<br>1÷（$\\frac{1}{10}+\\frac{1}{15}$）<br>＝1÷$\\frac{1}{6}$<br>＝6（天）<br>答：现在两队合种需要6天完成。"
   },
   {
     "id": "g6_3_68",
@@ -1220,7 +1220,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "根据速度＝路程÷时间，先求出汽车的速度，再乘行驶的时间即可。<br>",
-    "detail": "30÷$\\frac{1}{3}$×$\\frac{3}{5}$<br>＝90×$\\frac{3}{5}$<br>＝54（千米）<br>故答案为：A<br>【点睛】<br>此题考查了分数的乘除混合运算，明确行程问题中的数量关系，认真计算即可。"
+    "detail": "30÷$\\frac{1}{3}$×$\\frac{3}{5}$<br>＝90×$\\frac{3}{5}$<br>＝54（千米）<br>故答案为：A"
   },
   {
     "id": "g6_3_70",
@@ -1236,7 +1236,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{5}{3}$小时",
     "analysis": "根据“工作总量÷工作效率＝工作时间”进行解答即可。<br>",
-    "detail": "$\\frac{3}{4}$÷（$\\frac{1}{4}$＋$\\frac{1}{5}$）<br>＝$\\frac{3}{4}$÷$\\frac{9}{20}$<br>＝$\\frac{5}{3}$（小时）<br>答：$\\frac{5}{3}$小时可以抄完。<br>【点睛】<br>明确隐含的信息“甲、乙的工作效率”是解答本题的关键。"
+    "detail": "$\\frac{3}{4}$÷（$\\frac{1}{4}$＋$\\frac{1}{5}$）<br>＝$\\frac{3}{4}$÷$\\frac{9}{20}$<br>＝$\\frac{5}{3}$（小时）<br>答：$\\frac{5}{3}$小时可以抄完。"
   },
   {
     "id": "g6_3_71",
@@ -1251,8 +1251,8 @@ window.QUESTION_BANK = [
     "stem": "甲车从A市到B市要行驶4小时，乙车从B市到A市要行驶6小时。甲乙两车分别从A市和B市出发，几小时后相遇？",
     "options": [],
     "answer": "$\\frac{12}{5}$小时",
-    "analysis": "",
-    "detail": "略"
+    "analysis": "把 A 市到 B 市的全程看作单位“1”，甲车每小时行全程的 $\\frac{1}{4}$，乙车每小时行全程的 $\\frac{1}{6}$，根据“相遇时间 $=$ 总路程 $\\div$ 速度和”列式解答。",
+    "detail": "$1\\div (\\frac{1}{4}+\\frac{1}{6})=1\\div \\frac{5}{12}=\\frac{12}{5}$（小时）<br>答：$\\frac{12}{5}$ 小时后相遇。"
   },
   {
     "id": "g6_3_95",
@@ -1268,7 +1268,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "2.25；0.4",
     "analysis": "1小时＝60分，1平方米＝100平方分米，根据这两个进率进行单位换算即可。<br>",
-    "detail": "①15÷60＝0.25（小时），所以2小时15分＝2.25小时；<br>②40÷100＝0.4（平方米），所以40平方分米＝0.4平方米<br>【点睛】<br>本题考查了单位换算，小单位化大单位，除以进率。"
+    "detail": "①15÷60＝0.25（小时），所以2小时15分＝2.25小时；<br>②40÷100＝0.4（平方米），所以40平方分米＝0.4平方米"
   },
   {
     "id": "g6_3_97",
@@ -1284,7 +1284,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "1000人",
     "analysis": "等量关系式：10月1日接待人数×$\\frac{4}{5}$＋12人＝10月2日接待人数，据此列方程计算。<br>",
-    "detail": "解：设10月1日接待了x人。<br>$\\frac{4}{5}$x＋12＝812<br>$\\frac{4}{5}$x＝812－12<br>$\\frac{4}{5}$x＝800<br>x＝800÷$\\frac{4}{5}$<br>x＝800×$\\frac{5}{4}$<br>x＝1000<br>答：10月1日接待了1000人。<br>【点睛】<br>分析题意找出等量关系式是解答题目的关键。"
+    "detail": "解：设10月1日接待了 $x$ 人。<br>$\\frac{4}{5}x+12=812$<br>$\\frac{4}{5}x=812-12$<br>$\\frac{4}{5}x=800$<br>$x=800\\div \\frac{4}{5}$<br>$x=800\\times \\frac{5}{4}$<br>$x=1000$<br>答：10月1日接待了1000人。"
   },
   {
     "id": "g6_3_98",
@@ -1299,8 +1299,8 @@ window.QUESTION_BANK = [
     "stem": "某少先队举行了“重走长征路”研学旅行活动。午饭时，负责后勤的赵老师送来22个碗，按照一人一个饭碗，两人一个菜碗，三人一个汤碗，正好分完。有多少人就餐？",
     "options": [],
     "answer": "12人",
-    "analysis": "设有x人就餐，饭碗数量与人数相等，菜碗数量是$\\frac{x}{2}$，汤碗数量是$\\frac{x}{3}$，根据饭碗＋菜碗＋汤碗＝22，列出方程解答即可。<br>",
-    "detail": "解：设有x人就餐。<br>x＋$\\frac{x}{2}$＋$\\frac{x}{3}$＝22<br>$\\frac{11}{6}x$＝22<br>$\\frac{11}{6}x$×$\\frac{6}{11}$＝22×$\\frac{6}{11}$<br>x＝12<br>答：有12人就餐。<br>【点睛】<br>本题考查了列方程解决问题，关键是找到等量关系。"
+    "analysis": "设有 $x$ 人就餐，饭碗数量与人数相等，菜碗数量是 $\\frac{x}{2}$，汤碗数量是 $\\frac{x}{3}$，根据“饭碗 $+$ 菜碗 $+$ 汤碗 $=22$”，列出方程解答即可。",
+    "detail": "解：设有 $x$ 人就餐。<br>$x+\\frac{x}{2}+\\frac{x}{3}=22$<br>$\\frac{11}{6}x=22$<br>$\\frac{11}{6}x\\times \\frac{6}{11}=22\\times \\frac{6}{11}$<br>$x=12$<br>答：有12人就餐。"
   },
   {
     "id": "g6_up_23",
@@ -1315,8 +1315,8 @@ window.QUESTION_BANK = [
     "stem": "人工智能（AI）给我们的生活、工作带来诸多便利，AI机器狗更可借助热成像仪和声呐系统，高效协助完成搜索和救援工作。某天，AI机器狗正在A园区开展日常巡逻，突然接到紧急召回指令，立即返回指挥中心补充专用救援设备及应急能源，随后从指挥中心向东偏南40°方向奔跑600米抵达事故现场，再以事故现场为中心，在半径400米的范围内全面展开搜索。<br>（1）A园区位于指挥中心（　　）偏（　　）（　　）°方向上（　　）米处。<br>（2）请你在下图中画出AI机器狗从指挥中心到事故现场的路线。<br>（3）画出AI机器狗搜索的范围，该范围的覆盖面积是（　　）公顷。<br><img src=\"assets/images/img_docx_14d970665c04.png\" data-cx=\"6118600\" data-cy=\"2636634\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
     "options": [],
     "answer": "（1）北；东；30；400；<br>（2）见详解；<br>（3）图见详解；50.24",
-    "analysis": "（1）把量角器的中心对准指挥中心，用量角器的0刻度线对准北坐标线，看A园区所在的线对准的刻度，据此量出角度，以指挥中心为观测点，据此判断A园区位于北偏东多少度方向，再用直尺量出A园区距指挥中心的线段长度，根据图上1厘米代表实际200米求出实际距离。<br>（2）以指挥中心为观测点，在东偏南40°方向上画出3厘米长的线段（600÷200＝3厘米），标注事故现场。<br>（3）以事故现场为圆心，2厘米为半径（400÷200＝2厘米）画圆，此圆即AI机器狗搜索的范围，利用圆的面积公式S＝πr$^{2}$，代入半径400米，求出覆盖面积，并根据1公顷＝10000平方米换算成公顷。",
-    "detail": "（1）按照上述方法，测量出A园区位于指挥中心北偏东30°方向上，图上距离为2厘米。那么实际距离为2×200＝400米，即A园区位于指挥中心北偏东30°方向上400米处（答案不唯一，也可以说成东偏北60°400米处）。<br>（2）按东偏南40°方向画3厘米线段，标出事故现场如下所示。<br>（3）以事故现场为圆心，2厘米为半径画出搜索范围，如下图所示：<br>3.14×400$^{2}$<br>＝3.14×160000<br>＝502400（平方米）<br>502400÷10000＝50.24（公顷）<br><img src=\"assets/images/img_docx_df23be26f38b.png\" data-cx=\"6118600\" data-cy=\"2700555\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">"
+    "analysis": "（1）把量角器的中心对准指挥中心，用量角器的0刻度线对准北坐标线，看A园区所在的线对准的刻度，据此量出角度，以指挥中心为观测点，据此判断A园区位于北偏东多少度方向，再用直尺量出A园区距指挥中心的线段长度，根据图上1厘米代表实际200米求出实际距离。<br>（2）以指挥中心为观测点，在东偏南40°方向上画出3厘米长的线段（600÷200＝3厘米），标注事故现场。<br>（3）以事故现场为圆心，2厘米为半径（400÷200＝2厘米）画圆，此圆即AI机器狗搜索的范围，利用圆的面积公式$S=\\pi r^2$，代入半径400米，求出覆盖面积，并根据1公顷＝10000平方米换算成公顷。",
+    "detail": "（1）按照上述方法，测量出A园区位于指挥中心北偏东30°方向上，图上距离为2厘米。那么实际距离为2×200＝400米，即A园区位于指挥中心北偏东30°方向上400米处（答案不唯一，也可以说成东偏北60°400米处）。<br>（2）按东偏南40°方向画3厘米线段，标出事故现场如下所示。<br>（3）以事故现场为圆心，2厘米为半径画出搜索范围，如下图所示：<br>$3.14\\times 400^2$<br>＝3.14×160000<br>＝502400（平方米）<br>502400÷10000＝50.24（公顷）<br><img src=\"assets/images/img_docx_df23be26f38b.png\" data-cx=\"6118600\" data-cy=\"2700555\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">"
   },
   {
     "id": "g6_up_94",
@@ -1332,7 +1332,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "<img src=\"assets/images/img_docx_45ccc1fb1baf.png\" data-cx=\"2952750\" data-cy=\"1285875\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
     "analysis": "根据图可知，1厘米相当于10米，即30米在图上画3厘米，40米在图上画4厘米，20米在图上画2厘米；根据地图上的方向，上北下南左西右东，东偏南30°，是从东的方向往南转30°，然后画3厘米，之后在这个位置向东走40米，就是向右画4厘米，之后在往南偏西45°方向，也就是从南面往西的方向偏45°，再画2厘米的线段长即可。",
-    "detail": "作图略"
+    "detail": "图上1厘米代表实际10米，各段图上距离分别为：$30\\div 10=3$（厘米）、$40\\div 10=4$（厘米）、$20\\div 10=2$（厘米）。从起点出发先向东偏南30°方向画3厘米，再向正东方向画4厘米，最后向南偏西45°方向画2厘米到达终点。作图见参考答案。"
   },
   {
     "id": "g6_up_95",
@@ -1367,8 +1367,8 @@ window.QUESTION_BANK = [
     "stem": "王老师家在学校东偏北60°的方向上，且距离学校45千米。请你在平面图上确定王老师家的位置。（1厘米表示15千米）<br><img src=\"assets/images/img_docx_867c7fc40fc5.png\" data-cx=\"2771775\" data-cy=\"2628900\" style=\"width:165px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
     "options": [],
     "answer": "见详解",
-    "analysis": "由题意可知，图上1厘米表示15千米，则王老师家到学校的距离为45÷15＝3厘米，再根据“上北下南，左西右东”及角度信息作图即可。<br>",
-    "detail": "45÷15＝3（厘米）<br>如图所示：<br><img src=\"assets/images/img_docx_219ec104a31f.png\" data-cx=\"2771775\" data-cy=\"2628900\" style=\"width:165px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br><br>【点睛】<br>本题考查方向和位置，明确“上北下南，左西右东”及角度信息是解题的关键。"
+    "analysis": "由题意可知，图上1厘米表示15千米，则王老师家到学校的距离为45÷15＝3厘米，再根据“上北下南，左西右东”及角度信息作图即可。",
+    "detail": "45÷15＝3（厘米）<br>如图所示：<br><img src=\"assets/images/img_docx_219ec104a31f.png\" data-cx=\"2771775\" data-cy=\"2628900\" style=\"width:165px;max-width:100%;height:auto\" class=\"block my-2 rounded\">"
   },
   {
     "id": "g6_2_2",
@@ -1388,8 +1388,8 @@ window.QUESTION_BANK = [
       "D. 西偏南55°"
     ],
     "answer": "B",
-    "analysis": "一个事物在另一个事物的某个方向一定度数的位置，那么另一个事物在这个事物相对的方向相同度数的位置，据此解答即可。<br>",
-    "detail": "我国最新型隐形战斗机歼－20向东偏北35°方向飞行，接到指令后改向相反方向飞行，现在的飞行方向是西偏南35°。<br>故答案为：B<br>【点睛】<br>此题考查根据方向和角度确定位置，确定位置时，方向和角度一定要对应。"
+    "analysis": "一个事物在另一个事物的某个方向一定度数的位置，那么另一个事物在这个事物相对的方向相同度数的位置，据此解答即可。",
+    "detail": "我国最新型隐形战斗机歼－20向东偏北35°方向飞行，接到指令后改向相反方向飞行，现在的飞行方向是西偏南35°。<br>故答案为：B"
   },
   {
     "id": "g6_2_3",
@@ -1409,8 +1409,8 @@ window.QUESTION_BANK = [
       "D. 北偏西60°"
     ],
     "answer": "B",
-    "analysis": "在地图上的方位是上北，下南，左西，右东；西南和东北相对，西北和东南相对，据此解答。<br>",
-    "detail": "由分析可得：学校在小红家北偏东60°方向上。<br>故答案为：B<br>【点睛】<br>本题主要考查方向的辨别，注意掌握基本方位的辨别法。"
+    "analysis": "在地图上的方位是上北，下南，左西，右东；西南和东北相对，西北和东南相对，据此解答。",
+    "detail": "由图可知，学校在小红家东偏北30°方向上；因为正东与正北夹角为 $90^\\circ$，所以 $90^\\circ - 30^\\circ = 60^\\circ$，即学校也在小红家北偏东60°方向上。<br>故答案为：B"
   },
   {
     "id": "g6_2_9",
@@ -1425,8 +1425,8 @@ window.QUESTION_BANK = [
     "stem": "根据下面的描述，完成下列各题。<br>（1）商场在小玲家（　　）方向（　　）米处。<br>（2）小红家在小玲家南偏西45°方向600米处，请你在图中标出小红家的位置。<br>（3）请你描述小玲从书店出发回家所走的路线：小玲从书店出发，沿东偏北45°方向走400米到商场，再沿（　　）到小玲家。<br>（4）小玲从书店回家每分钟走70米，那么她从书店回到家需要步行（　　）分钟。<br><img src=\"assets/images/img_docx_fbdaa8ec8ca0.png\" data-cx=\"3476625\" data-cy=\"2186136\" style=\"width:220px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
     "options": [],
     "answer": "（1）西偏北30°；1000；<br>（2）见详解<br>（3）东偏南30°方向走1000米；<br>（4）20",
-    "analysis": "（1）西偏北30°；1000；<br>（2）见详解<br>（3）东偏南30°方向走1000米；<br>（4）20<br><br><br>以图上的“上北下南，左西右东”为准，图例表示图上1厘米相当于实际距离200米。<br>（1）以小玲家为观测点，商场在小玲家的西偏北30°方向，与小玲家相距（200×5）米；<br>（2）在小玲家南偏西45°方向上画600÷200＝3厘米长的线段，即是小红家；<br>（3）描述路线时，注意起始点与目的地，起始点是观测点，在地图上按照“上北下南，左西右东”确定方向，用方向和距离描述路线。<br>（4）从图中可知，书店与小玲家相距（200×7）米，根据“时间＝路程÷速度”，即可求出她从书店回到家需要步行的时间。<br>",
-    "detail": "<br>（1）200×5＝1000（米）<br>商场在小玲家西偏北30°方向1000米处。<br>（2）600÷200＝3（厘米）<br>如图：<br><img src=\"assets/images/img_docx_c4be0baed6f4.png\" data-cx=\"3476625\" data-cy=\"2266950\" style=\"width:220px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（3）小玲从书店出发回家所走的路线：小玲从书店出发，沿东偏北45°方向走400米到商场，再沿东偏南30°方向走1000米到小玲家。<br>（4）200×（2＋5）<br>＝200×7<br>＝1400（米）<br>1400÷70＝20（分钟）<br>她从书店回到家需要步行20分钟。<br>【点睛】<br>本题考查方向与位置的知识以及行程问题，找准观测点，根据方向、角度和距离确定物体的位置及描述路线，利用速度、时间、路程之间的关系解答。"
+    "analysis": "以图上的“上北下南，左西右东”为准，图例表示图上1厘米相当于实际距离200米。<br>（1）以小玲家为观测点，商场在小玲家的西偏北30°方向，与小玲家相距（200×5）米；<br>（2）在小玲家南偏西45°方向上画600÷200＝3厘米长的线段，即是小红家；<br>（3）描述路线时，注意起始点与目的地，起始点是观测点，在地图上按照“上北下南，左西右东”确定方向，用方向和距离描述路线。<br>（4）从图中可知，书店与小玲家相距（200×7）米，根据“时间＝路程÷速度”，即可求出她从书店回到家需要步行的时间。",
+    "detail": "（1）200×5＝1000（米）<br>商场在小玲家西偏北30°方向1000米处。<br>（2）600÷200＝3（厘米）<br>如图：<br><img src=\"assets/images/img_docx_c4be0baed6f4.png\" data-cx=\"3476625\" data-cy=\"2266950\" style=\"width:220px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（3）小玲从书店出发回家所走的路线：小玲从书店出发，沿东偏北45°方向走400米到商场，再沿东偏南30°方向走1000米到小玲家。<br>（4）200×（2＋5）<br>＝200×7<br>＝1400（米）<br>1400÷70＝20（分钟）<br>她从书店回到家需要步行20分钟。"
   },
   {
     "id": "g6_2_14",
@@ -1438,11 +1438,11 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "根据方向、角度和距离确定物体的位置与描述路线图",
     "chapter": "六年级上册 2. 位置与方向（二）",
-    "stem": "中国人民解放军海军在索马里海域执行为商船护航的任务，突然收到附近商船的求救信息，一艘海盗船正向他们逼近，急需救援。<br><img src=\"assets/images/img_docx_0693a7796a4c.png\" data-cx=\"3762375\" data-cy=\"3771900\" style=\"width:165px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（1）海盗船在商船的（　　）偏（　　）（　　）方向上，距离是（　　）海里；军舰在商船的（　　）偏（　　）（　　）方向上，距离是（　　）海里。<br>（2）军舰航速为70海里/时，商船航速为30海里/时，军舰全速靠近商船的同时，命令商船也急速向军舰靠近，经过（　　）小时，军舰和商船相遇。<br>（3）一艘搜救船在商船的北偏西$20^\\circ$方向400海里处，请在图中表示出搜救船的位置。",
+    "stem": "中国人民解放军海军在索马里海域执行为商船护航的任务，突然收到附近商船的求救信息，一艘海盗船正向他们逼近，急需救援。<br><img src=\"assets/images/img_docx_0693a7796a4c.png\" data-cx=\"3762375\" data-cy=\"3771900\" style=\"width:165px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（1）海盗船在商船的（　　）偏（　　）（　　）方向上，距离是（　　）海里；军舰在商船的（　　）偏（　　）（　　）方向上，距离是（　　）海里。<br>（2）军舰航速为70海里/时，商船航速为30海里/时，军舰全速靠近商船的同时，命令商船也急速向军舰靠近，经过（　　）小时，军舰和商船相遇。<br>（3）一艘搜救船在商船的北偏西20°方向400海里处，请在图中表示出搜救船的位置。",
     "options": [],
     "answer": "（1）南；西；30°；300；东；北；40°；700；（2）7；（3）见详解",
-    "analysis": "（1）根据平面图上方向的规定：上北下南，左西右东，以商船为观测点即可确定海盗船、军舰的方向；再量出商船到海盗船、商船到军舰的图上距离，根据图中所标注的比例尺即可求出对应的实际距离。<br>（2）根据相遇时间＝路程÷速度和即可求出经过几小时相遇。<br>（3）图上距离1厘米表示实际距离100海里，据此即可分别求出它们之间的图上距离，再根据它们之间方向关系，即可在图上标出搜救船的位置。<br>",
-    "detail": "（1）3×100＝300（海里）<br>7×100＝700（海里）<br>海盗船在商船的南偏西30°方向上，距离是300海里；军舰在商船的东偏北40°方向上，距离是700海里。<br>（2）700÷（30＋70）<br>＝700÷100<br>＝7（小时）<br>经过7小时，军舰和商船相遇。<br>（3）400÷100＝4（厘米）<br>如图：<br><img src=\"assets/images/img_docx_7e272f374798.png\" data-cx=\"3762375\" data-cy=\"3771900\" style=\"width:165px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br><br>【点睛】<br>此题主要考查依据方向（角度）和距离确定物体位置的方法。"
+    "analysis": "（1）根据平面图上方向的规定：上北下南，左西右东，以商船为观测点即可确定海盗船、军舰的方向；再量出商船到海盗船、商船到军舰的图上距离，根据图中所标注的比例尺即可求出对应的实际距离。<br>（2）根据相遇时间＝路程÷速度和即可求出经过几小时相遇。<br>（3）图上距离1厘米表示实际距离100海里，据此即可分别求出它们之间的图上距离，再根据它们之间方向关系，即可在图上标出搜救船的位置。",
+    "detail": "（1）3×100＝300（海里）<br>7×100＝700（海里）<br>海盗船在商船的南偏西30°方向上，距离是300海里；军舰在商船的东偏北40°方向上，距离是700海里。<br>（2）700÷（30＋70）<br>＝700÷100<br>＝7（小时）<br>经过7小时，军舰和商船相遇。<br>（3）400÷100＝4（厘米）<br>如图：<br><img src=\"assets/images/img_docx_7e272f374798.png\" data-cx=\"3762375\" data-cy=\"3771900\" style=\"width:165px;max-width:100%;height:auto\" class=\"block my-2 rounded\">"
   },
   {
     "id": "g6_3_87",
@@ -1457,8 +1457,8 @@ window.QUESTION_BANK = [
     "stem": "按要求在图中确定文化馆、图书馆、银行的位置。<br><img src=\"assets/images/img_docx_6779a0d36e18.png\" data-cx=\"2400300\" data-cy=\"1581150\" style=\"width:220px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（1）文化馆在超市正东方向400m处。<br>（2）图书馆在超市东偏北30°方向，离超市600m处。<br>（3）银行在超市（　　）方向200米处。",
     "options": [],
     "answer": "（1）（2）见详解；<br>（3）西偏北45°",
-    "analysis": "（1）图上每个单位长度表示200m，以超市为观测点，根据“上北下南，左西右东”在超市正东方向截取400÷200＝2个单位长度，终点处标注文化馆；<br>（2）在超市正东偏北30°方向上截取600÷200＝3个单位长度，标出角度，终点处标注图书馆；<br>（3）由图上角度可知，银行在超市正西偏北45°方向或正北偏西45°方向，距离超市200米处。<br>",
-    "detail": "（1）（2）<img src=\"assets/images/img_docx_f7fb4fe4f8e8.png\" data-cx=\"2409825\" data-cy=\"1581150\" style=\"width:220px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（3）银行在超市西偏北45°方向200米处。<br>【点睛】<br>掌握根据方向、角度、距离确定物体位置的方法是解答题目的关键。"
+    "analysis": "（1）图上每个单位长度表示200m，以超市为观测点，根据“上北下南，左西右东”在超市正东方向截取400÷200＝2个单位长度，终点处标注文化馆；<br>（2）在超市东偏北30°方向上截取600÷200＝3个单位长度，标出角度，终点处标注图书馆；<br>（3）由图上角度可知，银行在超市西偏北45°方向或北偏西45°方向，距离超市200米处。",
+    "detail": "（1）（2）<img src=\"assets/images/img_docx_f7fb4fe4f8e8.png\" data-cx=\"2409825\" data-cy=\"1581150\" style=\"width:220px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（3）银行在超市西偏北45°方向200米处。"
   },
   {
     "id": "g6_3_88",
@@ -1473,8 +1473,8 @@ window.QUESTION_BANK = [
     "stem": "小明家在学校的（　　）偏（　　）30°方向距离（　　）m处。<br><img src=\"assets/images/img_docx_39c225d05e0e.png\" data-cx=\"3209925\" data-cy=\"1524000\" style=\"width:280px;max-width:100%;height:auto\" class=\"block my-2 rounded\">",
     "options": [],
     "answer": "东；北；900",
-    "analysis": "先根据图上一个单位长度表示实际的300m，计算出小明家离学校的实际距离。再以学校为观测点，看夹角与方向，根据上北下南，左西右东判断方向。据此解答。<br>",
-    "detail": "从图上可知，一个单位长度表示实际的300m，小明家离学校有3个单位长度，实际距离是：<br>300×3＝900（m）<br>所以小明家在学校的东偏北30°方向距离900m处。<br>【点睛】<br>找准观测点，根据方向和距离确定物体的位置。注意图上标明的1个单位长度代表实际的米数。"
+    "analysis": "先根据图上一个单位长度表示实际的300m，计算出小明家离学校的实际距离。再以学校为观测点，看夹角与方向，根据上北下南，左西右东判断方向。据此解答。",
+    "detail": "从图上可知，一个单位长度表示实际的300m，小明家离学校有3个单位长度，实际距离是：<br>300×3＝900（m）<br>所以小明家在学校的东偏北30°方向距离900m处。"
   },
   {
     "id": "g6_3_89",
@@ -1488,25 +1488,25 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 2. 位置与方向（二）",
     "stem": "填一填，说一说。<br><img src=\"assets/images/img_docx_b515d3781f02.png\" data-cx=\"1790700\" data-cy=\"1552575\" style=\"width:165px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（1）书店在李老师家的（　　）偏（　　）（　　）°方向上，距离是（　　）米。<br>（2）王老师家在李老师家的西偏北30°方向上，距离是300米，在图上标出王老师家的位置。",
     "options": [],
-    "answer": "（1）东，北，35°，200；",
-    "analysis": "（1）东，北，35°，200；<br>（2）<img src=\"assets/images/img_docx_81524e91b543.png\" data-cx=\"2019300\" data-cy=\"1552575\" style=\"width:208px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br><br><br>根据“上北下南，左西右东”以及比例尺确定物体的位置即可解答。<br>",
-    "detail": "<br>由分析得，<br>（1）书店在李老师家的东偏北35°方向上，距离是200米。<br>（2）300÷100＝3（段）<br>画图略。<br>【点睛】<br>此题考查的是位置与方向，掌握“上北下南，左西右东”以及比例尺确定物体的位置是解题关键。"
+    "answer": "（1）东；北；35；200；（2）见详解",
+    "analysis": "根据“上北下南，左西右东”以及比例尺确定物体的位置即可解答。",
+    "detail": "（1）书店在李老师家的东偏北35°方向上，距离是200米。<br>（2）$300\\div 100=3$（段），以李老师家为观测点，向西偏北30°方向画3段标出王老师家，如图：<br><img src=\"assets/images/img_docx_81524e91b543.png\" data-cx=\"2019300\" data-cy=\"1552575\" style=\"width:208px;max-width:100%;height:auto\" class=\"block my-2 rounded\">"
   },
   {
     "id": "g6_3_90",
     "number": 12,
     "origNumber": 90,
     "sectionNumber": 90,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "中等",
     "knowledge": "根据方向、角度和距离确定物体的位置与描述路线图",
     "chapter": "六年级上册 2. 位置与方向（二）",
     "stem": "学校在超市东偏北65°方向上，超市在学校西偏南25°方向上。（　　）",
     "options": [],
     "answer": "×",
-    "analysis": "一个事物在另一个事物的某个方向一定度数的位置，那么另一个事物在这个事物相对的方向相同度数的位置，由此解答即可。<br>",
-    "detail": "学校在超市东偏北65°方向上，超市在学校西偏南65°方向上。原题说法错误。<br>故答案为：×。<br>【点睛】<br>确定位置时，方向和角度一定要对应。"
+    "analysis": "一个事物在另一个事物的某个方向一定度数的位置，那么另一个事物在这个事物相对的方向相同度数的位置，由此解答即可。",
+    "detail": "学校在超市东偏北65°方向上，超市在学校西偏南65°方向上。原题说法错误。<br>故答案为：×。"
   },
   {
     "id": "g6_3_91",
@@ -1518,11 +1518,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "根据方向、角度和距离确定物体的位置与描述路线图",
     "chapter": "六年级上册 2. 位置与方向（二）",
-    "stem": "根据路线图填空。<br><img src=\"assets/images/img_docx_f2f2c05637c7.png\" data-cx=\"3943350\" data-cy=\"1481138\" style=\"width:280px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（1）从小刚家向（　　）偏（　　）（　　）゜走（　　）米到达广场。<br>（2）从银行向（　　）偏（　　）（　　）゜走（　　）米到达超市。<br>（3）从公园向（　　）偏（　　）（　　）゜走（　　）米到达超市。",
+    "stem": "根据路线图填空。<br><img src=\"assets/images/img_docx_f2f2c05637c7.png\" data-cx=\"3943350\" data-cy=\"1481138\" style=\"width:280px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（1）从小刚家向（　　）偏（　　）（　　）°走（　　）米到达广场。<br>（2）从银行向（　　）偏（　　）（　　）°走（　　）米到达超市。<br>（3）从公园向（　　）偏（　　）（　　）°走（　　）米到达超市。",
     "options": [],
     "answer": "东；北；30；200；东；北；15；250；北；西；40；230",
-    "analysis": "东     北     30     200     东     北     15     250     北     西     40     230<br><br><br>根据地图上的方向“上北下南，左西右东”及其他信息（角度、距离）来确定位置即可。<br>",
-    "detail": "<br>（1）从小刚家向东偏北30゜走200米到达广场。<br>（2）从银行向东偏北15゜走250米到达超市。<br>（3）从公园向北偏西40゜走230米到达超市。<br>【点睛】<br>确定位置时，方向和角度一定要对应。"
+    "analysis": "根据地图上的方向“上北下南，左西右东”及其他信息（角度、距离）来确定位置即可。",
+    "detail": "（1）从小刚家向东偏北30°走200米到达广场。<br>（2）从银行向东偏北15°走250米到达超市。<br>（3）从公园向北偏西40°走230米到达超市。"
   },
   {
     "id": "g6_3_92",
@@ -1537,24 +1537,24 @@ window.QUESTION_BANK = [
     "stem": "小明家在图书馆南偏东35°方向500米处，则图书馆在小明家（　　）方向500米处。",
     "options": [],
     "answer": "北偏西35°",
-    "analysis": "一个事物在另一个事物的某个方向一定度数的位置，那么另一个事物在这个事物相对的方向相同度数的位置。<br>",
-    "detail": "小明家在图书馆南偏东35°方向500米处，则图书馆在小明家北偏西35°方向500米处。<br>【点睛】<br>确定位置时，方向和角度一定要对应。"
+    "analysis": "一个事物在另一个事物的某个方向一定度数的位置，那么另一个事物在这个事物相对的方向相同度数的位置。",
+    "detail": "小明家在图书馆南偏东35°方向500米处，则图书馆在小明家北偏西35°方向500米处。"
   },
   {
     "id": "g6_3_93",
     "number": 15,
     "origNumber": 93,
     "sectionNumber": 93,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "根据方向、角度和距离确定物体的位置与描述路线图",
     "chapter": "六年级上册 2. 位置与方向（二）",
-    "stem": "如图是小丽以自己家为观测点，画出的一张平面图。<br><img src=\"assets/images/img_docx_986e9e2260a3.png\" data-cx=\"1638300\" data-cy=\"1800225\" style=\"width:150px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（1）汽车站在小丽家______方向______米处。<br>（2）商店在小丽家______偏______度方向______米处。<br>（3）学校在小丽家南偏西$45^\\circ$方向600米处，请标出学校的位置。",
+    "stem": "如图是小丽以自己家为观测点，画出的一张平面图。<br><img src=\"assets/images/img_docx_986e9e2260a3.png\" data-cx=\"1638300\" data-cy=\"1800225\" style=\"width:150px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br>（1）汽车站在小丽家（　　）方向（　　）米处。<br>（2）商店在小丽家（　　）偏（　　）（　　）°方向（　　）米处。<br>（3）学校在小丽家南偏西45°方向600米处，请标出学校的位置。",
     "options": [],
-    "answer": "（1）东；800；（2）北；西30；400；（3）图见详解",
-    "analysis": "<br>根据图例可知本题中的方向是上北下南左西右东，角度已知，可确定方向，根据图上距离÷比例尺＝实际距离，量出图上距离，求出实际距离，即可解答。<br>",
-    "detail": "<br>（1）东；800<br>【解析】根据地图上的方向，可得汽车站在小丽家东边，<br>因为$200\\times 4=800$（米），<br>所以汽车站在小丽家东边800米处；<br>（2）北；西30；400<br>【解析】因为$200\\times 2=400$（米）<br>所以商店在小丽家北偏西30度方向400米处；<br>（3）图见详解<br>【解析】根据学校在小丽家南偏西$45^\\circ$方向600米处，<br>因为$600\\div 200=3$（个）<br>所以学校距离小丽家在图上为3个格，<br>因此学校的位置为：<br><img src=\"assets/images/img_docx_bf9edf8f30e8.png\" data-cx=\"1638300\" data-cy=\"1800225\" style=\"width:150px;max-width:100%;height:auto\" class=\"block my-2 rounded\"><br><br>【点睛】<br>此题考查了在平面图上标出物体的位置，根据方向和距离确定物体的位置，锻炼了学生的动手操作能力。"
+    "answer": "（1）东；800；（2）北；西；30；400；（3）图见详解",
+    "analysis": "根据图例可知本题中的方向是上北下南左西右东，角度已知，可确定方向，根据图上距离÷比例尺＝实际距离，量出图上距离，求出实际距离，即可解答。",
+    "detail": "（1）根据地图上的方向，汽车站在小丽家正东方向，距离为 $200\\times 4=800$（米），所以汽车站在小丽家东方向800米处；<br>（2）$200\\times 2=400$（米），商店在小丽家北偏西30°方向400米处；<br>（3）$600\\div 200=3$（段），以小丽家为观测点，向南偏西45°方向画3段标出学校的位置，如图：<br><img src=\"assets/images/img_docx_bf9edf8f30e8.png\" data-cx=\"1638300\" data-cy=\"1800225\" style=\"width:150px;max-width:100%;height:auto\" class=\"block my-2 rounded\">"
   },
   {
     "id": "g6_3_94",
@@ -1574,8 +1574,8 @@ window.QUESTION_BANK = [
       "D. 东偏北48°方向986千米"
     ],
     "answer": "C",
-    "analysis": "根据位置的相对性可知，它们的方向相反，角度相等，距离相等，据此解答。<br>",
-    "detail": "根据位置的相对性，北京在昆明北偏东42°方向986千米，那么昆明在北京的南偏西42°方向986千米，也是西偏南48°方向986千米。<br>故答案为：C<br>【点睛】<br>掌握位置的相对性是解题的关键。"
+    "analysis": "根据位置的相对性可知，它们的方向相反，角度相等，距离相等，据此解答。",
+    "detail": "根据位置的相对性，北京在昆明北偏东42°方向986千米，那么昆明在北京的南偏西42°方向986千米，也是西偏南48°方向986千米。<br>故答案为：C"
   },
   {
     "id": "g6_up_46",
@@ -1644,7 +1644,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "“还剩$\\frac{1}{3}$”是把原来的煤的总量看作单位“1”，剩下的占原来的$\\frac{1}{3}$，“这时工厂的煤正好是原来的一半”，还是把原来的煤的总量看作单位“1”，现在的占原来的$\\frac{1}{2}$，单位“1”不变，36吨占单位“1”的（$\\frac{1}{2}$－$\\frac{1}{3}$），如下图，<img src=\"assets/images/img_docx_4a6c475b4579.png\" data-cx=\"2209800\" data-cy=\"704850\" style=\"width:232px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">求单位“1”用除法计算。",
-    "detail": "36÷（$\\frac{1}{2}$－$\\frac{1}{3}$）<br>＝36÷（$\\frac{3}{6}$－$\\frac{2}{6}$）<br>＝36÷$\\frac{1}{6}$<br>＝36×6<br>＝216（吨）"
+    "detail": "36÷（$\\frac{1}{2}$－$\\frac{1}{3}$）<br>＝36÷（$\\frac{3}{6}$－$\\frac{2}{6}$）<br>＝36÷$\\frac{1}{6}$<br>＝36×6<br>＝216（吨）<br>故答案为：D"
   },
   {
     "id": "g6_up_54",
@@ -1693,11 +1693,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "分数的乘、除法的混合运算、分数的四则混合运算、分数乘分数、分数乘小数",
     "chapter": "六年级上册 3. 分数除法与混合运算",
-    "stem": "直接写出得数。<br>$\\frac{1}{2}\\div 2=$        $\\frac{5}{6}\\times 2.4=$       $\\frac{5}{14}\\times \\frac{21}{10}=$        $\\frac{2}{7}\\times \\frac{7}{5}\\times \\frac{1}{2}=$<br>$0.9\\times \\frac{5}{18}=$      $1.5\\div \\frac{5}{3}=$       $1\\div \\frac{2}{3}+\\frac{1}{3}=$       $\\frac{5}{6}\\div \\frac{17}{12}\\times \\frac{34}{35}=$",
+    "stem": "直接写出得数。<br>$\\frac{1}{2}\\div 2=$　　　$\\frac{5}{6}\\times 2.4=$　　　$\\frac{5}{14}\\times \\frac{21}{10}=$　　　$\\frac{2}{7}\\times \\frac{7}{5}\\times \\frac{1}{2}=$<br>$0.9\\times \\frac{5}{18}=$　　　$1.5\\div \\frac{5}{3}=$　　　$1\\div \\frac{2}{3}+\\frac{1}{3}=$　　　$\\frac{5}{6}\\div \\frac{17}{12}\\times \\frac{34}{35}=$",
     "options": [],
     "answer": "$\\frac{1}{4}$；2；$\\frac{3}{4}$；$\\frac{1}{5}$<br>$\\frac{1}{4}$；0.9；$\\frac{11}{6}$；$\\frac{4}{7}$",
-    "analysis": "",
-    "detail": "略"
+    "analysis": "根据分数乘除法与混合运算法则口算：除法转化为乘倒数后能约分的先约分，含加减与除法的式子先算除法再算加法。",
+    "detail": "$\\frac{1}{2}\\div 2=\\frac{1}{4}$；$\\frac{5}{6}\\times 2.4=2$；$\\frac{5}{14}\\times \\frac{21}{10}=\\frac{3}{4}$；$\\frac{2}{7}\\times \\frac{7}{5}\\times \\frac{1}{2}=\\frac{1}{5}$；<br>$0.9\\times \\frac{5}{18}=\\frac{1}{4}$；$1.5\\div \\frac{5}{3}=0.9$；$1\\div \\frac{2}{3}+\\frac{1}{3}=\\frac{3}{2}+\\frac{1}{3}=\\frac{11}{6}$；$\\frac{5}{6}\\div \\frac{17}{12}\\times \\frac{34}{35}=\\frac{4}{7}$。"
   },
   {
     "id": "g6_up_61",
@@ -1761,7 +1761,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "5；$\\frac{1}{5}$",
     "analysis": "求30个$\\frac{1}{6}$是多少，就是求30个$\\frac{1}{6}$相加的和，根据乘法的意义：求几个相同的加数的和的简便运算，用$\\frac{1}{6}$×30解答；<br>求$\\frac{2}{5}$是多少的2倍，用$\\frac{2}{5}$÷2解答。",
-    "detail": "$\\frac{1}{6}$×30＝5<br>$\\frac{2}{5}$÷2<br>＝$\\frac{2}{5}$×$\\frac{1}{2}$<br>＝$\\frac{1}{5}$<br>30个$\\frac{1}{6}$是6，$\\frac{2}{5}$是$\\frac{1}{5}$的2倍。"
+    "detail": "$\\frac{1}{6}$×30＝5<br>$\\frac{2}{5}$÷2<br>＝$\\frac{2}{5}$×$\\frac{1}{2}$<br>＝$\\frac{1}{5}$<br>30个$\\frac{1}{6}$是5，$\\frac{2}{5}$是$\\frac{1}{5}$的2倍。"
   },
   {
     "id": "g6_3_11",
@@ -1792,8 +1792,8 @@ window.QUESTION_BANK = [
     "stem": "直接写出得数。<br>①127＋65＝<br>②1÷$\\frac{8}{7}$＝<br>③$\\frac{11}{36}$×$\\frac{24}{33}$＝<br>④1－$\\frac{9}{10}$＝<br>⑤$\\frac{1}{3}$÷12＝<br>⑥$\\frac{11}{13}$×0＝<br>⑦$\\frac{3}{4}$÷$\\frac{8}{9}$＝<br>⑧1.2×$\\frac{5}{6}$＝",
     "options": [],
     "answer": "①192；②$\\frac{7}{8}$；③$\\frac{2}{9}$；④$\\frac{1}{10}$<br>⑤$\\frac{1}{36}$；⑥0；⑦$\\frac{27}{32}$；⑧1",
-    "analysis": "",
-    "detail": "略"
+    "analysis": "根据整数加减法、分数乘除法及小数乘分数的运算法则逐题口算，除以一个分数等于乘它的倒数，任何数乘 $0$ 得 $0$。",
+    "detail": "① $127+65=192$；② $1\\div \\frac{8}{7}=\\frac{7}{8}$；③ $\\frac{11}{36}\\times \\frac{24}{33}=\\frac{2}{9}$；④ $1-\\frac{9}{10}=\\frac{1}{10}$；<br>⑤ $\\frac{1}{3}\\div 12=\\frac{1}{36}$；⑥ $\\frac{11}{13}\\times 0=0$；⑦ $\\frac{3}{4}\\div \\frac{8}{9}=\\frac{27}{32}$；⑧ $1.2\\times \\frac{5}{6}=1$。"
   },
   {
     "id": "g6_up_72",
@@ -1894,7 +1894,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "乘积为1的两个数互为倒数，可用1除以0.5，求得0.5的倒数。",
-    "detail": "1÷0.5＝2"
+    "detail": "1÷0.5＝2<br>故答案为：C"
   },
   {
     "id": "g6_3_18",
@@ -1906,11 +1906,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "解分数方程与方程应用",
     "chapter": "六年级上册 3. 分数除法与混合运算",
-    "stem": "解下列方程。<br>$x\\div \\frac{16}{5}=3\\frac{1}{8}$<br>$\\left(3-\\frac{6}{7}\\right)x=\\frac{3}{14}$",
+    "stem": "解下列方程。<br>（1）$x\\div \\frac{16}{5}=3\\frac{1}{8}$<br>（2）$\\left(3-\\frac{6}{7}\\right)x=\\frac{3}{14}$",
     "options": [],
     "answer": "$x=10$；$x=\\frac{1}{10}$",
-    "analysis": "$x=10$；$x=\\frac{1}{10}$<br><br><br>等式的性质2：等式两边乘同一个数，或除以同一个不为0的数，左右两边仍然相等；据此计算。<br>",
-    "detail": "<br>（1）$x\\div \\frac{16}{5}=3\\frac{1}{8}$<br>解：$x\\div \\frac{16}{5}\\times \\frac{16}{5}=3\\frac{1}{8}\\times \\frac{16}{5}$<br>$x=\\frac{25}{8}\\times \\frac{16}{5}$<br>$x=10$<br>（2）$\\left(3-\\frac{6}{7}\\right)x=\\frac{3}{14}$<br>解：$\\frac{15}{7}x=\\frac{3}{14}$<br>$\\frac{15}{7}x\\div \\frac{15}{7}=\\frac{3}{14}\\div \\frac{15}{7}$<br>$x=\\frac{3}{14}\\times \\frac{7}{15}$<br>$x=\\frac{1}{10}$"
+    "analysis": "等式的性质2：等式两边乘同一个数，或除以同一个不为0的数，左右两边仍然相等；据此计算。",
+    "detail": "（1）$x\\div \\frac{16}{5}=3\\frac{1}{8}$<br>解：$x\\div \\frac{16}{5}\\times \\frac{16}{5}=3\\frac{1}{8}\\times \\frac{16}{5}$<br>$x=\\frac{25}{8}\\times \\frac{16}{5}$<br>$x=10$<br>（2）$\\left(3-\\frac{6}{7}\\right)x=\\frac{3}{14}$<br>解：$\\frac{15}{7}x=\\frac{3}{14}$<br>$\\frac{15}{7}x\\div \\frac{15}{7}=\\frac{3}{14}\\div \\frac{15}{7}$<br>$x=\\frac{3}{14}\\times \\frac{7}{15}$<br>$x=\\frac{1}{10}$"
   },
   {
     "id": "g6_up_88",
@@ -1954,11 +1954,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "解分数方程",
     "chapter": "六年级上册 3. 分数除法与混合运算",
-    "stem": "解方程。<br>$\\frac{13}{15}x=39$<br>$x-\\frac{1}{4}x=60$<br>$\\frac{5}{7}x+\\frac{2}{7}=\\frac{9}{4}$",
+    "stem": "解方程。<br>（1）$\\frac{13}{15}x=39$<br>（2）$x-\\frac{1}{4}x=60$<br>（3）$\\frac{5}{7}x+\\frac{2}{7}=\\frac{9}{4}$",
     "options": [],
     "answer": "$x=45$；$x=80$；$x=\\frac{11}{4}$",
     "analysis": "第一题根据等式性质2在等式左右两侧同时除以$\\frac{13}{15}$计算出未知数的值。<br>第二题先计算出左侧是$\\frac{3}{4}x$，再根据等式性质2两侧同时除以$\\frac{3}{4}$计算出未知数的值。<br>第三题先根据等式性质1在等式左右两侧同时减$\\frac{2}{7}$，再根据等式性质2两侧同时除以$\\frac{5}{7}$计算出未知数的值。",
-    "detail": "$\\frac{13}{15}x=39$<br>$解: \\frac{13}{15}x\\div \\frac{13}{15}=39\\div \\frac{13}{15}$<br>$x=39\\times \\frac{15}{13}$<br>$x=45$<br>$x-\\frac{1}{4}x=60$<br>$解:\\frac{3}{4}x=60$<br>$\\frac{3}{4}x\\div \\frac{3}{4}=60\\div \\frac{3}{4}$<br>$x=60\\times \\frac{4}{3}$<br>$x=80$<br>$\\frac{5}{7}x+\\frac{2}{7}=\\frac{9}{4}$<br>$解:\\frac{5}{7}x+\\frac{2}{7}-\\frac{2}{7}=\\frac{9}{4}-\\frac{2}{7}$<br>$\\frac{5}{7}x=\\frac{55}{28}$<br>$\\frac{5}{7}x\\div \\frac{5}{7}=\\frac{55}{28}\\div \\frac{5}{7}$<br>$x=\\frac{55}{28}\\times \\frac{7}{5}$<br>$x=\\frac{11}{4}$"
+    "detail": "$\\frac{13}{15}x=39$<br>解：$\\frac{13}{15}x\\div \\frac{13}{15}=39\\div \\frac{13}{15}$<br>$x=39\\times \\frac{15}{13}$<br>$x=45$<br>$x-\\frac{1}{4}x=60$<br>解：$\\frac{3}{4}x=60$<br>$\\frac{3}{4}x\\div \\frac{3}{4}=60\\div \\frac{3}{4}$<br>$x=60\\times \\frac{4}{3}$<br>$x=80$<br>$\\frac{5}{7}x+\\frac{2}{7}=\\frac{9}{4}$<br>解：$\\frac{5}{7}x+\\frac{2}{7}-\\frac{2}{7}=\\frac{9}{4}-\\frac{2}{7}$<br>$\\frac{5}{7}x=\\frac{55}{28}$<br>$\\frac{5}{7}x\\div \\frac{5}{7}=\\frac{55}{28}\\div \\frac{5}{7}$<br>$x=\\frac{55}{28}\\times \\frac{7}{5}$<br>$x=\\frac{11}{4}$"
   },
   {
     "id": "g6_up_100",
@@ -1995,7 +1995,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "把这批零件看作单位“1”，根据工作效率＝工作总量÷工作时间，求得师傅和徒弟各自的工作效率，然后根据工作时间＝工作总量÷工作效率和，求得两人合作完成这批零件需要的时间。<br>",
-    "detail": "1÷（$\\frac{1}{4}+\\frac{1}{6}$）<br>＝1÷$\\frac{5}{12}$<br>＝1×$\\frac{12}{5}$<br>＝2.4（天）<br>两人合作要2.4天，列式为1÷（$\\frac{1}{4}+\\frac{1}{6}$）。<br>故答案为：D<br>【点睛】<br>本题主要考查了工程问题，熟记相关公式是解答本题的关键。"
+    "detail": "1÷（$\\frac{1}{4}+\\frac{1}{6}$）<br>＝1÷$\\frac{5}{12}$<br>＝1×$\\frac{12}{5}$<br>＝2.4（天）<br>两人合作要2.4天，列式为1÷（$\\frac{1}{4}+\\frac{1}{6}$）。<br>故答案为：D"
   },
   {
     "id": "g6_2_13",
@@ -2011,7 +2011,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\frac{40}{9}$天；（2）4000米",
     "analysis": "（1）把这条公路看作单位“1”，根据工作效率＝工作总量÷工作时间，求得甲队和乙队各自的工作效率，然后根据工作时间＝工作总量÷工作效率和，求得两队合作修完公路需要的时间。<br>（2）已知甲队修了$\\frac{3}{5}$，则乙队修了（1－$\\frac{3}{5}$），又已知乙队修了1600米，根据分数除法的意义，用$1600\\div (1-\\frac{3}{5})$即可求出公路的长度。<br>",
-    "detail": "（1）1÷8＝$\\frac{1}{8}$<br>1÷10＝$\\frac{1}{10}$<br>$1\\div (\\frac{1}{8}+\\frac{1}{10})$<br>$=1\\div \\frac{9}{40}$<br>$=\\frac{40}{9}$（天）<br>答：如果两队合作，$\\frac{40}{9}$天能修完。<br>（2）$1600\\div (1-\\frac{3}{5})$<br>$=1600\\div \\frac{2}{5}$<br>$=4000$（米）<br>答：这条公路长4000米。<br>【点睛】<br>本题主要考查了工程问题和分数除法的应用，熟记工作效率、工作总量、工作时间三者之间的关系是解题的关键。"
+    "detail": "（1）1÷8＝$\\frac{1}{8}$<br>1÷10＝$\\frac{1}{10}$<br>$1\\div (\\frac{1}{8}+\\frac{1}{10})$<br>$=1\\div \\frac{9}{40}$<br>$=\\frac{40}{9}$（天）<br>答：如果两队合作，$\\frac{40}{9}$天能修完。<br>（2）$1600\\div (1-\\frac{3}{5})$<br>$=1600\\div \\frac{2}{5}$<br>$=4000$（米）<br>答：这条公路长4000米。"
   },
   {
     "id": "g6_3_24",
@@ -2023,7 +2023,7 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "解分数方程与方程应用",
     "chapter": "六年级上册 3. 分数除法与混合运算",
-    "stem": "解方程。<br>5x＝$\\frac{20}{19}$<br>$\\frac{2}{3}$x÷$\\frac{9}{10}$＝20<br>$\\frac{6}{7}$x－6＝18",
+    "stem": "解方程。<br>（1）$5x=\\frac{20}{19}$<br>（2）$\\frac{2}{3}x\\div \\frac{9}{10}=20$<br>（3）$\\frac{6}{7}x-6=18$",
     "options": [],
     "answer": "x＝$\\frac{4}{19}$；x＝27；x＝28",
     "analysis": "根据等式的性质解方程即可。<br>",
@@ -2048,7 +2048,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "互为倒数的两个数的乘积为1；求分数的倒数，即颠倒分子和分母的位置即可。<br>",
-    "detail": "由分析可知：<br>$\\frac{1}{8}$和8互为倒数。<br>故答案为：B<br>【点睛】<br>本题考查倒数，明确倒数的定义是解题的关键。"
+    "detail": "由分析可知：<br>$\\frac{1}{8}$和8互为倒数。<br>故答案为：B"
   },
   {
     "id": "g6_2_19",
@@ -2069,7 +2069,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据倒数的定义：乘积是1的两个数互为倒数，则xy＝1，然后代入计算。<br>",
-    "detail": "2xy＋5<br>＝2×1＋5<br>＝2＋5<br>＝7<br>故答案为：C<br>【点睛】<br>本题考查了倒数的认识和应用。"
+    "detail": "2xy＋5<br>＝2×1＋5<br>＝2＋5<br>＝7<br>故答案为：C"
   },
   {
     "id": "g6_2_21",
@@ -2085,7 +2085,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{8}{5}$；$\\frac{1}{3}$",
     "analysis": "乘积是1的两个数互为倒数。<br>求一个真分数或假分数的倒数，只需要将分子、分母交换位置即可。<br>求整数（0除外）的倒数时，先把整数看作分母是1的假分数再交换分子、分母的位置。<br>",
-    "detail": "$\\frac{5}{8}$的倒数是$\\frac{8}{5}$；$\\frac{1}{3}$的倒数是3。<br>【点睛】<br>掌握倒数的意义及求倒数的方法是解题的关键。"
+    "detail": "$\\frac{5}{8}$的倒数是$\\frac{8}{5}$；$\\frac{1}{3}$的倒数是3。"
   },
   {
     "id": "g6_2_24",
@@ -2101,7 +2101,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{3}{4}$；$\\frac{1}{2}$",
     "analysis": "根据倒数的定义：乘积是1的两个数互为倒数，例如：如果a、b不为0，a×b＝1，则a、b互为倒数；据此解答。<br>",
-    "detail": "1÷$1\\frac{1}{3}$＝$\\frac{3}{4}$<br>最小的质数是2，<br>1÷2＝$\\frac{1}{2}$<br>最小的质数的倒数是$\\frac{1}{2}$。<br>【点睛】<br>本题考查了最小的质数以及倒数的认识。"
+    "detail": "1÷$1\\frac{1}{3}$＝$\\frac{3}{4}$<br>最小的质数是2，<br>1÷2＝$\\frac{1}{2}$<br>最小的质数的倒数是$\\frac{1}{2}$。"
   },
   {
     "id": "g6_2_31",
@@ -2113,7 +2113,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "解分数方程与方程应用",
     "chapter": "六年级上册 3. 分数除法与混合运算",
-    "stem": "解方程。<br>$5x=\\frac{15}{8}$<br>$\\frac{2}{3}x\\div \\frac{1}{6}=12$",
+    "stem": "解方程。<br>（1）$5x=\\frac{15}{8}$<br>（2）$\\frac{2}{3}x\\div \\frac{1}{6}=12$",
     "options": [],
     "answer": "$x=\\frac{3}{8}$；$x=3$",
     "analysis": "（1）利用等式的性质2，方程两边同时除以5；<br>（2）先利用等式的性质2，方程两边同时乘$\\frac{1}{6}$，方程两边再同时除以$\\frac{2}{3}$。<br>",
@@ -2149,7 +2149,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "10",
     "analysis": "可以把挖一条水渠的工作总量看做单位“1”，除以王伯伯、李叔叔两人的工作效率之和，就得到完成的工作时间。<br>",
-    "detail": "1÷（$\\frac{1}{30}$＋$\\frac{1}{15}$）<br>＝1÷$\\frac{1}{10}$<br>＝10（天）<br>【点睛】<br>本题属于工程问题，这类问题中的工作总量通常都是单位“1”，而工作效率是分子为1的分数，可以应用总量、效率、时间三者的关系进行解答。"
+    "detail": "1÷（$\\frac{1}{30}$＋$\\frac{1}{15}$）<br>＝1÷$\\frac{1}{10}$<br>＝10（天）"
   },
   {
     "id": "g6_2_51",
@@ -2170,7 +2170,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "将路总长度，即工作总量看作单位“1”，时间分之一可以看作效率，1÷两队效率和＝合作天数，据此分析。<br>",
-    "detail": "1÷（$\\frac{1}{5}$＋$\\frac{1}{7}$）<br>＝1÷$\\frac{12}{35}$<br><br>＝1×$\\frac{35}{12}$<br>＝$\\frac{35}{12}$（天）<br>两队合修$\\frac{35}{12}$天完成。<br>故答案为：D<br>【点睛】<br>关键是理解工作效率、工作时间、工作总量之间的关系。"
+    "detail": "1÷（$\\frac{1}{5}$＋$\\frac{1}{7}$）<br>＝1÷$\\frac{12}{35}$<br>＝1×$\\frac{35}{12}$<br>＝$\\frac{35}{12}$（天）<br>两队合修$\\frac{35}{12}$天完成。<br>故答案为：D"
   },
   {
     "id": "g6_2_57",
@@ -2182,11 +2182,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "分数四则混合运算与分数除法应用",
     "chapter": "六年级上册 3. 分数除法与混合运算",
-    "stem": "计算下面各题，能简算的要简算。<br>3.7×$\\frac{6}{5}$＋1.3÷$\\frac{5}{6}$<br>（$\\frac{3}{4}$－$\\frac{2}{9}$）×3.6<br>$\\frac{4}{5}$＋$\\frac{2}{3}$÷（$\\frac{5}{6}$－$\\frac{1}{2}$）",
+    "stem": "计算下面各题，能简算的要简算。<br>（1）3.7×$\\frac{6}{5}$＋1.3÷$\\frac{5}{6}$<br>（2）（$\\frac{3}{4}$－$\\frac{2}{9}$）×3.6<br>（3）$\\frac{4}{5}$＋$\\frac{2}{3}$÷（$\\frac{5}{6}$－$\\frac{1}{2}$）",
     "options": [],
-    "answer": "6；1.9；$\\frac{46}{45}$",
-    "analysis": "6；1.9；$\\frac{46}{45}$<br><br><br>（1）化除法为乘法，然后运用乘法分配律进行计算即可；<br>（2）运用乘法分配律进行计算即可；<br>（3）先算小括号里面的减法，再算除法，最后算加法即可。<br>",
-    "detail": "<br>3.7×$\\frac{6}{5}$＋1.3÷$\\frac{5}{6}$<br>＝3.7×$\\frac{6}{5}$＋1.3×$\\frac{6}{5}$<br>＝$\\frac{6}{5}$×（3.7＋1.3）<br>＝6<br>（$\\frac{3}{4}$－$\\frac{2}{9}$）×3.6<br>＝$\\frac{3}{4}$×3.6－$\\frac{2}{9}$×3.6<br>＝2.7－0.8<br>＝1.9<br>$\\frac{4}{5}$＋$\\frac{2}{3}$÷（$\\frac{5}{6}$－$\\frac{1}{2}$）<br>＝$\\frac{4}{5}$＋$\\frac{2}{3}\\times \\frac{1}{3}$<br>＝$\\frac{4}{5}$＋$\\frac{2}{9}$<br>＝$\\frac{46}{45}$"
+    "answer": "6；1.9；$\\frac{14}{5}$",
+    "analysis": "（1）化除法为乘法，然后运用乘法分配律进行计算即可；<br>（2）运用乘法分配律进行计算即可；<br>（3）先算小括号里面的减法，再算除法，最后算加法即可。",
+    "detail": "（1）3.7×$\\frac{6}{5}$＋1.3÷$\\frac{5}{6}$<br>＝3.7×$\\frac{6}{5}$＋1.3×$\\frac{6}{5}$<br>＝$\\frac{6}{5}$×（3.7＋1.3）<br>＝6<br>（2）（$\\frac{3}{4}$－$\\frac{2}{9}$）×3.6<br>＝$\\frac{3}{4}$×3.6－$\\frac{2}{9}$×3.6<br>＝2.7－0.8<br>＝1.9<br>（3）$\\frac{4}{5}$＋$\\frac{2}{3}$÷（$\\frac{5}{6}$－$\\frac{1}{2}$）<br>＝$\\frac{4}{5}$＋$\\frac{2}{3}$÷$\\frac{1}{3}$<br>＝$\\frac{4}{5}$＋$\\frac{2}{3}$×3<br>＝$\\frac{4}{5}$＋2<br>＝$\\frac{14}{5}$"
   },
   {
     "id": "g6_2_97",
@@ -2202,7 +2202,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "成人票价和儿童票价分别是140元和100元",
     "analysis": "由题意可知，设成人票价是x元，则儿童票价是$\\frac{5}{7}$x元，根据儿童票价比成人票价少40元，据此列方程解答即可。<br>",
-    "detail": "解：设成人票价为x元，则儿童票价为$\\frac{5}{7}$x元。<br>x－$\\frac{5}{7}$x＝40<br>$\\frac{2}{7}$x＝40<br>$\\frac{2}{7}$x÷$\\frac{2}{7}$＝40÷$\\frac{2}{7}$<br>x＝40×$\\frac{7}{2}$<br>x＝140<br>140×$\\frac{5}{7}$＝100（元）<br>答：成人票价和儿童票价分别是140元和100元。<br>【点睛】<br>本题考查用方程解决实际问题，明确等量关系是解题的关键。"
+    "detail": "解：设成人票价为x元，则儿童票价为$\\frac{5}{7}$x元。<br>x－$\\frac{5}{7}$x＝40<br>$\\frac{2}{7}$x＝40<br>$\\frac{2}{7}$x÷$\\frac{2}{7}$＝40÷$\\frac{2}{7}$<br>x＝40×$\\frac{7}{2}$<br>x＝140<br>140×$\\frac{5}{7}$＝100（元）<br>答：成人票价和儿童票价分别是140元和100元。"
   },
   {
     "id": "g6_2_99",
@@ -2217,8 +2217,8 @@ window.QUESTION_BANK = [
     "stem": "笑笑今年的年龄正好是爸爸的$\\frac{1}{3}$，爸爸比笑笑大24岁，爸爸和笑笑今年分别是多少岁？（列方程解决）",
     "options": [],
     "answer": "爸爸36岁；笑笑12岁",
-    "analysis": "将爸爸的年龄设为$x$岁，那么笑笑的年龄为$\\frac{1}{3}$    $x$岁。根据“爸爸比笑笑大24岁”这一数量关系，列方程解方程即可。<br>",
-    "detail": "解：设爸爸今年$x$岁。<br>$x-\\frac{1}{3}x=24$<br>$\\frac{2}{3}x=24$<br>$x=24\\div \\frac{2}{3}$<br>$x=36$<br>36×$\\frac{1}{3}$＝12（岁）<br>答：爸爸今年36岁，笑笑今年12岁。<br>【点睛】<br>本题考查了简易方程的应用，解题关键是找出数量关系，正确列方程。"
+    "analysis": "将爸爸的年龄设为$x$岁，那么笑笑的年龄为$\\frac{1}{3}x$岁。根据“爸爸比笑笑大24岁”这一数量关系，列方程解方程即可。<br>",
+    "detail": "解：设爸爸今年$x$岁。<br>$x-\\frac{1}{3}x=24$<br>$\\frac{2}{3}x=24$<br>$x=24\\div \\frac{2}{3}$<br>$x=36$<br>36×$\\frac{1}{3}$＝12（岁）<br>答：爸爸今年36岁，笑笑今年12岁。"
   },
   {
     "id": "g6_2_100",
@@ -2250,7 +2250,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{8}{11}$；1",
     "analysis": "先将$1\\frac{3}{8}$写成假分数形式，再将分子分母对调位置，写出$1\\frac{3}{8}$的倒数；因为1÷1＝1，所以1的倒数是本身。据此解题。<br>",
-    "detail": "$1\\frac{3}{8}$＝$\\frac{11}{8}$，所以$1\\frac{3}{8}$的倒数是$\\frac{8}{11}$；1的倒数是它本身。<br>【点睛】<br>本题考查了倒数的认识，乘积是1的两个数互为倒数。"
+    "detail": "$1\\frac{3}{8}$＝$\\frac{11}{8}$，所以$1\\frac{3}{8}$的倒数是$\\frac{8}{11}$；1的倒数是它本身。"
   },
   {
     "id": "g6_3_61",
@@ -2287,7 +2287,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{1}{6}$；5",
     "analysis": "求小数倒数的方法：先将小数化成分数，再分子和分母互换位置即可；<br>求整数倒数的方法：先将整数化成假分数，再分子和分母互换位置即可。<br>",
-    "detail": "$\\frac{1}{6}$的倒数是6；<br>0.2＝$\\frac{1}{5}$，所以0.2的倒数是5。<br>【点睛】<br>熟练掌握求一个数的倒数的方法是解答本题的关键。"
+    "detail": "$\\frac{1}{6}$的倒数是6；<br>0.2＝$\\frac{1}{5}$，所以0.2的倒数是5。"
   },
   {
     "id": "g6_3_64",
@@ -2307,15 +2307,15 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "乘积为1的两个数互为倒数，据此解答即可。<br>",
-    "detail": "因为0.5×2＝1，所以A正确，对于B选项$\\frac{1}{8}$×$\\frac{7}{8}$＝$\\frac{7}{64}$，C选项$\\frac{4}{3}$×$\\frac{1}{3}$＝$\\frac{4}{9}$，所以B，C不正确。<br>故答案为：A。<br>【点睛】<br>本题考查倒数的认识，解答本题的关键是掌握倒数的概念。"
+    "detail": "因为0.5×2＝1，所以A正确，对于B选项$\\frac{1}{8}$×$\\frac{7}{8}$＝$\\frac{7}{64}$，C选项$\\frac{4}{3}$×$\\frac{1}{3}$＝$\\frac{4}{9}$，所以B，C不正确。<br>故答案为：A。"
   },
   {
     "id": "g6_3_65",
     "number": 44,
     "origNumber": 65,
     "sectionNumber": 65,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "中等",
     "knowledge": "倒数的认识与应用",
     "chapter": "六年级上册 3. 分数除法与混合运算",
@@ -2323,7 +2323,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "√",
     "analysis": "当a＞1时，$\\frac{1}{a}$就是一个小于1的真分数，所以a＞$\\frac{1}{a}$。<br>",
-    "detail": "根据分析可知，当a＞1时，a大于a的倒数。<br>故答案为：√<br>【点睛】<br>此题主要考查学生对倒数的理解与认识。"
+    "detail": "根据分析可知，当a＞1时，a大于a的倒数。<br>故答案为：√"
   },
   {
     "id": "g6_3_99",
@@ -2338,8 +2338,8 @@ window.QUESTION_BANK = [
     "stem": "在为灾区小朋友献爱心的捐款活动中，六（1）班捐款210元，是六（2）班捐款的$\\frac{5}{6}$。六（2）班捐款多少元？ <br>（1）此题是把（　　）看作单位“1”。<br>（2）数量间的相等关系式是：（　　）<br>（3）①列方程解：<br>②算术方法解：",
     "options": [],
     "answer": "见详解",
-    "analysis": "<br>六（1）班捐款210元，是六（2）班捐款的$\\frac{5}{6}$，是把六（2）班捐款数看作单位“1”，根据量÷对应的分率＝单位“1”，即可算出六（2）班的捐款数。据此解答即可。<br>",
-    "detail": "<br>（1）六年级（2）班的捐款数<br>【解析】由分析可知，此题是把六（2）班捐款数看作单位“1”。<br>（2）六年级（2）班的捐款数×$\\frac{5}{6}$＝六年级（1）班的捐款数<br>【解析】根据量÷对应的分率＝单位“1”，可以得知数量间的相等关系式是：六（2）班捐款数×$\\frac{5}{6}$＝六（1）班捐款数。<br>（3）见详解<br>【解析】①解：设六（2）班的捐款数为x元<br>$\\frac{5}{6}$x＝210<br>$\\frac{5}{6}$x÷$\\frac{5}{6}$＝210÷$\\frac{5}{6}$<br>x＝252<br>答：六（2）班捐款252元。<br>②210÷$\\frac{5}{6}$＝252（元）<br>答：六（2）班捐款252元。<br>【点睛】<br>本题的重点是确定单位“l”，再根据已知一个数的几分之几是多少，求这个数，用除法计算。"
+    "analysis": "六（1）班捐款210元，是六（2）班捐款的$\\frac{5}{6}$，是把六（2）班捐款数看作单位“1”，根据量÷对应的分率＝单位“1”，即可算出六（2）班的捐款数。据此解答即可。",
+    "detail": "（1）六年级（2）班的捐款数<br>由分析可知，此题是把六（2）班捐款数看作单位“1”。<br>（2）六年级（2）班的捐款数×$\\frac{5}{6}$＝六年级（1）班的捐款数<br>根据量÷对应的分率＝单位“1”，可以得知数量间的相等关系式是：六（2）班捐款数×$\\frac{5}{6}$＝六（1）班捐款数。<br>（3）见详解<br>①解：设六（2）班的捐款数为x元<br>$\\frac{5}{6}$x＝210<br>$\\frac{5}{6}$x÷$\\frac{5}{6}$＝210÷$\\frac{5}{6}$<br>x＝252<br>答：六（2）班捐款252元。<br>②210÷$\\frac{5}{6}$＝252（元）<br>答：六（2）班捐款252元。"
   },
   {
     "id": "g6_up_1",
@@ -3106,9 +3106,9 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 4.5 圆的面积与扇形（综合）",
     "stem": "只列式、不计算。<br>一片圆形花地、半径是40米，用这片花地的$\\frac{1}{5}$种月季花，种月季花的面积是多少平方米？<br>列式：___________________________________________",
     "options": [],
-    "answer": "3.14×40$^{2}$×$\\frac{1}{5}$",
-    "analysis": "先根据圆的面积＝πr$^{2}$，算出整片圆形花地的总面积，再求这个总面积的$\\frac{1}{5}$，用乘法计算，就是种月季花的面积。",
-    "detail": "3.14×40$^{2}$×$\\frac{1}{5}$<br>＝3.14×1600×$\\frac{1}{5}$<br>＝1004.8（平方米）<br>种月季花的面积是1004.8平方米。"
+    "answer": "$3.14\\times 40^2\\times \\frac{1}{5}$",
+    "analysis": "先根据圆的面积 $=\\pi r^2$，算出整片圆形花地的总面积，再求这个总面积的 $\\frac{1}{5}$，用乘法计算，就是种月季花的面积。",
+    "detail": "$3.14\\times 40^2\\times \\frac{1}{5}$<br>$=3.14\\times 1600\\times \\frac{1}{5}$<br>$=1004.8$（平方米）<br>种月季花的面积是 $1004.8$ 平方米。"
   },
   {
     "id": "g6_2_54",
@@ -3479,7 +3479,7 @@ window.QUESTION_BANK = [
     "stem": "深中通道总长约24千米，其中桥梁占总长的$\\frac{17}{24}$，海底隧道是桥梁长度的$40\\%$，海底隧道长（　　）千米。",
     "options": [],
     "answer": "6.8",
-    "analysis": "先把深中通道总长看作单位“1”，根据求一个数的几分之几，用乘法计算”，求出桥梁的长度。再把桥梁的长度看作单位“1”，根据“求一个数的百分之几是多少，用乘法计算”，求出海底隧道的长度。",
+    "analysis": "先把深中通道总长看作单位“1”，根据“求一个数的几分之几，用乘法计算”，求出桥梁的长度。再把桥梁的长度看作单位“1”，根据“求一个数的百分之几是多少，用乘法计算”，求出海底隧道的长度。",
     "detail": "24×$\\frac{17}{24}$×40%<br>＝17×0.4<br>＝6.8（千米）"
   },
   {
@@ -3511,8 +3511,8 @@ window.QUESTION_BANK = [
     "stem": "直接写出得数。<br>（1）$\\frac{5}{7}\\times 14=$<br>（2）$\\frac{10}{21}\\times \\frac{9}{20}=$<br>（3）$\\frac{5}{8}\\times 72\\%=$<br>（4）$\\frac{2}{3}+\\frac{1}{3}\\div 3=$<br>（5）$\\frac{8}{13}\\div 2=$<br>（6）$1.6\\div \\frac{4}{9}=$<br>（7）$\\frac{9}{100}\\times \\frac{4}{15}\\times 20=$<br>（8）$\\frac{2}{3}\\times \\frac{5}{9}\\div \\frac{2}{3}\\times \\frac{5}{9}=$",
     "options": [],
     "answer": "（1）10；（2）$\\frac{3}{14}$；（3）0.45；（4）$\\frac{7}{9}$<br>（5）$\\frac{4}{13}$；（6）3.6；（7）$\\frac{12}{25}$；（8）$\\frac{25}{81}$",
-    "analysis": "",
-    "detail": "略"
+    "analysis": "根据分数、小数与百分数的乘除法法则口算：把 $72\\%$ 化为 $0.72$ 或分数再约分；混合运算注意先乘除后加减，同级运算从左往右依次计算。",
+    "detail": "（1）$\\frac{5}{7}\\times 14=10$；（2）$\\frac{10}{21}\\times \\frac{9}{20}=\\frac{3}{14}$；（3）$\\frac{5}{8}\\times 72\\%=0.45$；（4）$\\frac{2}{3}+\\frac{1}{3}\\div 3=\\frac{2}{3}+\\frac{1}{9}=\\frac{7}{9}$；<br>（5）$\\frac{8}{13}\\div 2=\\frac{4}{13}$；（6）$1.6\\div \\frac{4}{9}=3.6$；（7）$\\frac{9}{100}\\times \\frac{4}{15}\\times 20=\\frac{12}{25}$；（8）$\\frac{2}{3}\\times \\frac{5}{9}\\div \\frac{2}{3}\\times \\frac{5}{9}=\\frac{25}{81}$。"
   },
   {
     "id": "g6_up_47",
@@ -3675,7 +3675,7 @@ window.QUESTION_BANK = [
     "stem": "解方程。<br>（1）$x\\div \\frac{2}{15}=\\frac{9}{8}$<br>（2）$\\frac{1}{4}x-20\\%x=\\frac{7}{90}$",
     "options": [],
     "answer": "（1）$x=\\frac{3}{20}$；（2）$x=\\frac{14}{9}$",
-    "analysis": "（1）$x\\div \\frac{2}{15}=\\frac{9}{8}$：利用等式的性质2，等式两边同时乘$\\frac{2}{15}$，将左边的除法运算消去，从而求出x的值。<br>（2）$\\frac{1}{4}x-20\\%x=\\frac{7}{90}$：先百分数20%统一化为分数$\\frac{1}{5}$，再计算$\\frac{1}{4}x-\\frac{1}{5}x=\\frac{1}{20}x$，最后利用等式的性质2等式两边同时除以$\\frac{1}{20}$，求出x的值。",
+    "analysis": "（1）$x\\div \\frac{2}{15}=\\frac{9}{8}$：利用等式的性质2，等式两边同时乘$\\frac{2}{15}$，将左边的除法运算消去，从而求出x的值。<br>（2）$\\frac{1}{4}x-20\\%x=\\frac{7}{90}$：先把百分数20%统一化为分数$\\frac{1}{5}$，再计算$\\frac{1}{4}x-\\frac{1}{5}x=\\frac{1}{20}x$，最后利用等式的性质2等式两边同时除以$\\frac{1}{20}$，求出x的值。",
     "detail": "（1）$x\\div \\frac{2}{15}=\\frac{9}{8}$<br>解：$x\\div \\frac{2}{15}\\times \\frac{2}{15}=\\frac{9}{8}\\times \\frac{2}{15}$<br>$x=\\frac{3}{20}$<br>（2）$\\frac{1}{4}x-20\\%x=\\frac{7}{90}$<br>解：$\\frac{1}{4}x-\\frac{1}{5}x=\\frac{7}{90}$<br>$\\frac{1}{20}x=\\frac{7}{90}$<br>$\\frac{1}{20}x\\div \\frac{1}{20}=\\frac{7}{90}\\div \\frac{1}{20}$<br>$x=\\frac{7}{90}\\times 20$<br>$x=\\frac{14}{9}$"
   },
   {
@@ -10298,8 +10298,8 @@ window.QUESTION_BANK = [
       "D. $\\frac{8}{3}$"
     ],
     "answer": "D",
-    "analysis": "",
-    "detail": "解：$1\\div \\frac{3}{8}=1\\times \\frac{8}{3}=\\frac{8}{3}$．"
+    "analysis": "乘积为 $1$ 的两个数互为倒数，求一个分数的倒数只需交换分子与分母的位置，或用 $1$ 除以该分数。",
+    "detail": "解：$1\\div \\frac{3}{8}=1\\times \\frac{8}{3}=\\frac{8}{3}$．<br>故答案为：D"
   },
   {
     "id": "op_oct30_27",
@@ -28624,7 +28624,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "先确定观测点为博物馆，根据地图上的方向上北下南、左西右东，确定人民广场相对于博物馆的方向为南偏东或东偏南，南偏东的夹角为70°，东偏南的夹角为（90°－70°）。图例表示图上1cm相当于实际距离的500m，根据方向、角度、距离解答即可。",
-    "detail": "距离：500×3＝1500（米）",
+    "detail": "以博物馆为观测点，人民广场在博物馆的南偏东70°方向（或东偏南20°方向）上；图中每段表示500m，共3段，实际距离为 $500\\times 3=1500$（m）。<br>因此A说法正确，B、C说法错误。<br>故答案为：A",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -28711,8 +28711,8 @@ window.QUESTION_BANK = [
       "C. 小娜的座位一定在第4行的某一列"
     ],
     "answer": "A",
-    "analysis": "根据数对确定位置的方法，数对中第一个数表示列，第二个数表示行。已知数对是x,4，说明列数不确定，行数确定是4，据此判断各选项说法是否正确。",
-    "detail": "小娜的座位在第x列，第4行。",
+    "analysis": "根据数对确定位置的方法，数对中第一个数表示列，第二个数表示行。已知数对是$(x, 4)$，说明列数不确定，行数确定是4，据此判断各选项说法是否正确。",
+    "detail": "由数对 $(x, 4)$ 可知，小娜的座位在第 $x$ 列、第4行（行数确定为第4行，列数不确定）。因此 B、C 说法正确，A 说法错误。<br>故答案为：A",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -28728,9 +28728,9 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
     "stem": "生活中，我们经常会听到“2点钟方向”的说法，如果“12点钟方向”表示正北方向，“2点钟方向”是（　　）偏（　　）（　　）°方向。",
     "options": [],
-    "answer": "北<br>东<br>60",
-    "analysis": "钟面是一个圆，周角是360∘，被平均分成12个大格，每个大格对应的圆心角是30∘。已知“12点钟方向”表示正北方向，顺时针方向为东，“2点钟方向”与“12点钟方向”之间相隔2个大格，据此计算夹角并确定方向。",
-    "detail": "钟面一周是360∘，共有12个大格，每个大格对应的角度是：360°÷12=30°<br>“2点钟方向”与“12点钟方向”之间相隔2个大格，夹角是： 30°×2=60°<br>因为“12点钟方向”表示正北方向，顺时针旋转指向东方，所以“2点钟方向”是在正北方向的基础上向东偏转60∘，即北偏东60∘方向。",
+    "answer": "北；东；60",
+    "analysis": "钟面是一个圆，周角是360°，被平均分成12个大格，每个大格对应的圆心角是30°。已知“12点钟方向”表示正北方向，顺时针方向为东，“2点钟方向”与“12点钟方向”之间相隔2个大格，据此计算夹角并确定方向。",
+    "detail": "钟面一周是360°，共有12个大格，每个大格对应的角度是：360°÷12=30°<br>“2点钟方向”与“12点钟方向”之间相隔2个大格，夹角是： 30°×2=60°<br>因为“12点钟方向”表示正北方向，顺时针旋转指向东方，所以“2点钟方向”是在正北方向的基础上向东偏转60°，即北偏东60°方向。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -28746,7 +28746,7 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
     "stem": "如图，小明从家出发去学校，要向（　　）偏（　　）（　　）°方向，走（　　）米。<br><br><img src=\"assets/images/g6_pos_a_q7.png\" data-cx=\"1562100\" data-cy=\"1019175\" style=\"width:164px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\">",
     "options": [],
-    "answer": "东 北 30 1500",
+    "answer": "东；北；30；1500",
     "analysis": "观察上图可知，图上1段表示500米，学校与小明家之间有3段长度，所以小明家与学校的距离为500×3＝1500（米），小明家在学校的西偏南30°方向1500米处，根据位置的相对性可知，学校在小明家东偏北30°方向1500米处。",
     "detail": "500×3＝1500（米）<br>小明从家出发去学校，要向东偏北30°方向（或北偏东60°方向），走1500米。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
@@ -28764,7 +28764,7 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
     "stem": "星期天，红红一家去动物园，他们先向（　　）走（　　）m到阳光超市，再沿（　　）偏（　　）（　　）°方向走（　　）m到书店，从书店向（　　）走（　　）m到银行，然后沿（　　）偏（　　）（　　）°方向走（　　）m到游乐园，最后从游乐园沿（　　）偏（　　）（　　）°方向走（　　）m到动物园。<br><br><img src=\"assets/images/g6_pos_a_q8.png\" data-cx=\"2581275\" data-cy=\"1057275\" style=\"width:271px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\">",
     "options": [],
-    "answer": "东 100 北 东 40 130 东 210 南 东 45 80 北 东 30 200",
+    "answer": "东；100；北；东；40；130；东；210；南；东；45；80；北；东；30；200",
     "analysis": "根据方向规则（上北下南，左西右东）以及图中所给出的角度和距离，描述行走路线。",
     "detail": "根据地图可知，红红家到阳光超市是向东走，距离为100m；从阳光超市到书店是沿北偏东40°方向走，距离为130m；从书店到银行是向东走，距离为210m；从银行到游乐园是沿南偏东45°方向走，距离为80m；从游乐园到动物园是沿北偏东30°方向走，距离为200m。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
@@ -28780,9 +28780,9 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用数对表示位置；方格纸上图形的平移问题（数对）",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "三角形的一个顶点A，可以用数对（5，6）表示，如果把这个三角形向上平移4格，再向左平移3格，这时点A用数对（____，____）表示。",
+    "stem": "三角形的一个顶点A，可以用数对（5，6）表示，如果把这个三角形向上平移4格，再向左平移3格，这时点A用数对（　　，　　）表示。",
     "options": [],
-    "answer": "2 10",
+    "answer": "2；10",
     "analysis": "根据用数对表示点的位置的方法，第一个数字表示列数，第二个数字表示行数，点A在第5列，第6行，三角形平移时，三角形的每个顶点会进行相同的移动，根据平移的特征，点A向上平移4格，行数增加4，在第10行，再向左平移3格，列数减少3，在第2列，用数对表示是（2，10）",
     "detail": "5－3＝2<br>6＋4＝10<br>现在点A用数对表示为：（2，10）",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
@@ -28798,7 +28798,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用数对表示位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "小明在教室里的位置是第3列第6行，用有序数对表示为_____。",
+    "stem": "小明在教室里的位置是第3列第6行，用有序数对表示为（　　）。",
     "options": [],
     "answer": "（3，6）",
     "analysis": "数对中，第一个数表示列，第二个数表示行。据此解答。",
@@ -28811,8 +28811,8 @@ window.QUESTION_BANK = [
     "number": 11,
     "origNumber": 11,
     "sectionNumber": 11,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "用数对表示位置；平移与平移现象",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
@@ -28829,8 +28829,8 @@ window.QUESTION_BANK = [
     "number": 12,
     "origNumber": 12,
     "sectionNumber": 12,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "东南、西南、东北、西北方向；根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
@@ -28847,8 +28847,8 @@ window.QUESTION_BANK = [
     "number": 13,
     "origNumber": 13,
     "sectionNumber": 13,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "用数对表示位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
@@ -28856,7 +28856,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "×",
     "analysis": "根据用数对表示位置的方法，数对中第一个数表示列，第二个数表示行。判断两个位置是否在同一列，需要比较数对中的第一个数是否相同。",
-    "detail": "数对3,4表示第3列第4行，数对5,4表示第5列第4行。因为第一个数3和5不相同，所以它们不在同一列，而是在同一行。因此原题说法错误。<br>故答案为：×",
+    "detail": "数对 $(3, 4)$表示第3列第4行，数对 $(5, 4)$表示第5列第4行。因为第一个数3和5不相同，所以它们不在同一列，而是在同一行。因此原题说法错误。<br>故答案为：×",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -28865,8 +28865,8 @@ window.QUESTION_BANK = [
     "number": 14,
     "origNumber": 14,
     "sectionNumber": 14,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
@@ -28883,8 +28883,8 @@ window.QUESTION_BANK = [
     "number": 15,
     "origNumber": 15,
     "sectionNumber": 15,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "用数对表示位置；根据数对找位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
@@ -28901,16 +28901,16 @@ window.QUESTION_BANK = [
     "number": 16,
     "origNumber": 16,
     "sectionNumber": 16,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "用数对表示位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
     "stem": "如果5排2号表示为 $(2, 5)$ ，则1排4号表示为 $(1, 4)$ 。（　　）理由或改正：__________________________________________",
     "options": [],
-    "answer": "× 改正：如果5排2号表示为2,5，则1排4号表示为4,1。",
-    "analysis": "据5排2号表示为2,5可知，括号里第一个数表示号数，第二个数表示排数。因此，1排4号括号里第一个数也应是号数4，第二个数是排数1，据此判断。",
-    "detail": "据分析可知，如果5排2号表示为2,5，则1排4号表示为4,1。<br>故答案为：×<br>改正：如果5排2号表示为2,5，则1排4号表示为4,1。",
+    "answer": "× 改正：如果5排2号表示为$(2, 5)$，则1排4号表示为$(4, 1)$。",
+    "analysis": "据5排2号表示为$(2, 5)$可知，括号里第一个数表示号数，第二个数表示排数。因此，1排4号括号里第一个数也应是号数4，第二个数是排数1，据此判断。",
+    "detail": "据分析可知，如果5排2号表示为$(2, 5)$，则1排4号表示为$(4, 1)$。<br>故答案为：×<br>改正：如果5排2号表示为$(2, 5)$，则1排4号表示为$(4, 1)$。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -28924,9 +28924,9 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "看图连一连。<br><br><img src=\"assets/images/g6_pos_a_q17.png\" data-cx=\"2771775\" data-cy=\"1495425\" style=\"width:278px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>公园在学校 东偏北 $30^\\circ$ 方向 200m处商场在学校 西偏北 $30^\\circ$ 方向 800m处邮局在学校 东偏南 $50^\\circ$ 方向 400m处广场在学校 西偏南 $45^\\circ$ 方向 600m处",
+    "stem": "看图连一连。<br><br><img src=\"assets/images/g6_pos_a_q17.png\" data-cx=\"2771775\" data-cy=\"1495425\" style=\"width:278px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>公园在学校　　东偏北 $30^\\circ$ 方向　　200m处<br>商场在学校　　西偏北 $45^\\circ$ 方向　　800m处<br>邮局在学校　　东偏南 $50^\\circ$ 方向　　400m处<br>广场在学校　　西偏南 $30^\\circ$ 方向　　600m处",
     "options": [],
-    "answer": "<br><br><img src=\"assets/images/g6_pos_a_q18_stem.png\" data-cx=\"3038475\" data-cy=\"1352550\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>",
+    "answer": "<br><br><img src=\"assets/images/g6_pos_a_q17_sol.png\" data-cx=\"3038475\" data-cy=\"1352550\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>",
     "analysis": "图中的方向是上北下南，左西右东，每份线段表示200m。以学校为观测点，写出公园、商场、邮局和广场的位置，据此连线。",
     "detail": "公园在学校东偏北30°方向800m处；<br>商场在学校西偏南30°方向200m处；<br>邮局在学校东偏南50°方向400m处；<br>广场在学校西偏北45°方向600m处。图略。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
@@ -28942,11 +28942,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据方向、角度和距离画线路图",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "小明从家到城市展览馆，先向东偏北40°方向走400米到达商场，再从商场向东偏南30°方向走200米到达城市展览馆门口。请标出商场和城市展览馆的位置。<br><br><img src=\"assets/images/g6_pos_a_q18_sol.png\" data-cx=\"2924175\" data-cy=\"1562100\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\">",
+    "stem": "小明从家到城市展览馆，先向东偏北40°方向走400米到达商场，再从商场向东偏南30°方向走200米到达城市展览馆门口。请标出商场和城市展览馆的位置。<br><br><img src=\"assets/images/g6_pos_a_q18_stem.png\" data-cx=\"2924175\" data-cy=\"1562100\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\">",
     "options": [],
-    "answer": "<br><br><img src=\"assets/images/g6_pos_a_q19_stem.png\" data-cx=\"3810000\" data-cy=\"2019300\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>",
+    "answer": "<br><br><img src=\"assets/images/g6_pos_a_q18_sol.png\" data-cx=\"3810000\" data-cy=\"2019300\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>",
     "analysis": "图上的方向是上北下南，左西右东，每份线段表示100米。据此作图。",
-    "detail": "作图略。",
+    "detail": "每段表示100米。从家到商场：$400\\div 100=4$（段），以家为观测点向东偏北40°方向画4段标出商场；从商场到城市展览馆：$200\\div 100=2$（段），以商场为观测点向东偏南30°方向画2段标出城市展览馆。作图见参考答案。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -28960,11 +28960,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据数对找位置；画平行线；根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "<img src=\"assets/images/g6_pos_a_q19_sol.png\" data-cx=\"4714875\" data-cy=\"2552700\" style=\"width:277px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)从点C画一条线段 $AB$ ，使它与线段 $AB$ 平行。(2)描出 $E(13, 9)$ 、 $F(18, 9)$ 、 $G(18, 4)$ 三点并顺次连接，得到三角形 $\\triangle EFG$ 。(3)以点E为观测点，点G在（　　）偏（　　）（　　）°方向。",
+    "stem": "<img src=\"assets/images/g6_pos_a_q19_stem.png\" data-cx=\"4714875\" data-cy=\"2552700\" style=\"width:277px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)过点C画一条线段，使它与线段 $AB$ 平行。<br>(2)描出 $E(13, 9)$ 、 $F(18, 9)$ 、 $G(18, 4)$ 三点并顺次连接，得到$\\triangle EFG$ 。<br>(3)以点E为观测点，点G在（　　）偏（　　）（　　）°方向。",
     "options": [],
-    "answer": "(1)<br><br><img src=\"assets/images/g6_pos_a_q20_stem.png\" data-cx=\"3990975\" data-cy=\"2152650\" style=\"width:278px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(2)<br><br><img src=\"assets/images/g6_pos_a_q20_sol.png\" data-cx=\"4000500\" data-cy=\"2162175\" style=\"width:278px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(3) 南 东 45",
+    "answer": "(1)<br><br><img src=\"assets/images/g6_pos_a_q19_sol1.png\" data-cx=\"3990975\" data-cy=\"2152650\" style=\"width:278px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(2)<br><br><img src=\"assets/images/g6_pos_a_q19_sol2.png\" data-cx=\"4000500\" data-cy=\"2162175\" style=\"width:278px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(3)南；东；45",
     "analysis": "（1）将直尺边缘和已知线段AB完全对齐重合，三角板卡到直尺一端，沿三角板平移直尺直到边缘经过点C，画出AB过点C的平行线；<br>（2）数对表示位置，第一个数字是列数，第二个数字是行数，据此找到三个点的位置顺次连接即可；<br>（3）图中方向为上北下南左西右东，G在E的右下方即东南方向，因为EF和FG的长度相同，三角形EFG是等腰直角三角形，即GE的连线正好是一个正方形的对角线，即与正南方向的夹角是45°，据此填写。",
-    "detail": "（1）略<br>（2）E13,9表示点E在第13列第9行；F18,9表示点F在第18列第9行；G18,4表示点G在第18列第4行；据此描点并依次连线。图略。<br>（3）以点E为观测点，点G在南偏东45°方向（或东偏南45°方向）。",
+    "detail": "（1）略<br>（2）$E(13, 9)$ 表示点E在第13列第9行；$F(18, 9)$ 表示点F在第18列第9行；$G(18, 4)$ 表示点G在第18列第4行；据此描点并依次连线。图略。<br>（3）以点E为观测点，点G在南偏东45°方向（或东偏南45°方向）。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -28978,9 +28978,9 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "平行四边形的概念及特点；平移与平移现象；用数对表示位置；梯形面积的计算",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "下图中每个小正方形的边长都是1厘米。<br><br><img src=\"assets/images/g6_pos_a_q21_stem.png\" data-cx=\"2486025\" data-cy=\"1609725\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)如果点A的位置用数对 $A(2, 1)$ 表示，那么点B的位置用数对表示为（　　），点C的位置用数对表示为（　　）。(2)梯形ABCD的面积是（　　）平方厘米。(3)若将点D平移到（　　）位置时，梯形ABCD变成了一个平行四边形。",
+    "stem": "下图中每个小正方形的边长都是1厘米。<br><br><img src=\"assets/images/g6_pos_a_q20_stem.png\" data-cx=\"2486025\" data-cy=\"1609725\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)如果点A的位置用数对 $(1, 3)$ 表示，那么点B的位置用数对表示为（　　），点C的位置用数对表示为（　　）。<br>(2)梯形ABCD的面积是（　　）平方厘米。<br>(3)若将点D平移到（　　）位置时，梯形ABCD变成了一个平行四边形。",
     "options": [],
-    "answer": "(1) （0，1） （4，1）<br>(2)5<br>(3)（5，3）",
+    "answer": "(1)（0，1）；（4，1）<br>(2)5<br>(3)（5，3）",
     "analysis": "（1）数对中的第一个数表示列数，第二个数表示行数，由此用数对将B和C的位置表示出来；<br>（2）梯形面积＝（上底＋下底）×高÷2，观察图形可知，梯形的上底是1厘米、下底是4厘米，高是2厘米，将数据代入公式计算出这个梯形的面积；<br>（3）当AD的长度等于BC时，即AD是4厘米时，梯形就变成了平行四边形，将点D向右平移3个小正方形的边长，找出此时D点在第几列、第几行即可解答。",
     "detail": "（1）点B在第0列，第1行，所以点B的位置用数对表示为（0，1），点C在第4列，第1行，所以点C的位置用数对表示为（4，1）。<br>（2）（1＋4）×2÷2<br>＝5×2÷2<br>＝10÷2<br>＝5（平方厘米）<br>（3）点D向右平移3厘米，对应的点在第5列，第3行，所以若将点D平移到（5，3）位置时，梯形ABCD变成了一个平行四边形。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
@@ -28996,9 +28996,9 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "填空并根据要求画图。<br><br><img src=\"assets/images/g6_pos_a_q21_sol.png\" data-cx=\"2628900\" data-cy=\"1438275\" style=\"width:274px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)英子家在青少年宫的（　　）偏（　　）（　　）°方向（　　）千米。(2)张丽家在青少年宫的北偏西20度方向10千米处，在平面图上表示出张丽家的位置。",
+    "stem": "填空并根据要求画图。<br><br><img src=\"assets/images/g6_pos_a_q21_stem.png\" data-cx=\"2628900\" data-cy=\"1438275\" style=\"width:274px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)英子家在青少年宫的（　　）偏（　　）（　　）°方向（　　）千米。<br>(2)张丽家在青少年宫的北偏西20°方向10千米处，在平面图上表示出张丽家的位置。",
     "options": [],
-    "answer": "(1) 东 北 30 15<br>(2)<br><br><img src=\"assets/images/g6_pos_a_q22.png\" data-cx=\"2638425\" data-cy=\"1562100\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>",
+    "answer": "(1)东；北；30；15<br>(2)<br><br><img src=\"assets/images/g6_pos_a_q21_sol.png\" data-cx=\"2638425\" data-cy=\"1562100\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>",
     "analysis": "以青少年宫为参照点，根据上北下南，左西右东确定方向，1段表示5千米，青少年宫到英子家有3段，距离就是5乘3，即是15千米，据此解答；<br>以青少年宫为参照点，根据上北下南，左西右东确定方向，1段表示5千米，用10除以5，在图形上画2段表示距离，据此画图；",
     "detail": "（1）英子家在青少年宫的东偏北30°方向15千米；（方向答案不唯一）<br>（2）画图略。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
@@ -29014,11 +29014,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用数对表示位置；根据数对找位置；根据方向和距离描述简单的路线；根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "按要求填一填。<br><br><img src=\"assets/images/g6_pos_a_q23_stem.png\" data-cx=\"3790950\" data-cy=\"1771650\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)请用数对表示出宿营地和指挥部的位置，并在图中标出D高地（3，6）的位置。(2)B高地在C高地的（　　）偏（　　）（　　）°方向（　　）米处。(3)从B高地到指挥部怎么走？请你写出行走路线。",
+    "stem": "按要求填一填。<br><br><img src=\"assets/images/g6_pos_a_q22_stem.png\" data-cx=\"3790950\" data-cy=\"1771650\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)请用数对表示出宿营地和指挥部的位置，并在图中标出D高地（3，6）的位置。<br>(2)B高地在C高地的（　　）偏（　　）（　　）°方向（　　）米处。<br>(3)从B高地到指挥部怎么走？请你写出行走路线。",
     "options": [],
-    "answer": "(1)宿营地（1，1）；指挥部（11，2）；图见详解<br>(2) 北 东 37 5000<br>(3)见详解",
+    "answer": "(1)宿营地（1，1）；指挥部（11，2）；图见详解<br>(2)北；东；37；5000<br>(3)见详解",
     "analysis": "（1）数对的表示规则为先列后行，即数对的第一个数表示在第几列，第二个数表示在第几行。由图可知，宿营地在第1列第1行，指挥部在第11列第2行。D高地（3，6）的位置在第3列第6行。<br>（2）以C高地为观测点，以正北方向为基准，向东偏转37°，距离为5000米。<br>（3）从B地出发，先向正东方向走到A高地，距离是6000米，再以正南方向为基准，向西偏转45°走到指挥部，距离是4200米，按此描述。",
-    "detail": "（1）宿营地（1，1），指挥部（11，2）。<br>如图：标出D高地（3，6）的位置。<br><br><img src=\"assets/images/g6_pos_a_q23_sol.png\" data-cx=\"3895725\" data-cy=\"1819275\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>（2）B高地在C高地的北偏东37°方向5000米处。（方向答案不唯一）<br>（3）答：从B高地出发，先向正东方向行6000米到达A高地，再向南偏西45°方向行4200米到达指挥部。",
+    "detail": "（1）宿营地（1，1），指挥部（11，2）。<br>如图：标出D高地（3，6）的位置。<br><br><img src=\"assets/images/g6_pos_a_q22_sol.png\" data-cx=\"3895725\" data-cy=\"1819275\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>（2）B高地在C高地的北偏东37°方向5000米处。（方向答案不唯一）<br>（3）答：从B高地出发，先向正东方向行6000米到达A高地，再向南偏西45°方向行4200米到达指挥部。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -29032,9 +29032,9 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "相遇问题；根据方向、角度和距离描述路线图；根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "根据笑笑、淘气两家之间的路线图解答。<br><br><img src=\"assets/images/g6_pos_a_q24.png\" data-cx=\"3781425\" data-cy=\"1133475\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)广场在书店的（　　）方向（　　）米处，淘气家在广场的（　　）方向（　　）米处。(2)淘气从家出发先向（　　）方向走到广场，再向（　　）方向走到书店。(3)星期天，笑笑有一本书要还给淘气，他俩约定两人同时从家出发，相向而行，相遇时还给淘气。如果淘气的步行速度为70米/分，笑笑的步行速度为60米/分，那么他们出发后几分钟相遇？",
+    "stem": "根据笑笑、淘气两家之间的路线图解答。<br><br><img src=\"assets/images/g6_pos_a_q23_stem.png\" data-cx=\"3781425\" data-cy=\"1133475\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>(1)广场在书店的（　　）方向（　　）米处，淘气家在广场的（　　）方向（　　）米处。<br>(2)淘气从家出发先向（　　）方向走到广场，再向（　　）方向走到书店。<br>(3)星期天，笑笑有一本书要还给淘气，他俩约定两人同时从家出发，相向而行，相遇时还给淘气。如果淘气的步行速度为70米/分，笑笑的步行速度为60米/分，那么他们出发后几分钟相遇？",
     "options": [],
-    "answer": "(1)<br>东偏南30°<br>300<br>东偏北25°<br>280<br>(2)<br>西偏南25°<br>西偏北30°<br>(3)<br>6分钟",
+    "answer": "(1)东偏南30°；300；东偏北25°；280<br>(2)西偏南25°；西偏北30°<br>(3)6分钟",
     "analysis": "（1）（2）先确定方向，图中按“上北下南、左西右东”的方向，以观测点为中心，结合图中标注的角度和距离填空即可。<br>（3）先把笑笑家到淘气家各段路程相加得到总路程。因为两人是相向而行，所以用总路程除以两人的速度和，即可得到相遇时间，相遇时间＝总路程÷速度和。",
     "detail": "（1）广场在书店的东偏南30°方向300米处，淘气家在广场的东偏北25°方向280米处。（答案不唯一）<br>（2）淘气从家出发先向西偏南25°方向走到广场，再向西偏北30°方向走到书店。（答案不唯一）<br>（3）（200+300+280）÷（70+60）<br>=780÷130<br>=6（分钟）<br>答：他们出发后6分钟相遇。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
@@ -29050,9 +29050,9 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用数对表示位置；东、南、西、北方向",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "小锦在地图App中搜索学校，看到如下平面地图。（1）照样子，用数对表示小锦家附近场所的位置。小锦家（5，7） 世纪广场（　　） 博物馆（　　） 剧院（　　）<br><br><img src=\"assets/images/g6_pos_a_q25_stem.png\" data-cx=\"2924175\" data-cy=\"1971675\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>（2）从小锦家到学校，地图App给出的推荐路线是先向正东方向走300m，再向南走100m。请在地图上标出学校的位置，并用数对（　　）表示。（3）若地图从每格100m精确到每格50m，那么原先一格的距离需要用（　　）格来替代，则小锦家的位置可以用数对（　　）来表示。",
+    "stem": "小锦在地图App中搜索学校，看到如下平面地图。（1）照样子，用数对表示小锦家附近场所的位置。小锦家（5，7） 世纪广场（　　） 博物馆（　　） 剧院（　　）<br><br><img src=\"assets/images/g6_pos_a_q24_stem.png\" data-cx=\"2924175\" data-cy=\"1971675\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>（2）从小锦家到学校，地图App给出的推荐路线是先向正东方向走300m，再向南走100m。请在地图上标出学校的位置，并用数对（　　）表示。<br>（3）若地图从每格100m精确到每格50m，那么原先一格的距离需要用（　　）格来替代，则小锦家的位置可以用数对（　　）来表示。",
     "options": [],
-    "answer": "（1）（5，3）；（4，1）；（9，3）<br>（2）<br><br><img src=\"assets/images/g6_pos_a_q25_sol.png\" data-cx=\"2809875\" data-cy=\"1895475\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>；（8，6）<br>（3）2；（10，14）",
+    "answer": "（1）（5，3）；（4，1）；（9，3）<br>（2）<br><br><img src=\"assets/images/g6_pos_a_q24_sol.png\" data-cx=\"2809875\" data-cy=\"1895475\" style=\"width:220px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>（8，6）<br>（3）2；（10，14）",
     "analysis": "（1）根据数对的概念，括号里左边的数代表列，右边的数代表行，以此即可填空。<br>（2）因为300÷100＝3（格），100÷100＝1（格），所以以小锦家为起点，向右走3格，再向下走1格，即可确定学校的位置，画在图上，并根据数对的概念，表示出学校的位置。<br>（3）因为地图从每格100m精确到每格50m，所以原先一格的距离需要用（100÷50）格来替代，数对所表示的列和行均需乘2，以此用新的数对来表示。",
     "detail": "（1）世纪广场（5，3）；博物馆（4，1）；剧院（9，3）。<br>（2）因为300÷100＝3（格），100÷100＝1（格），所以以小锦家为起点，向右走3格，再向下走1格。画图略。<br>学校的位置，用数对（8，6）表示。<br>（3）因为100÷50＝2，5×2＝10，7×2＝14，所以若地图从每格100m精确到每格50m，那么原先一格的距离需要用2格来替代，则小锦家的位置可以用数对（10，14）来表示。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
@@ -29068,11 +29068,11 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "相遇问题；根据方向、角度和距离描述路线图",
     "chapter": "六年级上册 第一章 确定位置单元测试（A卷）",
-    "stem": "小宇参加迷你欢乐跑比赛。<br><br><img src=\"assets/images/g6_pos_a_q25_mini.png\" data-cx=\"1685925\" data-cy=\"1381125\" style=\"width:177px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>（1）比赛路线：从少年宫出发，先向南偏（　　）（　　）°方向跑（　　）m到达环城公园，接着向南偏（　　）（　　）°方向跑1800m到达植物园，最后向北偏（　　）（　　）°方向跑2000m回到少年宫。（2）梅教练以每分100m的速度与小宇同时从少年宫反方向出发巡逻赛道。估一估：梅教练和小宇在何处相遇？用“△”在图中标出。小宇出发几分后与梅教练相遇？",
+    "stem": "小宇参加迷你欢乐跑比赛。<br><br><img src=\"assets/images/g6_pos_a_q25_mini.png\" data-cx=\"1685925\" data-cy=\"1381125\" style=\"width:177px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>（1）比赛路线：从少年宫出发，先向南偏（　　）（　　）°方向跑（　　）m到达环城公园，接着向南偏（　　）（　　）°方向跑1800m到达植物园，最后向北偏（　　）（　　）°方向跑2000m回到少年宫。<br>（2）梅教练以每分100m的速度与小宇同时从少年宫反方向出发巡逻赛道。估一估：梅教练和小宇在何处相遇？用“△”在图中标出。小宇出发几分后与梅教练相遇？",
     "options": [],
     "answer": "（1）西；35；1200；东；65；西；30；<br>（2）画图见详解；20分",
     "analysis": "（1）根据图中所给信息，从少年宫出发，确定比赛的路线的方向和距离，据此解答。<br>（2）根据两人的速度和路程，先计算总路程，即比赛路线的总长度，为从少年宫到环城公园，环城公园到植物园，植物园到少年宫的距离之和；再根据相遇问题公式，相遇时间＝总路程÷速度和，其中速度和为梅教练和小宇的速度之和，据此画图并解答。",
-    "detail": "（1）比赛路线：从少年宫出发，先向南偏西35°方向跑1200m到达环城公园，接着向南偏东65°方向跑1800m到达植物园，最后向北偏西30°方向跑2000m回到少年宫。<br>（2）画图如下：<br><br><img src=\"assets/images/g6_pos_a_q25_route.png\" data-cx=\"3314700\" data-cy=\"2686050\" style=\"width:197px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>总路程：<br>1200+1800+2000<br>=3000+2000<br>=5000（米）<br>速度和：100+150=250（米/分）<br>相遇时间：5000÷250=20（分）<br>答：小宇出发20分后与梅教练相遇。",
+    "detail": "（1）比赛路线：从少年宫出发，先向南偏西35°方向跑1200m到达环城公园，接着向南偏东65°方向跑1800m到达植物园，最后向北偏西30°方向跑2000m回到少年宫。<br>（2）画图如下：<br><br><img src=\"assets/images/g6_pos_a_q25_route.png\" data-cx=\"3314700\" data-cy=\"2686050\" style=\"width:197px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br><br>总路程：$1200+1800+2000=5000$（米）<br>速度和：$100+150=250$（米/分）<br>相遇时间：$5000\\div 250=20$（分）<br>相遇位置：20分时，梅教练走了 $100\\times 20=2000$（米），小宇跑了 $150\\times 20=3000$（米）（$1200+1800=3000$米），两人恰好在植物园相遇，在植物园处用“△”标出。<br>答：小宇出发20分后与梅教练在植物园相遇。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -29088,10 +29088,10 @@ window.QUESTION_BANK = [
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
     "stem": "在一场模拟演练中，小亮观察到起点在1号堡垒的西偏南40°方向上，2号堡垒在1号堡垒的北偏东30°方向上，3号堡垒在2号堡垒的东偏南70°方向上，这场演练的地图为（　　）。",
     "options": [
-      "A. <br><img src=\"assets/images/g6_pos_b_q1_a.png\" style=\"width:200px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
-      "B. <br><img src=\"assets/images/g6_pos_b_q1_b.png\" style=\"width:200px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
-      "C. <br><img src=\"assets/images/g6_pos_b_q1_c.png\" style=\"width:200px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
-      "D. <br><img src=\"assets/images/g6_pos_b_q1_d.png\" style=\"width:200px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">"
+      "A. <img src=\"assets/images/g6_pos_b_q1_a.png\" style=\"width:200px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+      "B. <img src=\"assets/images/g6_pos_b_q1_b.png\" style=\"width:200px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+      "C. <img src=\"assets/images/g6_pos_b_q1_c.png\" style=\"width:200px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+      "D. <img src=\"assets/images/g6_pos_b_q1_d.png\" style=\"width:200px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">"
     ],
     "answer": "D",
     "analysis": "图上的方向为：上北下南，左西右东。北与西之间夹角为90°，西与南之间夹角为90°，东与南之间夹角为90°，北与东之间夹角为90°。根据题意，起点在1号堡垒的西偏南40°方向上，2号堡垒在1号堡垒的北偏东30°方向上，3号堡垒在2号堡垒的东偏南70°方向上，结合各图逐一判断。",
@@ -29286,8 +29286,8 @@ window.QUESTION_BANK = [
     "number": 11,
     "origNumber": 11,
     "sectionNumber": 11,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
@@ -29304,8 +29304,8 @@ window.QUESTION_BANK = [
     "number": 12,
     "origNumber": 12,
     "sectionNumber": 12,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "用数对表示位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
@@ -29322,8 +29322,8 @@ window.QUESTION_BANK = [
     "number": 13,
     "origNumber": 13,
     "sectionNumber": 13,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "东、南、西、北方向；根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
@@ -29340,8 +29340,8 @@ window.QUESTION_BANK = [
     "number": 14,
     "origNumber": 14,
     "sectionNumber": 14,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "用数对表示位置；根据数对找位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
@@ -29358,8 +29358,8 @@ window.QUESTION_BANK = [
     "number": 15,
     "origNumber": 15,
     "sectionNumber": 15,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "judge",
+    "typeName": "判断题",
     "difficulty": "较易",
     "knowledge": "东、南、西、北方向；东南、西南、东北、西北方向；根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
@@ -29376,8 +29376,8 @@ window.QUESTION_BANK = [
     "number": 16,
     "origNumber": 16,
     "sectionNumber": 16,
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "较易",
     "knowledge": "根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
@@ -29403,7 +29403,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "见详解",
     "analysis": "将方向和距离结合起来描述位置时，要注意三个要素：一是观测点，二是方向，三是距离。",
-    "detail": "如图所示连线：<br><img src=\"assets/images/g6_pos_b_q17_sol.png\" style=\"width:240px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>超市连南偏西40°距离5千米；医院连北偏东30°距离4千米；学校连东偏南45°距离3千米；公园连北偏西25°距离2千米。",
+    "detail": "如图所示连线：<br><img src=\"assets/images/g6_pos_b_q17_sol.png\" style=\"width:240px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>超市连北偏东30°距离4千米；医院连南偏西40°距离5千米；学校连北偏西25°距离2千米；公园连东偏南45°距离3千米。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -29471,7 +29471,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用数对表示位置；根据数对找位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
-    "stem": "下图是枫叶小学的区域平面图。教学楼在图上的位置表示为（2，4）。<br><br><img src=\"assets/images/g6_pos_b_q21_stem.png\" style=\"width:199px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>(1)（5，2）表示的位置是（　　）。<br>(2)有一次，童童的活动路线如下：（2，4）→（8，3）→（1，2）。她先后去了哪些地方？<br>(3)食堂位于教学楼以南300米，再往东200米处，用数对表示为（ ， ），在图中用 <img src=\"assets/images/g6_pos_b_q21_icon.png\" style=\"width:16px;height:auto\" class=\"inline-block align-middle mx-1\"> 标出它的位置。<br>(4)丽丽要从数对（9，5）的位置走到数对（7，1）的位置，可以先向（　　）走（　　）米，再向（　　）走（　　）米。",
+    "stem": "下图是枫叶小学的区域平面图。教学楼在图上的位置表示为（2，4）。<br><br><img src=\"assets/images/g6_pos_b_q21_stem.png\" style=\"width:199px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>(1)（5，2）表示的位置是（　　）。<br>(2)有一次，童童的活动路线如下：（2，4）→（8，3）→（1，2）。她先后去了哪些地方？<br>(3)食堂位于教学楼以南300米，再往东200米处，用数对表示为（　　，　　），在图中用 ☆ 标出它的位置。<br>(4)丽丽要从数对（9，5）的位置走到数对（7，1）的位置，可以先向（　　）走（　　）米，再向（　　）走（　　）米。",
     "options": [],
     "answer": "(1)健身房<br>(2)教学楼，图书室，体育馆<br>(3)（4，1）；见详解图<br>(4)南；400；西；200（或西；200；南；400）",
     "analysis": "（1）用数对表示位置时，第一个数表示列，第二个数表示行。（5，2）即第5列、第2行，对应图中位置是健身房。<br>（2）（2，4）是教学楼；（8，3）是图书室；（1，2）是体育馆。<br>（3）图中1格代表100米。教学楼（2，4）向南300米即向下3格，行变为1；向东200米即向右2格，列变为4，食堂位置为（4，1）。<br>（4）从（9，5）到（7，1）：列从9到7向西平移2格（200米），行从5到1向南平移4格（400米）。",
@@ -29489,7 +29489,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "基础行程问题；根据方向、角度和距离确定物体的位置",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
-    "stem": "聪聪和小伙伴周末去动物园玩，下面是动物园平面图。<br><br><img src=\"assets/images/g6_pos_b_q22_stem.png\" style=\"width:165px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>(1)猴山在大门（　　）偏北（　　）°方向。<br>(2)他们用30m/分的速度从大门走到鹿园，用了10分钟。则图中的 <img src=\"assets/images/g6_pos_b_q22_icon.png\" style=\"width:16px;height:auto\" class=\"inline-block align-middle mx-1\"> ＝（　　）。<br>(3)孔雀馆在大门西偏南30°方向200m处，请在图上标出它的位置。",
+    "stem": "聪聪和小伙伴周末去动物园玩，下面是动物园平面图。<br><br><img src=\"assets/images/g6_pos_b_q22_stem.png\" style=\"width:165px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>(1)猴山在大门（　　）偏北（　　）°方向。<br>(2)他们用30m/分的速度从大门走到鹿园，用了10分钟。则图中的 $x$ ＝（　　）。<br>(3)孔雀馆在大门西偏南30°方向200m处，请在图上标出它的位置。",
     "options": [],
     "answer": "(1)东；40<br>(2)100<br>(3)见详解图",
     "analysis": "（1）先确定观测点为大门；再根据图上方向“上北下南，左西右东”和夹角确定具体方向；<br>（2）根据“路程＝速度×时间”求出总路程，再除以线段格数；<br>（3）以大门为观测点，在大门西偏南30°方向取2个单位长度，终点处标注孔雀馆。",
@@ -29525,11 +29525,11 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "三角形的内角和；直角、钝角、锐角的认识及特征；根据方向、角度和距离描述路线图",
     "chapter": "六年级上册 第一章 确定位置单元测试（B卷）",
-    "stem": "广东清远英德享有“中国红茶之乡”的美誉。英德的一家茶场想开辟最新的旅游观光茶园，设计的部分位置观光路线图如下。<br><br><img src=\"assets/images/g6_pos_b_q24_stem.png\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>（1）通过观察上图，完成下表：<br><table class=\"min-w-full border-collapse border border-slate-300 text-sm my-2\"><tr class=\"bg-slate-50\"><th class=\"border border-slate-300 px-3 py-1.5\">路线</th><th class=\"border border-slate-300 px-3 py-1.5\">方向</th><th class=\"border border-slate-300 px-3 py-1.5\">路程</th></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">自制茶叶区—茶叶售卖区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">南偏西35°</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">(　　)</td></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">茶叶售卖区—茶艺表演区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">(　　)</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">(　　)</td></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">茶艺表演区—自制茶叶区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">(　　)</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">(　　)</td></tr></table>（2）茶园的观光车集合点距离自制茶叶区2千米，观光车每时行20千米，从观光车集合点出发到自制茶叶区，再按照图片上的路线逆时针绕行观光一圈，需要多少分钟？",
+    "stem": "广东清远英德享有“中国红茶之乡”的美誉。英德的一家茶场想开辟最新的旅游观光茶园，设计的部分位置观光路线图如下。<br><br><img src=\"assets/images/g6_pos_b_q24_stem.png\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>（1）通过观察上图，完成下表：<br><table class=\"min-w-full border-collapse border border-slate-300 text-sm my-2\"><tr class=\"bg-slate-50\"><th class=\"border border-slate-300 px-3 py-1.5\">路线</th><th class=\"border border-slate-300 px-3 py-1.5\">方向</th><th class=\"border border-slate-300 px-3 py-1.5\">路程</th></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">自制茶叶区—茶叶售卖区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">南偏西35°</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">（　　）</td></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">茶叶售卖区—茶艺表演区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">（　　）</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">（　　）</td></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">茶艺表演区—自制茶叶区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">（　　）</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">（　　）</td></tr></table><br>（2）茶园的观光车集合点距离自制茶叶区2千米，观光车每时行20千米，从观光车集合点出发到自制茶叶区，再按照图片上的路线逆时针绕行观光一圈，需要多少分钟？",
     "options": [],
     "answer": "（1）见详解表格；<br>（2）42分钟",
     "analysis": "（1）①实际距离：图上距离1厘米表示实际距离2千米，用图上距离乘2即为实际距离；<br>②方向：利用方位相对性与直角三角形角度关系求解；<br>（2）总路程＝集合点到自制区距离＋环线三段距离；时间＝总路程÷速度，再转化为分钟。",
-    "detail": "（1）根据比例尺及角度关系计算：<br>自制茶叶区到茶叶售卖区：$2\\times 2=4$（千米），方向为南偏西35°；<br>茶叶售卖区到茶艺表演区：图示角度 $\\angle 1=90^\\circ-53^\\circ=37^\\circ$，$\\angle 2=90^\\circ-35^\\circ-37^\\circ=18^\\circ$（如图所示），方向为东偏北18°，路程为 $2.5\\times 2=5$（千米）；<br><img src=\"assets/images/g6_pos_b_q24_sol.png\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>茶艺表演区到自制茶叶区：方向为西偏北35°，路程为 $1.5\\times 2=3$（千米）；<br>填表如下：<br><table class=\"min-w-full border-collapse border border-slate-300 text-sm my-2\"><tr class=\"bg-slate-50\"><th class=\"border border-slate-300 px-3 py-1.5\">路线</th><th class=\"border border-slate-300 px-3 py-1.5\">方向</th><th class=\"border border-slate-300 px-3 py-1.5\">路程</th></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">自制茶叶区—茶叶售卖区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">南偏西35°</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">4千米</td></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">茶叶售卖区—茶艺表演区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">东偏北18°</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">5千米</td></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">茶艺表演区—自制茶叶区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">西偏北35°</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">3千米</td></tr></table>（2）总路程：$2+4+5+3=14$（千米）；<br>所需时间：$14\\div 20=0.7$（小时），$0.7\\times 60=42$（分钟）。<br>答：需要42分钟。",
+    "detail": "（1）根据比例尺及角度关系计算：<br>自制茶叶区到茶叶售卖区：$2\\times 2=4$（千米），方向为南偏西35°；<br>茶叶售卖区到茶艺表演区：由直角三角形两锐角互余得 $\\angle 1=90^\\circ-53^\\circ=37^\\circ$，又因为正北与正东垂直，得 $\\angle 2=90^\\circ-35^\\circ-37^\\circ=18^\\circ$（如图所示），方向为东偏北18°，路程为 $2.5\\times 2=5$（千米）；<br><img src=\"assets/images/g6_pos_b_q24_sol.png\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-2 rounded\"><br>茶艺表演区到自制茶叶区：方向为西偏北35°，路程为 $1.5\\times 2=3$（千米）；<br>填表如下：<br><table class=\"min-w-full border-collapse border border-slate-300 text-sm my-2\"><tr class=\"bg-slate-50\"><th class=\"border border-slate-300 px-3 py-1.5\">路线</th><th class=\"border border-slate-300 px-3 py-1.5\">方向</th><th class=\"border border-slate-300 px-3 py-1.5\">路程</th></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">自制茶叶区—茶叶售卖区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">南偏西35°</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">4千米</td></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">茶叶售卖区—茶艺表演区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">东偏北18°</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">5千米</td></tr><tr><td class=\"border border-slate-300 px-3 py-1.5 text-center\">茶艺表演区—自制茶叶区</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">西偏北35°</td><td class=\"border border-slate-300 px-3 py-1.5 text-center\">3千米</td></tr></table>（2）总路程：$2+4+5+3=14$（千米）；<br>所需时间：$14\\div 20=0.7$（小时），$0.7\\times 60=42$（分钟）。<br>答：需要42分钟。",
     "proceduralKnowledge": "【确定位置与数对方向解题程序】第一步：明确观测基准点与参照物（上北下南，左西右东）；第二步：按数对定义先列后行（列号在左，行号在右）；第三步：根据偏角方向与比例尺距离进行路线绘制、位置判定或坐标变换．",
     "conditionalKnowledge": "当根据方向、角度与距离确定位置，或用数对表示点的位置及平移变换时，牢记基准参照点的相对性以及“先列后行”的定序法则．"
   },
@@ -48997,11 +48997,11 @@ window.QUESTION_BANK = [
     "typeName": "计算题",
     "difficulty": "容易",
     "knowledge": "分数乘分数；小数与整数的乘法；分数与分数的除法；异分母分数加、减法",
-    "stem": "直接写出得数。<br/>$\\frac{3}{4}$÷3＝               5÷$\\frac{5}{6}$＝       $\\frac{3}{5}$÷$\\frac{9}{10}$＝        3.14×6＝<br/>$\\frac{1}{2}$＋$\\frac{1}{3}$＝             $\\frac{3}{4}$×$\\frac{8}{9}$＝        1－$\\frac{3}{8}$＝        $\\frac{5}{6}$×$\\frac{2}{5}$＝",
+    "stem": "直接写出得数。<br/>$\\frac{3}{4}$÷3＝　　5÷$\\frac{5}{6}$＝　　$\\frac{3}{5}$÷$\\frac{9}{10}$＝　　3.14×6＝<br/>$\\frac{1}{2}$＋$\\frac{1}{3}$＝　　$\\frac{3}{4}$×$\\frac{8}{9}$＝　　1－$\\frac{3}{8}$＝　　$\\frac{5}{6}$×$\\frac{2}{5}$＝",
     "options": [],
-    "answer": "$\\frac{1}{4}$；6；$\\frac{2}{3}$；18.84；<br/>$\\frac{5}{6}$；$\\frac{2}{3}$；$\\frac{5}{8}$；$\\frac{1}{3}$<br/>略",
+    "answer": "$\\frac{1}{4}$；6；$\\frac{2}{3}$；18.84；<br/>$\\frac{5}{6}$；$\\frac{2}{3}$；$\\frac{5}{8}$；$\\frac{1}{3}$",
     "analysis": "本题考查分数乘分数；小数与整数的乘法；分数与分数的除法；异分母分数加、减法，直接根据运算法则计算即可。",
-    "detail": "解：$\\frac{1}{4}$；6；$\\frac{2}{3}$；18.84；<br/>$\\frac{5}{6}$；$\\frac{2}{3}$；$\\frac{5}{8}$；$\\frac{1}{3}$<br/>略"
+    "detail": "解：$\\frac{1}{4}$；6；$\\frac{2}{3}$；18.84；<br/>$\\frac{5}{6}$；$\\frac{2}{3}$；$\\frac{5}{8}$；$\\frac{1}{3}$"
   },
   {
     "id": "g6_sd_q2",
@@ -49037,7 +49037,7 @@ window.QUESTION_BANK = [
     "knowledge": "求一个数的几分之几的问题",
     "stem": "顺德龙舟说唱是国家级非物质文化遗产。某次展演中，参加表演的队员共36人，其中男队员占$\\frac{4}{9}$，男队员有（　　）人，女队员占队员总数的（　　）。",
     "options": [],
-    "answer": "16<br/>$\\frac{5}{9}$",
+    "answer": "16；$\\frac{5}{9}$",
     "analysis": "把队员总人数看作单位1,男队员人数等于总数乘男队员对应的分率，女队员占总数的几分之几等于单位1减去男队员占的分率。",
     "detail": "$36\\times \\frac{4}{9}=16$（人）<br/>$1-\\frac{4}{9}=\\frac{5}{9}$<br/>男队员有16人，女队员占队员总数的$\\frac{5}{9}$。"
   },
@@ -49075,7 +49075,7 @@ window.QUESTION_BANK = [
     "knowledge": "求一个数的几分之几的问题；整数乘法运算定律推广到分数乘法",
     "stem": "希望小学六（1）班有学生45人，参加粤剧社团的人数占全班的$\\frac{2}{9}$，参加咏春拳社团的人数占全班的$\\frac{1}{5}$，参加粤剧社团的有（　　）人，两个社团一共有（　　）人。",
     "options": [],
-    "answer": "10<br/>19",
+    "answer": "10；19",
     "analysis": "把六（1）班学生总人数看作单位“1”，用总人数乘参加粤剧社团的人数对应的分率$\\frac{2}{9}$，即可求出参加粤剧社团的人数；再将参加粤剧社团和咏春拳社团的分率相加，求出两个社团一共占总人数的分率，再用总人数乘两个社团一共的分率，即可求出两个社团一共的人数。",
     "detail": "粤剧社团的人数：45×$\\frac{2}{9}$＝10（人）<br/>两个社团的人数：<br/>45×（$\\frac{2}{9}$＋$\\frac{1}{5}$）<br/>＝45×$\\frac{10}{45}$＋45×$\\frac{9}{45}$<br/>＝10＋9<br/>＝19（人）"
   },
@@ -49092,7 +49092,7 @@ window.QUESTION_BANK = [
     "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "已知一个数的几分之几是多少，求这个数",
-    "stem": "陈村花卉世界素有“中国年桔之乡”的美誉。一盆蝴蝶兰的售价是一盆年桔售价$\\frac{3}{4}$，一盆蝴蝶兰售价60元，一盆年桔售价（　　）元，比一盆蝴蝶兰贵（　　）元。",
+    "stem": "陈村花卉世界素有“中国年桔之乡”的美誉。一盆蝴蝶兰的售价是一盆年桔售价的$\\frac{3}{4}$，一盆蝴蝶兰售价60元，一盆年桔售价（　　）元，比一盆蝴蝶兰贵（　　）元。",
     "options": [],
     "answer": "80；20",
     "analysis": "已知一个数的几分之几是多少，求这个数用除法，据此用蝴蝶兰的售价÷$\\frac{3}{4}$即可计算出年桔售价；然后再减去一盆蝴蝶兰的钱数即可。",
@@ -49170,7 +49170,7 @@ window.QUESTION_BANK = [
     "knowledge": "求一个数占另一个数几分之几；整数乘分数；求比一个数多/少几分之几的数是多少；分数与除法的关系",
     "stem": "有36立方厘米的水，结成冰后体积约增加$\\frac{1}{9}$，冰的体积是（　　）立方厘米，水的体积比冰的体积少（　　）。",
     "options": [],
-    "answer": "40<br/>$\\frac{1}{10}$",
+    "answer": "40；$\\frac{1}{10}$",
     "analysis": "先把水的体积看作单位“1”，结成冰后的体积是水的体积的（1＋$\\frac{1}{9}$），用水的体积乘冰的体积对应的分率，即可求出冰的体积；再把冰的体积看作单位“1”，用水比冰少的体积除以冰的体积，即可求出水的体积比冰的体积少几分之几。",
     "detail": "36×（1＋$\\frac{1}{9}$）<br/>＝36×$\\frac{10}{9}$<br/>＝40（立方厘米）<br/>（40－36）÷40<br/>＝4÷40<br/>＝$\\frac{4}{40}$<br/>＝$\\frac{1}{10}$"
   },
@@ -49287,7 +49287,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "根据分数除法计算法则：甲数除以乙数（0除外）等于甲数乘乙数的倒数，把除法转换成乘法，进而解答。",
-    "detail": "$\\frac{3}{4}$÷$\\frac{5}{8}$＝$\\frac{3}{4}$×$\\frac{8}{5}$<br/>与$\\frac{3}{4}$÷$\\frac{5}{8}$的结果相等的算式是$\\frac{3}{4}$×$\\frac{8}{5}$。"
+    "detail": "$\\frac{3}{4}$÷$\\frac{5}{8}$＝$\\frac{3}{4}$×$\\frac{8}{5}$<br/>与$\\frac{3}{4}$÷$\\frac{5}{8}$的结果相等的算式是$\\frac{3}{4}$×$\\frac{8}{5}$。<br>故答案为：A"
   },
   {
     "id": "g6_sd_q16",
@@ -49311,7 +49311,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "分别计算出四个选项算式的结果，再将四个选项的得数化成相同分母后比较大小，得数最大的选项就是所求。",
-    "detail": "A．$\\frac{3}{4}\\div 3=\\frac{3}{4}\\times \\frac{1}{3}=\\frac{1}{4}$<br/>B．$3\\div \\frac{3}{4}=3\\times \\frac{4}{3}=4$<br/>C．$\\frac{3}{4}\\times 3=\\frac{9}{4}$<br/>D．$\\frac{3}{4}\\div \\frac{1}{4}=\\frac{3}{4}\\times \\frac{4}{1}=3$<br/>比较：$4=\\frac{16}{4}$；$3=\\frac{12}{4}$<br/>$\\frac{16}{4} \\gt \\frac{12}{4} \\gt \\frac{9}{4} \\gt \\frac{1}{4}$<br/>所以得数最大的是B项。"
+    "detail": "A．$\\frac{3}{4}\\div 3=\\frac{3}{4}\\times \\frac{1}{3}=\\frac{1}{4}$<br/>B．$3\\div \\frac{3}{4}=3\\times \\frac{4}{3}=4$<br/>C．$\\frac{3}{4}\\times 3=\\frac{9}{4}$<br/>D．$\\frac{3}{4}\\div \\frac{1}{4}=\\frac{3}{4}\\times \\frac{4}{1}=3$<br/>比较：$4=\\frac{16}{4}$；$3=\\frac{12}{4}$<br/>$\\frac{16}{4} \\gt \\frac{12}{4} \\gt \\frac{9}{4} \\gt \\frac{1}{4}$<br/>所以得数最大的是B项。<br>故答案为：B"
   },
   {
     "id": "g6_sd_q17",
@@ -49334,7 +49334,7 @@ window.QUESTION_BANK = [
       "D. $\\frac{3}{4}$"
     ],
     "answer": "B",
-    "analysis": "把这根钢管的长度看作单位$1$，用去$\\frac{1}{4}$，还剩下（$1-\\frac{3}{4}$），求一个数的几分之几用乘法。",
+    "analysis": "把这根钢管的长度看作单位$1$，用去$\\frac{1}{4}$，还剩下（$1-\\frac{1}{4}$），求一个数的几分之几用乘法。",
     "detail": "$\\frac{4}{5}\\times (1-\\frac{1}{4})$<br/>$=\\frac{4}{5}\\times \\frac{3}{4}$<br/>$=\\frac{3}{5}$（米）<br/>还剩下$\\frac{3}{5}$米。"
   },
   {
@@ -49398,7 +49398,7 @@ window.QUESTION_BANK = [
     "typeName": "计算题",
     "difficulty": "中等",
     "knowledge": "整数乘法运算定律推广到分数乘法；分数的四则混合运算；分数的乘、除法的混合运算",
-    "stem": "脱式计算。<br>$\\frac{5}{8}$×$\\frac{4}{15}$÷$\\frac{2}{3}$<br>$\\frac{7}{9}$×（1÷$\\frac{7}{18}$）<br>9÷（$\\frac{3}{5}$×$\\frac{1}{3}$）<br>$\\frac{7}{8}$×13－13×$\\frac{3}{8}$",
+    "stem": "脱式计算。<br>（1）$\\frac{5}{8}$×$\\frac{4}{15}$÷$\\frac{2}{3}$<br>（2）$\\frac{7}{9}$×（1÷$\\frac{7}{18}$）<br>（3）9÷（$\\frac{3}{5}$×$\\frac{1}{3}$）<br>（4）$\\frac{7}{8}$×13－13×$\\frac{3}{8}$",
     "options": [],
     "answer": "$\\frac{1}{4}$；2；45；$\\frac{13}{2}$",
     "analysis": "（1）从左往右依次计算，即先算乘法，再算除法；<br/>（2）先算括号里的除法，再算括号外的乘法；<br/>（3）先算括号里的乘法，再算括号外的除法；<br/>（4）根据乘法分配律提取相同因数13，让其它两个数相减，据此简算。",
@@ -49414,7 +49414,7 @@ window.QUESTION_BANK = [
     "term": "上册",
     "chapter": "六年级上册 3. 分数除法与混合运算",
     "type": "calc",
-    "typeName": "计算题",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "已知一个数的几分之几是多少，求这个数；分数与整数的除法",
     "stem": "列式计算。<br/>一条绿道已经修了45米，正好是全长的$\\frac{3}{8}$，这条绿道全长多少米？",
@@ -49433,14 +49433,14 @@ window.QUESTION_BANK = [
     "term": "上册",
     "chapter": "六年级上册 1. 分数乘法与应用",
     "type": "calc",
-    "typeName": "计算题",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "求比一个数多/少几分之几的数是多少",
     "stem": "列式计算。<br/>顺德某果园有荔枝树80棵，龙眼树的棵数比荔枝树多$\\frac{1}{4}$，龙眼树有多少棵？",
     "options": [],
     "answer": "100 棵",
     "analysis": "把荔枝树的棵数看作单位“1”，龙眼树的棵数是荔枝树的（$1+\\frac{1}{4}$）。求一个数的几分之几是多少要用乘法计算。",
-    "detail": "$80\\times (1+\\frac{1}{4})$<br/>$=80\\times \\frac{5}{4}$<br/>$=100(棵)$<br/>答：龙眼树有$100$棵。"
+    "detail": "$80\\times (1+\\frac{1}{4})$<br/>$=80\\times \\frac{5}{4}$<br/>$=100$（棵）<br/>答：龙眼树有$100$棵。"
   },
   {
     "id": "g6_sd_q23",
@@ -49452,7 +49452,7 @@ window.QUESTION_BANK = [
     "term": "上册",
     "chapter": "六年级上册 3. 分数除法与混合运算",
     "type": "calc",
-    "typeName": "计算题",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "分数与分数的除法",
     "stem": "列式计算。<br/>一根彩带长$\\frac{9}{10}$米，每$\\frac{3}{20}$米剪成一段，可以剪成多少段？",
@@ -49550,7 +49550,7 @@ window.QUESTION_BANK = [
     "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "求比一个数多/少几分之几的数是多少",
-    "stem": "佛山秋色巡游中，一支表演队伍有男演员30人，女演员人数比男演员多$\\frac{2}{5}$。女演员有多少人？这支队伍一共有多少人？<br/><img src=\"assets/images/g6_sd_image5.png\" style=\"width:144px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
+    "stem": "佛山秋色巡游中，一支表演队伍有男演员30人，女演员人数比男演员多$\\frac{2}{5}$。女演员有多少人？这支队伍一共有多少人？",
     "options": [],
     "answer": "42人；72人",
     "analysis": "女演员人数比男演员多$\\frac{2}{5}$，是把男演员人数看作单位“1”，女演员对应的分率就是1＋$\\frac{2}{5}$，求比一个数多几分之几的数，用乘法计算；队伍总人数就是男演员人数加女演员人数。",
@@ -49609,7 +49609,7 @@ window.QUESTION_BANK = [
     "knowledge": "整数乘分数；整百数、几百几十数的加减法口算；求一个数的几分之几的问题；已知总量及一部分分率，求另一部分量",
     "stem": "顺德某生态果园今年共收获番石榴1200千克。其中的$\\frac{1}{4}$运往本地超市，余下的$\\frac{2}{5}$运往广州，其余的通过电商平台销售。<br/>（1）运往本地超市和运往广州的一共有多少千克？<br/>（2）通过电商平台销售的有多少千克？",
     "options": [],
-    "answer": "（1）<br/>660千克<br/>（2）<br/>540千克",
+    "answer": "（1）660千克<br/>（2）540千克",
     "analysis": "（1）先把番石榴的总质量看作单位“1”，用总质量乘运往本地超市的质量对应的分率$\\frac{1}{4}$，求出运往本地超市的质量；再用总质量减去运往本地超市的质量，求出余下的质量；再把余下的质量看作单位“1”，用余下的质量乘运往广州的质量对应的分率$\\frac{2}{5}$，求出运往广州的质量；最后把运往本地超市和运往广州的质量相加，即可解答。<br/>（2）用总质量减去运往本地超市和运往广州的质量，即可求出其余通过电商平台销售的质量。",
     "detail": "（1）$1200\\times \\frac{1}{4}=300$（千克）<br/>$1200-300=900$（千克）<br/>$900\\times \\frac{2}{5}=360$（千克）<br/>$300+360=660$（千克）<br/>答：运往本地超市和运往广州的一共有660千克。<br/>（2）$1200-660=540$（千克）<br/>答：通过电商平台销售的有540千克。"
   },
@@ -49673,7 +49673,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "一个数加一个大于0的数，和大于这个数；一个数减去一个大于0的数，差小于这个数；一个非0数乘小于1的数，积小于这个数；一个非0数除以小于1的数（0除外），商大于这个数，据此解题。",
-    "detail": "A．$\\frac{2025}{2026}+\\frac{1}{2}$＞$\\frac{2025}{2026}$；<br/>B．$\\frac{2025}{2026}-\\frac{1}{2}\\lt \\frac{2025}{2026}$；<br/>C．$\\frac{2025}{2026}\\times \\frac{1}{2}\\lt \\frac{2025}{2026}$；<br/>D．$\\frac{2025}{2026}\\div \\frac{1}{2}$＞$\\frac{2025}{2026}$；<br/>所以只需要比较$\\frac{2025}{2026}+\\frac{1}{2}$和$\\frac{2025}{2026}\\div \\frac{1}{2}$的大小；<br/>$\\frac{2025}{2026}+\\frac{1}{2}=\\frac{2025\\times 2+2026}{2026\\times 2}=\\frac{6076}{4052}$<br/>$\\frac{2025}{2026}\\div \\frac{1}{2}=\\frac{2025}{2026}\\times 2=\\frac{4050}{2026}=\\frac{8100}{4052}$<br/>因为$\\frac{8100}{4052}\\gt \\frac{6076}{4052}$，所以$\\frac{2025}{2026}\\div \\frac{1}{2}$结果最大。"
+    "detail": "A．$\\frac{2025}{2026}+\\frac{1}{2}$＞$\\frac{2025}{2026}$；<br/>B．$\\frac{2025}{2026}-\\frac{1}{2}\\lt \\frac{2025}{2026}$；<br/>C．$\\frac{2025}{2026}\\times \\frac{1}{2}\\lt \\frac{2025}{2026}$；<br/>D．$\\frac{2025}{2026}\\div \\frac{1}{2}$＞$\\frac{2025}{2026}$；<br/>所以只需要比较$\\frac{2025}{2026}+\\frac{1}{2}$和$\\frac{2025}{2026}\\div \\frac{1}{2}$的大小；<br/>$\\frac{2025}{2026}+\\frac{1}{2}=\\frac{2025\\times 2+2026}{2026\\times 2}=\\frac{6076}{4052}$<br/>$\\frac{2025}{2026}\\div \\frac{1}{2}=\\frac{2025}{2026}\\times 2=\\frac{4050}{2026}=\\frac{8100}{4052}$<br/>因为$\\frac{8100}{4052}\\gt \\frac{6076}{4052}$，所以$\\frac{2025}{2026}\\div \\frac{1}{2}$结果最大。<br>故答案为：D"
   },
   {
     "id": "g6_hf_q2",
@@ -49744,8 +49744,8 @@ window.QUESTION_BANK = [
       "D. （4，4）"
     ],
     "answer": "C",
-    "analysis": "数对中，前面的数字表示列，后面的数字表示行；现在象的位置是（4，2），根据“象”走“田”字可知它下一步可以走到如下图中红点的位置，据此解答。<br/><img src=\"assets/images/g6_hf_image3.png\" style=\"width:184px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
-    "detail": "“象”的下一步可以走到的位置是：（2，0），（2，4），（6，0），（6，4）。"
+    "analysis": "数对中，前面的数字表示列，后面的数字表示行；现在象的位置是（4，2），根据“象”走“田”字可知它下一步可以走到见详解图中红点位置，据此解答。",
+    "detail": "“象”的下一步可以走到的位置是：（2，0），（2，4），（6，0），（6，4）。<br/><img src=\"assets/images/g6_hf_image3.png\" style=\"width:184px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">"
   },
   {
     "id": "g6_hf_q5",
@@ -49769,7 +49769,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "“求$\\frac{1}{2}\\times \\frac{1}{4}$是多少”是把整个图形看作单位“1”，先取整体的$\\frac{1}{2}$，用一种阴影（浅色）表示，再将这$\\frac{1}{2}$部分平均分成4份，取其中的1份，用阴影（深色）表示，黑色阴影部分必须包含在灰色阴影$\\frac{1}{2}$区域内，即$\\frac{1}{2}$的$\\frac{1}{4}$。据此分析各选项是否符合上述两次分割步骤。",
-    "detail": "A．把一个长方形看作单位“1”，平均分成8份，其中的4份表示$\\frac{4}{8}$，即$\\frac{1}{2}$；把这4份再平均分成4份，取其中的1份，表示$\\frac{1}{4}$。深色阴影部分占整个长方形的$\\frac{1}{8}$，表示求$\\frac{1}{2}$的$\\frac{1}{4}$是多少，示意图正确。<br/>B．把一个长方形看作单位“1”，沿对角线平均分成2个大三角形，其中的1个大三角形表示$\\frac{1}{2}$；把这个大三角形再平均分成4个小三角形，取其中的1个。深色阴影部分表示求$\\frac{1}{2}$的$\\frac{1}{4}$是多少，示意图正确。<br/>C．把一个圆看作单位“1”，平均分成8份，其中的4份表示$\\frac{4}{8}$，即$\\frac{1}{2}$；把这4份再平均分成4份，取其中的1份。深色阴影部分表示求$\\frac{1}{2}$的$\\frac{1}{4}$是多少，示意图正确。<br/>D．把一个长方形看作单位“1”，平均分成2份，其中的1份表示$\\frac{1}{2}$；再把这$\\frac{1}{2}$部分平均分成4份，但取的深色阴影部分并不是这$\\frac{1}{2}$部分里的1份，没有体现“从$\\frac{1}{2}$中再取$\\frac{1}{4}$”，示意图错误。<br/>因此，示意图错误的是<img src=\"assets/images/g6_hf_image8.png\" style=\"width:68px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">。"
+    "detail": "A．把一个长方形看作单位“1”，平均分成8份，其中的4份表示$\\frac{4}{8}$，即$\\frac{1}{2}$；把这4份再平均分成4份，取其中的1份，表示$\\frac{1}{4}$。深色阴影部分占整个长方形的$\\frac{1}{8}$，表示求$\\frac{1}{2}$的$\\frac{1}{4}$是多少，示意图正确。<br/>B．把一个长方形看作单位“1”，沿对角线平均分成2个大三角形，其中的1个大三角形表示$\\frac{1}{2}$；把这个大三角形再平均分成4个小三角形，取其中的1个。深色阴影部分表示求$\\frac{1}{2}$的$\\frac{1}{4}$是多少，示意图正确。<br/>C．把一个圆看作单位“1”，平均分成8份，其中的4份表示$\\frac{4}{8}$，即$\\frac{1}{2}$；把这4份再平均分成4份，取其中的1份。深色阴影部分表示求$\\frac{1}{2}$的$\\frac{1}{4}$是多少，示意图正确。<br/>D．把一个长方形看作单位“1”，平均分成2份，其中的1份表示$\\frac{1}{2}$；再把这$\\frac{1}{2}$部分平均分成4份，但取的深色阴影部分并不是这$\\frac{1}{2}$部分里的1份，没有体现“从$\\frac{1}{2}$中再取$\\frac{1}{4}$”，示意图错误。<br/>故答案为：D"
   },
   {
     "id": "g6_hf_q6",
@@ -49786,14 +49786,14 @@ window.QUESTION_BANK = [
     "knowledge": "平行四边形面积的计算；倒数的认识；三角形面积的计算；长方形的周长",
     "stem": "下面四幅图中，a和b表示不同的数，则图（　　）中的a和b互为倒数。",
     "options": [
-      "A. <img src=\"assets/images/g6_hf_image9.png\" style=\"width:116px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
-      "B. <img src=\"assets/images/g6_hf_image10.png\" style=\"width:103px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
-      "C. <img src=\"assets/images/g6_hf_image11.png\" style=\"width:90px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
-      "D. <img src=\"assets/images/g6_hf_image12.png\" style=\"width:138px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">"
+      "A. <img src=\"assets/images/g6_hf_image9.png\" style=\"width:160px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
+      "B. <img src=\"assets/images/g6_hf_image10.png\" style=\"width:160px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
+      "C. <img src=\"assets/images/g6_hf_image11.png\" style=\"width:160px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
+      "D. <img src=\"assets/images/g6_hf_image12.png\" style=\"width:160px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">"
     ],
     "answer": "D",
     "analysis": "A．三角形的面积＝底×高÷2。<br/>B．总长度是1米，所以a和b的和是1米。<br/>C．长方形的周长＝（长＋宽）×2。<br/>D．平行四边形的面积＝底×高。<br/>乘积为1的两个数互为倒数，据此逐项分析。",
-    "detail": "A．$a\\times b\\div 2=1$，则$a\\times b=2$，不符合倒数的定义；<br/>B．$a+b=1$，不符合倒数的定义；<br/>C．$(a+b)\\times 2=1$，则$a+b=0.5$，不符合倒数的定义；<br/>D．$a\\times b=1$，符合倒数的定义。"
+    "detail": "A．$a\\times b\\div 2=1$，则$a\\times b=2$，不符合倒数的定义；<br/>B．$a+b=1$，不符合倒数的定义；<br/>C．$(a+b)\\times 2=1$，则$a+b=0.5$，不符合倒数的定义；<br/>D．$a\\times b=1$，符合倒数的定义。<br>故答案为：D"
   },
   {
     "id": "g6_hf_q7",
@@ -49841,7 +49841,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "已知一个苹果中碳水化合物的质量大约占苹果质量的$\\frac{3}{20}$，把一个苹果的质量180g看作单位“1”，单位“1”已知，用苹果的质量乘$\\frac{3}{20}$，求出碳水化合物的质量；<br/>已知碳水化合物的质量是类黄酮质量的$\\frac{3}{4}$，把类黄酮的质量看作单位“1”，单位“1”未知，用碳水化合物的质量除以$\\frac{3}{4}$，求出类黄酮的质量。",
-    "detail": "180×$\\frac{3}{20}$÷$\\frac{3}{4}$<br/>＝27÷$\\frac{3}{4}$<br/>＝27×$\\frac{4}{3}$<br/>＝36（g）"
+    "detail": "180×$\\frac{3}{20}$÷$\\frac{3}{4}$<br/>＝27÷$\\frac{3}{4}$<br/>＝27×$\\frac{4}{3}$<br/>＝36（g）<br>故答案为：A"
   },
   {
     "id": "g6_hf_q9",
@@ -49951,7 +49951,7 @@ window.QUESTION_BANK = [
     "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "被除数与商的大小关系（分数除法）；分数乘分数；因数和积的大小关系（分数乘法）；分数与分数的除法",
-    "stem": "在括号里填上“＞”“＜”或“＝”。<br>$\\frac{6}{7}\\div \\frac{3}{4}$（　　）$\\frac{6}{7}\\times \\frac{3}{4}$<br>$\\frac{3}{8}\\times \\frac{4}{5}$（　　）$\\frac{3}{8}$<br><img src=\"assets/images/g6_hf_image15.png\" style=\"width:85px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">（　　）$\\frac{1}{3}\\times \\frac{3}{4}\\times \\frac{7}{5}$",
+    "stem": "在括号里填上“＞”“＜”或“＝”。<br>$\\frac{6}{7}\\div \\frac{3}{4}$（　　）$\\frac{6}{7}\\times \\frac{3}{4}$<br>$\\frac{3}{8}\\times \\frac{4}{5}$（　　）$\\frac{3}{8}$<br>$\\left(\\frac{3}{4}\\times \\frac{7}{5}\\right)\\times \\frac{1}{3}$（　　）$\\frac{1}{3}\\times \\frac{3}{4}\\times \\frac{7}{5}$",
     "options": [],
     "answer": "＞；＜；＝",
     "analysis": "一个不为0的数除以一个小于1的正数，结果会比原数大，乘一个小于1的数，结果会比原数小；最后一组根据乘法交换律和结合律进行判断。",
@@ -50008,7 +50008,7 @@ window.QUESTION_BANK = [
     "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "已知一个数的几分之几是多少，求这个数；求一个数的几分之几的问题；分数的乘、除法的混合运算",
-    "stem": "某校男生人数的$\\frac{2}{3}$等于女生人数的$\\frac{4}{5}$，已知男生有150人，女生有（　　）人",
+    "stem": "某校男生人数的$\\frac{2}{3}$等于女生人数的$\\frac{4}{5}$，已知男生有150人，女生有（　　）人。",
     "options": [],
     "answer": "125",
     "analysis": "已知男生人数的$\\frac{2}{3}$等于女生人数的$\\frac{4}{5}$，男生有150人，可先求出男生人数的$\\frac{2}{3}$，求一个数的几分之几是多少，用乘法计算，得150×$\\frac{2}{3}$＝100人，即女生人数的$\\frac{4}{5}$是100人；已知一个数的几分之几是多少，求这个数，用除法计算。据此解答。",
@@ -50027,7 +50027,7 @@ window.QUESTION_BANK = [
     "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "求比一个数多/少几分之几的数是多少",
-    "stem": "美美在红色旅游区购买海丰特产。购买了一盒“公平牛肉干”的质量是$\\frac{3}{4}$千克，购买的“莲花山绿茶”的质量比牛肉干的质量重$\\frac{1}{3}$；买“莲花山绿茶”的质量（　　）千克。",
+    "stem": "美美在红色旅游区购买海丰特产。购买了一盒“公平牛肉干”的质量是$\\frac{3}{4}$千克，购买的“莲花山绿茶”的质量比牛肉干的质量重$\\frac{1}{3}$；买“莲花山绿茶”的质量是（　　）千克。",
     "options": [],
     "answer": "1",
     "analysis": "已知“公平牛肉干”的质量是$\\frac{3}{4}$千克，“莲花山绿茶”的质量比牛肉干的质量重$\\frac{1}{3}$，把牛肉干的质量看作单位“1”，则“莲花山绿茶”的质量是牛肉干的（1＋$\\frac{1}{3}$），单位“1”已知，牛肉干的质量乘（1＋$\\frac{1}{3}$），求出“莲花山绿茶”的质量。",
@@ -50084,11 +50084,11 @@ window.QUESTION_BANK = [
     "typeName": "计算题",
     "difficulty": "容易",
     "knowledge": "分数乘分数；分数与整数的除法；分数与分数的除法；分数的乘、除法的混合运算",
-    "stem": "直接写出得数。<br/>$\\frac{8}{35}\\times 15=$             $\\frac{2}{9}\\times \\frac{9}{8}=$             $\\frac{2}{13}\\div 4=$             $57\\div 19\\times \\frac{19}{57}=$<br/>$\\frac{9}{10}\\times \\frac{4}{27}=$             $12\\div \\frac{2}{15}=$          $\\frac{4}{7}\\div \\frac{16}{21}=$             $\\frac{8}{15}\\times \\frac{9}{4}\\div \\frac{8}{15}=$",
+    "stem": "直接写出得数。<br/>$\\frac{8}{35}\\times 15=$　　$\\frac{2}{9}\\times \\frac{9}{8}=$　　$\\frac{2}{13}\\div 4=$　　$57\\div 19\\times \\frac{19}{57}=$<br/>$\\frac{9}{10}\\times \\frac{4}{27}=$　　$12\\div \\frac{2}{15}=$　　$\\frac{4}{7}\\div \\frac{16}{21}=$　　$\\frac{8}{15}\\times \\frac{9}{4}\\div \\frac{8}{15}=$",
     "options": [],
-    "answer": "$\\frac{24}{7}$；$\\frac{1}{4}$；$\\frac{1}{26}$；1；<br/>$\\frac{2}{15}$；90；$\\frac{3}{4}$；$\\frac{9}{4}$<br/>略",
+    "answer": "$\\frac{24}{7}$；$\\frac{1}{4}$；$\\frac{1}{26}$；1；<br/>$\\frac{2}{15}$；90；$\\frac{3}{4}$；$\\frac{9}{4}$",
     "analysis": "本题考查分数乘分数；分数与整数的除法；分数与分数的除法；分数的乘、除法的混合运算，直接根据运算法则计算即可。",
-    "detail": "解：$\\frac{24}{7}$；$\\frac{1}{4}$；$\\frac{1}{26}$；1；<br/>$\\frac{2}{15}$；90；$\\frac{3}{4}$；$\\frac{9}{4}$<br/>略"
+    "detail": "解：$\\frac{24}{7}$；$\\frac{1}{4}$；$\\frac{1}{26}$；1；<br/>$\\frac{2}{15}$；90；$\\frac{3}{4}$；$\\frac{9}{4}$"
   },
   {
     "id": "g6_hf_q22",
@@ -50103,7 +50103,7 @@ window.QUESTION_BANK = [
     "typeName": "计算题",
     "difficulty": "中等",
     "knowledge": "整数乘法运算定律推广到分数乘法；分数的四则混合运算",
-    "stem": "脱式计算，能简算的要简算。<br><img src=\"assets/images/g6_hf_image16.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">×<img src=\"assets/images/g6_hf_image17.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">÷<img src=\"assets/images/g6_hf_image18.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br><img src=\"assets/images/g6_hf_image19.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">×（<img src=\"assets/images/g6_hf_image20.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">÷<img src=\"assets/images/g6_hf_image21.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">）×<img src=\"assets/images/g6_hf_image22.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br><img src=\"assets/images/g6_hf_image23.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">×<img src=\"assets/images/g6_hf_image24.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">－<img src=\"assets/images/g6_hf_image25.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">÷<img src=\"assets/images/g6_hf_image26.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br><img src=\"assets/images/g6_hf_image27.png\" style=\"width:34px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">×2025",
+    "stem": "脱式计算，能简算的要简算。<br>（1）$\\frac{9}{14}\\times \\frac{7}{15}\\div \\frac{3}{2}$<br>（2）$\\frac{5}{14}\\times \\left(\\frac{9}{8}\\div \\frac{1}{14}\\right)\\times \\frac{4}{9}$<br>（3）$\\frac{8}{9}\\times \\frac{7}{5}-\\frac{8}{9}\\div \\frac{5}{2}$<br>（4）$\\frac{2025}{2026}\\times 2025$",
     "options": [],
     "answer": "$\\frac{1}{5}$；$\\frac{5}{2}$；<br/>$\\frac{8}{9}$；2024$\\frac{1}{2026}$",
     "analysis": "（1）分数乘除混合运算，先把除法变成乘倒数，再约分计算。<br/>（2）先把括号里的除法换成乘倒数，去掉括号，再用乘法交换律、结合律分组约分简算。<br/>（3）先把除法转化为乘倒数，发现两项都有公因数$\\frac{8}{9}$，用乘法分配律简便计算。<br/>（4）把2025写成（2026−1），再用乘法分配律展开简算。",
@@ -50122,10 +50122,10 @@ window.QUESTION_BANK = [
     "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "用数对表示位置；根据数对找位置",
-    "stem": "金陵十二钗齐聚一堂参加诗会。<br/><img src=\"assets/images/g6_hf_image28.png\" style=\"width:297px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br/>（1）用有序数对表示出下面三位人物的位置。<br/>林黛玉 （______，______）       王熙凤 （______，______）       秦可卿 （______，______）。<br/>（2）已知贾惜春在（3，5）的位置，贾迎春在（4，3 ）的位置。请在图中标出她们的名字。<br/>（3）李纨在（4，2）的位置依次前往（4，4） →（3，4） →（3，5）→（2，5） → （1，5） →（1，4） 交流作诗心得，请用线段把她的行走路线在图中描出来。",
+    "stem": "金陵十二钗齐聚一堂参加诗会。<br/><img src=\"assets/images/g6_hf_image28.png\" style=\"width:297px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br/>（1）用有序数对表示出下面三位人物的位置。<br/>林黛玉（　　，　　）　王熙凤（　　，　　）　秦可卿（　　，　　）。<br/>（2）已知贾惜春在（3，5）的位置，贾迎春在（4，3）的位置。请在图中标出她们的名字。<br/>（3）李纨在（4，2）的位置依次前往（4，4）→（3，4）→（3，5）→（2，5）→（1，5）→（1，4）交流作诗心得，请用线段把她的行走路线在图中描出来。",
     "options": [],
-    "answer": "（1）     1     5     2     2     3     3<br/>（2）<img src=\"assets/images/g6_hf_image29.png\" style=\"width:290px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br/>（3）<img src=\"assets/images/g6_hf_image30.png\" style=\"width:290px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
-    "analysis": "（1）数对中，第一个数表示列，第二个数表示行，据此观察三个人物在第几列第几行，并用数对表示出即可。<br/>（2）贾惜春在（3，5）的位置，表示贾惜春在第3列第5行；贾迎春在（4，3 ）的位置，表示贾迎春在第4列第3行。据此标出两人的位置。<br/>（3）李纨在（4，2）的位置，即先在第4列第2行标出李纨的位置，并从此处出发，依次前往（4，4），即第4列第4行；（3，4），即第3列第4行；（3，5），即第3列第5行；（2，5），即第2列第5行；（1，5），即第1列第5行；（1，4），即第1列第4行。据此先找出各个位置，再用线段依次连接起来，就是她的行走路线。",
+    "answer": "（1）1；5；2；2；3；3<br/>（2）<img src=\"assets/images/g6_hf_image29.png\" style=\"width:290px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br/>（3）<img src=\"assets/images/g6_hf_image30.png\" style=\"width:290px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
+    "analysis": "（1）数对中，第一个数表示列，第二个数表示行，据此观察三个人物在第几列第几行，并用数对表示出即可。<br/>（2）贾惜春在（3，5）的位置，表示贾惜春在第3列第5行；贾迎春在（4，3）的位置，表示贾迎春在第4列第3行。据此标出两人的位置。<br/>（3）李纨在（4，2）的位置，即先在第4列第2行标出李纨的位置，并从此处出发，依次前往（4，4），即第4列第4行；（3，4），即第3列第4行；（3，5），即第3列第5行；（2，5），即第2列第5行；（1，5），即第1列第5行；（1，4），即第1列第4行。据此先找出各个位置，再用线段依次连接起来，就是她的行走路线。",
     "detail": "（1）观察可知，林黛玉在第1列第5行，因此她的位置用数对表示为（1，5）；王熙凤在第2列第2行，因此她的位置用数对表示为（2，2）；秦可卿在第3列第3行，因此她的位置用数对表示为（3，3）。<br/>（2）略<br/>（3）略"
   },
   {
@@ -50144,8 +50144,8 @@ window.QUESTION_BANK = [
     "stem": "某次台风的路径如下图所示。<br/><img src=\"assets/images/g6_hf_image31.png\" style=\"width:204px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br/>（1）台风在海面上以30千米/时的速度移动，10小时后从A市登陆。从台风生成地到A市的距离是多少千米？<br/>（2）台风到达A市以后，速度为海面速度的$\\frac{2}{3}$。台风多长时间可从A市到达B市？",
     "options": [],
     "answer": "（1）300千米<br/>（2）9小时",
-    "analysis": "第一问：已知台风在海面的移动速度和从生成地到A市的移动时间，利用$路程=速度\\times 时间$计算两地距离。<br/>第二问：先根据生成地到A市的距离，结合图中线段的分段数量，求出每一段线段代表的实际距离，再数出A市到B市的线段段数，计算出A、B两市的实际距离，最后根据题目给出的条件，算出台风到达A市后的移动速度，利用$时间=路程\\div 速度$，计算出台风从A市到B市所需的时间。",
-    "detail": "（1）30×10＝300（千米）<br/>答：从台风生成地到A市的距离是300千米。<br/>（2）300÷5＝60（千米）<br/>60×3＝180（千米）<br/>30×$\\frac{2}{3}$＝20（千米/时）<br/>180÷20＝9（小时）<br/>答：台风9小时可从A市到达B市。"
+    "analysis": "第一问：已知台风在海面的移动速度和从生成地到A市的移动时间，利用“路程＝速度×时间”计算两地距离。<br/>第二问：先根据生成地到A市的距离，结合图中线段的分段数量，求出每一段线段代表的实际距离，再数出A市到B市的线段段数，计算出A、B两市的实际距离，最后根据题目给出的条件，算出台风到达A市后的移动速度，利用“时间＝路程÷速度”，计算出台风从A市到B市所需的时间。",
+    "detail": "（1）30×10＝300（千米）<br/>答：从台风生成地到A市的距离是300千米。<br/>（2）300÷5＝60（千米）<br/>60×3＝180（千米）<br/>$30\\times \\frac{2}{3}=20$（千米/时）<br/>180÷20＝9（小时）<br/>答：台风9小时可从A市到达B市。"
   },
   {
     "id": "g6_hf_q25",
@@ -50160,7 +50160,7 @@ window.QUESTION_BANK = [
     "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "已知一个数的几分之几是多少，求这个数；分数与整数的除法",
-    "stem": "海丰文创店购进一批国风文创小书包，第一天卖出40个，是第二天卖出个数的<img src=\"assets/images/g6_hf_image32.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">。第二天卖出国风文创小书包多少个？",
+    "stem": "海丰文创店购进一批国风文创小书包，第一天卖出40个，是第二天卖出个数的$\\frac{5}{6}$。第二天卖出国风文创小书包多少个？",
     "options": [],
     "answer": "48个",
     "analysis": "已知第一天卖出40个，是第二天卖出个数的$\\frac{5}{6}$，把第二天卖出的书包个数看作单位“1”，单位“1”未知，用第一天卖出的个数除以$\\frac{5}{6}$，求出第二天卖出的书包个数。",
@@ -50217,7 +50217,7 @@ window.QUESTION_BANK = [
     "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "已知一个数的几分之几是多少，求这个数；求比一个数多/少几分之几的数是多少；“提问题”“填条件”问题；分数的四则混合运算",
-    "stem": "学校图书室有科普类图书240本，其余图书的情况如下。文学类图书有多少本？<br/><div class=\"overflow-x-auto my-2\"><table class=\"border-collapse border border-slate-300 text-sm\"><tr><td class=\"border border-slate-300 px-2.5 py-1.5 text-center\">①历史类的本数比科普类少<img src=\"assets/images/g6_hf_image33.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">。     ②社会类的本数比科普类多<img src=\"assets/images/g6_hf_image34.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">。<br/>③历史类的本数是文学类的<img src=\"assets/images/g6_hf_image35.png\" style=\"width:24px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">。     ④科普类、历史类、文学类图书共600本。</td></tr></table></div><br/>（1）要解决这个问题，你还要用到的信息有（　　）。（填序号）<br/>（2）根据选择的信息解答。",
+    "stem": "学校图书室有科普类图书240本，其余图书的情况如下。文学类图书有多少本？<br/><div class=\"overflow-x-auto my-2\"><table class=\"border-collapse border border-slate-300 text-sm\"><tr><td class=\"border border-slate-300 px-2.5 py-1.5 text-center\">①历史类的本数比科普类少$\\frac{1}{6}$。　　②社会类的本数比科普类多$\\frac{1}{8}$。<br/>③历史类的本数是文学类的$\\frac{4}{5}$。　　④科普类、历史类、社会类图书共710本。</td></tr></table></div><br/>（1）要解决这个问题，你还要用到的信息有（　　）。（填序号）<br/>（2）根据选择的信息解答。",
     "options": [],
     "answer": "（1）①③<br/>（2）250本",
     "analysis": "已知科普类图书的本数，要求文学类图书的本数，需找到与科普类、文学类相关的条件，结合已知的科普类图书数量推导。<br/>①历史类的本数比科普类少$\\frac{1}{6}$，把科普类的本数看作单位“1”，则历史类的本数是科普类的（1－$\\frac{1}{6}$），单位“1”已知，用科普类的本数乘（1－$\\frac{1}{6}$），求出历史类的本数；<br/>③历史类的本数是文学类的$\\frac{4}{5}$，把文学类的本数看作单位“1”，单位“1”未知，用历史类的本数除以$\\frac{4}{5}$，求出文学类的本数。",
@@ -50263,7 +50263,7 @@ window.QUESTION_BANK = [
       "D. a＞b＞c"
     ],
     "answer": "C",
-    "analysis": "假设a×$\\frac{5}{6}$＝b÷$\\frac{12}{13}$＝c＝1，再根据分数乘除法各部分之间的关系，分别求出a、b的值，再对比即可。<br/>【点睛】本题考查分数乘除法，明确分数乘除法的计算方法是解题的关键。",
+    "analysis": "假设a×$\\frac{5}{6}$＝b÷$\\frac{12}{13}$＝c＝1，再根据分数乘除法各部分之间的关系，分别求出a、b的值，再对比即可。",
     "detail": "假设a×$\\frac{5}{6}$＝b÷$\\frac{12}{13}$＝c＝1<br/>则a＝1÷$\\frac{5}{6}$＝1×$\\frac{6}{5}$＝$\\frac{6}{5}$，b＝1×$\\frac{12}{13}$＝$\\frac{12}{13}$<br/>因为$\\frac{6}{5}$＞1＞$\\frac{12}{13}$，所以a＞c＞b。<br/>故答案为：C"
   },
   {
@@ -50287,7 +50287,7 @@ window.QUESTION_BANK = [
       "D. 45"
     ],
     "answer": "C",
-    "analysis": "根据约分的方法，求出故事书和科技书对应分率分母100以内的公倍数即可。<br/>【点睛】关键是理解分数的意义，故事书和科技书的对应分率是约分而来。",
+    "analysis": "根据约分的方法，求出故事书和科技书对应分率分母100以内的公倍数即可。",
     "detail": "7×9＝63（本）<br/>故答案为：C"
   },
   {
@@ -50336,7 +50336,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "把全书的页数看作单位“1”，用乘法算出第一天读的页数；用总页数减去第一天读的页数算出剩下的页数；把剩下的页数看作单位“1”，用剩下的页数乘$\\frac{1}{5}$算出第二天读的页数；用总页数减去第一天和第二天读的页数算出还剩下的页数。<br/>A．用总页数减去第一天和第二天读的页数算出还剩下的页数。<br/>B．比较两天读的页数。<br/>C．用还剩下的页数除以总页数，算出还剩的分率。<br/>D．算出已读页数，再判断。",
-    "detail": "第一天读的页数：<br/>$90\\times \\frac{1}{6}=15$（页）<br/>第一天读完剩余的页数：<br/>$90-15=75$（页）<br/>第二天读的页数：<br/>$75\\times \\frac{1}{5}=15$（页）<br/>还剩未读的页数：<br/>$90-15-15=60$（页）<br/>未读页数占全书的分率：<br/>$60\\div 90=\\frac{2}{3}$<br/>已读总页数：<br/>$15+15=30$（页）<br/>A．未读60页，表述正确。<br/>B．第一天、第二天读的页数均为15页，页数相同，表述正确。<br/>C．未读页数占全书的$\\frac{2}{3}$，表述正确。<br/>D．已读30页，与选项中33页的表述不符，表述错误。"
+    "detail": "第一天读的页数：<br/>$90\\times \\frac{1}{6}=15$（页）<br/>第一天读完剩余的页数：<br/>$90-15=75$（页）<br/>第二天读的页数：<br/>$75\\times \\frac{1}{5}=15$（页）<br/>还剩未读的页数：<br/>$90-15-15=60$（页）<br/>未读页数占全书的分率：<br/>$60\\div 90=\\frac{2}{3}$<br/>已读总页数：<br/>$15+15=30$（页）<br/>A．未读60页，表述正确。<br/>B．第一天、第二天读的页数均为15页，页数相同，表述正确。<br/>C．未读页数占全书的$\\frac{2}{3}$，表述正确。<br/>D．已读30页，与选项中33页的表述不符，表述错误。<br>故答案为：D"
   },
   {
     "id": "g6_zy_q5",
@@ -50351,7 +50351,7 @@ window.QUESTION_BANK = [
     "typeName": "单选题",
     "difficulty": "中等",
     "knowledge": "已知一部分量占总量的几分之几及另一部分量，求总量；已知比一个数多/少几分之几是多少，求这个数；分数的四则混合运算",
-    "stem": "下列问题中，能用算式$60\\div (1-\\frac{1}{4})$解决的是（　　）。<br/><img src=\"assets/images/g6_zy_image1.png\" style=\"width:500px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
+    "stem": "下列问题中，能用算式$60\\div (1-\\frac{1}{4})$解决的是（　　）。<br/><img src=\"assets/images/g6_zy_image1.png\" style=\"width:580px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
     "options": [
       "A. ①②",
       "B. ①③",
@@ -50413,11 +50413,11 @@ window.QUESTION_BANK = [
     "typeName": "判断题",
     "difficulty": "中等",
     "knowledge": "整数乘法运算定律推广到分数乘法；分数的四则混合运算；等量代换",
-    "stem": "已知△＋□＝$\\frac{5}{7}$，那么$\\triangle \\times \\frac{2}{5}+□\\div \\frac{5}{2}=\\frac{2}{7}$。（　　）",
+    "stem": "已知$\\triangle + \\square = \\frac{5}{7}$，那么$\\triangle \\times \\frac{2}{5} + \\square \\div \\frac{5}{2} = \\frac{2}{7}$。（　　）",
     "options": [],
     "answer": "√",
     "analysis": "甲数除以乙数（0除外）等于甲数乘乙数的倒数，先将分数除法转化为分数乘法，再运用乘法分配律代入已知条件计算，即可判断正误。",
-    "detail": "$□\\div \\frac{5}{2}=□\\times \\frac{2}{5}$<br/>原式可变形为：<br/>$Δ\\times \\frac{2}{5}+□\\times \\frac{2}{5}=(Δ+□)\\times \\frac{2}{5}$<br/>代入$Δ+□=\\frac{5}{7}$计算：<br/>$\\frac{5}{7}\\times \\frac{2}{5}=\\frac{2}{7}$，$\\frac{2}{7}=\\frac{2}{7}$，原题计算正确。<br/>故答案为：√。"
+    "detail": "$\\square \\div \\frac{5}{2} = \\square \\times \\frac{2}{5}$<br/>原式可变形为：<br/>$\\triangle \\times \\frac{2}{5} + \\square \\times \\frac{2}{5} = (\\triangle + \\square) \\times \\frac{2}{5}$<br/>代入$\\triangle + \\square = \\frac{5}{7}$计算：<br/>$\\frac{5}{7} \\times \\frac{2}{5} = \\frac{2}{7}$<br/>因此原题说法正确。<br/>故答案为：√"
   },
   {
     "id": "g6_zy_q10",
@@ -50473,7 +50473,7 @@ window.QUESTION_BANK = [
     "stem": "一瓶蜂蜜有$\\frac{3}{4}$kg。现兑水冲来饮，如果每杯用去$\\frac{1}{8}$kg，这瓶蜂蜜一共可以冲（　　）杯；如果每杯用去这瓶蜂蜜的$\\frac{1}{8}$，这瓶蜂蜜一共可以冲（　　）杯。",
     "options": [],
     "answer": "6；8",
-    "analysis": "（1）根据“总质量÷一杯用去的质量＝杯数”得解；<br/>（2）把一瓶蜂蜜的质量看作单位“1”，如果每杯用去这瓶蜂蜜的$\\frac{1}{8}$，用1÷$\\frac{1}{8}$＝8杯。<br/>【点睛】此题考查的是对题目的理解能力。明确$\\frac{1}{8}$表示是数量还是分率。",
+    "analysis": "（1）根据“总质量÷一杯用去的质量＝杯数”得解；<br/>（2）把一瓶蜂蜜的质量看作单位“1”，如果每杯用去这瓶蜂蜜的$\\frac{1}{8}$，用1÷$\\frac{1}{8}$＝8杯。",
     "detail": "（1）$\\frac{3}{4}$÷$\\frac{1}{8}$＝6（杯）<br/>（2）1÷$\\frac{1}{8}$＝8（杯）"
   },
   {
@@ -50529,7 +50529,7 @@ window.QUESTION_BANK = [
     "knowledge": "分数与分数的除法",
     "stem": "在光伏组件制造中，用$\\frac{3}{4}$吨高纯晶硅可以生产出$\\frac{3}{5}$吨光伏电池片。照这样计算，1吨高纯晶硅可以生产出（　　）吨光伏电池片，生产1吨光伏电池片需要（　　）吨高纯晶硅。",
     "options": [],
-    "answer": "<br/>$\\frac{4}{5}$/$0.8$；<br/>$\\frac{5}{4}$/$1\\frac{1}{4}$/$1.25$",
+    "answer": "$\\frac{4}{5}$/$0.8$；$\\frac{5}{4}$/$1\\frac{1}{4}$/$1.25$",
     "analysis": "已知$\\frac{3}{4}$吨高纯晶硅可以生产出$\\frac{3}{5}$吨光伏电池片。求$1$吨高纯晶硅可以生产多少吨光伏电池片，就是求单产量，用光伏电池片的质量除以高纯晶硅的质量；求生产$1$吨光伏电池片需要多少吨高纯晶硅，就是求单耗，用高纯晶硅的质量除以光伏电池片的质量。",
     "detail": "①$\\frac{3}{5}\\div \\frac{3}{4}=\\frac{3}{5}\\times \\frac{4}{3}=\\frac{4}{5}$（吨）<br/>②$\\frac{3}{4}\\div \\frac{3}{5}=\\frac{3}{4}\\times \\frac{5}{3}=\\frac{5}{4}$（吨）"
   },
@@ -50641,11 +50641,11 @@ window.QUESTION_BANK = [
     "typeName": "计算题",
     "difficulty": "容易",
     "knowledge": "分数乘分数；分数乘小数；分数与分数的除法；分数的乘、除法的混合运算",
-    "stem": "直接写得数。<br/>$18\\times \\frac{7}{12}=$              $\\frac{4}{5}\\div \\frac{9}{10}=$           $\\frac{2}{15}\\times \\frac{15}{2}=$                 $4\\div 6\\times \\frac{1}{10}=$   <br/>$\\frac{8}{7}\\times 2.1=$              $12\\div \\frac{1}{2}=$              $\\frac{3}{5}\\div \\frac{5}{3}=$                   $\\frac{3}{5}\\times \\frac{1}{4}\\div \\frac{1}{4}=$",
+    "stem": "直接写得数。<br/>$18\\times \\frac{7}{12}=$　　$\\frac{4}{5}\\div \\frac{9}{10}=$　　$\\frac{2}{15}\\times \\frac{15}{2}=$　　$4\\div 6\\times \\frac{1}{10}=$　　<br/>$\\frac{8}{7}\\times 2.1=$　　$12\\div \\frac{1}{2}=$　　$\\frac{3}{5}\\div \\frac{5}{3}=$　　$\\frac{3}{5}\\times \\frac{1}{4}\\div \\frac{1}{4}=$",
     "options": [],
-    "answer": "$\\frac{21}{2}$；$\\frac{8}{9}$；$1$；$\\frac{1}{15}$；<br/>$2.4$；$24$；$\\frac{9}{25}$；$\\frac{3}{5}$<br/>略",
+    "answer": "$\\frac{21}{2}$；$\\frac{8}{9}$；$1$；$\\frac{1}{15}$；<br/>$2.4$；$24$；$\\frac{9}{25}$；$\\frac{3}{5}$",
     "analysis": "本题考查分数乘分数；分数乘小数；分数与分数的除法；分数的乘、除法的混合运算，直接根据运算法则计算即可。",
-    "detail": "解：$\\frac{21}{2}$；$\\frac{8}{9}$；$1$；$\\frac{1}{15}$；<br/>$2.4$；$24$；$\\frac{9}{25}$；$\\frac{3}{5}$<br/>略"
+    "detail": "解：$\\frac{21}{2}$；$\\frac{8}{9}$；$1$；$\\frac{1}{15}$；<br/>$2.4$；$24$；$\\frac{9}{25}$；$\\frac{3}{5}$"
   },
   {
     "id": "g6_zy_q22",
@@ -50663,7 +50663,7 @@ window.QUESTION_BANK = [
     "stem": "计算下面各题，能用简便方法的要用简便方法算．<br/>（1）$\\frac{1}{15}\\div (\\frac{1}{3}-\\frac{1}{5})$<br>（2）$\\frac{5}{12}\\div \\frac{5}{6}\\times \\frac{6}{5}$<br/>（3）$6.2\\times \\frac{8}{11}+4.8\\div \\frac{11}{8}$<br>（4）$4-\\frac{4}{17}\\div \\frac{9}{34}-\\frac{1}{9}$<br/>（5）$(\\frac{5}{8}-\\frac{1}{3})\\div (\\frac{1}{2}+\\frac{1}{3})$<br>（6）$\\frac{22}{15}\\div [(\\frac{4}{5}-\\frac{1}{4})\\times \\frac{5}{6}]$",
     "options": [],
     "answer": "（1）$\\frac{1}{2}$；（2）$\\frac{3}{5}$；<br/>（3）8；（4）3；<br/>（5）$\\frac{7}{20}$；（6）$\\frac{16}{5}$",
-    "analysis": "（1）$\\frac{1}{15}$÷（$\\frac{1}{3}$－$\\frac{1}{5}$）<br/>＝$\\frac{1}{15}$÷$\\frac{2}{15}$<br/>＝$\\frac{1}{2}$<br/>（2）$\\frac{5}{12}$÷$\\frac{5}{6}$×$\\frac{6}{5}$<br/>＝$\\frac{1}{2}$×$\\frac{6}{5}$<br/>＝$\\frac{3}{5}$<br/>（3）6.2×$\\frac{8}{11}$＋4.8÷$\\frac{11}{8}$<br/>＝ (6.2＋4.8)×$\\frac{8}{11}$<br/>＝11×$\\frac{8}{11}$<br/>＝8<br/>（4）4－$\\frac{4}{17}$÷$\\frac{9}{34}$－$\\frac{1}{9}$<br/>＝4－$\\frac{8}{9}$－$\\frac{1}{9}$<br/>＝4－（$\\frac{8}{9}$＋$\\frac{1}{9}$）<br/>＝4－1<br/>＝3<br/>（5）($\\frac{5}{8}$－$\\frac{1}{3}$)÷($\\frac{1}{2}$＋$\\frac{1}{3}$)<br/>＝$\\frac{7}{24}$÷$\\frac{5}{6}$<br/>＝$\\frac{7}{20}$<br/>（6）$\\frac{22}{15}$÷[（$\\frac{4}{5}$－$\\frac{1}{4}$）×$\\frac{5}{6}$]<br/>＝$\\frac{22}{15}$÷[$\\frac{11}{20}$×$\\frac{5}{6}$]<br/>＝$\\frac{22}{15}$÷$\\frac{11}{24}$<br/>＝$\\frac{16}{5}$",
+    "analysis": "（1）先算小括号里面的减法，再算括号外面的除法；<br/>（2）按从左到右的顺序依次计算，将除法转化为乘倒数；<br/>（3）先将除法转化为乘倒数，再逆用乘法分配律简便计算；<br/>（4）先算除法，再运用减法的性质连续减去两个分数简便计算；<br/>（5）先分别计算两个小括号里面的减法和加法，再算除法；<br/>（6）先算小括号里面的减法，再算中括号里面的乘法，最后算括号外面的除法。",
     "detail": "（1）$\\frac{1}{15}$÷（$\\frac{1}{3}$－$\\frac{1}{5}$）<br/>＝$\\frac{1}{15}$÷$\\frac{2}{15}$<br/>＝$\\frac{1}{2}$<br/>（2）$\\frac{5}{12}$÷$\\frac{5}{6}$×$\\frac{6}{5}$<br/>＝$\\frac{1}{2}$×$\\frac{6}{5}$<br/>＝$\\frac{3}{5}$<br/>（3）6.2×$\\frac{8}{11}$＋4.8÷$\\frac{11}{8}$<br/>＝ (6.2＋4.8)×$\\frac{8}{11}$<br/>＝11×$\\frac{8}{11}$<br/>＝8<br/>（4）4－$\\frac{4}{17}$÷$\\frac{9}{34}$－$\\frac{1}{9}$<br/>＝4－$\\frac{8}{9}$－$\\frac{1}{9}$<br/>＝4－（$\\frac{8}{9}$＋$\\frac{1}{9}$）<br/>＝4－1<br/>＝3<br/>（5）($\\frac{5}{8}$－$\\frac{1}{3}$)÷($\\frac{1}{2}$＋$\\frac{1}{3}$)<br/>＝$\\frac{7}{24}$÷$\\frac{5}{6}$<br/>＝$\\frac{7}{20}$<br/>（6）$\\frac{22}{15}$÷[（$\\frac{4}{5}$－$\\frac{1}{4}$）×$\\frac{5}{6}$]<br/>＝$\\frac{22}{15}$÷[$\\frac{11}{20}$×$\\frac{5}{6}$]<br/>＝$\\frac{22}{15}$÷$\\frac{11}{24}$<br/>＝$\\frac{16}{5}$"
   },
   {
@@ -50717,10 +50717,10 @@ window.QUESTION_BANK = [
     "typeName": "解答题",
     "difficulty": "较难",
     "knowledge": "求一个数的几分之几的问题；分数乘分数；分数的四则混合运算",
-    "stem": "宣纸质地柔韧，经久耐用，被称为“千年寿纸”。从古至今，宣纸都是创作中国书面的最佳材料。为了迎接学校书法比赛，六（1）班买来40张宣纸供大家练习使用，第一次用去了$\\frac{1}{5}$，第二次用去了剩下的$\\frac{1}{4}$。还剩下几分之几的宣纸没有用？",
+    "stem": "宣纸质地柔韧，经久耐用，被称为“千年寿纸”。从古至今，宣纸都是创作中国书画的最佳材料。为了迎接学校书法比赛，六（1）班买来40张宣纸供大家练习使用，第一次用去了$\\frac{1}{5}$，第二次用去了剩下的$\\frac{1}{4}$。还剩下几分之几的宣纸没有用？",
     "options": [],
     "answer": "$\\frac{3}{5}$",
-    "analysis": "将买来的宣纸总数量看作单位“1”，1－第一次用去了几分之几＝第一次用后剩下这些宣纸的几分之几，第一次用后剩下这些宣纸的几分之几×第二次用去的对应分率＝第二次用去了这些宣纸的几分之几，1－第一次用去了几分之几－第二次用去了几分之几＝还剩下几分之几没有用，据此列式解答。<br/>【点睛】本题出现的两个分率单位“1”不统一，关键是统一单位“1”，然后再用减法计算。",
+    "analysis": "将买来的宣纸总数量看作单位“1”，1－第一次用去了几分之几＝第一次用后剩下这些宣纸的几分之几，第一次用后剩下这些宣纸的几分之几×第二次用去的对应分率＝第二次用去了这些宣纸的几分之几，1－第一次用去了几分之几－第二次用去了几分之几＝还剩下几分之几没有用，据此列式解答。",
     "detail": "1－$\\frac{1}{5}$－（1－$\\frac{1}{5}$）×$\\frac{1}{4}$<br/>＝$\\frac{4}{5}$－$\\frac{4}{5}$×$\\frac{1}{4}$<br/>＝$\\frac{4}{5}$－$\\frac{1}{5}$<br/>＝$\\frac{3}{5}$<br/>答：还剩下$\\frac{3}{5}$的宣纸没有用。"
   },
   {
@@ -50739,7 +50739,7 @@ window.QUESTION_BANK = [
     "stem": "一个160人的旅行团乘坐三辆大巴车到当阳市玉泉山风景区旅游。已知第一、二辆车上的人数之和占总人数的$\\frac{5}{8}$，第二、三辆车上的人数之和占总人数的$\\frac{21}{32}$，第二辆车上有多少人？",
     "options": [],
     "answer": "45人",
-    "analysis": "求一个数的几分之几是多少，用乘法，用总人数160人乘$\\frac{5}{8}$求出第一、二辆车上的人数之和为100人，用总人数160人乘$\\frac{21}{32}$求出第二、三辆车上的人数之和为105人，即第一辆车的人数＋第二辆车的人数＝100，第二辆车的人数＋第三辆车的人数＝105，可得第一辆车的人数＋第二辆车的人数×2＋第三辆车的人数＝100＋105，已知第一辆车的人数＋第二辆车的人数＋第三辆车的人数＝160，用100＋105的和减去160即是第二辆车上的人数。<br/>【点睛】此题主要考查分数乘法的意义。掌握求一个数的几分之几是多少的计算方法，利用数量关系求出第二辆车上的人数是解题关键。",
+    "analysis": "求一个数的几分之几是多少，用乘法，用总人数160人乘$\\frac{5}{8}$求出第一、二辆车上的人数之和为100人，用总人数160人乘$\\frac{21}{32}$求出第二、三辆车上的人数之和为105人，即第一辆车的人数＋第二辆车的人数＝100，第二辆车的人数＋第三辆车的人数＝105，可得第一辆车的人数＋第二辆车的人数×2＋第三辆车的人数＝100＋105，已知第一辆车的人数＋第二辆车的人数＋第三辆车的人数＝160，用100＋105的和减去160即是第二辆车上的人数。",
     "detail": "160×$\\frac{5}{8}$＝100（人）<br/>160×$\\frac{21}{32}$＝105（人）<br/>100＋105－160＝45（人）<br/>答：第二辆车上有45人。"
   },
   {
@@ -50850,10 +50850,10 @@ window.QUESTION_BANK = [
     "typeName": "解答题",
     "difficulty": "较难",
     "knowledge": "小学数学综合库",
-    "stem": "一件工程，甲单独做要$6$小时，乙单独做要$10$小时，如果接甲、乙、甲、乙…顺序交替工作，每次$1$小时，那么需要多长时间完成？",
+    "stem": "一件工程，甲单独做要$6$小时，乙单独做要$10$小时，如果按甲、乙、甲、乙…顺序交替工作，每次$1$小时，那么需要多长时间完成？",
     "options": [],
     "answer": "$7$小时$20$分钟",
-    "analysis": "先求出甲、乙各自的工作效率，然后轮流做的话，每两小时完成的工程量是一样的，可以按照周期问题求解。<br/>【点睛】本题考查的是工程问题，如果直接用$(1\\div \\frac{4}{15})\\times 2$是错误的，相当于是把最后单独做的情况看成合作的情况。",
+    "analysis": "先求出甲、乙各自的工作效率，然后轮流做的话，每两小时完成的工程量是一样的，可以按照周期问题求解。",
     "detail": "甲$1$小时完成整个工程的$\\frac{1}{6}$，乙$1$小时完成整个工程的$\\frac{1}{10}$，交替干活时两个小时完成整个工程的$\\frac{1}{6}+\\frac{1}{10}=\\frac{4}{15}$；<br/>甲、乙各干$3$小时后完成整个工程的$\\frac{4}{15}\\times 3=\\frac{4}{5}$，还剩下$\\frac{1}{5}$；<br/>甲再干$1$小时完成整个工程的$\\frac{1}{6}$，还剩下$\\frac{1}{30}$，乙花$\\frac{1}{3}$小时即$20$分钟即可完成。<br/>答：需要$7$小时$20$分钟来完成整个工程。"
   },
   {
@@ -50888,11 +50888,11 @@ window.QUESTION_BANK = [
     "typeName": "解答题",
     "difficulty": "较难",
     "knowledge": "小学数学综合库",
-    "stem": "如图，已知BD＝DC，EC＝2AE，三角形ABC的面积是30，求阴影部分面积。<br/><img src=\"assets/images/g6_zy_image14.png\" style=\"width:168px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
+    "stem": "如图，已知 $BD=DC$，$EC=2AE$，三角形 $ABC$ 的面积是 $30$，求阴影部分面积。<br/><img src=\"assets/images/g6_zy_image14.png\" style=\"width:220px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\">",
     "options": [],
     "answer": "12.5",
-    "analysis": "如下图，连接FC，由燕尾定理可知：$S_{\\triangle ABF}$∶$S_{\\triangle AFC}$＝1∶1，$S_{\\triangle ABF}$∶$S_{\\triangle BFC}$＝1∶2所以，$S_{\\triangle CDF}$ ＝ 15÷2＝ 7.5，$S_{\\triangle EFC}$＝ 7.5÷ 3×2＝5；由等高模型可知：$S_{\\triangle CDF}$ ＝ 15÷ 2＝ 7.5，$S_{\\triangle EFC}$＝7.5÷3×2＝5，所以$S_{\\text{阴影}}$＝ 5＋7.5＝ 12.5。<br/>【点睛】正确运用燕尾定理，是解答此题的关键。",
-    "detail": "如下图，连接FC，由$S_{\\triangle ABC}$＝30，可得：<br/>$S_{\\triangle ABF}$∶$S_{\\triangle AFC}$＝1∶1，<br/>$S_{\\triangle ABF}$∶$S_{\\triangle BFC}$＝1∶2，<br/>所以，$S_{\\triangle CDF}$ ＝ 15÷2＝ 7.5，<br/>$S_{\\triangle EFC}$＝ 7.5÷ 3×2＝5；<br/>所以$S_{\\text{阴影}}$＝ 5＋7.5＝ 12.5。<br/><img src=\"assets/images/g6_zy_image15.png\" style=\"width:171px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br/>答：阴影部分的面积是12.5。"
+    "analysis": "连接 $FC$。由 $BD=DC$ 及燕尾定理得 $S_{\\triangle ABF}:S_{\\triangle AFC}=1:1$；由 $EC=2AE$ 及燕尾定理得 $S_{\\triangle ABF}:S_{\\triangle BFC}=AE:EC=1:2$。因此 $S_{\\triangle ABF}:S_{\\triangle AFC}:S_{\\triangle BFC}=1:1:2$，共 $4$ 份。据此先求出 $S_{\\triangle BFC}$ 和 $S_{\\triangle AFC}$，再由等高三角形面积比等于底边比分别求出 $S_{\\triangle CDF}$ 与 $S_{\\triangle EFC}$，相加即得阴影部分面积。",
+    "detail": "如下图，连接 $FC$。<br/>因为 $BD=DC$，$EC=2AE$，由燕尾定理可知：<br/>$S_{\\triangle ABF}:S_{\\triangle AFC}=BD:DC=1:1$，<br/>$S_{\\triangle ABF}:S_{\\triangle BFC}=AE:EC=1:2$，<br/>所以 $S_{\\triangle ABF}:S_{\\triangle AFC}:S_{\\triangle BFC}=1:1:2$。<br/>已知 $S_{\\triangle ABC}=30$，则：<br/>$S_{\\triangle AFC}=30\\times \\frac{1}{1+1+2}=7.5$，$S_{\\triangle BFC}=30\\times \\frac{2}{1+1+2}=15$。<br/>由等高模型得：<br/>$S_{\\triangle CDF}=S_{\\triangle BFC}\\div 2=15\\div 2=7.5$，<br/>$S_{\\triangle EFC}=S_{\\triangle AFC}\\times \\frac{2}{1+2}=7.5\\div 3\\times 2=5$。<br/>所以 $S_{\\text{阴影}}=S_{\\triangle CDF}+S_{\\triangle EFC}=7.5+5=12.5$。<br/><img src=\"assets/images/g6_zy_image15.png\" style=\"width:220px;max-width:100%;height:auto;\" class=\"inline-block align-middle my-1 rounded\"><br/>答：阴影部分的面积是 $12.5$。"
   },
   {
     "id": "ch28_2_3_a_q1",

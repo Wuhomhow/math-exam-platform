@@ -1550,24 +1550,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_up_2",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_up_4",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
@@ -1586,36 +1582,30 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_up_9",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_up_12",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_up_16",
     "knowledgeIds": [
-      "cnm_p188",
       "cnm_p190"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p190": "primary"
     },
     "status": "reviewed"
   },
@@ -1634,12 +1624,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_up_19",
     "knowledgeIds": [
-      "cnm_p188",
       "cnm_p190"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p190": "primary"
     },
     "status": "reviewed"
   },
@@ -1658,38 +1646,32 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_up_26",
     "knowledgeIds": [
-      "cnm_p188",
       "cnm_p190"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p190": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_up_81",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_up_85",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_022",
-      "cnm_p190"
+      "cnm_p191",
+      "cnm_022"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_022": "secondary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary",
+      "cnm_022": "secondary"
     },
     "status": "reviewed"
   },
@@ -1708,38 +1690,30 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_81",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_83",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p185",
-      "cnm_p190"
+      "cnm_p187"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p185": "secondary",
-      "cnm_p190": "secondary"
+      "cnm_p187": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_87",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
@@ -1758,78 +1732,60 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_92",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p185",
-      "cnm_p190"
+      "cnm_p187"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p185": "secondary",
-      "cnm_p190": "secondary"
+      "cnm_p187": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_94",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p185",
-      "cnm_p190"
+      "cnm_p187"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p185": "secondary",
-      "cnm_p190": "secondary"
+      "cnm_p187": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_95",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p179"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p179": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_74",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_77",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p185",
-      "cnm_p190"
+      "cnm_p187"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p185": "secondary",
-      "cnm_p190": "secondary"
+      "cnm_p187": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_78",
     "knowledgeIds": [
-      "cnm_p188",
       "cnm_p190"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p190": "primary"
     },
     "status": "reviewed"
   },
@@ -1848,26 +1804,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_3_85",
     "knowledgeIds": [
-      "cnm_p188",
       "cnm_p190"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p190": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_100",
     "knowledgeIds": [
-      "cnm_p188",
-      "cnm_p185",
-      "cnm_p190"
+      "cnm_p186"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p185": "secondary",
-      "cnm_p190": "secondary"
+      "cnm_p186": "primary"
     },
     "status": "reviewed"
   },
@@ -2084,62 +2034,52 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_54",
     "knowledgeIds": [
-      "cnm_p193",
-      "cnm_p192"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "comprehensive"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_69",
     "knowledgeIds": [
-      "cnm_p193",
-      "cnm_p185",
-      "cnm_p192"
+      "cnm_p192",
+      "cnm_p185"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p185": "secondary",
-      "cnm_p192": "comprehensive"
+      "cnm_p192": "primary",
+      "cnm_p185": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_80",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_82",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_84",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
@@ -2158,36 +2098,30 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_86",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_89",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_90",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
@@ -2206,98 +2140,80 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_93",
     "knowledgeIds": [
-      "cnm_p193",
-      "cnm_p185",
-      "cnm_p192"
+      "cnm_p187"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p185": "secondary",
-      "cnm_p192": "comprehensive"
+      "cnm_p187": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_73",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_75",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_76",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_79",
     "knowledgeIds": [
-      "cnm_p193",
-      "cnm_p192"
+      "cnm_p179"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "comprehensive"
+      "cnm_p179": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_80",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_81",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_82",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
@@ -2316,12 +2232,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_3_86",
     "knowledgeIds": [
-      "cnm_p193",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p193": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
@@ -2354,12 +2268,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_3_2",
     "knowledgeIds": [
-      "cnm_p195",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -2416,11 +2328,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_3_6",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p203",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p203": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2438,11 +2350,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_3_7",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p196",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p196": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2488,24 +2400,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_5",
     "knowledgeIds": [
-      "cnm_p195",
-      "cnm_p205"
+      "cnm_p200"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p200": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_10",
     "knowledgeIds": [
-      "cnm_p195",
-      "cnm_p205"
+      "cnm_p200"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p200": "primary"
     },
     "status": "reviewed"
   },
@@ -2524,35 +2432,31 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_29",
     "knowledgeIds": [
-      "cnm_p195",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_32",
     "knowledgeIds": [
-      "cnm_p195",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_33",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p197",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p197": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2560,11 +2464,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_41",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p197",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p197": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2584,35 +2488,31 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_44",
     "knowledgeIds": [
-      "cnm_p195",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_46",
     "knowledgeIds": [
-      "cnm_p195",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_20",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p197",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p197": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2620,11 +2520,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_47",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p197",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p197": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2632,11 +2532,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_50",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p197",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p197": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2644,11 +2544,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_53",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p197",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p197": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2656,23 +2556,21 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_2_55",
     "knowledgeIds": [
-      "cnm_p195",
-      "cnm_p205"
+      "cnm_p184"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p184": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_56",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p198",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p198": "primary",
       "cnm_p205": "secondary"
     },
     "status": "reviewed"
@@ -2704,48 +2602,42 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_3_59",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p194",
       "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "comprehensive"
+      "cnm_p194": "primary",
+      "cnm_p205": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_60",
     "knowledgeIds": [
-      "cnm_p195",
-      "cnm_p205"
+      "cnm_p184"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p184": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_72",
     "knowledgeIds": [
-      "cnm_p195",
-      "cnm_p205"
+      "cnm_p179"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p179": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_3_96",
     "knowledgeIds": [
-      "cnm_p195",
-      "cnm_p205"
+      "cnm_p200"
     ],
     "roles": {
-      "cnm_p195": "primary",
-      "cnm_p205": "secondary"
+      "cnm_p200": "primary"
     },
     "status": "reviewed"
   },
@@ -2776,24 +2668,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_up_82",
     "knowledgeIds": [
-      "cnm_p200",
-      "cnm_p199"
+      "cnm_p200"
     ],
     "roles": {
-      "cnm_p200": "primary",
-      "cnm_p199": "secondary"
+      "cnm_p200": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_2_6",
     "knowledgeIds": [
-      "cnm_p200",
-      "cnm_p199"
+      "cnm_p200"
     ],
     "roles": {
-      "cnm_p200": "primary",
-      "cnm_p199": "secondary"
+      "cnm_p200": "primary"
     },
     "status": "reviewed"
   },
@@ -2840,10 +2728,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_3_40",
     "knowledgeIds": [
-      "cnm_p199"
+      "cnm_197"
     ],
     "roles": {
-      "cnm_p199": "primary"
+      "cnm_197": "primary"
     },
     "status": "reviewed"
   },
@@ -2870,20 +2758,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_1_1_3",
     "knowledgeIds": [
-      "cnm_001"
+      "cnm_002"
     ],
     "roles": {
-      "cnm_001": "primary"
+      "cnm_002": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g7_1_1_4",
     "knowledgeIds": [
-      "cnm_001"
+      "cnm_002"
     ],
     "roles": {
-      "cnm_001": "primary"
+      "cnm_002": "primary"
     },
     "status": "reviewed"
   },
@@ -3238,16 +3126,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "status": "reviewed"
   },
   {
-    "questionId": "g7_1_2_1_17",
-    "knowledgeIds": [
-      "cnm_003"
-    ],
-    "roles": {
-      "cnm_003": "primary"
-    },
-    "status": "reviewed"
-  },
-  {
     "questionId": "g7_1_2_1_18",
     "knowledgeIds": [
       "cnm_003"
@@ -3340,10 +3218,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_1_2_2_4",
     "knowledgeIds": [
-      "cnm_004"
+      "cnm_005"
     ],
     "roles": {
-      "cnm_004": "primary"
+      "cnm_005": "primary"
     },
     "status": "reviewed"
   },
@@ -4826,27 +4704,23 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_1",
     "knowledgeIds": [
-      "cnm_019",
       "cnm_007",
-      "cnm_013",
-      "cnm_014"
+      "cnm_013"
     ],
     "roles": {
-      "cnm_019": "primary",
-      "cnm_007": "secondary",
-      "cnm_013": "secondary",
-      "cnm_014": "comprehensive"
+      "cnm_007": "primary",
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_53",
     "knowledgeIds": [
-      "cnm_019",
+      "cnm_010",
       "cnm_013"
     ],
     "roles": {
-      "cnm_019": "primary",
+      "cnm_010": "primary",
       "cnm_013": "secondary"
     },
     "status": "reviewed"
@@ -4935,15 +4809,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "questionId": "sub_53",
     "knowledgeIds": [
       "cnm_012",
-      "cnm_034",
-      "cnm_044",
       "cnm_013"
     ],
     "roles": {
       "cnm_012": "primary",
-      "cnm_034": "secondary",
-      "cnm_044": "secondary",
-      "cnm_013": "comprehensive"
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
@@ -5412,11 +5282,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_2",
     "knowledgeIds": [
-      "cnm_021",
+      "cnm_011",
       "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
+      "cnm_011": "primary",
       "cnm_013": "secondary"
     },
     "status": "reviewed"
@@ -5424,23 +5294,21 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_16",
     "knowledgeIds": [
-      "cnm_021",
       "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_013": "secondary"
+      "cnm_013": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_35",
     "knowledgeIds": [
-      "cnm_021",
+      "cnm_012",
       "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
+      "cnm_012": "primary",
       "cnm_013": "secondary"
     },
     "status": "reviewed"
@@ -5448,25 +5316,21 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_41",
     "knowledgeIds": [
-      "cnm_021",
       "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_013": "secondary"
+      "cnm_013": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_47",
     "knowledgeIds": [
-      "cnm_021",
       "cnm_014",
       "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_014": "secondary",
+      "cnm_014": "primary",
       "cnm_013": "secondary"
     },
     "status": "reviewed"
@@ -5486,11 +5350,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_51",
     "knowledgeIds": [
-      "cnm_021",
+      "cnm_012",
       "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
+      "cnm_012": "primary",
       "cnm_013": "secondary"
     },
     "status": "reviewed"
@@ -5498,14 +5362,12 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_52",
     "knowledgeIds": [
-      "cnm_021",
-      "cnm_013",
-      "cnm_014"
+      "cnm_014",
+      "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_013": "secondary",
-      "cnm_014": "secondary"
+      "cnm_014": "primary",
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
@@ -5608,10 +5470,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "sci2_3_2_8",
     "knowledgeIds": [
-      "cnm_022"
+      "cnm_023"
     ],
     "roles": {
-      "cnm_022": "primary"
+      "cnm_023": "primary"
     },
     "status": "reviewed"
   },
@@ -6198,18 +6060,6 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "status": "reviewed"
   },
   {
-    "questionId": "mul2_6",
-    "knowledgeIds": [
-      "cnm_015",
-      "cnm_014"
-    ],
-    "roles": {
-      "cnm_015": "primary",
-      "cnm_014": "secondary"
-    },
-    "status": "reviewed"
-  },
-  {
     "questionId": "mul2_7",
     "knowledgeIds": [
       "cnm_015",
@@ -6290,12 +6140,12 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "mul2_13",
     "knowledgeIds": [
-      "cnm_013",
-      "cnm_014"
+      "cnm_018",
+      "cnm_015"
     ],
     "roles": {
-      "cnm_013": "primary",
-      "cnm_014": "secondary"
+      "cnm_018": "primary",
+      "cnm_015": "secondary"
     },
     "status": "reviewed"
   },
@@ -6350,12 +6200,12 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_44",
     "knowledgeIds": [
-      "cnm_013",
-      "cnm_014"
+      "cnm_018",
+      "cnm_015"
     ],
     "roles": {
-      "cnm_013": "primary",
-      "cnm_014": "secondary"
+      "cnm_018": "primary",
+      "cnm_015": "secondary"
     },
     "status": "reviewed"
   },
@@ -6363,12 +6213,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "questionId": "div_1",
     "knowledgeIds": [
       "cnm_017",
-      "cnm_040",
       "cnm_014"
     ],
     "roles": {
       "cnm_017": "primary",
-      "cnm_040": "secondary",
       "cnm_014": "secondary"
     },
     "status": "reviewed"
@@ -6565,15 +6413,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "questionId": "op_oct30_3",
     "knowledgeIds": [
       "cnm_016",
-      "cnm_p246",
-      "cnm_014",
-      "cnm_p183"
+      "cnm_014"
     ],
     "roles": {
       "cnm_016": "primary",
-      "cnm_p246": "secondary",
-      "cnm_014": "secondary",
-      "cnm_p183": "comprehensive"
+      "cnm_014": "secondary"
     },
     "status": "reviewed"
   },
@@ -6838,12 +6682,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_11",
     "knowledgeIds": [
-      "cnm_020",
-      "cnm_021"
+      "cnm_024"
     ],
     "roles": {
-      "cnm_020": "primary",
-      "cnm_021": "secondary"
+      "cnm_024": "primary"
     },
     "status": "reviewed"
   },
@@ -7000,24 +6842,22 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "mix_10",
     "knowledgeIds": [
-      "cnm_021",
-      "cnm_p200"
+      "cnm_021"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_p200": "secondary"
+      "cnm_021": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "mix_11",
     "knowledgeIds": [
-      "cnm_015",
-      "cnm_021"
+      "cnm_021",
+      "cnm_015"
     ],
     "roles": {
-      "cnm_015": "primary",
-      "cnm_021": "secondary"
+      "cnm_021": "primary",
+      "cnm_015": "secondary"
     },
     "status": "reviewed"
   },
@@ -7070,46 +6910,44 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_4",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_018"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_018": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_5",
     "knowledgeIds": [
-      "cnm_015",
-      "cnm_014",
-      "cnm_021"
+      "cnm_021",
+      "cnm_015"
     ],
     "roles": {
-      "cnm_015": "primary",
-      "cnm_014": "secondary",
-      "cnm_021": "secondary"
+      "cnm_021": "primary",
+      "cnm_015": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_10",
     "knowledgeIds": [
-      "cnm_013",
-      "cnm_021"
+      "cnm_021",
+      "cnm_013"
     ],
     "roles": {
-      "cnm_013": "primary",
-      "cnm_021": "secondary"
+      "cnm_021": "primary",
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_15",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_018"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_018": "primary"
     },
     "status": "reviewed"
   },
@@ -7136,30 +6974,30 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_23",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_024"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_024": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_24",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_024"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_024": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_25",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_018"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_018": "primary"
     },
     "status": "reviewed"
   },
@@ -7176,12 +7014,12 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_32",
     "knowledgeIds": [
-      "cnm_013",
-      "cnm_021"
+      "cnm_021",
+      "cnm_013"
     ],
     "roles": {
-      "cnm_013": "primary",
-      "cnm_021": "secondary"
+      "cnm_021": "primary",
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
@@ -7218,26 +7056,24 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_40",
     "knowledgeIds": [
+      "cnm_021",
       "cnm_013",
-      "cnm_014",
-      "cnm_037",
-      "cnm_021"
+      "cnm_037"
     ],
     "roles": {
-      "cnm_013": "primary",
-      "cnm_014": "secondary",
-      "cnm_037": "comprehensive",
-      "cnm_021": "comprehensive"
+      "cnm_021": "primary",
+      "cnm_013": "secondary",
+      "cnm_037": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "op_oct30_45",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_018"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_018": "primary"
     },
     "status": "reviewed"
   },
@@ -7258,24 +7094,22 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "ch2_test_1",
     "knowledgeIds": [
-      "cnm_021",
-      "cnm_007"
+      "cnm_016",
+      "cnm_006"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_007": "secondary"
+      "cnm_016": "primary",
+      "cnm_006": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "ch2_test_2",
     "knowledgeIds": [
-      "cnm_021",
-      "cnm_007"
+      "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_007": "secondary"
+      "cnm_013": "primary"
     },
     "status": "reviewed"
   },
@@ -7294,12 +7128,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "ch2_test_4",
     "knowledgeIds": [
-      "cnm_021",
-      "cnm_007"
+      "cnm_022"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_007": "secondary"
+      "cnm_022": "primary"
     },
     "status": "reviewed"
   },
@@ -7342,11 +7174,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "ch2_test_8",
     "knowledgeIds": [
-      "cnm_021",
+      "cnm_014",
       "cnm_007"
     ],
     "roles": {
-      "cnm_021": "primary",
+      "cnm_014": "primary",
       "cnm_007": "secondary"
     },
     "status": "reviewed"
@@ -7378,11 +7210,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "ch2_test_11",
     "knowledgeIds": [
-      "cnm_021",
+      "cnm_014",
       "cnm_007"
     ],
     "roles": {
-      "cnm_021": "primary",
+      "cnm_014": "primary",
       "cnm_007": "secondary"
     },
     "status": "reviewed"
@@ -7390,36 +7222,36 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "ch2_test_12",
     "knowledgeIds": [
-      "cnm_021",
-      "cnm_007"
+      "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_007": "secondary"
+      "cnm_013": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "ch2_test_13",
     "knowledgeIds": [
-      "cnm_021",
-      "cnm_007"
+      "cnm_009",
+      "cnm_006",
+      "cnm_016"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_007": "secondary"
+      "cnm_009": "primary",
+      "cnm_006": "secondary",
+      "cnm_016": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "ch2_test_14",
     "knowledgeIds": [
-      "cnm_021",
-      "cnm_007"
+      "cnm_011",
+      "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_007": "secondary"
+      "cnm_011": "primary",
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
@@ -7460,10 +7292,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "ch2_test_18",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_018"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_018": "primary"
     },
     "status": "reviewed"
   },
@@ -7480,60 +7312,66 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "ch2_test_20",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_017",
+      "cnm_014"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_017": "primary",
+      "cnm_014": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "ch2_test_21",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_018"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_018": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "ch2_test_22",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_013": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "ch2_test_23",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_018",
+      "cnm_017"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_018": "primary",
+      "cnm_017": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "ch2_test_24",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_024"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_024": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "ch2_test_25",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_014",
+      "cnm_007"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_014": "primary",
+      "cnm_007": "secondary"
     },
     "status": "reviewed"
   },
@@ -8514,12 +8352,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "op_oct30_13",
     "knowledgeIds": [
-      "cnm_021",
       "cnm_027"
     ],
     "roles": {
-      "cnm_021": "primary",
-      "cnm_027": "secondary"
+      "cnm_027": "primary"
     },
     "status": "reviewed"
   },
@@ -19296,50 +19132,40 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_wy_mid_1",
     "knowledgeIds": [
-      "cnm_013",
-      "cnm_021"
+      "cnm_002"
     ],
     "roles": {
-      "cnm_013": "primary",
-      "cnm_021": "secondary"
+      "cnm_002": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g7_wy_mid_2",
     "knowledgeIds": [
-      "cnm_014",
-      "cnm_021"
+      "cnm_016"
     ],
     "roles": {
-      "cnm_014": "primary",
-      "cnm_021": "secondary"
+      "cnm_016": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g7_wy_mid_3",
     "knowledgeIds": [
-      "cnm_007",
-      "cnm_022",
-      "cnm_021"
+      "cnm_022"
     ],
     "roles": {
-      "cnm_007": "primary",
-      "cnm_022": "secondary",
-      "cnm_021": "comprehensive"
+      "cnm_022": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g7_wy_mid_4",
     "knowledgeIds": [
-      "cnm_007",
-      "cnm_021"
+      "cnm_004"
     ],
     "roles": {
-      "cnm_007": "primary",
-      "cnm_021": "secondary"
+      "cnm_004": "primary"
     },
     "status": "reviewed"
   },
@@ -19347,23 +19173,21 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "questionId": "g7_wy_mid_5",
     "knowledgeIds": [
       "cnm_014",
-      "cnm_013",
-      "cnm_021"
+      "cnm_013"
     ],
     "roles": {
       "cnm_014": "primary",
-      "cnm_013": "secondary",
-      "cnm_021": "comprehensive"
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g7_wy_mid_6",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_013"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_013": "primary"
     },
     "status": "reviewed"
   },
@@ -19382,12 +19206,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_wy_mid_8",
     "knowledgeIds": [
-      "cnm_007",
-      "cnm_021"
+      "cnm_007"
     ],
     "roles": {
-      "cnm_007": "primary",
-      "cnm_021": "secondary"
+      "cnm_007": "primary"
     },
     "status": "reviewed"
   },
@@ -19396,14 +19218,12 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "knowledgeIds": [
       "cnm_014",
       "cnm_007",
-      "cnm_013",
-      "cnm_021"
+      "cnm_013"
     ],
     "roles": {
       "cnm_014": "primary",
       "cnm_007": "secondary",
-      "cnm_013": "comprehensive",
-      "cnm_021": "comprehensive"
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
@@ -19422,12 +19242,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_wy_mid_11",
     "knowledgeIds": [
-      "cnm_022",
-      "cnm_021"
+      "cnm_023"
     ],
     "roles": {
-      "cnm_022": "primary",
-      "cnm_021": "secondary"
+      "cnm_023": "primary"
     },
     "status": "reviewed"
   },
@@ -19448,14 +19266,12 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
     "knowledgeIds": [
       "cnm_014",
       "cnm_007",
-      "cnm_013",
-      "cnm_021"
+      "cnm_013"
     ],
     "roles": {
       "cnm_014": "primary",
       "cnm_007": "secondary",
-      "cnm_013": "comprehensive",
-      "cnm_021": "comprehensive"
+      "cnm_013": "secondary"
     },
     "status": "reviewed"
   },
@@ -19488,10 +19304,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_wy_mid_16",
     "knowledgeIds": [
-      "cnm_021"
+      "cnm_003"
     ],
     "roles": {
-      "cnm_021": "primary"
+      "cnm_003": "primary"
     },
     "status": "reviewed"
   },
@@ -19508,24 +19324,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_wy_mid_18",
     "knowledgeIds": [
-      "cnm_013",
-      "cnm_021"
+      "cnm_013"
     ],
     "roles": {
-      "cnm_013": "primary",
-      "cnm_021": "secondary"
+      "cnm_013": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g7_wy_mid_19",
     "knowledgeIds": [
-      "cnm_014",
-      "cnm_021"
+      "cnm_027"
     ],
     "roles": {
-      "cnm_014": "primary",
-      "cnm_021": "secondary"
+      "cnm_027": "primary"
     },
     "status": "reviewed"
   },
@@ -19546,14 +19358,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_wy_mid_21",
     "knowledgeIds": [
-      "cnm_014",
-      "cnm_021",
-      "cnm_013"
+      "cnm_024"
     ],
     "roles": {
-      "cnm_014": "primary",
-      "cnm_021": "secondary",
-      "cnm_013": "comprehensive"
+      "cnm_024": "primary"
     },
     "status": "reviewed"
   },
@@ -19572,12 +19380,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g7_wy_mid_23",
     "knowledgeIds": [
-      "cnm_007",
-      "cnm_021"
+      "cnm_007"
     ],
     "roles": {
-      "cnm_007": "primary",
-      "cnm_021": "secondary"
+      "cnm_007": "primary"
     },
     "status": "reviewed"
   },
@@ -24886,14 +24692,12 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_ch4_a_q01",
     "knowledgeIds": [
-      "cnm_p190",
-      "cnm_022",
-      "cnm_p192"
+      "cnm_p189",
+      "cnm_022"
     ],
     "roles": {
-      "cnm_p190": "primary",
-      "cnm_022": "secondary",
-      "cnm_p192": "comprehensive"
+      "cnm_p189": "primary",
+      "cnm_022": "secondary"
     },
     "status": "reviewed"
   },
@@ -25122,12 +24926,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_ch4_a_q20",
     "knowledgeIds": [
-      "cnm_p190",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p190": "primary",
-      "cnm_p192": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
@@ -25398,12 +25200,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_ch4_b_q18",
     "knowledgeIds": [
-      "cnm_p188",
       "cnm_p192"
     ],
     "roles": {
-      "cnm_p188": "primary",
-      "cnm_p192": "comprehensive"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
@@ -27044,12 +26844,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_713_03",
     "knowledgeIds": [
-      "cnm_p202",
       "cnm_p201"
     ],
     "roles": {
-      "cnm_p202": "primary",
-      "cnm_p201": "secondary"
+      "cnm_p201": "primary"
     },
     "status": "reviewed"
   },
@@ -27200,12 +26998,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_731_03",
     "knowledgeIds": [
-      "cnm_p202",
       "cnm_p201"
     ],
     "roles": {
-      "cnm_p202": "primary",
-      "cnm_p201": "secondary"
+      "cnm_p201": "primary"
     },
     "status": "reviewed"
   },
@@ -27260,24 +27056,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_731_08",
     "knowledgeIds": [
-      "cnm_p202",
       "cnm_p201"
     ],
     "roles": {
-      "cnm_p202": "primary",
-      "cnm_p201": "secondary"
+      "cnm_p201": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_731_09",
     "knowledgeIds": [
-      "cnm_p202",
       "cnm_p201"
     ],
     "roles": {
-      "cnm_p202": "primary",
-      "cnm_p201": "secondary"
+      "cnm_p201": "primary"
     },
     "status": "reviewed"
   },
@@ -27308,10 +27100,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testA_02",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27338,50 +27130,50 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testA_05",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testA_06",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testA_07",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testA_08",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testA_09",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27422,10 +27214,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testA_13",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27494,30 +27286,30 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testA_20",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testA_21",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testA_22",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27534,42 +27326,40 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testA_24",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testA_25",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testB_01",
     "knowledgeIds": [
-      "cnm_p202",
       "cnm_p201"
     ],
     "roles": {
-      "cnm_p202": "primary",
-      "cnm_p201": "secondary"
+      "cnm_p201": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testB_02",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27586,20 +27376,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testB_04",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testB_05",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27618,20 +27408,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testB_07",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testB_08",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27658,10 +27448,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testB_11",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27678,10 +27468,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testB_13",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27710,10 +27500,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testB_16",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27756,30 +27546,30 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testB_20",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testB_21",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_neg_testB_22",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -27796,10 +27586,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_neg_testB_24",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p202"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p202": "primary"
     },
     "status": "reviewed"
   },
@@ -30572,10 +30362,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_sd_q2",
     "knowledgeIds": [
-      "cnm_p199"
+      "cnm_025"
     ],
     "roles": {
-      "cnm_p199": "primary"
+      "cnm_025": "primary"
     },
     "status": "reviewed"
   },
@@ -30674,20 +30464,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_sd_q12",
     "knowledgeIds": [
-      "cnm_p199"
+      "cnm_025"
     ],
     "roles": {
-      "cnm_p199": "primary"
+      "cnm_025": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_sd_q13",
     "knowledgeIds": [
-      "cnm_p199"
+      "cnm_025"
     ],
     "roles": {
-      "cnm_p199": "primary"
+      "cnm_025": "primary"
     },
     "status": "reviewed"
   },
@@ -30854,10 +30644,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_sd_q30",
     "knowledgeIds": [
-      "cnm_p199"
+      "cnm_025"
     ],
     "roles": {
-      "cnm_p199": "primary"
+      "cnm_025": "primary"
     },
     "status": "reviewed"
   },
@@ -30956,10 +30746,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_hf_q7",
     "knowledgeIds": [
-      "cnm_p202"
+      "cnm_p201"
     ],
     "roles": {
-      "cnm_p202": "primary"
+      "cnm_p201": "primary"
     },
     "status": "reviewed"
   },
@@ -30976,10 +30766,12 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_hf_q9",
     "knowledgeIds": [
-      "cnm_p201"
+      "cnm_p201",
+      "cnm_p246"
     ],
     "roles": {
-      "cnm_p201": "primary"
+      "cnm_p201": "primary",
+      "cnm_p246": "secondary"
     },
     "status": "reviewed"
   },
@@ -31496,10 +31288,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_zy_q33",
     "knowledgeIds": [
-      "cnm_p199"
+      "cnm_209"
     ],
     "roles": {
-      "cnm_p199": "primary"
+      "cnm_209": "primary"
     },
     "status": "reviewed"
   },
@@ -37540,12 +37332,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_circle_good1_q22",
     "knowledgeIds": [
-      "cnm_p192",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p192": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
@@ -37610,10 +37400,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_circle_good1_q30",
     "knowledgeIds": [
-      "cnm_p188"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p188": "primary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
@@ -37668,12 +37458,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_circle_good1_q38",
     "knowledgeIds": [
-      "cnm_p192",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p192": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
@@ -37692,12 +37480,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_circle_good1_q40",
     "knowledgeIds": [
-      "cnm_p192",
-      "cnm_p190"
+      "cnm_p191"
     ],
     "roles": {
-      "cnm_p192": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p191": "primary"
     },
     "status": "reviewed"
   },
@@ -37976,22 +37762,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_circle_good2_q37",
     "knowledgeIds": [
-      "cnm_p188"
+      "cnm_p192"
     ],
     "roles": {
-      "cnm_p188": "primary"
-    },
-    "status": "reviewed"
-  },
-  {
-    "questionId": "g6_circle_good2_q38",
-    "knowledgeIds": [
-      "cnm_p192",
-      "cnm_p190"
-    ],
-    "roles": {
-      "cnm_p192": "primary",
-      "cnm_p190": "secondary"
+      "cnm_p192": "primary"
     },
     "status": "reviewed"
   },
@@ -135212,36 +134986,30 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_512_q3",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q4",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q5",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
@@ -135310,47 +135078,41 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_512_q6_2",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q7",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q8",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q9",
     "knowledgeIds": [
-      "cnm_p197",
+      "cnm_p194",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
+      "cnm_p194": "primary",
       "cnm_p195": "secondary"
     },
     "status": "reviewed"
@@ -135358,12 +135120,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_512_q10",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
@@ -135412,47 +135172,41 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_512_q5_3",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q6_3",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q7_2",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q8_2",
     "knowledgeIds": [
-      "cnm_p197",
+      "cnm_p194",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
+      "cnm_p194": "primary",
       "cnm_p195": "secondary"
     },
     "status": "reviewed"
@@ -135460,24 +135214,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_512_q9_2",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_512_q10_2",
     "knowledgeIds": [
-      "cnm_p197",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p197": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
@@ -135504,23 +135254,21 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_513_q3",
     "knowledgeIds": [
-      "cnm_p196",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p196": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q4",
     "knowledgeIds": [
-      "cnm_p196",
+      "cnm_p194",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p196": "primary",
+      "cnm_p194": "primary",
       "cnm_p195": "secondary"
     },
     "status": "reviewed"
@@ -135538,10 +135286,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_513_q6",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p198"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p198": "primary"
     },
     "status": "reviewed"
   },
@@ -135592,45 +135340,41 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_513_q5_2",
     "knowledgeIds": [
-      "cnm_p196",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p196": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q6_2",
     "knowledgeIds": [
-      "cnm_p196",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p196": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q7",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p198"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p198": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q8",
     "knowledgeIds": [
-      "cnm_p196",
+      "cnm_p198",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p196": "primary",
+      "cnm_p198": "primary",
       "cnm_p195": "secondary"
     },
     "status": "reviewed"
@@ -135638,11 +135382,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_513_q9",
     "knowledgeIds": [
-      "cnm_p196",
+      "cnm_p198",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p196": "primary",
+      "cnm_p198": "primary",
       "cnm_p195": "secondary"
     },
     "status": "reviewed"
@@ -135650,10 +135394,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_513_q10",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p198"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p198": "primary"
     },
     "status": "reviewed"
   },
@@ -135700,64 +135444,60 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_513_q5_3",
     "knowledgeIds": [
-      "cnm_p196",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p196": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q6_3",
     "knowledgeIds": [
-      "cnm_p196",
       "cnm_p195"
     ],
     "roles": {
-      "cnm_p196": "primary",
-      "cnm_p195": "secondary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q7_2",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p198"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p198": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q8_2",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p198"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p198": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q9_2",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p198"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p198": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_513_q10_2",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p198"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p198": "primary"
     },
     "status": "reviewed"
   },
@@ -136554,20 +136294,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_524_q1",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q2",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -136604,10 +136344,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_524_q6",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -136664,50 +136404,50 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_524_q6_2",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q7",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q8",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q9",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q10",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -136764,50 +136504,50 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_524_q6_3",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q7_2",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q8_2",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q9_2",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_524_q10_2",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -136844,10 +136584,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_525_q4",
     "knowledgeIds": [
-      "cnm_p197"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p197": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -136894,10 +136634,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_525_q2_2",
     "knowledgeIds": [
-      "cnm_p197"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p197": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -137014,20 +136754,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_525_q4_3",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_525_q5_3",
     "knowledgeIds": [
-      "cnm_p197"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p197": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -137054,10 +136794,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_525_q8_2",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -137104,11 +136844,11 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_51_ht_q3",
     "knowledgeIds": [
-      "cnm_p195",
+      "cnm_p194",
       "cnm_p197"
     ],
     "roles": {
-      "cnm_p195": "primary",
+      "cnm_p194": "primary",
       "cnm_p197": "secondary"
     },
     "status": "reviewed"
@@ -137116,10 +136856,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_51_ht_q4",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },
@@ -137138,10 +136878,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_51_ht_q6",
     "knowledgeIds": [
-      "cnm_p196"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p196": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },
@@ -137340,10 +137080,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_51_ht_q27",
     "knowledgeIds": [
-      "cnm_p195"
+      "cnm_p196"
     ],
     "roles": {
-      "cnm_p195": "primary"
+      "cnm_p196": "primary"
     },
     "status": "reviewed"
   },
@@ -137548,10 +137288,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_52_ht_q17",
     "knowledgeIds": [
-      "cnm_p195"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p195": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -137568,10 +137308,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_52_ht_q19",
     "knowledgeIds": [
-      "cnm_p203"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p203": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -137628,10 +137368,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_52_ht_q25",
     "knowledgeIds": [
-      "cnm_p198"
+      "cnm_p205"
     ],
     "roles": {
-      "cnm_p198": "primary"
+      "cnm_p205": "primary"
     },
     "status": "reviewed"
   },
@@ -137700,10 +137440,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_52_ht_q32",
     "knowledgeIds": [
-      "cnm_p203"
+      "cnm_p198"
     ],
     "roles": {
-      "cnm_p203": "primary"
+      "cnm_p198": "primary"
     },
     "status": "reviewed"
   },
@@ -137790,10 +137530,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_5_sy1_q1",
     "knowledgeIds": [
-      "cnm_p197"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p197": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },
@@ -137932,10 +137672,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_5_testA_q1",
     "knowledgeIds": [
-      "cnm_p197"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p197": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },
@@ -137992,10 +137732,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_5_testA_q7",
     "knowledgeIds": [
-      "cnm_p197"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p197": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },
@@ -138062,10 +137802,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_5_testA_q14",
     "knowledgeIds": [
-      "cnm_p205"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p205": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },
@@ -138112,10 +137852,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_5_testA_q19",
     "knowledgeIds": [
-      "cnm_p205"
+      "cnm_p195"
     ],
     "roles": {
-      "cnm_p205": "primary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
@@ -138354,10 +138094,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_5_testB_q19",
     "knowledgeIds": [
-      "cnm_p205"
+      "cnm_p195"
     ],
     "roles": {
-      "cnm_p205": "primary"
+      "cnm_p195": "primary"
     },
     "status": "reviewed"
   },
@@ -138424,20 +138164,20 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_5_kd_q1",
     "knowledgeIds": [
-      "cnm_p205"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p205": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },
   {
     "questionId": "g6_5_kd_q2",
     "knowledgeIds": [
-      "cnm_p205"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p205": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },
@@ -138484,10 +138224,10 @@ window.QUESTION_KNOWLEDGE = window.QUESTION_KNOWLEDGE_MAP = [
   {
     "questionId": "g6_5_kd_q7",
     "knowledgeIds": [
-      "cnm_p195"
+      "cnm_p194"
     ],
     "roles": {
-      "cnm_p195": "primary"
+      "cnm_p194": "primary"
     },
     "status": "reviewed"
   },

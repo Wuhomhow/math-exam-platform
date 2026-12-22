@@ -26975,10 +26975,6 @@
     "sectionId": "g6_c4_fallback",
     "pedagogyTag": "comprehensive"
   },
-  "g6_circle_good2_q38": {
-    "sectionId": "g6_c4_fallback",
-    "pedagogyTag": "comprehensive"
-  },
   "g6_circle_up_q11": {
     "sectionId": "g6_c4_fallback",
     "pedagogyTag": "comprehensive"

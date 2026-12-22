@@ -18971,18 +18971,6 @@
     "visibility": "bank_only"
   },
   {
-    "questionId": "g7_1_2_1_17",
-    "procedureId": "P95",
-    "partId": null,
-    "sortOrder": 17,
-    "order": 17,
-    "role": "primary",
-    "subType": "P95_G3_按集合分类与非字集合填空",
-    "operationSummary": "注意 $\\pi$ 属正数与非负数但不属分数，将 11 个数分七类填入集合。",
-    "status": "published",
-    "visibility": "bank_only"
-  },
-  {
     "questionId": "g7_1_2_1_18",
     "procedureId": "P95",
     "partId": null,
@@ -41529,18 +41517,6 @@
     "role": "primary",
     "subType": "P40_distributive_law",
     "operationSummary": "逐项核对交换律、结合律与分配律（含符号），选出错误项 D。",
-    "status": "published",
-    "visibility": "bank_only"
-  },
-  {
-    "questionId": "mul2_6",
-    "procedureId": "P40",
-    "partId": null,
-    "sortOrder": 6,
-    "order": 6,
-    "role": "primary",
-    "subType": "P40_distributive_law",
-    "operationSummary": "逐项核对带负号分配律与多因数连乘符号，选出计算正确项 D。",
     "status": "published",
     "visibility": "bank_only"
   },

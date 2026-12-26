@@ -3,7 +3,7 @@
 // 1. 不可变静态资源（本地 KaTeX 字体/脚本、题目配图 assets/images/*、带 ?v= 版本号的题库分片）：Cache-First 极速直出
 // 2. HTML / CSS / 应用脚本（index.html、css/*、js/app.bundle.js 等）：Stale-While-Revalidate 秒开 + 后台静默更新
 
-const CACHE_NAME = 'tidian-static-v8';
+const CACHE_NAME = 'tidian-static-v9';
 
 const IMMUTABLE_PATH_RE = /\/assets\/(?:vendor\/katex|images)\//;
 const SKIP_CACHE_RE = /images-base64/;

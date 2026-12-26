@@ -45,6 +45,8 @@
     return `<w:r>${makeRPr(opts)}<w:br/></w:r>`;
   }
 
+  const SAFE_EN_HTML_TAG_RE = /<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s+[^<>]*?)?\s*\/?>/g;
+
   function makePara(runsXml, pOpts = {}) {
     const pPr = [];
     if (pOpts.align) pPr.push(`<w:jc w:val="${pOpts.align}"/>`);
@@ -52,14 +54,15 @@
     const after = pOpts.after != null ? pOpts.after : 40;
     const line = pOpts.line != null ? pOpts.line : 280;
     pPr.push(`<w:spacing w:before="${before}" w:after="${after}" w:line="${line}" w:lineRule="auto"/>`);
-    if (pOpts.firstLine) {
-      pPr.push(`<w:ind w:firstLine="${pOpts.firstLine}"/>`);
+    if (pOpts.left || pOpts.hanging || pOpts.firstLine) {
+      const attrs = [];
+      if (pOpts.left) attrs.push(`w:left="${pOpts.left}"`);
+      if (pOpts.hanging) attrs.push(`w:hanging="${pOpts.hanging}"`);
+      else if (pOpts.firstLine) attrs.push(`w:firstLine="${pOpts.firstLine}"`);
+      pPr.push(`<w:ind ${attrs.join(' ')}/>`);
     }
     if (Array.isArray(pOpts.tabs) && pOpts.tabs.length > 0) {
       pPr.push(`<w:tabs>${pOpts.tabs.map(pos => `<w:tab w:val="left" w:pos="${Math.round(pos)}"/>`).join('')}</w:tabs>`);
-    }
-    if (pOpts.keepNext) {
-      pPr.push('<w:keepNext/>');
     }
     return `<w:p><w:pPr>${pPr.join('')}</w:pPr>${runsXml}</w:p>`;
   }
@@ -90,7 +93,7 @@
   }
 
   function visualWidth(str) {
-    return String(str || '').replace(/<[^>]+>/g, '').replace(/[^\x00-\xff]/g, 'xx').length;
+    return String(str || '').replace(SAFE_EN_HTML_TAG_RE, '').replace(/[^\x00-\xff]/g, 'xx').length;
   }
 
   function parseSvgIntrinsicSize(dataUrl) {
@@ -292,8 +295,8 @@
       const explicitW = explicitWidths.length ? Math.min(...explicitWidths) : 0;
       const limitW = explicitW > 0 ? Math.min(maxPxW, explicitW) : Math.min(maxPxW, 360);
       const scale = Math.min(1, limitW / natW, 240 / natH);
-      const twPx = Math.max(24, Math.round(natW * scale));
-      const thPx = Math.max(24, Math.round(natH * scale));
+      const twPx = Math.max(1, Math.round(natW * scale));
+      const thPx = Math.max(1, Math.round(natH * scale));
       const cx = String(Math.round(twPx * 9525));
       const cy = String(Math.round(thPx * 9525));
 
@@ -454,7 +457,8 @@
 
     async function renderOptionsXml(opts, prefix = '') {
       if (!opts || !opts.length) return '';
-      if (opts.some(o => String(o).includes('<img') || String(o).includes('<u>'))) {
+      const optIndent = prefix ? 0 : (isDouble ? 320 : 420);
+      if (opts.some(o => /<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s+[^<>]*?)?\s*\/?>/.test(String(o)))) {
         const per = opts.some(o => String(o).includes('<img')) ? 2 : 4;
         const chunks = [];
         for (let i = 0; i < opts.length; i += per) {
@@ -466,7 +470,8 @@
       }
       const maxLen = Math.max(...opts.map(visualWidth));
       const per = isDouble ? (maxLen <= 12 ? 2 : 1) : (maxLen <= 16 ? 4 : (maxLen <= 36 ? 2 : 1));
-      const tabs = Array.from({ length: per - 1 }, (_, k) => Math.round(((k + 1) * colWidthDxa) / per));
+      const availOptW = Math.max(2400, colWidthDxa - optIndent);
+      const tabs = Array.from({ length: per - 1 }, (_, k) => optIndent + Math.round(((k + 1) * availOptW) / per));
       const out = [];
       for (let i = 0; i < opts.length; i += per) {
         const row = opts.slice(i, i + per);
@@ -476,7 +481,7 @@
           const lead = (i === 0 && k === 0) ? prefix : '';
           runs.push(makeRun(`${lead}${LETTERS[i + k] || ''}. ${optText}`));
         });
-        out.push(makePara(runs.join(''), { tabs, after: 40, line: 280 }));
+        out.push(makePara(runs.join(''), { left: optIndent, tabs, after: 40, line: 280 }));
       }
       return out.join('');
     }
@@ -512,7 +517,14 @@
       bodyParts.push(makePara(makeRun(paperSubtitle, { sz: 20, color: '555555' }), { align: 'center', after: 100 }));
     }
     if (!showBindingLine) {
-      bodyParts.push(makePara(makeRun('学校：___________   姓名：___________   班级：___________   考号：___________', { sz: 20 }), { align: 'center', after: 140 }));
+      const infoBlank = makeRun('\u00A0'.repeat(10), { sz: 20, underline: true });
+      const infoRuns = [
+        makeRun('学校：', { sz: 20 }), infoBlank,
+        makeRun('　　姓名：', { sz: 20 }), infoBlank,
+        makeRun('　　班级：', { sz: 20 }), infoBlank,
+        makeRun('　　考号：', { sz: 20 }), infoBlank
+      ].join('');
+      bodyParts.push(makePara(infoRuns, { align: 'center', after: 140 }));
     }
     if (isTeacher) {
       bodyParts.push(makePara(makeRun('（教师解析版）', { bold: true, sz: 21, color: '1F6FB5' }), { align: 'center', after: 120 }));
@@ -570,10 +582,14 @@
             } else {
               const isWriting = (it.type === '读写综合' && (qText.includes('B．书面表达') || qText.includes('B. 书面表达') || qText.includes('B.书面表达'))) || it.type === '书面表达';
               const prefix = isWriting ? '' : `${startNo + i}. `;
-              if (qText.includes('<img') || qText.includes('<br>') || qText.includes('<div') || qText.includes('<u>')) {
-                bodyParts.push(await htmlToWordXml(prefix + qText, colWidthDxa));
+              if (/<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s+[^<>]*?)?\s*\/?>/.test(qText)) {
+                const mergedHtml = (prefix && /^\s*<(p|div)(?:\s+[^<>]*?)?>/i.test(qText))
+                  ? qText.replace(/^(\s*<(?:p|div)(?:\s+[^<>]*?)?>)/i, `$1${prefix}`)
+                  : (prefix + qText);
+                bodyParts.push(await htmlToWordXml(mergedHtml, colWidthDxa));
               } else {
-                bodyParts.push(makePara(makeRun(prefix + qText), { after: 40, line: 280 }));
+                const hang = prefix ? (isDouble ? 320 : 420) : 0;
+                bodyParts.push(makePara(makeRun(prefix + qText), { left: hang, hanging: hang, after: 40, line: 280 }));
               }
               if (it.type === '读写综合' && !isWriting) {
                 bodyParts.push(makePara(makeRun(fullLine), { before: 40, after: 80 }));
@@ -629,7 +645,7 @@
     const sectPr = `<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader1"/><w:footerReference w:type="default" r:id="rIdFooter1"/>${finalFirstRef}<w:pgSz w:w="${PAGE_W_DXA}" w:h="${PAGE_H_DXA}"/><w:pgMar w:top="${MARGIN_DXA}" w:right="${MARGIN_DXA}" w:bottom="${MARGIN_DXA}" w:left="${leftMarginDxa}" w:header="720" w:footer="720" w:gutter="0"/>${colsXml}${finalTitlePg}</w:sectPr>`;
 
     const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
   <w:body>${bodyParts.join('')}${sectPr}</w:body>
 </w:document>`;
 

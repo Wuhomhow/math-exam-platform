@@ -12,6 +12,13 @@
     mcqPicks: {},
     blankInputs: {},
     pathPicks: {},
+    selfExplainPicks: {},
+    confPicks: {},
+    remediationOpen: {},
+    remediationMcq: {},
+    remediationBlank: {},
+    remediationBlankChecked: {},
+    remediationSubjReveal: {},
     ansOpen: { A: false, B: false }
   };
 
@@ -67,6 +74,13 @@
       abTrialState.mcqPicks = {};
       abTrialState.blankInputs = {};
       abTrialState.pathPicks = {};
+      abTrialState.selfExplainPicks = {};
+      abTrialState.confPicks = {};
+      abTrialState.remediationOpen = {};
+      abTrialState.remediationMcq = {};
+      abTrialState.remediationBlank = {};
+      abTrialState.remediationBlankChecked = {};
+      abTrialState.remediationSubjReveal = {};
       abTrialState.ansOpen = { A: false, B: false };
     }
   }
@@ -299,6 +313,352 @@
     return steps;
   }
 
+  function buildSelfExplainForWorked(q, qpEntry, procCard, seedIdx = 0) {
+    const step0 = procCard && Array.isArray(procCard.steps) && procCard.steps[0] ? procCard.steps[0] : null;
+    const pit0 = procCard && Array.isArray(procCard.pitfalls) && procCard.pitfalls[0] ? String(procCard.pitfalls[0]) : '';
+    const opSum = qpEntry && qpEntry.operationSummary ? String(qpEntry.operationSummary).split(/[，。；]/)[0].trim() : '';
+
+    let rightOpt = step0
+      ? `遵循「${stripHtmlPlain(step0.title).slice(0, 18)}」做等价变形`
+      : (opSum ? `紧扣「${stripHtmlPlain(opSum).slice(0, 18)}」规范推进` : '依据定义与等价变形法则逐步推导');
+
+    let wrongOpt = '仅凭表面数字直觉跳步或照抄原符号';
+    if (pit0) {
+      const pitClause = stripHtmlPlain(pit0.split(/[，。；]|导致/)[0]).replace(/^易错点[:：]?\s*/, '').trim();
+      if (pitClause.length >= 4) {
+        wrongOpt = pitClause.slice(0, 22);
+      }
+    }
+
+    const ansIndex = (seedIdx % 2 === 1) ? 1 : 0;
+    const options = ansIndex === 0 ? [rightOpt, wrongOpt] : [wrongOpt, rightOpt];
+    const explainHtml = pit0
+      ? `防错核心：${pit0.split(/。/)[0]}．`
+      : (step0 && step0.description ? step0.description.split(/。/)[0] + '．' : '观摩样例时须盯紧每一步变形依据，避免“看懂就会、下手就错”的流利度错觉．');
+
+    return {
+      promptHtml: '原理微核验：上述样例示范得以成立的关键操作准则在于：',
+      options,
+      ansIndex,
+      explainHtml
+    };
+  }
+
+  // 查找当前小节的跨节先修易混候选真题（优先 Pxx 先修图谱，兜底同章前序小节）
+  function findPrerequisiteInterleaveCandidates(sectionId, excludedIdsSet, count = 1) {
+    const catSvc = global.CurriculumCatalogService;
+    const found = catSvc && typeof catSvc.getSectionById === 'function' ? catSvc.getSectionById(sectionId) : null;
+    if (!found) return [];
+
+    const { section, chapter } = found;
+    const curProcSet = new Set(section.procedureIds || []);
+    const procsAll = Array.isArray(global.PROCEDURAL_KNOWLEDGE) ? global.PROCEDURAL_KNOWLEDGE : [];
+    const qProcsAll = Array.isArray(global.QUESTION_PROCEDURES) ? global.QUESTION_PROCEDURES : [];
+    const byId = getMathBankMap();
+    const excluded = excludedIdsSet instanceof Set ? excludedIdsSet : new Set(excludedIdsSet || []);
+
+    const scoreCandidate = (q) => {
+      if (!q || excluded.has(q.id)) return -999;
+      let s = 0;
+      const isChoice = q.type === 'choice' || q.typeName === '单选题';
+      const isBlank = q.type === 'blank' || q.typeName === '填空题';
+      if (isChoice) s += 6;
+      else if (isBlank) s += 4;
+      const rank = typeof global.getQuestionDifficultyRank === 'function' ? global.getQuestionDifficultyRank(q) : 2;
+      if (rank === 2 || rank === 3) s += 3;
+      if (String(q.stem || '').length <= 160) s += 2;
+      return s;
+    };
+
+    const results = [];
+    const pickedPids = new Set();
+
+    // 路径 1：基于 Pxx prerequisiteProcedureIds 精确跨节抽取先修易混题
+    const secProcs = (section.procedureIds || [])
+      .map(pid => procsAll.find(p => p && p.id === pid))
+      .filter(Boolean);
+    const prereqPids = [];
+    secProcs.forEach(p => {
+      (p.prerequisiteProcedureIds || []).forEach(prePid => {
+        if (prePid && !curProcSet.has(prePid) && !prereqPids.includes(prePid)) {
+          prereqPids.push(prePid);
+        }
+      });
+    });
+
+    for (const prePid of prereqPids) {
+      if (results.length >= count) break;
+      const preProc = procsAll.find(p => p && p.id === prePid);
+      const cands = qProcsAll
+        .filter(e => e && e.procedureId === prePid && !excluded.has(e.questionId) && byId.has(e.questionId))
+        .map(e => ({ entry: e, q: byId.get(e.questionId) }))
+        .sort((a, b) => scoreCandidate(b.q) - scoreCandidate(a.q));
+
+      if (cands.length > 0 && !pickedPids.has(prePid)) {
+        const best = cands[0];
+        pickedPids.add(prePid);
+        excluded.add(best.q.id);
+        const shortName = preProc
+          ? preProc.name.replace(/^利用|^运用|^根据/, '').slice(0, 12)
+          : prePid;
+        results.push({
+          question: best.q,
+          procId: prePid,
+          partLabel: best.entry.partId ? String(best.entry.partId) : '',
+          prereqShortName: shortName
+        });
+      }
+    }
+
+    // 路径 2：兜底从同章前序标准小节（或同年段前一章末节）抽取易混旧知真题
+    if (results.length < count && catSvc && typeof catSvc.getSectionItems === 'function') {
+      const catalog = Array.isArray(global.CURRICULUM_CATALOG) ? global.CURRICULUM_CATALOG : [];
+      const prevSections = [];
+      const secList = (chapter.sections || []).filter(s => !s.fallback);
+      const curIdx = secList.findIndex(s => s.id === section.id);
+      if (curIdx > 0) {
+        for (let i = curIdx - 1; i >= 0; i--) prevSections.push(secList[i]);
+      }
+      const chIdx = catalog.findIndex(c => c.id === chapter.id);
+      if (chIdx > 0 && catalog[chIdx - 1].grade === chapter.grade) {
+        const prevChSecs = (catalog[chIdx - 1].sections || []).filter(s => !s.fallback);
+        if (prevChSecs.length > 0) prevSections.push(prevChSecs[prevChSecs.length - 1]);
+      }
+
+      for (const prevSec of prevSections) {
+        if (results.length >= count) break;
+        const prevItems = (catSvc.getSectionItems(prevSec.id)?.items || [])
+          .filter(it => it && it.question && !excluded.has(it.question.id))
+          .sort((a, b) => scoreCandidate(b.question) - scoreCandidate(a.question));
+        if (prevItems.length > 0) {
+          const picked = prevItems[0];
+          excluded.add(picked.question.id);
+          const shortTitle = prevSec.title.replace(/^[0-9.–-]+\s*/, '').slice(0, 12);
+          results.push({
+            question: picked.question,
+            procId: (picked.procedureIds && picked.procedureIds[0]) || (prevSec.procedureIds && prevSec.procedureIds[0]) || '',
+            partLabel: '',
+            prereqShortName: shortTitle || '前序旧知'
+          });
+        }
+      }
+    }
+
+    return results;
+  }
+
+  function injectPrerequisiteItemIntoAbConfig(abConfig, count = 1) {
+    if (!abConfig || !abConfig.sheets || !abConfig.sheets.B) return 0;
+    const sheetB = abConfig.sheets.B;
+    const part1 = Array.isArray(sheetB.parts) && sheetB.parts[0] ? sheetB.parts[0] : null;
+    if (!part1 || !Array.isArray(part1.items)) return 0;
+
+    const existingIds = new Set(typeof global.extractQuestionIdsFromAbConfig === 'function'
+      ? global.extractQuestionIdsFromAbConfig(abConfig)
+      : []);
+    const cands = findPrerequisiteInterleaveCandidates(abConfig.sectionId, existingIds, count);
+    if (cands.length === 0) return 0;
+
+    if (!Array.isArray(sheetB.strategyOptions)) {
+      sheetB.strategyOptions = [];
+    }
+    let preOpt = sheetB.strategyOptions.find(o => o.id === 'PRE');
+    if (!preOpt) {
+      const labelSuffix = cands.length === 1 ? cands[0].prereqShortName.slice(0, 10) : '旧知迁移辨析';
+      preOpt = { id: 'PRE', label: `先修旧知（${labelSuffix}）` };
+      sheetB.strategyOptions.push(preOpt);
+    }
+
+    cands.forEach((cand, idx) => {
+      const q = cand.question;
+      const isCalc = q.type === 'calc' || q.typeName === '解答题';
+      const stratLabel = `先修旧知 · ${cand.prereqShortName}`;
+      const fb = buildFeedbackFromQuestion('', q, stratLabel);
+      const newItem = {
+        slotCode: '',
+        questionId: q.id,
+        partLabel: cand.partLabel || '',
+        procTag: cand.procId || '',
+        isPrereqInterleave: true,
+        role: 'interleaved',
+        badge: '',
+        researchBadge: `跨节先修穿插 · ${cand.prereqShortName}`,
+        strategyAnswer: 'PRE',
+        writeSpace: isCalc ? { headHtml: '独立规范书写解题过程：', lines: 3 } : null,
+        feedbackHeadHtml: fb.headHtml,
+        feedbackBodyHtml: fb.bodyHtml
+      };
+      // 穿插至交错区中部（避免排在第一题暴露意图），打破连续做题定势
+      const insertPos = Math.min(part1.items.length, Math.max(1, 2 + idx * 2));
+      part1.items.splice(insertPos, 0, newItem);
+    });
+
+    // 更新模块标题中的题数提示（若含“X 题”）
+    part1.title = String(part1.title || '').replace(/（\d+\s*题/, `（${part1.items.length} 题`);
+    if (sheetB.theoryBanner && Array.isArray(sheetB.theoryBanner.pills)) {
+      if (!sheetB.theoryBanner.pills.some(p => /先修穿插/.test(p.text || ''))) {
+        sheetB.theoryBanner.pills.push({ text: `跨节先修穿插（${cands.length} 题破定势）`, tone: 'indigo' });
+      }
+    }
+    relabelSlotCodes(abConfig);
+    (part1.items || []).forEach(it => {
+      if (it.feedbackHeadHtml && it.feedbackHeadHtml.startsWith(' — ')) {
+        it.feedbackHeadHtml = `${it.slotCode}${it.feedbackHeadHtml}`;
+      } else if (/^B\d+\s*—/.test(it.feedbackHeadHtml || '')) {
+        it.feedbackHeadHtml = it.feedbackHeadHtml.replace(/^B\d+/, it.slotCode);
+      }
+    });
+    return cands.length;
+  }
+
+  // 解析题位所属 Pxx 程序性知识编号（支持动态板书直连）
+  function resolveSlotProcedureId(item, abConfig) {
+    if (item && item.procTag && /^P\d+$/.test(String(item.procTag).trim())) {
+      return String(item.procTag).trim();
+    }
+    const qid = item && item.questionId;
+    const qProcs = Array.isArray(global.QUESTION_PROCEDURES) ? global.QUESTION_PROCEDURES : [];
+    if (qid && qProcs.length > 0) {
+      const hit = qProcs.find(e => e && e.questionId === qid && /^P\d+$/.test(e.procedureId || ''));
+      if (hit) return hit.procedureId;
+    }
+    const catSvc = global.CurriculumCatalogService;
+    if (abConfig && abConfig.sectionId && catSvc && typeof catSvc.getSectionById === 'function') {
+      const found = catSvc.getSectionById(abConfig.sectionId);
+      const pid = found?.section?.procedureIds?.[0];
+      if (pid && /^P\d+$/.test(pid)) return pid;
+    }
+    return '';
+  }
+
+  // 评估单道题当前客观作答结果：'correct' | 'wrong' | 'unanswered' | 'subjective'
+  function evaluateAbSlotOutcome(item, q, slotCode) {
+    if (!item) return 'subjective';
+    const isChoice = q && (q.type === 'choice' || q.typeName === '单选题') && Array.isArray(q.options) && q.options.length > 0;
+    if (isChoice && item.role !== 'worked') {
+      const picked = abTrialState.mcqPicks[slotCode] || '';
+      if (!picked) return 'unanswered';
+      const ans = extractChoiceAnswerLetter(q);
+      return picked === ans ? 'correct' : 'wrong';
+    }
+
+    const { stemHtml } = extractStemAndFigure(item, q);
+    const combined = [
+      stemHtml,
+      ...((item.workedBox && item.workedBox.steps) || []).map(s => s.html || '')
+    ].join(' ');
+    const expectedList = [];
+    combined.replace(/\[\[(?:blank_wide|blank):([^\]]*)\]\]/g, (_, inner) => {
+      expectedList.push(inner.split('|').slice(1).join('|').trim());
+      return '';
+    });
+    const scoredIndices = expectedList
+      .map((acc, idx) => ({ acc, key: `${slotCode}_b${idx + 1}` }))
+      .filter(x => Boolean(x.acc));
+
+    if (scoredIndices.length > 0) {
+      const filled = scoredIndices.filter(x => String(abTrialState.blankInputs[x.key] || '').trim() !== '');
+      if (filled.length === 0) return 'unanswered';
+      if (filled.length < scoredIndices.length) return 'wrong';
+      const allOk = scoredIndices.every(x => isBlankAnswerMatch(abTrialState.blankInputs[x.key], x.acc));
+      return allOk ? 'correct' : 'wrong';
+    }
+
+    return 'subjective';
+  }
+
+  // 为 B 卷各题匹配 1 道零重叠同程序/同考点靶向补救变式（优先单选或单空可自动判分题）
+  function pickRemediationVariantsForSheetB(abConfig, byId) {
+    const map = new Map();
+    const sheetB = abConfig?.sheets?.B;
+    if (!sheetB || !Array.isArray(sheetB.parts)) return map;
+
+    const usedIds = new Set(typeof global.extractQuestionIdsFromAbConfig === 'function'
+      ? global.extractQuestionIdsFromAbConfig(abConfig)
+      : []);
+    const qProcs = Array.isArray(global.QUESTION_PROCEDURES) ? global.QUESTION_PROCEDURES : [];
+
+    const isAutoGradableBlank = (candQ) => {
+      if (!candQ || !(candQ.type === 'blank' || candQ.typeName === '填空题')) return false;
+      const stem = String(candQ.stem || '');
+      const slots = stem.match(/_{3,}/g) || [];
+      const ans = String(candQ.answer || '').trim();
+      return slots.length <= 1 && ans.length > 0 && ans.length <= 24 && !/<br|<table|[；;，,]/i.test(ans);
+    };
+
+    const rankRemQuestion = (candQ) => {
+      if (!candQ) return -1;
+      const isChoice = (candQ.type === 'choice' || candQ.typeName === '单选题') && Array.isArray(candQ.options) && candQ.options.length > 0;
+      if (isChoice) return 3;
+      if (isAutoGradableBlank(candQ)) return 2;
+      return 1;
+    };
+
+    sheetB.parts.forEach(part => {
+      (part.items || []).forEach((item, idx) => {
+        const slotCode = item.slotCode || `B${idx + 1}`;
+        let candidates = [];
+        if (typeof global.getSimilarQuestionsFor === 'function' && item.questionId) {
+          try {
+            candidates = (global.getSimilarQuestionsFor(item.questionId, 12) || [])
+              .map(r => r && r.question)
+              .filter(candQ => candQ && !usedIds.has(candQ.id));
+          } catch (_) {}
+        }
+
+        if (candidates.length === 0) {
+          const pid = resolveSlotProcedureId(item, abConfig);
+          if (pid && qProcs.length > 0) {
+            candidates = qProcs
+              .filter(e => e && e.procedureId === pid && !usedIds.has(e.questionId) && byId.has(e.questionId))
+              .map(e => byId.get(e.questionId));
+          }
+        }
+
+        if (candidates.length === 0 && abConfig && abConfig.sectionId && global.CurriculumCatalogService) {
+          const secItems = global.CurriculumCatalogService.getSectionItems(abConfig.sectionId)?.items || [];
+          candidates = secItems
+            .map(it => it && it.question)
+            .filter(candQ => candQ && !usedIds.has(candQ.id));
+        }
+
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => rankRemQuestion(b) - rankRemQuestion(a));
+          const chosen = candidates[0];
+          usedIds.add(chosen.id);
+          map.set(slotCode, chosen);
+        }
+      });
+    });
+
+    return map;
+  }
+
+  async function openAbEmbeddedProcDemo(procedureId) {
+    if (!procedureId) return;
+    try {
+      if ((!global.ProceduralView || !global._proceduralModulesInitialized) && typeof global.ensureProceduralModulesLoaded === 'function') {
+        if (typeof showToast === 'function') showToast(`正在加载 ${procedureId} 动态黑板演示引擎…`, 'info');
+        await global.ensureProceduralModulesLoaded();
+      }
+      if (!(global.PROCEDURAL_DYNAMIC_DEMOS && global.PROCEDURAL_DYNAMIC_DEMOS[procedureId]) && typeof global.loadProceduralDemoById === 'function') {
+        await global.loadProceduralDemoById(procedureId);
+      }
+      if (global.ProceduralView && typeof global.ProceduralView.openFullscreenDemoOverlay === 'function') {
+        const opened = global.ProceduralView.openFullscreenDemoOverlay(procedureId);
+        if (opened) {
+          const backTxt = document.getElementById('procWbFullscreenText');
+          if (backTxt) backTxt.textContent = '← 返回双卷核对（Esc）';
+          return;
+        }
+      }
+      if (typeof showToast === 'function') showToast(`程序卡 ${procedureId} 暂未配置动态白板演示`, 'info');
+    } catch (err) {
+      console.error(err);
+      if (typeof showToast === 'function') showToast('动态黑板演示打开失败，请稍后重试', 'warn');
+    }
+  }
+
   function buildFadedBoxFromQuestion(q, qpEntry, procCard, tone) {
     const hintTitle = (qpEntry && qpEntry.operationSummary)
       ? `【关键步支架】${escHtml(qpEntry.operationSummary.split(/[，。；]/)[0])}，请补全最终结论：`
@@ -346,7 +706,8 @@
     return { headHtml, bodyHtml: body };
   }
 
-  function generateAlgorithmicAbPaper(sectionId, scaleMode = 'standard') {
+  function generateAlgorithmicAbPaper(sectionId, scaleMode = 'standard', opts = {}) {
+    const includePrereq = opts.includePrereq !== false;
     const catSvc = global.CurriculumCatalogService;
     const found = catSvc && typeof catSvc.getSectionById === 'function' ? catSvc.getSectionById(sectionId) : null;
     const secData = catSvc && typeof catSvc.getSectionItems === 'function' ? catSvc.getSectionItems(sectionId) : null;
@@ -478,7 +839,8 @@
             workedBox = {
               tone,
               labelHtml: `【完整样例示范】对照标准步骤立稳解题图式`,
-              steps: buildWorkedStepsFromQuestion(q, qp, procCard)
+              steps: buildWorkedStepsFromQuestion(q, qp, procCard),
+              selfExplain: buildSelfExplainForWorked(q, qp, procCard, idx)
             };
           } else if (!rawItems._hasFaded) {
             rawItems._hasFaded = true;
@@ -760,6 +1122,11 @@
       });
     });
 
+    if (includePrereq) {
+      const prereqQuota = scaleMode === 'compact' ? 1 : 1;
+      injectPrerequisiteItemIntoAbConfig(abConfig, prereqQuota);
+    }
+
     const counts = typeof global.countAbConfigSlots === 'function'
       ? global.countAbConfigSlots(abConfig)
       : { countA: 0, countB: 0 };
@@ -877,6 +1244,7 @@
     let selTrack = 'curated_first'; // 'curated_first' | 'algo'
     let selScale = 'standard'; // 'standard' | 'compact'
     let selCuratedId = '';
+    let selIncludePrereq = !curatedList.some(p => p.sectionId === selSecId);
 
     function renderForm() {
       const chapsForGrade = catalog.filter(c => c.grade === selGrade);
@@ -922,7 +1290,7 @@
               </select>
             </div>
             <div class="space-y-1">
-              <span style="color:var(--color-text-secondary)">目标标准小节（共 117 节）</span>
+              <span style="color:var(--color-text-secondary)">目标标准小节（共 136 节）</span>
               <select id="abGenSectionSelect" class="tidian-select w-full py-2 text-xs font-medium">
                 ${secsForChap.map(s => {
                   const hasCur = curatedList.some(p => p.sectionId === s.id);
@@ -953,13 +1321,21 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button type="button" class="ab-gen-track-btn text-left p-2.5 rounded-lg border transition ${selTrack === 'curated_first' ? 'border-[#0071E3] ring-1 ring-[#0071E3]' : ''}" style="background:var(--color-card-bg);border-color:${selTrack === 'curated_first' ? '#0071E3' : 'var(--color-border)'}" data-track="curated_first">
                   <div class="font-semibold" style="color:var(--color-text-main)">载入教研精编示范版（推荐）</div>
-                  <div class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">${escHtml(matchedCurated[0].title)}</div>
+                  <div class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">${escHtml((matchedCurated.find(p => p.id === selCuratedId) || matchedCurated[0]).title)}</div>
                 </button>
                 <button type="button" class="ab-gen-track-btn text-left p-2.5 rounded-lg border transition ${selTrack === 'algo' ? 'border-[#0071E3] ring-1 ring-[#0071E3]' : ''}" style="background:var(--color-card-bg);border-color:${selTrack === 'algo' ? '#0071E3' : 'var(--color-border)'}" data-track="algo">
                   <div class="font-semibold" style="color:var(--color-text-main)">按题库算法全新组卷</div>
                   <div class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">从本节 ${counts.all} 道原题自动重抽一套 A/B 初稿</div>
                 </button>
               </div>
+              ${matchedCurated.length > 1 && selTrack === 'curated_first' ? `
+                <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px]" style="color:var(--color-text-secondary)">选择精编课时子卷：</span>
+                  ${matchedCurated.map(cp => `
+                    <button type="button" class="ab-gen-curated-id-btn px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition" style="background:var(--color-card-bg);border-color:${cp.id === selCuratedId ? '#0071E3' : 'var(--color-border)'};color:${cp.id === selCuratedId ? '#0071E3' : 'var(--color-text-main)'}" data-curated-id="${escHtml(cp.id)}">${escHtml(cp.title.replace(/^.*?30\.1\.2\s*/, ''))}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
             </div>
           ` : ''}
 
@@ -983,6 +1359,18 @@
               </button>
             </div>
           </div>
+
+          <!-- 5. 认知科学增强：跨节先修易混穿插 -->
+          <label class="p-3 rounded-xl border flex items-start justify-between gap-3 cursor-pointer transition" style="background:var(--color-subtle-bg);border-color:${selIncludePrereq ? '#0071E3' : 'var(--color-border-light)'}">
+            <div class="space-y-0.5">
+              <div class="font-semibold flex items-center gap-1.5" style="color:var(--color-text-main)">
+                <span>跨节先修易混穿插（Prerequisite Interleaving）</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#E8F2FF] text-[#0071E3]">破除定势</span>
+              </div>
+              <div class="text-[11px]" style="color:var(--color-text-secondary)">在 B 卷去标签交错区自动混入 1 道前序小节/先修程序真题，防止学生“不审条件盲套本节新公式”（预览页也可随时一键增删）。</div>
+            </div>
+            <input id="abGenIncludePrereq" type="checkbox" class="mt-1 h-4 w-4 accent-[#0071E3] shrink-0" ${selIncludePrereq ? 'checked' : ''}>
+          </label>
         </div>
       `;
 
@@ -1008,11 +1396,19 @@
       bodyEl.querySelector('#abGenSectionSelect')?.addEventListener('change', e => {
         selSecId = e.target.value;
         selTrack = 'curated_first';
+        selIncludePrereq = !curatedList.some(p => p.sectionId === selSecId);
         renderForm();
       });
       bodyEl.querySelectorAll('.ab-gen-track-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selTrack = btn.getAttribute('data-track') || 'curated_first';
+          selIncludePrereq = selTrack === 'algo';
+          renderForm();
+        });
+      });
+      bodyEl.querySelectorAll('.ab-gen-curated-id-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selCuratedId = btn.getAttribute('data-curated-id') || '';
           renderForm();
         });
       });
@@ -1021,6 +1417,10 @@
           selScale = btn.getAttribute('data-scale') || 'standard';
           renderForm();
         });
+      });
+      bodyEl.querySelector('#abGenIncludePrereq')?.addEventListener('change', e => {
+        selIncludePrereq = Boolean(e.target.checked);
+        renderForm();
       });
     }
 
@@ -1032,12 +1432,23 @@
     if (confirmBtn) {
       confirmBtn.onclick = () => {
         try {
-          const matchedCurated = curatedList.find(p => p.sectionId === selSecId);
+          const matchedCurated = curatedList.find(p => p.id === selCuratedId && p.sectionId === selSecId)
+            || curatedList.find(p => p.sectionId === selSecId);
           let generatedPaper = null;
           if (matchedCurated && selTrack === 'curated_first') {
             generatedPaper = cloneJson(matchedCurated);
+            if (selIncludePrereq) {
+              const added = injectPrerequisiteItemIntoAbConfig(generatedPaper.abConfig, 1);
+              if (added > 0 && typeof global.extractQuestionIdsFromAbConfig === 'function') {
+                generatedPaper.questionIds = global.extractQuestionIdsFromAbConfig(generatedPaper.abConfig);
+                const c = typeof global.countAbConfigSlots === 'function' ? global.countAbConfigSlots(generatedPaper.abConfig) : null;
+                if (c) {
+                  generatedPaper.subtitle = `Day 1 新授立模（${c.countA} 题） + Day 2–3 隔日交错含先修穿插（${c.countB} 题）`;
+                }
+              }
+            }
           } else {
-            generatedPaper = generateAlgorithmicAbPaper(selSecId, selScale);
+            generatedPaper = generateAlgorithmicAbPaper(selSecId, selScale, { includePrereq: selIncludePrereq });
           }
           applyGeneratedAbPaper(generatedPaper);
           closeGeneratorModal();
@@ -1136,6 +1547,103 @@
     let blankScoredOk = 0;
     let pathTotal = 0;
     let pathHit = 0;
+    let confCount = 0;
+    let blindSpotCount = 0;
+    let fragileCount = 0;
+
+    const remediationMap = isB ? pickRemediationVariantsForSheetB(abConfig, byId) : new Map();
+    const fmtMath = (h) => (typeof global.formatMathHtml === 'function' ? global.formatMathHtml(h || '') : (h || ''));
+
+    const buildConfGroupHtml = (slotCode) => {
+      const confVal = abTrialState.confPicks[slotCode] || '';
+      return `
+        <span class="ab-conf-group no-print" data-ab-conf-slot="${escHtml(slotCode)}" title="把握度自评：卷尾自动诊断“笃定却错”高危盲区与“犹豫做对”未稳图式">
+          <span class="ab-conf-label">把握：</span>
+          <button type="button" class="ab-conf-btn${confVal === 'sure' ? ' is-sure' : ''}" data-ab-conf-val="sure">笃定</button>
+          <button type="button" class="ab-conf-btn${confVal === 'unsure' ? ' is-unsure' : ''}" data-ab-conf-val="unsure">犹豫</button>
+        </span>
+      `;
+    };
+
+    const buildRemediationCardHtml = (slotCode, remQ, procId) => {
+      if (!remQ) return '';
+      const remExt = extractStemAndFigure(null, remQ);
+      const isRemChoice = (remQ.type === 'choice' || remQ.typeName === '单选题') && Array.isArray(remQ.options) && remQ.options.length > 0;
+      const cleanRemAns = String(remQ.answer || '').replace(/\$/g, '').replace(/[。．.]+$/, '').trim();
+      const isRemAutoBlank = !isRemChoice && (remQ.type === 'blank' || remQ.typeName === '填空题')
+        && cleanRemAns.length > 0 && cleanRemAns.length <= 24 && !/<br|<table|[；;，,]/i.test(cleanRemAns);
+      // 移除自动升级出的 [[blank:...]] 占位符以便在补救卡内单独渲染受控输入框或题干
+      const plainRemStem = String(remQ.stem || '').replace(/<img\b[^>]*>/gi, '').trim();
+
+      let remPassed = null; // true | false | null
+      let controlHtml = '';
+
+      if (isRemChoice) {
+        const remAnsLetter = extractChoiceAnswerLetter(remQ);
+        const remPick = abTrialState.remediationMcq[slotCode] || '';
+        if (remPick) remPassed = (remPick === remAnsLetter);
+        const gridColCls = (typeof global.getQuestionOptionsGridClass === 'function' && global.getQuestionOptionsGridClass(remQ.options) === 'is-cols-1')
+          ? ' is-single-col'
+          : '';
+        controlHtml = `
+          <div class="ab-opt-grid${gridColCls}" data-ab-rem-mcq="${escHtml(slotCode)}" data-ab-ans="${escHtml(remAnsLetter)}">
+            ${remQ.options.map((optStr, oIdx) => {
+              const { letter, body } = extractOptionBody(optStr, oIdx);
+              let cls = 'ab-opt-btn';
+              if (remPick) {
+                if (letter === remAnsLetter) cls += ' is-correct';
+                else if (letter === remPick) cls += ' is-wrong';
+              }
+              return `<button type="button" class="${cls}" data-ab-opt-val="${escHtml(letter)}">${escHtml(letter)}. ${fmtMath(body)}</button>`;
+            }).join('')}
+          </div>
+        `;
+      } else if (isRemAutoBlank) {
+        const remVal = abTrialState.remediationBlank[slotCode] || '';
+        const checked = Boolean(abTrialState.remediationBlankChecked[slotCode]);
+        if (checked && remVal.trim()) {
+          remPassed = isBlankAnswerMatch(remVal, cleanRemAns);
+        }
+        const inpCls = remPassed === true ? ' is-ok' : (remPassed === false ? ' is-err' : '');
+        controlHtml = `
+          <div class="ab-rem-blank-row">
+            <input type="text" class="ab-blank-input is-wide${inpCls}" data-ab-rem-blank-inp="${escHtml(slotCode)}" value="${escHtml(remVal)}" placeholder="输入补救题答案">
+            <button type="button" class="ab-rem-check-btn" data-ab-rem-blank-check="${escHtml(slotCode)}">核对补救</button>
+          </div>
+        `;
+      } else {
+        const subjShown = Boolean(abTrialState.remediationSubjReveal[slotCode]);
+        controlHtml = `
+          <div class="ab-rem-blank-row">
+            <button type="button" class="ab-rem-check-btn" data-ab-rem-subj-btn="${escHtml(slotCode)}">${subjShown ? '收起参考答案' : '作答完毕 · 核对参考答案'}</button>
+          </div>
+        `;
+        if (subjShown) remPassed = true;
+      }
+
+      const remFb = buildFeedbackFromQuestion('补救变式', remQ);
+      const showRemExp = remPassed !== null;
+      const statusHtml = remPassed === true
+        ? '<span class="ab-rem-status is-pass">✓ 补救过关！图式已校准</span>'
+        : (remPassed === false ? '<span class="ab-rem-status is-retry">✗ 仍需留意变形细节，请看下方解析</span>' : '<span>做对 1 道同程序变式即可消除当前盲区</span>');
+
+      return `
+        <div class="ab-rem-card no-print">
+          <div class="ab-rem-kicker">
+            <span>🎯 靶向补救变式（${procId ? `同程序 ${escHtml(procId)} · ` : ''}原库 ID：${escHtml(remQ.id)}）</span>
+            ${statusHtml}
+          </div>
+          <div class="${remExt.figureSrc ? 'ab-q-body-grid' : ''}">
+            <div class="ab-q-text">
+              <div class="ab-q-stem">${fmtMath(plainRemStem)}</div>
+              ${controlHtml}
+            </div>
+            ${remExt.figureSrc ? `<div class="ab-q-fig"><img src="${escHtml(remExt.figureSrc)}" alt="补救变式配图"></div>` : ''}
+          </div>
+          ${showRemExp ? `<div class="ab-rem-exp"><b>参考核对：</b>${fmtMath(remFb.headHtml.replace(/^补救变式\s*—\s*/, ''))}．${fmtMath(remFb.bodyHtml)}</div>` : ''}
+        </div>
+      `;
+    };
 
     const feedbackItemsHtml = [];
 
@@ -1143,7 +1651,7 @@
       const tone = part.tone || (isB ? 'amber' : 'indigo');
       const schemaHtml = part.schemaCardHtml ? `
         <div class="ab-schema-card is-${escHtml(tone)}">
-          ${typeof global.formatMathHtml === 'function' ? global.formatMathHtml(part.schemaCardHtml) : part.schemaCardHtml}
+          ${fmtMath(part.schemaCardHtml)}
         </div>
       ` : '';
 
@@ -1154,9 +1662,10 @@
         const { stemHtml, figureSrc, figureAlt } = extractStemAndFigure(item, q);
         const renderedStem = renderRichWithBlanksPreview(stemHtml, slotCode, counterRef, reveal);
 
-        // Path Gate (Sheet B Strategy Prediction)
+        // Path Gate (Sheet B Strategy Prediction + Same-row Right-aligned Confidence Calibration)
         let pathGateHtml = '';
-        if (isB && item.strategyAnswer && strategyOptions.length > 0) {
+        const hasPathGate = Boolean(isB && item.strategyAnswer && strategyOptions.length > 0);
+        if (hasPathGate) {
           pathTotal++;
           const pickedPath = abTrialState.pathPicks[slotCode] || '';
           if (pickedPath && pickedPath === item.strategyAnswer) pathHit++;
@@ -1173,6 +1682,7 @@
                 }
                 return `<button type="button" class="${cls}" data-ab-path-val="${escHtml(opt.id)}">${escHtml(opt.label)}</button>`;
               }).join('')}
+              ${buildConfGroupHtml(slotCode)}
             </div>
           `;
         }
@@ -1202,19 +1712,18 @@
                   if (letter === correctLetter) btnCls += ' is-correct';
                   else if (pickedLetter === letter && pickedLetter !== correctLetter) btnCls += ' is-wrong';
                 }
-                const formattedOpt = typeof global.formatMathHtml === 'function' ? global.formatMathHtml(body) : body;
-                return `<button type="button" class="${btnCls}" data-ab-opt-val="${escHtml(letter)}">${escHtml(letter)}. ${formattedOpt}</button>`;
+                return `<button type="button" class="${btnCls}" data-ab-opt-val="${escHtml(letter)}">${escHtml(letter)}. ${fmtMath(body)}</button>`;
               }).join('')}
             </div>
           `;
         }
 
-        // Worked Example / Faded Completion Box
+        // Worked Example / Faded Completion Box (+ Optional Bottom-Row Self-Explanation Micro-Prompt)
         let workedHtml = '';
-        if (item.workedBox && (item.workedBox.labelHtml || (item.workedBox.steps && item.workedBox.steps.length > 0))) {
+        if (item.workedBox && (item.workedBox.labelHtml || (item.workedBox.steps && item.workedBox.steps.length > 0) || item.workedBox.selfExplain)) {
           const wbTone = item.workedBox.tone || tone;
           const wbLabel = item.workedBox.labelHtml
-            ? `<div class="ab-worked-label">${typeof global.formatMathHtml === 'function' ? global.formatMathHtml(item.workedBox.labelHtml) : item.workedBox.labelHtml}</div>`
+            ? `<div class="ab-worked-label">${fmtMath(item.workedBox.labelHtml)}</div>`
             : '';
           const wbSteps = (item.workedBox.steps || []).map(st => `
             <div class="ab-step-row">
@@ -1222,19 +1731,43 @@
               <span class="ab-step-content">${renderRichWithBlanksPreview(st.html || '', slotCode, counterRef, reveal)}</span>
             </div>
           `).join('');
+
+          let seHtml = '';
+          const se = item.workedBox.selfExplain;
+          if (se && se.promptHtml && Array.isArray(se.options) && se.options.length >= 2) {
+            const seAns = Number(se.ansIndex) === 1 ? 1 : 0;
+            const sePick = abTrialState.selfExplainPicks[slotCode];
+            const hasPickedSe = sePick === 0 || sePick === 1;
+            const isSeHit = hasPickedSe && sePick === seAns;
+            seHtml = `
+              <div class="ab-self-explain" data-ab-se-slot="${escHtml(slotCode)}" data-ab-se-ans="${seAns}">
+                <div class="ab-se-row">
+                  <span class="ab-se-prompt">💡 ${fmtMath(se.promptHtml)}</span>
+                  <div class="ab-se-opts">
+                    ${se.options.slice(0, 2).map((optTxt, oIdx) => {
+                      let chipCls = 'ab-se-chip';
+                      if (hasPickedSe) {
+                        if (oIdx === sePick) chipCls += isSeHit ? ' is-hit' : ' is-miss';
+                        else if (oIdx === seAns) chipCls += ' is-ans';
+                      }
+                      return `<button type="button" class="${chipCls}" data-ab-se-idx="${oIdx}">${fmtMath(optTxt)}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+                ${hasPickedSe && se.explainHtml ? `
+                  <div class="ab-se-explain${isSeHit ? '' : ' is-miss'}">${isSeHit ? '✓ 原理校准：' : '✗ 留神错觉：'}${fmtMath(se.explainHtml)}</div>
+                ` : ''}
+              </div>
+            `;
+          }
+
           workedHtml = `
             <div class="ab-worked-box is-${escHtml(wbTone)}">
               ${wbLabel}
               ${wbSteps}
+              ${seHtml}
             </div>
           `;
-        }
-
-        // Count scored blanks for this item
-        for (let bIdx = 1; bIdx <= counterRef.count; bIdx++) {
-          const bKey = `${slotCode}_b${bIdx}`;
-          // Extract expected answer by scanning item text
-          // We inspect via regex from stem + worked steps
         }
 
         // Ruled Writing Space
@@ -1242,7 +1775,7 @@
         if (item.writeSpace && Number(item.writeSpace.lines) > 0) {
           const lineCount = Math.min(10, Math.max(1, Number(item.writeSpace.lines) || 3));
           const head = item.writeSpace.headHtml
-            ? `<div class="ab-write-head">${typeof global.formatMathHtml === 'function' ? global.formatMathHtml(item.writeSpace.headHtml) : item.writeSpace.headHtml}</div>`
+            ? `<div class="ab-write-head">${fmtMath(item.writeSpace.headHtml)}</div>`
             : '';
           writeSpaceHtml = `
             <div class="ab-write-space">
@@ -1271,14 +1804,55 @@
           </div>
         `;
 
-        // Collect feedback item
+        // Collect feedback item (+ Metacognitive 4-quadrant badge + Dynamic Blackboard link + Targeted Remediation Variant)
         const fb = (item.feedbackHeadHtml || item.feedbackBodyHtml)
           ? { headHtml: item.feedbackHeadHtml || slotCode, bodyHtml: item.feedbackBodyHtml || '' }
           : buildFeedbackFromQuestion(slotCode, q);
+        const procId = resolveSlotProcedureId(item, abConfig);
+        const outcome = isB ? evaluateAbSlotOutcome(item, q, slotCode) : 'subjective';
+        const confVal = isB ? (abTrialState.confPicks[slotCode] || '') : '';
+        const pickedPath = isB ? (abTrialState.pathPicks[slotCode] || '') : '';
+        const strategyMissed = Boolean(isB && pickedPath && item.strategyAnswer && pickedPath !== item.strategyAnswer);
+
+        if (isB && confVal) {
+          confCount++;
+          if (confVal === 'sure' && outcome === 'wrong') blindSpotCount++;
+          if (confVal === 'unsure' && outcome === 'correct') fragileCount++;
+        }
+
+        let metaBadgeHtml = '';
+        if (isB && reveal && confVal) {
+          if (confVal === 'sure' && outcome === 'wrong') {
+            metaBadgeHtml = '<span class="ab-meta-badge is-blindspot">🔴 高危盲区（笃定却错）</span>';
+          } else if (confVal === 'unsure' && outcome === 'correct') {
+            metaBadgeHtml = '<span class="ab-meta-badge is-fragile">🟡 图式未稳（犹豫做对）</span>';
+          } else if (confVal === 'sure' && outcome === 'correct') {
+            metaBadgeHtml = '<span class="ab-meta-badge is-mastered">🟢 稳固掌握</span>';
+          } else if (confVal === 'unsure') {
+            metaBadgeHtml = '<span class="ab-meta-badge is-needs-fix">🟠 待补救校准</span>';
+          }
+        }
+
+        const remQ = isB ? remediationMap.get(slotCode) : null;
+        const autoOpenRem = Boolean(reveal && isB && (outcome === 'wrong' || confVal === 'unsure' || strategyMissed));
+        const isRemOpen = abTrialState.remediationOpen[slotCode] !== undefined
+          ? Boolean(abTrialState.remediationOpen[slotCode])
+          : autoOpenRem;
+
         feedbackItemsHtml.push(`
-          <div class="ab-ans-item">
-            <div class="ab-ans-head">${typeof global.formatMathHtml === 'function' ? global.formatMathHtml(fb.headHtml) : fb.headHtml}</div>
-            <div class="ab-ans-body">${typeof global.formatMathHtml === 'function' ? global.formatMathHtml(fb.bodyHtml) : fb.bodyHtml}</div>
+          <div class="ab-ans-item" data-ab-fb-slot="${escHtml(slotCode)}">
+            <div class="ab-ans-head-row">
+              <div class="ab-ans-head-left">
+                <div class="ab-ans-head" style="margin-bottom:0">${fmtMath(fb.headHtml)}</div>
+                ${metaBadgeHtml}
+              </div>
+              <div class="ab-ans-actions no-print">
+                ${procId ? `<button type="button" class="ab-demo-pill" data-ab-open-demo="${escHtml(procId)}" title="打开 60fps 程序性动态黑板分步演示">▶ 动态板书 (${escHtml(procId)})</button>` : ''}
+                ${remQ ? `<button type="button" class="ab-rem-toggle-pill${isRemOpen ? ' is-open' : ''}" data-ab-toggle-rem="${escHtml(slotCode)}">🎯 同型补救变式 ${isRemOpen ? '▲' : '▼'}</button>` : ''}
+              </div>
+            </div>
+            <div class="ab-ans-body">${fmtMath(fb.bodyHtml)}</div>
+            ${remQ && isRemOpen ? buildRemediationCardHtml(slotCode, remQ, procId) : ''}
           </div>
         `);
 
@@ -1294,7 +1868,10 @@
                 ${item.badge ? `<span class="ab-q-badge${badgeToneCls}">${escHtml(item.badge)}</span>` : ''}
                 ${item.researchBadge ? `<span class="ab-q-badge is-slate ab-research-only">${escHtml(item.researchBadge)}</span>` : ''}
               </div>
-              <span class="ab-q-id-tag ab-research-only">${escHtml(idLabel)}</span>
+              <div class="flex items-center gap-2 ml-auto">
+                ${isB && !hasPathGate ? buildConfGroupHtml(slotCode) : ''}
+                <span class="ab-q-id-tag ab-research-only">${escHtml(idLabel)}</span>
+              </div>
             </div>
             ${pathGateHtml}
             <div class="${figureSrc ? 'ab-q-body-grid' : ''}">
@@ -1318,8 +1895,9 @@
         <section class="ab-part-block">
           <div class="ab-part-header is-${escHtml(tone)} group/part relative">
             <h3 class="ab-part-title">${escHtml(part.title || '')}</h3>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               ${part.researchSub ? `<span class="ab-part-sub ab-research-only">${escHtml(part.researchSub)}</span>` : ''}
+              ${!isShared && isB && partIdx === 0 ? `<button type="button" class="ab-inline-edit-btn no-print" data-ab-inject-prereq="1" title="从先修程序/前序小节混入 1 道易混旧知真题，打破单节做题定势">➕ 混入先修易混题</button>` : ''}
               ${!isShared ? `<button type="button" class="ab-inline-edit-btn no-print" data-ab-edit-part="${sheetKey}:${partIdx}" title="编辑模块标题与图式锚点卡">✏️ 模块设置</button>` : ''}
             </div>
           </div>
@@ -1366,6 +1944,9 @@
     }
     if (blankScoredTotal > 0) {
       scoreSegments.push(`<span>填空核对：答对 <b>${blankScoredOk}/${blankScoredTotal}</b> 空（已填 ${blankScoredFilled}/${blankScoredTotal}）</span>`);
+    }
+    if (isB && confCount > 0) {
+      scoreSegments.push(`<span>元认知校准：高危盲区 <b style="color:#be123c">${blindSpotCount}</b> · 图式未稳 <b style="color:#b45309">${fragileCount}</b></span>`);
     }
     if (scoreSegments.length === 0) {
       scoreSegments.push('<span>主观解答卷：请对照下方分步核对解析自评</span>');
@@ -1491,11 +2072,12 @@
     const isShared = Boolean(shared);
     resetTrialStateIfNeeded(abConfig);
 
-    // Ensure full math bank & explanations are loaded so stems/options/feedback are complete
-    if ((!global.__MATH_FULL_BANK_LOADED__ || !global.__MATH_EXPLANATIONS_LOADED__)) {
+    // Ensure full math bank, procedural mappings & explanations are loaded so stems/options/feedback/demos are complete
+    if ((!global.__MATH_FULL_BANK_LOADED__ || !global.__MATH_EXPLANATIONS_LOADED__ || !global.__MATH_PROCEDURAL_DATA_LOADED__)) {
       Promise.all([
         !global.__MATH_FULL_BANK_LOADED__ && typeof global.ensureFullMathBankLoaded === 'function' ? global.ensureFullMathBankLoaded() : Promise.resolve(),
-        !global.__MATH_EXPLANATIONS_LOADED__ && typeof global.ensureMathExplanationsLoaded === 'function' ? global.ensureMathExplanationsLoaded() : Promise.resolve()
+        !global.__MATH_EXPLANATIONS_LOADED__ && typeof global.ensureMathExplanationsLoaded === 'function' ? global.ensureMathExplanationsLoaded() : Promise.resolve(),
+        !global.__MATH_PROCEDURAL_DATA_LOADED__ && typeof global.ensureProceduralDataLoaded === 'function' ? global.ensureProceduralDataLoaded() : Promise.resolve()
       ]).then(() => {
         if (typeof state !== 'undefined' && state.currentView === 'paper' && isAbModeActive(shared)) {
           renderInPaperPreview(shared);
@@ -1541,13 +2123,103 @@
       });
     });
 
-    // Interactive MCQ Options
-    root.querySelectorAll('.ab-opt-grid').forEach(grid => {
+    // Interactive MCQ Options (Main Sheet Questions)
+    root.querySelectorAll('.ab-opt-grid[data-ab-mcq-slot]').forEach(grid => {
       const slot = grid.getAttribute('data-ab-mcq-slot');
       grid.addEventListener('click', e => {
         const btn = e.target.closest('.ab-opt-btn');
         if (!btn || !slot) return;
         abTrialState.mcqPicks[slot] = btn.getAttribute('data-ab-opt-val') || '';
+        renderInPaperPreview(isShared ? state.sharedPaperSession : null);
+      });
+    });
+
+    // Worked-Example Self-Explanation Micro-Prompts (Immediate Micro-Feedback)
+    root.querySelectorAll('.ab-self-explain').forEach(seBox => {
+      const slot = seBox.getAttribute('data-ab-se-slot');
+      seBox.addEventListener('click', e => {
+        const chip = e.target.closest('.ab-se-chip');
+        if (!chip || !slot) return;
+        abTrialState.selfExplainPicks[slot] = Number(chip.getAttribute('data-ab-se-idx'));
+        renderInPaperPreview(isShared ? state.sharedPaperSession : null);
+      });
+    });
+
+    // Metacognitive Confidence Calibration ('sure' | 'unsure', click again to clear)
+    root.querySelectorAll('.ab-conf-group').forEach(grp => {
+      const slot = grp.getAttribute('data-ab-conf-slot');
+      grp.addEventListener('click', e => {
+        const btn = e.target.closest('.ab-conf-btn');
+        if (!btn || !slot) return;
+        e.stopPropagation();
+        const val = btn.getAttribute('data-ab-conf-val') || '';
+        abTrialState.confPicks[slot] = (abTrialState.confPicks[slot] === val) ? '' : val;
+        renderInPaperPreview(isShared ? state.sharedPaperSession : null);
+      });
+    });
+
+    // Dynamic Blackboard 60fps Fullscreen Demo Overlay
+    root.querySelectorAll('[data-ab-open-demo]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const pid = btn.getAttribute('data-ab-open-demo');
+        if (pid) openAbEmbeddedProcDemo(pid);
+      });
+    });
+
+    // Remediation Variant Card Toggle & Interactive Grading
+    root.querySelectorAll('[data-ab-toggle-rem]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const slot = btn.getAttribute('data-ab-toggle-rem');
+        if (!slot) return;
+        const currentlyOpen = btn.classList.contains('is-open');
+        abTrialState.remediationOpen[slot] = !currentlyOpen;
+        renderInPaperPreview(isShared ? state.sharedPaperSession : null);
+      });
+    });
+    root.querySelectorAll('.ab-opt-grid[data-ab-rem-mcq]').forEach(grid => {
+      const slot = grid.getAttribute('data-ab-rem-mcq');
+      grid.addEventListener('click', e => {
+        const btn = e.target.closest('.ab-opt-btn');
+        if (!btn || !slot) return;
+        abTrialState.remediationMcq[slot] = btn.getAttribute('data-ab-opt-val') || '';
+        abTrialState.remediationOpen[slot] = true;
+        renderInPaperPreview(isShared ? state.sharedPaperSession : null);
+      });
+    });
+    root.querySelectorAll('[data-ab-rem-blank-inp]').forEach(inp => {
+      const slot = inp.getAttribute('data-ab-rem-blank-inp');
+      inp.addEventListener('input', () => {
+        if (slot) {
+          abTrialState.remediationBlank[slot] = inp.value;
+          abTrialState.remediationBlankChecked[slot] = false;
+        }
+      });
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && slot) {
+          abTrialState.remediationBlank[slot] = inp.value;
+          abTrialState.remediationBlankChecked[slot] = true;
+          abTrialState.remediationOpen[slot] = true;
+          renderInPaperPreview(isShared ? state.sharedPaperSession : null);
+        }
+      });
+    });
+    root.querySelectorAll('[data-ab-rem-blank-check]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slot = btn.getAttribute('data-ab-rem-blank-check');
+        if (!slot) return;
+        abTrialState.remediationBlankChecked[slot] = true;
+        abTrialState.remediationOpen[slot] = true;
+        renderInPaperPreview(isShared ? state.sharedPaperSession : null);
+      });
+    });
+    root.querySelectorAll('[data-ab-rem-subj-btn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slot = btn.getAttribute('data-ab-rem-subj-btn');
+        if (!slot) return;
+        abTrialState.remediationSubjReveal[slot] = !abTrialState.remediationSubjReveal[slot];
+        abTrialState.remediationOpen[slot] = true;
         renderInPaperPreview(isShared ? state.sharedPaperSession : null);
       });
     });
@@ -1671,6 +2343,33 @@
       });
     });
 
+    // 1-Click Inject Cross-Section Prerequisite Distractor into Sheet B Part 1
+    root.querySelectorAll('[data-ab-inject-prereq]').forEach(btn => {
+      btn.addEventListener('click', async e => {
+        e.stopPropagation();
+        await ensureAllMathDepsLoaded();
+        if (!state.activeAbConfig) return;
+        const prevSnap = cloneJson(state.activeAbConfig);
+        const added = injectPrerequisiteItemIntoAbConfig(state.activeAbConfig, 1);
+        if (added <= 0) {
+          if (typeof showToast === 'function') showToast('暂无更多未使用的先修易混候选真题', 'info');
+          return;
+        }
+        syncWorkspaceFromActiveAbConfig();
+        renderInPaperPreview();
+        if (typeof showToast === 'function') {
+          showToast('已在 B 卷交错区混入 1 道跨节先修易混题（含「先修旧知」策略选项）', 'success', {
+            actionText: '撤销',
+            onAction: () => {
+              state.activeAbConfig = prevSnap;
+              syncWorkspaceFromActiveAbConfig();
+              renderInPaperPreview();
+            }
+          });
+        }
+      });
+    });
+
     // Edit Part / Schema Card Modal
     root.querySelectorAll('[data-ab-edit-part]').forEach(btn => {
       btn.addEventListener('click', e => {
@@ -1721,7 +2420,8 @@
       item.workedBox = {
         tone: partTone,
         labelHtml: '【完整样例示范】对照标准步骤立稳解题图式',
-        steps: buildWorkedStepsFromQuestion(newQ, null, null)
+        steps: buildWorkedStepsFromQuestion(newQ, null, null),
+        selfExplain: buildSelfExplainForWorked(newQ, null, null, itemIdx)
       };
     } else if (item.role === 'faded') {
       item.workedBox = buildFadedBoxFromQuestion(newQ, null, null, partTone);
@@ -1809,6 +2509,10 @@
     const stepsText = (item.workedBox && Array.isArray(item.workedBox.steps))
       ? item.workedBox.steps.map(s => `${s.code || '步骤'} :: ${s.html || ''}`).join('\n')
       : '';
+    const existingSe = item.workedBox && item.workedBox.selfExplain ? item.workedBox.selfExplain : null;
+    const seAnsIdx = existingSe && Number(existingSe.ansIndex) === 1 ? 1 : 0;
+    const seRightVal = existingSe && Array.isArray(existingSe.options) ? (existingSe.options[seAnsIdx] || '') : '';
+    const seWrongVal = existingSe && Array.isArray(existingSe.options) ? (existingSe.options[1 - seAnsIdx] || '') : '';
     const stratOpts = Array.isArray(sheet.strategyOptions) ? sheet.strategyOptions : [];
 
     const html = `
@@ -1864,6 +2568,15 @@
           </div>
           <input id="abEditWorkedLabel" type="text" value="${escHtml(item.workedBox?.labelHtml || '')}" placeholder="支架框顶部标题，如：【补全关键步】注意负因数乘遍每一项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
           <textarea id="abEditWorkedSteps" rows="3" placeholder="每行一步，格式：步骤标签 :: 步骤内容（如：去括号 :: $6 - 2x +$ [[blank:填数字|6]] $= x$）" class="w-full p-2.5 rounded-lg border text-xs font-mono leading-relaxed" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">${escHtml(stepsText)}</textarea>
+          <div class="pt-2 border-t space-y-1.5" style="border-color:var(--color-border-light)">
+            <label class="font-semibold block text-[11px]" style="color:var(--color-text-secondary)">💡 样例末行「自我解释微追问」（可选，留空不显示）</label>
+            <input id="abEditSePrompt" type="text" value="${escHtml(existingSe?.promptHtml || '')}" placeholder="一行原理微追问，如：原理微核验：第（2）步两边同加 3x 的依据是：" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="abEditSeRight" type="text" value="${escHtml(seRightVal)}" placeholder="正确原理解释选项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+              <input id="abEditSeWrong" type="text" value="${escHtml(seWrongVal)}" placeholder="常见错觉干扰选项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+            </div>
+            <input id="abEditSeExplain" type="text" value="${escHtml(existingSe?.explainHtml || '')}" placeholder="点选后即刻展示的一句话点拨解析（可选）" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1912,11 +2625,26 @@
         }
         return { code: '步骤', html: ln };
       });
-      if (wbLabel || parsedSteps.length > 0) {
+      const sePrompt = (rootEl.querySelector('#abEditSePrompt')?.value || '').trim();
+      const seRight = (rootEl.querySelector('#abEditSeRight')?.value || '').trim();
+      const seWrong = (rootEl.querySelector('#abEditSeWrong')?.value || '').trim();
+      const seExplain = (rootEl.querySelector('#abEditSeExplain')?.value || '').trim();
+      let newSe = null;
+      if (sePrompt && seRight && seWrong) {
+        newSe = {
+          promptHtml: sePrompt,
+          options: seAnsIdx === 1 ? [seWrong, seRight] : [seRight, seWrong],
+          ansIndex: seAnsIdx,
+          explainHtml: seExplain
+        };
+      }
+
+      if (wbLabel || parsedSteps.length > 0 || newSe) {
         item.workedBox = {
           tone: part.tone || 'indigo',
           labelHtml: wbLabel,
-          steps: parsedSteps
+          steps: parsedSteps,
+          ...(newSe ? { selfExplain: newSe } : {})
         };
       } else {
         item.workedBox = null;
@@ -2308,31 +3036,104 @@
     const shared = sharedOverride || (typeof state !== 'undefined' ? state.sharedPaperSession : null);
     const docTitle = ((shared ? shared.title : state.paperTitle) || `${abConfig.kickerLeft || '初中数学'} · A/B 间隔双卷`).trim();
     const byId = getMathBankMap();
+    const remediationMapB = pickRemediationVariantsForSheetB(abConfig, byId);
+    const allIdsSig = (typeof global.extractQuestionIdsFromAbConfig === 'function'
+      ? global.extractQuestionIdsFromAbConfig(abConfig)
+      : []).join(',');
+    let hashAcc = 5381;
+    for (let i = 0; i < allIdsSig.length; i++) {
+      hashAcc = ((hashAcc << 5) + hashAcc) ^ allIdsSig.charCodeAt(i);
+    }
+    const storageKey = `tidian_ab_v2_${(abConfig.sectionId || 'sec').replace(/[^a-zA-Z0-9_]/g, '')}_${(hashAcc >>> 0).toString(36)}`;
 
-    // Pre-resolve all images across both sheets into offline Base64 Data URIs
+    // Pre-resolve all images across both sheets AND embedded remediation variants into offline Base64 Data URIs
     const imageMap = new Map();
+    const collectOfflineImagesFromQ = async (qObj, stemStr, figStr) => {
+      if (figStr && !imageMap.has(figStr)) {
+        imageMap.set(figStr, await resolveImageToDataUri(figStr));
+      }
+      const inlineImgs = [
+        ...String(stemStr || '').matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi),
+        ...((qObj?.options || []).flatMap(o => [...String(o).matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)]))
+      ];
+      for (const m of inlineImgs) {
+        if (m[1] && !imageMap.has(m[1])) {
+          imageMap.set(m[1], await resolveImageToDataUri(m[1]));
+        }
+      }
+    };
     for (const sk of ['A', 'B']) {
       const sheet = abConfig.sheets[sk];
       for (const part of (sheet?.parts || [])) {
         for (const item of (part.items || [])) {
           const q = byId.get(item.questionId);
           const { stemHtml, figureSrc } = extractStemAndFigure(item, q);
-          if (figureSrc && !imageMap.has(figureSrc)) {
-            imageMap.set(figureSrc, await resolveImageToDataUri(figureSrc));
-          }
-          const inlineImgs = [...stemHtml.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi), ...((q?.options || []).flatMap(o => [...String(o).matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)]))];
-          for (const m of inlineImgs) {
-            if (m[1] && !imageMap.has(m[1])) {
-              imageMap.set(m[1], await resolveImageToDataUri(m[1]));
-            }
-          }
+          await collectOfflineImagesFromQ(q, stemHtml, figureSrc);
         }
       }
+    }
+    for (const remQ of remediationMapB.values()) {
+      const remExt = extractStemAndFigure(null, remQ);
+      await collectOfflineImagesFromQ(remQ, remExt.stemHtml, remExt.figureSrc);
     }
 
     const replaceImgSrcs = (htmlStr) => String(htmlStr || '').replace(/(<img\b[^>]*\bsrc=["'])([^"']+)(["'])/gi, (_, pre, src, post) => {
       return `${pre}${imageMap.get(src) || src}${post}`;
     });
+
+    const buildOfflineRemCardHtml = (slotCode, remQ, procId) => {
+      if (!remQ) return '';
+      const remExt = extractStemAndFigure(null, remQ);
+      const resolvedRemFig = remExt.figureSrc ? (imageMap.get(remExt.figureSrc) || remExt.figureSrc) : '';
+      const plainRemStem = replaceImgSrcs(convertRichTextToOfflineHtml(String(remQ.stem || '').replace(/<img\b[^>]*>/gi, '').trim(), `${slotCode}_rem`, []));
+      const isRemChoice = (remQ.type === 'choice' || remQ.typeName === '单选题') && Array.isArray(remQ.options) && remQ.options.length > 0;
+      const cleanRemAns = String(remQ.answer || '').replace(/\$/g, '').replace(/[。．.]+$/, '').trim();
+      const isRemAutoBlank = !isRemChoice && (remQ.type === 'blank' || remQ.typeName === '填空题')
+        && cleanRemAns.length > 0 && cleanRemAns.length <= 24 && !/<br|<table|[；;，,]/i.test(cleanRemAns);
+
+      let ctrlHtml = '';
+      if (isRemChoice) {
+        const ansLetter = extractChoiceAnswerLetter(remQ);
+        const singleCls = (typeof global.getQuestionOptionsGridClass === 'function' && global.getQuestionOptionsGridClass(remQ.options) === 'is-cols-1') ? ' single-col' : '';
+        ctrlHtml = `
+            <div class="opt-grid rem-opt-grid${singleCls}" data-rem-mcq="${escHtml(slotCode)}" data-ans="${escHtml(ansLetter)}">
+              ${remQ.options.map((optStr, oIdx) => {
+                const { letter, body } = extractOptionBody(optStr, oIdx);
+                return `<button type="button" class="opt-btn" data-val="${escHtml(letter)}">${escHtml(letter)}. ${replaceImgSrcs(convertRichTextToOfflineHtml(body, `${slotCode}_rem`, []))}</button>`;
+              }).join('')}
+            </div>`;
+      } else if (isRemAutoBlank) {
+        ctrlHtml = `
+            <div class="rem-blank-row">
+              <input type="text" class="rem-blank-inp" data-rem-blank="${escHtml(slotCode)}" data-ans="${escHtml(cleanRemAns)}" placeholder="输入补救题答案">
+              <button type="button" class="rem-check-btn" data-rem-check="${escHtml(slotCode)}">核对补救</button>
+            </div>`;
+      } else {
+        ctrlHtml = `
+            <div class="rem-blank-row">
+              <button type="button" class="rem-check-btn" data-rem-subj="${escHtml(slotCode)}">作答完毕 · 查看参考答案</button>
+            </div>`;
+      }
+
+      const remFb = buildFeedbackFromQuestion('补救变式', remQ);
+      const expHtml = `<b>参考核对：</b>${convertRichTextToOfflineHtml(remFb.headHtml.replace(/^补救变式\s*—\s*/, ''), `${slotCode}_rem`, [])}．${replaceImgSrcs(convertRichTextToOfflineHtml(remFb.bodyHtml, `${slotCode}_rem`, []))}`;
+
+      return `
+          <div class="rem-card" data-rem-card="${escHtml(slotCode)}">
+            <div class="rem-kicker">
+              <span>🎯 靶向补救变式（${procId ? `同程序 ${escHtml(procId)} · ` : ''}原库 ID：${escHtml(remQ.id)}）</span>
+              <span class="rem-status" data-rem-status="${escHtml(slotCode)}">做对 1 道同程序变式即可消除当前盲区</span>
+            </div>
+            <div class="${resolvedRemFig ? 'q-body-grid' : ''}">
+              <div class="q-text">
+                <div>${plainRemStem}</div>
+                ${ctrlHtml}
+              </div>
+              ${resolvedRemFig ? `<div class="q-fig"><img src="${escHtml(resolvedRemFig)}" alt="补救变式配图"></div>` : ''}
+            </div>
+            <div class="rem-exp" data-rem-exp="${escHtml(slotCode)}">${expHtml}</div>
+          </div>`;
+    };
 
     const buildSheetExportHtml = (sk) => {
       const sheet = abConfig.sheets[sk];
@@ -2340,6 +3141,13 @@
       const blankRegistry = [];
       const feedbackList = [];
       const stratOpts = Array.isArray(sheet.strategyOptions) ? sheet.strategyOptions : [];
+
+      const buildOfflineConfHtml = (slotCode) => `
+          <span class="conf-group" data-conf-q="${escHtml(slotCode)}">
+            <span>把握：</span>
+            <button type="button" class="conf-btn" data-conf="sure">笃定</button>
+            <button type="button" class="conf-btn" data-conf="unsure">犹豫</button>
+          </span>`;
 
       const tb = sheet.theoryBanner;
       const tbHtml = (tb && (tb.heading || tb.bodyHtml)) ? `
@@ -2376,16 +3184,34 @@
           const numCls = tone === 'amber' ? ' path-b' : (tone === 'emerald' ? ' ext' : '');
           const bdgCls = tone === 'amber' ? ' amber' : (tone === 'emerald' ? ' emerald' : '');
 
-          const pathGateHtml = (isB && item.strategyAnswer && stratOpts.length) ? `
+          const hasPathGate = Boolean(isB && item.strategyAnswer && stratOpts.length);
+          const pathGateHtml = hasPathGate ? `
         <div class="path-gate" data-path-q="${escHtml(slotCode)}" data-path-ans="${escHtml(item.strategyAnswer)}">
           <span class="path-gate-label">策略预判：</span>
           ${stratOpts.map(o => `<button type="button" class="path-chip" data-path="${escHtml(o.id)}">${escHtml(o.label)}</button>`).join('')}
+          ${buildOfflineConfHtml(slotCode)}
         </div>` : '';
 
           let workedHtml = '';
-          if (item.workedBox && (item.workedBox.labelHtml || (item.workedBox.steps && item.workedBox.steps.length))) {
+          if (item.workedBox && (item.workedBox.labelHtml || (item.workedBox.steps && item.workedBox.steps.length) || item.workedBox.selfExplain)) {
             const wbTone = item.workedBox.tone || tone;
             const wbCls = wbTone === 'amber' ? ' path-b' : (wbTone === 'emerald' ? ' ext' : '');
+            const se = item.workedBox.selfExplain;
+            let seHtml = '';
+            if (se && se.promptHtml && Array.isArray(se.options) && se.options.length >= 2) {
+              const seAns = Number(se.ansIndex) === 1 ? 1 : 0;
+              seHtml = `
+            <div class="self-explain" data-se-slot="${escHtml(slotCode)}" data-se-ans="${seAns}">
+              <div class="se-row">
+                <span class="se-prompt">💡 ${convertRichTextToOfflineHtml(se.promptHtml, slotCode, [])}</span>
+                <span class="se-opts">
+                  <button type="button" class="se-chip" data-se-idx="0">${convertRichTextToOfflineHtml(se.options[0], slotCode, [])}</button>
+                  <button type="button" class="se-chip" data-se-idx="1">${convertRichTextToOfflineHtml(se.options[1], slotCode, [])}</button>
+                </span>
+              </div>
+              <div class="se-exp" data-se-exp="${escHtml(slotCode)}">${convertRichTextToOfflineHtml(se.explainHtml || '', slotCode, [])}</div>
+            </div>`;
+            }
             workedHtml = `
           <div class="worked-box${wbCls}">
             ${item.workedBox.labelHtml ? `<div class="worked-label">${convertRichTextToOfflineHtml(item.workedBox.labelHtml, slotCode, blankRegistry)}</div>` : ''}
@@ -2394,6 +3220,7 @@
               ${st.code ? `<span class="step-code">${escHtml(st.code)}</span>` : ''}
               <span>${replaceImgSrcs(convertRichTextToOfflineHtml(st.html || '', slotCode, blankRegistry)).replace(/ab-step-note/g, 'step-note')}</span>
             </div>`).join('')}
+            ${seHtml}
           </div>`;
           }
 
@@ -2403,7 +3230,7 @@
             const ansLetter = extractChoiceAnswerLetter(q);
             const singleCls = (typeof global.getQuestionOptionsGridClass === 'function' && global.getQuestionOptionsGridClass(q.options) === 'is-cols-1') ? ' single-col' : '';
             optsHtml = `
-          <div class="opt-grid${singleCls}" data-q="${escHtml(slotCode)}" data-ans="${escHtml(ansLetter)}">
+          <div class="opt-grid main-opt-grid${singleCls}" data-q="${escHtml(slotCode)}" data-ans="${escHtml(ansLetter)}">
             ${q.options.map((optStr, oIdx) => {
               const { letter, body } = extractOptionBody(optStr, oIdx);
               return `<button type="button" class="opt-btn" data-val="${escHtml(letter)}">${escHtml(letter)}. ${replaceImgSrcs(convertRichTextToOfflineHtml(body, slotCode, blankRegistry))}</button>`;
@@ -2424,22 +3251,34 @@
           const fb = (item.feedbackHeadHtml || item.feedbackBodyHtml)
             ? { headHtml: item.feedbackHeadHtml || slotCode, bodyHtml: item.feedbackBodyHtml || '' }
             : buildFeedbackFromQuestion(slotCode, q);
+          const remQ = isB ? remediationMapB.get(slotCode) : null;
+          const procId = resolveSlotProcedureId(item, abConfig);
           feedbackList.push(`
-        <div class="ans-item">
-          <div class="ans-head">${convertRichTextToOfflineHtml(fb.headHtml, slotCode, [])}</div>
+        <div class="ans-item" data-fb-slot="${escHtml(slotCode)}">
+          <div class="ans-head-row">
+            <div class="ans-head-left">
+              <span class="ans-head">${convertRichTextToOfflineHtml(fb.headHtml, slotCode, [])}</span>
+              ${isB ? `<span class="meta-holder" data-meta-slot="${escHtml(slotCode)}"></span>` : ''}
+            </div>
+            ${remQ ? `<button type="button" class="rem-toggle-btn" data-rem-toggle="${escHtml(slotCode)}">🎯 同型补救变式 ▼</button>` : ''}
+          </div>
           <div>${replaceImgSrcs(convertRichTextToOfflineHtml(fb.bodyHtml, slotCode, []))}</div>
+          ${remQ ? buildOfflineRemCardHtml(slotCode, remQ, procId) : ''}
         </div>`);
 
           const idTag = `${item.questionId}${item.partLabel || ''}${item.procTag ? ` · ${item.procTag}` : ''}`;
           return `
-      <div class="q-card">
+      <div class="q-card" data-card-slot="${escHtml(slotCode)}">
         <div class="q-top">
           <div class="q-num-wrap">
             <span class="q-num${numCls}">${escHtml(slotCode)}</span>
             ${item.badge ? `<span class="q-badge${bdgCls}">${escHtml(item.badge)}</span>` : ''}
             ${item.researchBadge ? `<span class="q-badge slate research-only">${escHtml(item.researchBadge)}</span>` : ''}
           </div>
-          <span class="q-id-tag research-only">${escHtml(idTag)}</span>
+          <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+            ${isB && !hasPathGate ? buildOfflineConfHtml(slotCode) : ''}
+            <span class="q-id-tag research-only">${escHtml(idTag)}</span>
+          </div>
         </div>
         ${pathGateHtml}
         <div class="${resolvedFig ? 'q-body-grid' : ''}">
@@ -2611,6 +3450,43 @@
   .worked-box.path-b .step-code { color: var(--amber); background: #fef3c7; }
   .worked-box.ext .step-code { color: var(--emerald); background: #d1fae5; }
   .step-note { font-size: 12px; color: var(--ink-muted); margin-left: 6px; }
+  .self-explain { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(99,102,241,0.3); font-size: 12.5px; }
+  .worked-box.path-b .self-explain { border-top-color: rgba(217,119,6,0.34); }
+  .se-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .se-prompt { font-weight: 600; color: var(--ink); }
+  .se-opts { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .se-chip { border: 1px solid var(--line); background: #ffffff; color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; cursor: pointer; }
+  .se-chip.hit { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+  .se-chip.miss { border-color: var(--rose); background: var(--rose-bg); color: var(--rose); }
+  .se-chip.ans { border-color: var(--emerald); color: var(--emerald); }
+  .se-exp { display: none; margin-top: 5px; font-size: 12px; color: var(--emerald); }
+  .se-exp.open { display: block; }
+  .se-exp.miss { color: var(--rose); }
+  .conf-group { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 11.5px; color: var(--ink-muted); }
+  .conf-btn { border: 1px solid var(--line); background: #ffffff; color: var(--ink-muted); font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 1.5px 8px; border-radius: 999px; cursor: pointer; }
+  .conf-btn.sure { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
+  .conf-btn.unsure { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+  .ans-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 4px; }
+  .ans-head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .meta-badge { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; padding: 1.5px 8px; border-radius: 999px; }
+  .meta-blind { background: var(--rose-bg); border: 1px solid var(--rose-bd); color: var(--rose); }
+  .meta-fragile { background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--amber); }
+  .meta-master { background: var(--emerald-bg); border: 1px solid var(--emerald-bd); color: var(--emerald); }
+  .meta-fix { background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; }
+  .rem-toggle-btn { border: 1px solid var(--amber-bd); background: #ffffff; color: var(--amber); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; cursor: pointer; }
+  .rem-toggle-btn.open { background: var(--amber-bg); border-color: var(--amber); }
+  .rem-card { display: none; margin-top: 8px; padding: 10px 12px; border-radius: 8px; border: 1px dashed #fcd34d; background: #fffdf7; font-size: 13px; }
+  .rem-card.open { display: block; }
+  .rem-kicker { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--amber); margin-bottom: 6px; }
+  .rem-status.pass { color: var(--emerald); }
+  .rem-status.retry { color: var(--rose); }
+  .rem-blank-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .rem-blank-inp { border: none; border-bottom: 1.5px solid var(--amber); background: #ffffff; color: var(--ink); font-family: var(--font-math); font-size: 14px; padding: 2px 8px; width: 150px; text-align: center; }
+  .rem-blank-inp.ok { border-bottom-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); font-weight: 600; }
+  .rem-blank-inp.err { border-bottom-color: var(--rose); background: var(--rose-bg); color: var(--rose); }
+  .rem-check-btn { border: 1px solid var(--amber); background: #ffffff; color: var(--amber); font-family: inherit; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 6px; cursor: pointer; }
+  .rem-exp { display: none; margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--line-light); font-size: 12px; color: var(--ink-soft); }
+  .rem-exp.open { display: block; }
   .blank-input { border: none; border-bottom: 1.5px solid var(--indigo); background: #ffffff; color: var(--ink); font-family: var(--font-math); font-size: 14px; padding: 1px 6px; width: 86px; text-align: center; border-radius: 3px 3px 0 0; }
   .blank-input.wide { width: 136px; }
   .blank-input:focus { outline: none; background: var(--indigo-bg); }
@@ -2662,7 +3538,7 @@
     .sheet { border: none; box-shadow: none; padding: 0; border-radius: 0; }
     .sheet:not(.active) { display: none !important; }
     .q-card { border-color: #cbd5e1; page-break-inside: avoid; }
-    .feedback-toggle { display: none !important; }
+    .feedback-toggle, .conf-group, .rem-toggle-btn, .rem-card { display: none !important; }
   }
 </style>
 </head>
@@ -2678,6 +3554,7 @@
         <button type="button" id="btn-research" class="seg-btn active">教研标注版</button>
         <button type="button" id="btn-print-view" class="seg-btn">学生实印版</button>
       </div>
+      <button type="button" id="btn-reset" class="btn-print" title="清空本地暂存的作答进度">清空重做</button>
       <button type="button" id="btn-print" class="btn-print">打印当前卷</button>
     </div>
   </div>
@@ -2688,7 +3565,24 @@ ${buildSheetExportHtml('B')}
 </main>
 <script>
 (function () {
-  var st = { sheet: 'A', mcq: {}, path: {}, openA: false, openB: false };
+  var STORAGE_KEY = '${escHtml(storageKey)}';
+  var defaultState = function () {
+    return { sheet: 'A', mode: 'research', mcq: {}, blanks: {}, path: {}, conf: {}, se: {}, remMcq: {}, remBlank: {}, remChecked: {}, remSubj: {}, remOpen: {}, openA: false, openB: false };
+  };
+  var st = defaultState();
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === 'object') {
+        for (var k in parsed) { if (Object.prototype.hasOwnProperty.call(st, k)) st[k] = parsed[k]; }
+      }
+    }
+  } catch (_) {}
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+  }
+
   var tabA = document.getElementById('tab-a'), tabB = document.getElementById('tab-b');
   var sheetA = document.getElementById('sheet-a'), sheetB = document.getElementById('sheet-b');
   var btnRes = document.getElementById('btn-research'), btnPrv = document.getElementById('btn-print-view');
@@ -2711,18 +3605,71 @@ ${buildSheetExportHtml('B')}
     }
     return false;
   }
-  function setSheet(k) {
-    st.sheet = k;
-    var isA = k === 'A';
+  function setMode(m) {
+    st.mode = m === 'print' ? 'print' : 'research';
+    document.body.className = st.mode === 'print' ? 'mode-print' : 'mode-research';
+    btnRes.classList.toggle('active', st.mode !== 'print');
+    btnPrv.classList.toggle('active', st.mode === 'print');
+    saveState();
+  }
+  function setSheet(k, noScroll) {
+    st.sheet = k === 'B' ? 'B' : 'A';
+    var isA = st.sheet === 'A';
     tabA.classList.toggle('active', isA); tabB.classList.toggle('active', !isA);
     sheetA.classList.toggle('active', isA); sheetB.classList.toggle('active', !isA);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    saveState();
+    if (!noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function evalSlotOutcome(cardEl, qid) {
+    var g = cardEl.querySelector('.main-opt-grid');
+    if (g) {
+      var pk = st.mcq[qid];
+      if (!pk) return 'unanswered';
+      return pk === g.getAttribute('data-ans') ? 'correct' : 'wrong';
+    }
+    var inps = cardEl.querySelectorAll('.blank-input');
+    var scored = [];
+    inps.forEach(function (inp) { if (inp.getAttribute('data-ans')) scored.push(inp); });
+    if (scored.length > 0) {
+      var filled = 0, okAll = true;
+      scored.forEach(function (inp) {
+        if (inp.value.trim()) {
+          filled++;
+          if (!matchBlank(inp.value, inp.getAttribute('data-ans'))) okAll = false;
+        } else { okAll = false; }
+      });
+      if (filled === 0) return 'unanswered';
+      return okAll ? 'correct' : 'wrong';
+    }
+    return 'subjective';
   }
   function renderSheet(k) {
     var root = k === 'A' ? sheetA : sheetB;
     var rev = k === 'A' ? st.openA : st.openB;
+    document.getElementById('panel-ans-' + k.toLowerCase()).classList.toggle('open', rev);
+    document.getElementById('arrow-ans-' + k.toLowerCase()).textContent = rev ? '▲' : '▼';
+
+    // Worked-example Self-Explanation Micro-Prompts
+    root.querySelectorAll('.self-explain').forEach(function (box) {
+      var slot = box.getAttribute('data-se-slot'), ans = Number(box.getAttribute('data-se-ans'));
+      var pk = st.se[slot], has = (pk === 0 || pk === 1), hit = has && pk === ans;
+      box.querySelectorAll('.se-chip').forEach(function (ch) {
+        var idx = Number(ch.getAttribute('data-se-idx'));
+        ch.classList.remove('hit', 'miss', 'ans');
+        if (has) {
+          if (idx === pk) ch.classList.add(hit ? 'hit' : 'miss');
+          else if (idx === ans) ch.classList.add('ans');
+        }
+      });
+      var expEl = box.querySelector('[data-se-exp]');
+      if (expEl) {
+        expEl.classList.toggle('open', has);
+        expEl.classList.toggle('miss', has && !hit);
+      }
+    });
+
     var mcqTot = 0, mcqAns = 0, mcqOk = 0;
-    root.querySelectorAll('.opt-grid').forEach(function (g) {
+    root.querySelectorAll('.main-opt-grid').forEach(function (g) {
       var qid = g.getAttribute('data-q'), ans = g.getAttribute('data-ans'), pk = st.mcq[qid];
       mcqTot++; if (pk) mcqAns++; if (pk && pk === ans) mcqOk++;
       g.querySelectorAll('.opt-btn').forEach(function (b) {
@@ -2732,6 +3679,7 @@ ${buildSheetExportHtml('B')}
         else { if (v === ans) b.classList.add('correct'); else if (pk === v) b.classList.add('wrong'); }
       });
     });
+
     var pTot = 0, pHit = 0;
     root.querySelectorAll('.path-gate').forEach(function (g) {
       var qid = g.getAttribute('data-path-q'), ans = g.getAttribute('data-path-ans'), pk = st.path[qid];
@@ -2743,8 +3691,19 @@ ${buildSheetExportHtml('B')}
         else { if (v === ans) c.classList.add('hit'); else if (pk === v) c.classList.add('miss'); }
       });
     });
+
+    root.querySelectorAll('.conf-group').forEach(function (cg) {
+      var qid = cg.getAttribute('data-conf-q'), cv = st.conf[qid] || '';
+      cg.querySelectorAll('.conf-btn').forEach(function (b) {
+        var v = b.getAttribute('data-conf');
+        b.classList.toggle('sure', v === 'sure' && cv === 'sure');
+        b.classList.toggle('unsure', v === 'unsure' && cv === 'unsure');
+      });
+    });
+
     var bTot = 0, bFill = 0, bOk = 0;
     root.querySelectorAll('.blank-input').forEach(function (inp) {
+      if (st.blanks[inp.id] !== undefined && inp.value !== st.blanks[inp.id]) inp.value = st.blanks[inp.id];
       var ans = inp.getAttribute('data-ans') || '';
       inp.classList.remove('ok', 'err');
       if (!ans) return;
@@ -2756,50 +3715,185 @@ ${buildSheetExportHtml('B')}
         if (rev) inp.classList.add(ok ? 'ok' : 'err');
       }
     });
+
+    var confCnt = 0, blindCnt = 0, fragileCnt = 0;
+    if (k === 'B') {
+      root.querySelectorAll('.q-card[data-card-slot]').forEach(function (card) {
+        var slot = card.getAttribute('data-card-slot');
+        var out = evalSlotOutcome(card, slot);
+        var cv = st.conf[slot] || '';
+        var pg = card.querySelector('.path-gate');
+        var pMiss = Boolean(pg && st.path[slot] && st.path[slot] !== pg.getAttribute('data-path-ans'));
+        if (cv) {
+          confCnt++;
+          if (cv === 'sure' && out === 'wrong') blindCnt++;
+          if (cv === 'unsure' && out === 'correct') fragileCnt++;
+        }
+        var holder = root.querySelector('[data-meta-slot="' + slot + '"]');
+        if (holder) {
+          if (!rev || !cv) holder.innerHTML = '';
+          else if (cv === 'sure' && out === 'wrong') holder.innerHTML = '<span class="meta-badge meta-blind">🔴 高危盲区（笃定却错）</span>';
+          else if (cv === 'unsure' && out === 'correct') holder.innerHTML = '<span class="meta-badge meta-fragile">🟡 图式未稳（犹豫做对）</span>';
+          else if (cv === 'sure' && out === 'correct') holder.innerHTML = '<span class="meta-badge meta-master">🟢 稳固掌握</span>';
+          else holder.innerHTML = '<span class="meta-badge meta-fix">🟠 待补救校准</span>';
+        }
+        var remCard = root.querySelector('[data-rem-card="' + slot + '"]');
+        var remBtn = root.querySelector('[data-rem-toggle="' + slot + '"]');
+        if (remCard && remBtn) {
+          var autoOpen = Boolean(rev && (out === 'wrong' || cv === 'unsure' || pMiss));
+          var isOpen = st.remOpen[slot] !== undefined ? Boolean(st.remOpen[slot]) : autoOpen;
+          remCard.classList.toggle('open', isOpen);
+          remBtn.classList.toggle('open', isOpen);
+          remBtn.textContent = '🎯 同型补救变式 ' + (isOpen ? '▲' : '▼');
+
+          // Grade remediation variant
+          var remPass = null;
+          var rg = remCard.querySelector('.rem-opt-grid');
+          if (rg) {
+            var rAns = rg.getAttribute('data-ans'), rPk = st.remMcq[slot];
+            if (rPk) remPass = (rPk === rAns);
+            rg.querySelectorAll('.opt-btn').forEach(function (b) {
+              var v = b.getAttribute('data-val');
+              b.classList.remove('selected', 'correct', 'wrong');
+              if (rPk) { if (v === rAns) b.classList.add('correct'); else if (v === rPk) b.classList.add('wrong'); }
+            });
+          }
+          var rInp = remCard.querySelector('[data-rem-blank]');
+          if (rInp) {
+            if (st.remBlank[slot] !== undefined && rInp.value !== st.remBlank[slot]) rInp.value = st.remBlank[slot];
+            rInp.classList.remove('ok', 'err');
+            if (st.remChecked[slot] && rInp.value.trim()) {
+              remPass = matchBlank(rInp.value, rInp.getAttribute('data-ans'));
+              rInp.classList.add(remPass ? 'ok' : 'err');
+            }
+          }
+          var rSubj = remCard.querySelector('[data-rem-subj]');
+          if (rSubj && st.remSubj[slot]) remPass = true;
+
+          var stEl = remCard.querySelector('[data-rem-status]');
+          if (stEl) {
+            stEl.className = 'rem-status' + (remPass === true ? ' pass' : (remPass === false ? ' retry' : ''));
+            stEl.textContent = remPass === true ? '✓ 补救过关！图式已校准' : (remPass === false ? '✗ 仍需留意变形细节，请看下方解析' : '做对 1 道同程序变式即可消除当前盲区');
+          }
+          var expEl = remCard.querySelector('[data-rem-exp]');
+          if (expEl) expEl.classList.toggle('open', remPass !== null);
+        }
+      });
+    }
+
     var segs = [];
     if (pTot > 0) segs.push('<span>策略预判命中：' + pHit + '/' + pTot + ' 题</span>');
     if (mcqTot > 0) segs.push('<span>选择题核对：答对 ' + mcqOk + '/' + mcqTot + ' 题（已答 ' + mcqAns + '/' + mcqTot + '）</span>');
     if (bTot > 0) segs.push('<span>填空核对：答对 ' + bOk + '/' + bTot + ' 空（已填 ' + bFill + '/' + bTot + '）</span>');
+    if (k === 'B' && confCnt > 0) segs.push('<span>元认知校准：高危盲区 <b style="color:#be123c">' + blindCnt + '</b> · 图式未稳 <b style="color:#b45309">' + fragileCnt + '</b></span>');
     if (!segs.length) segs.push('<span>请对照下方分步解析自评核对</span>');
     document.getElementById('score-' + k.toLowerCase()).innerHTML = segs.join('');
   }
+
   tabA.onclick = function () { setSheet('A'); };
   tabB.onclick = function () { setSheet('B'); };
   var gb = document.getElementById('btn-gate-b'); if (gb) gb.onclick = function () { setSheet('B'); };
   var gtb = document.getElementById('btn-goto-b'); if (gtb) gtb.onclick = function () { setSheet('B'); };
-  btnRes.onclick = function () { document.body.className = 'mode-research'; btnRes.classList.add('active'); btnPrv.classList.remove('active'); };
-  btnPrv.onclick = function () { document.body.className = 'mode-print'; btnPrv.classList.add('active'); btnRes.classList.remove('active'); };
+  btnRes.onclick = function () { setMode('research'); };
+  btnPrv.onclick = function () { setMode('print'); };
   document.getElementById('btn-print').onclick = function () { window.print(); };
-  document.querySelectorAll('.opt-grid').forEach(function (g) {
+  document.getElementById('btn-reset').onclick = function () {
+    if (!window.confirm('确定清空当前试卷的作答、把握度标记与补救进度吗？')) return;
+    st = defaultState();
+    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    document.querySelectorAll('.blank-input, .rem-blank-inp').forEach(function (inp) { inp.value = ''; });
+    setMode('research'); setSheet('A', true);
+    renderSheet('A'); renderSheet('B');
+  };
+
+  document.querySelectorAll('.self-explain').forEach(function (box) {
+    var slot = box.getAttribute('data-se-slot');
+    box.addEventListener('click', function (e) {
+      var ch = e.target.closest('.se-chip'); if (!ch) return;
+      st.se[slot] = Number(ch.getAttribute('data-se-idx'));
+      saveState(); renderSheet(slot.charAt(0) === 'B' ? 'B' : 'A');
+    });
+  });
+  document.querySelectorAll('.main-opt-grid').forEach(function (g) {
     var qid = g.getAttribute('data-q'), k = qid.charAt(0) === 'B' ? 'B' : 'A';
     g.addEventListener('click', function (e) {
       var b = e.target.closest('.opt-btn'); if (!b) return;
-      st.mcq[qid] = b.getAttribute('data-val'); renderSheet(k);
+      st.mcq[qid] = b.getAttribute('data-val');
+      saveState(); renderSheet(k);
     });
   });
   document.querySelectorAll('.path-gate').forEach(function (g) {
     var qid = g.getAttribute('data-path-q');
     g.addEventListener('click', function (e) {
       var c = e.target.closest('.path-chip'); if (!c) return;
-      st.path[qid] = c.getAttribute('data-path'); renderSheet('B');
+      st.path[qid] = c.getAttribute('data-path');
+      saveState(); renderSheet('B');
+    });
+  });
+  document.querySelectorAll('.conf-group').forEach(function (cg) {
+    var qid = cg.getAttribute('data-conf-q');
+    cg.addEventListener('click', function (e) {
+      var b = e.target.closest('.conf-btn'); if (!b) return;
+      e.stopPropagation();
+      var v = b.getAttribute('data-conf');
+      st.conf[qid] = (st.conf[qid] === v) ? '' : v;
+      saveState(); renderSheet('B');
     });
   });
   document.querySelectorAll('.blank-input').forEach(function (inp) {
     inp.addEventListener('input', function () {
+      st.blanks[inp.id] = inp.value;
+      saveState();
       var k = inp.closest('#sheet-b') ? 'B' : 'A';
       if (k === 'A' ? st.openA : st.openB) renderSheet(k);
+    });
+  });
+  document.querySelectorAll('[data-rem-toggle]').forEach(function (btn) {
+    var slot = btn.getAttribute('data-rem-toggle');
+    btn.addEventListener('click', function () {
+      st.remOpen[slot] = !btn.classList.contains('open');
+      saveState(); renderSheet('B');
+    });
+  });
+  document.querySelectorAll('.rem-opt-grid').forEach(function (rg) {
+    var slot = rg.getAttribute('data-rem-mcq');
+    rg.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt-btn'); if (!b) return;
+      st.remMcq[slot] = b.getAttribute('data-val');
+      st.remOpen[slot] = true;
+      saveState(); renderSheet('B');
+    });
+  });
+  document.querySelectorAll('[data-rem-blank]').forEach(function (inp) {
+    var slot = inp.getAttribute('data-rem-blank');
+    inp.addEventListener('input', function () {
+      st.remBlank[slot] = inp.value; st.remChecked[slot] = false; saveState();
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { st.remBlank[slot] = inp.value; st.remChecked[slot] = true; st.remOpen[slot] = true; saveState(); renderSheet('B'); }
+    });
+  });
+  document.querySelectorAll('[data-rem-check]').forEach(function (btn) {
+    var slot = btn.getAttribute('data-rem-check');
+    btn.addEventListener('click', function () {
+      st.remChecked[slot] = true; st.remOpen[slot] = true; saveState(); renderSheet('B');
+    });
+  });
+  document.querySelectorAll('[data-rem-subj]').forEach(function (btn) {
+    var slot = btn.getAttribute('data-rem-subj');
+    btn.addEventListener('click', function () {
+      st.remSubj[slot] = !st.remSubj[slot]; st.remOpen[slot] = true; saveState(); renderSheet('B');
     });
   });
   ['a', 'b'].forEach(function (lk) {
     var K = lk.toUpperCase();
     document.getElementById('toggle-ans-' + lk).onclick = function () {
       if (K === 'A') st.openA = !st.openA; else st.openB = !st.openB;
-      var open = K === 'A' ? st.openA : st.openB;
-      document.getElementById('panel-ans-' + lk).classList.toggle('open', open);
-      document.getElementById('arrow-ans-' + lk).textContent = open ? '▲' : '▼';
-      renderSheet(K);
+      saveState(); renderSheet(K);
     };
   });
+  setMode(st.mode || 'research');
+  setSheet(st.sheet || 'A', true);
   renderSheet('A'); renderSheet('B');
 })();
 <\/script>
@@ -2840,6 +3934,10 @@ ${buildSheetExportHtml('B')}
     extractStemAndFigure,
     extractChoiceAnswerLetter,
     extractOptionBody,
-    buildFeedbackFromQuestion
+    buildFeedbackFromQuestion,
+    injectPrerequisiteItemIntoAbConfig,
+    pickRemediationVariantsForSheetB,
+    resolveSlotProcedureId,
+    openAbEmbeddedProcDemo
   };
 })(window);

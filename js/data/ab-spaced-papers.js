@@ -89,7 +89,13 @@
                       steps: [
                         { code: '（1）', html: '两边同时减 $5$，得 $x + 5 - 5 = 3 - 5$，即 <b>$x = -2$</b>．<span class="ab-step-note">（消去左边的 $+5$）</span>' },
                         { code: '（2）', html: '两边同时加 $3x$，得 $-2x + 3x = -3x + 8 + 3x$，即 <b>$x = 8$</b>．<span class="ab-step-note">（消去右边的 $-3x$）</span>' }
-                      ]
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：第（2）题为消去右边的 $-3x$，两边执行的运算必须是：',
+                        options: ['同加 $3x$（做相反运算凑 $0$）', '同减 $3x$（直接照抄原项符号）'],
+                        ansIndex: 0,
+                        explainHtml: '消项必做相反加减：$(-3x) + 3x = 0$，若同减 $3x$ 右边会变成 $-6x$．'
+                      }
                     },
                     feedbackHeadHtml: 'A2（完整样例）',
                     feedbackBodyHtml: '（1）$x = -2$；（2）$x = 8$（直接观摩同构消项动作，无需重复书写）．'
@@ -147,7 +153,13 @@
                       steps: [
                         { code: '（1）', html: '两边同时除以 $3$，得 $3x \\div 3 = 6 \\div 3$，即 <b>$x = 2$</b>．' },
                         { code: '（2）', html: '两边同时乘 $-6$，得 $-\\frac{1}{6}x \\cdot (-6) = -2 \\times (-6)$，即 <b>$x = 12$</b>．<span class="ab-step-note">（连同负号一起变 1）</span>' }
-                      ]
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：第（2）题两边同乘 $-6$（而非 $+6$）的核心原因是：',
+                        options: ['与 $-\\frac{1}{6}$ 相乘直接得 $+1x$', '等式性质 2 只能乘负数'],
+                        ansIndex: 0,
+                        explainHtml: '分数系数化为 $1$ 时，同乘包含符号的倒数 $(-6)$ 可一步化为 $+x$，减少二次变号出错．'
+                      }
                     },
                     feedbackHeadHtml: 'A5（完整样例）',
                     feedbackBodyHtml: '（1）$x = 2$；（2）$x = 12$．'
@@ -489,7 +501,13 @@
                         { code: '去括号', html: '$3x - 2 = 8x - 12$．<span class="ab-step-note">（$2 \\times 4x = 8x$，$2 \\times (-6) = -12$）</span>' },
                         { code: '移项', html: '$3x - 8x = -12 + 2$．<span class="ab-step-note">（含 $x$ 项移左，常数移右，移项必变号）</span>' },
                         { code: '合并', html: '$-5x = -10$；系数化为 1，得 <b>$x = 2$</b>．' }
-                      ]
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：第一步将 $2(4x - 6)$ 化为 $8x - 12$，所依据的法则是：',
+                        options: ['乘法分配律（单侧恒等变形）', '等式的性质 2（等式两边同乘 2）'],
+                        ansIndex: 0,
+                        explainHtml: '去括号只改变等号右侧自身的书写形式，依据乘法分配律，故左侧 $3x - 2$ 无需乘 $2$．'
+                      }
                     },
                     feedbackHeadHtml: 'A2（完整样例）',
                     feedbackBodyHtml: '$x = 2$（重点观察正因数分配至括号内每一项及移项变号规范）．'
@@ -564,7 +582,13 @@
                       labelHtml: '【样例示范】先列等式，再按路径 A 四步求解',
                       steps: [
                         { code: '列方程', html: '$3x + 6 = 6(x - 2) \\to$ 去括号得 $3x + 6 = 6x - 12 \\to$ 移项合并得 $-3x = -18$，故 <b>$x = 6$</b>．' }
-                      ]
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：移项时 $+6x$ 移到左边变为 $-6x$、$+6$ 移到右边变为 $-6$，本质依据是：',
+                        options: ['等式的性质 1（两边同减 $6x$ 与 $6$）', '去括号法则（括号前负号变号）'],
+                        ansIndex: 0,
+                        explainHtml: '跨等号移项变号的本质是在等式两边同时减去该项（等式的性质 1）．'
+                      }
                     },
                     feedbackHeadHtml: 'A6（完整样例）',
                     feedbackBodyHtml: '$x = 6$．'
@@ -884,7 +908,13 @@
                         { code: '① 见切点连半径', html: '连接 $OA$，由切线性质得 $OA \\perp AB$，即 $\\angle OAB = 90^{\\circ}$；' },
                         { code: '② 直角互余求圆心角', html: '在 $\\text{Rt}\\triangle OAB$ 中，$\\angle AOB = 90^{\\circ} - 38^{\\circ} = 52^{\\circ}$；' },
                         { code: '③ 圆周角定理转化', html: '同弧 $\\overset{\\frown}{AC}$ 所对圆周角 $\\angle ADB = \\frac{1}{2}\\angle AOB = 26^{\\circ}$，故选 <b>C</b>．' }
-                      ]
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：第③步由 $\\angle AOB = 52^{\\circ}$ 直接得 $\\angle ADB = 26^{\\circ}$ 的几何依据是：',
+                        options: ['同弧 $\\overset{\\frown}{AC}$ 所对圆周角等于圆心角的一半', '直角三角形斜边中线等于斜边一半'],
+                        ansIndex: 0,
+                        explainHtml: '$\\angle AOB$ 与 $\\angle ADB$ 同对 $\\overset{\\frown}{AC}$，连半径求出圆心角后优先看同弧圆周角折半．'
+                      }
                     },
                     feedbackHeadHtml: 'A2 — 选 C（完整样例）',
                     feedbackBodyHtml: '连接 $OA$，得 $\\angle OAB = 90^{\\circ}$，$\\angle AOB = 52^{\\circ}$，由圆周角定理得 $\\angle ADB = \\frac{1}{2}\\angle AOB = 26^{\\circ}$．'
@@ -968,7 +998,13 @@
                         { code: '① 连半径构直角', html: '连接 $OD$，由切线性质得 $\\angle ODC = 90^{\\circ}$；' },
                         { code: '② 解特殊直角三角形', html: '在 $\\text{Rt}\\triangle ODC$ 中，$\\angle C = 30^{\\circ}$，$OC = 4$，故半径 $OD = \\frac{1}{2}OC = 2$，圆心角 $\\angle BOD = 60^{\\circ}$；' },
                         { code: '③ 代入弧长公式', html: '$l = \\frac{60\\pi \\times 2}{180} = \\frac{2\\pi}{3}$．' }
-                      ]
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：在 $\\text{Rt}\\triangle ODC$ 中能由 $OC = 4$ 推出 $OD = 2$，是因为 $OC$ 恰好充当了：',
+                        options: ['直角边（切点 $O$ 处为直角）', '斜边（切点 $D$ 处 $\\angle ODC = 90^{\\circ}$）'],
+                        ansIndex: 1,
+                        explainHtml: '切线垂直于过切点的半径，直角顶点必在切点 $D$ 而非圆心 $O$，故 $OC$ 是斜边，$30^{\\circ}$ 所对直角边 $OD = \\frac{1}{2}OC$．'
+                      }
                     },
                     feedbackHeadHtml: 'A6 — $\\frac{2\\pi}{3}$（完整样例）',
                     feedbackBodyHtml: '连接 $OD$，$\\angle ODC = 90^{\\circ}$，$\\angle C = 30^{\\circ}$，故 $OD = 2$，$\\angle BOD = 60^{\\circ}$，弧长 $= \\frac{60\\pi \\times 2}{180} = \\frac{2\\pi}{3}$．'
@@ -1311,7 +1347,13 @@
                         { code: '步骤 1', html: '<b>证明：</b>连接 $OC$．<span class="ab-step-note">（已知点 $C$ 在 $\\odot O$ 上 → 连半径）</span>' },
                         { code: '步骤 2', html: '$\\because OA = OB$，$CA = CB$，$\\therefore OC \\perp AB$．<span class="ab-step-note">（等腰三角形三线合一 → 证垂直）</span>' },
                         { code: '步骤 3', html: '又 $\\because$ 点 $C$ 在 $\\odot O$ 上，$OC$ 为 $\\odot O$ 的半径，$\\therefore$ 直线 $AB$ 是 $\\odot O$ 的切线．<span class="ab-step-note">（写全双条件）</span>' }
-                      ]
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：本题起手可以直接“连接 $OC$”走路径 A（而非过 $O$ 作垂线），前提条件是：',
+                        options: ['题干已明确“直线 $AB$ 经过 $\\odot O$ 上的点 $C$”', '只要证切线都可以先假设切点存在再连接'],
+                        ansIndex: 0,
+                        explainHtml: '仅当已知直线过圆上某一定点时才能“连半径，证垂直”；若未指明公共点，严禁先连未知交点！'
+                      }
                     },
                     feedbackHeadHtml: 'A1（完整样例 · 等腰三线合一）',
                     feedbackBodyHtml: '连接 $OC$，由 $OA = OB$、$CA = CB$ 得 $OC \\perp AB$，又 $OC$ 为 $\\odot O$ 的半径，故直线 $AB$ 是 $\\odot O$ 的切线．'
@@ -1424,7 +1466,13 @@
                         { code: '步骤 1', html: '过点 $M$ 作 $MC \\perp OA$ 于点 $C$．<span class="ab-step-note">（作垂直）</span>' },
                         { code: '步骤 2', html: '在 $\\text{Rt}\\triangle OMC$ 中，$\\angle BOA = 30^{\\circ}$，$OM = 4\\text{ cm}$，$\\therefore MC = \\frac{1}{2}OM = 2\\text{ cm}$．' },
                         { code: '步骤 3', html: '$\\because d = MC = 2\\text{ cm} = r$，$\\therefore \\odot M$ 与直线 $OA$ <b>相切</b>．<span class="ab-step-note">（证 $d = r$）</span>' }
-                      ]
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：此处不能写“设切点为 $C$，连 $MC$ 得 $MC \\perp OA$”的原因是：',
+                        options: ['相切是待证结论，直线与圆尚无已知公共点', '含 $30^{\\circ}$ 角的三角形不能连半径'],
+                        ansIndex: 0,
+                        explainHtml: '未标明公共点时若先设切点再得垂直属于“循环论证”，必须先作垂线段 $MC \\perp OA$，再算 $MC = r$．'
+                      }
                     },
                     feedbackHeadHtml: 'A6（完整样例 · 路径 B）— 相切',
                     feedbackBodyHtml: '过 $M$ 作 $MC \\perp OA$ 于 $C$，在含 $30^{\\circ}$ 角的 $\\text{Rt}\\triangle OMC$ 中 $MC = \\frac{1}{2}OM = 2\\text{ cm} = r$，故相切．'

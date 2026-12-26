@@ -57,7 +57,13 @@ function getDifficultyBadgeClass(diff) {
     // On-demand lazy module loader with caching (keeps initial page load light)
     const _lazyScriptCache = new Map();
     function withDataVersion(src) {
-      if (!src || !src.startsWith('js/data/') || src.includes('?')) return src;
+      if (!src || src.includes('?')) return src;
+      if (src.startsWith('js/modules/')) {
+        if (typeof location !== 'undefined' && location.protocol === 'file:') return src;
+        const appVer = window.__TIDIAN_APP_VERSION__;
+        return appVer ? `${src}?v=${appVer}` : src;
+      }
+      if (!src.startsWith('js/data/')) return src;
       const ver = src === 'js/data/ab-spaced-papers.js'
         ? (window.__AB_SPACED_VERSION__ || window.__TIDIAN_APP_VERSION__ || window.__MATH_DATA_VERSION__)
         : window.__MATH_DATA_VERSION__;
@@ -3800,11 +3806,13 @@ function getDifficultyBadgeClass(diff) {
         return `<span class="inline-block text-xs font-sans font-medium text-[#0071E3] bg-[#F2F7FF] border border-[#D8E8FF] px-1.5 py-0 rounded mr-1.5 align-baseline">考点：${escapeNavText(kpName)}</span>`;
       };
 
+      const SAFE_WORD_PREVIEW_TAG_RE = /<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s+[^<>]*?)?\s*\/?>/g;
+
       // 与 js/modules/docx-export.js 完全一致的选项列数估算（4 列 / 2 列 / 1 列）
       const estimateWordOptionWidth = (raw) => {
         const plain = String(raw || '')
-          .replace(/<img[^>]*>/gi, ' image ')
-          .replace(/<[^>]*>/g, '')
+          .replace(/<img\b[^>]*>/gi, ' image ')
+          .replace(SAFE_WORD_PREVIEW_TAG_RE, '')
           .replace(/\$([^$]+)\$/g, (_, tex) => tex
             .replace(/\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}/g, (__, a, b) => (a.length >= b.length ? a : b))
             .replace(/\\(?:overset\{\\frown\}|wideparen|overline|text|mathrm|mathbf)\{([^{}]*)\}/g, '$1')
@@ -3890,18 +3898,54 @@ function getDifficultyBadgeClass(diff) {
         return Math.round(blankLines * 22.7);
       };
 
-      // 与 docx-export.js 一致的题干文本规范化：填空题括号转下划线，选择题空括号统一宽度，比大小圆圈放大
-      const normalizeWordStemChunk = (rawChunk, blankToLine) => {
-        const normalizedChunk = String(rawChunk || "").replace(/\$([^$]+)\$[ \t]*=([ \t]*(?:[（(]|_{2,}))/g, (_, inner, tail) => `$${inner}=$${tail}`);
+      const normalizeWordUnlinedSpaceBlanks = (plainSeg, isChoiceQ = false) => {
+        let s = String(plainSeg || "");
+        if (isChoiceQ) {
+          s = s.replace(/ {3,}(?=[（(][\s\u00A0\u3000]*[）)])/g, "");
+        }
+        const protectedTokens = [];
+        s = s.replace(/[（(][ \t]*[①-⑳][ \t]*[）)]/g, (m) => {
+          const idx = protectedTokens.length;
+          protectedTokens.push(m);
+          return `@@PAREN_CIRC_${idx}@@`;
+        });
+        s = s.replace(/ {4,}/g, (spaces, offset, full) => {
+          const after = full.slice(offset + spaces.length).trimStart();
+          if (/^(?:[①-⑳]|[乙丙丁戊己][：:]|[A-F][.．、]|（[2-9]）|\([2-9]\)|[\u4e00-\u9fff]{2,6}集合[：:])/.test(after)) {
+            return spaces;
+          }
+          return "______";
+        });
+        s = s.replace(/(?<![A-Za-z0-9_])[_＿]{1,2}(?=\s*[（(](?:选填|填))/g, "______");
+        if (protectedTokens.length > 0) {
+          s = s.replace(/@@PAREN_CIRC_(\d+)@@/g, (_, idx) => protectedTokens[Number(idx)] || "");
+        }
+        return s;
+      };
+
+      const wordSubLineNeedsWrittenSteps = (lineStr, blankToLine = false) => {
+        const plain = String(lineStr || "").replace(/<img\b[^>]*>/gi, "").replace(SAFE_WORD_PREVIEW_TAG_RE, "").trim();
+        if (!/^[（(]\s*[1-9]\s*[）)]/.test(plain)) return false;
+        const normalized = normalizeWordUnlinedSpaceBlanks(plain, false);
+        const hasFillSlot = /[_＿]{3,}/.test(normalized) || (blankToLine && /[（(][\s\u00A0\u3000_＿]*[）)]/.test(normalized));
+        if (!hasFillSlot) return true;
+        return /求|计算|解答|证明|解方程|化简|简述|说明理由|为什么|推导/.test(normalized);
+      };
+
+      // 与 docx-export.js 一致的题干文本规范化：填空题括号/多空格转下划线，选择题空括号统一宽度，比大小圆圈放大
+      const normalizeWordStemChunk = (rawChunk, blankToLine, isChoiceQ = false) => {
+        const normalizedChunk = String(rawChunk || "")
+          .replace(/\$\s*\^\s*(?:\{\s*(?:\\circ|°)\s*\}|\\circ|°)\s*\$/g, "°")
+          .replace(/\$([^$]+)\$[ \t]*=([ \t]*(?:[（(]|_{2,}))/g, (_, inner, tail) => `$${inner}=$${tail}`);
         const parts = normalizedChunk.split(/\$([^$]+)\$/g);
         return parts.map((part, idx) => {
           if (idx % 2 === 1) return "$" + part + "$";
-          let seg = part;
+          let seg = normalizeWordUnlinedSpaceBlanks(part, isChoiceQ);
           if (blankToLine) {
             seg = seg
               .replace(/[（(][\s\u00A0\u3000_＿]*[）)]/g, "______")
-              .replace(/([\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF])[ \t]+(_{4,})/g, "$1$2")
-              .replace(/(_{4,})[ \t]+([\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF])/g, "$1$2");
+              .replace(/([\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF])[ \t]+(_{3,})/g, "$1$2")
+              .replace(/(_{3,})[ \t]+([\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF])/g, "$1$2");
           } else {
             seg = seg
               .replace(/（[\s\u00A0\u3000]*）/g, "（\u2060\u3000\u3000\u2060）")
@@ -3912,8 +3956,8 @@ function getDifficultyBadgeClass(diff) {
         }).join("");
       };
 
-      // 与 docx-export.js 一致的题干按 <br> / <table> 拆段，次行（如 (1)(2) 小问）强制左缩进 24px (360 dxa)
-      const renderWordStemBlocksHtml = (rawStem, prefixHtml, blankToLine, subSpaceHeightPx = 0) => {
+      // 与 docx-export.js 一致的题干按 <br> / <table> 拆段，次行（如 (1)(2) 小问）强制左缩进
+      const renderWordStemBlocksHtml = (rawStem, prefixHtml, blankToLine, subSpaceHeightPx = 0, isChoiceQ = false) => {
         const src = String(rawStem || "").trim();
         const tokens = [];
         const tableRe = /<table\b[\s\S]*?<\/table>/gi;
@@ -3946,7 +3990,7 @@ function getDifficultyBadgeClass(diff) {
           const subLines = tok.val.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
           subLines.forEach(line => {
             if (!firstLineDone) {
-              const formatted = formatMathHtml(normalizeWordStemChunk(line, blankToLine));
+              const formatted = formatMathHtml(normalizeWordStemChunk(line, blankToLine, isChoiceQ));
               blocks.push(`<div class="word-stem-line is-first">${prefixHtml}${formatted}</div>`);
               firstLineDone = true;
             } else {
@@ -3954,11 +3998,11 @@ function getDifficultyBadgeClass(diff) {
               if (multiGrid) {
                 blocks.push(multiGrid);
               } else {
-                const formatted = formatMathHtml(normalizeWordStemChunk(line, blankToLine));
+                const formatted = formatMathHtml(normalizeWordStemChunk(line, blankToLine, isChoiceQ));
                 blocks.push(`<div class="word-stem-line is-sub">${formatted}</div>`);
               }
             }
-            if (subSpaceHeightPx > 0 && /^[（(]\s*[1-9]\s*[）)]/.test(line)) {
+            if (subSpaceHeightPx > 0 && wordSubLineNeedsWrittenSteps(line, blankToLine)) {
               blocks.push(`<div class="word-sub-answer-space" style="height:${subSpaceHeightPx}px"></div>`);
             }
           });
@@ -4032,14 +4076,22 @@ function getDifficultyBadgeClass(diff) {
         const hasCustomH = Boolean(answerHeights[q.id]);
         const hasStemImg = Boolean(q.image || /<img\b/i.test(stemStr));
         const hasStemTbl = /<table\b/i.test(stemStr);
+        const qIsChoice = qType === "choice" || hasOptTblInStem;
+        const isBlankSlotToLine = (qType === "blank" || qType === "experiment") && !hasOptTblInStem && !/^[√×对错✓✗]$/.test(String(q.answer || "").trim());
+        const stemPlainNoTbl = stemStr.replace(/<table[\s\S]*?<\/table>/gi, "").replace(/<img\b[^>]*>/gi, "").replace(SAFE_WORD_PREVIEW_TAG_RE, "");
+        const normStemForBlankCheck = normalizeWordUnlinedSpaceBlanks(stemPlainNoTbl, qIsChoice);
+        const isPureFillInCalc = !hasCustomH
+          && (qType === "calc" || qType === "comprehensive")
+          && /[_＿]{3,}/.test(normStemForBlankCheck)
+          && !/求|计算|解答|证明|解方程|化简|画出|作图|简述|说明理由|为什么|推导/.test(normStemForBlankCheck);
         const isInPlaceTask = !hasCustomH && (
+          isPureFillInCalc ||
           ((hasStemImg || hasStemTbl) && /用阴影表示|按要求涂阴影|涂出对应|涂(?:色|阴影|一涂)|连一连/.test(stemStr)) ||
           (hasStemTbl && !hasOptTblInStem && /把表格补充完整|补全表格|填表|完成下表|填写下表/.test(stemStr)) ||
           (!hasStemImg && !/[？?]/.test(stemStr) && /选择合适的.*填入|填入下列/.test(stemStr) && /[（(][\s\u00A0\u3000_＿]+[）)]/.test(stemStr))
         );
         const needDrawBox = qType === "draw" && (!hasStemImg || hasCustomH);
         const needCalcSpace = !isTeacher && !isInPlaceTask && (qType === "calc" || qType === "comprehensive" || needDrawBox);
-        const isBlankSlotToLine = qType === "blank" && !hasOptTblInStem && !/^[√×对错✓✗]$/.test(String(q.answer || "").trim());
 
         let subSpaceHeightPx = 0;
         if (needCalcSpace) {
@@ -4048,18 +4100,19 @@ function getDifficultyBadgeClass(diff) {
             .split(/<br\s*\/?>|\r?\n/i)
             .map(s => s.trim())
             .filter(Boolean);
-          const subQCount = stemLinesForSub.filter(l => /^[（(]\s*[1-9]\s*[）)]/.test(l)).length;
-          if (subQCount >= 2) {
-            const totalLines = Math.max(4, Math.round(((answerHeights[q.id] || 168) * 15) / 360));
-            const perSubLines = Math.max(2, Math.round(totalLines / subQCount));
+          const subQLines = stemLinesForSub.filter(l => /^[（(]\s*[1-9]\s*[）)]/.test(l));
+          const writtenSubCount = subQLines.filter(l => wordSubLineNeedsWrittenSteps(l, isBlankSlotToLine)).length;
+          if (subQLines.length >= 2 && writtenSubCount >= 1) {
+            const totalLines = Math.max(3, Math.round(((answerHeights[q.id] || 168) * 15) / 360));
+            const perSubLines = Math.max(2, Math.round(totalLines / writtenSubCount));
             subSpaceHeightPx = Math.round(perSubLines * 22.7);
           }
         }
 
         const prefixHtml = `<span class="font-bold mr-1">${idx}．</span>${orderMode !== "kp" ? renderInlineKpBadge(q) : ""}`;
-        const stemBlocksHtml = renderWordStemBlocksHtml(q.stem, prefixHtml, isBlankSlotToLine, subSpaceHeightPx);
+        const stemBlocksHtml = renderWordStemBlocksHtml(q.stem, prefixHtml, isBlankSlotToLine, subSpaceHeightPx, qIsChoice);
         const imgHtml = q.image ? `<div class="word-stem-img-wrap"><img src="${q.image}" class="word-stem-img"></div>` : "";
-        const optsHtml = ((qType === "choice" || hasOptTblInStem) && q.options && q.options.length > 0) ? renderWordOptionsHtml(q.options) : "";
+        const optsHtml = (qIsChoice && q.options && q.options.length > 0) ? renderWordOptionsHtml(q.options) : "";
 
         let bottomHtml = "";
         if (isTeacher) {

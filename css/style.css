@@ -5828,6 +5828,73 @@
   margin-left: 6px;
 }
 
+/* 样例末行内嵌：自我解释微追问（极简克制融合，不另起外框） */
+#printArea .ab-self-explain {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(99, 102, 241, 0.28);
+  font-size: 12.5px;
+}
+#printArea .ab-worked-box.is-amber .ab-self-explain {
+  border-top-color: rgba(217, 119, 6, 0.32);
+}
+#printArea .ab-worked-box.is-emerald .ab-self-explain {
+  border-top-color: rgba(5, 150, 105, 0.32);
+}
+#printArea .ab-se-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+#printArea .ab-se-prompt {
+  font-weight: 600;
+  color: #334155;
+}
+#printArea .ab-se-opts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#printArea .ab-se-chip {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+#printArea .ab-se-chip:hover {
+  border-color: #3730a3;
+  color: #3730a3;
+}
+#printArea .ab-se-chip.is-hit {
+  border-color: #047857;
+  background: #ecfdf5;
+  color: #047857;
+}
+#printArea .ab-se-chip.is-miss {
+  border-color: #be123c;
+  background: #fff1f2;
+  color: #be123c;
+}
+#printArea .ab-se-chip.is-ans {
+  border-color: #047857;
+  color: #047857;
+}
+#printArea .ab-se-explain {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #047857;
+}
+#printArea .ab-se-explain.is-miss {
+  color: #be123c;
+}
+
 #printArea .ab-blank-input {
   border: none;
   border-bottom: 1.5px solid #3730a3;
@@ -5964,6 +6031,174 @@
   color: #be123c;
 }
 
+/* B 卷同行右对齐：元认知把握度校准（0 额外纵向高度） */
+#printArea .ab-conf-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 11.5px;
+  color: #64748b;
+}
+#printArea .ab-conf-label {
+  font-weight: 600;
+  color: #64748b;
+}
+#printArea .ab-conf-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1.5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+#printArea .ab-conf-btn:hover {
+  border-color: #475569;
+  color: #1e293b;
+}
+#printArea .ab-conf-btn.is-sure {
+  background: #eef2ff;
+  border-color: #4f46e5;
+  color: #3730a3;
+}
+#printArea .ab-conf-btn.is-unsure {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #b45309;
+}
+
+/* 卷尾延迟反馈：元认知四象限标签 + 动态板书直连 + 靶向补救变式卡 */
+#printArea .ab-ans-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 4px;
+}
+#printArea .ab-ans-head-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#printArea .ab-ans-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#printArea .ab-meta-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1.5px 8px;
+  border-radius: 999px;
+}
+#printArea .ab-meta-badge.is-blindspot {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+}
+#printArea .ab-meta-badge.is-fragile {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+}
+#printArea .ab-meta-badge.is-mastered {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+#printArea .ab-meta-badge.is-needs-fix {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+}
+#printArea .ab-demo-pill,
+#printArea .ab-rem-toggle-pill {
+  border: 1px solid #c7d2fe;
+  background: #ffffff;
+  color: #3730a3;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+#printArea .ab-demo-pill:hover {
+  background: #3730a3;
+  border-color: #3730a3;
+  color: #ffffff;
+}
+#printArea .ab-rem-toggle-pill {
+  border-color: #fde68a;
+  color: #b45309;
+}
+#printArea .ab-rem-toggle-pill:hover,
+#printArea .ab-rem-toggle-pill.is-open {
+  background: #fffbeb;
+  border-color: #d97706;
+}
+#printArea .ab-rem-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px dashed #fcd34d;
+  background: #fffdf7;
+  font-size: 13px;
+}
+#printArea .ab-rem-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #b45309;
+  margin-bottom: 6px;
+}
+#printArea .ab-rem-status.is-pass {
+  color: #047857;
+}
+#printArea .ab-rem-status.is-retry {
+  color: #be123c;
+}
+#printArea .ab-rem-blank-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+#printArea .ab-rem-check-btn {
+  border: 1px solid #d97706;
+  background: #ffffff;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#printArea .ab-rem-check-btn:hover {
+  background: #d97706;
+  color: #ffffff;
+}
+#printArea .ab-rem-exp {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 12px;
+  color: #475569;
+}
+
 #printArea .ab-feedback-wrap {
   margin-top: 26px;
   border-top: 2px dashed #cbd5e1;
@@ -6081,7 +6316,9 @@
   #printArea .ab-gate-strip,
   #printArea .ab-bridge-card,
   #printArea .ab-feedback-toggle,
-  #printArea .ab-inline-edit-btn {
+  #printArea .ab-inline-edit-btn,
+  #printArea .ab-ans-actions,
+  #printArea .ab-rem-card {
     display: none !important;
   }
   #printArea .ab-paper-sheet.is-mode-print .ab-research-only {

@@ -131,7 +131,18 @@
         .replace(/&lt;/gi, '<')
         .replace(/&gt;/gi, '>')
         .replace(/&quot;/gi, '"')
-        .replace(/&#39;|&apos;/gi, "'")
+        .replace(/&#39;|&#x27;|&apos;/gi, "'")
+        .replace(/&ldquo;/gi, '“')
+        .replace(/&rdquo;/gi, '”')
+        .replace(/&lsquo;/gi, '‘')
+        .replace(/&rsquo;/gi, '’')
+        .replace(/&mdash;/gi, '—')
+        .replace(/&ndash;/gi, '–')
+        .replace(/&hellip;/gi, '…')
+        .replace(/&middot;/gi, '·')
+        .replace(/&rarr;/gi, '→')
+        .replace(/&larr;/gi, '←')
+        .replace(/&harr;/gi, '↔')
         .replace(/&times;/gi, '×')
         .replace(/&divide;/gi, '÷')
         .replace(/&le;/gi, '≤')
@@ -139,6 +150,14 @@
         .replace(/&ne;/gi, '≠')
         .replace(/&deg;/gi, '°')
         .replace(/&plusmn;/gi, '±')
+        .replace(/&#x([0-9a-fA-F]+);/g, (m, hex) => {
+          const cp = parseInt(hex, 16);
+          return (cp > 0 && cp <= 0x10FFFF) ? String.fromCodePoint(cp) : m;
+        })
+        .replace(/&#(\d+);/g, (m, dec) => {
+          const cp = parseInt(dec, 10);
+          return (cp > 0 && cp <= 0x10FFFF) ? String.fromCodePoint(cp) : m;
+        })
         .replace(/&amp;/gi, '&');
     }
 
@@ -157,39 +176,44 @@
       return `<m:r>${sty}<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:eastAsia="宋体" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr><m:t xml:space="preserve">${escXml(text)}</m:t></m:r>`;
     }
 
+    function ommlEnsureSlot(xml) {
+      return (xml && String(xml).trim()) ? xml : ommlRun('\u200B', true);
+    }
+
     function ommlSup(baseXml, supXml) {
-      return `<m:sSup><m:sSupPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:sSupPr><m:e>${baseXml}</m:e><m:sup>${supXml}</m:sup></m:sSup>`;
+      return `<m:sSup><m:sSupPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:sSupPr><m:e>${ommlEnsureSlot(baseXml)}</m:e><m:sup>${ommlEnsureSlot(supXml)}</m:sup></m:sSup>`;
     }
 
     function ommlSub(baseXml, subXml) {
-      return `<m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:sSubPr><m:e>${baseXml}</m:e><m:sub>${subXml}</m:sub></m:sSub>`;
+      return `<m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:sSubPr><m:e>${ommlEnsureSlot(baseXml)}</m:e><m:sub>${ommlEnsureSlot(subXml)}</m:sub></m:sSub>`;
     }
 
     function ommlSubSup(baseXml, subXml, supXml) {
-      return `<m:sSubSup><m:sSubSupPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:sSubSupPr><m:e>${baseXml}</m:e><m:sub>${subXml}</m:sub><m:sup>${supXml}</m:sup></m:sSubSup>`;
+      return `<m:sSubSup><m:sSubSupPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:sSubSupPr><m:e>${ommlEnsureSlot(baseXml)}</m:e><m:sub>${ommlEnsureSlot(subXml)}</m:sub><m:sup>${ommlEnsureSlot(supXml)}</m:sup></m:sSubSup>`;
     }
 
     function ommlRad(radicandXml, degXml = '') {
-      if (degXml) {
-        return `<m:rad><m:radPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:radPr><m:deg>${degXml}</m:deg><m:e>${radicandXml}</m:e></m:rad>`;
+      const safeRad = ommlEnsureSlot(radicandXml);
+      if (degXml && String(degXml).trim()) {
+        return `<m:rad><m:radPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:radPr><m:deg>${degXml}</m:deg><m:e>${safeRad}</m:e></m:rad>`;
       }
-      return `<m:rad><m:radPr><m:degHide m:val="1"/><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:radPr><m:deg/><m:e>${radicandXml}</m:e></m:rad>`;
+      return `<m:rad><m:radPr><m:degHide m:val="1"/><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:radPr><m:deg/><m:e>${safeRad}</m:e></m:rad>`;
     }
 
     function ommlFrac(numXml, denXml) {
-      return `<m:f><m:fPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:fPr><m:num>${numXml}</m:num><m:den>${denXml}</m:den></m:f>`;
+      return `<m:f><m:fPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:fPr><m:num>${ommlEnsureSlot(numXml)}</m:num><m:den>${ommlEnsureSlot(denXml)}</m:den></m:f>`;
     }
 
     function ommlDelim(begChr, endChr, innerXml) {
-      return `<m:d><m:dPr><m:begChr m:val="${escXml(begChr)}"/><m:endChr m:val="${escXml(endChr)}"/><m:grow m:val="1"/><m:shp m:val="match"/><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:dPr><m:e>${innerXml}</m:e></m:d>`;
+      return `<m:d><m:dPr><m:begChr m:val="${escXml(begChr)}"/><m:endChr m:val="${escXml(endChr)}"/><m:grow m:val="1"/><m:shp m:val="match"/><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:dPr><m:e>${ommlEnsureSlot(innerXml)}</m:e></m:d>`;
     }
 
     function ommlBar(baseXml, pos = 'top') {
-      return `<m:bar><m:barPr><m:pos m:val="${escXml(pos)}"/><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:barPr><m:e>${baseXml}</m:e></m:bar>`;
+      return `<m:bar><m:barPr><m:pos m:val="${escXml(pos)}"/><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:barPr><m:e>${ommlEnsureSlot(baseXml)}</m:e></m:bar>`;
     }
 
     function ommlLimUpp(baseXml, limXml) {
-      return `<m:limUpp><m:limUppPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:limUppPr><m:e>${baseXml}</m:e><m:lim>${limXml}</m:lim></m:limUpp>`;
+      return `<m:limUpp><m:limUppPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></m:ctrlPr></m:limUppPr><m:e>${ommlEnsureSlot(baseXml)}</m:e><m:lim>${ommlEnsureSlot(limXml)}</m:lim></m:limUpp>`;
     }
 
     function ommlCases(rowsXml) {
@@ -506,6 +530,9 @@
         .replace(/\\Box(?![a-zA-Z])\s*/g, '□')
         .replace(/\\underbrace\{([^{}]*)\}_\{([^{}]*)\}/g, '$1（共 $2）')
         .replace(/\\underbrace\{([^{}]*)\}/g, '$1')
+        .replace(/_\{\s*\^\{([^{}]*)\}\s*\}/g, '_{$1}')
+        .replace(/\^\{\s*\^(?:\{([^{}]*)\}|([0-9a-zA-Z+\-]+))\s*\}/g, '^{$1$2}')
+        .replace(/_\{\s*\}|\^\{\s*\}/g, '')
         .replace(/(?<!\\)\\[ \t]+/g, ' ')
         .trim();
 
@@ -717,11 +744,32 @@
             i++;
           }
         } else if (s[i] === '|') {
-          let k = s.indexOf('|', i + 1);
-          if (k > i + 1) {
-            const innerStr = s.slice(i + 1, k);
+          let matchBar = -1;
+          let bDepth = 0;
+          let pDepth = 0;
+          for (let scan = i + 1; scan < s.length; scan++) {
+            const ch = s[scan];
+            if (ch === '\\' && (s[scan + 1] === '{' || s[scan + 1] === '}' || s[scan + 1] === '|')) {
+              scan++;
+              continue;
+            }
+            if (ch === '{') bDepth++;
+            else if (ch === '}') {
+              bDepth--;
+              if (bDepth < 0) break;
+            } else if (ch === '(' || ch === '[') pDepth++;
+            else if (ch === ')' || ch === ']') {
+              pDepth--;
+              if (pDepth < 0) break;
+            } else if (ch === '|' && bDepth === 0 && pDepth === 0) {
+              matchBar = scan;
+              break;
+            }
+          }
+          if (matchBar > i + 1) {
+            const innerStr = s.slice(i + 1, matchBar);
             atoms.push(ommlDelim('|', '|', parseLatexInner(innerStr)));
-            i = k + 1;
+            i = matchBar + 1;
           } else {
             atoms.push(ommlRun('|'));
             i++;
@@ -799,6 +847,10 @@
             i++;
           }
           atoms.push(ommlRun(s.slice(start, i)));
+        } else if (/[\u3000-\u303F\u4E00-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/.test(s[i])) {
+          let start = i;
+          while (i < s.length && /[\u3000-\u303F\u4E00-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/.test(s[i])) i++;
+          atoms.push(ommlRun(s.slice(start, i), true));
         } else {
           atoms.push(ommlRun(s[i]));
           i++;
@@ -854,8 +906,23 @@
       return xml;
     }
 
+    // 仅匹配语法合法的真实 HTML 标签（要求标签名后紧跟空白属性、/ 或 >），
+    // 绝不误吞数学不等式如 $a<b$...$c>d$ 或 <10、<c_{铝} 等小于号文本
+    const SAFE_BLOCK_END_HTML_RE = /<\/(?:p|li|h[1-6]|tr|blockquote|pre|section|article|header|footer|figure|figcaption)\s*>/gi;
+    const SAFE_HR_HTML_RE = /<hr(?:\s+[^<>]*?)?\s*\/?>/gi;
+    const SAFE_STRIP_ALL_HTML_RE = /<\/?(?:span|div|p|b|strong|i|em|u|s|del|ins|sub|sup|font|small|big|center|blockquote|pre|code|ul|ol|li|h[1-6]|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|a|hr|section|article|header|footer|nav|main|figure|figcaption|label)(?:\s+[^<>]*?)?\s*\/?>/gi;
+    // 保留 <b>/<strong>/<u> 供 Word run 级加粗与下划线渲染，其余非图片标签安全剥离
+    const SAFE_STRIP_EXCEPT_INLINE_FMT_RE = /<\/?(?:span|div|p|i|em|s|del|ins|font|small|big|center|blockquote|pre|code|ul|ol|li|h[1-6]|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|a|hr|section|article|header|footer|nav|main|figure|figcaption|label)(?:\s+[^<>]*?)?\s*\/?>/gi;
+
+    function convertHtmlSubSupToMath(str) {
+      return String(str)
+        .replace(/<sup(?:\s+[^<>]*?)?>([^{}<>$]+)<\/sup>/gi, (_, inner) => `$^{${inner.trim()}}$`)
+        .replace(/<sub(?:\s+[^<>]*?)?>([^{}<>$]+)<\/sub>/gi, (_, inner) => `$_{${inner.trim()}}$`)
+        .replace(/<\/?(?:sub|sup)(?:\s+[^<>]*?)?>/gi, '');
+    }
+
     function splitHtmlBlocks(htmlStr) {
-      let s = String(htmlStr)
+      let s = convertHtmlSubSupToMath(htmlStr)
         .replace(/<div\s+class=['"][^'"]*grid[^'"]*['"][^>]*>([\s\S]*?)<\/div>\s*<\/div>/g, (match) => {
           const items = [];
           const re = /<div>([\s\S]*?)<\/div>/g;
@@ -873,27 +940,33 @@
           return match;
         })
         .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<\/div>\s*<div[^>]*>/gi, '\n')
-        .replace(/<div[^>]*>/gi, '\n')
-        .replace(/<\/div>/gi, '')
-        .replace(/<\/?(?:span|div|p|b|strong|i|em|u|s|del|ins|sub|sup|font|small|big|center|blockquote|pre|code|ul|ol|li|h[1-6]|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|a|hr|section|article|header|footer|nav|main|figure|figcaption|label)\b[^>]*>/gi, '');
+        .replace(SAFE_HR_HTML_RE, '\n')
+        .replace(SAFE_BLOCK_END_HTML_RE, '\n')
+        .replace(/<\/div>\s*<div(?:\s+[^<>]*?)?>/gi, '\n')
+        .replace(/<div(?:\s+[^<>]*?)?>/gi, '\n')
+        .replace(/<\/div\s*>/gi, '')
+        .replace(SAFE_STRIP_ALL_HTML_RE, '');
       return s.split('\n').map(l => l.trim()).filter(Boolean);
     }
 
+    // 注意：不在段落级输出 <w:keepNext/> / <w:keepLines/>，
+    // 因为中文版 Word 默认开启段落标记时会在任何含分页控制属性的段落题号前渲染黑色小方块 ▪，
+    // 且串联 keepNext 会导致带图题或选择题整块跨页留出大片空白。
     function makeParagraph(runsXml, pOpts = {}) {
       const align = pOpts.align ? `<w:jc w:val="${pOpts.align}"/>` : '';
       const textAlign = pOpts.textAlign ? `<w:textAlignment w:val="${pOpts.textAlign}"/>` : '';
       const before = pOpts.before !== undefined ? ` w:before="${pOpts.before}"` : ' w:before="60"';
       const after = pOpts.after !== undefined ? ` w:after="${pOpts.after}"` : ' w:after="60"';
       const line = pOpts.line || 320;
-      const indent = pOpts.indent ? `<w:ind w:left="${pOpts.indent}"/>` : '';
-      const keepNext = pOpts.keepNext ? '<w:keepNext/>' : '';
+      const indent = pOpts.indent
+        ? `<w:ind w:left="${pOpts.indent}"${pOpts.hanging ? ` w:hanging="${pOpts.hanging}"` : ''}/>`
+        : '';
       const borderBottom = pOpts.borderBottom ? `<w:pBdr><w:bottom w:val="${pOpts.borderBottom}" w:sz="6" w:space="4" w:color="333333"/></w:pBdr>` : '';
-      return `<w:p><w:pPr>${keepNext}${borderBottom}<w:spacing${before}${after} w:line="${line}" w:lineRule="auto"/>${indent}${align}${textAlign}</w:pPr>${runsXml}</w:p>`;
+      return `<w:p><w:pPr>${borderBottom}<w:spacing${before}${after} w:line="${line}" w:lineRule="auto"/>${indent}${align}${textAlign}</w:pPr>${runsXml}</w:p>`;
     }
 
     function makeDrawingXml(rId, cx = '2232000', cy = '600923', docPrId = 1) {
-      return `<w:r><w:drawing><wp:inline xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${docPrId}" name="Picture ${docPrId}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${docPrId}" name="image${docPrId}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"/></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+      return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${docPrId}" name="Picture ${docPrId}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${docPrId}" name="image${docPrId}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"/></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
     }
 
     function base64ToUint8Array(b64) {
@@ -905,9 +978,9 @@
     }
 
     function getImageDimensionsFromBytes(bytes) {
-      if (!bytes || bytes.length < 24) return null;
+      if (!bytes || bytes.length < 16) return null;
       // PNG: 89 50 4E 47 0D 0A 1A 0A, IHDR width/height at offset 16..23
-      if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
+      if (bytes.length >= 24 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
         const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
         const width = view.getUint32(16, false);
         const height = view.getUint32(20, false);
@@ -920,29 +993,61 @@
         const height = view.getUint16(8, true);
         if (width > 0 && height > 0) return { width, height };
       }
-      // JPEG: FF D8 ... SOF0/SOF1/SOF2/SOF3
+      // WebP: RIFF....WEBP (VP8 / VP8L / VP8X)
+      if (bytes.length >= 30
+        && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46
+        && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) {
+        const chunk = String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15]);
+        if (chunk === 'VP8X') {
+          const width = 1 + (bytes[24] | (bytes[25] << 8) | (bytes[26] << 16));
+          const height = 1 + (bytes[27] | (bytes[28] << 8) | (bytes[29] << 16));
+          if (width > 0 && height > 0) return { width, height };
+        } else if (chunk === 'VP8 ' && bytes[23] === 0x9D && bytes[24] === 0x01 && bytes[25] === 0x2A) {
+          const width = (bytes[26] | (bytes[27] << 8)) & 0x3FFF;
+          const height = (bytes[28] | (bytes[29] << 8)) & 0x3FFF;
+          if (width > 0 && height > 0) return { width, height };
+        } else if (chunk === 'VP8L' && bytes[20] === 0x2F) {
+          const b0 = bytes[21], b1 = bytes[22], b2 = bytes[23], b3 = bytes[24];
+          const width = 1 + (((b1 & 0x3F) << 8) | b0);
+          const height = 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | ((b1 & 0xC0) >> 6));
+          if (width > 0 && height > 0) return { width, height };
+        }
+      }
+      // JPEG: FF D8 ... SOF0..SOF15 (supports 0xFF fill bytes & standalone markers)
       if (bytes[0] === 0xFF && bytes[1] === 0xD8) {
         let offset = 2;
-        while (offset + 8 < bytes.length) {
-          if (bytes[offset] !== 0xFF) break;
-          const marker = bytes[offset + 1];
+        while (offset + 4 < bytes.length) {
+          if (bytes[offset] !== 0xFF) { offset++; continue; }
+          while (offset < bytes.length && bytes[offset] === 0xFF) offset++;
+          if (offset >= bytes.length) break;
+          const marker = bytes[offset++];
           if (marker === 0xD9 || marker === 0xDA) break;
-          if (marker >= 0xC0 && marker <= 0xC3) {
-            const height = (bytes[offset + 5] << 8) | bytes[offset + 6];
-            const width = (bytes[offset + 7] << 8) | bytes[offset + 8];
-            if (width > 0 && height > 0) return { width, height };
+          if (marker === 0x00 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD8)) continue;
+          if (offset + 2 > bytes.length) break;
+          const segLen = (bytes[offset] << 8) | bytes[offset + 1];
+          if (segLen < 2) break;
+          if (marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC) {
+            if (offset + 7 <= bytes.length) {
+              const height = (bytes[offset + 3] << 8) | bytes[offset + 4];
+              const width = (bytes[offset + 5] << 8) | bytes[offset + 6];
+              if (width > 0 && height > 0) return { width, height };
+            }
             break;
           }
-          const segLen = (bytes[offset + 2] << 8) | bytes[offset + 3];
-          if (segLen < 2) break;
-          offset += 2 + segLen;
+          offset += segLen;
         }
       }
       return null;
     }
 
     function detectImageExtensionFromBytes(bytes, src = '') {
-      if (bytes && bytes.length >= 4) {
+      if (bytes && bytes.length >= 12) {
+        if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) return 'png';
+        if (bytes[0] === 0xFF && bytes[1] === 0xD8) return 'jpeg';
+        if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46) return 'gif';
+        if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46
+          && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) return 'webp';
+      } else if (bytes && bytes.length >= 4) {
         if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) return 'png';
         if (bytes[0] === 0xFF && bytes[1] === 0xD8) return 'jpeg';
         if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46) return 'gif';
@@ -950,6 +1055,7 @@
       const lower = String(src || '').toLowerCase();
       if (lower.includes('image/jpeg') || lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'jpeg';
       if (lower.includes('image/gif') || lower.endsWith('.gif')) return 'gif';
+      if (lower.includes('image/webp') || lower.endsWith('.webp')) return 'webp';
       return 'png';
     }
 
@@ -1081,8 +1187,35 @@
 
       // 1. Collect only images actually needed for the current paper
       window._wordImageBytesCache = window._wordImageBytesCache || new Map();
+      window._wordSvgLogicalDimsCache = window._wordSvgLogicalDimsCache || new Map();
       const imageBufferCache = new Map();
+      const svgLogicalDimsCache = window._wordSvgLogicalDimsCache;
       const imageSrcList = new Set();
+
+      function parseSvgIntrinsicDimensions(svgDataUri) {
+        try {
+          if (typeof svgDataUri !== 'string' || !svgDataUri.startsWith('data:image/svg+xml')) return null;
+          const comma = svgDataUri.indexOf(',');
+          if (comma === -1) return null;
+          const meta = svgDataUri.slice(0, comma);
+          const body = svgDataUri.slice(comma + 1);
+          const svgText = meta.includes(';base64') ? atob(body) : decodeURIComponent(body);
+          if (!svgText) return null;
+          const vb = svgText.match(/viewBox=["']([^"']+)["']/i);
+          if (vb) {
+            const nums = vb[1].trim().split(/[\s,]+/).map(Number);
+            if (nums.length === 4 && nums[2] > 0 && nums[3] > 0) {
+              return { width: Math.round(nums[2]), height: Math.round(nums[3]) };
+            }
+          }
+          const wm = svgText.match(/\bwidth=["']([\d.]+)/i);
+          const hm = svgText.match(/\bheight=["']([\d.]+)/i);
+          if (wm && hm && Number(wm[1]) > 0 && Number(hm[1]) > 0) {
+            return { width: Math.round(Number(wm[1])), height: Math.round(Number(hm[1])) };
+          }
+        } catch (_) {}
+        return null;
+      }
 
       function collectSrcs(text) {
         if (!text) return;
@@ -1116,15 +1249,19 @@
         });
       }
 
-      async function rasterizeSvgDataUriToPngBytes(svgDataUri) {
+      async function rasterizeSvgDataUriToPngBytes(svgDataUri, srcKey = '') {
+        const vbDims = parseSvgIntrinsicDimensions(svgDataUri);
         return new Promise((resolve) => {
           try {
             const img = new Image();
             img.onload = () => {
               try {
+                const logicalW = Math.max(40, Math.round((vbDims && vbDims.width) || img.naturalWidth || img.width || 360));
+                const logicalH = Math.max(24, Math.round((vbDims && vbDims.height) || img.naturalHeight || img.height || 200));
+                if (srcKey) svgLogicalDimsCache.set(srcKey, { width: logicalW, height: logicalH });
                 const scale = 2;
-                const w = Math.max(120, Math.round((img.naturalWidth || img.width || 460) * scale));
-                const h = Math.max(80, Math.round((img.naturalHeight || img.height || 240) * scale));
+                const w = logicalW * scale;
+                const h = logicalH * scale;
                 const canvas = document.createElement('canvas');
                 canvas.width = w;
                 canvas.height = h;
@@ -1152,7 +1289,7 @@
         const mapped = window.IMAGE_BASE64_MAP && (window.IMAGE_BASE64_MAP[cleanKey] || window.IMAGE_BASE64_MAP[src]);
         const dataUri = mapped || (src.startsWith('data:image/') ? src : null);
         if (dataUri && dataUri.startsWith('data:image/svg+xml')) {
-          return await rasterizeSvgDataUriToPngBytes(dataUri);
+          return await rasterizeSvgDataUriToPngBytes(dataUri, src);
         }
         if (dataUri && dataUri.startsWith('data:image/')) {
           const m = dataUri.match(/data:image\/[^;]+;base64,([A-Za-z0-9+/=]+)/);
@@ -1187,7 +1324,7 @@
                 if (ct.includes('svg') || src.toLowerCase().endsWith('.svg')) {
                   const svgTxt = await res.text();
                   const svgUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgTxt);
-                  const pngBytes = await rasterizeSvgDataUriToPngBytes(svgUri);
+                  const pngBytes = await rasterizeSvgDataUriToPngBytes(svgUri, src);
                   if (pngBytes) {
                     window._wordImageBytesCache.set(src, pngBytes);
                     imageBufferCache.set(src, pngBytes);
@@ -1272,7 +1409,7 @@
             cy = Math.round(cy * up);
           }
         } else {
-          const dims = getImageDimensionsFromBytes(imgBytes);
+          const dims = svgLogicalDimsCache.get(src) || getImageDimensionsFromBytes(imgBytes);
           const styleWidthM = imgTag.match(/(?:max-)?width\s*:\s*(\d+)px/i);
           if (styleWidthM) {
             cx = parseInt(styleWidthM[1], 10) * 9525;
@@ -1306,9 +1443,104 @@
         return makeDrawingXml(rId, String(cx), String(cy), idNum);
       }
 
+      const qContentIndent = isDouble ? 360 : 420;
+
+      // 将题库中未带下划线的多空格填空位（4+ 连续空格）规范化为填空横线，
+      // 自动排除并排枚举项间距（如 "① ...    ② ..."、"甲：...     乙：..."、"A. ...    B. ..."、"（   ①   ）"）
+      function normalizeUnlinedSpaceBlanks(plainText, isChoiceQuestion = false) {
+        let s = String(plainText || '');
+        if (isChoiceQuestion) {
+          s = s.replace(/ {3,}(?=[（(][\s\u00A0\u3000]*[）)])/g, '');
+        }
+        // 保护括号内带圈序号如（   ①   ）
+        const protectedTokens = [];
+        s = s.replace(/[（(][ \t]*[①-⑳][ \t]*[）)]/g, (m) => {
+          const idx = protectedTokens.length;
+          protectedTokens.push(m);
+          return `@@PAREN_CIRC_${idx}@@`;
+        });
+        s = s.replace(/ {4,}/g, (spaces, offset, full) => {
+          const after = full.slice(offset + spaces.length).trimStart();
+          if (/^(?:[①-⑳]|[乙丙丁戊己][：:]|[A-F][.．、]|（[2-9]）|\([2-9]\)|[\u4e00-\u9fff]{2,6}集合[：:])/.test(after)) {
+            return spaces;
+          }
+          return '______';
+        });
+        s = s.replace(/(?<![A-Za-z0-9_])[_＿]{1,2}(?=\s*[（(](?:选填|填))/g, '______');
+        if (protectedTokens.length > 0) {
+          s = s.replace(/@@PAREN_CIRC_(\d+)@@/g, (_, idx) => protectedTokens[Number(idx)] || '');
+        }
+        return s;
+      }
+
+      // 合并半包裹上下标公式（如 S$_{2}$ -> $S_{2}$、R$_{1}$ -> $R_{1}$、c$_{铁}$ -> $c_{铁}$、
+      // S$_{\triangle ABC}$ -> $S_{\triangle ABC}$、cm$^{3}$ -> $\mathrm{cm}^{3}$、______$^{\circ}$ -> ______°），
+      // 消除同一题内公式斜体/正体割裂、中西文间距不一、\circ/\triangle 裸命令泄漏及零宽空格悬空上下标
+      function normalizeSegmentedMathTokens(seg) {
+        const rawParts = String(seg || '').split(/\$([^$]+)\$/g);
+        const tokens = [];
+        const pushPlain = (val) => {
+          if (!val) return;
+          if (tokens.length > 0 && !tokens[tokens.length - 1].isMath) {
+            tokens[tokens.length - 1].val += val;
+          } else {
+            tokens.push({ isMath: false, val });
+          }
+        };
+
+        for (let i = 0; i < rawParts.length; i++) {
+          if (i % 2 === 0) {
+            pushPlain(rawParts[i]);
+          } else {
+            const trimmed = rawParts[i].trim();
+            if (!trimmed) continue;
+            if (/^\^\s*(?:\{\s*(?:\\circ|°)\s*\}|\\circ|°)$/.test(trimmed)) {
+              pushPlain('°');
+            } else {
+              tokens.push({ isMath: true, val: trimmed });
+            }
+          }
+        }
+
+        for (let k = 0; k < tokens.length; k++) {
+          const cur = tokens[k];
+          if (!cur.isMath || !/^[_^]/.test(cur.val)) continue;
+          if (k > 0 && tokens[k - 1].isMath) {
+            tokens[k - 1].val = `{${tokens[k - 1].val}}${cur.val}`;
+            tokens.splice(k, 1);
+            k--;
+            continue;
+          }
+          if (k > 0 && !tokens[k - 1].isMath) {
+            const prev = tokens[k - 1].val;
+            if (cur.val.startsWith('^')) {
+              const unitM = prev.match(/^([\s\S]*?(?:^|[\d./·•\s\u00A0\u3000_＿)）]))(cm|dm|mm|km|nm|kg|mg|mL|ml|m|s|g|h)$/);
+              if (unitM) {
+                tokens[k - 1].val = unitM[1];
+                cur.val = `\\mathrm{${unitM[2]}}${cur.val}`;
+                if (!tokens[k - 1].val) {
+                  tokens.splice(k - 1, 1);
+                  k--;
+                }
+                continue;
+              }
+            }
+            const baseM = prev.match(/^([\s\S]*?)((?:Δ|ρ|η|μ)[A-Za-z]{0,3}|[A-Za-z]{1,4}|\d+(?:\.\d+)?)$/);
+            if (baseM) {
+              tokens[k - 1].val = baseM[1];
+              cur.val = `${baseM[2]}${cur.val}`;
+              if (!tokens[k - 1].val) {
+                tokens.splice(k - 1, 1);
+                k--;
+              }
+            }
+          }
+        }
+        return tokens;
+      }
+
       function textWithMathAndImgToRuns(text, opts = {}) {
         const sz = opts.sz || 21;
-        const bold = opts.bold ? '<w:b/><w:bCs/>' : '';
         const color = opts.color ? `<w:color w:val="${opts.color}"/>` : '';
         const font = opts.font || '宋体';
         const maxCx = opts.maxCx || defaultMaxCx;
@@ -1316,81 +1548,138 @@
         const minCx = opts.minCx || 0;
         const forceMinCx = Boolean(opts.forceMinCx);
         const blankToLine = Boolean(opts.blankToLine);
-        const rPr = `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="${font}" w:cs="Times New Roman"/>${bold}${color}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+        const isChoiceQuestion = Boolean(opts.isChoiceQuestion);
+        const enableSpaceBlank = opts.enableSpaceBlank !== false;
+        const useNativeBlankUnderline = opts.nativeBlankUnderline !== false;
+
+        const buildRPr = (isBold, isUnderline) => {
+          const boldXml = isBold ? '<w:b/><w:bCs/>' : '';
+          const uXml = isUnderline ? '<w:u w:val="single"/>' : '';
+          return `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="${font}" w:cs="Times New Roman"/>${boldXml}${uXml}${color}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+        };
+
+        const emitPlainTextWithBlanks = (rawPlain, isBold, isUnderline) => {
+          if (!rawPlain) return '';
+          const curRPr = buildRPr(isBold, isUnderline);
+          const blankRPr = buildRPr(isBold, true);
+          // 拆分为填空横线槽位（_{3,}）与普通文本片段，填空槽位输出 Word 原生单下划线不换行空白 run
+          const pieces = useNativeBlankUnderline ? String(rawPlain).split(/([_＿]{3,})/g) : [String(rawPlain)];
+          let out = '';
+          for (const piece of pieces) {
+            if (!piece) continue;
+            if (useNativeBlankUnderline && /^[_＿]{3,}$/.test(piece)) {
+              const blankUnits = Math.max(8, Math.min(24, Math.round(piece.length * 1.35)));
+              out += `<w:r>${blankRPr}<w:t xml:space="preserve">${'\u00A0'.repeat(blankUnits)}</w:t></w:r>`;
+              continue;
+            }
+            if (/[ \u00A0\u3000][○◯][ \u00A0\u3000]/.test(piece)) {
+              const circleSz = Math.max(36, sz + 14);
+              const boldXml = isBold ? '<w:b/><w:bCs/>' : '';
+              const circleRPr = `<w:rPr><w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:eastAsia="宋体" w:cs="宋体"/>${boldXml}${color}<w:sz w:val="${circleSz}"/><w:szCs w:val="${circleSz}"/><w:position w:val="-4"/></w:rPr>`;
+              const cParts = piece.split(/([ \u00A0\u3000]+[○◯][ \u00A0\u3000]+)/g);
+              for (const cp of cParts) {
+                if (!cp) continue;
+                if (/^[ \u00A0\u3000]+[○◯][ \u00A0\u3000]+$/.test(cp)) {
+                  out += `<w:r>${curRPr}<w:t xml:space="preserve"> </w:t></w:r><w:r>${circleRPr}<w:t xml:space="preserve">○</w:t></w:r><w:r>${curRPr}<w:t xml:space="preserve"> </w:t></w:r>`;
+                } else {
+                  out += `<w:r>${curRPr}<w:t xml:space="preserve">${escXml(cp)}</w:t></w:r>`;
+                }
+              }
+            } else {
+              out += `<w:r>${curRPr}<w:t xml:space="preserve">${escXml(piece)}</w:t></w:r>`;
+            }
+          }
+          return out;
+        };
 
         const normalizedText = String(text)
           .replace(/\$\$([^$]+)\$\$/g, (_, inner) => `$${inner}$`)
           .replace(/\$([^$]+)\$[ \t]*=([ \t]*(?:[（(]|_{2,}))/g, (_, inner, tail) => `$${inner}=$${tail}`);
-        const imgSplit = normalizedText.split(/(<img[^>]+>)/g);
+        const inlineSplit = normalizedText.split(/(<img\b[^>]*>|<\/?(?:b|strong|u)(?:\s+[^<>]*?)?>)/gi);
+        let boldDepth = opts.bold ? 1 : 0;
+        let underlineDepth = opts.underline ? 1 : 0;
         let xml = '';
-        for (const seg of imgSplit) {
+
+        for (const seg of inlineSplit) {
           if (!seg) continue;
-          if (seg.startsWith('<img')) {
+          const lowerSeg = seg.toLowerCase();
+          if (lowerSeg.startsWith('<img')) {
             xml += registerImageTag(seg, maxCx, maxCy, minCx, forceMinCx);
-          } else {
-            const parts = seg.split(/\$([^$]+)\$/g);
-            for (let i = 0; i < parts.length; i++) {
-              if (i % 2 === 0) {
-                let t = parts[i];
-                if (blankToLine) {
-                  t = t.replace(/[（(][\s\u00A0\u3000_＿]*[）)]/g, '______');
-                } else {
-                  t = t.replace(/[（(][\s\u00A0\u3000]*[）)]/g, '（\u2060\u3000\u3000\u2060）');
-                }
-                t = t
-                  .replace(/([\u4e00-\u9fff：，。；])[ \t]+(_{3,})/g, '$1$2')
-                  .replace(/(_{3,})[ \t]+([，。；？！、%])/g, '$1$2');
-                if (t) {
-                  if (/[ \u00A0\u3000][○◯][ \u00A0\u3000]/.test(t)) {
-                    const circleSz = Math.max(36, sz + 14);
-                    const circleRPr = `<w:rPr><w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:eastAsia="宋体" w:cs="宋体"/>${bold}${color}<w:sz w:val="${circleSz}"/><w:szCs w:val="${circleSz}"/><w:position w:val="-4"/></w:rPr>`;
-                    const cParts = t.split(/([ \u00A0\u3000]+[○◯][ \u00A0\u3000]+)/g);
-                    for (const cp of cParts) {
-                      if (!cp) continue;
-                      if (/^[ \u00A0\u3000]+[○◯][ \u00A0\u3000]+$/.test(cp)) {
-                        xml += `<w:r>${rPr}<w:t xml:space="preserve"> </w:t></w:r><w:r>${circleRPr}<w:t xml:space="preserve">○</w:t></w:r><w:r>${rPr}<w:t xml:space="preserve"> </w:t></w:r>`;
-                      } else {
-                        xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(cp)}</w:t></w:r>`;
-                      }
-                    }
-                  } else {
-                    xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(t)}</w:t></w:r>`;
-                  }
-                }
-              } else {
-                let expr = parts[i].trim();
-                if (/^[+\-=±]+$/.test(expr)) {
-                  xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(expr)}</w:t></w:r>`;
-                  continue;
-                }
-                const pureSupM = expr.match(/^\^(?:\{([^{}]+)\}|([0-9a-zA-Z+\-]+))$/);
-                if (pureSupM) {
-                  const supTxt = (pureSupM[1] || pureSupM[2] || '').trim();
-                  const supRPr = rPr.replace('</w:rPr>', '<w:vertAlign w:val="superscript"/></w:rPr>');
-                  xml += `<w:r>${supRPr}<w:t xml:space="preserve">${escXml(supTxt)}</w:t></w:r>`;
-                  continue;
-                }
-                const pureSubM = expr.match(/^_(?:\{([^{}]+)\}|([0-9a-zA-Z]+))$/);
-                if (pureSubM) {
-                  const subTxt = (pureSubM[1] || pureSubM[2] || '').trim();
-                  const subRPr = rPr.replace('</w:rPr>', '<w:vertAlign w:val="subscript"/></w:rPr>');
-                  xml += `<w:r>${subRPr}<w:t xml:space="preserve">${escXml(subTxt)}</w:t></w:r>`;
-                  continue;
-                }
-                const prevPlain = i > 0 ? parts[i - 1] : '';
-                if (/^m\s*\^(?:\{[23]\}|[23])$/.test(expr) && /[）)_＿0-9\s\u00A0\u3000]$/.test(prevPlain)) {
-                  expr = expr.replace(/^m/, '\\mathrm{m}');
-                } else if (/^\d+(?:\.\d+)?\s*m(?:\s*(?:\\times|×)\s*\d+(?:\.\d+)?\s*m)*$/.test(expr)) {
-                  expr = expr.replace(/(\d+(?:\.\d+)?\s*)m/g, '$1\\mathrm{m}');
-                }
-                let prefixText = '';
-                if (expr.startsWith('=')) {
-                  prefixText = ' = ';
-                  expr = expr.slice(1).trim();
-                }
-                if (prefixText) xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(prefixText)}</w:t></w:r>`;
-                if (expr) xml += latexToOmml(expr);
+            continue;
+          }
+          if (/^<(?:b|strong)(?:\s|>)/.test(lowerSeg)) {
+            boldDepth++;
+            continue;
+          }
+          if (lowerSeg === '</b>' || lowerSeg === '</strong>') {
+            boldDepth = Math.max(opts.bold ? 1 : 0, boldDepth - 1);
+            continue;
+          }
+          if (/^<u(?:\s|>)/.test(lowerSeg)) {
+            underlineDepth++;
+            continue;
+          }
+          if (lowerSeg === '</u>') {
+            underlineDepth = Math.max(opts.underline ? 1 : 0, underlineDepth - 1);
+            continue;
+          }
+
+          const isBold = boldDepth > 0;
+          const isUnderline = underlineDepth > 0;
+          const rPr = buildRPr(isBold, isUnderline);
+          const tokens = normalizeSegmentedMathTokens(seg);
+
+          for (let i = 0; i < tokens.length; i++) {
+            const tok = tokens[i];
+            if (!tok.isMath) {
+              let t = tok.val;
+              if (enableSpaceBlank) {
+                t = normalizeUnlinedSpaceBlanks(t, isChoiceQuestion);
               }
+              if (blankToLine) {
+                t = t.replace(/[（(][\s\u00A0\u3000_＿]*[）)]/g, '______');
+              } else {
+                t = t.replace(/[（(][\s\u00A0\u3000]*[）)]/g, '（\u2060\u3000\u3000\u2060）');
+              }
+              t = t
+                .replace(/([\u4e00-\u9fff：，。；])[ \t]+([_＿]{3,})/g, '$1$2')
+                .replace(/([_＿]{3,})[ \t]+([，。；？！、%])/g, '$1$2');
+              if (t) {
+                xml += emitPlainTextWithBlanks(t, isBold, isUnderline);
+              }
+            } else {
+              let expr = tok.val.trim();
+              if (/^[+\-=±]+$/.test(expr)) {
+                xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(expr)}</w:t></w:r>`;
+                continue;
+              }
+              const pureSupM = expr.match(/^\^(?:\{([^{}\\]+)\}|([0-9a-zA-Z+\-]+))$/);
+              if (pureSupM) {
+                const supTxt = (pureSupM[1] || pureSupM[2] || '').trim();
+                const supRPr = rPr.replace('</w:rPr>', '<w:vertAlign w:val="superscript"/></w:rPr>');
+                xml += `<w:r>${supRPr}<w:t xml:space="preserve">${escXml(supTxt)}</w:t></w:r>`;
+                continue;
+              }
+              const pureSubM = expr.match(/^_(?:\{([^{}\\]+)\}|([0-9a-zA-Z]+))$/);
+              if (pureSubM) {
+                const subTxt = (pureSubM[1] || pureSubM[2] || '').trim();
+                const subRPr = rPr.replace('</w:rPr>', '<w:vertAlign w:val="subscript"/></w:rPr>');
+                xml += `<w:r>${subRPr}<w:t xml:space="preserve">${escXml(subTxt)}</w:t></w:r>`;
+                continue;
+              }
+              const prevPlain = (i > 0 && !tokens[i - 1].isMath) ? tokens[i - 1].val : '';
+              if (/^m\s*\^(?:\{[23]\}|[23])$/.test(expr) && /[）)_＿0-9\s\u00A0\u3000]$/.test(prevPlain)) {
+                expr = expr.replace(/^m/, '\\mathrm{m}');
+              } else if (/^\d+(?:\.\d+)?\s*m(?:\s*(?:\\times|×)\s*\d+(?:\.\d+)?\s*m)*$/.test(expr)) {
+                expr = expr.replace(/(\d+(?:\.\d+)?\s*)m/g, '$1\\mathrm{m}');
+              }
+              let prefixText = '';
+              if (expr.startsWith('=')) {
+                prefixText = ' = ';
+                expr = expr.slice(1).trim();
+              }
+              if (prefixText) xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXml(prefixText)}</w:t></w:r>`;
+              if (expr) xml += latexToOmml(expr);
             }
           }
         }
@@ -1398,7 +1687,7 @@
       }
 
       function splitHtmlLinesPreserveImg(htmlStr) {
-        let s = String(htmlStr)
+        let s = convertHtmlSubSupToMath(htmlStr)
           .replace(/<div\s+class=['"][^'"]*grid[^'"]*['"][^>]*>([\s\S]*?)<\/div>\s*<\/div>/g, (match) => {
             const items = [];
             const re = /<div>([\s\S]*?)<\/div>/g;
@@ -1416,10 +1705,12 @@
             return match;
           })
           .replace(/<br\s*\/?>/gi, '\n')
-          .replace(/<\/div>\s*<div[^>]*>/gi, '\n')
-          .replace(/<div[^>]*>/gi, '\n')
-          .replace(/<\/div>/gi, '')
-          .replace(/<\/?(?:span|div|p|b|strong|i|em|u|s|del|ins|sub|sup|font|small|big|center|blockquote|pre|code|ul|ol|li|h[1-6]|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|a|hr|section|article|header|footer|nav|main|figure|figcaption|label)\b[^>]*>/gi, '');
+          .replace(SAFE_HR_HTML_RE, '\n')
+          .replace(SAFE_BLOCK_END_HTML_RE, '\n')
+          .replace(/<\/div>\s*<div(?:\s+[^<>]*?)?>/gi, '\n')
+          .replace(/<div(?:\s+[^<>]*?)?>/gi, '\n')
+          .replace(/<\/div\s*>/gi, '')
+          .replace(SAFE_STRIP_EXCEPT_INLINE_FMT_RE, '');
         s = decodeHtmlEntities(s);
         return s.split('\n').map(l => l.trim()).filter(Boolean);
       }
@@ -1437,7 +1728,7 @@
           }
         }
         if (cells.length < 2 || cells.length > 6) return null;
-        const optionLabelRe = /^\s*(?:<[^>]+>\s*)*([A-F])[.．、]/;
+        const optionLabelRe = /^\s*(?:<[a-zA-Z][^>]*>\s*)*([A-F])[.．、]/;
         const labels = [];
         for (const c of cells) {
           const m = c.match(optionLabelRe);
@@ -1476,7 +1767,7 @@
         });
 
         const totalTblW = isDouble ? 6400 : 8400;
-        const tblInd = isDouble ? 240 : 360;
+        const tblInd = qContentIndent;
         const baseColW = Math.floor(totalTblW / maxCols);
         const tblGridXml = `<w:tblGrid>${Array.from({ length: maxCols }, () => `<w:gridCol w:w="${baseColW}"/>`).join('')}</w:tblGrid>`;
         let rowsXml = '';
@@ -1500,7 +1791,7 @@
           rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellsXml}</w:tr>`;
         }
 
-        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:left w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:right w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="64748B"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
+        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:left w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:right w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="64748B"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="64748B"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
       }
 
       function tryMakeMultiExprGridTable(line, textOpts) {
@@ -1516,7 +1807,7 @@
         const maxW = Math.max(...exprs.map(estimateOptionVisualWidth));
         const cols = isDouble ? (maxW > 18 ? 1 : 2) : (exprs.length <= 3 && maxW <= 26 ? exprs.length : 2);
         const totalTblW = isDouble ? 6600 : 9000;
-        const tblInd = isDouble ? 240 : 360;
+        const tblInd = qContentIndent;
         const colWidth = Math.floor(totalTblW / cols);
         const tblGridXml = `<w:tblGrid>${Array.from({ length: cols }, () => `<w:gridCol w:w="${colWidth}"/>`).join('')}</w:tblGrid>`;
         let rowsXml = '';
@@ -1532,12 +1823,30 @@
           }
           rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellsXml}</w:tr>`;
         }
-        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
+        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
+      }
+
+      function lineIsStandaloneImagesOnly(lineStr) {
+        const rest = String(lineStr || '').replace(/<img\b[^>]*>/gi, '').replace(/<\/?(?:b|strong|u)(?:\s+[^<>]*?)?>/gi, '').trim();
+        return Boolean(/<img\b/i.test(lineStr) && rest === '');
+      }
+
+      function subLineNeedsWrittenSteps(lineStr, blankToLine = false) {
+        const plain = String(lineStr || '').replace(/<img\b[^>]*>/gi, '').replace(SAFE_STRIP_ALL_HTML_RE, '').trim();
+        if (!/^[（(]\s*[1-9]\s*[）)]/.test(plain)) return false;
+        const normalized = normalizeUnlinedSpaceBlanks(plain, false);
+        const hasFillSlot = /[_＿]{3,}/.test(normalized) || (blankToLine && /[（(][\s\u00A0\u3000_＿]*[）)]/.test(normalized));
+        if (!hasFillSlot) return true;
+        return /求|计算|解答|证明|解方程|化简|简述|说明理由|为什么|推导/.test(normalized);
       }
 
       function renderRichContentToWordXml(htmlStr, firstPrefixXml = '', firstSuffixText = '', textOpts = { sz: 21 }, pOpts = {}) {
         const subQBlankLines = pOpts.subQuestionBlankLines || 0;
-        const blocks = String(htmlStr).split(/(<table[\s\S]*?<\/table>)/gi);
+        const subIndent = pOpts.subIndent || qContentIndent;
+        const firstPOpts = pOpts.hangingFirst
+          ? { ...pOpts, indent: subIndent, hanging: subIndent }
+          : pOpts;
+        const blocks = String(htmlStr || '').split(/(<table[\s\S]*?<\/table>)/gi);
         let outXml = '';
         let usedFirst = false;
 
@@ -1545,33 +1854,33 @@
           if (!blk || !blk.trim()) continue;
           if (blk.trim().toLowerCase().startsWith('<table')) {
             if (!usedFirst && (firstPrefixXml || firstSuffixText)) {
-              outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(firstSuffixText, textOpts), pOpts);
+              outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(firstSuffixText, textOpts), firstPOpts);
               usedFirst = true;
             }
             outXml += htmlTableToWordTbl(blk);
           } else {
             const lines = splitHtmlLinesPreserveImg(blk);
             for (let i = 0; i < lines.length; i++) {
-              const nextLineIsImg = (i + 1 < lines.length) && lines[i + 1].trim().startsWith('<img');
-              const lineKeepNext = Boolean(pOpts.keepNext || nextLineIsImg);
+              const standaloneImg = lineIsStandaloneImagesOnly(lines[i]);
+              const lineTextOpts = standaloneImg ? textOpts : { ...textOpts, minCx: 0, forceMinCx: false };
               if (!usedFirst) {
-                if (firstPrefixXml && lines[i].trim().startsWith('<img')) {
-                  outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(firstSuffixText, textOpts), { ...pOpts, keepNext: true });
-                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: 360, before: 20, after: 20, keepNext: lineKeepNext });
+                if (firstPrefixXml && standaloneImg) {
+                  outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(firstSuffixText, lineTextOpts), firstPOpts);
+                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: subIndent, hanging: 0, before: 30, after: 30 });
                 } else {
                   const lineStr = lines[i] + (firstSuffixText ? ` ${firstSuffixText}` : '');
-                  outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(lineStr, textOpts), { ...pOpts, keepNext: lineKeepNext });
+                  outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(lineStr, lineTextOpts), firstPOpts);
                 }
                 usedFirst = true;
               } else {
-                const multiExprTbl = tryMakeMultiExprGridTable(lines[i], textOpts);
+                const multiExprTbl = tryMakeMultiExprGridTable(lines[i], lineTextOpts);
                 if (multiExprTbl) {
                   outXml += multiExprTbl;
                 } else {
-                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], textOpts), { ...pOpts, indent: 360, before: 20, after: 20, keepNext: lineKeepNext });
+                  outXml += makeParagraph(textWithMathAndImgToRuns(lines[i], standaloneImg ? textOpts : lineTextOpts), { ...pOpts, indent: subIndent, hanging: 0, before: 20, after: 20 });
                 }
               }
-              if (subQBlankLines > 0 && /^[（(]\s*[1-9]\s*[）)]/.test(lines[i].trim())) {
+              if (subQBlankLines > 0 && subLineNeedsWrittenSteps(lines[i], Boolean(textOpts.blankToLine))) {
                 for (let b = 0; b < subQBlankLines; b++) {
                   outXml += makeParagraph('', { before: 0, after: 0, line: 340 });
                 }
@@ -1579,13 +1888,16 @@
             }
           }
         }
+        if (!usedFirst && (firstPrefixXml || firstSuffixText)) {
+          outXml += makeParagraph(firstPrefixXml + textWithMathAndImgToRuns(firstSuffixText, textOpts), firstPOpts);
+        }
         return outXml;
       }
 
       function estimateOptionVisualWidth(option) {
         const plain = String(option || '')
-          .replace(/<img[^>]*>/gi, ' image ')
-          .replace(/<[^>]*>/g, '')
+          .replace(/<img\b[^>]*>/gi, ' image ')
+          .replace(SAFE_STRIP_ALL_HTML_RE, '')
           .replace(/\$([^$]+)\$/g, (_, tex) => tex
             .replace(/\\(?:dfrac|tfrac|frac)\{([^{}]*)\}\{([^{}]*)\}/g, (__, a, b) => (a.length >= b.length ? a : b))
             .replace(/\\(?:overset\{\\frown\}|wideparen|overline|text|mathrm|mathbf)\{([^{}]*)\}/g, '$1')
@@ -1601,7 +1913,7 @@
 
       function makeOptionsTable(options) {
         // 4 columns for short text options, 2 columns for medium options, 1 column for long options.
-        const normOptions = options.map(opt => String(opt || '').replace(/^\s*([A-F])[．、]\s*/, '$1. '));
+        const normOptions = options.map(opt => String(opt || '').replace(/^(\s*(?:<[a-zA-Z][^>]*>\s*)*[A-F])[.．、]\s*/, '$1. '));
         const hasImg = normOptions.some(option => /<img/i.test(option));
         const maxVisualW = Math.max(...normOptions.map(estimateOptionVisualWidth));
         const fourColLimit = isDouble ? 13 : 18;
@@ -1609,7 +1921,7 @@
         const rawCols = (!hasImg && maxVisualW <= fourColLimit) ? 4 : (maxVisualW > oneColLimit ? 1 : 2);
         const cols = Math.max(1, Math.min(rawCols, normOptions.length));
         const totalTblW = isDouble ? 6600 : 9000;
-        const tblInd = isDouble ? 240 : 360;
+        const tblInd = qContentIndent;
         const colWidth = Math.floor(totalTblW / cols);
         const maxImgCx = cols === 1 ? (isDouble ? 1650000 : 2100000) : (cols === 4 ? 1100000 : (isDouble ? 1300000 : 1550000));
         const maxImgCy = cols === 1 ? 1450000 : (cols === 4 ? 950000 : 1250000);
@@ -1626,7 +1938,10 @@
             const optLines = splitHtmlLinesPreserveImg(optText);
             const pOpts = rowNeedsCenter ? { before: 30, after: 30, line: 280, textAlign: 'center' } : { before: 20, after: 20, line: 280 };
             const cellContentXml = optLines.length > 0
-              ? optLines.map(line => makeParagraph(textWithMathAndImgToRuns(line, { sz: 21, maxCx: maxImgCx, maxCy: maxImgCy, minCx: minOptImgCx }), pOpts)).join('')
+              ? optLines.map(line => {
+                  const standaloneImg = lineIsStandaloneImagesOnly(line);
+                  return makeParagraph(textWithMathAndImgToRuns(line, { sz: 21, maxCx: maxImgCx, maxCy: maxImgCy, minCx: standaloneImg ? minOptImgCx : 0, enableSpaceBlank: false }), pOpts);
+                }).join('')
               : makeParagraph('', { before: 20, after: 20, line: 280 });
             const vAlignXml = rowNeedsCenter ? '<w:vAlign w:val="center"/>' : '';
             cellsXml += `<w:tc><w:tcPr><w:tcW w:w="${colWidth}" w:type="dxa"/>${vAlignXml}</w:tcPr>${cellContentXml}</w:tc>`;
@@ -1634,7 +1949,7 @@
           rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cellsXml}</w:tr>`;
         }
 
-        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
+        return `<w:tbl><w:tblPr><w:tblW w:w="${totalTblW}" w:type="dxa"/><w:tblInd w:w="${tblInd}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>${tblGridXml}${rowsXml}</w:tbl>`;
       }
 
       const now = new Date();
@@ -1669,24 +1984,24 @@
       const titlePgXml = showBindingLine ? '<w:titlePg/>' : '';
 
       let bodyXml = makeParagraph(
-        textWithMathAndImgToRuns(paperTitle, { sz: 32, bold: true, font: '黑体' }),
+        textWithMathAndImgToRuns(paperTitle, { sz: 32, bold: true, font: '黑体', enableSpaceBlank: false, nativeBlankUnderline: false }),
         { align: 'center', before: 180, after: customSubtitle ? 40 : 80 }
       );
       if (customSubtitle) {
         bodyXml += makeParagraph(
-          textWithMathAndImgToRuns(customSubtitle, { sz: 21, color: '475569' }),
+          textWithMathAndImgToRuns(customSubtitle, { sz: 21, color: '475569', enableSpaceBlank: false, nativeBlankUnderline: false }),
           { align: 'center', before: 0, after: 80 }
         );
       }
       if (!showBindingLine) {
         bodyXml += makeParagraph(
-          textWithMathAndImgToRuns('学校：___________姓名：___________班级：___________考号：___________', { sz: 20 }),
+          textWithMathAndImgToRuns('学校：________　　姓名：________　　班级：________　　考号：________', { sz: 20, enableSpaceBlank: false }),
           { align: 'center', before: 20, after: 100 }
         );
       }
       if (isTeacher) {
         bodyXml += makeParagraph(
-          textWithMathAndImgToRuns('（教师解析版）', { sz: 20, bold: true, color: '0F766E' }),
+          textWithMathAndImgToRuns('（教师解析版）', { sz: 20, bold: true, color: '0F766E', enableSpaceBlank: false }),
           { align: 'center', before: 0, after: 120 }
         );
       }
@@ -1728,7 +2043,15 @@
           const hasCustomH = Boolean(answerHeightsMap && answerHeightsMap[q.id]);
           const hasStemImg = Boolean(q.image || /<img\b/i.test(stemStr));
           const hasStemTbl = /<table\b/i.test(stemStr);
+          const isBlankSlotToLine = (qType === 'blank' || qType === 'experiment') && !hasOptTblInStem && !/^[√×对错✓✗]$/.test(String(q.answer || '').trim());
+          const stemPlainNoTbl = stemStr.replace(/<table[\s\S]*?<\/table>/gi, '').replace(/<img\b[^>]*>/gi, '').replace(SAFE_STRIP_ALL_HTML_RE, '');
+          const normStemForBlankCheck = normalizeUnlinedSpaceBlanks(stemPlainNoTbl, qIsChoice);
+          const isPureFillInCalc = !hasCustomH
+            && (qType === 'calc' || qType === 'comprehensive')
+            && /[_＿]{3,}/.test(normStemForBlankCheck)
+            && !/求|计算|解答|证明|解方程|化简|画出|作图|简述|说明理由|为什么|推导/.test(normStemForBlankCheck);
           const isInPlaceTask = !hasCustomH && (
+            isPureFillInCalc ||
             ((hasStemImg || hasStemTbl) && /用阴影表示|按要求涂阴影|涂出对应|涂(?:色|阴影|一涂)|连一连/.test(stemStr)) ||
             (hasStemTbl && !hasOptTblInStem && /把表格补充完整|补全表格|填表|完成下表|填写下表/.test(stemStr)) ||
             (!hasStemImg && !/[？?]/.test(stemStr) && /选择合适的.*填入|填入下列/.test(stemStr) && /[（(][\s\u00A0\u3000_＿]+[）)]/.test(stemStr))
@@ -1736,44 +2059,42 @@
           const qIsCalc = isCalc !== null
             ? (isCalc && !isInPlaceTask)
             : (!isInPlaceTask && (qType === 'calc' || qType === 'comprehensive' || (qType === 'draw' && (!hasStemImg || hasCustomH))));
-          const isBlankSlotToLine = qType === 'blank' && !hasOptTblInStem && !/^[√×对错✓✗]$/.test(String(q.answer || '').trim());
           const isGridDrawQuestion = (/<img/i.test(stemStr) || Boolean(q.image)) && /网格|方格|格点|坐标系/.test(stemStr) && /画|作图/.test(stemStr);
           const stemImgMinCx = isGridDrawQuestion ? (isDouble ? 1900000 : 2450000) : (isDouble ? 1050000 : 1235000);
           const stemImgMaxCx = isGridDrawQuestion ? (isDouble ? 2400000 : 3200000) : defaultMaxCx;
           const stemImgMaxCy = isGridDrawQuestion ? (isDouble ? 2200000 : 2800000) : defaultMaxCy;
-          const keepChoiceTogether = Boolean(qIsChoice && q.options && q.options.length > 0);
-          const keepStemWithNext = Boolean(keepChoiceTogether || q.image);
           const inlineKpRuns = (orderMode !== 'kp' && showPaperKp)
             ? (() => {
                 const kpName = typeof window.getQuestionPrimaryKpMeta === 'function'
                   ? window.getQuestionPrimaryKpMeta(q).kpName
                   : String(q.knowledge || '').split(/[、；;，,]/)[0].trim();
-                return kpName ? textWithMathAndImgToRuns(`【考点：${kpName}】`, { sz: 19, bold: true, color: '0071E3' }) : '';
+                return kpName ? textWithMathAndImgToRuns(`【考点：${kpName}】`, { sz: 19, bold: true, color: '0071E3', enableSpaceBlank: false }) : '';
               })()
             : '';
 
-          // Multi-subquestion calc items: distribute blank lines under each sub-question instead of dumping all at the end
+          // Multi-subquestion calc items: distribute blank lines only under sub-questions that require written steps
           let distributedSubBlankLines = 0;
           if (qIsCalc && !isTeacher) {
             const stemLinesForSub = splitHtmlLinesPreserveImg(stemStr.replace(/<table[\s\S]*?<\/table>/gi, ''));
-            const subQCount = stemLinesForSub.filter(l => /^[（(]\s*[1-9]\s*[）)]/.test(l)).length;
-            if (subQCount >= 2) {
+            const subQLines = stemLinesForSub.filter(l => /^[（(]\s*[1-9]\s*[）)]/.test(l));
+            const writtenSubCount = subQLines.filter(l => subLineNeedsWrittenSteps(l, isBlankSlotToLine)).length;
+            if (subQLines.length >= 2 && writtenSubCount >= 1) {
               const answerSpaceTwips = Math.round((answerHeightsMap[q.id] || 168) * 15);
-              const totalLines = Math.max(4, Math.round(answerSpaceTwips / 360));
-              distributedSubBlankLines = Math.max(2, Math.round(totalLines / subQCount));
+              const totalLines = Math.max(3, Math.round(answerSpaceTwips / 360));
+              distributedSubBlankLines = Math.max(2, Math.round(totalLines / writtenSubCount));
             }
           }
 
           out += renderRichContentToWordXml(
             q.stem,
-            textWithMathAndImgToRuns(`${num}．`, { sz: 21, bold: true }) + inlineKpRuns,
+            textWithMathAndImgToRuns(`${num}．`, { sz: 21, bold: true, enableSpaceBlank: false }) + inlineKpRuns,
             '',
-            { sz: 21, maxCx: stemImgMaxCx, maxCy: stemImgMaxCy, minCx: stemImgMinCx, forceMinCx: isGridDrawQuestion, blankToLine: isBlankSlotToLine },
-            { before: 120, after: 40, keepNext: keepStemWithNext, subQuestionBlankLines: distributedSubBlankLines }
+            { sz: 21, maxCx: stemImgMaxCx, maxCy: stemImgMaxCy, minCx: stemImgMinCx, forceMinCx: isGridDrawQuestion, blankToLine: isBlankSlotToLine, isChoiceQuestion: qIsChoice },
+            { before: 120, after: 40, hangingFirst: true, subIndent: qContentIndent, subQuestionBlankLines: distributedSubBlankLines }
           );
 
           if (q.image) {
-            out += makeParagraph(registerImageTag(`<img src="${q.image}">`, stemImgMaxCx, stemImgMaxCy, stemImgMinCx, isGridDrawQuestion), { indent: 360, before: 60, after: 60, keepNext: keepChoiceTogether });
+            out += makeParagraph(registerImageTag(`<img src="${q.image}">`, stemImgMaxCx, stemImgMaxCy, stemImgMinCx, isGridDrawQuestion), { indent: qContentIndent, before: 50, after: 50 });
           }
 
           if (qIsChoice && q.options && q.options.length > 0) {
@@ -1789,41 +2110,43 @@
           }
 
           if (isTeacher) {
-            out += renderRichContentToWordXml(
-              q.answer,
-              textWithMathAndImgToRuns('【答案】', { sz: 19, bold: true, color: '0F766E' }),
-              '',
-              { sz: 19, color: '0F766E' },
-              { indent: 360, before: 40, after: 20 }
-            );
+            if (String(q.answer || '').trim()) {
+              out += renderRichContentToWordXml(
+                q.answer,
+                textWithMathAndImgToRuns('【答案】', { sz: 19, bold: true, color: '0F766E', enableSpaceBlank: false }),
+                '',
+                { sz: 19, color: '0F766E', enableSpaceBlank: false, nativeBlankUnderline: false },
+                { indent: qContentIndent, subIndent: qContentIndent, before: 40, after: 20 }
+              );
+            }
             if (q.difficulty) {
               out += makeParagraph(
-                textWithMathAndImgToRuns('【难度】', { sz: 19, bold: true, color: '475569' }) + textWithMathAndImgToRuns(q.difficulty, { sz: 19, color: '475569' }),
-                { indent: 360, before: 20, after: 20 }
+                textWithMathAndImgToRuns('【难度】', { sz: 19, bold: true, color: '475569', enableSpaceBlank: false }) + textWithMathAndImgToRuns(q.difficulty, { sz: 19, color: '475569', enableSpaceBlank: false }),
+                { indent: qContentIndent, before: 20, after: 20 }
               );
             }
             if (q.knowledge) {
               out += makeParagraph(
-                textWithMathAndImgToRuns('【知识点】', { sz: 19, bold: true, color: '475569' }) + textWithMathAndImgToRuns(q.knowledge, { sz: 19, color: '475569' }),
-                { indent: 360, before: 20, after: 20 }
+                textWithMathAndImgToRuns('【知识点】', { sz: 19, bold: true, color: '475569', enableSpaceBlank: false }) + textWithMathAndImgToRuns(q.knowledge, { sz: 19, color: '475569', enableSpaceBlank: false }),
+                { indent: qContentIndent, before: 20, after: 20 }
               );
             }
-            if (q.analysis) {
+            if (q.analysis && String(q.analysis).trim() !== '略') {
               out += renderRichContentToWordXml(
                 q.analysis,
-                textWithMathAndImgToRuns('【分析】', { sz: 19, bold: true, color: '475569' }),
+                textWithMathAndImgToRuns('【分析】', { sz: 19, bold: true, color: '475569', enableSpaceBlank: false }),
                 '',
-                { sz: 19, color: '475569' },
-                { indent: 360, before: 20, after: 20 }
+                { sz: 19, color: '475569', enableSpaceBlank: false, nativeBlankUnderline: false },
+                { indent: qContentIndent, subIndent: qContentIndent, before: 20, after: 20 }
               );
             }
-            if (q.detail) {
+            if (q.detail && String(q.detail).trim() !== '略') {
               out += renderRichContentToWordXml(
                 q.detail,
-                textWithMathAndImgToRuns('【详解】', { sz: 19, bold: true, color: '334155' }),
+                textWithMathAndImgToRuns('【详解】', { sz: 19, bold: true, color: '334155', enableSpaceBlank: false }),
                 '',
-                { sz: 19, color: '334155' },
-                { indent: 360, before: 20, after: 20 }
+                { sz: 19, color: '334155', enableSpaceBlank: false, nativeBlankUnderline: false },
+                { indent: qContentIndent, subIndent: qContentIndent, before: 20, after: 20 }
               );
             }
           }
@@ -1950,12 +2273,17 @@
                 ? window.ABPaperModule.extractStemAndFigure(item, q)
                 : { stemHtml: item.stemOverrideHtml || q?.stem || '', figureSrc: item.figureSrc || q?.image || '' };
 
-              // B 卷前置策略预判栏
+              // B 卷前置策略预判栏 + 元认知把握度勾选
               if (isB && item.strategyAnswer && stratOpts.length > 0) {
-                const stratCheckLine = `【策略预判】 ${stratOpts.map(o => `□ ${o.label}`).join('　　')}`;
+                const stratCheckLine = `【策略预判】 ${stratOpts.map(o => `□ ${o.label}`).join('　')}　｜　把握：□笃定 □犹豫`;
                 abBodyXml += makeParagraph(
-                  textWithMathAndImgToRuns(stratCheckLine, { sz: 19, bold: true, color: 'B45309' }),
+                  textWithMathAndImgToRuns(stratCheckLine, { sz: 18, bold: true, color: 'B45309' }),
                   { before: 110, after: 30, keepNext: true }
+                );
+              } else if (isB) {
+                abBodyXml += makeParagraph(
+                  textWithMathAndImgToRuns('【把握度自评】 □ 笃定　□ 犹豫（做完核对时重点标记“笃定却错”盲区）', { sz: 18, color: '64748B' }),
+                  { before: 110, after: 24, keepNext: true }
                 );
               }
 
@@ -1967,24 +2295,24 @@
                 + (badgeParts.length ? textWithMathAndImgToRuns(`${badgeParts.join(' ')} `, { sz: 19, bold: true, color: pal.text }) : '');
 
               const cleanStemForWord = replaceAbBlanksForWord(extracted.stemHtml, false);
+              const abQIsChoice = Boolean(q && (q.type === 'choice' || q.typeName === '单选题') && Array.isArray(q.options) && q.options.length > 0);
               abBodyXml += renderRichContentToWordXml(
                 cleanStemForWord,
                 prefixRuns,
                 '',
-                { sz: 21, blankToLine: Boolean(q && q.type === 'blank') },
-                { before: (isB && item.strategyAnswer) ? 30 : 130, after: 40, keepNext: Boolean(extracted.figureSrc || (q && q.options && q.options.length)) }
+                { sz: 21, blankToLine: Boolean(q && q.type === 'blank'), isChoiceQuestion: abQIsChoice },
+                { before: (isB && item.strategyAnswer) ? 30 : 130, after: 40, hangingFirst: true, subIndent: qContentIndent }
               );
 
               if (extracted.figureSrc) {
                 abBodyXml += makeParagraph(
                   registerImageTag(`<img src="${extracted.figureSrc}">`, defaultMaxCx, defaultMaxCy, 1050000, false),
-                  { indent: 360, before: 50, after: 50, keepNext: Boolean(q && q.options && q.options.length) }
+                  { indent: qContentIndent, before: 50, after: 50 }
                 );
               }
 
               // 选择题选项
-              const isChoice = q && (q.type === 'choice' || q.typeName === '单选题') && Array.isArray(q.options) && q.options.length > 0;
-              if (isChoice && item.role !== 'worked') {
+              if (abQIsChoice && item.role !== 'worked') {
                 abBodyXml += makeOptionsTable(q.options);
               }
 
@@ -1999,6 +2327,12 @@
                   const codePrefix = st.code ? textWithMathAndImgToRuns(`【${st.code}】`, { sz: 19, bold: true, color: wbPal.text }) : '';
                   wbParas += renderRichContentToWordXml(replaceAbBlanksForWord(st.html || '', false), codePrefix, '', { sz: 20, color: '1E293B' }, { before: 20, after: 20, line: 290 });
                 });
+                const se = item.workedBox.selfExplain;
+                if (se && se.promptHtml && Array.isArray(se.options) && se.options.length >= 2) {
+                  const seLine = `${se.promptHtml}　□ ${se.options[0]}　　□ ${se.options[1]}`;
+                  const sePrefix = textWithMathAndImgToRuns('【自我解释微追问】', { sz: 18, bold: true, color: wbPal.text });
+                  wbParas += renderRichContentToWordXml(seLine, sePrefix, '', { sz: 18, color: '334155' }, { before: 40, after: 16, line: 270 });
+                }
                 abBodyXml += makeAbCalloutTable(wbParas, wbPal.border, wbPal.fill, 'single', '18');
               }
 
@@ -2047,18 +2381,18 @@
           feedbackCollector[sk].forEach(fb => {
             abBodyXml += renderRichContentToWordXml(
               fb.headHtml,
-              textWithMathAndImgToRuns('● ', { sz: 19, bold: true, color: sk === 'B' ? 'B45309' : '3730A3' }),
               '',
-              { sz: 20, bold: true, color: '0F172A' },
-              { before: 80, after: 20, keepNext: true }
+              '',
+              { sz: 20, bold: true, color: sk === 'B' ? 'B45309' : '3730A3', enableSpaceBlank: false, nativeBlankUnderline: false },
+              { before: 80, after: 20 }
             );
             if (fb.bodyHtml) {
               abBodyXml += renderRichContentToWordXml(
                 fb.bodyHtml,
                 '',
                 '',
-                { sz: 19, color: '334155' },
-                { indent: 320, before: 10, after: 40, line: 280 }
+                { sz: 19, color: '334155', enableSpaceBlank: false, nativeBlankUnderline: false },
+                { indent: 320, subIndent: 320, before: 10, after: 40, line: 280 }
               );
             }
           });
@@ -2297,16 +2631,17 @@
   </m:mathPr>
 </w:settings>`;
 
-      const finalSectFirstRef = (!isDouble && showBindingLine) ? firstHeaderRefXml : '';
-      const finalSectTitlePg = (!isDouble && showBindingLine) ? titlePgXml : '';
+      const hasSplitFirstSection = Boolean(isDouble && !(activeAbConfig && activeAbConfig.sheets));
+      const finalSectFirstRef = (!hasSplitFirstSection && showBindingLine) ? firstHeaderRefXml : '';
+      const finalSectTitlePg = (!hasSplitFirstSection && showBindingLine) ? titlePgXml : '';
       const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${bodyXml}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader1"/><w:footerReference w:type="default" r:id="rIdFooter1"/>${finalSectFirstRef}<w:pgSz w:w="${pageW}" w:h="${pageH}"${orient}/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="${leftMarginDxa}" w:header="720" w:footer="720" w:gutter="0"/>${colsXml}${finalSectTitlePg}</w:sectPr></w:body></w:document>`;
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><w:body>${bodyXml}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader1"/><w:footerReference w:type="default" r:id="rIdFooter1"/>${finalSectFirstRef}<w:pgSz w:w="${pageW}" w:h="${pageH}"${orient}/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="${leftMarginDxa}" w:header="720" w:footer="720" w:gutter="0"/>${colsXml}${finalSectTitlePg}</w:sectPr></w:body></w:document>`;
 
       const headerFirstOverrideXml = showBindingLine
         ? '<Override PartName="/word/headerFirst.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>'
         : '';
       const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>${headerFirstOverrideXml}<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`;
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Default Extension="webp" ContentType="image/webp"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>${headerFirstOverrideXml}<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`;
 
       const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;

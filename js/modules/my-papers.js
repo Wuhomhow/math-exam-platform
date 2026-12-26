@@ -133,6 +133,16 @@
     const active = getActivePaper(isEn ? 'english' : 'math');
     const curIds = [...(isEn ? state.englishSelectedIds : state.selectedIds)];
     if (!active) return curIds.length > 0;
+    if (!isEn) {
+      const curIsAb = Boolean(state.activeAbConfig && state.activeAbConfig.sheets);
+      const savedIsAb = active.paperType === 'ab_spaced' && Boolean(active.abConfig);
+      if (curIsAb !== savedIsAb) return true;
+      if (curIsAb && savedIsAb) {
+        if ((state.paperTitle || '').trim() !== (active.title || '').trim()) return true;
+        if ((state.paperSubtitle || '').trim() !== (active.subtitle || '').trim()) return true;
+        return JSON.stringify(state.activeAbConfig) !== JSON.stringify(active.abConfig);
+      }
+    }
     if (!isSameIdSequence(curIds, active.questionIds || [])) return true;
     const curTitle = isEn ? state.englishPaperTitle : state.paperTitle;
     const curSub = isEn ? state.englishPaperSubtitle : state.paperSubtitle;
@@ -361,6 +371,16 @@
     if (state.currentSubject !== nonEnTargetSub && typeof window.switchSubject === 'function') {
       await window.switchSubject(nonEnTargetSub, { skipViewRefresh: true, silent: true });
     }
+    if (paper && paper.paperType === 'ab_spaced' && !paper.abConfig && typeof window.ensureAbSpacedDataLoaded === 'function') {
+      await window.ensureAbSpacedDataLoaded();
+      const hydrated = (window.AB_SPACED_CURATED_PAPERS || []).find(p => p.id === paper.id);
+      if (hydrated && hydrated.abConfig) {
+        paper.abConfig = JSON.parse(JSON.stringify(hydrated.abConfig));
+      }
+    }
+    if (!window.__MATH_FULL_BANK_LOADED__ && nonEnTargetSub === 'math' && typeof window.ensureFullMathBankLoaded === 'function') {
+      await window.ensureFullMathBankLoaded();
+    }
     const byId = getByIdMapForSubject(nonEnTargetSub);
     const validIds = (paper.questionIds || []).filter(id => byId.has(id));
     const missingCount = (paper.questionIds || []).length - validIds.length;
@@ -377,6 +397,15 @@
       state.activePaperId = (paper.sourceType === 'featured' || paper.sourceType === 'shared') ? null : paper.id;
       state.paperTitle = paper.title || '';
       state.paperSubtitle = paper.subtitle || '';
+      if (paper && paper.paperType === 'ab_spaced' && paper.abConfig) {
+        state.activeAbConfig = JSON.parse(JSON.stringify(paper.abConfig));
+        state.abActiveSheet = 'A';
+      } else {
+        state.activeAbConfig = null;
+      }
+      if (typeof window.saveActiveAbConfigToStorage === 'function') {
+        window.saveActiveAbConfigToStorage();
+      }
       if (paper.paperOrderMode === 'added' || paper.paperOrderMode === 'type' || paper.paperOrderMode === 'kp') {
         state.paperOrderMode = paper.paperOrderMode;
       }
@@ -971,9 +1000,16 @@
       }
 
       if (mode === 'importShared' && sharedPaper) {
+        const isSharedAb = sharedPaper.paperType === 'ab_spaced' && Boolean(sharedPaper.abConfig);
         const newPaper = {
           id: generatePaperId(),
           subject: targetSubject,
+          ...(isSharedAb ? {
+            paperType: 'ab_spaced',
+            sectionId: sharedPaper.sectionId || sharedPaper.abConfig?.sectionId || '',
+            sectionCode: sharedPaper.sectionCode || sharedPaper.abConfig?.sectionCode || '',
+            abConfig: JSON.parse(JSON.stringify(sharedPaper.abConfig))
+          } : {}),
           title,
           subtitle,
           grade,
@@ -1009,19 +1045,33 @@
         ? window.isPaperKpVisible(curOrder, targetSubject)
         : (curOrder === 'kp');
 
+      const isSavingAb = !isEn && targetSubject === 'math' && Boolean(state.activeAbConfig && state.activeAbConfig.sheets);
+      const finalTagsWithAb = isSavingAb && !finalTags.includes('A/B 间隔双卷')
+        ? ['A/B 间隔双卷', ...finalTags].slice(0, 8)
+        : finalTags;
+
       if (saveAction === 'overwrite' && editingPaper) {
         editingPaper.subject = targetSubject;
         editingPaper.title = title;
         editingPaper.subtitle = subtitle;
         editingPaper.grade = grade;
         editingPaper.folderId = folderId;
-        editingPaper.tags = finalTags;
+        editingPaper.tags = finalTagsWithAb;
         editingPaper.questionIds = questionIds;
         editingPaper.paperOrderMode = curOrder;
         editingPaper.paperViewMode = curView;
         editingPaper.isDoubleColumn = curDouble;
         editingPaper.showPaperKp = curShowKp;
         editingPaper.answerSpaceHeights = answerSpaceHeights;
+        if (isSavingAb) {
+          editingPaper.paperType = 'ab_spaced';
+          editingPaper.sectionId = state.activeAbConfig.sectionId || '';
+          editingPaper.sectionCode = state.activeAbConfig.sectionCode || '';
+          editingPaper.abConfig = JSON.parse(JSON.stringify(state.activeAbConfig));
+        } else {
+          delete editingPaper.paperType;
+          delete editingPaper.abConfig;
+        }
         editingPaper.updatedAt = now;
         if (isEn) state.englishActivePaperId = editingPaper.id;
         else state.activePaperId = editingPaper.id;
@@ -1029,11 +1079,17 @@
         const newPaper = {
           id: generatePaperId(),
           subject: targetSubject,
+          ...(isSavingAb ? {
+            paperType: 'ab_spaced',
+            sectionId: state.activeAbConfig.sectionId || '',
+            sectionCode: state.activeAbConfig.sectionCode || '',
+            abConfig: JSON.parse(JSON.stringify(state.activeAbConfig))
+          } : {}),
           title,
           subtitle,
           grade,
           folderId,
-          tags: finalTags,
+          tags: finalTagsWithAb,
           pinned: false,
           questionIds,
           paperOrderMode: curOrder,
@@ -1121,7 +1177,12 @@
     });
   }
 
-  function clonePaperToMine(sourcePaper, isFromFeatured = false) {
+  async function clonePaperToMine(sourcePaper, isFromFeatured = false) {
+    if (sourcePaper && sourcePaper.paperType === 'ab_spaced' && !sourcePaper.abConfig && typeof window.ensureAbSpacedDataLoaded === 'function') {
+      await window.ensureAbSpacedDataLoaded();
+      const hydrated = (window.AB_SPACED_CURATED_PAPERS || []).find(p => p.id === sourcePaper.id);
+      if (hydrated && hydrated.abConfig) sourcePaper.abConfig = JSON.parse(JSON.stringify(hydrated.abConfig));
+    }
     const now = Date.now();
     const copyTitle = isFromFeatured
       ? `${sourcePaper.title}（我的副本）`
@@ -1129,9 +1190,16 @@
     const copyTags = Array.isArray(sourcePaper.tags)
       ? sourcePaper.tags.filter(t => t !== '平台精选')
       : [];
+    const isAb = sourcePaper && sourcePaper.paperType === 'ab_spaced' && Boolean(sourcePaper.abConfig);
     const newPaper = {
       id: generatePaperId(),
       subject: normSubject(sourcePaper.subject),
+      ...(isAb ? {
+        paperType: 'ab_spaced',
+        sectionId: sourcePaper.sectionId || sourcePaper.abConfig?.sectionId || '',
+        sectionCode: sourcePaper.sectionCode || sourcePaper.abConfig?.sectionCode || '',
+        abConfig: JSON.parse(JSON.stringify(sourcePaper.abConfig))
+      } : {}),
       title: copyTitle,
       subtitle: sourcePaper.subtitle || '',
       grade: sourcePaper.grade || '初一',
@@ -1418,6 +1486,10 @@
 
         const hasEnglishPaper = list.some(raw => raw && raw.subject === 'english');
         const hasPhysicsPaper = list.some(raw => raw && raw.subject === 'physics');
+        const hasMathPaper = list.some(raw => !raw || (raw.subject !== 'english' && raw.subject !== 'physics'));
+        if (hasMathPaper && !window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+          await window.ensureFullMathBankLoaded();
+        }
         if (hasEnglishPaper && typeof window.ensureEnglishBankLoaded === 'function') {
           await window.ensureEnglishBankLoaded();
         }
@@ -1439,9 +1511,16 @@
           const newId = (!raw.id || existingIds.has(raw.id)) ? `${generatePaperId()}_${idx}` : String(raw.id);
           existingIds.add(newId);
           const mappedFolderId = raw.folderId ? (folderIdMap.get(raw.folderId) || (getFolderById(raw.folderId) ? raw.folderId : null)) : null;
+          const isAbImport = pSub === 'math' && raw.paperType === 'ab_spaced' && raw.abConfig && raw.abConfig.sheets;
           imported.push({
             id: newId,
             subject: pSub,
+            ...(isAbImport ? {
+              paperType: 'ab_spaced',
+              sectionId: String(raw.sectionId || raw.abConfig.sectionId || ''),
+              sectionCode: String(raw.sectionCode || raw.abConfig.sectionCode || ''),
+              abConfig: raw.abConfig
+            } : {}),
             title: String(raw.title || '导入组卷').trim().slice(0, 80),
             subtitle: String(raw.subtitle || '').trim().slice(0, 100),
             grade: String(raw.grade || '综合'),
@@ -1511,6 +1590,12 @@
 
     const tags = Array.isArray(paper.tags) ? paper.tags : [];
     const canDrag = !isFeatured && !mpState.batchMode;
+    const isAbCard = paper && paper.paperType === 'ab_spaced';
+    const abCounts = isAbCard
+      ? (paper.abConfig && typeof window.countAbConfigSlots === 'function'
+          ? window.countAbConfigSlots(paper.abConfig)
+          : { countA: paper.sheetACount || 0, countB: paper.sheetBCount || 0 })
+      : null;
 
     return `
       <div class="mp-paper-card ui-card relative p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all hover:border-[#C7E0FF] ${isSelected ? 'ring-2 ring-[#0071E3] border-[#0071E3] bg-[#F8FBFF]' : (isActive ? 'ring-2 ring-[#0071E3]/25 border-[#0071E3]' : '')} ${mpState.batchMode && !isFeatured ? 'cursor-pointer select-none' : ''}"
@@ -1525,6 +1610,7 @@
                   <input type="checkbox" class="mp-batch-checkbox w-4 h-4 rounded border-black/15 text-[#0071E3] cursor-pointer mr-0.5" data-id="${escapeHtml(paper.id)}" ${isSelected ? 'checked' : ''}>
                 ` : ''}
                 ${subjectBadgeHtml}
+                ${isAbCard ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-600 border border-indigo-400/30">A/B 间隔双卷</span>' : ''}
                 ${!isFeatured && paper.pinned ? '<span class="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">置顶</span>' : ''}
                 ${isActive ? '<span class="px-1.5 py-0.5 rounded text-xs font-bold bg-[#0071E3] text-white">当前编辑中</span>' : ''}
                 ${folder && mpState.activeFolderId === 'all' ? `
@@ -1541,7 +1627,9 @@
 
             <div class="shrink-0 flex items-center gap-1">
               <button type="button" class="mp-btn-quick-peek mp-paper-count-meta" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="速览本卷题目">
-                ${isEn ? `${analysis.validQuestions.length} 题组${analysis.totalSubs ? ` · ${analysis.totalSubs}题` : ''}` : `${analysis.validQuestions.length} 题`}
+                ${isAbCard && abCounts && (abCounts.countA || abCounts.countB)
+                  ? `A卷 ${abCounts.countA} · B卷 ${abCounts.countB}`
+                  : (isEn ? `${analysis.validQuestions.length} 题组${analysis.totalSubs ? ` · ${analysis.totalSubs}题` : ''}` : `${analysis.validQuestions.length} 题`)}
               </button>
               ${!isFeatured && !mpState.batchMode ? `
                 <button type="button" class="mp-btn-pin p-1.5 rounded-lg border border-transparent hover:border-black/10 hover:bg-[#F5F5F7] transition ${paper.pinned ? 'text-amber-500' : 'text-[#6E6E73] hover:text-amber-500'}" data-id="${escapeHtml(paper.id)}" title="${paper.pinned ? '取消置顶' : '置顶组卷'}">
@@ -1594,11 +1682,17 @@
           </div>
           ${!mpState.batchMode ? `
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" class="mp-btn-export-pdf btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="导出本卷 PDF">
-                导出 PDF
-              </button>
+              ${isAbCard ? `
+                <button type="button" class="mp-btn-export-ab-html btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="导出零依赖单文件交互式 HTML">
+                  导出 HTML
+                </button>
+              ` : `
+                <button type="button" class="mp-btn-export-pdf btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}" title="导出本卷 PDF">
+                  导出 PDF
+                </button>
+              `}
               <button type="button" class="mp-btn-preview btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold transition" data-id="${escapeHtml(paper.id)}" data-featured="${isFeatured ? '1' : '0'}">
-                预览排版
+                ${isAbCard ? '打开双卷' : '预览排版'}
               </button>
             </div>
           ` : `
@@ -1727,7 +1821,10 @@
           <h2 class="text-[22px] sm:text-[26px] font-semibold tracking-tight text-[#1D1D1F] leading-tight">我的组卷</h2>
           <p class="text-xs text-[#6E6E73] mt-0.5">管理个人试卷、文件夹归档与平台精选真题卷</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="mpBtnNewAbPaper" class="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-[#0071E3]">
+            <span>✨ 新建 A/B 间隔双卷</span>
+          </button>
           <button type="button" onclick="document.getElementById('navBankBtn')?.click()" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-[13px] font-semibold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             <span>新建组卷（去选题）</span>
@@ -1878,6 +1975,26 @@
       if (isFeatured) return featuredPapers.find(p => p.id === id);
       return (state.myPapers || []).find(p => p.id === id);
     };
+
+    root.querySelector('#mpBtnNewAbPaper')?.addEventListener('click', () => {
+      if (window.ABPaperModule && typeof window.ABPaperModule.openGeneratorModal === 'function') {
+        window.ABPaperModule.openGeneratorModal();
+      }
+    });
+
+    root.querySelectorAll('.mp-btn-export-ab-html').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const isFeatured = btn.getAttribute('data-featured') === '1';
+        const paper = findPaper(btn.getAttribute('data-id'), isFeatured);
+        if (!paper || !window.ABPaperModule) return;
+        if (!paper.abConfig && typeof window.ensureAbSpacedDataLoaded === 'function') {
+          await window.ensureAbSpacedDataLoaded();
+          const hydrated = (window.AB_SPACED_CURATED_PAPERS || []).find(p => p.id === paper.id);
+          if (hydrated && hydrated.abConfig) paper.abConfig = JSON.parse(JSON.stringify(hydrated.abConfig));
+        }
+        await window.ABPaperModule.exportStandaloneHtml(paper);
+      });
+    });
 
     root.querySelector('#mpEmptySaveNow')?.addEventListener('click', () => openSavePaperModal({ mode: 'save' }));
     root.querySelector('#mpEmptyShowAllFolders')?.addEventListener('click', () => {

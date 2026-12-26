@@ -539,6 +539,138 @@
     const UI_PREFS_STORAGE_KEY = 'mathQuestionBank:uiPreferences:v2';
     const MY_PAPERS_STORAGE_KEY = 'mathQuestionBank:myPapers:v1';
     const MY_FOLDERS_STORAGE_KEY = 'mathQuestionBank:myPaperFolders:v1';
+    const AB_ACTIVE_CONFIG_STORAGE_KEY = 'mathQuestionBank:activeAbConfig:v1';
+
+    // Lightweight metadata index of curated A/B spaced dual papers so "平台精选" renders them instantly on cold start
+    window.AB_FEATURED_PAPERS_META = [
+      {
+        id: 'featured_ab_g7_5_1_2',
+        paperType: 'ab_spaced',
+        subject: 'math',
+        sourceType: 'featured',
+        sectionId: 'g7_c5_s1',
+        sectionCode: '5.1.2',
+        grade: '初一',
+        semester: '上册',
+        title: '七年级 5.1.2 等式的性质 · A/B 间隔双卷',
+        subtitle: 'Day 1 双性质成对褪去立模（10 题） + Day 2–3 去标签交错与综合拓展（8 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        sheetACount: 10,
+        sheetBCount: 8,
+        questionIds: [
+          'ch5_1_2_g_q3', 'ch5_1_2_b_q14', 'ch5_1_2_b_q6', 'ch5_1_2_b_q9',
+          'ch5_1_2_q13', 'ch5_1_2_b_q13', 'ch5_1_2_b_q1', 'ch5_1_2_b_q15', 'ch5_1_2_g_q14',
+          'ch5_1_2_q1', 'ch5_1_2_q8', 'ch5_1_2_t_q6', 'ch5_1_2_q4', 'ch5_1_2_g_q13',
+          'ch5_1_2_b_q12', 'ch5_1_2_g_q15', 'ch5_1_2_t_q12'
+        ]
+      },
+      {
+        id: 'featured_ab_g7_5_2_2',
+        paperType: 'ab_spaced',
+        subject: 'math',
+        sourceType: 'featured',
+        sectionId: 'g7_c5_s2',
+        sectionCode: '5.2',
+        grade: '初一',
+        semester: '上册',
+        title: '七年级 5.2 含括号的一元一次方程 · A/B 间隔双卷',
+        subtitle: 'Day 1 双路径立模防双坑（10 题） + Day 2–3 交错判别与策略反转（8 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        sheetACount: 10,
+        sheetBCount: 8,
+        questionIds: [
+          'ch5_2_l2_b_q1', 'ch5_2_l2_b_q12', 'ch5_2_2_q12', 'ch5_2_l2_g_q1', 'ch5_2_l2_b_q13',
+          'ch5_2_l2_b_q9', 'ch5_2_l2_b_q11', 'ch5_2_l2_b_q6', 'ch5_2_l2_b_q3', 'ch5_2_l2_b_q14',
+          'ch5_2_l2_t_q2', 'ch5_2_2_q1', 'ch5_2_2_q6', 'ch5_2_l2_t_q9', 'ch5_2_2_q4',
+          'ch5_2_2_q2', 'ch5_2_2_q5', 'ch5_2_l2_t_q15'
+        ]
+      },
+      {
+        id: 'featured_ab_g9_30_1_2',
+        paperType: 'ab_spaced',
+        subject: 'math',
+        sourceType: 'featured',
+        sectionId: 'g9_c30_s1_2',
+        sectionCode: '30.1.2',
+        grade: '初三',
+        semester: '上册',
+        title: '九年级 30.1.2 切线的性质 · A/B 间隔双卷',
+        subtitle: 'Day 1 连半径得垂直·双路径立模（10 题） + Day 2–3 去标签交错判别与综合拓展（8 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        sheetACount: 10,
+        sheetBCount: 8,
+        questionIds: [
+          'ch30_1_2_l1_g_q14', 'ch30_1_2_l1_b_q2', 'ch30_1_2_l1_b_q13', 'ch30_1_2_l1_b_q4', 'ch30_1_2_l1_b_q5',
+          'ch30_1_2_l1_b_q3', 'ch30_1_2_l1_b_q6', 'ch30_1_2_l1_g_q5', 'ch30_1_2_l1_g_q2', 'ch30_1_2_l1_t_q5',
+          'ch30_1_2_l1_t_q14', 'ch30_1_2_l1_b_q14', 'ch30_1_2_l1_t_q4', 'ch30_1_2_l1_t_q3', 'ch30_1_2_l1_t_q6',
+          'ch30_1_2_l1_t_q13', 'ch30_1_2_l1_g_q13', 'ch30_1_2_l1_g_q6'
+        ]
+      },
+      {
+        id: 'featured_ab_g9_30_1_2_judge',
+        paperType: 'ab_spaced',
+        subject: 'math',
+        sourceType: 'featured',
+        sectionId: 'g9_c30_s1_2',
+        sectionCode: '30.1.2',
+        grade: '初三',
+        semester: '上册',
+        title: '九年级 30.1.2 切线的判定 · A/B 间隔双卷',
+        subtitle: 'Day 1 双路径立模（连半径证垂直 + 作垂直证 d=r，10 题） + Day 2–3 去标签交错判别与综合拓展（8 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        sheetACount: 10,
+        sheetBCount: 8,
+        questionIds: [
+          'ch30_1_2_l1_b_q12', 'ch30_1_2_l1_b_q15', 'ch30_1_2_l1_t_q15', 'ch30_1_2_l1_g_q11', 'ch30_1_2_l1_t_q12',
+          'ch30_1_1_g_q7', 'ch30_1_1_g_q3', 'ch30_1_2_l1_g_q15', 'ch30_1_2_l1_b_q1', 'ch30_1_2_l1_b_q9',
+          'ch30_1_2_l1_t_q1', 'ch30_1_2_l1_b_q8', 'ch30_1_1_g_q13', 'ch30_1_2_l1_b_q7', 'ch30_1_2_l1_t_q8',
+          'ch30_1_2_l1_g_q9', 'ch30_1_2_l1_g_q12', 'ch30_1_2_l1_t_q11'
+        ]
+      }
+    ];
+
+    function extractQuestionIdsFromAbConfig(abConfig) {
+      if (!abConfig || !abConfig.sheets) return [];
+      const seen = new Set();
+      const out = [];
+      ['A', 'B'].forEach(sheetKey => {
+        const sheet = abConfig.sheets[sheetKey];
+        if (!sheet || !Array.isArray(sheet.parts)) return;
+        sheet.parts.forEach(part => {
+          (part.items || []).forEach(it => {
+            const qid = it && typeof it.questionId === 'string' ? it.questionId.trim() : '';
+            if (qid && !seen.has(qid)) {
+              seen.add(qid);
+              out.push(qid);
+            }
+          });
+        });
+      });
+      return out;
+    }
+    window.extractQuestionIdsFromAbConfig = extractQuestionIdsFromAbConfig;
+
+    function countAbConfigSlots(abConfig) {
+      if (!abConfig || !abConfig.sheets) return { countA: 0, countB: 0, total: 0 };
+      const countSheet = (sk) => ((abConfig.sheets[sk] && abConfig.sheets[sk].parts) || [])
+        .reduce((sum, p) => sum + ((p && Array.isArray(p.items)) ? p.items.length : 0), 0);
+      const countA = countSheet('A');
+      const countB = countSheet('B');
+      return { countA, countB, total: countA + countB };
+    }
+    window.countAbConfigSlots = countAbConfigSlots;
+
+    function getAbCuratedFeaturedPapers() {
+      const fullList = Array.isArray(window.AB_SPACED_CURATED_PAPERS) ? window.AB_SPACED_CURATED_PAPERS : [];
+      const fullMap = new Map(fullList.map(p => [p.id, p]));
+      const metaList = Array.isArray(window.AB_FEATURED_PAPERS_META) ? window.AB_FEATURED_PAPERS_META : [];
+      const merged = metaList.map(m => fullMap.get(m.id) ? { ...m, ...fullMap.get(m.id) } : m);
+      fullList.forEach(p => {
+        if (!merged.some(m => m.id === p.id)) merged.push(p);
+      });
+      return merged;
+    }
+    window.getAbCuratedFeaturedPapers = getAbCuratedFeaturedPapers;
 
     // Lightweight metadata index of the 8 Guangdong famous English exam papers
     // so "平台精选卷" can display them immediately without eagerly loading the 2.8MB English bank.
@@ -619,6 +751,41 @@
     function getAllFeaturedPapers() {
       const result = [];
       const seenIds = new Set();
+
+      // 0. A/B 间隔双卷教研精编示范卷 (AB_SPACED_CURATED_PAPERS - 数学)
+      getAbCuratedFeaturedPapers().forEach((p, idx) => {
+        const fid = p.id;
+        if (!fid || seenIds.has(fid)) return;
+        seenIds.add(fid);
+        const qIds = p.abConfig
+          ? extractQuestionIdsFromAbConfig(p.abConfig)
+          : (Array.isArray(p.questionIds) ? p.questionIds.slice() : []);
+        const counts = p.abConfig
+          ? countAbConfigSlots(p.abConfig)
+          : { countA: p.sheetACount || 0, countB: p.sheetBCount || 0 };
+        result.push({
+          id: fid,
+          subject: 'math',
+          paperType: 'ab_spaced',
+          sourceType: 'featured',
+          sectionId: p.sectionId || '',
+          sectionCode: p.sectionCode || '',
+          title: p.title,
+          subtitle: p.subtitle || `${p.grade || '初一'}${p.semester || '上册'} · A/B 间隔双卷`,
+          grade: p.grade || '初一',
+          semester: p.semester || '上册',
+          tags: Array.isArray(p.tags) ? p.tags.slice() : ['平台精选', 'A/B 间隔双卷'],
+          questionIds: qIds,
+          sheetACount: counts.countA,
+          sheetBCount: counts.countB,
+          abConfig: p.abConfig || null,
+          paperOrderMode: 'added',
+          paperViewMode: 'student',
+          isDoubleColumn: false,
+          answerSpaceHeights: {},
+          order: -20 + idx
+        });
+      });
 
       // 1. 内置索引型成品卷 (CUSTOM_FINISHED_PAPERS - 数学)
       (window.CUSTOM_FINISHED_PAPERS || []).forEach((p, idx) => {
@@ -849,6 +1016,8 @@
           activePaperId: state.activePaperId || null,
           paperTitle: state.paperTitle || '',
           paperSubtitle: state.paperSubtitle || '',
+          abActiveSheet: state.abActiveSheet === 'B' ? 'B' : 'A',
+          abViewMode: state.abViewMode === 'student_print' ? 'student_print' : 'research',
           scrollY: Math.round(window.scrollY || 0)
         };
         if (isPhysicsSubject()) {
@@ -1020,6 +1189,8 @@
         if (typeof p.activePaperId === 'string' && p.activePaperId) state.activePaperId = p.activePaperId;
         if (typeof p.paperTitle === 'string') state.paperTitle = p.paperTitle;
         if (typeof p.paperSubtitle === 'string') state.paperSubtitle = p.paperSubtitle;
+        if (p.abActiveSheet === 'A' || p.abActiveSheet === 'B') state.abActiveSheet = p.abActiveSheet;
+        if (p.abViewMode === 'research' || p.abViewMode === 'student_print') state.abViewMode = p.abViewMode;
         if (Number.isFinite(p.scrollY)) state.savedScrollY = Math.max(0, p.scrollY);
       } catch (error) {
         // Keep defaults if storage read fails
@@ -1111,6 +1282,29 @@
       }
     }
 
+    function saveActiveAbConfigToStorage() {
+      try {
+        if (state.activeAbConfig && typeof state.activeAbConfig === 'object') {
+          localStorage.setItem(AB_ACTIVE_CONFIG_STORAGE_KEY, JSON.stringify(state.activeAbConfig));
+        } else {
+          localStorage.removeItem(AB_ACTIVE_CONFIG_STORAGE_KEY);
+        }
+      } catch (_) {}
+    }
+    window.saveActiveAbConfigToStorage = saveActiveAbConfigToStorage;
+
+    function restoreActiveAbConfigFromStorage() {
+      try {
+        const raw = localStorage.getItem(AB_ACTIVE_CONFIG_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.sheets && parsed.sheets.A && parsed.sheets.B) {
+          return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
     // Application State (Cold-start empty basket; featured papers live in 我的组卷 -> 平台精选)
     const state = {
       currentSubject: 'math', // 'math' | 'physics' | 'english' (always defaults to math on cold start)
@@ -1122,6 +1316,9 @@
       sharedPaperSession: null,
       activePaperId: null,
       englishActivePaperId: null,
+      activeAbConfig: null,
+      abActiveSheet: 'A', // 'A' | 'B'
+      abViewMode: 'research', // 'research' | 'student_print'
       paperTitle: '',
       paperSubtitle: '',
       englishPaperTitle: '',
@@ -1172,6 +1369,7 @@
     restoreAnswerSpaceHeights();
     restoreUiPreferences();
     restoreEnglishUiPreferences();
+    state.activeAbConfig = restoreActiveAbConfigFromStorage();
     if (state.activePaperId && !state.myPapers.some(p => p.id === state.activePaperId)) {
       state.activePaperId = null;
     }
@@ -1205,6 +1403,9 @@
       return {
         selectedIds: new Set([...state.selectedIds]),
         activePaperId: state.activePaperId,
+        activeAbConfig: state.activeAbConfig || null,
+        abActiveSheet: state.abActiveSheet || 'A',
+        abViewMode: state.abViewMode || 'research',
         paperTitle: state.paperTitle,
         paperSubtitle: state.paperSubtitle,
         sidebarGrade: state.sidebarGrade,
@@ -1228,6 +1429,9 @@
       const ctx = {
         selectedIds: new Set(),
         activePaperId: null,
+        activeAbConfig: null,
+        abActiveSheet: 'A',
+        abViewMode: 'research',
         paperTitle: '',
         paperSubtitle: '',
         sidebarGrade: '初二',

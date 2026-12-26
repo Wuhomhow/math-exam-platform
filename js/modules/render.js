@@ -57,8 +57,11 @@ function getDifficultyBadgeClass(diff) {
     // On-demand lazy module loader with caching (keeps initial page load light)
     const _lazyScriptCache = new Map();
     function withDataVersion(src) {
-      const ver = window.__MATH_DATA_VERSION__;
-      if (!ver || !src || !src.startsWith('js/data/') || src.includes('?')) return src;
+      if (!src || !src.startsWith('js/data/') || src.includes('?')) return src;
+      const ver = src === 'js/data/ab-spaced-papers.js'
+        ? (window.__AB_SPACED_VERSION__ || window.__TIDIAN_APP_VERSION__ || window.__MATH_DATA_VERSION__)
+        : window.__MATH_DATA_VERSION__;
+      if (!ver) return src;
       return `${src}?v=${ver}`;
     }
     function setLazyLoadingStatus(targetId, message, active) {
@@ -579,6 +582,23 @@ function getDifficultyBadgeClass(diff) {
       scheduleProceduralPrewarm();
     }
 
+    let _abSpacedDataPromise = null;
+    function ensureAbSpacedDataLoaded() {
+      if (Array.isArray(window.AB_SPACED_CURATED_PAPERS) && window.AB_SPACED_CURATED_PAPERS.length > 0) {
+        return Promise.resolve(window.AB_SPACED_CURATED_PAPERS);
+      }
+      if (_abSpacedDataPromise) return _abSpacedDataPromise;
+      _abSpacedDataPromise = loadScriptAssetOnce('js/data/ab-spaced-papers.js')
+        .then(() => window.AB_SPACED_CURATED_PAPERS || [])
+        .catch((err) => {
+          _abSpacedDataPromise = null;
+          console.error('Failed to load ab-spaced-papers.js:', err);
+          throw err;
+        });
+      return _abSpacedDataPromise;
+    }
+    window.ensureAbSpacedDataLoaded = ensureAbSpacedDataLoaded;
+
     let _docxExportPromise = null;
     function ensureDocxExportLoaded() {
       const needMathExp = !(typeof isPhysicsSubject === 'function' && isPhysicsSubject()) && !(typeof isEnglishSubject === 'function' && isEnglishSubject()) && !window.__MATH_EXPLANATIONS_LOADED__;
@@ -937,6 +957,7 @@ function getDifficultyBadgeClass(diff) {
       document.getElementById('mobileNavGraph')?.classList.toggle('hidden', isEn);
       document.getElementById('mobileNavProcedural')?.classList.toggle('hidden', isEn);
       document.getElementById('mobileNavVocab')?.classList.toggle('hidden', !isEn);
+      document.getElementById('btnOpenMathAbGenerator')?.classList.toggle('hidden', isEn || isPhy);
     }
     window.syncSubjectSwitcherUi = syncSubjectSwitcherUi;
 
@@ -2278,7 +2299,14 @@ function getDifficultyBadgeClass(diff) {
           const newId = btn.getAttribute('data-id');
           const oldId = currentSimilarReplaceTargetId;
           const numLabel = currentSimilarOriginNumber;
-          if (!oldId || !newId || typeof replaceSelectedQuestion !== 'function') return;
+          if (!oldId || !newId) return;
+          if (window.ABPaperModule && typeof window.ABPaperModule.handleSimilarQuestionReplacement === 'function') {
+            if (window.ABPaperModule.handleSimilarQuestionReplacement(oldId, newId)) {
+              closeSimilarQuestionsModal();
+              return;
+            }
+          }
+          if (typeof replaceSelectedQuestion !== 'function') return;
           const prevIds = replaceSelectedQuestion(oldId, newId);
           closeSimilarQuestionsModal();
           if (prevIds) {
@@ -3110,7 +3138,20 @@ function getDifficultyBadgeClass(diff) {
       const unitLabel = isEn ? '个题组' : '道题';
       if (activeSet.has(id)) {
         const prevIds = [...activeSet];
+        const prevAb = (!isEn && state.activeAbConfig) ? JSON.parse(JSON.stringify(state.activeAbConfig)) : null;
         activeSet.delete(id);
+        if (!isEn && state.activeAbConfig && state.activeAbConfig.sheets) {
+          ['A', 'B'].forEach(sk => {
+            (state.activeAbConfig.sheets[sk]?.parts || []).forEach(p => {
+              if (Array.isArray(p.items)) p.items = p.items.filter(it => it.questionId !== id);
+            });
+          });
+          if (activeSet.size === 0 && window.ABPaperModule) {
+            window.ABPaperModule.clearActiveAbConfig();
+          } else if (window.ABPaperModule) {
+            window.ABPaperModule.syncWorkspaceFromActiveAbConfig();
+          }
+        }
         syncQuestionCardCartDom(id);
         updateStats();
         renderBasketDrawer();
@@ -3119,7 +3160,13 @@ function getDifficultyBadgeClass(diff) {
           actionText: '撤销',
           onAction: () => {
             if (isEn) state.englishSelectedIds = new Set(prevIds);
-            else state.selectedIds = new Set(prevIds);
+            else {
+              state.selectedIds = new Set(prevIds);
+              if (prevAb) {
+                state.activeAbConfig = prevAb;
+                if (typeof window.saveActiveAbConfigToStorage === 'function') window.saveActiveAbConfigToStorage();
+              }
+            }
             syncQuestionCardCartDom(id);
             updateStats({ bump: true });
             renderBasketDrawer();
@@ -3128,6 +3175,32 @@ function getDifficultyBadgeClass(diff) {
         });
       } else {
         activeSet.add(id);
+        if (!isEn && state.activeAbConfig && state.activeAbConfig.sheets) {
+          const existingAbIds = typeof window.extractQuestionIdsFromAbConfig === 'function'
+            ? window.extractQuestionIdsFromAbConfig(state.activeAbConfig)
+            : [];
+          if (!existingAbIds.includes(id)) {
+            const targetSk = state.abActiveSheet === 'B' ? 'B' : 'A';
+            const parts = state.activeAbConfig.sheets[targetSk]?.parts;
+            if (Array.isArray(parts) && parts.length > 0) {
+              const lastPart = parts[parts.length - 1];
+              const qObj = (window.QUESTION_BANK || []).find(x => x.id === id);
+              const isCalc = qObj && (qObj.type === 'calc' || qObj.typeName === '解答题');
+              lastPart.items = lastPart.items || [];
+              lastPart.items.push({
+                slotCode: '',
+                questionId: id,
+                partLabel: '',
+                procTag: '',
+                role: targetSk === 'B' ? 'extension' : 'transfer',
+                badge: targetSk === 'B' ? '' : '补充选入',
+                researchBadge: qObj?.difficulty || '',
+                writeSpace: isCalc ? { headHtml: '独立规范书写解题过程：', lines: 4 } : null
+              });
+              if (window.ABPaperModule) window.ABPaperModule.syncWorkspaceFromActiveAbConfig();
+            }
+          }
+        }
         syncQuestionCardCartDom(id);
         updateStats({ bump: true });
         renderBasketDrawer();
@@ -3556,14 +3629,40 @@ function getDifficultyBadgeClass(diff) {
       subtitleEl?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); subtitleEl.blur(); } });
     }
 
-    // Render Paper View (with Inline Floating Glass Action Pill: ↑ / ↓ / 换一题 / 投屏 / 截图 / 移出)
+    // Render Paper View (supports both standard A4 paginated exam papers and A/B Spaced Dual Papers)
     function renderPaper() {
+      const shared = state.sharedPaperSession || null;
+      const isShared = Boolean(shared);
+      const isAbMode = Boolean(window.ABPaperModule && window.ABPaperModule.isAbModeActive(shared));
+
+      document.getElementById('btnConvertAbToStandard')?.classList.toggle('hidden', !isAbMode || isShared);
+
+      if (isAbMode) {
+        renderSharedPaperBanner(shared);
+        const saveToolbarBtn = document.getElementById('btnSavePaperToolbar');
+        if (saveToolbarBtn) saveToolbarBtn.classList.toggle('hidden', isShared);
+        document.getElementById('paperSaveNavSep')?.classList.toggle('hidden', isShared);
+        if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
+          window.MyPapersModule.syncSaveButtonState();
+        }
+        if (isShared) {
+          const activeBadge = document.getElementById('paperActiveMetaBadge');
+          if (activeBadge) {
+            activeBadge.classList.remove('hidden');
+            activeBadge.innerHTML = `<span class="truncate max-w-[200px]" title="${escapeNavText(shared.title)}">分享预览：${escapeNavText(shared.title)}</span><span class="shrink-0 text-[#0071E3] font-semibold">· 双卷只读</span>`;
+          }
+        }
+        window.ABPaperModule.renderInPaperPreview(shared);
+        return;
+      }
+
+      if (window.ABPaperModule && typeof window.ABPaperModule.syncToolbarForAbMode === 'function') {
+        window.ABPaperModule.syncToolbarForAbMode(false);
+      }
       if (window.PaperWordPaginator && typeof window.PaperWordPaginator.prepareForRender === 'function') {
         window.PaperWordPaginator.prepareForRender();
       }
       const container = document.getElementById('paperContentContainer');
-      const shared = state.sharedPaperSession || null;
-      const isShared = Boolean(shared);
       const isEnPaper = isShared ? (shared.subject === 'english') : isEnglishSubject();
       const isTeacher = (isShared ? shared.paperViewMode : (isEnPaper ? state.englishPaperViewMode : state.paperViewMode)) === 'teacher';
       const isDouble = Boolean(isShared ? shared.isDoubleColumn : (isEnPaper ? state.englishIsDoubleColumn : state.isDoubleColumn));

@@ -25,6 +25,7 @@ APP_FILES = [
     "js/modules/knowledge-graph/graph-detail.js",
     "js/modules/english-bank.js",
     "js/modules/paper-word-pages.js",
+    "js/modules/ab-paper.js",
     "js/modules/pdf-export.js",
     "js/modules/render.js",
     "js/modules/paper-share.js",
@@ -45,12 +46,17 @@ def main():
         chunks.append(f"\n/* === {rel} === */\n;\n{code}\n;")
 
     bundle_hash = hasher.hexdigest()[:10]
-    chunks.insert(1, f"window.__TIDIAN_APP_VERSION__ = {bundle_hash!r};\n")
+    ab_data_path = os.path.join(ROOT, "js", "data", "ab-spaced-papers.js")
+    ab_ver = bundle_hash
+    if os.path.exists(ab_data_path):
+        with open(ab_data_path, "rb") as f:
+            ab_ver = hashlib.sha256(f.read()).hexdigest()[:10]
+    chunks.insert(1, f"window.__TIDIAN_APP_VERSION__ = {bundle_hash!r};\nwindow.__AB_SPACED_VERSION__ = {ab_ver!r};\n")
     content = "".join(chunks)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         f.write(content)
 
-    print(f"Generated {OUT_PATH} ({os.path.getsize(OUT_PATH)/1024:.1f} KB raw, appVersion={bundle_hash})")
+    print(f"Generated {OUT_PATH} ({os.path.getsize(OUT_PATH)/1024:.1f} KB raw, appVersion={bundle_hash}, abSpacedVersion={ab_ver})")
 
 
 if __name__ == "__main__":

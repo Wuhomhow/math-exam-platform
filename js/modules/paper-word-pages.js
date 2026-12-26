@@ -89,9 +89,14 @@
 
   function prepareForRender() {
     const staging = document.getElementById('paperSourceStaging');
-    const headerEl = document.getElementById('paperHeaderSection');
+    let headerEl = document.getElementById('paperHeaderSection');
     const contentEl = document.getElementById('paperContentContainer');
-    if (staging && headerEl && headerEl.parentElement !== staging) {
+    if (staging && !headerEl) {
+      headerEl = document.createElement('div');
+      headerEl.id = 'paperHeaderSection';
+      headerEl.className = 'mb-5 pb-3 border-b border-slate-300 text-center space-y-1.5';
+      staging.insertBefore(headerEl, contentEl || staging.firstChild);
+    } else if (staging && headerEl && headerEl.parentElement !== staging) {
       staging.insertBefore(headerEl, contentEl || staging.firstChild);
     }
   }

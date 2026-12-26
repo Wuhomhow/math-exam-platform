@@ -211,7 +211,7 @@
           <div id="catalogBodyContainer" class="mt-3 space-y-3">
             <button id="treeChapterAll" type="button" class="chapter-tree-btn is-active w-full flex items-center justify-between gap-3 px-3 py-2 rounded-[10px] border border-black/5 text-[13px] font-semibold" data-chapter="all">
               <span>全部试题</span>
-              <span id="allQuestionCount" class="text-xs font-medium opacity-75">12234 题</span>
+              <span id="allQuestionCount" class="text-xs font-medium opacity-75">12249 题</span>
             </button>
 
             <!-- Grade Segmented Switcher (简称防换行) -->
@@ -252,6 +252,10 @@
               <kbd class="hidden sm:inline-block absolute right-8 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-mono text-[#6E6E73] border border-black/10 rounded pointer-events-none">/</kbd>
               <button type="button" id="btnClearSearchInput" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/5 flex items-center justify-center text-sm leading-none" aria-label="清空检索词">×</button>
             </div>
+            <button id="btnOpenMathAbGenerator" type="button" class="btn-primary inline-flex items-center justify-center gap-1.5 px-3.5 h-10 text-[13px] font-semibold transition shrink-0" title="按标准小节一键生成 A/B 间隔双卷（Day 1 成对褪去立模 + Day 2–3 去标签交错与拓展）">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>✨ A/B 间隔组卷</span>
+            </button>
             <button id="btnOpenEnglishAutoPaper" type="button" class="hidden btn-primary inline-flex items-center justify-center gap-1.5 px-3.5 h-10 text-[13px] font-semibold transition shrink-0" title="按年级、学期、难度和题型题组数智能随机组卷">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
               <span>智能组卷</span>
@@ -644,9 +648,22 @@
           <div id="paperActiveMetaBadge" class="hidden paper-meta-pill ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs min-w-0"></div>
         </div>
 
-        <!-- 右侧：仅保留 3 个核心入口（排版浮层 · 课堂投屏 · 导出组合按钮） -->
+        <!-- 右侧：核心入口（双卷模式自适应显示 A/B 切卷与双态开关；普通卷显示排版浮层 · 课堂投屏 · 导出组合按钮） -->
         <div class="flex items-center flex-wrap gap-2">
           <button id="btnToggleReadingMode" type="button" class="md:hidden btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium" aria-pressed="false">阅读模式</button>
+
+          <!-- A/B 间隔双卷专属切换栏（仅在 ab_spaced 模式下显示） -->
+          <div id="paperAbToolbarGroup" class="hidden items-center flex-wrap gap-1.5">
+            <div class="inline-flex apple-seg-track text-xs" role="tablist" aria-label="A/B 双卷切换">
+              <button id="btnAbTabA" type="button" class="seg-btn is-active px-2.5 py-1 rounded-[8px] font-semibold whitespace-nowrap">A 卷 · 立模</button>
+              <button id="btnAbTabB" type="button" class="seg-btn px-2.5 py-1 rounded-[8px] font-semibold whitespace-nowrap">B 卷 · 交错</button>
+            </div>
+            <div class="inline-flex apple-seg-track text-xs" role="group" aria-label="教研与学生视图切换">
+              <button id="btnAbModeResearch" type="button" class="seg-btn is-active px-2.5 py-1 rounded-[8px] font-medium whitespace-nowrap" title="显示教研架构说明、模块褪去线索与题源编码">教研标注版</button>
+              <button id="btnAbModeStudent" type="button" class="seg-btn px-2.5 py-1 rounded-[8px] font-medium whitespace-nowrap" title="隐藏教研提示与编码，预览纯净学生实印学案">学生实印版</button>
+            </div>
+          </div>
+
           <!-- 1. 排版设置浮层触发器（收纳单双栏 / 题序 / 显示考点 / 教师版） -->
           <div class="relative">
             <button id="btnPaperLayoutMenu" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1D1D1F] transition" aria-haspopup="true" aria-expanded="false" title="调整栏数、题目排序、考点标注与教师解析版">
@@ -706,6 +723,12 @@
             <span>课堂投屏</span>
           </button>
 
+          <!-- 2.5 导出交互 HTML（仅 A/B 间隔双卷模式显示） -->
+          <button id="btnExportAbHtml" type="button" class="hidden btn-secondary items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0071E3] transition" title="一键导出零依赖单文件交互式 HTML（内置离线公式与图片，发给学生可直接平板交互做题+延迟反馈，也可直接打印）">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            <span>导出交互 HTML</span>
+          </button>
+
           <!-- 3. 导出 PDF + 导出 Word | ▾ 组合主按钮（高频双格式一键直达，下拉收纳打印设置与整卷截图） -->
           <button id="btnExportPdf" type="button" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1D1D1F] transition" title="一键导出矢量高清 A4 PDF（支持快捷键 ⌘P / Ctrl+P）">
             <svg class="w-3.5 h-3.5 text-[#D70015] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-6 3h4"/></svg>
@@ -744,6 +767,13 @@
                 <div class="min-w-0">
                   <div class="font-medium leading-tight"><span class="screenshot-btn-text">截图整卷</span></div>
                   <div class="text-[11px] text-[#86868B] mt-0.5">高清长图复制到剪贴板</div>
+                </div>
+              </button>
+              <button id="btnConvertAbToStandard" type="button" class="hidden paper-menu-item" title="退出 A/B 学案模式，保留全部题目转为普通空白考试卷">
+                <svg class="w-4 h-4 text-[#6E6E73] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+                <div class="min-w-0">
+                  <div class="font-medium leading-tight">转为普通考卷排版</div>
+                  <div class="text-[11px] text-[#86868B] mt-0.5">撤除学案支架，按常规试卷分页</div>
                 </div>
               </button>
             </div>
@@ -881,6 +911,49 @@
       <div id="similarModalOriginBanner" class="px-5 py-3 bg-[#F8F9FB] border-b border-black/5 text-xs text-[#6E6E73] flex flex-col gap-1.5 shrink-0"></div>
 
       <div id="similarModalBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#F5F5F7]/60"></div>
+    </div>
+  </div>
+
+  <!-- ================== 数学 A/B 间隔双卷智能组卷弹窗 ================== -->
+  <div id="abGeneratorModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/45 backdrop-blur-sm p-3 sm:p-6 no-print">
+    <div class="tidian-modal-card relative w-full max-w-2xl max-h-[90vh] rounded-[20px] shadow-2xl border flex flex-col overflow-hidden" style="background:var(--color-card-bg);border-color:var(--color-border)">
+      <div class="px-5 py-4 border-b flex items-center justify-between shrink-0" style="border-color:var(--color-border-light)">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-[10px] bg-[#E8F2FF] text-[#0071E3] flex items-center justify-center font-bold text-xs">A/B</span>
+          <div>
+            <h3 class="font-semibold text-[17px]" style="color:var(--color-text-main)">数学 A/B 间隔双卷智能生成</h3>
+            <p class="text-xs" style="color:var(--color-text-secondary)">Day 1 成对褪去立模卷 + Day 2–3 去标签交错与合意困难拓展卷（零重叠）</p>
+          </div>
+        </div>
+        <button id="btnCloseAbGeneratorModal" type="button" class="p-1.5 rounded-full transition" style="color:var(--color-text-secondary)" title="关闭 (Esc)" aria-label="关闭">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="abGeneratorModalBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="px-5 py-3.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs shrink-0" style="border-color:var(--color-border-light)">
+        <span id="abGeneratorModalSummary" style="color:var(--color-text-secondary)">选择标准小节即可一键生成双卷</span>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelAbGeneratorModal" type="button" class="btn-secondary px-4 py-1.5 font-medium transition">取消</button>
+          <button id="btnConfirmAbGenerate" type="button" class="btn-primary px-4 py-1.5 font-semibold transition">生成 A/B 双卷并预览 &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== A/B 双卷单题支架 / 模块图式 / 决策表微调弹窗 ================== -->
+  <div id="abScaffoldEditorModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/45 backdrop-blur-sm p-3 sm:p-6 no-print">
+    <div class="tidian-modal-card relative w-full max-w-2xl max-h-[90vh] rounded-[20px] shadow-2xl border flex flex-col overflow-hidden" style="background:var(--color-card-bg);border-color:var(--color-border)">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between shrink-0" style="border-color:var(--color-border-light)">
+        <h3 id="abScaffoldModalTitle" class="font-semibold text-base" style="color:var(--color-text-main)">微调教学支架</h3>
+        <button id="btnCloseAbScaffoldModal" type="button" class="p-1.5 rounded-full transition" style="color:var(--color-text-secondary)" aria-label="关闭">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="abScaffoldModalBody" class="flex-1 overflow-y-auto p-5"></div>
+      <div class="px-5 py-3 border-t flex items-center justify-end gap-2 text-xs shrink-0" style="border-color:var(--color-border-light)">
+        <button id="btnCancelAbScaffold" type="button" class="btn-secondary px-4 py-1.5 font-medium transition">取消</button>
+        <button id="btnSaveAbScaffold" type="button" class="btn-primary px-4 py-1.5 font-semibold transition">应用修改</button>
+      </div>
     </div>
   </div>
 

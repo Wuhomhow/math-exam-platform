@@ -65,18 +65,28 @@
       ? global.resolveEffectivePaperTitle({ sharedPaper: shared, subject })
       : (((shared ? shared.title : (isEn ? state.englishPaperTitle : state.paperTitle)) || '').trim() || '题典网智能组卷');
 
+    const isAbPaper = Boolean(global.ABPaperModule && typeof global.ABPaperModule.isAbModeActive === 'function' && global.ABPaperModule.isAbModeActive(shared));
+    const abViewMode = (typeof state !== 'undefined' && state.abViewMode === 'student_print') ? 'student_print' : 'research';
+    const abActiveSheet = (typeof state !== 'undefined' && state.abActiveSheet === 'B') ? 'B' : 'A';
+    const abFileName = isAbPaper
+      ? `${String(effectiveTitle || 'AB间隔双卷').replace(/[\\/:*?"<>|]+/g, '_').trim().slice(0, 60)}_${abViewMode === 'student_print' ? '学生实印版' : '教研标注版'}`
+      : sanitizeFileName(effectiveTitle, isTeacher);
+
     return {
       shared,
       subject,
       isEn,
       isPhy,
+      isAbPaper,
+      abViewMode,
+      abActiveSheet,
       questionCount,
       isTeacher,
       isDouble,
-      isLandscape,
+      isLandscape: isAbPaper ? false : isLandscape,
       showBindingLine: Boolean(typeof state !== 'undefined' && state.showBindingLine),
       title: effectiveTitle,
-      fileName: sanitizeFileName(effectiveTitle, isTeacher)
+      fileName: abFileName
     };
   }
 
@@ -340,6 +350,81 @@
 </html>`;
   }
 
+  function buildAbCleanPrintDocumentHtml(sheetEls, ctx, exportOpts = {}) {
+    const isStudentClean = (exportOpts.abPrintMode || ctx.abViewMode) === 'student_print';
+    const stylesHtml = collectStylesheetsHtml();
+    const safeDocTitle = escapeHtml(ctx.fileName);
+
+    const clonedSheetsHtml = sheetEls.map((sheetEl, idx) => {
+      const clone = sheetEl.cloneNode(true);
+      clone.classList.add('is-active');
+      clone.classList.toggle('is-mode-print', isStudentClean);
+      clone.classList.toggle('is-mode-research', !isStudentClean);
+      clone.querySelectorAll('.no-print, .paper-q-action-bar, .ab-inline-edit-btn, .ab-gate-strip, .ab-bridge-card, .ab-feedback-toggle').forEach(el => el.remove());
+      if (isStudentClean) {
+        clone.querySelectorAll('.ab-research-only').forEach(el => el.remove());
+      }
+      const origImgs = Array.from(sheetEl.querySelectorAll('img'));
+      const cloneImgs = Array.from(clone.querySelectorAll('img'));
+      cloneImgs.forEach((cImg, i) => {
+        const oImg = origImgs[i];
+        if (oImg && (oImg.currentSrc || oImg.src)) {
+          cImg.setAttribute('src', oImg.currentSrc || oImg.src);
+        }
+      });
+      const brkStyle = idx < sheetEls.length - 1 ? ' style="page-break-after:always;break-after:page;"' : '';
+      return `<div class="ab-pdf-sheet-wrap"${brkStyle}>${clone.outerHTML}</div>`;
+    }).join('\n');
+
+    return `<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>${safeDocTitle}</title>
+  ${stylesHtml}
+  <style>
+    @page { size: A4 portrait; margin: 12mm 14mm !important; }
+    @media screen, print {
+      html, body {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        color: #1E293B !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #printArea.is-ab-stage {
+        display: block !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #printArea .ab-paper-sheet {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        font-size: 13px !important;
+      }
+      #printArea .ab-q-card {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="printArea" class="is-ab-stage">
+    ${clonedSheetsHtml}
+  </div>
+</body>
+</html>`;
+  }
+
   function cleanupIframe() {
     if (_activeIframe) {
       try { _activeIframe.remove(); } catch (_) {}
@@ -476,6 +561,64 @@
       }
 
       const printArea = await ensurePaperRenderedAndPaginated();
+      if (initialCtx.isAbPaper) {
+        const allAbSheets = printArea ? Array.from(printArea.querySelectorAll(':scope > .ab-paper-sheet')) : [];
+        const scope = exportOpts.abSheetScope || 'active'; // 'active' | 'both'
+        const pickedSheets = scope === 'both'
+          ? allAbSheets
+          : allAbSheets.filter(el => el.getAttribute('data-ab-sheet') === (initialCtx.abActiveSheet || 'A'));
+        const targetSheets = pickedSheets.length ? pickedSheets : allAbSheets;
+        if (!targetSheets.length) {
+          if (typeof showToast === 'function') showToast('未能生成 A/B 双卷打印页面，请重试', 'warn');
+          return;
+        }
+        const ctx = getCurrentPaperContext();
+        if (exportOpts.customFileName && exportOpts.customFileName.trim()) {
+          ctx.fileName = exportOpts.customFileName.trim().replace(/[\\/:*?"<>|]+/g, '_');
+        }
+        if (document.fullscreenElement && document.exitFullscreen) {
+          try { await document.exitFullscreen(); } catch (_) {}
+        }
+        cleanupIframe();
+        _savedDocTitle = document.title;
+        document.title = ctx.fileName;
+
+        const iframe = document.createElement('iframe');
+        iframe.id = 'tidianPdfPrintFrame';
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;z-index:-1;';
+        document.body.appendChild(iframe);
+        _activeIframe = iframe;
+
+        const htmlDoc = buildAbCleanPrintDocumentHtml(targetSheets, ctx, exportOpts);
+        const frameWin = iframe.contentWindow;
+        const frameDoc = iframe.contentDocument || (frameWin && frameWin.document);
+        if (!frameWin || !frameDoc) {
+          window.print();
+          return;
+        }
+        await new Promise((resolve) => {
+          let settled = false;
+          const finishLoad = () => { if (!settled) { settled = true; resolve(); } };
+          iframe.onload = finishLoad;
+          frameDoc.open();
+          frameDoc.write(htmlDoc);
+          frameDoc.close();
+          setTimeout(finishLoad, 1200);
+        });
+        setButtonsBusy(false);
+        if (typeof showToast === 'function') {
+          showToast(`A/B 双卷已就绪（${scope === 'both' ? 'A + B 双卷连打' : `当前 ${ctx.abActiveSheet} 卷`}），目标打印机选「另存为 PDF」即可保存`, 'info', { duration: 4500 });
+        }
+        frameWin.addEventListener('afterprint', () => setTimeout(cleanupIframe, 400), { once: true });
+        frameWin.focus();
+        frameWin.print();
+        setTimeout(() => {
+          if (_savedDocTitle) { document.title = _savedDocTitle; _savedDocTitle = ''; }
+        }, 1600);
+        return;
+      }
+
       const pages = printArea ? Array.from(printArea.querySelectorAll(':scope > .word-page')) : [];
       if (!pages.length) {
         if (typeof showToast === 'function') showToast('未能生成试卷页面，请重试', 'warn');
@@ -609,6 +752,71 @@
     }
 
     document.getElementById('paperPdfExportModal')?.remove();
+
+    if (ctx.isAbPaper) {
+      let abScope = 'both';
+      let abPrintMode = ctx.abViewMode || 'student_print';
+      const modal = document.createElement('div');
+      modal.id = 'paperPdfExportModal';
+      modal.className = 'fixed inset-0 z-[75] flex items-center justify-center bg-black/45 backdrop-blur-sm p-3 sm:p-6 no-print';
+      modal.innerHTML = `
+        <div class="tidian-modal-card relative w-full max-w-md rounded-[20px] shadow-2xl border overflow-hidden" style="background:var(--color-card-bg);border-color:var(--color-border)">
+          <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--color-border-light)">
+            <div>
+              <h3 class="font-semibold text-[16px]" style="color:var(--color-text-main)">导出 A/B 间隔双卷 PDF</h3>
+              <p class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">矢量高清公式与学案卡片 · A4 纵向分页</p>
+            </div>
+            <button type="button" class="pdf-modal-close p-1.5 rounded-full" style="color:var(--color-text-secondary)">✕</button>
+          </div>
+          <div class="p-5 space-y-4 text-xs">
+            <div class="space-y-1.5">
+              <label class="block font-semibold" style="color:var(--color-text-main)">PDF 文件名</label>
+              <input type="text" id="pdfExportFileNameInput" value="${escapeHtml(ctx.fileName)}" maxlength="80" class="w-full px-3 py-2 text-xs font-medium rounded-[10px] border" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold" style="color:var(--color-text-main)">导出卷范围</div>
+              <div class="grid grid-cols-2 apple-seg-track">
+                <button type="button" data-ab-scope="both" class="seg-btn is-active py-1.5 rounded-[8px] text-center">A + B 双卷连打</button>
+                <button type="button" data-ab-scope="active" class="seg-btn py-1.5 rounded-[8px] text-center">仅当前 ${ctx.abActiveSheet} 卷</button>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold" style="color:var(--color-text-main)">版面模式</div>
+              <div class="grid grid-cols-2 apple-seg-track">
+                <button type="button" data-ab-pmode="student_print" class="seg-btn ${abPrintMode === 'student_print' ? 'is-active' : ''} py-1.5 rounded-[8px] text-center">学生实印版（纯净）</button>
+                <button type="button" data-ab-pmode="research" class="seg-btn ${abPrintMode === 'research' ? 'is-active' : ''} py-1.5 rounded-[8px] text-center">教研标注版</button>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 border-t flex items-center justify-end gap-2 text-xs" style="border-color:var(--color-border-light)">
+            <button type="button" class="pdf-modal-close btn-secondary px-4 py-2 font-medium">取消</button>
+            <button type="button" id="btnConfirmPdfModalExport" class="btn-primary px-4 py-2 font-semibold">生成并导出 PDF</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      const closeModal = () => modal.remove();
+      modal.querySelectorAll('.pdf-modal-close').forEach(b => b.addEventListener('click', closeModal));
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      modal.querySelectorAll('[data-ab-scope]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          abScope = btn.getAttribute('data-ab-scope') || 'both';
+          modal.querySelectorAll('[data-ab-scope]').forEach(b => b.classList.toggle('is-active', b === btn));
+        });
+      });
+      modal.querySelectorAll('[data-ab-pmode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          abPrintMode = btn.getAttribute('data-ab-pmode') || 'student_print';
+          modal.querySelectorAll('[data-ab-pmode]').forEach(b => b.classList.toggle('is-active', b === btn));
+        });
+      });
+      modal.querySelector('#btnConfirmPdfModalExport')?.addEventListener('click', async () => {
+        const customFileName = (modal.querySelector('#pdfExportFileNameInput')?.value || '').replace(/\.pdf$/i, '').trim();
+        closeModal();
+        await runDirectPdfPrint({ abSheetScope: abScope, abPrintMode, customFileName });
+      });
+      return;
+    }
 
     let selMode = ctx.isTeacher ? 'teacher' : 'student';
     let selDouble = ctx.isDouble;

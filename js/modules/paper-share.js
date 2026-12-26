@@ -78,6 +78,27 @@
     return `${window.location.origin}${window.location.pathname}`;
   }
 
+  function compactAbConfigForShare(abConfig) {
+    if (!abConfig || !abConfig.sheets) return null;
+    const raw = JSON.parse(JSON.stringify(abConfig));
+    ['A', 'B'].forEach(sk => {
+      const sh = raw.sheets[sk];
+      if (!sh) return;
+      (sh.parts || []).forEach(p => {
+        if (!p.schemaCardHtml) delete p.schemaCardHtml;
+        if (!p.researchSub) delete p.researchSub;
+        (p.items || []).forEach(it => {
+          ['partLabel', 'procTag', 'badge', 'researchBadge', 'stemOverrideHtml', 'figureSrc', 'figureAlt', 'strategyAnswer', 'feedbackHeadHtml', 'feedbackBodyHtml'].forEach(k => {
+            if (!it[k]) delete it[k];
+          });
+          if (!it.workedBox) delete it.workedBox;
+          if (!it.writeSpace) delete it.writeSpace;
+        });
+      });
+    });
+    return raw;
+  }
+
   async function buildShareHash(paper, isFeatured = false) {
     if (!paper) return '';
     if (isFeatured || paper.sourceType === 'featured') {
@@ -92,7 +113,7 @@
       });
     }
     const payload = {
-      v: 1,
+      v: paper.paperType === 'ab_spaced' && paper.abConfig ? 2 : 1,
       t: String(paper.title || '共享组卷').trim().slice(0, 80),
       s: String(paper.subtitle || '').trim().slice(0, 100),
       g: String(paper.grade || '综合'),
@@ -102,6 +123,10 @@
       c: paper.isDoubleColumn ? 1 : 0,
       q: qIds
     };
+    if (paper.paperType === 'ab_spaced' && paper.abConfig) {
+      payload.pt = 'ab';
+      payload.ab = compactAbConfigForShare(paper.abConfig);
+    }
     if (paper.subject === 'english') payload.sub = 'en';
     else if (paper.subject === 'physics') payload.sub = 'phy';
     if (Object.keys(heights).length > 0) payload.h = heights;
@@ -165,6 +190,13 @@
       if (!found) {
         throw new Error('未找到对应的平台精选试卷，可能链接已失效');
       }
+      if (found.paperType === 'ab_spaced' && !found.abConfig && typeof window.ensureAbSpacedDataLoaded === 'function') {
+        await window.ensureAbSpacedDataLoaded();
+        const hydrated = (window.AB_SPACED_CURATED_PAPERS || []).find(p => p.id === found.id);
+        if (hydrated && hydrated.abConfig) {
+          found.abConfig = JSON.parse(JSON.stringify(hydrated.abConfig));
+        }
+      }
       const isEn = found.subject === 'english';
       const isPhy = found.subject === 'physics';
       if (isEn && typeof window.ensureEnglishBankLoaded === 'function') {
@@ -184,6 +216,12 @@
       return {
         id: found.id,
         subject: isEn ? 'english' : (isPhy ? 'physics' : 'math'),
+        ...(found.paperType === 'ab_spaced' && found.abConfig ? {
+          paperType: 'ab_spaced',
+          sectionId: found.sectionId || found.abConfig.sectionId || '',
+          sectionCode: found.sectionCode || found.abConfig.sectionCode || '',
+          abConfig: JSON.parse(JSON.stringify(found.abConfig))
+        } : {}),
         sourceType: 'featured',
         title: found.title,
         subtitle: found.subtitle || '',
@@ -235,6 +273,12 @@
     return {
       id: `shared_${Date.now().toString(36)}`,
       subject: isEn ? 'english' : (isPhy ? 'physics' : 'math'),
+      ...(data.pt === 'ab' && data.ab && data.ab.sheets ? {
+        paperType: 'ab_spaced',
+        sectionId: String(data.ab.sectionId || ''),
+        sectionCode: String(data.ab.sectionCode || ''),
+        abConfig: data.ab
+      } : {}),
       sourceType: 'shared',
       title: String(data.t || '好友分享的组卷').trim().slice(0, 80),
       subtitle: String(data.s || '').trim().slice(0, 100),
@@ -453,7 +497,9 @@
           svgEl.style.height = '100%';
         }
       } else {
-        qrBox.innerHTML = '<span class="text-xs text-[#6E6E73] text-center leading-snug">二维码离线暂不可用<br>请复制右侧链接</span>';
+        qrBox.innerHTML = shareUrl.length > 2600
+          ? '<span class="text-xs text-[#6E6E73] text-center leading-snug">双卷支架信息丰富<br>请复制右侧链接分享</span>'
+          : '<span class="text-xs text-[#6E6E73] text-center leading-snug">二维码离线暂不可用<br>请复制右侧链接</span>';
       }
     }
   }

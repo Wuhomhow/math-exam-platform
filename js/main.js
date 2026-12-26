@@ -657,6 +657,7 @@ function initEvents() {
         }
       : {
           activePaperId: state.activePaperId,
+          activeAbConfig: state.activeAbConfig ? JSON.parse(JSON.stringify(state.activeAbConfig)) : null,
           title: state.paperTitle,
           subtitle: state.paperSubtitle,
           manualKeys: state.kpManualOrderKeys instanceof Set ? [...state.kpManualOrderKeys] : []
@@ -669,6 +670,8 @@ function initEvents() {
       if (state.englishKpManualOrderKeys instanceof Set) state.englishKpManualOrderKeys.clear();
     } else {
       state.activePaperId = null;
+      state.activeAbConfig = null;
+      if (typeof window.saveActiveAbConfigToStorage === 'function') window.saveActiveAbConfigToStorage();
       state.paperTitle = '';
       state.paperSubtitle = '';
       if (state.kpManualOrderKeys instanceof Set) state.kpManualOrderKeys.clear();
@@ -694,6 +697,8 @@ function initEvents() {
         } else {
           state.selectedIds = new Set(prevIds);
           state.activePaperId = prevMeta.activePaperId;
+          state.activeAbConfig = prevMeta.activeAbConfig || null;
+          if (typeof window.saveActiveAbConfigToStorage === 'function') window.saveActiveAbConfigToStorage();
           state.paperTitle = prevMeta.title;
           state.paperSubtitle = prevMeta.subtitle;
           state.kpManualOrderKeys = new Set(prevMeta.manualKeys);
@@ -1244,6 +1249,62 @@ function initEvents() {
       });
     }
   });
+  // A/B 间隔双卷顶栏切换、智能生成弹窗与单文件交互 HTML 导出事件
+  document.getElementById('btnOpenMathAbGenerator')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.openGeneratorModal();
+  });
+  document.getElementById('btnCloseAbGeneratorModal')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.closeGeneratorModal();
+  });
+  document.getElementById('btnCancelAbGeneratorModal')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.closeGeneratorModal();
+  });
+  document.getElementById('abGeneratorModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'abGeneratorModal' && window.ABPaperModule) window.ABPaperModule.closeGeneratorModal();
+  });
+  document.getElementById('btnCloseAbScaffoldModal')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.closeScaffoldModal();
+  });
+  document.getElementById('btnCancelAbScaffold')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.closeScaffoldModal();
+  });
+  document.getElementById('abScaffoldEditorModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'abScaffoldEditorModal' && window.ABPaperModule) window.ABPaperModule.closeScaffoldModal();
+  });
+  document.getElementById('btnAbTabA')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.setActiveSheet('A');
+  });
+  document.getElementById('btnAbTabB')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.setActiveSheet('B');
+  });
+  document.getElementById('btnAbModeResearch')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.setAbViewMode('research');
+  });
+  document.getElementById('btnAbModeStudent')?.addEventListener('click', () => {
+    if (window.ABPaperModule) window.ABPaperModule.setAbViewMode('student_print');
+  });
+  document.getElementById('btnExportAbHtml')?.addEventListener('click', () => {
+    closePaperToolPopovers();
+    if (window.ABPaperModule) window.ABPaperModule.exportStandaloneHtml(state.sharedPaperSession || null);
+  });
+  document.getElementById('btnConvertAbToStandard')?.addEventListener('click', () => {
+    closePaperToolPopovers();
+    if (!state.activeAbConfig) return;
+    const backup = JSON.parse(JSON.stringify(state.activeAbConfig));
+    if (window.ABPaperModule) window.ABPaperModule.clearActiveAbConfig();
+    renderPaper();
+    if (typeof showToast === 'function') {
+      showToast('已切换为普通考卷排版（保留全部题目）', 'info', {
+        actionText: '还原双卷',
+        onAction: () => {
+          state.activeAbConfig = backup;
+          if (typeof window.saveActiveAbConfigToStorage === 'function') window.saveActiveAbConfigToStorage();
+          renderPaper();
+        }
+      });
+    }
+  });
+
   document.getElementById('btnExportPdf')?.addEventListener('click', () => {
     closePaperToolPopovers();
     if (window.PaperPdfExporter && typeof window.PaperPdfExporter.openExportModal === 'function') {

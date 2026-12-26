@@ -1059,6 +1059,12 @@
       const isTeacher = hasOverride
         ? ((paperOverride.paperViewMode || state.paperViewMode) === 'teacher')
         : (state.paperViewMode === 'teacher');
+      const activeAbConfig = (hasOverride && paperOverride.paperType === 'ab_spaced' && paperOverride.abConfig)
+        ? paperOverride.abConfig
+        : (!hasOverride && window.ABPaperModule && typeof window.ABPaperModule.isAbModeActive === 'function' && window.ABPaperModule.isAbModeActive()
+            ? window.ABPaperModule.getActiveAbConfig()
+            : null);
+      const isAbResearchMode = (typeof state === 'undefined' || state.abViewMode !== 'student_print');
       const isDouble = hasOverride
         ? Boolean(paperOverride.isDoubleColumn)
         : state.isDoubleColumn;
@@ -1091,11 +1097,23 @@
         collectSrcs(q.stem);
         if (q.image) imageSrcList.add(q.image);
         if (q.options) q.options.forEach(collectSrcs);
-        if (isTeacher) {
+        if (isTeacher || activeAbConfig) {
           collectSrcs(q.answer);
           collectSrcs(q.analysis);
           collectSrcs(q.detail);
         }
+      }
+      if (activeAbConfig && activeAbConfig.sheets) {
+        ['A', 'B'].forEach(sk => {
+          (activeAbConfig.sheets[sk]?.parts || []).forEach(part => {
+            (part.items || []).forEach(it => {
+              if (it.figureSrc) imageSrcList.add(it.figureSrc);
+              collectSrcs(it.stemOverrideHtml);
+              collectSrcs(it.feedbackBodyHtml);
+              (it.workedBox?.steps || []).forEach(st => collectSrcs(st.html));
+            });
+          });
+        });
       }
 
       async function rasterizeSvgDataUriToPngBytes(svgDataUri) {
@@ -1813,7 +1831,241 @@
         return out;
       }
 
-      if (orderMode === 'added') {
+      if (activeAbConfig && activeAbConfig.sheets) {
+        const srcById = new Map(((window.__MATH_DATA_SNAPSHOT__ && Array.isArray(window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK))
+          ? window.__MATH_DATA_SNAPSHOT__.QUESTION_BANK
+          : (window.QUESTION_BANK || [])).map(q => [q.id, q]));
+        const boxTotalW = isDouble ? 6600 : 9400;
+
+        const replaceAbBlanksForWord = (str, fillAnswer = false) => String(str || '').replace(/\[\[(blank_wide|blank):([^\]]*)\]\]/g, (_, kind, inner) => {
+          const parts = inner.split('|');
+          const firstAns = (parts[1] || '').trim();
+          if (fillAnswer && firstAns) return `【${firstAns}】`;
+          return kind === 'blank_wide' ? '____________' : '________';
+        });
+
+        const makeAbCalloutTable = (innerParasXml, borderColor = 'C7D2FE', fillColor = 'F8FAFF', borderStyle = 'single', leftWidthSz = '18') => `
+          <w:tbl>
+            <w:tblPr>
+              <w:tblW w:w="${boxTotalW}" w:type="dxa"/>
+              <w:tblCellMar>
+                <w:top w:w="100" w:type="dxa"/><w:bottom w:w="100" w:type="dxa"/>
+                <w:left w:w="160" w:type="dxa"/><w:right w:w="140" w:type="dxa"/>
+              </w:tblCellMar>
+              <w:tblBorders>
+                <w:top w:val="${borderStyle}" w:sz="6" w:space="0" w:color="${borderColor}"/>
+                <w:left w:val="single" w:sz="${leftWidthSz}" w:space="0" w:color="${borderColor}"/>
+                <w:bottom w:val="${borderStyle}" w:sz="6" w:space="0" w:color="${borderColor}"/>
+                <w:right w:val="${borderStyle}" w:sz="6" w:space="0" w:color="${borderColor}"/>
+              </w:tblBorders>
+            </w:tblPr>
+            <w:tblGrid><w:gridCol w:w="${boxTotalW}"/></w:tblGrid>
+            <w:tr>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="${boxTotalW}" w:type="dxa"/>
+                  <w:shd w:val="clear" w:color="auto" w:fill="${fillColor}"/>
+                </w:tcPr>
+                ${innerParasXml}
+              </w:tc>
+            </w:tr>
+          </w:tbl>
+        `;
+
+        const tonePalette = (tone) => {
+          if (tone === 'amber') return { border: 'F59E0B', softBorder: 'FDE68A', fill: 'FFFDF5', text: 'B45309' };
+          if (tone === 'emerald') return { border: '10B981', softBorder: 'A7F3D0', fill: 'F5FDF9', text: '047857' };
+          return { border: '3730A3', softBorder: 'C7D2FE', fill: 'F8FAFF', text: '3730A3' };
+        };
+
+        let abBodyXml = '';
+        const feedbackCollector = { A: [], B: [] };
+
+        ['A', 'B'].forEach((sk, sIdx) => {
+          const sheet = activeAbConfig.sheets[sk];
+          if (!sheet) return;
+          if (sIdx > 0) {
+            abBodyXml += `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
+          }
+          const isB = sk === 'B';
+          const stratOpts = Array.isArray(sheet.strategyOptions) ? sheet.strategyOptions : [];
+
+          // 卷眉与标题
+          const kickerLine = [activeAbConfig.kickerLeft, sheet.kickerRight].filter(Boolean).join('　·　');
+          if (kickerLine) {
+            abBodyXml += makeParagraph(
+              textWithMathAndImgToRuns(kickerLine, { sz: 18, color: '64748B' }),
+              { align: 'center', before: 40, after: 40 }
+            );
+          }
+          abBodyXml += makeParagraph(
+            textWithMathAndImgToRuns(sheet.title || `${paperTitle}（${sk} 卷）`, { sz: 30, bold: true, font: '黑体' }),
+            { align: 'center', before: 40, after: 80 }
+          );
+          const metaLine = isB
+            ? `班级：__________　姓名：__________　距 A 卷间隔：____天　${sheet.selfEvalText || ''}`
+            : `班级：__________　姓名：__________　日期：__________　${sheet.selfEvalText || ''}`;
+          abBodyXml += makeParagraph(
+            textWithMathAndImgToRuns(metaLine, { sz: 19, color: '334155' }),
+            { align: 'center', before: 20, after: 120, borderBottom: 'single' }
+          );
+
+          // 教研说明横幅（仅教研标注版导出）
+          if (isAbResearchMode && sheet.theoryBanner && (sheet.theoryBanner.heading || sheet.theoryBanner.bodyHtml)) {
+            const pal = tonePalette(isB ? 'amber' : 'indigo');
+            let tbParas = '';
+            if (sheet.theoryBanner.heading) {
+              tbParas += makeParagraph(textWithMathAndImgToRuns(`【${sheet.theoryBanner.heading}】`, { sz: 20, bold: true, color: pal.text }), { before: 20, after: 40 });
+            }
+            if (sheet.theoryBanner.bodyHtml) {
+              tbParas += renderRichContentToWordXml(sheet.theoryBanner.bodyHtml, '', '', { sz: 19, color: '1E293B' }, { before: 20, after: 20, line: 280 });
+            }
+            abBodyXml += makeAbCalloutTable(tbParas, pal.border, pal.fill, 'single', '24');
+          }
+
+          // Gate 0 分流提示（A 卷）
+          if (!isB && sheet.gate0 && sheet.gate0.enabled && sheet.gate0.promptHtml) {
+            const gateParas = renderRichContentToWordXml(sheet.gate0.promptHtml, '', '', { sz: 19, color: '92400E' }, { before: 20, after: 20, line: 280 });
+            abBodyXml += makeAbCalloutTable(gateParas, 'F59E0B', 'FFFDF5', 'dashed', '18');
+          }
+
+          // 各教学模块与题卡
+          (sheet.parts || []).forEach(part => {
+            const pal = tonePalette(part.tone || (isB ? 'amber' : 'indigo'));
+            const partSub = (isAbResearchMode && part.researchSub) ? `（${part.researchSub}）` : '';
+            abBodyXml += makeParagraph(
+              textWithMathAndImgToRuns(`${part.title || ''}${partSub}`, { sz: 23, bold: true, font: '黑体', color: pal.text }),
+              { before: 200, after: 80, keepNext: true }
+            );
+
+            if (part.schemaCardHtml) {
+              const scParas = renderRichContentToWordXml(part.schemaCardHtml, '', '', { sz: 20, color: '1E293B' }, { before: 20, after: 20, line: 290 });
+              abBodyXml += makeAbCalloutTable(scParas, pal.border, pal.fill, 'dashed', '18');
+            }
+
+            (part.items || []).forEach((item, idx) => {
+              const q = srcById.get(item.questionId);
+              const slotCode = item.slotCode || `${sk}${idx + 1}`;
+              const extracted = (window.ABPaperModule && typeof window.ABPaperModule.extractStemAndFigure === 'function')
+                ? window.ABPaperModule.extractStemAndFigure(item, q)
+                : { stemHtml: item.stemOverrideHtml || q?.stem || '', figureSrc: item.figureSrc || q?.image || '' };
+
+              // B 卷前置策略预判栏
+              if (isB && item.strategyAnswer && stratOpts.length > 0) {
+                const stratCheckLine = `【策略预判】 ${stratOpts.map(o => `□ ${o.label}`).join('　　')}`;
+                abBodyXml += makeParagraph(
+                  textWithMathAndImgToRuns(stratCheckLine, { sz: 19, bold: true, color: 'B45309' }),
+                  { before: 110, after: 30, keepNext: true }
+                );
+              }
+
+              const badgeParts = [];
+              if (item.badge) badgeParts.push(`【${item.badge}】`);
+              if (isAbResearchMode && item.researchBadge) badgeParts.push(`[${item.researchBadge}]`);
+              if (isAbResearchMode) badgeParts.push(`(${item.questionId}${item.partLabel || ''})`);
+              const prefixRuns = textWithMathAndImgToRuns(`${slotCode}．`, { sz: 21, bold: true, color: pal.text })
+                + (badgeParts.length ? textWithMathAndImgToRuns(`${badgeParts.join(' ')} `, { sz: 19, bold: true, color: pal.text }) : '');
+
+              const cleanStemForWord = replaceAbBlanksForWord(extracted.stemHtml, false);
+              abBodyXml += renderRichContentToWordXml(
+                cleanStemForWord,
+                prefixRuns,
+                '',
+                { sz: 21, blankToLine: Boolean(q && q.type === 'blank') },
+                { before: (isB && item.strategyAnswer) ? 30 : 130, after: 40, keepNext: Boolean(extracted.figureSrc || (q && q.options && q.options.length)) }
+              );
+
+              if (extracted.figureSrc) {
+                abBodyXml += makeParagraph(
+                  registerImageTag(`<img src="${extracted.figureSrc}">`, defaultMaxCx, defaultMaxCy, 1050000, false),
+                  { indent: 360, before: 50, after: 50, keepNext: Boolean(q && q.options && q.options.length) }
+                );
+              }
+
+              // 选择题选项
+              const isChoice = q && (q.type === 'choice' || q.typeName === '单选题') && Array.isArray(q.options) && q.options.length > 0;
+              if (isChoice && item.role !== 'worked') {
+                abBodyXml += makeOptionsTable(q.options);
+              }
+
+              // 样例示范框 / 半成品补全框
+              if (item.workedBox && (item.workedBox.labelHtml || (item.workedBox.steps && item.workedBox.steps.length > 0))) {
+                const wbPal = tonePalette(item.workedBox.tone || part.tone || 'indigo');
+                let wbParas = '';
+                if (item.workedBox.labelHtml) {
+                  wbParas += renderRichContentToWordXml(replaceAbBlanksForWord(item.workedBox.labelHtml, false), '', '', { sz: 19, bold: true, color: wbPal.text }, { before: 20, after: 30, line: 280 });
+                }
+                (item.workedBox.steps || []).forEach(st => {
+                  const codePrefix = st.code ? textWithMathAndImgToRuns(`【${st.code}】`, { sz: 19, bold: true, color: wbPal.text }) : '';
+                  wbParas += renderRichContentToWordXml(replaceAbBlanksForWord(st.html || '', false), codePrefix, '', { sz: 20, color: '1E293B' }, { before: 20, after: 20, line: 290 });
+                });
+                abBodyXml += makeAbCalloutTable(wbParas, wbPal.border, wbPal.fill, 'single', '18');
+              }
+
+              // 规范横线作答空间
+              if (item.writeSpace && Number(item.writeSpace.lines) > 0) {
+                if (item.writeSpace.headHtml) {
+                  abBodyXml += renderRichContentToWordXml(item.writeSpace.headHtml, '', '', { sz: 19, color: '64748B' }, { indent: 360, before: 40, after: 20 });
+                }
+                const lc = Math.min(10, Math.max(1, Number(item.writeSpace.lines)));
+                for (let l = 0; l < lc; l++) {
+                  abBodyXml += `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="CBD5E1"/></w:pBdr><w:spacing w:before="60" w:after="40" w:line="420" w:lineRule="exact"/><w:ind w:left="360"/></w:pPr><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p>`;
+                }
+              }
+
+              const fb = (item.feedbackHeadHtml || item.feedbackBodyHtml)
+                ? { headHtml: item.feedbackHeadHtml || slotCode, bodyHtml: item.feedbackBodyHtml || '' }
+                : (window.ABPaperModule && typeof window.ABPaperModule.buildFeedbackFromQuestion === 'function'
+                    ? window.ABPaperModule.buildFeedbackFromQuestion(slotCode, q)
+                    : { headHtml: slotCode, bodyHtml: q?.answer || '' });
+              feedbackCollector[sk].push(fb);
+            });
+          });
+        });
+
+        // 独立分页输出「A/B 卷延迟反馈核对与防踩坑决策表」
+        abBodyXml += `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
+        abBodyXml += makeParagraph(
+          textWithMathAndImgToRuns(`${paperTitle} · 延迟反馈核对与防踩坑决策表`, { sz: 28, bold: true, font: '黑体' }),
+          { align: 'center', before: 60, after: 120 }
+        );
+
+        ['A', 'B'].forEach(sk => {
+          const sheet = activeAbConfig.sheets[sk];
+          if (!sheet) return;
+          abBodyXml += makeParagraph(
+            textWithMathAndImgToRuns(`${sk} 卷核对解析`, { sz: 23, bold: true, font: '黑体', color: sk === 'B' ? 'B45309' : '3730A3' }),
+            { before: 160, after: 80, keepNext: true }
+          );
+
+          const dt = sheet.decisionTable;
+          if (dt && Array.isArray(dt.headers) && Array.isArray(dt.rows) && dt.rows.length > 0) {
+            const dtHtml = `<table><thead><tr>${dt.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${dt.rows.map(r => `<tr>${(r || []).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+            abBodyXml += htmlTableToWordTbl(dtHtml);
+          }
+
+          feedbackCollector[sk].forEach(fb => {
+            abBodyXml += renderRichContentToWordXml(
+              fb.headHtml,
+              textWithMathAndImgToRuns('● ', { sz: 19, bold: true, color: sk === 'B' ? 'B45309' : '3730A3' }),
+              '',
+              { sz: 20, bold: true, color: '0F172A' },
+              { before: 80, after: 20, keepNext: true }
+            );
+            if (fb.bodyHtml) {
+              abBodyXml += renderRichContentToWordXml(
+                fb.bodyHtml,
+                '',
+                '',
+                { sz: 19, color: '334155' },
+                { indent: 320, before: 10, after: 40, line: 280 }
+              );
+            }
+          });
+        });
+
+        bodyXml = abBodyXml;
+      } else if (orderMode === 'added') {
         bodyXml += renderQuestionListXml(selected, null, null, 1);
       } else if (orderMode === 'kp') {
         const kpGroups = typeof window.getMathKnowledgePaperGroups === 'function'
@@ -2085,7 +2337,9 @@
       const a = document.createElement('a');
       a.href = url;
       const fileTimeStr = `${year}${month}${date}_${hours}${minutes}`;
-      const suffix = isTeacher ? '_教师解析版' : '_学生用卷';
+      const suffix = activeAbConfig
+        ? (isAbResearchMode ? '_AB双卷_教研标注版' : '_AB双卷_学生实印版')
+        : (isTeacher ? '_教师解析版' : '_学生用卷');
       const effectiveBaseTitle = (customTitle || autoKpTitle || '').trim();
       const safeBaseName = effectiveBaseTitle
         ? effectiveBaseTitle.replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, ' ').trim().slice(0, 60)

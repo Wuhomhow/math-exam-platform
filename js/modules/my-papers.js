@@ -1705,6 +1705,7 @@
 
   function filterAndSortPapers(list, isFeatured) {
     const kw = (mpState.searchKeyword || '').trim().toLowerCase();
+    const kwTokens = kw ? kw.split(/\s+/).filter(Boolean) : [];
     const filtered = (list || []).filter(p => {
       const pSub = isEnPaperObj(p) ? 'english' : (p && p.subject === 'physics' ? 'physics' : 'math');
       if (mpState.subjectFilter !== 'all' && pSub !== mpState.subjectFilter) return false;
@@ -1714,11 +1715,12 @@
       }
       if (mpState.gradeFilter !== 'all' && p.grade !== mpState.gradeFilter) return false;
       if (mpState.tagFilter !== 'all' && !(Array.isArray(p.tags) && p.tags.includes(mpState.tagFilter))) return false;
-      if (kw) {
-        const inMeta = [p.title, p.subtitle, p.grade, ...(p.tags || [])].join(' ').toLowerCase().includes(kw);
-        if (inMeta) return true;
-        const kps = analyzePaperQuestions(p.questionIds, pSub).topKps.join(' ').toLowerCase();
-        return kps.includes(kw);
+      if (kwTokens.length) {
+        const metaHay = [p.title, p.subtitle, p.grade, ...(p.tags || [])].join(' ').toLowerCase();
+        const missing = kwTokens.filter(tok => !metaHay.includes(tok));
+        if (missing.length === 0) return true;
+        const kpsHay = analyzePaperQuestions(p.questionIds, pSub).topKps.join(' ').toLowerCase();
+        return missing.every(tok => kpsHay.includes(tok));
       }
       return true;
     });
@@ -2098,17 +2100,41 @@
     const searchInput = root.querySelector('#mpSearchInput');
     if (searchInput) {
       let timer = null;
-      searchInput.addEventListener('input', e => {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          mpState.searchKeyword = e.target.value;
+      let isMpComposing = false;
+      const commitMpSearch = () => {
+        const rawVal = searchInput.value;
+        const prevTrimmed = String(mpState.searchKeyword || '').trim();
+        const nextTrimmed = rawVal.trim();
+        mpState.searchKeyword = rawVal;
+        if (prevTrimmed !== nextTrimmed) {
+          const selStart = typeof searchInput.selectionStart === 'number' ? searchInput.selectionStart : rawVal.length;
+          const selEnd = typeof searchInput.selectionEnd === 'number' ? searchInput.selectionEnd : rawVal.length;
           render();
           const newInput = document.getElementById('mpSearchInput');
           if (newInput) {
             newInput.focus();
-            newInput.setSelectionRange(newInput.value.length, newInput.value.length);
+            newInput.setSelectionRange(Math.min(selStart, newInput.value.length), Math.min(selEnd, newInput.value.length));
           }
-        }, 200);
+        }
+      };
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === ' ' || e.code === 'Space') {
+          e.stopPropagation();
+        }
+      });
+      searchInput.addEventListener('compositionstart', () => {
+        isMpComposing = true;
+        clearTimeout(timer);
+      });
+      searchInput.addEventListener('compositionend', () => {
+        isMpComposing = false;
+        clearTimeout(timer);
+        timer = setTimeout(commitMpSearch, 200);
+      });
+      searchInput.addEventListener('input', e => {
+        if (isMpComposing || e.isComposing) return;
+        clearTimeout(timer);
+        timer = setTimeout(commitMpSearch, 200);
       });
     }
     root.querySelector('#mpFilterGrade')?.addEventListener('change', e => {

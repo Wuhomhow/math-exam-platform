@@ -284,8 +284,10 @@
       if (revCheck) revCheck.checked = Boolean(GraphState.onlyReviewedQuestions);
 
       const searchInput = document.getElementById('graphSearchInput');
-      if (searchInput && searchInput.value !== GraphState.searchQuery) {
-        searchInput.value = GraphState.searchQuery;
+      if (searchInput && document.activeElement !== searchInput && searchInput.value !== GraphState.searchQuery) {
+        if (!GraphState.searchQuery || searchInput.value.trim() !== GraphState.searchQuery) {
+          searchInput.value = GraphState.searchQuery;
+        }
       }
     },
 
@@ -343,14 +345,35 @@
       const dropdown = document.getElementById('graphSearchDropdown');
       if (searchInput) {
         let timer = null;
-        searchInput.addEventListener('input', (e) => {
-          clearTimeout(timer);
-          const val = e.target.value.trim();
-          timer = setTimeout(() => {
+        let isGraphComposing = false;
+        const commitGraphSearch = () => {
+          const val = searchInput.value.trim();
+          if (val !== GraphState.searchQuery) {
             GraphState.searchQuery = val;
             this.renderSearchDropdown(val);
             this.refreshAllViews({ keepNetworkTransform: true });
-          }, 180);
+          } else {
+            this.renderSearchDropdown(val);
+          }
+        };
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.code === 'Space') {
+            e.stopPropagation();
+          }
+        });
+        searchInput.addEventListener('compositionstart', () => {
+          isGraphComposing = true;
+          clearTimeout(timer);
+        });
+        searchInput.addEventListener('compositionend', () => {
+          isGraphComposing = false;
+          clearTimeout(timer);
+          timer = setTimeout(commitGraphSearch, 180);
+        });
+        searchInput.addEventListener('input', (e) => {
+          if (isGraphComposing || e.isComposing) return;
+          clearTimeout(timer);
+          timer = setTimeout(commitGraphSearch, 180);
         });
         searchInput.addEventListener('focus', (e) => {
           const val = e.target.value.trim();

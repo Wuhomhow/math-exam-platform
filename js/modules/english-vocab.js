@@ -748,17 +748,17 @@
     const student = isMobileStudent();
     const qInput = $('#evQ');
     const q = qInput ? qInput.value.trim().toLowerCase() : '';
+    const qTokens = q ? q.split(/\s+/).filter(Boolean) : [];
     let n = 0;
     const btns = tocEl.querySelectorAll('button');
     btns.forEach((b, i) => {
       const w = W[i];
+      const hay = qTokens.length ? (w.w + ' ' + w.m.map((s) => s[1]).join(' ')).toLowerCase() : '';
       const ok =
         pass(w) &&
-        (!q ||
-          String(w.id) === q ||
-          w.w.toLowerCase().includes(q) ||
-          w.m.some((s) => s[1].includes(q)) ||
-          (String(w.id).startsWith(q) && /^\d+$/.test(q)));
+        (!qTokens.length ||
+          (qTokens.length === 1 && /^\d+$/.test(qTokens[0]) && (String(w.id) === qTokens[0] || String(w.id).startsWith(qTokens[0]))) ||
+          qTokens.every((tok) => hay.includes(tok)));
       b.hidden = !ok;
       if (ok) n++;
       b.classList.toggle('cur', w.id === st.cur);
@@ -1355,6 +1355,11 @@
         st.filter = b.dataset.f;
         save();
         render();
+      }
+    });
+    $('#evQ').addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.code === 'Space') {
+        e.stopPropagation();
       }
     });
     $('#evQ').addEventListener('input', updToc);

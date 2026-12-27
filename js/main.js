@@ -56,7 +56,7 @@ function syncUiToState(options = {}) {
   const activeChapter = state.chapterFilter || 'all';
 
   // Auto-align sidebar grade pill only when explicitly requested (e.g. external jump to a chapter/KP)
-  if (options && options.alignSidebarGrade && !state.sidebarSearch && state.sidebarGrade && state.sidebarGrade !== 'all') {
+  if (options && options.alignSidebarGrade && !String(state.sidebarSearch || '').trim() && state.sidebarGrade && state.sidebarGrade !== 'all') {
     let targetGrade = null;
     if (activeChapter.startsWith('chapgroup:') && window._bankChapterGroupMap) {
       const grp = window._bankChapterGroupMap.get(activeChapter);
@@ -86,15 +86,18 @@ function syncUiToState(options = {}) {
   });
   document.querySelectorAll('.bank-grade-pill').forEach(pill => {
     const g = pill.getAttribute('data-bank-grade');
-    pill.classList.toggle('is-active', !state.sidebarSearch && g === (state.sidebarGrade || '初一'));
+    pill.classList.toggle('is-active', !String(state.sidebarSearch || '').trim() && g === (state.sidebarGrade || '初一'));
   });
 
   // 1.5 Sidebar search input & clear button
   const catSearchEl = document.getElementById('bankCatalogSearchInput');
-  if (catSearchEl && document.activeElement !== catSearchEl && catSearchEl.value !== (state.sidebarSearch || '')) {
-    catSearchEl.value = state.sidebarSearch || '';
+  const targetSidebarVal = state.sidebarSearch || '';
+  if (catSearchEl && document.activeElement !== catSearchEl && catSearchEl.value !== targetSidebarVal) {
+    if (!targetSidebarVal || catSearchEl.value.trim() !== targetSidebarVal.trim()) {
+      catSearchEl.value = targetSidebarVal;
+    }
   }
-  document.getElementById('btnClearBankCatalogSearch')?.classList.toggle('hidden', !(catSearchEl ? catSearchEl.value : state.sidebarSearch));
+  document.getElementById('btnClearBankCatalogSearch')?.classList.toggle('hidden', !(catSearchEl ? catSearchEl.value : targetSidebarVal));
 
   // 2. Type filter buttons
   document.querySelectorAll('#typeFilters .filter-type-btn').forEach(btn => {
@@ -116,10 +119,13 @@ function syncUiToState(options = {}) {
 
   // 4. Search input & clear button & page analysis label
   const searchEl = document.getElementById('searchInput');
-  if (searchEl && document.activeElement !== searchEl && searchEl.value !== (state.searchKeyword || '')) {
-    searchEl.value = state.searchKeyword || '';
+  const targetSearchVal = state.searchKeyword || '';
+  if (searchEl && document.activeElement !== searchEl && searchEl.value !== targetSearchVal) {
+    if (!targetSearchVal || searchEl.value.trim() !== targetSearchVal.trim()) {
+      searchEl.value = targetSearchVal;
+    }
   }
-  document.getElementById('btnClearSearchInput')?.classList.toggle('hidden', !(searchEl ? searchEl.value : state.searchKeyword));
+  document.getElementById('btnClearSearchInput')?.classList.toggle('hidden', !(searchEl ? searchEl.value : targetSearchVal));
 
   const toggleAnalysisTextEl = document.getElementById('togglePageAnalysisText');
   if (toggleAnalysisTextEl) {
@@ -836,15 +842,41 @@ function initEvents() {
   const bankCatalogSearchInput = document.getElementById('bankCatalogSearchInput');
   const btnClearBankCatalogSearch = document.getElementById('btnClearBankCatalogSearch');
   if (bankCatalogSearchInput) {
-    bankCatalogSearchInput.addEventListener('input', (e) => {
-      btnClearBankCatalogSearch?.classList.toggle('hidden', e.target.value.length === 0);
+    let isCatalogSearchComposing = false;
+    const commitCatalogSearch = () => {
+      const rawVal = bankCatalogSearchInput.value;
+      const nextTrimmed = rawVal.trim();
+      btnClearBankCatalogSearch?.classList.toggle('hidden', rawVal.length === 0);
       if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
-        state.englishSidebarSearch = e.target.value.trim();
-        if (window.EnglishBank) window.EnglishBank.buildCatalogTree();
+        const prevTrimmed = String(state.englishSidebarSearch || '').trim();
+        state.englishSidebarSearch = rawVal;
+        if (prevTrimmed !== nextTrimmed && window.EnglishBank) {
+          window.EnglishBank.buildCatalogTree();
+        }
       } else {
-        state.sidebarSearch = e.target.value.trim();
-        buildChapterNavigation();
+        const prevTrimmed = String(state.sidebarSearch || '').trim();
+        state.sidebarSearch = rawVal;
+        if (prevTrimmed !== nextTrimmed) {
+          buildChapterNavigation();
+        }
       }
+    };
+    bankCatalogSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.code === 'Space') {
+        e.stopPropagation();
+      }
+    });
+    bankCatalogSearchInput.addEventListener('compositionstart', () => {
+      isCatalogSearchComposing = true;
+    });
+    bankCatalogSearchInput.addEventListener('compositionend', () => {
+      isCatalogSearchComposing = false;
+      commitCatalogSearch();
+    });
+    bankCatalogSearchInput.addEventListener('input', (e) => {
+      btnClearBankCatalogSearch?.classList.toggle('hidden', bankCatalogSearchInput.value.length === 0);
+      if (isCatalogSearchComposing || e.isComposing) return;
+      commitCatalogSearch();
     });
   }
   btnClearBankCatalogSearch?.addEventListener('click', () => {
@@ -984,23 +1016,54 @@ function initEvents() {
 
   // Search Input, Clear Button & Global "/" Shortcut
   let searchDebounceTimer = null;
+  let isSearchComposing = false;
   const searchInputEl = document.getElementById('searchInput');
   const btnClearSearchInput = document.getElementById('btnClearSearchInput');
   if (searchInputEl) {
-    searchInputEl.addEventListener('input', (e) => {
-      btnClearSearchInput?.classList.toggle('hidden', e.target.value.length === 0);
-      clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = setTimeout(() => {
-        if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
-          state.englishSearchKeyword = e.target.value.trim();
+    const commitMainSearch = () => {
+      const rawVal = searchInputEl.value;
+      const nextTrimmed = rawVal.trim();
+      if (typeof isEnglishSubject === 'function' && isEnglishSubject()) {
+        const prevTrimmed = String(state.englishSearchKeyword || '').trim();
+        state.englishSearchKeyword = rawVal;
+        if (prevTrimmed !== nextTrimmed) {
           state.englishCurrentPage = 1;
+          saveUiPreferences();
+          renderQuestionList();
         } else {
-          state.searchKeyword = e.target.value.trim();
-          state.currentPage = 1;
+          saveUiPreferences();
         }
-        saveUiPreferences();
-        renderQuestionList();
-      }, 260);
+      } else {
+        const prevTrimmed = String(state.searchKeyword || '').trim();
+        state.searchKeyword = rawVal;
+        if (prevTrimmed !== nextTrimmed) {
+          state.currentPage = 1;
+          saveUiPreferences();
+          renderQuestionList();
+        } else {
+          saveUiPreferences();
+        }
+      }
+    };
+    searchInputEl.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.code === 'Space') {
+        e.stopPropagation();
+      }
+    });
+    searchInputEl.addEventListener('compositionstart', () => {
+      isSearchComposing = true;
+      clearTimeout(searchDebounceTimer);
+    });
+    searchInputEl.addEventListener('compositionend', () => {
+      isSearchComposing = false;
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(commitMainSearch, 260);
+    });
+    searchInputEl.addEventListener('input', (e) => {
+      btnClearSearchInput?.classList.toggle('hidden', searchInputEl.value.length === 0);
+      if (isSearchComposing || e.isComposing) return;
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(commitMainSearch, 260);
     });
   }
   btnClearSearchInput?.addEventListener('click', () => {
@@ -1621,7 +1684,7 @@ function bootstrapApp() {
       state.chapterFilter !== 'all' ||
       state.typeFilter !== 'all' ||
       state.diffFilter !== 'all' ||
-      Boolean(state.searchKeyword) ||
+      Boolean(String(state.searchKeyword || '').trim()) ||
       state.currentPage > 1
     );
     if (needsImmediateFullBank || document.readyState === 'complete') {

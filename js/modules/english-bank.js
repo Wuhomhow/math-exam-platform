@@ -259,15 +259,19 @@
     }
 
     const catSearchEl = document.getElementById('bankCatalogSearchInput');
+    const targetCatSearch = state.englishSidebarSearch || '';
     if (catSearchEl) {
       catSearchEl.placeholder = '搜题型、话题或名校卷...';
-      if (document.activeElement !== catSearchEl && catSearchEl.value !== (state.englishSidebarSearch || '')) {
-        catSearchEl.value = state.englishSidebarSearch || '';
+      if (document.activeElement !== catSearchEl && catSearchEl.value !== targetCatSearch) {
+        if (!targetCatSearch || catSearchEl.value.trim() !== targetCatSearch.trim()) {
+          catSearchEl.value = targetCatSearch;
+        }
       }
     }
-    document.getElementById('btnClearBankCatalogSearch')?.classList.toggle('hidden', !(catSearchEl ? catSearchEl.value : state.englishSidebarSearch));
+    document.getElementById('btnClearBankCatalogSearch')?.classList.toggle('hidden', !(catSearchEl ? catSearchEl.value : targetCatSearch));
 
     const kw = String(state.englishSidebarSearch || '').trim().toLowerCase();
+    const kwTokens = kw ? kw.split(/\s+/).filter(Boolean) : [];
     const activeGrade = state.englishSidebarGrade || '初一';
     const visibleGrades = kw ? GRADES : (activeGrade === 'all' ? GRADES : GRADES.filter(g => g === activeGrade));
     const activeFilter = state.englishCatalogFilter || 'all';
@@ -287,12 +291,18 @@
         semItems.forEach(it => typeCounts.set(it.type, (typeCounts.get(it.type) || 0) + 1));
         const orderedTypes = TYPES.filter(t => typeCounts.has(t));
 
-        const visibleTypes = kw
-          ? orderedTypes.filter(t => t.toLowerCase().includes(kw) || `${grade}${sem}`.toLowerCase().includes(kw))
+        const visibleTypes = kwTokens.length
+          ? orderedTypes.filter(t => {
+              const typeHay = `${t} ${grade}${sem} ${grade} ${sem}`.toLowerCase();
+              return kwTokens.every(tok => typeHay.includes(tok));
+            })
           : orderedTypes;
 
-        const visiblePapers = kw
-          ? semPapers.filter(p => [p.title, p.shortTitle, p.school, p.city, p.paperType, p.grade, p.semester].join(' ').toLowerCase().includes(kw))
+        const visiblePapers = kwTokens.length
+          ? semPapers.filter(p => {
+              const paperHay = [p.title, p.shortTitle, p.school, p.city, p.paperType, p.grade, p.semester].join(' ').toLowerCase();
+              return kwTokens.every(tok => paperHay.includes(tok));
+            })
           : semPapers;
 
         if (!visibleTypes.length && !visiblePapers.length) return;
@@ -446,13 +456,16 @@
     document.getElementById('btnOpenEnglishAutoPaper')?.classList.remove('hidden');
 
     const searchInp = document.getElementById('searchInput');
+    const targetEnSearch = state.englishSearchKeyword || '';
     if (searchInp) {
       searchInp.placeholder = '搜索英语篇章、题干、词汇、名校卷（按 / 快捷聚焦）...';
-      if (document.activeElement !== searchInp && searchInp.value !== (state.englishSearchKeyword || '')) {
-        searchInp.value = state.englishSearchKeyword || '';
+      if (document.activeElement !== searchInp && searchInp.value !== targetEnSearch) {
+        if (!targetEnSearch || searchInp.value.trim() !== targetEnSearch.trim()) {
+          searchInp.value = targetEnSearch;
+        }
       }
     }
-    document.getElementById('btnClearSearchInput')?.classList.toggle('hidden', !(searchInp ? searchInp.value : state.englishSearchKeyword));
+    document.getElementById('btnClearSearchInput')?.classList.toggle('hidden', !(searchInp ? searchInp.value : targetEnSearch));
 
     const toggleText = document.getElementById('togglePageAnalysisText');
     if (toggleText) {
@@ -512,7 +525,8 @@
     }
     if (state.englishTypeFilter !== 'all') tags.push({ label: `题型：${state.englishTypeFilter}`, resetKey: 'type' });
     if (state.englishDiffFilter !== 'all') tags.push({ label: `难度：${state.englishDiffFilter}`, resetKey: 'diff' });
-    if (state.englishSearchKeyword) tags.push({ label: `搜索：“${state.englishSearchKeyword}”`, resetKey: 'search' });
+    const enSearchTrimmed = String(state.englishSearchKeyword || '').trim();
+    if (enSearchTrimmed) tags.push({ label: `搜索：“${enSearchTrimmed}”`, resetKey: 'search' });
 
     if (!tags.length) {
       bar.classList.add('hidden');

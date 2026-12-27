@@ -1495,8 +1495,9 @@ function getDifficultyBadgeClass(diff) {
       if (state.diffFilter && state.diffFilter !== 'all') {
         tags.push({ label: `难度：${state.diffFilter}`, resetKey: 'diff' });
       }
-      if (state.searchKeyword) {
-        tags.push({ label: `搜索：“${state.searchKeyword}”`, resetKey: 'search' });
+      const trimmedSearchKw = String(state.searchKeyword || '').trim();
+      if (trimmedSearchKw) {
+        tags.push({ label: `搜索：“${trimmedSearchKw}”`, resetKey: 'search' });
       }
 
       if (tags.length === 0) {
@@ -1703,7 +1704,7 @@ function getDifficultyBadgeClass(diff) {
         state.chapterFilter === 'all' &&
         state.typeFilter === 'all' &&
         state.diffFilter === 'all' &&
-        !state.searchKeyword &&
+        !String(state.searchKeyword || '').trim() &&
         state.currentPage === 1 &&
         sortMode === 'default'
       );
@@ -1736,7 +1737,8 @@ function getDifficultyBadgeClass(diff) {
 
       // Sync search clear button & page analysis button label & active filter bar
       const clearSearchBtn = document.getElementById('btnClearSearchInput');
-      if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !state.searchKeyword);
+      const searchInputDom = document.getElementById('searchInput');
+      if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !(searchInputDom ? searchInputDom.value : state.searchKeyword));
       const toggleAnaText = document.getElementById('togglePageAnalysisText');
       if (toggleAnaText) toggleAnaText.textContent = state.pageAnalysisExpanded ? '收起本页解析' : '展开本页解析';
       renderActiveFilterSummaryBar(bootstrapMeta && isDefaultBootstrapPage ? bootstrapMeta.totalCount : filtered.length);
@@ -1914,7 +1916,7 @@ function getDifficultyBadgeClass(diff) {
             <div class="q-card-header flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="q-meta-num">第 ${qNumber} 题</span>
-                <span class="q-meta-chapter ${state.chapterFilter !== 'all' && !state.searchKeyword ? 'hidden' : ''}">${typeof getUnifiedChapterDisplayLabel === 'function' ? getUnifiedChapterDisplayLabel(q) : getChapterDisplayLabel(q.chapter)}</span>
+                <span class="q-meta-chapter ${state.chapterFilter !== 'all' && !String(state.searchKeyword || '').trim() ? 'hidden' : ''}">${typeof getUnifiedChapterDisplayLabel === 'function' ? getUnifiedChapterDisplayLabel(q) : getChapterDisplayLabel(q.chapter)}</span>
                 <span class="q-meta-kp-inline" title="考点：${getDisplayKnowledgeName(q)}">· ${getDisplayKnowledgeName(q)}</span>
                 ${pedagogyBadgeHtml}
                 <span class="q-meta-type">${q.typeName}</span>

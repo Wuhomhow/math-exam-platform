@@ -588,6 +588,10 @@
 
   function getInkColorHex(key) {
     const dark = isDarkTheme();
+    const isHl = inkTool === 'highlighter';
+    if (window.SpotlightInk && typeof window.SpotlightInk.resolveColor === 'function') {
+      return window.SpotlightInk.resolveColor(key, dark ? 'dark' : 'light', isHl);
+    }
     const meta = getInkColorMeta().find((c) => c.key === key) || getInkColorMeta()[1];
     return dark ? meta.darkHex : meta.lightHex;
   }
@@ -653,8 +657,7 @@
     const colors = getInkColorMeta();
     dock.querySelectorAll('[data-ev-ink-color]').forEach((dot) => {
       const key = dot.dataset.evInkColor;
-      const meta = colors.find((c) => c.key === key);
-      if (meta) dot.style.backgroundColor = dark ? meta.darkHex : meta.lightHex;
+      dot.style.backgroundColor = getInkColorHex(key);
       dot.classList.toggle('is-active', key === inkColorKey);
     });
     dock.querySelectorAll('[data-ev-ink-width]').forEach((pill) => {
@@ -662,6 +665,7 @@
     });
     const pressBtn = $('#evInkPressureBtn');
     if (pressBtn) pressBtn.classList.toggle('is-on', inkPressureEnabled);
+    if (inkSurface) inkSurface.syncPointerInteraction();
 
     const bd = inkSurface && inkSurface.boardData;
     const undoBtn = $('#evInkUndo');
@@ -730,7 +734,10 @@
     if (!root) return;
     if (st.theme === 'auto') root.removeAttribute('data-vocab-theme');
     else root.setAttribute('data-vocab-theme', st.theme);
-    if (inkSurface) inkSurface.redrawStatic();
+    if (inkSurface) {
+      inkSurface.syncPointerInteraction();
+      inkSurface.redrawStatic();
+    }
     syncInkToolbarUi();
   }
 
@@ -1452,7 +1459,10 @@
       const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
       const onSchemeChange = () => {
         if (st && st.theme === 'auto') {
-          if (inkSurface) inkSurface.redrawStatic();
+          if (inkSurface) {
+            inkSurface.syncPointerInteraction();
+            inkSurface.redrawStatic();
+          }
           syncInkToolbarUi();
         }
       };

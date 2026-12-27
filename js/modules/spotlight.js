@@ -1255,6 +1255,13 @@
     spState.paperMenuOpen = false;
   }
 
+  function syncAllSurfacesInteraction() {
+    if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
+    if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncPointerInteraction();
+    if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
+    if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
+  }
+
   function setInkTool(tool) {
     if (isAnyReplayActive() && tool !== 'hand' && tool !== 'laser' && tool !== 'cursor') {
       if (typeof showToast === 'function') {
@@ -1271,10 +1278,7 @@
     if (tool !== 'eraser') spState.eraserMenuOpen = false;
     spState.styleMenuOpen = false;
     spState.paperMenuOpen = false;
-    if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
-    if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncPointerInteraction();
-    if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
-    if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
+    syncAllSurfacesInteraction();
     syncInkToolbarUi();
   }
 
@@ -1286,20 +1290,20 @@
     }
     if (spState.activeSelectionSurface && spState.activeSelectionSurface.selectedIds.size > 0) {
       spState.activeSelectionSurface.recolorSelection(colorKey);
+      syncAllSurfacesInteraction();
       syncInkToolbarUi();
       return;
     }
     if (['cursor', 'hand', 'eraser', 'laser', 'space'].includes(spState.inkTool)) {
       spState.inkTool = 'pen';
-      if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
-      if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
-      if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
     }
+    syncAllSurfacesInteraction();
     syncInkToolbarUi();
   }
 
   function setInkWidthIdx(idx) {
     spState.inkWidthIdx = Math.max(0, Math.min(2, idx));
+    syncAllSurfacesInteraction();
     syncInkToolbarUi();
   }
 
@@ -1774,9 +1778,39 @@
 
   function getCurrentColorHex() {
     if (window.SpotlightInk && typeof window.SpotlightInk.resolveColor === 'function') {
-      return window.SpotlightInk.resolveColor(spState.inkColorKey, spState.theme, false);
+      return window.SpotlightInk.resolveColor(spState.inkColorKey, spState.theme, spState.inkTool === 'highlighter');
     }
-    return '#E11D48';
+    return spState.inkTool === 'highlighter' ? '#FACC15' : '#E11D48';
+  }
+
+  function syncInkHistoryButtonsFast() {
+    const modal = document.getElementById('classroomSpotlightModal');
+    if (!modal) return;
+    const replayLockedHistory = isAnyReplayActive();
+    const canUndo = Boolean(
+      (spState.stemSurface && spState.stemSurface.boardData.undoStack.length > 0) ||
+      (spState.subQuestionsSurface && spState.subQuestionsSurface.boardData.undoStack.length > 0) ||
+      (spState.compareStemSurface && spState.compareStemSurface.boardData.undoStack.length > 0) ||
+      (spState.scratchSurface && spState.scratchSurface.boardData.undoStack.length > 0)
+    );
+    const canRedo = Boolean(
+      (spState.stemSurface && spState.stemSurface.boardData.redoStack.length > 0) ||
+      (spState.subQuestionsSurface && spState.subQuestionsSurface.boardData.redoStack.length > 0) ||
+      (spState.compareStemSurface && spState.compareStemSurface.boardData.redoStack.length > 0) ||
+      (spState.scratchSurface && spState.scratchSurface.boardData.redoStack.length > 0)
+    );
+    const canClear = Boolean(
+      (spState.stemSurface && spState.stemSurface.boardData.strokes.length > 0) ||
+      (spState.subQuestionsSurface && spState.subQuestionsSurface.boardData.strokes.length > 0) ||
+      (spState.compareStemSurface && spState.compareStemSurface.boardData.strokes.length > 0) ||
+      (spState.scratchSurface && spState.scratchSurface.boardData.strokes.length > 0)
+    );
+    const undoBtn = modal.querySelector('#spInkUndo');
+    const redoBtn = modal.querySelector('#spInkRedo');
+    const clearBtn = modal.querySelector('#spInkClear');
+    if (undoBtn) undoBtn.disabled = replayLockedHistory || !canUndo;
+    if (redoBtn) redoBtn.disabled = replayLockedHistory || !canRedo;
+    if (clearBtn) clearBtn.disabled = replayLockedHistory || !canClear;
   }
 
   function syncInkToolbarUi() {
@@ -1864,8 +1898,13 @@
       paperLabel.textContent = curPat.label;
     }
 
+    const isHlMode = spState.inkTool === 'highlighter';
     modal.querySelectorAll('[data-ink-color]').forEach(btn => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-ink-color') === spState.inkColorKey);
+      const cKey = btn.getAttribute('data-ink-color');
+      btn.classList.toggle('is-active', cKey === spState.inkColorKey);
+      if (window.SpotlightInk && typeof window.SpotlightInk.resolveColor === 'function') {
+        btn.style.backgroundColor = window.SpotlightInk.resolveColor(cKey, spState.theme, isHlMode);
+      }
     });
 
     modal.querySelectorAll('[data-ink-width]').forEach(btn => {
@@ -4556,8 +4595,8 @@
         <span class="sp-ink-sep"></span>
 
         <!-- 2. 书写与数学作图 -->
-        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'pen' ? 'is-active' : ''}" data-ink-tool="pen" title="数位板书写笔 (P)：再次点击调色与粗细，按住 Shift 拉直线">${SVG_ICONS.pen}</button>
-        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'highlighter' ? 'is-active' : ''}" data-ink-tool="highlighter" title="荧光马克笔 (H)：半透明标出关键条件">${SVG_ICONS.highlighter}</button>
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'pen' ? 'is-active' : ''}" data-ink-tool="pen" title="数位板书写笔 (P)：再次点击调色与粗细，右键/笔侧键临时擦除，[ / ] 调粗细，按住 Shift 拉直线">${SVG_ICONS.pen}</button>
+        <button type="button" class="sp-ink-icon-btn ${spState.inkTool === 'highlighter' ? 'is-active' : ''}" data-ink-tool="highlighter" title="荧光马克笔 (H)：半透明标出关键条件，再次点击调色与粗细">${SVG_ICONS.highlighter}</button>
 
         <!-- 几何图形尺规（3×3 九宫格含直角/等角弧线/等边短截线 + 函数图像快捷入口） -->
         <div class="relative">
@@ -4621,7 +4660,9 @@
               <div class="text-[11px] opacity-60 font-medium">墨水颜色（快捷键 1–5）</div>
               <div class="flex items-center justify-between px-1 py-0.5">
                 ${colors.map(c => {
-                  const hex = isDark ? c.darkHex : c.lightHex;
+                  const hex = (window.SpotlightInk && typeof window.SpotlightInk.resolveColor === 'function')
+                    ? window.SpotlightInk.resolveColor(c.key, spState.theme, spState.inkTool === 'highlighter')
+                    : (isDark ? c.darkHex : c.lightHex);
                   return `<button type="button" class="sp-color-dot ${spState.inkColorKey === c.key ? 'is-active' : ''}" data-ink-color="${c.key}" title="${escapeHtml(c.label)}" style="background-color:${hex};"></button>`;
                 }).join('')}
               </div>
@@ -5424,7 +5465,8 @@
             if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
               window.SpotlightInk.scheduleSave(getBoardKey(q.id));
             }
-            syncInkToolbarUi();
+            if (spState.stemSurface.boardData.strokes.length <= 1) syncInkToolbarUi();
+            else syncInkHistoryButtonsFast();
           },
           onSelectionChange: (info) => updateLassoActionBar(spState.stemSurface, info),
           onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
@@ -5446,7 +5488,8 @@
             if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
               window.SpotlightInk.scheduleSave(getBoardKey(q.id));
             }
-            syncInkToolbarUi();
+            if (spState.subQuestionsSurface.boardData.strokes.length <= 1) syncInkToolbarUi();
+            else syncInkHistoryButtonsFast();
           },
           onSelectionChange: (info) => updateLassoActionBar(spState.subQuestionsSurface, info),
           onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
@@ -5468,7 +5511,8 @@
             if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
               window.SpotlightInk.scheduleSave(getBoardKey(compareQ.id));
             }
-            syncInkToolbarUi();
+            if (spState.compareStemSurface.boardData.strokes.length <= 1) syncInkToolbarUi();
+            else syncInkHistoryButtonsFast();
           },
           onSelectionChange: (info) => updateLassoActionBar(spState.compareStemSurface, info),
           onRequestTextInput: (surf, sx, sy, wx, wy) => showTextInputPopover(surf, sx, sy, wx, wy),
@@ -5491,7 +5535,8 @@
               if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
                 window.SpotlightInk.scheduleSave(getBoardKey(q.id));
               }
-              syncInkToolbarUi();
+              if (spState.scratchSurface.boardData.strokes.length <= 1) syncInkToolbarUi();
+              else syncInkHistoryButtonsFast();
             },
             onCameraChange: (cam) => {
               if (spState.spacePanning) spState.spaceUsedForPan = true;
@@ -6251,7 +6296,7 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const t = btn.getAttribute('data-ink-tool');
-        if (t === 'pen' && spState.inkTool === 'pen') {
+        if ((t === 'pen' || t === 'highlighter') && spState.inkTool === t) {
           const next = !spState.styleMenuOpen;
           closeAllFloatingMenus();
           spState.styleMenuOpen = next;
@@ -6383,10 +6428,7 @@
         const wasPan = spState.spaceUsedForPan;
         spState.spacePanning = false;
         spState.spaceUsedForPan = false;
-        if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
-        if (spState.subQuestionsSurface) spState.subQuestionsSurface.syncPointerInteraction();
-        if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
-        if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
+        syncAllSurfacesInteraction();
         if (!wasPan) {
           if (isAnyReplayActive()) {
             primaryReplayDirectorAction();
@@ -6427,9 +6469,7 @@
         if (!e.repeat && !spState.spacePanning) {
           spState.spacePanning = true;
           spState.spaceUsedForPan = false;
-          if (spState.stemSurface) spState.stemSurface.syncPointerInteraction();
-          if (spState.compareStemSurface) spState.compareStemSurface.syncPointerInteraction();
-          if (spState.scratchSurface) spState.scratchSurface.syncPointerInteraction();
+          syncAllSurfacesInteraction();
         }
         return;
       }
@@ -6517,6 +6557,21 @@
       } else if (isAnyReplayActive() && (e.key === 'w' || e.key === 'W')) {
         e.preventDefault();
         toggleReplayGhost();
+      } else if (!isAnyReplayActive() && (e.key === '[' || e.key === ']')) {
+        e.preventDefault();
+        const delta = e.key === ']' ? 1 : -1;
+        if (spState.inkTool === 'eraser' && spState.eraserMode === 'partial') {
+          const erSizes = (window.SpotlightInk && window.SpotlightInk.ERASER_SIZES) || [{ label: '小' }, { label: '中' }, { label: '大' }];
+          spState.eraserSizeIdx = Math.max(0, Math.min(erSizes.length - 1, spState.eraserSizeIdx + delta));
+          syncAllSurfacesInteraction();
+          syncInkToolbarUi();
+          if (typeof showToast === 'function') showToast(`局部橡皮大小：${erSizes[spState.eraserSizeIdx].label}`, 'info');
+        } else {
+          const nextIdx = Math.max(0, Math.min(2, spState.inkWidthIdx + delta));
+          setInkWidthIdx(nextIdx);
+          const wPresets = (window.SpotlightInk && window.SpotlightInk.WIDTH_PRESETS) || [{ label: '细' }, { label: '中' }, { label: '粗' }];
+          if (typeof showToast === 'function') showToast(`笔触粗细：${(wPresets[nextIdx] && wPresets[nextIdx].label) || ''}`, 'info');
+        }
       } else if (isAnyReplayActive() && (e.key === '[' || e.key === ']')) {
         e.preventDefault();
         const curIdx = REPLAY_SPEED_LIST.findIndex(s => Math.abs(s - (spState.replaySpeed || 1)) < 0.01);

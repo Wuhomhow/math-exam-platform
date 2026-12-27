@@ -113225,8 +113225,8 @@
     "sortOrder": 9,
     "role": "primary",
     "visibility": "bank_only",
-    "subType": "P271_G1_已知单位1求百分之几是多少",
-    "operationSummary": "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    "subType": "P271_G3_含百分数的混合运算与解方程",
+    "operationSummary": "将百分数、分数与小数统一为易于约分或凑整的形态，运用运算律完成脱式简算或合并同类项解方程。",
     "status": "published"
   },
   {
@@ -113236,8 +113236,8 @@
     "sortOrder": 10,
     "role": "primary",
     "visibility": "bank_only",
-    "subType": "P271_G1_已知单位1求百分之几是多少",
-    "operationSummary": "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    "subType": "P271_G3_含百分数的混合运算与解方程",
+    "operationSummary": "将百分数、分数与小数统一为易于约分或凑整的形态，运用运算律完成脱式简算或合并同类项解方程。",
     "status": "published"
   },
   {
@@ -113247,8 +113247,8 @@
     "sortOrder": 11,
     "role": "primary",
     "visibility": "bank_only",
-    "subType": "P271_G1_已知单位1求百分之几是多少",
-    "operationSummary": "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    "subType": "P271_G3_含百分数的混合运算与解方程",
+    "operationSummary": "将百分数、分数与小数统一为易于约分或凑整的形态，运用运算律完成脱式简算或合并同类项解方程。",
     "status": "published"
   },
   {
@@ -113258,8 +113258,8 @@
     "sortOrder": 12,
     "role": "primary",
     "visibility": "bank_only",
-    "subType": "P271_G1_已知单位1求百分之几是多少",
-    "operationSummary": "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    "subType": "P271_G3_含百分数的混合运算与解方程",
+    "operationSummary": "将百分数、分数与小数统一为易于约分或凑整的形态，运用运算律完成脱式简算或合并同类项解方程。",
     "status": "published"
   },
   {
@@ -113621,8 +113621,8 @@
     "sortOrder": 45,
     "role": "primary",
     "visibility": "bank_only",
-    "subType": "P271_G1_已知单位1求百分之几是多少",
-    "operationSummary": "确认单位“1”已知并转化百分数形态，完成百分数乘法、简算或解方程。",
+    "subType": "P271_G3_含百分数的混合运算与解方程",
+    "operationSummary": "将百分数、分数与小数统一为易于约分或凑整的形态，运用运算律完成脱式简算或合并同类项解方程。",
     "status": "published"
   },
   {

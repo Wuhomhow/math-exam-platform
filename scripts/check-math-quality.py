@@ -659,7 +659,7 @@ function runIntegrityChecks() {{
   var featBySub = {{}};
   for (var ri = 0; ri < qps.length; ri++) {{
     var rel = qps[ri];
-    if (!rel) continue;
+    if (!rel || typeof rel !== 'object') {{ qpErrors.push('null_or_sparse_entry:' + ri); continue; }}
     if (!allQids[rel.questionId]) qpErrors.push('bad_qid:' + rel.procedureId + '/' + rel.questionId);
     if (!procMap[rel.procedureId]) qpErrors.push('bad_pid:' + rel.procedureId);
     var rk = rel.questionId + '|' + rel.procedureId + '|' + String(rel.partId || '');
@@ -688,6 +688,13 @@ function runIntegrityChecks() {{
   var subKeys = Object.keys(featBySub);
   for (var si = 0; si < subKeys.length; si++) {{
     if (featBySub[subKeys[si]] > 3) qpErrors.push('over_3_subtype:' + subKeys[si] + '=' + featBySub[subKeys[si]]);
+  }}
+  if (window.ProceduralKnowledgeService && typeof window.ProceduralKnowledgeService.getAllProcedures === 'function') {{
+    try {{
+      window.ProceduralKnowledgeService.getAllProcedures();
+    }} catch (e) {{
+      qpErrors.push('service_crash:' + (e && e.message ? e.message : String(e)));
+    }}
   }}
   addGate('门禁 3: question-procedures.js 引用完整、单类精选≤3、防倒挂', qpErrors, 'verified ' + qps.length + ' procedure links');
 

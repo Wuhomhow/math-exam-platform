@@ -108006,7 +108006,6 @@
     "operationSummary": "以牛肉干 $\\frac{3}{4}$ 千克为单位“1”，列式 $\\frac{3}{4}\\times(1+\\frac{1}{3})=1$ 千克。",
     "status": "published"
   },
-  null,
   {
     "questionId": "g6_pos_a_10",
     "procedureId": "P251",
@@ -116683,7 +116682,7 @@
       return list.map(proc => {
         const seen = new Set();
         const orderedRecords = qpList
-          .filter(r => r.procedureId === proc.id)
+          .filter(r => r && r.procedureId === proc.id)
           .slice()
           .sort((a, b) => ((a.sortOrder ?? a.order ?? 0) - (b.sortOrder ?? b.order ?? 0)) || a.questionId.localeCompare(b.questionId, 'en'));
         const qIds = [];
@@ -116704,7 +116703,7 @@
 
     getProceduresForQuestion(questionId, partId = undefined) {
       const records = getQuestionProceduresSource().filter(r => {
-        if (r.questionId !== questionId) return false;
+        if (!r || r.questionId !== questionId) return false;
         if (partId !== undefined && r.partId !== partId) return false;
         return true;
       });
@@ -116830,6 +116829,10 @@
       const distinctQuestionIds = new Set();
 
       QUESTION_PROCEDURES.forEach((r, idx) => {
+        if (!r || typeof r !== 'object') {
+          errors.push(`QUESTION_PROCEDURES[${idx}] 为空或非对象`);
+          return;
+        }
         requiredAssocFields.forEach(f => {
           if (r[f] === undefined) {
             errors.push(`QUESTION_PROCEDURES[${idx}] 缺少必填字段: ${f}`);

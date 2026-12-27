@@ -28,7 +28,7 @@
 |---|---|---|
 | 门禁 1: question-knowledge.js 100% 同步与侧边栏可达性 | **PASS** | `covered 12249/12249 questions` |
 | 门禁 2: 程序性知识与动态演示 100% 匹配及先修链双向对称 | **PASS** | `verified 281 procedures & 281 demos` |
-| 门禁 3: question-procedures.js 引用完整、单类精选≤3、防倒挂 | **PASS** | `verified 10118 procedure links` |
+| 门禁 3: question-procedures.js 引用完整、单类精选≤3、防倒挂 | **PASS** | `verified 10117 procedure links` |
 | 门禁 4: curriculum-catalog 与 question-catalog-map 小节防倒挂 | **PASS** | `verified 7262 catalog mappings` |
 | 门禁 5: index.html 总题数角标与题库一致 | **PASS** | `index.html=12249, QUESTION_BANK=12249` |
 | 门禁 6: 配图磁盘原图与 Base64 离线分片 100% 完整 | **PASS** | `verified 8426 referenced images & 8470 Base64 keys` |

@@ -91,6 +91,8 @@ math-exam-platform/
 │   ├── build-app-bundle.py             # 首屏核心业务 JS 单文件打包脚本
 │   ├── build-css.sh                    # Tailwind CSS 本地编译脚本
 │   ├── build-questions-bootstrap.py    # 首屏切片与轻量题库分片构建脚本
+│   ├── sync-all.py                     # 一键同步生成产物并执行全部质检脚本（支持 --pre-commit）
+│   ├── install-git-hooks.sh            # 安装本地 pre-commit 自动同步质检钩子
 │   ├── check-css-tokens.py             # 深色模式共享 UI 表面语义 Token 回归门禁
 │   ├── check-math-quality.py           # 数学全站公式语法、OMML 转换与多表同步门禁质检脚本
 │   ├── check-english-quality.py        # 英语题库结构、名校卷、配图与高频词句 6 项门禁质检脚本
@@ -116,12 +118,20 @@ math-exam-platform/
 
 ## 构建打包与质量检查
 
-修改前端业务模块（`js/modules/*`、`js/utils/*`、`js/main.js`）或样式（`index.html`、`css/*`）后，需重新编译 Tailwind 与首屏合并包；每次新增题目、程序性知识或双卷配置后，运行全套质检门禁：
+修改前端业务模块（`js/modules/*`、`js/utils/*`、`js/main.js`）、题库数据（`js/data/*`）或样式（`index.html`、`css/*`）后，可一键同步所有生成产物并执行全部质检门禁；也推荐一次性安装本地 `pre-commit` 钩子自动防止提交产物不同步：
 
 ```bash
-# 1. 编译 Tailwind CSS 与首屏业务包 js/app.bundle.js
-./scripts/build-css.sh
+# 推荐：一次性安装 Git pre-commit 自动同步与质检钩子
+./scripts/install-git-hooks.sh
+
+# 一键重建全部生成产物（bootstrap/lite/explanations、app.bundle.js、tailwind.css）并运行全量质检
+python3 scripts/sync-all.py
+
+# 或分步执行：
+# 1. 重建数学首屏切片、轻量题库、详解分片、首屏业务包与 Tailwind CSS
+python3 scripts/build-questions-bootstrap.py
 python3 scripts/build-app-bundle.py
+./scripts/build-css.sh
 
 # 2. 执行深色模式表面 Token 门禁与三科全量数据质检
 python3 scripts/check-css-tokens.py

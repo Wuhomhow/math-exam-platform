@@ -13,11 +13,23 @@ case "${OS}-${ARCH}" in
   *) echo "Unsupported Tailwind CLI platform: ${OS}-${ARCH}" >&2; exit 1 ;;
 esac
 
-CACHE_DIR="${TMPDIR:-/tmp}/tidian-tailwind-${VERSION}"
+LEGACY_CACHE_DIR="${TMPDIR:-/tmp}/tidian-tailwind-${VERSION}"
+if [[ -n "${XDG_CACHE_HOME:-}" ]]; then
+  CACHE_DIR="${XDG_CACHE_HOME}/tidian-tailwind-${VERSION}"
+elif [[ -n "${HOME:-}" && -w "${HOME}" ]]; then
+  CACHE_DIR="${HOME}/.cache/tidian-tailwind-${VERSION}"
+else
+  CACHE_DIR="${LEGACY_CACHE_DIR}"
+fi
 CLI="${CACHE_DIR}/tailwindcss"
+if [[ ! -x "${CLI}" && "${CACHE_DIR}" != "${LEGACY_CACHE_DIR}" && -x "${LEGACY_CACHE_DIR}/tailwindcss" ]]; then
+  mkdir -p "${CACHE_DIR}"
+  cp "${LEGACY_CACHE_DIR}/tailwindcss" "${CLI}"
+  chmod +x "${CLI}"
+fi
 if [[ ! -x "${CLI}" ]]; then
   mkdir -p "${CACHE_DIR}"
-  curl --fail --location --silent --show-error \
+  curl --fail --location --retry 3 --retry-delay 2 --silent --show-error \
     "https://github.com/tailwindlabs/tailwindcss/releases/download/v${VERSION}/${ASSET}" \
     --output "${CLI}.download"
   chmod +x "${CLI}.download"

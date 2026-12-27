@@ -20,6 +20,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUESTIONS_JS = os.path.join(ROOT, "js", "data", "questions.js")
@@ -33,13 +35,66 @@ OUT_EXPLAIN_JS = os.path.join(ROOT, "js", "data", "questions-explanations.js")
 BOOTSTRAP_COUNT = 30
 
 
-def extract_first_json_array(js_path: str, marker: str = ""):
+def _find_js_runner():
+    node = shutil.which("node")
+    if node:
+        return ("node", [node, "-e"])
+    for cand in (
+        "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc",
+        "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc",
+    ):
+        if os.path.exists(cand):
+            return ("jsc", [cand, "-e"])
+    for cand in ("/opt/homebrew/bin/node", "/usr/local/bin/node"):
+        if os.path.exists(cand):
+            return ("node", [cand, "-e"])
+    raise RuntimeError("No JavaScript runtime found (node or macOS jsc) to parse JS data file")
+
+
+def _extract_array_via_js(js_path: str, global_var: str):
+    runner_kind, cmd_prefix = _find_js_runner()
+    path_json = json.dumps(js_path)
+    var_json = json.dumps(global_var)
+    if runner_kind == "node":
+        js_code = (
+            "const fs = require('fs');\n"
+            "const vm = require('vm');\n"
+            "const ctx = { window: {}, console };\n"
+            "ctx.window = ctx;\n"
+            f"const p = {path_json};\n"
+            "vm.runInNewContext(fs.readFileSync(p, 'utf8'), ctx, { filename: p });\n"
+            f"const val = ctx[{var_json}];\n"
+            "if (!Array.isArray(val)) { throw new Error('Expected array for window.' + " + var_json + "); }\n"
+            "process.stdout.write(JSON.stringify(val));\n"
+        )
+    else:
+        js_code = (
+            "var window = this;\n"
+            f"load({path_json});\n"
+            f"var val = window[{var_json}];\n"
+            "if (!Array.isArray(val)) { throw new Error('Expected array for window.' + " + var_json + "); }\n"
+            "print(JSON.stringify(val));\n"
+        )
+    proc = subprocess.run(cmd_prefix + [js_code], capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"JS evaluation failed for {js_path} ({global_var}):\n{proc.stderr or proc.stdout}"
+        )
+    return json.loads(proc.stdout)
+
+
+def extract_first_json_array(js_path: str, marker: str = "", global_var: str = ""):
     with open(js_path, "r", encoding="utf-8") as f:
         text = f.read()
-    base = text.index(marker) if marker else 0
-    start = text.index("[", base)
-    arr, _ = json.JSONDecoder().raw_decode(text, start)
-    return arr, text
+    try:
+        base = text.index(marker) if marker else 0
+        start = text.index("[", base)
+        arr, _ = json.JSONDecoder().raw_decode(text, start)
+        return arr, text
+    except (ValueError, json.JSONDecodeError):
+        if not global_var:
+            raise
+        return _extract_array_via_js(js_path, global_var), text
 
 
 def normalize_type(q):
@@ -168,14 +223,16 @@ def build_sidebar_nav_index(questions, nodes_raw, qk_list, qp_list):
 
 
 def main():
-    questions, raw_q_text = extract_first_json_array(QUESTIONS_JS)
-    qk_list, raw_qk_text = extract_first_json_array(QK_JS)
-    nodes_raw, _ = extract_first_json_array(KN_JS, "KNOWLEDGE_NODES")
-    qp_list, _ = extract_first_json_array(QP_JS, "const QUESTION_PROCEDURES =")
+    questions, raw_q_text = extract_first_json_array(QUESTIONS_JS, "", "QUESTION_BANK")
+    qk_list, raw_qk_text = extract_first_json_array(QK_JS, "", "QUESTION_KNOWLEDGE")
+    nodes_raw, raw_kn_text = extract_first_json_array(KN_JS, "KNOWLEDGE_NODES", "KNOWLEDGE_NODES")
+    qp_list, raw_qp_text = extract_first_json_array(QP_JS, "const QUESTION_PROCEDURES =", "QUESTION_PROCEDURES")
 
-    data_hash = hashlib.sha256(
-        (raw_q_text[:4096] + str(len(raw_q_text)) + raw_q_text[-4096:] + str(len(raw_qk_text))).encode("utf-8")
-    ).hexdigest()[:10]
+    hasher = hashlib.sha256()
+    for chunk in (raw_q_text, raw_qk_text, raw_kn_text, raw_qp_text):
+        hasher.update(chunk.encode("utf-8"))
+        hasher.update(b"\0")
+    data_hash = hasher.hexdigest()[:10]
 
     total_count = len(questions)
     type_counts = {"all": total_count, "choice": 0, "blank": 0, "judge": 0, "calc": 0}

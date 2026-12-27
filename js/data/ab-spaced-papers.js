@@ -823,7 +823,434 @@
     },
 
     // ========================================================================
-    // 3. 九年级 30.1.2 切线的性质 · A/B 间隔双卷（题典网实选 18 题，A/B 零重叠）
+    // 3. 七年级 5.3 实际问题与一元一次方程 · A/B 间隔双卷（题典网实选 19 题，A/B 零重叠）
+    // ========================================================================
+    {
+      id: 'featured_ab_g7_5_3',
+      paperType: 'ab_spaced',
+      subject: 'math',
+      sourceType: 'featured',
+      sectionId: 'g7_c5_s3',
+      sectionCode: '5.3',
+      grade: '初一',
+      semester: '上册',
+      title: '七年级 5.3 实际问题与一元一次方程 · A/B 间隔双卷',
+      subtitle: 'Day 1 配套工程+销售盈亏+球赛积分三路径立模（10 题） + Day 2–3 去标签交错与分段计费拓展（9 题）',
+      tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+      questionIds: [
+        'ch5_3_l1_b_q10', 'ch5_3_l1_b_q11', 'ch5_3_l1_b_q3', 'ch5_3_l1_b_q4',
+        'ch5_3_l2_b_q1', 'ch5_3_l2_b_q5', 'ch5_3_l2_g_q4',
+        'ch5_3_l3_b_q1', 'ch5_3_l3_b_q13', 'ch5_3_l3_b_q6',
+        'ch5_3_l1_b_q9', 'ch5_3_l2_b_q3', 'ch3_1_1_b_q7', 'ch5_3_l3_b_q7', 'ch5_3_l4_g_q1', 'ch5_3_l1_g_q5',
+        'ch5_3_l2_g_q13', 'ch5_3_l2_t_q15', 'ch5_3_l3_g_q10'
+      ],
+      abConfig: {
+        version: 1,
+        sectionId: 'g7_c5_s3',
+        sectionCode: '5.3',
+        kickerLeft: '七年级数学（上）· 第五章 5.3 实际问题与一元一次方程',
+        sheets: {
+          A: {
+            tabLabel: 'A 卷 · Day 1 新授立模（10 题）',
+            kickerRight: 'A 卷 · 新授立模卷（Day 1）· 建议用时 25–30 min',
+            title: '实际问题与一元一次方程（A 卷：三大高频建模图式建立）',
+            selfEvalText: 'A 卷自评：□ 配套/工程、销售打折、球赛积分三类等量关系已稳，可隔日进 B 卷',
+            theoryBanner: {
+              heading: 'A 卷教研说明（间隔效应 Day 1 · 引导褪去 · 三路径分立立模）',
+              bodyHtml: '实际问题列方程的最大障碍是“读完题找不到等量关系”。A 卷暂不做去标签混排，而是将本节三大核心建模路径拆开：<b>路径一（配套问题与工程问题，4 题）</b>、<b>路径二（销售打折与盈亏，3 题）</b>、<b>路径三（球赛积分问题，3 题）</b>。每条路径均按「热身直觉 → 完整样例（含自我解释微追问）→ 半成品补全 / 独立迁移」完成引导褪去，先把等量关系图式立稳，再隔 1–2 天进入 B 卷去标签交错与分段计费拓展。全部 10 题源自题典网 5.3 原库。',
+              pills: [
+                { text: '路径一：配套比例与工程设 1（4 题）', tone: 'indigo' },
+                { text: '路径二：标价、折扣与进价关系（3 题）', tone: 'amber' },
+                { text: '路径三：胜平负场数与总积分（3 题）', tone: 'emerald' }
+              ]
+            },
+            gate0: {
+              enabled: true,
+              promptHtml: '<strong>专长反转分流（Gate 0）：</strong>如果你已能一眼识别配套问题“$1$ 个茶壶配 $4$ 只茶杯”应列 $4\\times\\text{茶壶数}=1\\times\\text{茶杯数}$（而非反乘），且熟练掌握工程设“$1$”、打折销售与积分建模，建议跳过样例直奔 B 卷。',
+              ctaLabel: '进阶直通 B 卷 →'
+            },
+            parts: [
+              {
+                id: 'a_p1',
+                tone: 'indigo',
+                title: '一、路径一立模：配套问题与工程问题（4 题）',
+                researchSub: '引导褪去：工程热身 → 工程完整样例 → 配套半成品补全 → 配套独立迁移',
+                schemaCardHtml: '<strong>配套与工程核心图式：</strong>① <b>配套问题</b>：若 $m$ 件甲配 $n$ 件乙，则 <b>$n \\times \\text{甲总数} = m \\times \\text{乙总数}$</b>（交叉相乘，严防倍数乘反）；② <b>工程问题</b>：总工作量常设为 <b>$1$</b>，单队效率 $= \\frac{1}{\\text{独做天数}}$，核心等量关系为 <b>各队各阶段工作量之和 $= 1$</b>．',
+                items: [
+                  {
+                    slotCode: 'A1',
+                    questionId: 'ch5_3_l1_b_q10',
+                    partLabel: '',
+                    procTag: 'P123',
+                    role: 'warmup',
+                    badge: '工程热身 · 合作后独做',
+                    researchBadge: '总工作量设 1',
+                    feedbackHeadHtml: 'A1 — 选 A（$13$ 天）',
+                    feedbackBodyHtml: '甲、乙效率分别为 $\\frac{1}{9}$、$\\frac{1}{24}$．设剩下部分由乙独做还需 $x$ 天，则 $\\frac{1}{9}\\times 3 + \\frac{1}{24}(3 + x) = 1$，化简得 $\\frac{1}{3} + \\frac{3 + x}{24} = 1 \\Rightarrow 3 + x = 16 \\Rightarrow x = 13$．'
+                  },
+                  {
+                    slotCode: 'A2',
+                    questionId: 'ch5_3_l1_b_q11',
+                    partLabel: '',
+                    procTag: 'P123',
+                    role: 'worked',
+                    badge: '完整样例 · 分段工程列方程',
+                    researchBadge: '工作量之和 = 1',
+                    stemOverrideHtml: '一条地下管线由甲工程队单独铺设需要 $12$ 天，由乙工程队单独铺设需要 $8$ 天，若甲队先做 $1$ 天，然后甲、乙两队合作 $x$ 天后完成任务，则可列方程为 ________ ．',
+                    workedBox: {
+                      tone: 'indigo',
+                      labelHtml: '【完整样例示范】按“设总量为 1 → 算单队效率 → 分段求和等于 1”三步建模',
+                      steps: [
+                        { code: '定效率', html: '将总工作量设为 $1$，则甲队每天完成 $\\frac{1}{12}$，乙队每天完成 $\\frac{1}{8}$．' },
+                        { code: '表分段', html: '甲先做 $1$ 天完成 $\\frac{1}{12}\\times 1 = \\frac{1}{12}$；甲、乙合作 $x$ 天共完成 $\\left(\\frac{1}{12} + \\frac{1}{8}\\right)x$．' },
+                        { code: '列方程', html: '由“两阶段工作量之和 $= 1$”得 <b>$\\frac{1}{12} + \\left(\\frac{1}{12} + \\frac{1}{8}\\right)x = 1$</b>．' }
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：列方程 $\\frac{1}{12} + \\left(\\frac{1}{12} + \\frac{1}{8}\\right)x = 1$ 时，方程右边写 $1$ 而不是 $12 + 8$ 的依据是：',
+                        options: ['把整项工程的总工作量抽象为单位“$1$”，各阶段完成占比之和等于 $1$', '甲、乙两队合作时间必须等于 $1$ 天'],
+                        ansIndex: 0,
+                        explainHtml: '工程问题未给具体工作总量时，统一把总工作量记为“$1$”，各队工作效率分别为 $\\frac{1}{12}$ 与 $\\frac{1}{8}$，各阶段工作量之和等于总工作量 $1$．'
+                      }
+                    },
+                    feedbackHeadHtml: 'A2（完整样例）— $\\frac{1}{12} + \\left(\\frac{1}{12} + \\frac{1}{8}\\right)x = 1$',
+                    feedbackBodyHtml: '也可按“甲总工作量 + 乙总工作量 $= 1$”等价写作 $\\frac{1 + x}{12} + \\frac{x}{8} = 1$．'
+                  },
+                  {
+                    slotCode: 'A3',
+                    questionId: 'ch5_3_l1_b_q3',
+                    partLabel: '',
+                    procTag: 'P123',
+                    role: 'faded',
+                    badge: '半成品补全 · 配套交叉相乘',
+                    researchBadge: '1 壶配 4 杯 → 4×壶数 = 杯数',
+                    stemOverrideHtml: '某茶具生产车间共有 $22$ 名工人，每人每天可生产 $30$ 个茶壶或者 $100$ 只茶杯，一个茶壶与 $4$ 只茶杯配套．为使每天生产的茶壶和茶杯刚好配套，需要生产茶壶的工人数为（　　）',
+                    workedBox: {
+                      tone: 'indigo',
+                      labelHtml: '【补全关键步】设 $x$ 人生产茶壶，则 $(22 - x)$ 人生产茶杯；茶杯总数是茶壶总数的 $4$ 倍',
+                      steps: [
+                        { code: '列方程', html: '每天产茶壶 $30x$ 个、茶杯 $100(22 - x)$ 只，由配套比例得 [[blank:填倍数|4]] $\\times 30x = 100(22 - x)$；' },
+                        { code: '化简解', html: '去括号移项得 [[blank:填系数|220]] $x = 2200$，解得 $x =$ [[blank:填数字|10]]．' }
+                      ]
+                    },
+                    feedbackHeadHtml: 'A3 — 选 C（填空依次为 $4$、$220$、$10$）',
+                    feedbackBodyHtml: '$1$ 壶配 $4$ 杯，故 $4\\times 30x = 100(22 - x) \\Rightarrow 120x = 2200 - 100x \\Rightarrow 220x = 2200 \\Rightarrow x = 10$．'
+                  },
+                  {
+                    slotCode: 'A4',
+                    questionId: 'ch5_3_l1_b_q4',
+                    partLabel: '',
+                    procTag: 'P123',
+                    role: 'transfer',
+                    badge: '独立迁移 · 桌面桌腿配套列式',
+                    researchBadge: '1 桌面配 3 桌腿',
+                    stemOverrideHtml: '某车间加工生产一种创意式三角桌，已知该车间有 $45$ 名工人，每人每天可以加工桌面 $5$ 个或桌腿 $12$ 条，又知 $1$ 个桌面和 $3$ 条桌腿配为一套，若要使每天加工的桌面与桌腿刚好配套，且每名工人只加工桌面和桌腿中的一种，设该车间应安排 $x$ 名工人加工桌面，则可列方程为 [[blank_wide:如 3×5x=12(45-x)|3×5x=12(45-x)|3*5x=12(45-x)|15x=12(45-x)|12(45-x)=3×5x|12(45-x)=3*5x|12(45-x)=15x|5x×3=12(45-x)|5x*3=12(45-x)]] ．',
+                    feedbackHeadHtml: 'A4 — $3\\times 5x = 12(45 - x)$',
+                    feedbackBodyHtml: '安排 $x$ 人加工桌面、$(45 - x)$ 人加工桌腿，日产桌面 $5x$ 个、桌腿 $12(45 - x)$ 条；由“$1$ 个桌面配 $3$ 条桌腿”知桌腿数 $= 3\\times$ 桌面数，故列方程 $3\\times 5x = 12(45 - x)$（或 $15x = 12(45 - x)$）．'
+                  }
+                ]
+              },
+              {
+                id: 'a_p2',
+                tone: 'amber',
+                title: '二、路径二立模：销售打折与盈亏问题（3 题）',
+                researchSub: '引导褪去：读图求原价 → 间接设元完整样例 → 标价折扣求进价迁移',
+                schemaCardHtml: '<strong>销售盈亏核心公式链：</strong>① <b>售价 $=$ 标价 $\\times \\frac{\\text{折扣数}}{10}$</b>；② <b>利润 $=$ 售价 $-$ 进价</b>；③ <b>利润率 $= \\frac{\\text{利润}}{\\text{进价}} \\times 100\\%$</b>（即 <b>售价 $=$ 进价 $\\times (1 + \\text{利润率})$</b>）．<br><strong>避坑提示：</strong>折扣永远乘在<b>标价（原价）</b>上，利润率永远乘在<b>进价（成本）</b>上；求出原价后务必核对题目问的是“原价”还是“实际花费”！',
+                items: [
+                  {
+                    slotCode: 'A5',
+                    questionId: 'ch5_3_l2_b_q1',
+                    partLabel: '',
+                    procTag: 'P124',
+                    role: 'warmup',
+                    badge: '读图热身 · 已知折扣与现价求原价',
+                    researchBadge: '售价 = 原价 × 0.8',
+                    figureSrc: 'assets/images/ch5_3_l2_b_q1_img1.png',
+                    figureAlt: 'A5洗手液价格标签配图',
+                    feedbackHeadHtml: 'A5 — 选 C（$21$ 元）',
+                    feedbackBodyHtml: '设洗手液原价为 $x$ 元，按 $8$ 折出售得 $0.8x = 16.8$，解得 $x = 21$．'
+                  },
+                  {
+                    slotCode: 'A6',
+                    questionId: 'ch5_3_l2_b_q5',
+                    partLabel: '',
+                    procTag: 'P124',
+                    role: 'worked',
+                    badge: '完整样例 · 间接设元防答非所问',
+                    researchBadge: '先求原价，再算实付',
+                    stemOverrideHtml: '某人以 $8$ 折的优惠价买了一套服装，省了 $25$ 元，那么买这套服装实际用了（　　）<br>A. $150$ 元　　B. $125$ 元　　C. $105$ 元　　D. $100$ 元',
+                    workedBox: {
+                      tone: 'amber',
+                      labelHtml: '【完整样例示范】设原价为 $x$ 元更易列式，但最后一步必须回代求“实际花费”',
+                      steps: [
+                        { code: '设原价', html: '设这套服装原价为 $x$ 元，则打 $8$ 折后的实际花费为 $0.8x$ 元．' },
+                        { code: '列求解', html: '由“优惠后省了 $25$ 元”得 $x - 0.8x = 25 \\Rightarrow 0.2x = 25 \\Rightarrow x = 125$．' },
+                        { code: '算实付', html: '实际用了 $0.8x = 0.8\\times 125 =$ <b>$100$ 元</b>（或 $125 - 25 = 100$ 元），故选 <b>D</b>．' }
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：解出 $x = 125$ 后不能直接选 B，必须再算 $0.8x = 100$ 的原因是：',
+                        options: ['$x$ 设的是服装原价，而题目问的是打 $8$ 折后实际用的钱数', '省下的 $25$ 元需要从 $125$ 元里再减去两次'],
+                        ansIndex: 0,
+                        explainHtml: '间接设元时最易掉进“求出 $x$ 就直接选答案”的干扰项（如 B 项 $125$ 元），落笔前必须回看题干所求量．'
+                      }
+                    },
+                    feedbackHeadHtml: 'A6（完整样例）— 选 D（$100$ 元）',
+                    feedbackBodyHtml: '设原价 $x$ 元，$x - 0.8x = 25 \\Rightarrow x = 125$，实付 $0.8\\times 125 = 100$ 元．'
+                  },
+                  {
+                    slotCode: 'A7',
+                    questionId: 'ch5_3_l2_g_q4',
+                    partLabel: '',
+                    procTag: 'P124',
+                    role: 'transfer',
+                    badge: '独立迁移 · 标价打折与利润求进价',
+                    researchBadge: '售价 − 进价 = 利润',
+                    feedbackHeadHtml: 'A7 — 选 B（$180$ 元）',
+                    feedbackBodyHtml: '设该商品进价为 $x$ 元，按标价 $300$ 元打八折后的售价为 $300\\times 0.8 = 240$ 元．由“售价 $-$ 进价 $=$ 利润”得 $240 - x = 60$，解得 $x = 180$．'
+                  }
+                ]
+              },
+              {
+                id: 'a_p3',
+                tone: 'emerald',
+                title: '三、路径三立模：球赛积分问题（3 题）',
+                researchSub: '引导褪去：双结果表列式 → “保持不败”完整样例 → “只输 1 场”独立迁移',
+                schemaCardHtml: '<strong>球赛积分双约束图式：</strong>① <b>场次总和约束</b>：$\\text{胜场} + \\text{平场} + \\text{负场} = \\text{总场次}$（若题目说“保持不败”，即隐含<b>负场 $= 0$</b>）；② <b>积分总和约束</b>：$\\text{胜场}\\times\\text{胜分} + \\text{平场}\\times\\text{平分} + \\text{负场}\\times\\text{负分} = \\text{总积分}$．',
+                items: [
+                  {
+                    slotCode: 'A8',
+                    questionId: 'ch5_3_l3_b_q1',
+                    partLabel: '',
+                    procTag: 'P125',
+                    role: 'warmup',
+                    badge: '读表热身 · 胜负两类场次列式',
+                    researchBadge: '负场 = 总场 − 胜场',
+                    feedbackHeadHtml: 'A8 — 选 B',
+                    feedbackBodyHtml: '共赛 $20$ 场，设胜 $x$ 场，则负 $(20 - x)$ 场；胜 $1$ 场得 $2$ 分、负 $1$ 场得 $1$ 分，故总积分方程为 $2x + (20 - x) = 25$．'
+                  },
+                  {
+                    slotCode: 'A9',
+                    questionId: 'ch5_3_l3_b_q13',
+                    partLabel: '',
+                    procTag: 'P125',
+                    role: 'worked',
+                    badge: '完整样例 · 翻译隐含条件“保持不败”',
+                    researchBadge: '负 0 场 → 平 (11 − x) 场',
+                    workedBox: {
+                      tone: 'emerald',
+                      labelHtml: '【完整样例示范】先由“保持不败”消去负场，再用剩余总场次表示平场',
+                      steps: [
+                        { code: '译条件', html: '“保持不败”即负 $0$ 场，全队 $11$ 场比赛仅由胜场和平场组成．' },
+                        { code: '设与列', html: '设该队胜了 $x$ 场，则平了 $(11 - x)$ 场，由总积分 $25$ 分得 $3x + 1\\times(11 - x) = 25$．' },
+                        { code: '解与答', html: '化简得 $2x + 11 = 25 \\Rightarrow 2x = 14 \\Rightarrow x = 7$．答：该队胜了 <b>$7$ 场</b>．' }
+                      ],
+                      selfExplain: {
+                        promptHtml: '原理微核验：本题能用 $(11 - x)$ 直接表示平场数，关键在于把题干哪句信息转化为了数学条件？',
+                        options: ['“保持不败” $\\Rightarrow$ 负场数为 $0$，所以 $\\text{胜场} + \\text{平场} = 11$', '负 $1$ 场得 $0$ 分，所以无论负几场都可以按 $0$ 场算'],
+                        ansIndex: 0,
+                        explainHtml: '负场虽得 $0$ 分，但会占用总场次；只有“保持不败（负 $0$ 场）”才保证 $\\text{平场} = 11 - x$．若负 $k$ 场，平场应为 $11 - k - x$．'
+                      }
+                    },
+                    feedbackHeadHtml: 'A9（完整样例）— 胜了 $7$ 场',
+                    feedbackBodyHtml: '设胜 $x$ 场，则平 $(11 - x)$ 场，$3x + (11 - x) = 25 \\Rightarrow x = 7$．'
+                  },
+                  {
+                    slotCode: 'A10',
+                    questionId: 'ch5_3_l3_b_q6',
+                    partLabel: '',
+                    procTag: 'P125',
+                    role: 'transfer',
+                    badge: '独立迁移 · “只输 1 场”扣减总场次',
+                    researchBadge: '平场 = 8 − 1 − x',
+                    feedbackHeadHtml: 'A10 — 选 C（$5$ 场）',
+                    feedbackBodyHtml: '共赛 $8$ 场且负 $1$ 场，故胜、平共 $8 - 1 = 7$ 场．设胜 $x$ 场，则平 $(7 - x)$ 场，列方程 $3x + (7 - x) = 17 \\Rightarrow 2x = 10 \\Rightarrow x = 5$．'
+                  }
+                ]
+              }
+            ],
+            bridgeCard: {
+              html: '<strong>间隔效应衔接提示：</strong>A 卷已把配套/工程、销售打折、球赛积分三条核心建模图式分别立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签混排中检验“读题识别模型”的真本事，并挑战分段计费与多批盈亏综合题。',
+              ctaLabel: '切换到 B 卷（隔日交错卷） →'
+            },
+            decisionTable: null
+          },
+
+          B: {
+            tabLabel: 'B 卷 · Day 2–3 隔日交错（9 题）',
+            kickerRight: 'B 卷 · 隔日交错与综合拓展卷（Day 2–3）· 建议用时 25–30 min',
+            title: '实际问题与一元一次方程（B 卷：去标签交错判别与分段计费拓展）',
+            selfEvalText: '要求：先点选「策略预判」与「把握度」，全卷做完再展开核对',
+            theoryBanner: {
+              heading: 'B 卷教研说明（间隔效应 Day 2–3 · 去标签交错 · 跨节先修穿插 · 合意困难）',
+              bodyHtml: '间隔 1–2 天后撤除全部样例与路径提示。B 卷将<b>工程共用时间、销售利润率、跨节先修旧知（连续偶数代数式表示）、足球积分、阶梯水费分段计费、茶具配套</b> 6 道题去标签交错混排，强制前置「策略预判」检验模型识别力；终局 3 题则用<b>跨档阶梯邮购、两批水果损耗盈亏、排球单循环总分守恒</b>触发深层合意困难。全部 9 题与 A 卷严格零重叠。',
+              pills: [
+                { text: '专长反转：零样例、去路径标签', tone: 'amber' },
+                { text: '交错混排 + 跨节先修穿插（P05）', tone: 'indigo' },
+                { text: '深层拓展：分段邮购 / 损耗盈亏 / 总分守恒', tone: 'emerald' }
+              ]
+            },
+            strategyOptions: [
+              { id: 'S1', label: '配套与工程问题' },
+              { id: 'S2', label: '销售打折与盈亏' },
+              { id: 'MIX', label: '积分与分段计费' },
+              { id: 'PRE', label: '先修旧知（列代数式）' }
+            ],
+            parts: [
+              {
+                id: 'b_p1',
+                tone: 'amber',
+                title: '一、去标签交错判别区（6 题 · 先判模型类型，再动笔列式）',
+                researchSub: '混合工程 / 利润率 / 先修连续偶数 / 球赛积分 / 阶梯水费 / 配套问题',
+                schemaCardHtml: '',
+                items: [
+                  {
+                    slotCode: 'B1',
+                    questionId: 'ch5_3_l1_b_q9',
+                    partLabel: '',
+                    procTag: 'P123',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '工程问题 · 甲全程 x 天、乙少做 4 天',
+                    strategyAnswer: 'S1',
+                    feedbackHeadHtml: 'B1 — 选 A（策略：配套与工程问题）',
+                    feedbackBodyHtml: '共用 $x$ 天完成，甲自始至终做了 $x$ 天（工作量 $\\frac{x}{24}$），乙晚加入 $4$ 天故做了 $(x - 4)$ 天（工作量 $\\frac{x - 4}{16}$），相加等于 $1$ 得 $\\frac{x}{24} + \\frac{x - 4}{16} = 1$．'
+                  },
+                  {
+                    slotCode: 'B2',
+                    questionId: 'ch5_3_l2_b_q3',
+                    partLabel: '',
+                    procTag: 'P124',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '销售盈亏 · 标价打折与利润率联立',
+                    strategyAnswer: 'S2',
+                    feedbackHeadHtml: 'B2 — 选 C（策略：销售打折与盈亏）',
+                    feedbackBodyHtml: '九折售价为 $0.9x$ 元，利润 $=$ 售价 $-$ 进价 $= 0.9x - 180$；利润又等于 $\\text{进价}\\times\\text{利润率} = 180\\times 15.2\\%$，故列方程 $0.9x - 180 = 180\\times 15.2\\%$．'
+                  },
+                  {
+                    slotCode: 'B3',
+                    questionId: 'ch3_1_1_b_q7',
+                    partLabel: '',
+                    procTag: 'P05',
+                    role: 'interleaved',
+                    isPrereqInterleave: true,
+                    badge: '',
+                    researchBadge: '跨节先修穿插 · 连续偶数间隔为 2',
+                    strategyAnswer: 'PRE',
+                    feedbackHeadHtml: 'B3 — 选 D（$A - 4$，策略：先修旧知·列代数式）',
+                    feedbackBodyHtml: '相邻两个连续偶数相差 $2$，三个连续偶数中最大的是 $A$，则中间为 $A - 2$，最小为 $A - 4$（为应用题设连续数打底，防与连续自然数混淆）．'
+                  },
+                  {
+                    slotCode: 'B4',
+                    questionId: 'ch5_3_l3_b_q7',
+                    partLabel: '',
+                    procTag: 'P125',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '球赛积分 · 扣减已知负场',
+                    strategyAnswer: 'MIX',
+                    feedbackHeadHtml: 'B4 — 选 B（$4$ 场，策略：积分与分段计费）',
+                    feedbackBodyHtml: '共赛 $15$ 场、负 $5$ 场，故胜、平共 $10$ 场．设胜 $x$ 场，则平 $(10 - x)$ 场，列方程 $3x + (10 - x) = 18 \\Rightarrow 2x = 8 \\Rightarrow x = 4$．'
+                  },
+                  {
+                    slotCode: 'B5',
+                    questionId: 'ch5_3_l4_g_q1',
+                    partLabel: '',
+                    procTag: 'P126',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '分段计费 · 先判档位再列式',
+                    strategyAnswer: 'MIX',
+                    feedbackHeadHtml: 'B5 — 选 B（$7$ 立方米，策略：积分与分段计费）',
+                    feedbackBodyHtml: '先判档位：$5$ 立方米水费为 $5\\times 2 = 10$ 元 $< 15$ 元，故用水量 $x > 5$．列分段方程 $10 + 2.5(x - 5) = 15 \\Rightarrow 2.5(x - 5) = 5 \\Rightarrow x = 7$．'
+                  },
+                  {
+                    slotCode: 'B6',
+                    questionId: 'ch5_3_l1_g_q5',
+                    partLabel: '',
+                    procTag: 'P123',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '配套问题 · 隔日独立提取',
+                    strategyAnswer: 'S1',
+                    stemOverrideHtml: '在我国传统文化中，茶与茶具都承载着深厚的文化底蕴．某车间共有 $14$ 名工人，每名工人每天可以加工 $10$ 只茶壶或 $30$ 只茶杯，$1$ 只茶壶需要配 $4$ 只茶杯，为使每天加工的茶壶和茶杯刚好配套，该车间应安排 [[blank:填数字|6]] 名工人加工茶壶．（每名工人每天只加工茶壶和茶杯中的一种）',
+                    feedbackHeadHtml: 'B6 — 填 $6$（策略：配套与工程问题）',
+                    feedbackBodyHtml: '设安排 $x$ 名工人加工茶壶，则 $(14 - x)$ 名工人加工茶杯．由 $1$ 壶配 $4$ 杯得 $4\\times 10x = 30(14 - x) \\Rightarrow 40x = 420 - 30x \\Rightarrow 70x = 420 \\Rightarrow x = 6$．'
+                  }
+                ]
+              },
+              {
+                id: 'b_p2',
+                tone: 'emerald',
+                title: '二、深层合意困难：综合拓展区（3 题 · 跨档分段 + 损耗盈亏 + 总分守恒）',
+                researchSub: '检验复杂情境下的信息提炼与多步方程建模',
+                schemaCardHtml: '',
+                items: [
+                  {
+                    slotCode: 'B7',
+                    questionId: 'ch5_3_l2_g_q13',
+                    partLabel: '',
+                    procTag: 'P126',
+                    role: 'extension',
+                    badge: '',
+                    researchBadge: '跨档分段计费 · 两次邮购折扇',
+                    writeSpace: {
+                      headHtml: '设超过 $100$ 把的那次邮购了 $x$ 把，写出列方程与求解完整过程：',
+                      lines: 4
+                    },
+                    feedbackHeadHtml: 'B7 — 两次分别邮购 $160$ 把和 $40$ 把',
+                    feedbackBodyHtml: '设超过 $100$ 把的那次邮购 $x$ 把（享九折免邮），则另一次邮购 $(200 - x)$ 把（不足 $100$ 把，加收 $10\\%$ 邮费）．列方程：$0.9\\times 8x + 8\\times(1 + 10\\%)(200 - x) = 1504$，即 $7.2x + 8.8(200 - x) = 1504 \\Rightarrow -1.6x = -256 \\Rightarrow x = 160$，另一次为 $200 - 160 = 40$ 把．'
+                  },
+                  {
+                    slotCode: 'B8',
+                    questionId: 'ch5_3_l2_t_q15',
+                    partLabel: '',
+                    procTag: 'P124',
+                    role: 'extension',
+                    badge: '',
+                    researchBadge: '两批进货 + 损耗打折综合盈亏',
+                    writeSpace: {
+                      headHtml: '分（1）（2）两问规范书写设元、列式与求解过程：',
+                      lines: 5
+                    },
+                    feedbackHeadHtml: 'B8 —（1）第一批 $20$ 元/箱，第二批 $30$ 元/箱；（2）$a = 30$',
+                    feedbackBodyHtml: '（1）设第一批进价 $x$ 元/箱，则第二批为 $(x + 10)$ 元/箱．由“第二批数量比第一批少 $25\\%$”得 $\\frac{2700}{x + 10} = \\frac{2400}{x}\\times(1 - 25\\%)$，即 $\\frac{2700}{x + 10} = \\frac{1800}{x}$，交叉相乘得 $2700x = 1800(x + 10) \\Rightarrow x = 20$，第二批为 $30$ 元/箱（数量分别为 $120$ 箱、$90$ 箱）；<br>（2）第二批有效销售量为 $90\\times(1 - 20\\%) = 72$ 箱，售价为 $40(1 - a\\%)$ 元/箱．总销售额 $-$ 总成本 $=$ 总利润：$120\\times 40 + 72\\times 40(1 - a\\%) - (2400 + 2700) = 1716$，化简得 $2880(1 - a\\%) = 2016 \\Rightarrow 1 - a\\% = 0.7 \\Rightarrow a = 30$．'
+                  },
+                  {
+                    slotCode: 'B9',
+                    questionId: 'ch5_3_l3_g_q10',
+                    partLabel: '',
+                    procTag: 'P125',
+                    role: 'extension',
+                    badge: '',
+                    researchBadge: '球赛积分压轴 · 单循环总分守恒',
+                    stemOverrideHtml: '四支排球队进行单循环比赛，即每两队都赛一场，且只赛一场．如果一场比赛的比分是 $3:0$ 或 $3:1$，则胜队得 $3$ 分，负队得 $0$ 分；如果比分是 $3:2$，则胜队得 $2$ 分，负队得 $1$ 分．比赛的结果各队得分恰好是四个连续的自然数，则第一名的得分是 [[blank:填数字|6]] 分．',
+                    writeSpace: {
+                      headHtml: '思考：总场次是多少？每场比赛两队得分之和是否恒定？',
+                      lines: 2
+                    },
+                    feedbackHeadHtml: 'B9 — 填 $6$（单循环总分守恒）',
+                    feedbackBodyHtml: '四队单循环共赛 $3 + 2 + 1 = 6$ 场；无论 $3:0/3:1$（$3 + 0 = 3$）还是 $3:2$（$2 + 1 = 3$），每场两队总得分恒为 $3$ 分，故四队总分为 $6\\times 3 = 18$ 分．设最低分为 $x$，则 $x + (x + 1) + (x + 2) + (x + 3) = 18 \\Rightarrow 4x + 6 = 18 \\Rightarrow x = 3$，第一名为 $x + 3 = 6$ 分．'
+                  }
+                ]
+              }
+            ],
+            decisionTable: {
+              headers: ['应用题模型特征（触发信号）', '核心等量关系公式', '高频易错与避坑关键'],
+              rows: [
+                ['<b>配套问题</b>（$m$ 件甲配 $n$ 件乙）', '$n \\times \\text{甲总数} = m \\times \\text{乙总数}$', '倍数必须<b>交叉相乘</b>，切忌写成 $m\\times$ 甲 $= n\\times$ 乙'],
+                ['<b>工程问题</b>（独做天数、先后合作）', '各队/各阶段工作量之和 $= 1$', '分清“甲先做再合作”中各队实际工作天数（共用 $x$ 天时，晚加入者做 $x - t$ 天）'],
+                ['<b>销售打折与盈亏</b>（标价、折扣、利润率）', '$\\text{售价} = \\text{标价}\\times\\text{折扣} = \\text{进价}\\times(1 + \\text{利润率})$', '折扣乘在<b>标价</b>上，利润率乘在<b>进价</b>上；间接设原价后务必核对所求量'],
+                ['<b>球赛积分</b>（胜/平/负得分与总场次）', '$\\text{胜场} + \\text{平场} + \\text{负场} = \\text{总场次}$；各项积分和 $= \\text{总分}$', '“保持不败”即负 $0$ 场；单循环赛先算总场次 $\\frac{n(n - 1)}{2}$ 与总分守恒'],
+                ['<b>分段计费</b>（水电费、阶梯折扣、邮费）', '分界前定额费用 $+$ 超出部分单价 $\\times (x - \\text{分界量}) = \\text{总费用}$', '动笔前<b>先算分界点费用判断档位</b>，超额部分只对 $(x - \\text{分界量})$ 按新单价计费']
+              ]
+            }
+          }
+        }
+      }
+    },
+
+    // ========================================================================
+    // 4. 九年级 30.1.2 切线的性质 · A/B 间隔双卷（题典网实选 18 题，A/B 零重叠）
     // ========================================================================
     {
       id: 'featured_ab_g9_30_1_2',
@@ -1278,7 +1705,7 @@
     },
 
     // ========================================================================
-    // 4. 九年级 30.1.2 切线的判定 · A/B 间隔双卷（题典网实选 18 题，A/B 零重叠）
+    // 5. 九年级 30.1.2 切线的判定 · A/B 间隔双卷（题典网实选 18 题，A/B 零重叠）
     // ========================================================================
     {
       id: 'featured_ab_g9_30_1_2_judge',

@@ -394,10 +394,10 @@ function getDifficultyBadgeClass(diff) {
       _spotlightPromise = (async () => {
         const isMathSub = !(typeof isPhysicsSubject === 'function' && isPhysicsSubject()) && !(typeof isEnglishSubject === 'function' && isEnglishSubject());
         await Promise.all([
-          loadScriptAssetOnce('js/modules/spotlight-ink.js?v=20261227c'),
+          loadScriptAssetOnce('js/modules/spotlight-ink.js?v=20261229a'),
           isMathSub ? ensureMathExplanationsLoaded().catch(() => {}) : Promise.resolve()
         ]);
-        await loadScriptAssetOnce('js/modules/spotlight.js?v=20261227c');
+        await loadScriptAssetOnce('js/modules/spotlight.js?v=20261229a');
         return window.ClassroomSpotlight;
       })().catch((err) => {
         _spotlightPromise = null;
@@ -683,7 +683,7 @@ function getDifficultyBadgeClass(diff) {
         await Promise.all([
           loadStylesheetAssetOnce('css/english-vocab.css?v=20261220'),
           loadScriptAssetOnce('js/data/english-vocab-words.js'),
-          loadScriptAssetOnce('js/modules/spotlight-ink.js?v=20261227c')
+          loadScriptAssetOnce('js/modules/spotlight-ink.js?v=20261229a')
         ]);
         await loadScriptAssetOnce('js/modules/english-vocab.js?v=20261227');
       })().catch((err) => {

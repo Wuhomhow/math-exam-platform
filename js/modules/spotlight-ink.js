@@ -1313,6 +1313,58 @@
   let _activeDrawingSurfaces = 0;
   let _lastInkActivityAt = 0;
 
+  // Cross-driver hardware pressure diagnostics & adaptive comfort-force calibration
+  let _hwPressureDetectedSession = false;
+  let _hwObservedMax = 0.68;
+  let _penStrokeCountSession = 0;
+  let _lastRawPressureDiag = 0.5;
+  let _lastPointerTypeDiag = '';
+
+  function extractHardwarePressure(ce, rootEvent) {
+    const pType = (ce && ce.pointerType) || (rootEvent && rootEvent.pointerType) || '';
+    if (pType) _lastPointerTypeDiag = pType;
+    if (pType === 'touch') return { raw: 0.5, isReal: false, pointerType: pType };
+
+    let raw = (ce && typeof ce.pressure === 'number') ? ce.pressure : 0;
+    const rootP = (rootEvent && typeof rootEvent.pressure === 'number') ? rootEvent.pressure : 0;
+    // Fix Chromium/WebKit bug where coalesced events report 0 or dummy 0.5 while parent event carries real tablet pressure
+    if ((raw <= 0 || Math.abs(raw - 0.5) <= 0.008) && rootP > 0 && Math.abs(rootP - 0.5) > 0.008) {
+      raw = rootP;
+    }
+    // Safari macOS Force / Tablet fallback via webkitForce (1.0 = click baseline, up to ~3.0)
+    if ((raw <= 0 || Math.abs(raw - 0.5) <= 0.008) && rootEvent && typeof rootEvent.webkitForce === 'number' && rootEvent.webkitForce > 0) {
+      const wf = (ce && typeof ce.webkitForce === 'number' && ce.webkitForce > 0) ? ce.webkitForce : rootEvent.webkitForce;
+      if (Math.abs(wf - 1) > 0.06) {
+        raw = Math.max(0.02, Math.min(1, (wf - 0.35) / 2.3));
+      }
+    }
+    if (raw > 0) _lastRawPressureDiag = raw;
+    const isVarying = raw > 0 && Math.abs(raw - 0.5) > 0.008;
+    if (isVarying) {
+      _hwPressureDetectedSession = true;
+      if (raw > _hwObservedMax) {
+        _hwObservedMax = Math.min(0.92, _hwObservedMax * 0.65 + raw * 0.35);
+      }
+    }
+    return { raw, isReal: isVarying, pointerType: pType };
+  }
+
+  function normalizeHardwarePressure(rawP) {
+    if (rawP <= 0) return 0.02;
+    const span = Math.max(0.38, _hwObservedMax - 0.025);
+    return Math.max(0.02, Math.min(1, (rawP - 0.025) / span));
+  }
+
+  function getPressureDiagnostics() {
+    return {
+      detectedHwPressure: _hwPressureDetectedSession,
+      observedMax: roundNum(_hwObservedMax, 2),
+      strokeCount: _penStrokeCountSession,
+      lastRawPressure: roundNum(_lastRawPressureDiag, 3),
+      lastPointerType: _lastPointerTypeDiag
+    };
+  }
+
   const sessionStore = new Map();
   const pendingTimers = new Map();
   const dirtyQuestionIds = new Set();
@@ -1355,6 +1407,7 @@
     if (stroke.colorKey !== undefined) out.colorKey = stroke.colorKey;
     if (stroke.width !== undefined) out.width = roundNum(stroke.width, 2);
     if (stroke.usePressure) out.usePressure = true;
+    if (stroke.hwPressure) out.hwPressure = true;
     if (stroke.monoline) out.monoline = true;
     if (stroke.noStartTaper) out.noStartTaper = true;
     if (stroke.noEndTaper) out.noEndTaper = true;
@@ -3682,7 +3735,7 @@
     return false;
   }
 
-  // Synthesize natural calligraphic pressure variations for flat-pressure legacy strokes
+  // Synthesize subtle, smooth GoodNotes-style gel-pen micro-pressure for flat-pressure legacy strokes
   function synthesizeCalligraphicPressures(scaledPts) {
     const n = scaledPts.length;
     if (n < 2) return scaledPts;
@@ -3699,36 +3752,21 @@
       const lPrev = i > 0 ? segLens[i - 1] : segLens[0];
       const lNext = i < n - 1 ? segLens[i] : segLens[n - 2];
       const localLen = (lPrev + lNext) * 0.5;
-      const speedRatio = Math.min(2.2, localLen / Math.max(0.9, avgLen * 0.92));
-      let p = 0.86 - 0.54 * Math.pow(speedRatio / 2.2, 0.78);
-      // 35-deg directional fountain nib shading
-      const pA = scaledPts[Math.max(0, i - 1)];
-      const pB = scaledPts[Math.min(n - 1, i + 1)];
-      const ddx = pB.x - pA.x, ddy = pB.y - pA.y;
-      const ddl = Math.hypot(ddx, ddy);
-      if (ddl > 0.3) {
-        const alongThin = Math.abs((ddx / ddl) * 0.819 - (ddy / ddl) * 0.574);
-        const nibScale = 1.16 - 0.34 * alongThin;
-        p *= nibScale;
-      }
-      if (i > 0 && i < n - 1 && lPrev > 0.4 && lNext > 0.4) {
-        const dx0 = (scaledPts[i].x - scaledPts[i - 1].x) / lPrev;
-        const dy0 = (scaledPts[i].y - scaledPts[i - 1].y) / lPrev;
-        const dx1 = (scaledPts[i + 1].x - scaledPts[i].x) / lNext;
-        const dy1 = (scaledPts[i + 1].y - scaledPts[i].y) / lNext;
-        const cosTurn = dx0 * dx1 + dy0 * dy1;
-        if (cosTurn < 0.65) {
-          p = Math.min(0.96, p + (0.65 - cosTurn) * 0.16);
-        }
-      }
-      rawP[i] = Math.max(0.14, Math.min(0.96, p));
+      const speedRatio = Math.min(2.0, localLen / Math.max(1.0, avgLen));
+      let p = 0.56 - 0.14 * (speedRatio / 2.0);
+      rawP[i] = Math.max(0.38, Math.min(0.62, p));
+    }
+    // Gentle flick taper ONLY if final segments were fast & stroke is long enough
+    if (sumLen >= 22 && n >= 4 && segLens[n - 2] > avgLen * 1.18) {
+      rawP[n - 1] = 0.14;
+      rawP[n - 2] = Math.min(rawP[n - 2], 0.30);
     }
     const out = new Array(n);
     for (let i = 0; i < n; i++) {
       const pL = rawP[Math.max(0, i - 1)];
       const pC = rawP[i];
       const pR = rawP[Math.min(n - 1, i + 1)];
-      out[i] = { x: scaledPts[i].x, y: scaledPts[i].y, p: pL * 0.25 + pC * 0.5 + pR * 0.25 };
+      out[i] = { x: scaledPts[i].x, y: scaledPts[i].y, p: (i === n - 1 && rawP[n - 1] < 0.2) ? rawP[n - 1] : (pL * 0.25 + pC * 0.5 + pR * 0.25) };
     }
     return out;
   }
@@ -3838,31 +3876,19 @@
         }
       }
 
-      const flick = pauseMs > 65 ? 0 : Math.max(0, Math.min(1, (exitSpd - 0.08) / 0.45));
-      if (flick === 0) {
-        // Resting lift (垂露收笔): gentle close over last ~4px
-        const taperPx = Math.min(totalPx * 0.20, 4.0);
-        const endFloor = 0.24;
-        let acc = 0;
-        for (let i = pts.length - 1; i >= 0; i--) {
-          if (i < pts.length - 1) {
-            acc += Math.hypot((pts[i + 1].x - pts[i].x) * scale, (pts[i + 1].y - pts[i].y) * scale);
-          }
-          if (acc > taperPx) break;
-          const t = taperPx > 0 ? Math.min(1, acc / taperPx) : 1; // 0 at end, 1 at start of taper
-          const ease = Math.sin(t * Math.PI * 0.5);
-          const capP = endFloor + (pts[i].p - endFloor) * ease;
-          if (pts[i].p > capP) pts[i].p = Math.max(0.05, capP);
-        }
-      } else {
-        // Flick lift (悬针出锋): smooth tapered needle calibrated for small math glyphs
-        const taperPx = Math.min(totalPx * 0.36, 4.5 + flick * 17);
-        const endFloor = Math.max(0.05, 0.24 - flick * 0.19);
+      // Only fast flick lifts produce a sharp tapered exit (仅快划收笔自然出锋); normal lifts stay clean & round!
+      const flickThreshold = stroke.hwPressure ? 0.22 : 0.34;
+      const flick = (pauseMs > 48 || totalPx < 15)
+        ? 0
+        : Math.max(0, Math.min(1, (exitSpd - flickThreshold) / 0.65));
+      if (flick > 0.04) {
+        const taperPx = Math.min(totalPx * 0.32, 4 + flick * 15);
+        const endFloor = Math.max(0.04, 0.24 - flick * 0.20);
         const pPrev = pts[pts.length - 2];
         const pLast = pts[pts.length - 1];
         const tailLen = Math.hypot((pLast.x - pPrev.x) * scale, (pLast.y - pPrev.y) * scale);
-        if (tailLen > 5) {
-          const insertCount = tailLen > 12 ? 2 : 1;
+        if (tailLen > 4.5) {
+          const insertCount = tailLen > 11 ? 2 : 1;
           const origLast = { x: pLast.x, y: pLast.y, p: pLast.p };
           pts.pop();
           for (let k = 1; k <= insertCount; k++) {
@@ -3884,7 +3910,7 @@
           const t = taperPx > 0 ? Math.min(1, acc / taperPx) : 1;
           const ease = Math.sin(t * Math.PI * 0.5);
           const targetP = endFloor + (Math.max(endFloor, pts[i].p) - endFloor) * ease;
-          pts[i].p = Math.max(0.05, Math.min(pts[i].p, targetP));
+          pts[i].p = Math.max(0.04, Math.min(pts[i].p, targetP));
         }
       }
     }
@@ -3909,9 +3935,48 @@
       };
     }
 
-    // Auto-upgrade flat-pressure historical strokes
-    if (scaledPts.length >= 3 && (maxP - minP) < 0.02) {
+    // Auto-upgrade flat-pressure historical strokes (only non-hw strokes sitting at default ~0.50..0.56)
+    if (!stroke.hwPressure && scaledPts.length >= 3 && (maxP - minP) < 0.02 && minP > 0.46 && maxP < 0.60) {
       scaledPts = synthesizeCalligraphicPressures(scaledPts);
+    }
+
+    // Corner-preserving 2-pass Gaussian centerline stabilization + 2-pass radius smoothing
+    // Eliminates plastic-tablet hand micro-tremor & corrugated edge ripples while keeping loops round and tips pinned!
+    if (scaledPts.length >= 3) {
+      for (let pass = 0; pass < 2; pass++) {
+        const nextPts = new Array(scaledPts.length);
+        nextPts[0] = { x: scaledPts[0].x, y: scaledPts[0].y, p: (scaledPts[0].p * 0.7 + scaledPts[1].p * 0.3) };
+        const lastIdx = scaledPts.length - 1;
+        for (let i = 1; i < lastIdx; i++) {
+          const prev = scaledPts[i - 1];
+          const cur = scaledPts[i];
+          const nxt = scaledPts[i + 1];
+          const d0x = cur.x - prev.x, d0y = cur.y - prev.y;
+          const d1x = nxt.x - cur.x, d1y = nxt.y - cur.y;
+          const l0 = Math.hypot(d0x, d0y), l1 = Math.hypot(d1x, d1y);
+          let w = 0.28;
+          if (l0 > 0.15 && l1 > 0.15) {
+            const cosT = (d0x * d1x + d0y * d1y) / (l0 * l1);
+            if (cosT <= -0.15) w = 0;
+            else w = 0.14 + 0.28 * Math.max(0, cosT);
+          }
+          const midX = (prev.x + nxt.x) * 0.5;
+          const midY = (prev.y + nxt.y) * 0.5;
+          const smoothP = (i === lastIdx - 1 && nxt.p < 0.22)
+            ? (prev.p * 0.2 + cur.p * 0.55 + nxt.p * 0.25)
+            : (prev.p * 0.25 + cur.p * 0.50 + nxt.p * 0.25);
+          nextPts[i] = {
+            x: cur.x + (midX - cur.x) * w,
+            y: cur.y + (midY - cur.y) * w,
+            p: smoothP
+          };
+        }
+        const tailP = scaledPts[lastIdx].p < 0.24
+          ? scaledPts[lastIdx].p
+          : (scaledPts[lastIdx - 1].p * 0.25 + scaledPts[lastIdx].p * 0.75);
+        nextPts[lastIdx] = { x: scaledPts[lastIdx].x, y: scaledPts[lastIdx].y, p: tailP };
+        scaledPts = nextPts;
+      }
     }
 
     // Subdivide C1 midpoint quadratic B-spline with dynamic step cap for 120fps responsiveness
@@ -3995,31 +4060,37 @@
       return;
     }
 
-    // Compute per-sample radius with high-contrast fountain-pen dynamic range & taper envelopes
-    const startTaperLen = stroke.noStartTaper ? 0 : Math.min(totalLen * 0.24, Math.max(2.6, baseW * 1.25));
-    const endTaperLen = stroke.noEndTaper
-      ? 0
-      : (isPreview
-          ? Math.min(totalLen * 0.22, Math.max(2.2, baseW * 0.95))
-          : Math.min(totalLen * 0.32, Math.max(3.6, baseW * 1.85)));
+    // Compute per-sample radius: GoodNotes/OneNote smooth gel-pen feel
+    // - When hwPressure is true: wide, responsive 0.28x .. 1.86x baseW thickness range so light vs heavy press is unmistakably clear!
+    // - When simulated micro-pressure: clean round start (no toothpick!), steady dignified body, taper ONLY when endP decayed from a fast flick.
+    const isHw = Boolean(stroke.hwPressure) || (maxP - minP > 0.22) || minP < 0.34 || maxP > 0.66;
+    const startTaperLen = stroke.noStartTaper ? 0 : Math.min(totalLen * 0.18, 2.4);
     const endP = samples[samples.length - 1].p;
-    const endFactor = isPreview ? 0.24 : Math.max(0.14, Math.min(0.32, 0.14 + endP * 0.36));
+    const hasFlickEnd = !isPreview && !stroke.noEndTaper && endP < 0.24 && endP < maxP * 0.68;
+    const endTaperLen = hasFlickEnd ? Math.min(totalLen * 0.30, Math.max(3.5, baseW * 1.8)) : 0;
 
     const radii = new Array(samples.length);
     for (let i = 0; i < samples.length; i++) {
-      const pClamped = Math.max(0.03, Math.min(1, samples[i].p));
-      let r = baseW * (0.08 + Math.pow(pClamped, 1.05) * 0.56);
-      let env = 1.0;
+      const pClamped = Math.max(0.02, Math.min(1, samples[i].p));
+      let diameter;
+      if (isHw) {
+        diameter = baseW * (0.28 + Math.pow(pClamped, 0.94) * 1.58);
+      } else {
+        diameter = baseW * (0.34 + pClamped * 1.30);
+      }
+      let r = diameter * 0.5;
       if (startTaperLen > 0 && cumLen[i] < startTaperLen) {
         const ts = cumLen[i] / startTaperLen;
-        env = Math.min(env, 0.32 + 0.68 * Math.sin(ts * Math.PI * 0.5));
+        r *= (0.86 + 0.14 * Math.sin(ts * Math.PI * 0.5));
       }
-      const distEnd = totalLen - cumLen[i];
-      if (endTaperLen > 0 && distEnd < endTaperLen) {
-        const te = distEnd / endTaperLen;
-        env = Math.min(env, endFactor + (1 - endFactor) * Math.sin(te * Math.PI * 0.5));
+      if (endTaperLen > 0) {
+        const distEnd = totalLen - cumLen[i];
+        if (distEnd < endTaperLen) {
+          const te = distEnd / endTaperLen;
+          r *= (0.28 + 0.72 * Math.sin(te * Math.PI * 0.5));
+        }
       }
-      radii[i] = Math.max(0.16, r * env);
+      radii[i] = Math.max(0.18, r);
     }
 
     // Unit tangents per segment
@@ -6871,8 +6942,10 @@
       }
 
       const ts = (typeof e.timeStamp === 'number' && e.timeStamp > 0) ? e.timeStamp : performance.now();
-      const hasRealHw = Boolean(e.pointerType === 'pen' && e.pressure > 0 && Math.abs(e.pressure - 0.5) > 0.012);
-      const initP = hasRealHw ? Math.max(0.05, Math.min(1, Math.pow(e.pressure, 1.25))) : 0.44;
+      const hwInfo = extractHardwarePressure(e, e);
+      const hasRealHw = hwInfo.isReal;
+      const initP = hasRealHw ? normalizeHardwarePressure(hwInfo.raw) : 0.52;
+      if (strokeKind === 'pen') _penStrokeCountSession++;
       this._activeRect = this.activeCanvas.getBoundingClientRect();
       this._beginDrawingActivity();
       this._hasRealPressure = hasRealHw;
@@ -6891,6 +6964,7 @@
         colorKey: activeCfg.colorKey,
         width: activeCfg.width,
         usePressure: Boolean(activeCfg.pressureEnabled && strokeKind === 'pen'),
+        hwPressure: Boolean(activeCfg.pressureEnabled && strokeKind === 'pen' && hasRealHw),
         monoline: Boolean(!activeCfg.pressureEnabled && strokeKind === 'pen'),
         points: [{ x: wPt.x, y: wPt.y, p: initP }]
       };
@@ -7258,10 +7332,10 @@
         this._lastSampleTs = sampleTs;
 
         const instSpeed = screenDist / Math.max(1.0, dt);
-        this._lastSpeedPxPerMs = this._lastSpeedPxPerMs * 0.45 + instSpeed * 0.55;
-        this._strokeMeanSpeed = this._strokeMeanSpeed * 0.85 + instSpeed * 0.15;
+        this._lastSpeedPxPerMs = this._lastSpeedPxPerMs * 0.72 + instSpeed * 0.28;
+        this._strokeMeanSpeed = this._strokeMeanSpeed * 0.88 + instSpeed * 0.12;
 
-        let p = 0.55;
+        let p = 0.52;
         let cosTurn = 1;
         let hasTurn = false;
         if (pts.length >= 2) {
@@ -7275,45 +7349,39 @@
         }
 
         if (isPenStroke && !this.currentStroke.monoline) {
-          if (ce.pointerType === 'pen' && ce.pressure > 0 && Math.abs(ce.pressure - 0.5) > 0.012) {
+          const hwInfo = extractHardwarePressure(ce, e);
+          const wasRealHw = this._hasRealPressure;
+          if (hwInfo.isReal) {
             this._hasRealPressure = true;
+            this.currentStroke.hwPressure = true;
           }
-          // Calibrated small-glyph speed dynamics (0.04..0.65 px/ms)
-          const spd = this._lastSpeedPxPerMs;
-          const uAbs = Math.min(1, spd / 0.65);
-          const uRel = Math.min(1, spd / Math.max(0.12, this._strokeMeanSpeed * 1.4));
-          const u = uAbs * 0.55 + uRel * 0.45;
-          let velP = 0.86 - 0.58 * Math.pow(u, 0.78);
-          if (hasTurn && cosTurn < 0.65) {
-            velP = Math.min(0.94, velP + (0.65 - cosTurn) * 0.12);
-          }
-
-          // 35-deg directional fountain nib bias (thin upstrokes/horizontals, fuller verticals/downstrokes)
-          const tx = dxPx / Math.max(0.001, screenDist);
-          const ty = dyPx / Math.max(0.001, screenDist);
-          const alongThinEdge = Math.abs(tx * 0.819 - ty * 0.574);
-          const nibScale = 1.16 - 0.34 * alongThinEdge;
 
           if (this._hasRealPressure) {
-            const hwP = ce.pressure > 0 ? Math.pow(Math.max(0.015, Math.min(1, ce.pressure)), 1.25) : 0.04;
-            const targetP = (hwP * 0.90 + velP * 0.10) * (0.90 + 0.10 * nibScale);
+            const targetP = hwInfo.raw > 0 ? normalizeHardwarePressure(hwInfo.raw) : 0.02;
+            if (!wasRealHw && pts.length <= 4) {
+              // Retroactively replace dummy 0.5 pointerdown pressure so light touches start cleanly thin!
+              for (let k = 0; k < pts.length; k++) pts[k].p = targetP;
+              this.lastPressure = targetP;
+            }
             if (targetP < this.lastPressure) {
               p = this.lastPressure * 0.20 + targetP * 0.80;
             } else {
-              p = this.lastPressure * 0.45 + targetP * 0.55;
+              p = this.lastPressure * 0.36 + targetP * 0.64;
             }
           } else {
-            const targetP = velP * nibScale;
-            p = this.lastPressure * 0.48 + targetP * 0.52;
+            // Smooth GoodNotes-style gel-pen micro-pressure fallback (clean & steady, zero earthworm ripples)
+            const spd = this._lastSpeedPxPerMs;
+            const targetP = 0.56 - 0.16 * Math.min(1, spd / 0.75);
+            p = this.lastPressure * 0.75 + targetP * 0.25;
           }
-          p = Math.max(0.04, Math.min(1, p));
+          p = Math.max(0.02, Math.min(1, p));
           this.lastPressure = p;
         }
 
-        // Angle-preserving micro-smoothing on the just-internalized point (pts[n-2]), keeping tip 0px locked!
-        if (isPenStroke && hasTurn && cosTurn > -0.1) {
+        // Angle-preserving stabilization on just-internalized points, keeping live tip 0px locked!
+        if (isPenStroke && hasTurn && cosTurn > -0.15) {
           const pPrev = pts[pts.length - 2];
-          const w = cosTurn > 0.85 ? 0.22 : 0.08;
+          const w = 0.14 + 0.22 * Math.max(0, cosTurn);
           const midX = (pPrev.x + wPt.x) * 0.5;
           const midY = (pPrev.y + wPt.y) * 0.5;
           last.x = last.x + (midX - last.x) * w;
@@ -7898,6 +7966,7 @@
     onHydrated,
     onSaveStatusChange,
     getSaveState,
+    getPressureDiagnostics,
     resolveColor,
     resolveToolCursorCss,
     recognizeInkShape,

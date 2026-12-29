@@ -1914,6 +1914,25 @@
     modal.querySelector('#spTogglePressure')?.classList.toggle('is-on', spState.pressureEnabled);
     modal.querySelector('#spToggleHoldShape')?.classList.toggle('is-on', spState.holdToShape);
     modal.querySelector('#spToggleGridSnap')?.classList.toggle('is-on', spState.snapToGrid);
+    const pDiagEl = modal.querySelector('#spPressureDiagHint');
+    if (pDiagEl && window.SpotlightInk && typeof window.SpotlightInk.getPressureDiagnostics === 'function') {
+      if (!spState.pressureEnabled) {
+        pDiagEl.textContent = '已切换为匀速等宽签字笔';
+        pDiagEl.className = 'text-[11px] leading-snug opacity-55';
+      } else {
+        const dg = window.SpotlightInk.getPressureDiagnostics();
+        if (dg.detectedHwPressure) {
+          pDiagEl.textContent = '● 已连接硬件压感（轻重按压实时调节粗细）';
+          pDiagEl.className = 'text-[11px] leading-snug text-emerald-500 font-medium';
+        } else if (dg.strokeCount > 0) {
+          pDiagEl.textContent = '未收到驱动压感信号（当前为顺滑微压感；如需轻重压感请检查数位板驱动权限或使用 Chrome/Edge）';
+          pDiagEl.className = 'text-[11px] leading-snug text-amber-500';
+        } else {
+          pDiagEl.textContent = '支持数位板硬件轻重压感；无压感时自动启用顺滑微压感';
+          pDiagEl.className = 'text-[11px] leading-snug opacity-55';
+        }
+      }
+    }
 
     const canUndo = Boolean(
       (spState.stemSurface && spState.stemSurface.boardData.undoStack.length > 0) ||
@@ -4687,6 +4706,7 @@
                 <span>数位板压感笔锋</span>
                 <span class="sp-ios-switch"></span>
               </button>
+              <div id="spPressureDiagHint" class="text-[11px] leading-snug opacity-55">支持数位板硬件轻重压感；无压感时自动启用顺滑微压感</div>
               <button type="button" id="spToggleHoldShape" class="sp-switch-row w-full flex items-center justify-between ${spState.holdToShape ? 'is-on' : ''}">
                 <span>停顿一笔成型</span>
                 <span class="sp-ios-switch"></span>

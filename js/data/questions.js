@@ -151033,7 +151033,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题主要考查了写出坐标系中点的坐标，根据坐标系可知点P的横坐标为2，纵坐标为1，据此可得答案．",
-    "detail": "解：由函数图象可知，点P的坐标为$(2,1)$，<br>故选：C．"
+    "detail": "解：由平面直角坐标系可知，点P的坐标为$(2,1)$，<br>故选：C．"
   },
   {
     "id": "ch9_1_1_b_q3",
@@ -151055,7 +151055,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据点A的坐标为$(-1,2)$，点C的坐标为$(-2,-1)$确定出x、y轴，即可得．",
-    "detail": "解：由题意得：<br>∴坐标原点为点P，<br>故选：C．<br><img src=\"assets/images/ch9_1_1_b_q3_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：C．"
+    "detail": "解：由题意得：<br>∴坐标原点为点P，<br><img src=\"assets/images/ch9_1_1_b_q3_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：C．"
   },
   {
     "id": "ch9_1_1_b_q4",
@@ -151063,14 +151063,14 @@ window.QUESTION_BANK = [
     "origNumber": 4,
     "sectionNumber": 4,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "写出直角坐标系中点的坐标、求点到坐标轴的距离",
     "chapter": "9.1.1 平面直角坐标系",
-    "stem": "已知点$M$到$x$轴的距离为$3$，到$y$轴的距离为$4$．<br>（1）若点$M$位于第一象限，则其坐标为         ；<br>（2）若点$M$位于$x$轴的上方，则其坐标为         ；<br>（3）若点$M$位于$y$轴的右侧，则其坐标为         ．",
+    "stem": "已知点$M$到$x$轴的距离为$3$，到$y$轴的距离为$4$．<br>（1）若点$M$位于第一象限，则其坐标为 ______ ；<br>（2）若点$M$位于$x$轴的上方，则其坐标为 ______ ；<br>（3）若点$M$位于$y$轴的右侧，则其坐标为 ______ ．",
     "options": [],
-    "answer": "$(4,3)$ $(4,3)$或$(-4,3)$ $(4,3)$或$(4,-3)$",
+    "answer": "$(4,3)$；$(4,3)$或$(-4,3)$；$(4,3)$或$(4,-3)$",
     "analysis": "本题主要考查了平面直角坐标系的定义和各象限的特点，熟练掌握以上知识点是解答本题的关键．<br>由题意已知点$M$到$x$轴的距离为$3$，到$y$轴的距离为$4$，得$M$点的坐标可为$(4,3)$，$(4,-3)$，$(-4,3)$，$(-4,-3)$，根据平面直角坐标系的定义和各象限的特点，即可得出点$M$位于第一象限时的坐标，点$M$位于$x$轴上方时的坐标和点$M$位于$y$轴右侧时的坐标．",
     "detail": "解：已知点$M$到$x$轴的距离为$3$，到$y$轴的距离为$4$，<br>（1）$\\therefore$若点$M$位于第一象限，则其坐标为$(4,3)$，<br>故答案为：$(4,3)$；<br>（2）若点$M$位于$x$轴的上方，则其坐标为$(4,3)$或$(-4,3)$，<br>故答案为：$(4,3)$或$(-4,3)$；<br>（3）若点$M$位于$y$轴的右侧，则其坐标为$(4,3)$或$(4,-3)$，<br>故答案为：$(4,3)$或$(4,-3)$．"
   },
@@ -151106,7 +151106,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "B",
     "analysis": "本题考查平面直角坐标系中与坐标轴平行的直线上点的坐标特征，结合网格中四点的行、列位置关系找出唯一满足条件的原点即可．",
-    "detail": "由网格的特点可得，点A和点C的纵坐标相同，点C与点D的横坐标相同，<br>∴点B为原点．<br>故答案为：B．故选：B．"
+    "detail": "由网格的特点可得，点A和点C的纵坐标相同，点C与点D的横坐标相同，<br>∴点B为原点．<br>故答案为：B．"
   },
   {
     "id": "ch9_1_1_b_q7",
@@ -151157,7 +151157,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$A(0,2)$ ；（2）$B(1,0)$ ；（3）$C(2,2)$；（4）$D(-3,-3)$；（5）$E(4,-2)$．",
     "analysis": "（1）根据点A在y轴上得出点A的横坐标是0，根据点A位于原点上方，距离原点2个单位长度得出点A的纵坐标是2，再得出答案即可；<br>（2）根据x轴上的点的纵坐标等于0得出答案；<br>（3）由题意可知点C在第一象限，再根据距离每条坐标轴都是2个单位长度即可求出其坐标；<br>（4）由题意可知点D在第三象限，再根据距离每条坐标轴都是2个单位长度即可求出其坐标；<br>（5）由题意可知点E在第四象限，再根据距离x轴2个单位长度，距离y轴4个单位长度即可求出其坐标．",
-    "detail": "解：（1）∵点A在y轴上，<br>∴点A的横坐标为0，<br>而点A位于原点上方，距离原点2个单位长度，<br>∴点A的纵坐标为2，<br>∴点A的坐标为（0，2）；<br>（2）点B在x轴上，<br>∴点B的纵坐标为0，<br>而点A位于原点右侧，距离原点1个单位长度，<br>∴点B的横坐标为1，<br>∴点B的纵坐标为（1，0）；<br>（3）∵点C在x轴上方，y轴右侧，<br>∴点C在第一象限，<br>∵距离每条坐标轴都是2个单位长度，横纵坐标都为2，<br>∴点C的坐标为（2，2）；<br>（4）∵点D在x下轴上方，y轴左侧，<br>∴点D在第三象限，<br>∵距离每条坐标轴都是3个单位长度，横纵坐标都为-3，<br>∴点D的坐标为（﹣3，﹣3）；<br>（5）∵点E在x轴下方，y轴右侧，<br>∴点E在第四象限，<br>∵距离x轴2个单位长度，纵坐标为-2，距离y轴4个单位长度，横坐标为4，<br>∴点E的坐标为（4，﹣2）．"
+    "detail": "解：（1）∵点A在y轴上，<br>∴点A的横坐标为0，<br>而点A位于原点上方，距离原点2个单位长度，<br>∴点A的纵坐标为2，<br>∴点A的坐标为（0，2）；<br>（2）点B在x轴上，<br>∴点B的纵坐标为0，<br>而点B位于原点右侧，距离原点1个单位长度，<br>∴点B的横坐标为1，<br>∴点B的坐标为（1，0）；<br>（3）∵点C在x轴上方，y轴右侧，<br>∴点C在第一象限，<br>∵距离每条坐标轴都是2个单位长度，横纵坐标都为2，<br>∴点C的坐标为（2，2）；<br>（4）∵点D在x轴下方，y轴左侧，<br>∴点D在第三象限，<br>∵距离每条坐标轴都是3个单位长度，横纵坐标都为-3，<br>∴点D的坐标为（﹣3，﹣3）；<br>（5）∵点E在x轴下方，y轴右侧，<br>∴点E在第四象限，<br>∵距离x轴2个单位长度，纵坐标为-2，距离y轴4个单位长度，横坐标为4，<br>∴点E的坐标为（4，﹣2）．"
   },
   {
     "id": "ch9_1_1_b_q10",
@@ -151172,9 +151172,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.1 平面直角坐标系",
     "stem": "在坐标系中描出$A(0,1)$，$B(0,-4)$，$C(4,3)$各点，画出$\\triangle ABC$，并求出$\\triangle ABC$的面积．<br><img src=\"assets/images/ch9_1_1_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "10<br>画图如下：<br><img src=\"assets/images/ch9_1_1_b_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "answer": "10（作图见解析）",
     "analysis": "根据坐标，确定点位置，连接线段构成三角形，再利用坐标计算三角形的底边，结合坐标确定高，计算即可．<br>本题考查了坐标与点的位置，两点间的距离，三角形的面积，熟练掌握坐标与点的位置是解题的关键．",
-    "detail": "解：根据题意，$A(0,1)$，$B(0,-4)$，$C(4,3)$，<br>则$\\triangle ABC$即为所求，<br>根据题意，得$AB=1-(-4)=5$，<br>故$\\triangle ABC$的面积为：$\\frac{1}{2}AB\\cdot |x_{C}|=\\frac{1}{2}\\times 5\\times 4=10$．"
+    "detail": "解：根据题意，$A(0,1)$，$B(0,-4)$，$C(4,3)$，<br>则$\\triangle ABC$即为所求，如图所示：<br><img src=\"assets/images/ch9_1_1_b_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据题意，得$AB=1-(-4)=5$，<br>故$\\triangle ABC$的面积为：$\\frac{1}{2}AB\\cdot |x_{C}|=\\frac{1}{2}\\times 5\\times 4=10$．"
   },
   {
     "id": "ch9_1_1_b_q11",
@@ -151257,7 +151257,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题主要考查了点的坐标，根据点M在第四象限内，那么横坐标大于0，纵坐标小于0，进而可得答案．",
-    "detail": "解：∵点M在第四象限，<br>∴其横、纵坐标分别为正数、负数，<br>A. $(-2,1)$横、纵坐标分别为负数、正数，不符合题意；<br>B. $(3,-2)$横、纵坐标分别为正数、负数，符合题意；<br>C. $(0,-1)$在坐标轴上，符合题意；<br>D. $(-1,-2)$横、纵坐标均为负数，不符合题意；<br>故选：B．"
+    "detail": "解：∵点M在第四象限，<br>∴其横、纵坐标分别为正数、负数，<br>A. $(-2,1)$横、纵坐标分别为负数、正数，不符合题意；<br>B. $(3,-2)$横、纵坐标分别为正数、负数，符合题意；<br>C. $(0,-1)$在坐标轴上，不符合题意；<br>D. $(-1,-2)$横、纵坐标均为负数，不符合题意；<br>故选：B．"
   },
   {
     "id": "ch9_1_1_b_q15",
@@ -151384,9 +151384,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.1 平面直角坐标系",
     "stem": "已知，点$P(2m-6,m+2)$．<br>（1）若点$P$到$y$轴的距离为6，则点$P$的坐标为_____；<br>（2）若点$P$的纵坐标比横坐标大6，则点$P$在第______象限；<br>（3）若点$P$和点$Q$都在过点$A(2,3)$且与$x$轴平行的直线上，$AQ=3$，求点$P$与点$Q$的坐标．",
     "options": [],
-    "answer": "（1）$(6,8)$或$(-6,2)$<br>（2）二<br>（3）点P的坐标为$(-4,3)$；点Q的坐标为$(1,-3)$或$(5,3)$",
+    "answer": "（1）$(6,8)$或$(-6,2)$<br>（2）二<br>（3）点P的坐标为$(-4,3)$；点Q的坐标为$(-1,3)$或$(5,3)$",
     "analysis": "本题考查了点到坐标轴的距离，点的坐标，点的象限，正确掌握相关性质内容是解题的关键．<br>（1）根据点P到y轴的距离为6，列式$|2m-6|=6$，算出$m$的值，再代入$m+2$进行计算，即可作答．<br>（2）根据点P的纵坐标比横坐标大6，列式$2m-6+6=m+2$，算出$m$的值，再分别代入$2m-6$，$m+2$进行计算，即可作答．<br>（3）根据点P和点Q都在过点$A(2,3)$且与x轴平行的直线上，得出点P和点Q的纵坐标都为3，据此解得$m=1$，则$2m-6=-4,$则点P的坐标为$(-4,3)$．因为$AQ=3$，则$2-3=-1$或$2+3=5$，点Q的横坐标为$-1$或5，据此即可作答．",
-    "detail": "（1）解：∵点P到y轴的距离为6，<br>∴$|2m-6|=6$，<br>$\\therefore 2m-6=6或-6$，<br>当$2m-6=6$时，<br>则$m=6,m+2=8$，<br>当$2m-6=-6$时，<br>则$m=0,,m+2=2$；<br>∴P点的坐标为$(6,8)$或$(-6,2)$，<br>故答案为$(6,8)$或$(-6,2)$；<br>（2）解：∵点P的纵坐标比横坐标大6，<br>∴$2m-6+6=m+2$，<br>解得$m=2$，<br>∴$2m-6=2\\times 2-6=-2,2m+2=4,$<br>∴点P的坐标为$(-2,4)$，<br>∴点P在第二象限．<br>故答案为：二；<br>（3）解：∵点P和点Q都在过点$A(2,3)$且与x轴平行的直线上，<br>∴点P和点Q的纵坐标都为3，<br>∴$m+2=3$，解得$m=1$，<br>∴$2m-6=2\\times 1-6=-4,$<br>∴点P的坐标为$(-4,3)$．<br>∵$AQ=3$，<br>∴$2-3=-1$或$2+3=5$<br>∴点Q的横坐标为$-1$或5，<br>∴点Q的坐标为$(-1,3)$或$(5,3)$．"
+    "detail": "（1）解：∵点P到y轴的距离为6，<br>∴$|2m-6|=6$，<br>$\\therefore 2m-6=6或-6$，<br>当$2m-6=6$时，<br>则$m=6,m+2=8$，<br>当$2m-6=-6$时，<br>则$m=0,m+2=2$；<br>∴P点的坐标为$(6,8)$或$(-6,2)$，<br>故答案为$(6,8)$或$(-6,2)$；<br>（2）解：∵点P的纵坐标比横坐标大6，<br>∴$2m-6+6=m+2$，<br>解得$m=2$，<br>∴$2m-6=2\\times 2-6=-2,m+2=4,$<br>∴点P的坐标为$(-2,4)$，<br>∴点P在第二象限．<br>故答案为：二；<br>（3）解：∵点P和点Q都在过点$A(2,3)$且与x轴平行的直线上，<br>∴点P和点Q的纵坐标都为3，<br>∴$m+2=3$，解得$m=1$，<br>∴$2m-6=2\\times 1-6=-4,$<br>∴点P的坐标为$(-4,3)$．<br>∵$AQ=3$，<br>∴$2-3=-1$或$2+3=5$<br>∴点Q的横坐标为$-1$或5，<br>∴点Q的坐标为$(-1,3)$或$(5,3)$．"
   },
   {
     "id": "ch9_1_1_b_q22",
@@ -151545,7 +151545,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "坐标系中描点、坐标与图形",
     "chapter": "9.1.1 平面直角坐标系",
-    "stem": "在平面直角坐标系中，A($-1$，2)，B.(1，0)，________C.(3，5)，则由A、B、C三点构成的三角形的面积为________.",
+    "stem": "在平面直角坐标系中，A($-1$，2)，B(1，0)，C(3，5)，则由A、B、C三点构成的三角形的面积为________.",
     "options": [],
     "answer": "7",
     "analysis": "把A、B、C三点用坐标系表示出来，然后用四边形的面积减去三个三角形的面积即可求出A、B、C三点构成的三角形的面积.",
@@ -151827,7 +151827,7 @@ window.QUESTION_BANK = [
     "chapter": "9.1.1 平面直角坐标系",
     "stem": "已知，点$P(2m-6,m+2)$.<br>（1）若点$P$在$y$轴上，求点$P$的坐标；<br>（2）若点$P$的纵坐标比横坐标大$9$，试判断点$P$在第几象限，并说明理由；",
     "options": [],
-    "answer": "（1）$P(0,5)$<br>（2）见解析",
+    "answer": "（1）$P(0,5)$<br>（2）第二象限，理由见解析",
     "analysis": "本题考查了点的坐标；<br>（1）根据$y$轴上的点的坐标特征，横坐标为$0$，求得$m$的值，即可求解；<br>（2）根据题意列出关于$m$的方程，解方程，即可求解．",
     "detail": "（1）解：∵点$P(2m-6,m+2)$ 在$y$轴上，<br>∴$2m-6=0$<br>解得：$m=3$，则$m+2=5$，<br>∴$P(0,5)$；<br>（2）<br>解：第二象限，理由如下，<br>∵点$P$的纵坐标比横坐标大$9$，<br>∴$m+2=2m-6+9$<br>解得：$m=-1$，则$2m-6=-8,m+2=1$<br>∴$P(-8,1)$在第二象限；"
   },
@@ -151900,7 +151900,7 @@ window.QUESTION_BANK = [
     "chapter": "9.1.1 平面直角坐标系",
     "stem": "如图，点C的坐标是(1,-1)，那么点A、B、D的坐标分别为：A（______, ______），B（______, ______），D（______, ______）.其中，横坐标相等的点有______和_____，_____和_____.A、B、C、D四个点组成的图形是_________.<br><img src=\"assets/images/ch9_1_1_t_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "-2,1,-2,-1,1,1,A,B,C,D,长方形",
+    "answer": "A(-2,1)；B(-2,-1)；D(1,1)；A和B，C和D；长方形",
     "analysis": "根据平面直角坐标系中，点的坐标定义进行分析即可，结合各象限点的坐标符号特点可得.",
     "detail": "解：根据题意可知：<br>点C的坐标是(1,-1)，那么点A、B、D的坐标分别为：A（ -2，1)，B（-2，-1)，D（1，1).其中，横坐标相等的点有A和B，C和D.A、B、C、D四个点组成的图形是长方形.<br><img src=\"assets/images/ch9_1_1_t_q3_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故答案为：(1). -2  (2). 1  (3). -2  (4). -1  (5). 1  (6). 1  (7). A  (8). B  (9). C  (10). D  (11). 长方形"
   },
@@ -151919,7 +151919,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "(－5，0)，(5，0)，(0，4)，(0，－4)",
     "analysis": "根据题意可知点C在x轴上或者在y轴上，通过分析，根据AC+BC=10，符合要求的有四种情况，可以确定点C的坐标．",
-    "detail": "第一种情况：当点C在x轴左半轴时，点C在点A的左侧．<br>若C在点A的右侧，只能当A与C重合时取最大值6，则AC+BC<6，与题意不符．<br>设点C的坐标为（x，0）．<br>∵AC+BC=10，点A（-3，0），B（3，0），<br>∴（-3-x）+（3-x）=10．<br>解得，x=-5．<br>∴点C的坐标为（-5，0），点A（-3，0），B（3，0），<br>第二种情况：当点C在x轴左半轴时,点C在点B的右侧．<br>若C在点B的左侧，只能当与B,C重合时取最大值6，则AC+BC<6，与题意不符．<br>设点C的坐标为（x，0）．<br>∵AC+BC=10，<br>∴[x-（-3）]+（x-3）=10．<br>解得，x=5．<br>∴点C的坐标为（5，0）．<br>第三种情况：点C在y轴上方．<br>设点C的坐标为（0，y）．<br>∵AC+BC=10，点A（-3，0），B（3，0），<br>∴AC=BC=5，3$^{2}$+y$^{2}$=5$^{2}$．<br>解得，y=±4．<br>∵点C在y轴上方，<br>∴点C的坐标为（0，4）．<br>第四种情况：点C在y轴下方．<br>设点C的坐标为（0，y）．<br>∵AC+BC=10，点A（-3，0），B（3，0），<br>∴AC=BC=5，3$^{2}$+y$^{2}$=5$^{2}$．<br>解得，y=±4．<br>∵点C在y轴下方，<br>∴点C的坐标为（0，-4）．<br>故答案为：（-5，0），（5，0），（0，4），（0，-4）．"
+    "detail": "第一种情况：当点C在x轴左半轴时，点C在点A的左侧．<br>若C在线段AB上，则恒有AC+BC=6≠10，与题意不符．<br>设点C的坐标为（x，0）．<br>∵AC+BC=10，点A（-3，0），B（3，0），<br>∴（-3-x）+（3-x）=10．<br>解得，x=-5．<br>∴点C的坐标为（-5，0），点A（-3，0），B（3，0），<br>第二种情况：当点C在x轴右半轴时，点C在点B的右侧．<br>若C在线段AB上，则恒有AC+BC=6≠10，与题意不符．<br>设点C的坐标为（x，0）．<br>∵AC+BC=10，<br>∴[x-（-3）]+（x-3）=10．<br>解得，x=5．<br>∴点C的坐标为（5，0）．<br>第三种情况：点C在y轴上方．<br>设点C的坐标为（0，y）．<br>∵AC+BC=10，点A（-3，0），B（3，0），<br>∴AC=BC=5，3$^{2}$+y$^{2}$=5$^{2}$．<br>解得，y=±4．<br>∵点C在y轴上方，<br>∴点C的坐标为（0，4）．<br>第四种情况：点C在y轴下方．<br>设点C的坐标为（0，y）．<br>∵AC+BC=10，点A（-3，0），B（3，0），<br>∴AC=BC=5，3$^{2}$+y$^{2}$=5$^{2}$．<br>解得，y=±4．<br>∵点C在y轴下方，<br>∴点C的坐标为（0，-4）．<br>故答案为：（-5，0），（5，0），（0，4），（0，-4）．"
   },
   {
     "id": "ch9_1_1_t_q5",
@@ -151935,7 +151935,7 @@ window.QUESTION_BANK = [
     "stem": "已知点$P(2a-3,a+6)$，解答下列各题：<br>（1）若点$Q$的坐标为$(3,3)$，且直线$PQ\\parallel x$轴，求出点$P$的坐标；<br>（2）若点$P$在第二象限，且它到$x$轴、$y$轴的距离相等，求$a^{2024}+\\sqrt[3]{a}$的值．",
     "options": [],
     "answer": "（1）$(-9,3)$；<br>（2）$0$",
-    "analysis": "本题主要考查了坐标与图形，点到坐标轴的距离，第二象限内点的坐标特点，实数的运算，熟知相关知识是解题的关键．<br>（1）根据平行于x轴的直线上的点纵坐标相同得到，求出a的值，进而求出即可得到答案；<br>（2）根据点到x轴的距离为纵坐标的绝对值，点到y轴的距离为x轴的绝对值结合第二象限横坐标为负，纵坐标为正列出方程求出a的值，然后代值计算即可．",
+    "analysis": "本题主要考查了坐标与图形，点到坐标轴的距离，第二象限内点的坐标特点，实数的运算，熟知相关知识是解题的关键．<br>（1）根据平行于x轴的直线上的点纵坐标相同得到$a+6=3$，求出a的值，进而求出$2a-3$即可得到答案；<br>（2）根据点到x轴的距离为纵坐标的绝对值，点到y轴的距离为横坐标的绝对值结合第二象限横坐标为负，纵坐标为正列出方程求出a的值，然后代值计算即可．",
     "detail": "（1）解：$\\because$直线$PQ\\parallel x$轴，点$Q$的坐标为$(3,3)$，<br>$\\therefore$点$P$的纵坐标为3，<br>$\\therefore a+6=3$，<br>$\\therefore a=-3$，<br>$\\therefore 2a-3=-6-3=-9$，即点$P$的横坐标为$-9$．<br>$\\therefore$点$P$的坐标为$(-9,3)$．<br>（2）$\\because$点$P$在第二象限，且它到$x$轴、$y$轴的距离相等，<br>$\\therefore -(2a-3)=a+6$，解得$a=-1$．<br>$\\therefore a^{2024}+\\sqrt[3]{a}=(-1)^{2024}+\\sqrt[3]{-1}=1+(-1)=0$．"
   },
   {
@@ -151949,7 +151949,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "写出直角坐标系中点的坐标、坐标系中的动点问题（不含函数）",
     "chapter": "9.1.1 平面直角坐标系",
-    "stem": "知图，在平面直角坐标系中，已知点$A(-6,0),B(3,0)$，点C在y轴正半轴上，$S_{\\triangle ABC}=36$．<br><img src=\"assets/images/ch9_1_1_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求点C的坐标；<br>（2）设点P为x轴上的一点，若$S_{\\triangle APC}=2S_{\\triangle PBC}$，试求点P的坐标．",
+    "stem": "如图，在平面直角坐标系中，已知点$A(-6,0),B(3,0)$，点C在y轴正半轴上，$S_{\\triangle ABC}=36$．<br><img src=\"assets/images/ch9_1_1_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求点C的坐标；<br>（2）设点P为x轴上的一点，若$S_{\\triangle APC}=2S_{\\triangle PBC}$，试求点P的坐标．",
     "options": [],
     "answer": "（1）$C(0,8)$<br>（2）$P(12,0)$或$(0,0)$．",
     "analysis": "本题考查坐标与图形，掌握数形结合的思想进行求解，是解题的关键：<br>（1）先得出$AB=9$，再根据$S_{\\triangle ABC}=\\frac{1}{2}AB\\cdot y_{C}=36$，进行求解即可；<br>（2）设$P(a,0)$，根据$S_{\\triangle APC}=2S_{\\triangle PBC}$列出方程，整理得$2|a-3|=|a+6|$，进行求解即可．",
@@ -151969,7 +151969,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在平面直角坐标系中，每个小正方形的边长都是1个单位长度．<br><img src=\"assets/images/ch9_1_1_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在图中描出点$A(-3,3)$，$B(-3,-4)$，$C(6,-4)$；<br>（2）连接$AB$，$BC$，$AC$，并直接写出$\\triangle ABC$的形状；<br>（3）求$\\triangle ABC$的面积．",
     "options": [],
     "answer": "（1）作图见解析<br>（2）$\\triangle ABC$是直角三角形；<br>（3）$\\frac{63}{2}$",
-    "analysis": "（1）根据点的坐标描点出各个点即可；<br>（2）根据三角形的分类即可判断；<br>（3）根据三角形的面积公式计算即可；",
+    "analysis": "（1）根据点的坐标描出各个点即可；<br>（2）根据三角形的分类即可判断；<br>（3）根据三角形的面积公式计算即可；",
     "detail": "（1）点A、点$B$、点$C$如图所示；<br><img src=\"assets/images/ch9_1_1_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$\\triangle ABC$是直角三角形；<br>（3）$S_{\\triangle ABC}=\\frac{1}{2}AB\\cdot BC=\\frac{1}{2}\\times 7\\times 9=\\frac{63}{2}$．"
   },
   {
@@ -152008,7 +152008,7 @@ window.QUESTION_BANK = [
       "D. 第四象限"
     ],
     "answer": "D",
-    "analysis": "本题考查了平方的非负性、绝对值的非负性、平面直角坐标系中点的坐标．首先根据平方的非负性和绝对值的非负性得到$x-1=0$，$y+2=0$，从而可得点$A$的坐标为$(1,-2)$，根据坐标判断点$A$所在原象限．",
+    "analysis": "本题考查了平方的非负性、绝对值的非负性、平面直角坐标系中点的坐标．首先根据平方的非负性和绝对值的非负性得到$x-1=0$，$y+2=0$，从而可得点$A$的坐标为$(1,-2)$，根据坐标判断点$A$所在象限．",
     "detail": "解：$\\because (x-1)^{2}+|y+2|=0$<br>又$\\because (x-1)^{2}\\ge 0$，$|y+2|\\ge 0$，<br>$\\therefore x-1=0$，$y+2=0$，<br>解得：$x=1$，$y=-2$，<br>$\\therefore$点$A$的坐标为$(1,-2)$，<br>$\\therefore$点$A$在第四象限．<br>故选：D．"
   },
   {
@@ -152053,7 +152053,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查了点的坐标，非负数的性质，根据非负数的性质求出$a、b$的值，再根据各象限内点的坐标特征解答，解题的关键是熟练掌握平面直角坐标系中点的坐标特征，第一象限$(+,+)$，第二象限$(-,+)$，第三象限$(-,-)$，第四象限$(+,-)$．",
-    "detail": "∵$\\sqrt{2a+b}+|b+2|=0$，<br>∴$2a+b=0$，$b+2=0$，<br>解得$a=1$，$b=-2$，<br>∴点$P$的坐标为$(1,-2)$，在第四象限，<br>故选：$D$．"
+    "detail": "∵$\\sqrt{2a+b}+|b+2|=0$，<br>∴$2a+b=0$，$b+2=0$，<br>解得$a=1$，$b=-2$，<br>∴点$(a,b)$的坐标为$(1,-2)$，在第四象限，<br>故选：$D$．"
   },
   {
     "id": "ch9_1_1_t_q12",
@@ -152113,7 +152113,7 @@ window.QUESTION_BANK = [
     "stem": "如图，已知$A_{1}(1,0)$、$A_{2}(1,1)$、$A_{3}(-1,1)$、$A_{4}(-1,-1)$、$A_{5}(2,-1)$、…则点$A_{2024}$在第________象限．<br><img src=\"assets/images/ch9_1_1_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "三",
-    "analysis": "本题主要考查坐标点规律，根据题意可得各个点分别位于象限的角平分线上（$A_{1}$和第四象限内的点除外），逐步探索出下标和个点坐标之间的关系，总结出规律，根据规律推理点$A_{2024}$的坐标．",
+    "analysis": "本题主要考查坐标点规律，根据题意可得各个点分别位于象限的角平分线上（$A_{1}$和第四象限内的点除外），逐步探索出下标和各点坐标之间的关系，总结出规律，根据规律推理点$A_{2024}$的坐标．",
     "detail": "解：通过观察可得数字是4的倍数的点在第三象限，4的倍数余1的点在第四象限，4的倍数余2的点在第一象限，4的倍数余3的点在第二象限，<br>∵$2024\\div 4=506$，<br>∴点$A_{2024}$在第三象限，在第506圈上，<br>∴$A_{2024}$的坐标是$(-506,-506)$．<br>故答案为：三．"
   },
   {
@@ -152197,9 +152197,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.1 平面直角坐标系",
     "stem": "如图，在平面直角坐标系中，已知点A，B，C，$D(3,2)$．<br><img src=\"assets/images/ch9_1_1_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点A，B，C的坐标分别为______，______，______；<br>（2）点D在第______象限，画出点D并按从点$A\\rightarrow B\\rightarrow C\\rightarrow D\\rightarrow A$的顺序用线段连接各点，画出四边形$ABCD$；<br>（3）求四边形$ABCD$的面积．",
     "options": [],
-    "answer": "（1）$(0,3),(-2,0),(4,0)$<br>（2）一，<br>如图所示：<br><img src=\"assets/images/ch9_1_1_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）11.5",
+    "answer": "（1）$(0,3),(-2,0),(4,0)$<br>（2）一（作图见解析）<br>（3）11.5",
     "analysis": "本题考查了坐标与图形，正确掌握相关性质内容是解题的关键．<br>（1）直接读取平面直角坐标系的信息，作答即可．<br>（2）易得点D在第一象限，根据要求作图即可；<br>（3）运用割补法进行列式计算，即可作答．",
-    "detail": "（1）解：根据平面直角坐标系，得出$A(0,3),B(-2,0),C(4,0)$；<br>故答案为：$(0,3),(-2,0),(4,0)$<br>（2）解：∵$D(3,2)$<br>∴点D在第一象限．<br>（3）解：依题意<br>四边形$ABCD$的面积=$3\\times 6-\\frac{1}{2}\\times 2\\times 3-\\frac{1}{2}\\times 3\\times 1-\\frac{1}{2}\\times 2\\times 1-1\\times 1=11.5$．"
+    "detail": "（1）解：根据平面直角坐标系，得出$A(0,3),B(-2,0),C(4,0)$；<br>故答案为：$(0,3),(-2,0),(4,0)$<br>（2）解：∵$D(3,2)$<br>∴点D在第一象限，作图如图所示：<br><img src=\"assets/images/ch9_1_1_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：依题意<br>四边形$ABCD$的面积=$3\\times 6-\\frac{1}{2}\\times 2\\times 3-\\frac{1}{2}\\times 3\\times 1-\\frac{1}{2}\\times 2\\times 1-1\\times 1=11.5$．"
   },
   {
     "id": "ch9_1_1_t_q20",
@@ -152232,7 +152232,7 @@ window.QUESTION_BANK = [
     "stem": "已知点$P(2a-2,a+5)$，解答下列各题：<br>（1）若点$P$在$x$轴上．求出点$P$的坐标；<br>（2）若点$Q$的坐标为$(4,5)$，直线$PQ\\parallel x$轴，求出点$P$的坐标；<br>（3）若点$P$在第二象限，且它到$x$轴、$y$轴的距离相等，求出点$P$的坐标．",
     "options": [],
     "answer": "（1）点$P$的坐标为$(-12,0)$<br>（2）点$P$的坐标为$(-2,5)$<br>（3）点$P$的坐标为$(-4,4)$",
-    "analysis": "本题考查了坐标与图形的性质，熟练掌握平面直角坐标系中的点的坐标特点是解题的关键．<br>（1）根据$x$轴上的点的纵坐标为$0$，可得关于$a$的方程，解得$a$的值，再求得点$P$的横坐标即可得出答案．<br>（2）根据平行于$y$轴的直线的横坐标相等，可得关于$a$的方程，解得$a$的值，再求得其纵坐标即可得出答案．<br>（3）根据第二象限的点的横纵坐标的符号特点及它到$x$轴、$y$轴的距离相等，可得关于$a$的方程，解得$a$的值，再代入要求的式子计算即可．",
+    "analysis": "本题考查了坐标与图形的性质，熟练掌握平面直角坐标系中的点的坐标特点是解题的关键．<br>（1）根据$x$轴上的点的纵坐标为$0$，可得关于$a$的方程，解得$a$的值，再求得点$P$的横坐标即可得出答案．<br>（2）根据平行于$x$轴的直线上各点的纵坐标相等，可得关于$a$的方程，解得$a$的值，再求得其横坐标即可得出答案．<br>（3）根据第二象限的点的横纵坐标的符号特点及它到$x$轴、$y$轴的距离相等，可得关于$a$的方程，解得$a$的值，再代入要求的式子计算即可．",
     "detail": "（1）解：$\\because$点$P$在$x$轴上，<br>$\\therefore a+5=0$，<br>$\\therefore a=-5$，<br>$\\therefore 2a-2=2\\times (-5)-2=-12$，<br>$\\therefore$点$P$的坐标为$(-12,0)$；<br>（2）$\\because$点$Q$的坐标为$(4,5)$，直线$PQ\\parallel x$轴，<br>$\\therefore a+5=5$，<br>$\\therefore a=0$，<br>$\\therefore 2a-2=-2$，<br>$\\therefore$点$P$的坐标为$(-2,5)$；<br>（3）$\\because$点$P$在第二象限，且它到$x$轴，$y$轴的距离相等<br>$\\therefore 2a-2=-(a+5)$，<br>$\\therefore 2a-2+a+5=0$，<br>$\\therefore a=-1$，<br>$\\therefore 2a-2=-4$，$a+5=4$．<br>点$P$的坐标为$(-4,4)$．"
   },
   {
@@ -152355,7 +152355,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查了点坐标规律探索问题，根据A的坐标为$(-1,2)$，点C的坐标为$(3,-3)$可得$AB=5$，$AD=4$，进而可求得长方形$ABCD$的周长为18，根据$2024\\div 18=112……8$可得细线的另一端在线段$DC$上，且与点$D$的距离是1个单位长度，进而可求解，确定细线另一端点所处的位置是解题的关键．",
-    "detail": "解：$\\because A(-1,2)$，$C(3,-3)$，四边形$ABCD$为长方形,<br>$\\therefore AB=2-(-2)=5$，$AD=3-(-1)=4$，<br>$\\therefore$长方形$ABCD$的周长为：$(5+4)\\times 2=18$，<br>$\\because 2024\\div 18=112……8$，<br>$\\therefore$细线的另一端在线段$DC$上，且与点$D$的距离是1个单位长度，<br>$\\therefore$细线的另一端所在位置的坐标为$(3,-2)$，<br>故选：A．"
+    "detail": "解：$\\because A(-1,2)$，$C(3,-3)$，四边形$ABCD$为长方形,<br>$\\therefore AB=2-(-3)=5$，$AD=3-(-1)=4$，<br>$\\therefore$长方形$ABCD$的周长为：$(5+4)\\times 2=18$，<br>$\\because 2024\\div 18=112……8$，<br>$\\therefore$细线的另一端在线段$DC$上，且与点$D$的距离是1个单位长度，<br>$\\therefore$细线的另一端所在位置的坐标为$(3,-2)$，<br>故选：A．"
   },
   {
     "id": "ch9_1_2_b_q5",
@@ -152376,7 +152376,7 @@ window.QUESTION_BANK = [
       "D. $(-1,0)$"
     ],
     "answer": "A",
-    "analysis": "本题主要考查了坐标确定位置．根据点A的坐标为$(-2,1)$，点$B$的坐标为$(-1,2)$确定坐标原点，建立平面直角坐标系，由坐标系可以直接得到答案．",
+    "analysis": "本题主要考查了坐标确定位置．根据点A的坐标为$(-2,1)$，点$C$的坐标为$(-1,2)$确定坐标原点，建立平面直角坐标系，由坐标系可以直接得到答案．",
     "detail": "解：如图，<br><img src=\"assets/images/ch9_1_2_b_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>点B的坐标为$(0,0)$．<br>故选：A．"
   },
   {
@@ -152390,7 +152390,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "写出直角坐标系中点的坐标",
     "chapter": "9.1.2 用坐标描述简单几何图形",
-    "stem": "<img src=\"assets/images/ch9_1_2_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">第九届亚洲冬季运动会将在哈尔滨举行．如图是本届亚冬会的会徽，将其放在平面直角坐标系中，A，C两点的坐标分别为$(1,2),(-1,3)$，点B的坐标为（     ）<br><img src=\"assets/images/ch9_1_2_b_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "第九届亚洲冬季运动会将在哈尔滨举行．如图是本届亚冬会的会徽，将其放在平面直角坐标系中，A，C两点的坐标分别为$(1,2),(-1,3)$，点B的坐标为（     ）<br><img src=\"assets/images/ch9_1_2_b_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $(-2,-1)$",
       "B. $(0,0)$",
@@ -152398,7 +152398,7 @@ window.QUESTION_BANK = [
       "D. $(0,-1)$"
     ],
     "answer": "A",
-    "analysis": "本题主要考查了用坐标确定位置，和由点的位置得到点的坐标，先根据$A$，$B$两点的坐标建立好坐标系，即可确定点$C$的坐标，依据已知点的坐标确定出坐标轴的位置是解题的关键．",
+    "analysis": "本题主要考查了用坐标确定位置，和由点的位置得到点的坐标，先根据$A$，$C$两点的坐标建立好坐标系，即可确定点$B$的坐标，依据已知点的坐标确定出坐标轴的位置是解题的关键．",
     "detail": "解：$\\because A$，$C$两点的坐标分别为$(1,2)$，$(-1,3)$，<br>$\\therefore$建立坐标系如图所示：<br><img src=\"assets/images/ch9_1_2_b_q6_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\therefore$点$B$的坐标为$(-2,-1)$．<br>故选：A．"
   },
   {
@@ -152499,7 +152499,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（4，6）",
     "analysis": "由题意易得BC//AD，则点B与点C的纵坐标相等，然后根据两点距离公式可进行求解．",
-    "detail": "解：在长方形ABCD中，BC//AD，<br>∴点B与点C的纵坐标相等，<br>设点C(x,3)，<br>∵AD＝10，<br>∴BC＝10，<br>∴x=−6+10=4，<br>∴C（4，6）；<br>故答案为：（4，6）．"
+    "detail": "解：在长方形ABCD中，BC//AD，<br>∴点B与点C的纵坐标相等，<br>设点C(x,6)，<br>∵AD＝10，<br>∴BC＝10，<br>∴x=−6+10=4，<br>∴C（4，6）；<br>故答案为：（4，6）．"
   },
   {
     "id": "ch9_1_2_b_q12",
@@ -152614,7 +152614,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "坐标与图形、几何问题(一元一次方程的应用)",
     "chapter": "9.1.2 用坐标描述简单几何图形",
-    "stem": "在长方形$OABC$中，$OA=6,OC=4$，点P是$AB$边上的点，$AP=3$． 以点O为原点，以$OA$所在直线为x轴，$OC$所在直线为y轴，建立如图所示的平面直角坐标系，点Q从原点O出发，以每秒2个单位长度的速度沿着$O-A-B-C$的路线运动，点Q运动到点C停止运动．设运动时间为t．<br><img src=\"assets/images/ch9_1_2_b_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点B坐标是             ；<br>（2）若三角形$OPQ$的面积为6， <br>①求t的值；<br>②当点Q在边$BC$上时，过点Q作$QD\\perp x$轴，交$OP$于点M，求出点M坐标．",
+    "stem": "在长方形$OABC$中，$OA=6,OC=4$，点P是$AB$边上的点，$AP=3$． 以点O为原点，以$OA$所在直线为x轴，$OC$所在直线为y轴，建立如图所示的平面直角坐标系，点Q从原点O出发，以每秒2个单位长度的速度沿着$O-A-B-C$的路线运动，点Q运动到点C停止运动．设运动时间为t．<br><img src=\"assets/images/ch9_1_2_b_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点B坐标是 ______ ；<br>（2）若三角形$OPQ$的面积为6， <br>①求t的值；<br>②当点Q在边$BC$上时，过点Q作$QD\\perp x$轴，交$OP$于点M，求出点M坐标．",
     "options": [],
     "answer": "（1）$(6,4)$<br>（2）①$t=2$或$\\frac{7}{2}$或6秒；②$M(4,2)$",
     "analysis": "（1）求出$OA$、$AB$的长即可解决问题．<br>（2）①分三种情形讨论即可$a$、如图1中，当点$Q$在$OA$上时．如图2中，当点$Q$在$AB$上时．如图3中，当点$Q$在$BC$上时分别列出方程即可解决问题．②求出点$Q$坐标，以及结合等面积法列式计算即可解决问题．<br>本题考查几何问题(一元一次方程的应用)、三角形的面积，坐标与图形等知识，解题的关键是灵活应用这些知识解决问题，学会利用方程去思考问题．",
@@ -152667,9 +152667,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.2 用坐标描述简单几何图形",
     "stem": "如图，在直角梯形$ABCD$中，$AD\\parallel BC$，$AD=4$，$BC=6$，$AB=3$．请建立恰当的平面直角坐标系，并写出四个顶点的坐标．<br><img src=\"assets/images/ch9_1_2_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "如图所示：<br><img src=\"assets/images/ch9_1_2_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "answer": "作图见解析；如以点B为原点，则$B(0,0)$，$A(0,3)$，$C(6,0)$，$D(4,3)$（答案不唯一）",
     "analysis": "本题考查坐标与图形．以点$B$为坐标原点，以$BC$边所在直线为x轴，$AB$边所在直线为y轴，建立直角坐标系，根据题意，写出点的坐标即可．",
-    "detail": "解：以点$B$为坐标原点，以$BC$边所在直线为x轴，$AB$边所在直线为y轴，建立平面直角坐标系，<br>∵$AD\\parallel BC$，$AD=4$，$BC=6$，$AB=3$，<br>∴$B(0,0)$，$A(0,3)$，$C(6,0)$，$D(4,3)$．"
+    "detail": "解：以点$B$为坐标原点，以$BC$边所在直线为x轴，$AB$边所在直线为y轴，建立平面直角坐标系，如图所示：<br><img src=\"assets/images/ch9_1_2_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><br>∵$AD\\parallel BC$，$AD=4$，$BC=6$，$AB=3$，<br>∴$B(0,0)$，$A(0,3)$，$C(6,0)$，$D(4,3)$．"
   },
   {
     "id": "ch9_1_2_b_q22",
@@ -152684,9 +152684,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.2 用坐标描述简单几何图形",
     "stem": "如图所示的是一个边长为6的正方形$ABCD$，<br><img src=\"assets/images/ch9_1_2_b_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）以点A为原点，$AB$所在的直线为x轴建立平面直角坐标系，请在图中画出该直角坐标系，并写出顶点$A,B,C,D$的坐标；<br>（2）请另建立一个平面直角坐标系，这时顶点$A,B,C,D$的坐标又分别是什么？",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）如图②所示，<br><img src=\"assets/images/ch9_1_2_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$A(-6,0)$，$B(0,0)$，$C(0,6)$，$D(-6,6)$",
+    "answer": "（1）作图见解析；$A(0,0)$，$B(6,0)$，$C(6,6)$，$D(0,6)$<br>（2）作图见解析；如以点B为原点，则$A(-6,0)$，$B(0,0)$，$C(0,6)$，$D(-6,6)$（答案不唯一）",
     "analysis": "此题考查了平面直角坐标系，解题的关键是熟练掌握平面直角坐标系的性质．<br>（1）根据建立的平面直角坐标系，直接求解即可；<br>（2）先确定坐标系的建立方式，直接写出坐标即可．",
-    "detail": "（1）<br>如图①所示，<br><img src=\"assets/images/ch9_1_2_b_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$A(0,0)$，$B(6,0)$，$C(6,6)$，$D(0,6)$<br>（2）答案不唯一，如：以点B为坐标原点，$AB$所在的直线为x轴建立平面直角坐标系，则此时点$A(-6,0)$，点$B(0,0)$，点$C(0,6)$，点$D(-6,6)$，"
+    "detail": "（1）<br>如图①所示，<br><img src=\"assets/images/ch9_1_2_b_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$A(0,0)$，$B(6,0)$，$C(6,6)$，$D(0,6)$<br>（2）答案不唯一，如：以点B为坐标原点，$AB$所在的直线为x轴建立平面直角坐标系，如图②所示，此时点$A(-6,0)$，点$B(0,0)$，点$C(0,6)$，点$D(-6,6)$．<br><img src=\"assets/images/ch9_1_2_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch9_1_2_b_q23",
@@ -152813,7 +152813,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "由蝴蝶两“翅膀中部”$A$、$B$两点的坐标分别为$(-2,1)$，$(1,\\frac{5}{2})$,找到坐标系，再读出头部坐标即可.",
-    "detail": "该蝴蝶两“翅膀中部”$A$、$B$两点的坐标分别为$(-2,1)$，$(1,\\frac{5}{2})$,可建立坐标系如图：<br><img src=\"assets/images/ch9_1_2_g_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则由图表示蝴蝶“头部”$C$点的坐标为$(\\frac{3}{2},-1)$,<br>答案选A.故选：A．"
+    "detail": "该蝴蝶两“翅膀中部”$A$、$B$两点的坐标分别为$(-2,1)$，$(1,\\frac{5}{2})$,可建立坐标系如图：<br><img src=\"assets/images/ch9_1_2_g_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则由图表示蝴蝶“头部”$C$点的坐标为$(\\frac{3}{2},-1)$,<br>故选：A．"
   },
   {
     "id": "ch9_1_2_g_q6",
@@ -152835,7 +152835,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "由表示蝴蝶两“翅膀尾部”$A$、$B$两点的坐标分别为$(-2,-3)$，$(2,-3)$,找到坐标系，再读出“尾部”$C$点坐标即可．",
-    "detail": "解：该蝴蝶两“翅膀尾部”$A$、$B$两点的坐标分别为$(-2,-3)$，$(2,-3)$,,可建立坐标系如图：<br><img src=\"assets/images/ch9_1_2_g_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则由图表示蝴蝶身体“尾部”$C$点的坐标为$(0,-1)$,<br>答案选A．故选：A．"
+    "detail": "解：该蝴蝶两“翅膀尾部”$A$、$B$两点的坐标分别为$(-2,-3)$，$(2,-3)$，可建立坐标系如图：<br><img src=\"assets/images/ch9_1_2_g_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则由图表示蝴蝶身体“尾部”$C$点的坐标为$(0,-1)$,<br>故选：A．"
   },
   {
     "id": "ch9_1_2_g_q7",
@@ -152930,7 +152930,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "9",
     "analysis": "本题考查了坐标与图形，过A作$AM\\perp OC$于M，过B作$BN\\perp OC$于N，根据A、B、C的坐标可求出$OM$，$AM$，$MN$，$BN$，$CN$，然后根据$S_{四边形OABC}=S_{\\triangle AOM}+S_{梯形AMNB}+S_{\\triangle BCN}$求解即可．",
-    "detail": "解∶过A作$AM\\perp OC$于M，过B作$BN\\perp OC$于N，<br><img src=\"assets/images/ch9_1_2_g_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$O(0,0)$，$A(1,2)$，$B(3,3)$，$C(5,0)$，<br>∴$OM=1$，$AM=2$，$ON=BN=3$，$CO=5$，<br>∴$MN=ON-OM=2$，$CN=OC-ON=2$，<br>∴四边形$OABC$的面积为$S_{\\triangle AOM}+S_{梯形AMNB}+S_{\\triangle BCN}$<br>=$\\frac{1}{2}\\times 1\\times 2+\\frac{1}{2}\\times (2+3)\\times 2+\\frac{1}{2}\\times 3\\times 2$<br>=$9$，<br>故答案为：$9$．"
+    "detail": "解：过A作$AM\\perp OC$于M，过B作$BN\\perp OC$于N，<br><img src=\"assets/images/ch9_1_2_g_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$O(0,0)$，$A(1,2)$，$B(3,3)$，$C(5,0)$，<br>∴$OM=1$，$AM=2$，$ON=BN=3$，$CO=5$，<br>∴$MN=ON-OM=2$，$CN=OC-ON=2$，<br>∴四边形$OABC$的面积为$S_{\\triangle AOM}+S_{梯形AMNB}+S_{\\triangle BCN}$<br>=$\\frac{1}{2}\\times 1\\times 2+\\frac{1}{2}\\times (2+3)\\times 2+\\frac{1}{2}\\times 3\\times 2$<br>=$9$，<br>故答案为：$9$．"
   },
   {
     "id": "ch9_1_2_g_q12",
@@ -152946,8 +152946,8 @@ window.QUESTION_BANK = [
     "stem": "如图所示，在平面直角坐标系中，射线OA将由边长为1的7个小正方形组成的图案的面积分成相等的两部分，则点A的坐标为________．<br><img src=\"assets/images/ch9_1_2_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$(\\frac{11}{3},3)$",
-    "analysis": "过A点作AB⊥y轴于B点，作AC⊥x轴于C点，由于射线OA将由边长为1的7个小正方形组成的图案的面面积分成相等的两部分，所以两边的面积分别为3.5，△AOB面积为5.5，即$\\frac{1}{2}$OB×AB＝5.5，可解AB，则A点坐标可求．",
-    "detail": "解：过A点作AB⊥y轴于B点，作AC⊥x轴于C点，<br><img src=\"assets/images/ch9_1_2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则AC＝OB，AB＝OC．<br>∵正方形的边长为1，<br>∴OB＝3．<br>∵射线OA将由边长为1的7个小正方形组成的图案的面面积分成相等的两部分，<br>∴两边的面积分别为3.5．<br>∴△AOB面积为3.5+2＝5.5，即$\\frac{1}{2}$OB×AB＝5.5，<br>$\\frac{1}{2}$×3×AB＝5.5，解得AB＝$\\frac{11}{3}$．<br>所以点A坐标为（$\\frac{11}{3}$，3）．<br>故答案为：（$\\frac{11}{3}$，3）．"
+    "analysis": "过A点作AB⊥y轴于B点，作AC⊥x轴于C点，由于射线OA将由边长为1的7个小正方形组成的图案的面积分成相等的两部分，所以两边的面积分别为3.5，△AOB面积为5.5，即$\\frac{1}{2}$OB×AB＝5.5，可解AB，则A点坐标可求．",
+    "detail": "解：过A点作AB⊥y轴于B点，作AC⊥x轴于C点，<br><img src=\"assets/images/ch9_1_2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则AC＝OB，AB＝OC．<br>∵正方形的边长为1，<br>∴OB＝3．<br>∵射线OA将由边长为1的7个小正方形组成的图案的面积分成相等的两部分，<br>∴两边的面积分别为3.5．<br>∴△AOB面积为3.5+2＝5.5，即$\\frac{1}{2}$OB×AB＝5.5，<br>$\\frac{1}{2}$×3×AB＝5.5，解得AB＝$\\frac{11}{3}$．<br>所以点A坐标为（$\\frac{11}{3}$，3）．<br>故答案为：（$\\frac{11}{3}$，3）．"
   },
   {
     "id": "ch9_1_2_g_q13",
@@ -153062,7 +153062,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "利用算术平方根的非负性解题、坐标与图形、绝对值非负性、几何问题(一元一次方程的应用)",
     "chapter": "9.1.2 用坐标描述简单几何图形",
-    "stem": "如图，在长方形$OABC$中，O为平面直角坐标系的原点，点A坐标为$(a,0)$，点C的坐标为$(0,b)$，且a、b满足$\\sqrt{(a-4)}+|b-6|=0$，点B在第一象限内，点P从原点出发，以每秒2个单位长度的速度沿着$O\\rightarrow A\\rightarrow B\\rightarrow C\\rightarrow O$的线路移动．<br><img src=\"assets/images/ch9_1_2_g_q19_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点B的坐标为              ；当点P移动4秒时，写出点P的坐标             ．<br>（2）若点Q从点C以每秒1个单位长度的速度沿着$C\\rightarrow B\\rightarrow A\\rightarrow O\\rightarrow C$的线路移动，点Q与点P同时出发，几秒后点Q与点P第一次相遇？",
+    "stem": "如图，在长方形$OABC$中，O为平面直角坐标系的原点，点A坐标为$(a,0)$，点C的坐标为$(0,b)$，且a、b满足$\\sqrt{(a-4)}+|b-6|=0$，点B在第一象限内，点P从原点出发，以每秒2个单位长度的速度沿着$O\\rightarrow A\\rightarrow B\\rightarrow C\\rightarrow O$的线路移动．<br><img src=\"assets/images/ch9_1_2_g_q19_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点B的坐标为 ______ ；当点P移动4秒时，点P的坐标为 ______ ．<br>（2）若点Q从点C以每秒1个单位长度的速度沿着$C\\rightarrow B\\rightarrow A\\rightarrow O\\rightarrow C$的线路移动，点Q与点P同时出发，几秒后点Q与点P第一次相遇？",
     "options": [],
     "answer": "（1）$(4,6)$；$(4,4)$<br>（2）$\\frac{14}{3}$",
     "analysis": "本题考查了矩形的性质、非负数的性质、坐标与图形性质，根据算术平方根和绝对值的非负性得$a=4$，$b=6$，根据矩形的性质及点的运动规律、灵活运用数形结合的思想解决问题是解题的关键．",
@@ -153115,9 +153115,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.2 用坐标描述简单几何图形",
     "stem": "在直角坐标系中描出一系列点(-5，2)，(-4.5，-2)，(-1，-3)，(0，0)，(2，0.5 )，(3.5，1)，(6，0)，并将所得的点用线段顺次连结起来．观察所得的图形，你觉得它像什么？如果这是一个星座的美丽图案，请指出它的名称． <br><img src=\"assets/images/ch9_1_2_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "作图见解析",
-    "analysis": "根据各点坐标，在坐标系中描出各点，再顺次连接各点，然后观察图形,得出形壮与名称．.",
-    "detail": "如图所示，它象勺子，名称是北斗七星<br><img src=\"assets/images/ch9_1_2_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "answer": "作图见解析；像勺子（北斗七星）",
+    "analysis": "根据各点坐标，在坐标系中描出各点，再顺次连接各点，然后观察图形,得出形状与名称．.",
+    "detail": "如图所示，它像勺子，名称是北斗七星<br><img src=\"assets/images/ch9_1_2_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch9_1_2_g_q23",
@@ -153313,7 +153313,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "坐标与图形",
     "chapter": "9.1.2 用坐标描述简单几何图形",
-    "stem": "如图所示，平面直角坐标系中的图案是由七个边长为1的正方形组成的$A(a,0),B(4,4)$，连接$AB$的线段将图案的面积分成相等的两部分，则$a$的值等于是________．<br><img src=\"assets/images/ch9_1_2_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图所示，平面直角坐标系中的图案是由七个边长为1的正方形组成的$A(a,0),B(4,4)$，连接$AB$的线段将图案的面积分成相等的两部分，则$a$的值等于________．<br><img src=\"assets/images/ch9_1_2_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$\\frac{3}{4}$",
     "analysis": "如图，过点$B$作$BD\\perp x$轴于点$D$，由直线$l$将七个正方形面积分为相等的两部分确定出三角形$ABD$面积，进而求出$AD$的长，得出$AO$的长，即为$A$点横坐标．",
@@ -153330,11 +153330,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "坐标与图形、写出直角坐标系中点的坐标、两点间的距离",
     "chapter": "9.1.2 用坐标描述简单几何图形",
-    "stem": "如图，在长方形$ABCD$中，一只蚂蚁从$A$点出发，沿着$A\\rightarrow B\\rightarrow C\\rightarrow D\\rightarrow A⋯$循环爬行，其中$A$点的坐标为$(1,-1)$，C点的坐标$(-1,3)$为，D点的坐标为$(1,3)$，当蚂蚁爬行了$2023$个单位长度时，它所处位置的坐标为________．<br><img src=\"assets/images/ch9_1_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在长方形$ABCD$中，一只蚂蚁从$A$点出发，沿着$A\\rightarrow B\\rightarrow C\\rightarrow D\\rightarrow A⋯$循环爬行，其中$A$点的坐标为$(1,-1)$，C点的坐标为$(-1,3)$，D点的坐标为$(1,3)$，当蚂蚁爬行了$2023$个单位长度时，它所处位置的坐标为________．<br><img src=\"assets/images/ch9_1_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$(0,3)$",
-    "analysis": "根据点的坐标，得到$AB=CD=2$，$BC=AD=4$，进而得出蚂蚁爬行一圈的长度为$12$个单位，再根据$2023\\div 12=168⋯7$，得出所处位置为$BC$边中点，即可得到坐标．",
-    "detail": "解：$\\because A$点的坐标为$(1,-1)$，C点的坐标$(-1,3)$为，D点的坐标为$(1,3)$，<br>$\\therefore AD=3-(-1)=4$，$CD=1-(-1)=2$，<br>$\\because$长方形$ABCD$，<br>$\\therefore AB=CD=2$，$BC=AD=4$，<br>$\\therefore$蚂蚁从$A$点出发，爬行一圈的长度为$2\\times (4+2)=12$，<br>$\\because 2023\\div 12=168⋯7$，<br>又$\\because AB+BC=6$，$CD=2$，<br>$\\therefore$蚂蚁爬行了$2023$个单位长度时，它所处位置为$BC$边中点，<br>$\\therefore$坐标为$(0,3)$，<br>故答案为：$(0,3)$．"
+    "analysis": "根据点的坐标，得到$AB=CD=2$，$BC=AD=4$，进而得出蚂蚁爬行一圈的长度为$12$个单位，再根据$2023\\div 12=168⋯7$，得出所处位置为$CD$边中点，即可得到坐标．",
+    "detail": "解：$\\because A$点的坐标为$(1,-1)$，C点的坐标为$(-1,3)$，D点的坐标为$(1,3)$，<br>$\\therefore AD=3-(-1)=4$，$CD=1-(-1)=2$，<br>$\\because$长方形$ABCD$，<br>$\\therefore AB=CD=2$，$BC=AD=4$，<br>$\\therefore$蚂蚁从$A$点出发，爬行一圈的长度为$2\\times (4+2)=12$，<br>$\\because 2023\\div 12=168⋯7$，<br>又$\\because AB+BC=6$，$CD=2$，<br>$\\therefore$蚂蚁爬行了$2023$个单位长度时，它所处位置为$CD$边中点，<br>$\\therefore$坐标为$(0,3)$，<br>故答案为：$(0,3)$．"
   },
   {
     "id": "ch9_1_2_t_q11",
@@ -153398,7 +153398,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "写出直角坐标系中点的坐标",
     "chapter": "9.1.2 用坐标描述简单几何图形",
-    "stem": "如图所示的是一只蝴蝶标本，已知表示蝴蝶两“翅膀尾部 $A,B$两点的坐标分别为$(-3,-1)$，$(3,-1)$，则表示蝴蝶“翅膀顶端” $C$点的坐标为________．<br><img src=\"assets/images/ch9_1_2_t_q14_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图所示的是一只蝴蝶标本，已知表示蝴蝶两“翅膀尾部”$A,B$两点的坐标分别为$(-3,-1)$，$(3,-1)$，则表示蝴蝶“翅膀顶端” $C$点的坐标为________．<br><img src=\"assets/images/ch9_1_2_t_q14_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$(3,5)$",
     "analysis": "本题考查点的坐标，先根据点A、B坐标画出平面直角坐标系，进而可得点C的坐标．",
@@ -153432,11 +153432,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "动点问题（一元一次方程的应用）、坐标与图形、绝对值非负性、几何问题(一元一次方程的应用)",
     "chapter": "9.1.2 用坐标描述简单几何图形",
-    "stem": "如图，在长方形$OABC$中，O为平面直角坐标系的原点，点A的坐标为$(a,0)$，点C的坐标为$(0,b)$，且a，b满足$(a-6)^{2}+|b-8|=0$，点B在第一象限内，点P从原点出发，以每秒2个单位长度的速度沿着折线$O-C-B-A-O$线路运动一周停止．<br><img src=\"assets/images/ch9_1_2_t_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>备用图<br>（1）求点B的坐标；<br>（2）在移动过程中，当点P到y轴的距离为4个单位长度时，求点P移动的时间；<br>（3）当点P在$C-B-A$的线路上移动时，是否存在点P使$\\triangle OBP$的面积是12，若存在，直接写出点P的坐标；若不存在，请说明理由．",
+    "stem": "如图，在长方形$OABC$中，O为平面直角坐标系的原点，点A的坐标为$(a,0)$，点C的坐标为$(0,b)$，且a，b满足$(a-6)^{2}+|b-8|=0$，点B在第一象限内，点P从原点出发，以每秒2个单位长度的速度沿着折线$O-C-B-A-O$线路运动一周停止．<br><img src=\"assets/images/ch9_1_2_t_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求点B的坐标；<br>（2）在移动过程中，当点P到y轴的距离为4个单位长度时，求点P移动的时间；<br>（3）当点P在$C-B-A$的线路上移动时，是否存在点P使$\\triangle OBP$的面积是12，若存在，直接写出点P的坐标；若不存在，请说明理由．",
     "options": [],
     "answer": "（1）$B(6,8)$<br>（2）6秒或12秒<br>（3）存在，P点的坐标为$(3,8)$或$(6,4)$",
-    "analysis": "此题考查平面直角坐标系中点的图形与坐标、非负数的性质、动点问题，一元一次方程的应用，学会分类思想是解题的关键．<br>（1）先根据非负数的性质求得a，b， 则$A(0,6)$，$C(0,8)$，根据长方形的性质可求得点B的坐标．<br>（2）设点P移动的时间为t秒，点到轴的距离为个单位长度，则点P在$OA$边上或在$BC$边上，分别列方程求出t的值即可；<br>（3）分两种情况，当点P在边$CB$上时，则$\\frac{1}{2}\\times 8BP=12$；当点P在边$AB$上时，则$\\frac{1}{2}\\times 6BP=12$，分别求出$BP$，进一步即可得出点B的坐标．",
-    "detail": "（1）解：∵$(a-6)^{2}+|b-8|=0$，<br>∴$a-6=0$，$b-8=0$，<br>∴$a=6$，$b=8$，<br>∴$A(0,6)$，$C(0,8)$，<br>∵四边形$OABC$是长方形，<br>∴$\\angle OAB=\\angle OCB=90^\\circ$，<br>∴$BA\\perp x$轴，$BC\\perp y$轴，<br>∴$B(6,8)$<br>（2）设点P移动的时间为t秒，<br>∵点P到y轴的距离为4个单位长度，<br>∴点P在$OA$边上或在$BC$边上，<br>当点P在$BC$边长上，<br>则$2t-8=4$，<br>解得：$t=6$，<br>当点P在$OA$边上，<br>则$2t+4=2(6+8)$，<br>解得：$t=12$．<br>（3）当点P在边$CB$上时，如下图：<br><img src=\"assets/images/ch9_1_2_t_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$S_{\\triangle OBP}=\\frac{1}{2}BP\\cdot OC=12$，$OC=8$，<br>∴$\\frac{1}{2}\\times 8BP=12$，<br>解得：$BP=3$，<br>∴点P的坐标为：$(3,8)$<br>当点P在边$AB$上时，如下图：<br><img src=\"assets/images/ch9_1_2_t_q16_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$S_{\\triangle OBP}=\\frac{1}{2}BP\\cdot OA=12$，$OA=6$，<br>∴$\\frac{1}{2}\\times 6BP=12$，<br>∴$BP=4$，<br>∴$P(6,4)$．<br>综上：否存在点P使$\\triangle OBP$的面积是12，此时，P点的坐标为$(3,8)$或$(6,4)$．"
+    "analysis": "此题考查平面直角坐标系中点的图形与坐标、非负数的性质、动点问题，一元一次方程的应用，学会分类思想是解题的关键．<br>（1）先根据非负数的性质求得a，b， 则$A(6,0)$，$C(0,8)$，根据长方形的性质可求得点B的坐标．<br>（2）设点P移动的时间为t秒，点P到y轴的距离为4个单位长度，则点P在$OA$边上或在$BC$边上，分别列方程求出t的值即可；<br>（3）分两种情况，当点P在边$CB$上时，则$\\frac{1}{2}\\times 8BP=12$；当点P在边$AB$上时，则$\\frac{1}{2}\\times 6BP=12$，分别求出$BP$，进一步即可得出点P的坐标．",
+    "detail": "（1）解：∵$(a-6)^{2}+|b-8|=0$，<br>∴$a-6=0$，$b-8=0$，<br>∴$a=6$，$b=8$，<br>∴$A(6,0)$，$C(0,8)$，<br>∵四边形$OABC$是长方形，<br>∴$\\angle OAB=\\angle OCB=90^\\circ$，<br>∴$BA\\perp x$轴，$BC\\perp y$轴，<br>∴$B(6,8)$<br>（2）设点P移动的时间为t秒，<br>∵点P到y轴的距离为4个单位长度，<br>∴点P在$OA$边上或在$BC$边上，<br>当点P在$BC$边长上，<br>则$2t-8=4$，<br>解得：$t=6$，<br>当点P在$OA$边上，<br>则$2t+4=2(6+8)$，<br>解得：$t=12$．<br>（3）当点P在边$CB$上时，如下图：<br><img src=\"assets/images/ch9_1_2_t_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$S_{\\triangle OBP}=\\frac{1}{2}BP\\cdot OC=12$，$OC=8$，<br>∴$\\frac{1}{2}\\times 8BP=12$，<br>解得：$BP=3$，<br>∴点P的坐标为：$(3,8)$<br>当点P在边$AB$上时，如下图：<br><img src=\"assets/images/ch9_1_2_t_q16_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$S_{\\triangle OBP}=\\frac{1}{2}BP\\cdot OA=12$，$OA=6$，<br>∴$\\frac{1}{2}\\times 6BP=12$，<br>∴$BP=4$，<br>∴$P(6,4)$．<br>综上：存在点P使$\\triangle OBP$的面积是12，此时，P点的坐标为$(3,8)$或$(6,4)$．"
   },
   {
     "id": "ch9_1_2_t_q17",
@@ -153502,9 +153502,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.2 用坐标描述简单几何图形",
     "stem": "在平面直角坐标系中描出下列各组点，并将各组内的点用线段依次连接起来．<br>（1）$(-5,0)$，$(-4,3)$，$(-3,0)$，$(-2,3)$，$(-1,0)$，$(-5,0)$；<br>（2）$(2,1)$，$(6,1)$，$(6,3)$，$(7,3)$，$(4,6)$，$(1,3)$，$(2,3)$，$(2,1)$．<br>观察得到的图形，你觉得它们像什么？求出所得到图形的面积．",
     "options": [],
-    "answer": "（1）如图，图形像两座山，图形的面积是6；<br><img src=\"assets/images/ch9_1_2_t_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图，图形像一座房子或一个箭头，图形的面积是17．<br><img src=\"assets/images/ch9_1_2_t_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "answer": "（1）图形像两座山，面积是6（作图见解析）；<br>（2）图形像一座房子或一个箭头，面积是17（作图见解析）",
     "analysis": "将点在平面直角坐标系内描出依次连接，即可得到图形；再根据所得图形用割补法，分割成已知面积公式的图形进行分别求面积，再将面积相加即可．",
-    "detail": "（1）图形的面积是$2\\times \\frac{1}{2}\\times 2\\times 3=6$；<br>（2）图形的面积是$\\frac{1}{2}\\times 3\\times 6+2\\times 4=17$．"
+    "detail": "（1）如图所示，图形像两座山，<br><img src=\"assets/images/ch9_1_2_t_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>图形的面积是$2\\times \\frac{1}{2}\\times 2\\times 3=6$；<br>（2）如图所示，图形像一座房子或一个箭头，<br><img src=\"assets/images/ch9_1_2_t_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>图形的面积是$\\frac{1}{2}\\times 3\\times 6+2\\times 4=17$．"
   },
   {
     "id": "ch9_1_2_t_q21",
@@ -153520,8 +153520,8 @@ window.QUESTION_BANK = [
     "stem": "在直角坐标系中描出各组点，并将各组内的点用线段依次连接起来．<br><img src=\"assets/images/ch9_1_2_t_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①$(2,5)$，$(0,3)$，$(4,3)$，$(2,5)$；<br>②$(1,3)$，$(-2,0)$，$(6,0)$，$(3,3)$；<br>③$(1,0)$，$(1,-6)$，$(3,-6)$，$(3,0)$．<br>（1）观察得到的图形，你觉得它像什么？<br>（2）找出图象上位于坐标轴上的点，与同伴进行交流；<br>（3）上面三组点分别位于哪个象限，你是如何判断的？<br>（4）图形上一些点之间具有特殊的位置关系，找出几对，它们的坐标有何特点？说说你的发现．",
     "options": [],
     "answer": "（1）像一棵树；（2）x轴上的点有：$(-2,0)$，$(1,0)$，$(3,0)$，$(6,0)$；y轴上的点有：$(0,3)$；（3）点$(2,5)$，$(4,3)$，$(1,3)$，$(3,3)$在第一象限内，因为它们的横坐标与纵坐标都是正实数；点$(1,-6)$，$(3,-6)$在第四象限内，因为它们的横坐标是正实数，纵坐标是负实数；（4）点$(0,3)$与$(3,3)$的纵坐标相同，它们的连线段与x轴平行；点$(1,3)$，$(1,0)$，$(1,-6)$的横坐标相同，它们的连线段与y轴平行．",
-    "analysis": "（1）依此描出各组点的坐标，然后依此连接，由图象可进行求解；<br>（2）根据图象可直接进行求解；<br>（3）根据平面直角坐标系中象限的符号特点可直接进行求解；<br>（4）根据图象可直接进行求解．",
-    "detail": "解：（1）描出各组点的坐标并依此连接，如图所示：<br><img src=\"assets/images/ch9_1_2_t_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由图象可知：像一棵树；<br>（2）x轴上的点有：$(-2,0)$，$(1,0)$，$(3,0)$，$(6,0)$；y轴上的点有：$(0,3)$；<br>（3）点$(2,5)$，$(4,3)$，$(1,3)$，$(3,3)$在第一象限内，因为它们的横坐标与纵坐标都是正实数；点$(1,-6)$，$(3,-6)$在第四象限内，因为它们的横坐标是正实数，纵坐标是负实数；<br>（4）学生的发现可以多样．例如，点$(0,3)$与$(3,3)$的纵坐标相同，它们的连线段与x轴平行；点$(1,3)$，$(1,0)$，$(1,-6)$的横坐标相同，它们的连线段与y轴平行．"
+    "analysis": "（1）依次描出各组点的坐标，然后依次连接，由图象可进行求解；<br>（2）根据图象可直接进行求解；<br>（3）根据平面直角坐标系中象限的符号特点可直接进行求解；<br>（4）根据图象可直接进行求解．",
+    "detail": "解：（1）描出各组点的坐标并依次连接，如图所示：<br><img src=\"assets/images/ch9_1_2_t_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由图象可知：像一棵树；<br>（2）x轴上的点有：$(-2,0)$，$(1,0)$，$(3,0)$，$(6,0)$；y轴上的点有：$(0,3)$；<br>（3）点$(2,5)$，$(4,3)$，$(1,3)$，$(3,3)$在第一象限内，因为它们的横坐标与纵坐标都是正实数；点$(1,-6)$，$(3,-6)$在第四象限内，因为它们的横坐标是正实数，纵坐标是负实数；<br>（4）学生的发现可以多样．例如，点$(0,3)$与$(3,3)$的纵坐标相同，它们的连线段与x轴平行；点$(1,3)$，$(1,0)$，$(1,-6)$的横坐标相同，它们的连线段与y轴平行．"
   },
   {
     "id": "ch9_1_2_t_q22",
@@ -153536,9 +153536,9 @@ window.QUESTION_BANK = [
     "chapter": "9.1.2 用坐标描述简单几何图形",
     "stem": "在平面直角坐标系中，将坐标是$(0,4)$，$(1,0)$，$(2,4)$，$(3,0)$，$(4,4)$的点用线段依次连接起来形成一个图案．<br><img src=\"assets/images/ch9_1_2_t_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   <br>（1）在坐标系中画出这个图案；<br>（2）图形中哪些点在坐标轴上，它们的坐标有什么特点？<br>（3）图中有与坐标轴平行的线段吗？线段上的点的纵坐标有什么特点？",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）点$(0, 4)$在$y$轴上，点$(1, 0)$，$(3, 0)$在$x$轴上，$y$轴上点的横坐标是$0$，$x$轴上各点的纵坐标是$0$；<br>（3）有，线段上各点的纵坐标都相等．",
+    "answer": "（1）作图见解析<br>（2）点$(0, 4)$在$y$轴上，点$(1, 0)$，$(3, 0)$在$x$轴上，$y$轴上点的横坐标是$0$，$x$轴上各点的纵坐标是$0$；<br>（3）没有．",
     "analysis": "（1）先从坐标系中描出五点，再依次连接即可．<br>（2）先找出坐标轴上的点，再根据坐标轴上点的坐标特点解答即可；<br>（3）观察图形即可得出与坐标轴平行的线段，进一步即可得出线段上点的纵坐标相等的结论．",
-    "detail": "（1）如图所示：<br><img src=\"assets/images/ch9_1_2_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）点$(0, 4)$在$y$轴上，点$(1, 0)$，$(3, 0)$在$x$轴上，<br>$y$轴上点的横坐标都是$0$，$x$轴上各点纵坐标是$0$．<br>（3）有，点$(0, 4)$，$(2, 4)$与点$(4, 4)$所在的线段与x轴平行，这条线段上各点的纵坐标都相等．"
+    "detail": "（1）如图所示：<br><img src=\"assets/images/ch9_1_2_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）点$(0, 4)$在$y$轴上，点$(1, 0)$，$(3, 0)$在$x$轴上，<br>$y$轴上点的横坐标都是$0$，$x$轴上各点纵坐标是$0$．<br>（3）没有，依次连接形成的4条线段均为斜线段，不存在与坐标轴平行的线段．"
   },
   {
     "id": "ch9_1_2_t_q23",
@@ -153551,7 +153551,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "坐标系中描点、坐标与图形、写出直角坐标系中点的坐标",
     "chapter": "9.1.2 用坐标描述简单几何图形",
-    "stem": "在直角坐标系中描出下列各点，并将各组内这些点依次用线段连接．<br>（1）$D(-3,5)$，$E(-7,3)$，$C(1,3)$，$D(-3,5)$；<br>（2）$F(-6,3)$，$G(-6,0)$，$A(0,0)$，$B(0,3)$；<br>观察所描出的图形，它像什么？根据图形回答下列问题：<br>（1）图形中哪些点在坐标轴上，它们的坐标有什么特点？<br>（2）线段EC与x轴有什么位置关系？点E和点C的坐标有什么特点？线段EC上其他点的坐标呢？<br>（3）点F和点G的横坐标有什么共同特点？线段FG与y轴有怎样的位置？",
+    "stem": "在直角坐标系中描出下列各点，并将各组内这些点依次用线段连接．<br>①$D(-3,5)$，$E(-7,3)$，$C(1,3)$，$D(-3,5)$；<br>②$F(-6,3)$，$G(-6,0)$，$A(0,0)$，$B(0,3)$；<br>观察所描出的图形，它像什么？根据图形回答下列问题：<br>（1）图形中哪些点在坐标轴上，它们的坐标有什么特点？<br>（2）线段EC与x轴有什么位置关系？点E和点C的坐标有什么特点？线段EC上其他点的坐标呢？<br>（3）点F和点G的横坐标有什么共同特点？线段FG与y轴有怎样的位置？",
     "options": [],
     "answer": "连接起来的图形像“房子”；（1）线段AG上的点都在x轴上，它们的纵坐标都等于0；线段AB上的点、线段CD与y轴的交点，它们都在y轴上，它们的横坐标都等于0；（2）线段EC平行于x轴，点E和点C的纵坐标相同．线段EC上其他点的纵坐标也相同，都是3；（3）点F和点G的横坐标相同．线段FG与y轴平行．",
     "analysis": "在坐标系中描出各点，再顺次连接可得一个房子的图案；<br>（1）结合图案分析，即可得出答案；<br>（2）结合图案分析，即可得出答案；<br>（3）结合图案分析，即可得出答案；",
@@ -153599,7 +153599,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题主要考查了实际问题中用坐标表示位置，根据“馬”和“車”的坐标建立坐标系，进而得到“炮”的坐标即可．",
-    "detail": "解：根据题意可建立如下坐标系，<br>∴炮”的坐标为$(3,1)$，<br>故选：C．<br><img src=\"assets/images/ch9_2_1_b_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   故选：C．"
+    "detail": "解：根据题意可建立如下坐标系，<br>∴“炮”的坐标为$(3,1)$，<br><img src=\"assets/images/ch9_2_1_b_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：C．"
   },
   {
     "id": "ch9_2_1_b_q3",
@@ -153711,7 +153711,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "B",
     "analysis": "本题考查坐标确定位置，根据点在平面直角坐标系中的确定方法解答即可．",
-    "detail": "解：∵点M的位置用$(-4,-3)$表示，实际意义为从点O出发，先向西走$400m$，再向南走$300m$，<br>∴网格中一个小正方形边长为$100m$，<br>∴$(1,2)$表示的位置实际意义为从点O出发，先向东走$100m$，再向北走$200m$，对应的是点B，<br>故答案为：B．故选：B．"
+    "detail": "解：∵点M的位置用$(-4,-3)$表示，实际意义为从点O出发，先向西走$400m$，再向南走$300m$，<br>∴网格中一个小正方形边长为$100m$，<br>∴$(1,2)$表示的位置实际意义为从点O出发，先向东走$100m$，再向北走$200m$，对应的是点B，<br>故答案为：B．"
   },
   {
     "id": "ch9_2_1_b_q9",
@@ -153724,7 +153724,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "写出直角坐标系中点的坐标、实际问题中用坐标表示位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "如图是天安门广场周围的主要景点分布示意图，在此图中建立平面直角坐标系，表示故宫的点的坐标为$(0,-1)$，表示美术馆的点的坐标为$(2,2)$，请你解答下列问题．<br><img src=\"assets/images/ch9_2_1_b_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请画出符合题意的平面直角坐标系；<br>（2）在平面直角坐标系内表示下列位置的坐标：<br>天安门             ；<br>电报大楼             ；<br>王府井             ；<br>人民大会堂             ；<br>中国国家博物馆             ．",
+    "stem": "如图是天安门广场周围的主要景点分布示意图，在此图中建立平面直角坐标系，表示故宫的点的坐标为$(0,-1)$，表示美术馆的点的坐标为$(2,2)$，请你解答下列问题．<br><img src=\"assets/images/ch9_2_1_b_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请画出符合题意的平面直角坐标系；<br>（2）在平面直角坐标系内表示下列位置的坐标：<br>天安门 ______ ；<br>电报大楼 ______ ；<br>王府井 ______ ；<br>人民大会堂 ______ ；<br>中国国家博物馆 ______ ．",
     "options": [],
     "answer": "（1）作图见解析<br>（2）$(0,-2)$，$(-4,-2)$，$(3,-1)$，$(-1,-3)$，$(1,-3)$",
     "analysis": "（1）直接利用故宫的点坐标为$(0,-1)$，美术馆的点的坐标为$(2,2)$，即可得出原点位置；<br>（2）利用（1）中平面直角坐标系，进而得出各点坐标即可得解．",
@@ -153760,9 +153760,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "如图，以公园的湖心亭为原点，分别以正东、正北方向为x轴、y轴正方向建立平面直角坐标系，如果取比例尺为$1:10000$而且取实际长度100米为图中的1个单位长度，解答下面的问题：<br><img src=\"assets/images/ch9_2_1_b_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请写出西门、中心广场、音乐台的坐标．<br>（2）若一个点的坐标是$(100,-300)$，描述它的位置．<br>（3）若东门的坐标是$(400,0)$，请在图中描出坐标系．<br>（4）若望春亭的坐标是$(300,-100)$，它是以谁为坐标原点呢？",
     "options": [],
-    "answer": "（1）$(-200,-200)$，$(300,-200)$，$(300,200)$<br>（2）望春亭的位置<br>（3）<br>作图如下：<br><img src=\"assets/images/ch9_2_1_b_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（4）西门的位置",
+    "answer": "（1）$(-200,-200)$，$(300,-200)$，$(300,200)$<br>（2）望春亭的位置<br>（3）作图见解析（原点为中心广场）<br>（4）西门的位置",
     "analysis": "本题主要考查了直角坐标系，用点坐标表示位置等知识．<br>（1）确定坐标系后，即第一象限：$a\\gt 0$，$b\\gt 0$；第二象限：$a\\lt 0$，$b\\gt 0$；第三象限：$a\\lt 0$，$b\\lt 0$；第四象限：$a\\gt 0$，$b\\lt 0$，即可作答．<br>（2）根据题意和该点的坐标$(100,-300)$，即可解答．<br>（3）根据东门的坐标是$(400,0)$，先找到原点的位置，即原点在东门向左4个单位的位置，该点为中心广场，再描出坐标系即可．<br>（4）望春亭的坐标是$(300,-100)$，所以原点的位置在望春亭向左3个单位，向上1个单位的位置．",
-    "detail": "（1）解：以公园的湖心亭为原点，即以湖心亭为点O即为平面直角坐标系原点，<br>以正东、正北方向为x轴、y轴正方向建立平面直角坐标系，<br>所以根据图片可知，西门在第三象限，其坐标为$(-200,-200)$，<br>中心广场在第四象限，其坐标为$(300,-200)$，<br>音乐台在第一象限，其坐标为$(300,200)$．<br>（2）解：根据题意可知，以湖心亭为点O即为平面直角坐标系原点，以正东、正北方向为x轴、y轴正方向建立平面直角坐标系，<br>所以一个点的坐标是$(100,-300)$，则该点在湖心亭向右1个单位，再向下3个单位的位置．即望春亭的位置．<br>（3）解：若东门的坐标是$(400,0)$，原点在东门向左4个单位的位置，该点为中心广场．<br>（4）解：因为望春亭的坐标是$(300,-100)$，所以原点的位置在望春亭向左3个单位，向上1个单位的位置，即这个点为西门．"
+    "detail": "（1）解：以公园的湖心亭为原点，即以湖心亭为点O即为平面直角坐标系原点，<br>以正东、正北方向为x轴、y轴正方向建立平面直角坐标系，<br>所以根据图片可知，西门在第三象限，其坐标为$(-200,-200)$，<br>中心广场在第四象限，其坐标为$(300,-200)$，<br>音乐台在第一象限，其坐标为$(300,200)$．<br>（2）解：根据题意可知，以湖心亭为点O即为平面直角坐标系原点，以正东、正北方向为x轴、y轴正方向建立平面直角坐标系，<br>所以一个点的坐标是$(100,-300)$，则该点在湖心亭向右1个单位，再向下3个单位的位置．即望春亭的位置．<br>（3）解：若东门的坐标是$(400,0)$，原点在东门向左4个单位的位置，该点为中心广场，作图如图所示：<br><img src=\"assets/images/ch9_2_1_b_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（4）解：因为望春亭的坐标是$(300,-100)$，所以原点的位置在望春亭向左3个单位，向上1个单位的位置，即这个点为西门．"
   },
   {
     "id": "ch9_2_1_b_q12",
@@ -153777,8 +153777,8 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "如图，图中标明了小刚家以及他家周围的一些地方．<br><img src=\"assets/images/ch9_2_1_b_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）写出学校和公园的坐标；<br>（2）某星期日早晨，小刚从家里出发，沿$(1,-2),(-1,0),(-2,-1),(-2,2),(1,2),(0,1)$的路线转了一下，又回到家里，写出他路上经过的地方；<br>（3）顺次连接他在（2）中经过的地点，得到一个图形，你能说出它像什么吗？",
     "options": [],
-    "answer": "（1）学校：$(-2,-2)$，公园：$(1,2)$<br>（2）副食店，汽车站，二姨家，娱乐中心，公园，文具店<br>（3）作图见解析",
-    "analysis": "本题主要考查了实际问题中用坐标表示位置：<br>（1）根据原点的位置，直接可以得出学校，文具店的坐标；<br>（2）根据点的坐标找出对应的地点，即可解决；<br>（3）利用（2）中图形即可得出形状．",
+    "answer": "（1）学校：$(-2,-2)$，公园：$(1,2)$<br>（2）副食店，汽车站，二姨家，娱乐中心，公园，文具店<br>（3）像一个箭头（作图见解析）",
+    "analysis": "本题主要考查了实际问题中用坐标表示位置：<br>（1）根据原点的位置，直接可以得出学校、公园的坐标；<br>（2）根据点的坐标找出对应的地点，即可解决；<br>（3）利用（2）中图形即可得出形状．",
     "detail": "（1）解：由题意得，学校：$(-2,-2)$，公园：$(1,2)$，<br>（2）解：如图所示，即为路线图，<br>∴小刚经过的地方分别是副食店→汽车站→二姨家→娱乐中心→公园→文具店；<br>（3）如图所示；像一个箭头<br><img src=\"assets/images/ch9_2_1_b_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
@@ -153892,14 +153892,14 @@ window.QUESTION_BANK = [
     "origNumber": 18,
     "sectionNumber": 18,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "根据方位描述确定物体的位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "如图，射线$OA$的方向是北偏东$15^\\circ$，射线$OB$的方向是北偏西$40^\\circ$，$\\angle AOB=\\angle AOC$,$OD$是$OB$的反向延长线.<br>（1）射线$OC$的方向是                             ；<br>（2）$\\angle COD$的度数是                 .<br><img src=\"assets/images/ch9_2_1_b_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，射线$OA$的方向是北偏东$15^\\circ$，射线$OB$的方向是北偏西$40^\\circ$，$\\angle AOB=\\angle AOC$,$OD$是$OB$的反向延长线.<br>（1）射线$OC$的方向是 ______ ；<br>（2）$\\angle COD$的度数是 ______ ．<br><img src=\"assets/images/ch9_2_1_b_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "北偏东70°     70°",
+    "answer": "北偏东70°；70°",
     "analysis": "（1）先求出∠AOB＝55°，再求得∠NOC的度数，即可确定OC的方向；<br>（2）根据∠AOB＝55°，∠AOC＝∠AOB，得出∠BOC＝110°，进而求出∠COD的度数．",
     "detail": "（1）∵OB的方向是北偏西40°，OA的方向是北偏东15°，<br>∴∠NOB＝40°，∠NOA＝15°，<br>∴∠AOB＝∠NOB＋∠NOA＝55°，<br>∵∠AOB＝∠AOC，<br>∴∠AOC＝55°，<br>∴∠NOC＝∠NOA＋∠AOC＝70°，<br>∴OC的方向是北偏东70°；<br>故答案为：北偏东70°；<br>（2）∵∠AOB＝55°，∠AOC＝∠AOB，<br>∴∠BOC＝110°．<br>又∵射线OD是OB的反向延长线，<br>∴∠BOD＝180°．<br>∴∠COD＝180°−110°＝70°．"
   },
@@ -153918,7 +153918,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "南偏西40°方向上且距离小明80米",
     "analysis": "根据方向问题是相对的，根据小明站在旗杆的北偏东40°方向，且距离旗杆80米，即可得出旗杆应该在小明的南偏西40°方向且距离小明80米．",
-    "detail": "∵小红站在旗杆的北偏东40°方向，且距离旗杆80米，<br>∴旗杆应该在小红的南偏西40°方向，且距离小红80米，<br>故答案为：南偏西40°方向，且距离小红80米．"
+    "detail": "∵小明站在旗杆的北偏东40°方向，且距离旗杆80米，<br>∴旗杆应该在小明的南偏西40°方向，且距离小明80米，<br>故答案为：南偏西40°方向，且距离小明80米．"
   },
   {
     "id": "ch9_2_1_b_q20",
@@ -153948,9 +153948,9 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "用方向角和距离确定物体的位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "如图，表示的是图书馆保龙仓、中国银行和餐馆的位置关系； <br><img src=\"assets/images/ch9_2_1_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）以图书馆为参照点，请用方向角和图中所标的距离分别表示保龙仓、中国银行和餐馆的位置；<br>（2）火车站在图书馆的南偏东$60^\\circ$的方向上，并且火车站距图书馆的距离与中国银行距图书馆的距离相等，请在图中画出火车站的位置.",
+    "stem": "如图，表示的是图书馆、保龙仓、中国银行和餐馆的位置关系； <br><img src=\"assets/images/ch9_2_1_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）以图书馆为参照点，请用方向角和图中所标的距离分别表示保龙仓、中国银行和餐馆的位置；<br>（2）火车站在图书馆的南偏东$60^\\circ$的方向上，并且火车站距图书馆的距离与中国银行距图书馆的距离相等，请在图中画出火车站的位置.",
     "options": [],
-    "answer": "（1）见解析<br>（2）作图见解析",
+    "answer": "（1）保龙仓在图书馆西偏南$20^\\circ$方向$2.8km$处；中国银行在图书馆东偏北$60^\\circ$方向$3.2km$处；餐馆在图书馆西偏北$40^\\circ$方向$1.8km$处<br>（2）作图见解析",
     "analysis": "（1）结合图象利用各方位角以及所标距离求出答案；<br>（2）利用火车站在图书馆的南偏东$60^\\circ$的方向上，并且火车站距图书馆的距离与中国银行距图书馆的距离相等，进而得出答案．",
     "detail": "（1）保龙仓在图书馆西偏南$20^\\circ$方向上，且距离图书馆$2.8km$；中国银行在图书馆东偏北$60^\\circ$方向上，且距离图书馆$3.2km$；餐馆在图书馆西偏北$40^\\circ$方向上，且距离图书馆$1.8km$；<br>（2）如图所示：<br><img src=\"assets/images/ch9_2_1_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -153967,9 +153967,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "一个探险家在日记上记录了宝藏的位置，从海岛的一块大圆石O出发，向东1000m，向北1000m，向西500m，再向南750m，到达点P，即为宝藏的位置．<br>（1）画出坐标系确定宝藏的位置；<br>（2）确定点P的坐标．",
     "options": [],
-    "answer": "（1）点P的位置如图所示．<br><img src=\"assets/images/ch9_2_1_b_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）点P的坐标是（500，250）．",
+    "answer": "（1）作图见解析<br>（2）点P的坐标是（500，250）．",
     "analysis": "（1）建立合适的平面直角坐标系，按照所走路径，即可求得P点位置；<br>（2）根据（1）中的平面直角坐标系，不难求出P点的坐标．",
-    "detail": "解：根据数据的特点，选择250作为单位长度，以大圆石O为原点，建立平面直角坐标系．<br>（1）如图，中心带有箭头的线是行动路线，<br>（2）通过图像观察出点P到x、y轴的距离分别为250,500<br>因此P点坐标是(500，250) ．"
+    "detail": "解：根据数据的特点，选择250作为单位长度，以大圆石O为原点，建立平面直角坐标系．<br>（1）如图，中心带有箭头的线是行动路线：<br><img src=\"assets/images/ch9_2_1_b_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）通过图像观察出点P到x、y轴的距离分别为250,500<br>因此P点坐标是(500，250) ．"
   },
   {
     "id": "ch9_2_1_b_q23",
@@ -153984,9 +153984,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "如图是一个飞机场的雷达屏幕，每两个相邻圆之间的距离是10千米．<br><img src=\"assets/images/ch9_2_1_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）飞机A在机场______偏______$30^\\circ$方向，距离是______千米；<br>（2）飞机B在机场______偏南______$^\\circ$方向，距离是______千米；<br>（3）飞机C在机场南偏东$60^\\circ$，距离是50千米，请在平面上标出C的位置．",
     "options": [],
-    "answer": "（1）北，东，30<br>（2）西，$30^\\circ$，40<br>（3）作图见解析",
+    "answer": "（1）北，东，30<br>（2）西，30，40<br>（3）作图见解析",
     "analysis": "此题考查了用方位角和距离表示位置．<br>（1）根据飞机的位置用方位角和距离表示即可得到答案；<br>（2）根据飞机的位置用方位角和距离表示即可得到答案；<br>（3）根据飞机的位置在图上标出点C的位置即可．",
-    "detail": "（1）解：飞机A在机场北偏东$30^\\circ$方向，距离是30千米，<br>故答案为：北，东，30<br>（2）飞机B在机场西偏南$30^\\circ$方向，距离是40千米．<br>故答案为：西，$30^\\circ$，40<br>（3）<br>如图，点C即为所求．<br><img src=\"assets/images/ch9_2_1_b_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "（1）解：飞机A在机场北偏东$30^\\circ$方向，距离是30千米，<br>故答案为：北，东，30<br>（2）飞机B在机场西偏南$30^\\circ$方向，距离是40千米．<br>故答案为：西，30，40<br>（3）<br>如图，点C即为所求．<br><img src=\"assets/images/ch9_2_1_b_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch9_2_1_g_q1",
@@ -154140,7 +154140,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "某班共有50名学生，在校广播操比赛中排成方阵，先把每名学生都进行编号，号码为1至50号，然后把各自的位置固定下来．如图，在平面直角坐标系中，每个编号都对应着一个坐标，例如1号的对应点是$(0,0)$，3号的对应点是$(1,1)$，16号的对应点是$(-1,2)$，那么编号是50号的学生的位置对应的坐标是________．全校学生如果排成这样一个大方阵，编号是2025号的学生的位置对应的坐标是________．<br><img src=\"assets/images/ch9_2_1_g_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$(4,-3)$ $(22,-22)$",
+    "answer": "$(4,-3)$；$(22,-22)$",
     "analysis": "本题考查了点的坐标，找到所有奇数的平方数所在位置是解题的关键．观察图的结构，发现所有奇数的平方数都在第四象限的角平分线上，即可得到答案．",
     "detail": "解：$\\because 49=7^{2},7=2\\times 3+1$，<br>故$49$的坐标为$(3,-3)$，<br>故$50$的坐标为$(4,-3)$；<br>$\\because 2025=45^{2}$<br>$\\therefore 2n+1=45$<br>$\\therefore n=22$，<br>故编号是2025号的学生的位置对应的坐标是$(22,-22)$．<br>故答案为：$(4,-3)$；$(22,-22)$．"
   },
@@ -154174,7 +154174,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "如图，是某学校的平面示意图，已知旗杆的位置表示为$A(-2,3)$，实验室的位置表示为$B(1,4)$．<br><img src=\"assets/images/ch9_2_1_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请你建立适当的平面直角坐标系并写出食堂、图书馆的坐标；<br>（2）已知办公楼$(C)$和教学楼$(D)$，其中$AC\\parallel y$轴，且$AC=2$，$BD\\parallel x$轴，且$BD=1$，请你求出$C、D$两点的坐标．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）点$C$的坐标为$(-2,1)$或$(-2,5)$，点$D$的坐标为$(2,4)$或$(0,4)$",
+    "answer": "（1）作图见解析；食堂$(-5,5)$，图书馆$(2,5)$<br>（2）点$C$的坐标为$(-2,1)$或$(-2,5)$，点$D$的坐标为$(2,4)$或$(0,4)$",
     "analysis": "本题主要考查平面直角坐标系的特点，地理位置与坐标的确定，掌握平面直角坐标系的特点是解题的关键．<br>（1）根据题意，建立平面直角坐标系，再根据地理位置标坐标；<br>（2）根据平面直角坐标系的特点，数形结合分析即可．",
     "detail": "（1）建立平面直角坐标系如图所示，食堂$(-5,5)$；图书馆$(2,5)$<br><img src=\"assets/images/ch9_2_1_g_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解： $\\because AC\\parallel y$轴，且$AC=2$，<br>$\\therefore$点$C$的坐标为$(-2,1)$或$(-2,5)$，<br>$\\because BD\\parallel x$轴，且$BD=1$，<br>$\\therefore$点$D$的坐标为$(2,4)$或$(0,4)$．"
   },
@@ -154191,7 +154191,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "图中标明了李明家附近的一些地方．<br><img src=\"assets/images/ch9_2_1_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）写出街心花园和书店的坐标；<br>（2）某星期日早晨，李明同学从家里出发，沿$(-100,200)$，$(100,0)$，$(200,100)$，$(200,-200)$，$(-100,-200)$，$(0,-100)$的路线转了一下，又回到家里，写出他路上经过的地方；<br>（3）连接他在（2）中经过的地点，你能得到什么图形？",
     "options": [],
-    "answer": "（1）街心花园$(300,-100)$、书店$(100,300)$<br>（2）家→糖果店→公交车站→电影院→消防站→宠物店→姥姥家→家<br>（3）作图见解析",
+    "answer": "（1）街心花园$(300,-100)$、书店$(100,300)$<br>（2）家→糖果店→公交车站→电影院→消防站→宠物店→姥姥家→家<br>（3）得到一个“箭头”的图形（作图见解析）",
     "analysis": "（1）根据直角坐标系直接写出街心花园和书店的坐标；<br>（2）根据题意，找出点的坐标所代表的地点，即可求解；<br>（3）根据题意，连接（2）中经过的地点，即可求解．",
     "detail": "（1）解：根据坐标系，可得，街心花园$(300,-100)$、书店$(100,300)$<br>（2）解：家→糖果店→公交车站→电影院→消防站→宠物店→姥姥家→家；<br>（3）如图所示；得到一个“箭头”的图形<br><img src=\"assets/images/ch9_2_1_g_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -154237,7 +154237,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了用方向角和距离确定物体的位置，理解确定位置需要两个元素是解答本题的关键．根据图形逐项分析即可．",
-    "detail": "解：A．医院在洋洋家北偏东$70^\\circ$方向，距离400米处，故不正确；<br>B．外婆家在医院北偏西$45^\\circ$方向，距离300米处，正确；<br>C洋洋家在医院南偏西$70^\\circ$方向，距离400米处，故不正确；<br>D．医院在外婆家南偏东$45^\\circ$方向，距离300米处，故不正确；<br>故选：B．"
+    "detail": "解：A．医院在洋洋家北偏东$70^\\circ$方向，距离400米处，故不正确；<br>B．外婆家在医院北偏西$45^\\circ$方向，距离300米处，正确；<br>C．洋洋家在医院南偏西$70^\\circ$方向，距离400米处，故不正确；<br>D．医院在外婆家南偏东$45^\\circ$方向，距离300米处，故不正确；<br>故选：B．"
   },
   {
     "id": "ch9_2_1_g_q14",
@@ -154323,16 +154323,16 @@ window.QUESTION_BANK = [
     "origNumber": 18,
     "sectionNumber": 41,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "用方向角和距离确定物体的位置、根据方位描述确定物体的位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "认真看图，仔细辨认，正确填空：<br><img src=\"assets/images/ch9_2_1_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）明明家在商场________偏________度的方向上，离在商场________；<br>（2）________在商场南偏西$45^\\circ$的方向上，离商场________；<br>（3）小芳家在商场________偏________度的方向上，离商场________；<br>（4）________在商场正东方向，离商场________.",
+    "stem": "认真看图，仔细辨认，正确填空：<br><img src=\"assets/images/ch9_2_1_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）明明家在商场________偏________度的方向上，离商场________；<br>（2）________在商场南偏西$45^\\circ$的方向上，离商场________；<br>（3）小芳家在商场________偏________度的方向上，离商场________；<br>（4）________在商场正东方向，离商场________.",
     "options": [],
     "answer": "（1）北，西50 ，600m；（2）邮局 ，400 m ，（3）北 ，东60 ，780m ，（4）学校，720m.",
     "analysis": "抓住确定物体的两大要素:方向和距离，根据图中数据，即可得出物体的确切位置.",
-    "detail": "（1）小明家在西偏北40度的方向上，离商场600米；<br>（2）邮局在南偏西45的方向上，离商场400米；<br>（3）小芳家在东偏北30度的方向上，离商场780米；<br>（4）学校在正东方，离商场720米.<br>故答案为: （1）北，西50 ，600m；（2）邮局 ，400 m ，（3）北 ，东60 ，780m ，（4）学校，720m."
+    "detail": "（1）明明家在北偏西50度的方向上，离商场600米；<br>（2）邮局在南偏西45的方向上，离商场400米；<br>（3）小芳家在北偏东60度的方向上，离商场780米；<br>（4）学校在正东方，离商场720米.<br>故答案为: （1）北，西50 ，600m；（2）邮局 ，400 m ，（3）北 ，东60 ，780m ，（4）学校，720m."
   },
   {
     "id": "ch9_2_1_g_q19",
@@ -154396,11 +154396,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "实际问题中用坐标表示位置、用方向角和距离确定物体的位置、根据方位描述确定物体的位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "如图，杭州亚运会数字火炬手$AA$和吉祥物琼琮$B$、宸宸$C$、莲莲$D$在$5\\times 5$的方格$($每小格边长为$1m)$上沿着网格线运动$.$数字火炬手从$A$处出发去寻找$B$、$C$、$D$处的吉祥物，规定：向上向右走为正，向下向左走为负，如果从$A$到$B$记为：$A\\rightarrow B(+1,+4)$，从$B$到$A$记为：$B\\rightarrow A(-1,-4)$，其中第一个数表示左右方向，第二个数表示上下方向，那么图中：<br><img src=\"assets/images/ch9_2_1_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）$A\\rightarrow C($______，______$)$；$B\\rightarrow C($______，______$)$；$C\\rightarrow$ ______$(-3,-4)$；<br>（2）若数字火炬手的行走路线为$A\\rightarrow B\\rightarrow C\\rightarrow D$，则数字火炬手走过的路程为______m；<br>（3）若数字火炬手从$A$处去寻找最后一棒火炬手汪顺的行走路线依次为$(+2,+2)$，$(+2,-1)$，$(-2,+3)$，$(-1,-2)$，请在图中标出最后一棒火炬手汪顺的位置$E$点．",
+    "stem": "如图，杭州亚运会数字火炬手$A$和吉祥物琮琮$B$、宸宸$C$、莲莲$D$在$5\\times 5$的方格$($每小格边长为$1m)$上沿着网格线运动$.$数字火炬手从$A$处出发去寻找$B$、$C$、$D$处的吉祥物，规定：向上向右走为正，向下向左走为负，如果从$A$到$B$记为：$A\\rightarrow B(+1,+4)$，从$B$到$A$记为：$B\\rightarrow A(-1,-4)$，其中第一个数表示左右方向，第二个数表示上下方向，那么图中：<br><img src=\"assets/images/ch9_2_1_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）$A\\rightarrow C($______，______$)$；$B\\rightarrow C($______，______$)$；$C\\rightarrow$ ______$(-3,-4)$；<br>（2）若数字火炬手的行走路线为$A\\rightarrow B\\rightarrow C\\rightarrow D$，则数字火炬手走过的路程为______m；<br>（3）若数字火炬手从$A$处去寻找最后一棒火炬手汪顺的行走路线依次为$(+2,+2)$，$(+2,-1)$，$(-2,+3)$，$(-1,-2)$，请在图中标出最后一棒火炬手汪顺的位置$E$点．",
     "options": [],
     "answer": "（1）$+3$ ，$+4$；$+2$，0；$A$；<br>（2）10；<br>（3）作图见解析",
     "analysis": "本题考查了坐标确定位置，读懂题目信息，理解标记的两个数的实际意义是解题的关键．<br>（1）根据标记的第一个数字表示左、右方向，第二个数字表示上、下方向依次写出即可；<br>（2）根据运动路线列式计算即可得解；<br>（3）在图中依次表示出各位置，然后确定出点$E$的位置即可．",
-    "detail": "（1）解：根据题中的新定义得：$A\\rightarrow D(+3,+4)$，$B\\rightarrow C(+2,0)$，$C\\rightarrow A(-3,-4)$；<br>（2）解：若数字火炬手的行走路线为$A\\rightarrow B\\rightarrow C\\rightarrow D$，则数字火炬手走过的路程为$|+1|+|+4|+|+2|+|0|+|+1|+|-2|=10m$．<br>（3）<br>如图所示，点$E$为火炬手汪顺的位置．<br><img src=\"assets/images/ch9_2_1_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "（1）解：根据题中的新定义得：$A\\rightarrow C(+3,+4)$，$B\\rightarrow C(+2,0)$，$C\\rightarrow A(-3,-4)$；<br>（2）解：若数字火炬手的行走路线为$A\\rightarrow B\\rightarrow C\\rightarrow D$，则数字火炬手走过的路程为$|+1|+|+4|+|+2|+|0|+|+1|+|-2|=10m$．<br>（3）<br>如图所示，点$E$为火炬手汪顺的位置．<br><img src=\"assets/images/ch9_2_1_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch9_2_1_g_q23",
@@ -154413,11 +154413,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用有序数对表示位置、根据方位描述确定物体的位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "如果下面每个小正方形的对角线长$200m$，请按要求填一填，画一画．<br><img src=\"assets/images/ch9_2_1_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）学校的位置用数对表示是 （ ， ）；公园的位置是$(8,3)$，请在图中标出公园的位置；<br>（2）学校东偏北$45^\\circ$方向$600m$处是小桥，请在图中标出小桥的位置；<br>（3）公园位于小桥的      偏       $45^\\circ$方向上，距离是       $m$．",
+    "stem": "如果下面每个小正方形的对角线长$200m$，请按要求填一填，画一画．<br><img src=\"assets/images/ch9_2_1_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）学校的位置用数对表示是 （ ， ）；公园的位置是$(8,3)$，请在图中标出公园的位置；<br>（2）学校东偏北$45^\\circ$方向$600m$处是小桥，请在图中标出小桥的位置；<br>（3）公园位于小桥的 ______ 偏 ______ $45^\\circ$方向上，距离是 ______ $m$．",
     "options": [],
-    "answer": "（1）$(3,2)$，<br>如图：<br><img src=\"assets/images/ch9_2_1_g_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）<br>如图：<br><img src=\"assets/images/ch9_2_1_g_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）东，南（或南，东），$400$．",
+    "answer": "（1）$(3,2)$（作图见解析）<br>（2）作图见解析<br>（3）东，南（或南，东），$400$",
     "analysis": "本题考查了学生对数对位置的掌握与应用．<br>（1）从图上即可得出学校的位置；<br>（2）根据题干描述在图上标出小桥的位置即可；<br>（3）从第二小题得到的图上，即可判断出公园位于小桥位置．",
-    "detail": "（1）解：学校的位置用数对表示是$(3,2)$，公园的位置是$(8,3)$<br>（2）解：∵小桥在学校东偏北$45^\\circ$方向$600m$处，<br>∴用数对表示小桥的位置为：$(6,5)$，<br>（3）解：如图可知，<br><img src=\"assets/images/ch9_2_1_g_q23_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则公园位于小桥的东偏南或南偏东$45^\\circ$方向上，距离是$400m$．"
+    "detail": "（1）解：学校的位置用数对表示是$(3,2)$，公园的位置是$(8,3)$，如图所示：<br><img src=\"assets/images/ch9_2_1_g_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：∵小桥在学校东偏北$45^\\circ$方向$600m$处，<br>∴用数对表示小桥的位置为$(6,5)$，如图所示：<br><img src=\"assets/images/ch9_2_1_g_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：由图可知，公园位于小桥的东偏南（或南偏东）$45^\\circ$方向上，距离是$400m$．"
   },
   {
     "id": "ch9_2_1_t_q1",
@@ -154533,7 +154533,7 @@ window.QUESTION_BANK = [
     "stem": "如图，小球起始时位于$(3,0)$处，沿图中所示方向击球，小球在球桌上的运动轨迹如图所示．如果小球起始时位于$(1,0)$处，仍按原来的方向击球，小球第1次碰到球桌边时，小球的位置是$(0,1)$，那么小球第2025次碰到球桌边时，小球的位置是________．<br><img src=\"assets/images/ch9_2_1_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$(7,0)$",
-    "analysis": "本题考查坐标位置，根据题意，可以画出相应的图形，然后即可发现点所在的位置变化特点，即可得到小球第2023次碰到球桌边时，小球的位置．解答本题的关键是明确题意，发现点的坐标位置的变化特点，利用数形结合的思想解答．",
+    "analysis": "本题考查坐标位置，根据题意，可以画出相应的图形，然后即可发现点所在的位置变化特点，即可得到小球第2025次碰到球桌边时，小球的位置．解答本题的关键是明确题意，发现点的坐标位置的变化特点，利用数形结合的思想解答．",
     "detail": "解：如图，小球第一次碰到球桌边时，小球的位置是$(0,1)$<br>小球第二次碰到球桌边时，小球的位置是$(3,4)$<br>小球第三次碰到球桌边时，小球的位置是$(7,0)$<br>小球第四次碰到球桌边时，小球的位置是$(8,1)$<br>小球第五次碰到球桌边时，小球的位置是$(5,4)$<br>小球第六次碰到球桌边时，小球的位置是$(1,0)$<br>……<br><img src=\"assets/images/ch9_2_1_t_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$2025\\div 6=337⋯3$<br>∴小球第2025次碰到球桌边时，小球的位置是$(7,0)$<br>故答案为：$(7,0)$．"
   },
   {
@@ -154549,9 +154549,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "某市的局部区域示意图如图所示，其中每个小正方形的边长均为1个单位长度．<br><img src=\"assets/images/ch9_2_1_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请以广场为原点，以正东方向为$x$轴的正方向，建立平面直角坐标系；<br>（2）在（1）的前提下，<br>①写出博物馆的坐标；<br>②若公园的坐标为$(-4,-4)$，请在图中标出公园的位置．<br>（3）若超市与图书馆所在的直线为$l$，大剧院到直线$l$的距离是多少个单位长度？",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）①博物馆的坐标为$(3,-1)$，<br>②$\\because$公园的坐标为$(-4,-4)$，<br>$\\therefore$公园在第三象限，如图所示；<br><img src=\"assets/images/ch9_2_1_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）大剧院到直线$l$的距离是4个单位长度",
-    "analysis": "本题主要考查了直角坐标系，直角坐标系的各个象限内的点的坐标特征及点到直线的距离，正确理解每个知识点是解题的关键．<br>（1）根据题目要求建立直角坐标系即可；<br>（2）根据直角坐标系中象限内的点的坐标特征回答问题①②即可．第一象限$(+,+)$，第二象限$(-,+)$，第三象限$(-,-)$，第四象限$(+,-)$；<br>（３）根据点到直线的距离定义回答即可．",
-    "detail": "（1）<br>如图建立直角坐标系，<br><img src=\"assets/images/ch9_2_1_t_q7_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）①$\\because$博物馆在第四象限，<br>$\\therefore$博物馆的坐标为$(3,-1)$；<br>② 略$\\because$<br>（3）如图，$\\because$超市与图书馆所在的直线为$l$，<br>$\\therefore$大剧院到直线$l$的距离是4个单位长度"
+    "answer": "（1）作图见解析<br>（2）①博物馆的坐标为$(3,-1)$；②作图见解析<br>（3）大剧院到直线$l$的距离是4个单位长度",
+    "analysis": "本题主要考查了直角坐标系，直角坐标系的各个象限内的点的坐标特征及点到直线的距离，正确理解每个知识点是解题的关键．<br>（1）根据题目要求建立直角坐标系即可；<br>（2）根据直角坐标系中象限内的点的坐标特征回答问题①②即可．第一象限$(+,+)$，第二象限$(-,+)$，第三象限$(-,-)$，第四象限$(+,-)$；<br>（3）根据点到直线的距离定义回答即可．",
+    "detail": "（1）<br>如图建立直角坐标系，<br><img src=\"assets/images/ch9_2_1_t_q7_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）①$\\because$博物馆在第四象限，<br>$\\therefore$博物馆的坐标为$(3,-1)$；<br>②$\\because$公园的坐标为$(-4,-4)$，$\\therefore$公园在第三象限，标出公园位置如图所示：<br><img src=\"assets/images/ch9_2_1_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）如图，$\\because$超市与图书馆所在的直线为$l$，<br>$\\therefore$大剧院到直线$l$的距离是4个单位长度"
   },
   {
     "id": "ch9_2_1_t_q8",
@@ -154566,7 +154566,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "小明通过查阅资料了解到老北京城一些地点的分布示意图．<br><img src=\"assets/images/ch9_2_1_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在图中，分别以正东、正北方向为$x$轴、$y$轴的正方向建立平面直角坐标系，如果表示东直门的点的坐标为$(3.5,4)$，表示宣武门的点的坐标为$(-2,-1)$，那么坐标原点所在的位置是______；<br>（2）请建立与（1）不同的平面直角坐标系，并写出故宫和崇文门的点坐标．",
     "options": [],
-    "answer": "（1）天安门<br>（2）故宫和崇文门的坐标分别为$(2,2)$，$(4,0)$",
+    "answer": "（1）天安门<br>（2）以宣武门为原点，故宫和崇文门的坐标分别为$(2,2)$，$(4,0)$（答案不唯一）",
     "analysis": "本题主要考查了确定出原点、x轴，y轴的位置．<br>（1）由东直门的坐标和宣武门的坐标，可以确定出每格表示的长度，再进一步确定坐标原点位置；<br>（2）以宣武门为坐标原点，分别以正东、正北方向为$x$轴、$y$轴的正方向建立平面直角坐标系，再进一步确定故宫和崇文门的点坐标．",
     "detail": "（1）解：建立平面直角坐标系如图．<br><img src=\"assets/images/ch9_2_1_t_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>坐标原点所在的位置是天安门，<br>故答案为：天安门；<br>（2）解：如图，以宣武门为坐标原点，分别以正东、正北方向为$x$轴、$y$轴的正方向建立平面直角坐标系，则故宫和崇文门的坐标分别为$(2,2)$，$(4,0)$（答案不唯一）．<br><img src=\"assets/images/ch9_2_1_t_q8_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">．"
   },
@@ -154598,9 +154598,9 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "实际问题中用坐标表示位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "小强放学后，先向东走了300米，再向北走路200米，到书店A买了一本书，然后向西走了500米，再向南走了100米，到快餐店B买了零食，又向南走了400米，再向东走了800米，回到他家C，如图，以学校为原点建立坐标系，图中的每个单位长度表示100米．<br><img src=\"assets/images/ch9_2_1_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请在图中的坐标系中标出A，B，C的位置，并写出A，B，C三点的坐标；<br>（2）如果超市D的坐标为（－1，－3），邮局E的坐标为（4，2），请在图中标出超市和邮局的位置；<br>（3）请求出小强家到超市的实际距离．",
+    "stem": "小强放学后，先向东走了300米，再向北走了200米，到书店A买了一本书，然后向西走了500米，再向南走了100米，到快餐店B买了零食，又向南走了400米，再向东走了800米，回到他家C，如图，以学校为原点建立坐标系，图中的每个单位长度表示100米．<br><img src=\"assets/images/ch9_2_1_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请在图中的坐标系中标出A，B，C的位置，并写出A，B，C三点的坐标；<br>（2）如果超市D的坐标为（－1，－3），邮局E的坐标为（4，2），请在图中标出超市和邮局的位置；<br>（3）请求出小强家到超市的实际距离．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）作图见解析<br>（3）700",
+    "answer": "（1）作图见解析；$A(3,2)$，$B(-2,1)$，$C(6,-3)$<br>（2）作图见解析<br>（3）700m",
     "analysis": "（1）利用小强所走路线可在坐标系中可标出A，B，C的位置，然后根据各象限点的坐标特征写出A，B，C三点的坐标；<br>（2）利用D和E点坐标标出超市和邮局的位置；<br>（3）求出CD的长即可得到小强家到超市的实际距离．",
     "detail": "（1）如图所示，A(3,2)，B(－2,1)，C(6，－3)<br>（2）如图；<br><img src=\"assets/images/ch9_2_1_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）CD=700，所以小强家到超市的实际距离为700m．"
   },
@@ -154617,7 +154617,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "如图中标明了小英家附近的一些地方，以小英家为坐标原点建立如图所示的坐标系．<br><img src=\"assets/images/ch9_2_1_t_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）写出汽车站和消防站的坐标；<br>（2）某星期日早晨，小英同学从家里出发，沿$(3$，$2)\\rightarrow (3$，$-1)\\rightarrow (0$，$-1)\\rightarrow (-1$，$-2)\\rightarrow (-3$，$-1)$的路线转了一下，又回到家里，写出路上她经过的地方．",
     "options": [],
-    "answer": "（1）汽车站（1，1），消防站（2，﹣2）；（2）（2）小英经过的地方：游乐场，公园，姥姥家，宠物店，邮局．",
+    "answer": "（1）汽车站（1，1），消防站（2，﹣2）；（2）小英经过的地方：游乐场，公园，姥姥家，宠物店，邮局．",
     "analysis": "（1）根据平面直角坐标系直接写出坐标即可；（2）根据平面直角坐标系找出各点对应的位置，然后写出经过的地方．",
     "detail": "（1）汽车站（1，1），消防站（2，﹣2）；<br>（2）小英经过的地方：游乐场，公园，姥姥家，宠物店，邮局．"
   },
@@ -154732,11 +154732,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据方位描述确定物体的位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "按要求画图形，并填一填．<br><img src=\"assets/images/ch9_2_1_t_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在☆的东南面画△；<br>（2）在☆的西面画□；<br>（3）在☆的东北面画○；<br>（4）<img src=\"assets/images/ch9_2_1_t_q17_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">在☆的（　　）面，☆在<img src=\"assets/images/ch9_2_1_t_q17_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">的（　　）面．",
+    "stem": "按要求画图形，并填一填．<br><img src=\"assets/images/ch9_2_1_t_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在☆的东南面画△；<br>（2）在☆的西面画□；<br>（3）在☆的东北面画○；<br>（4）皮球在☆的（　　）面，☆在皮球的（　　）面．",
     "options": [],
-    "answer": "西北     东南",
+    "answer": "（1）–（3）作图见解析；（4）西北，东南",
     "analysis": "依据地图上的方向辨别方法，即“上北下南，左西右东”，以及图上标注的其他信息，即可进行填写．",
-    "detail": "解：（1）在☆的东南面画△如，下图所示；<br><img src=\"assets/images/ch9_2_1_t_q17_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）在☆的西面画□，如图所示；<br>（3）在☆的东北面画○，如图所示；<br>（4）<img src=\"assets/images/ch9_2_1_t_q17_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">在☆的西北面，☆在<img src=\"assets/images/ch9_2_1_t_q17_img6.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">的东南面．<br>故答案为：西北，东南．"
+    "detail": "解：（1）在☆的东南面画△，如下图所示；<br><img src=\"assets/images/ch9_2_1_t_q17_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）在☆的西面画□，如图所示；<br>（3）在☆的东北面画○，如图所示；<br>（4）皮球在☆的西北面，☆在皮球的东南面．<br>故答案为：西北，东南．"
   },
   {
     "id": "ch9_2_1_t_q18",
@@ -154744,14 +154744,14 @@ window.QUESTION_BANK = [
     "origNumber": 18,
     "sectionNumber": 64,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "根据方位描述确定物体的位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "如图，一只甲虫在$5\\times 5$的方格（每小格边长为1）上沿着网格线运动．它从A处出发去看望B．C．D处的其它甲虫，规定：向上向右走为正，向下向左走为负、如果从A到B记为：$A\\rightarrow B(+1,+4)$，从B到A记为：$B\\rightarrow A(-1,-4)$，其中第一个数表示左右方向，第二个数表示上下方向．<br><img src=\"assets/images/ch9_2_1_t_q18_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）图中$A\\rightarrow C$(       ，       )，$B\\rightarrow C$(       ，       )，$C\\rightarrow$       ($+1$，       )；<br>（2）若图中另有两个格点M．N，且$M\\rightarrow A(3-a,b-4)$，$M\\rightarrow N(5-a,b-2)$，则$N\\rightarrow A$应记为       ．",
+    "stem": "如图，一只甲虫在$5\\times 5$的方格（每小格边长为1）上沿着网格线运动．它从A处出发去看望B．C．D处的其它甲虫，规定：向上向右走为正，向下向左走为负、如果从A到B记为：$A\\rightarrow B(+1,+4)$，从B到A记为：$B\\rightarrow A(-1,-4)$，其中第一个数表示左右方向，第二个数表示上下方向．<br><img src=\"assets/images/ch9_2_1_t_q18_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）图中$A\\rightarrow C$( ______ ， ______ )，$B\\rightarrow C$( ______ ， ______ )，$C\\rightarrow$ ______ ($+1$， ______ )；<br>（2）若图中另有两个格点M、N，且$M\\rightarrow A(3-a,b-4)$，$M\\rightarrow N(5-a,b-2)$，则$N\\rightarrow A$应记为 ______ ．",
     "options": [],
-    "answer": "$+3$ $+4$ $+2$ $0$ $D$ $-2$ $(-2,-2)$",
+    "answer": "（1）$+3$，$+4$；$+2$，$0$；$D$，$-2$；（2）$(-2,-2)$",
     "analysis": "（1）根据向上向右走均为正，向下向左走均为负分别写出各点的坐标即可；<br>（2）根据已知条件，可知$5-a-(3-a)=2$，$b-2-(b-4)=2$，从而得到点$A$向右走$2$个格点，向上走$2$个格点到点$N$，反过来即可得到答案．",
     "detail": "解：（1）∵规定：向上向右走为正，向下向左走为负<br>∴$A\\rightarrow C$记为$(+3,+4)$，$B\\rightarrow C$记为$(+2,0)$，$C\\rightarrow D$记为$(+1,-2)$；<br>（2）∵$M\\rightarrow A(3-a,b-4)$，$M\\rightarrow N(5-a,b-2)$<br>∴$5-a-(3-a)=2$，$b-2-(b-4)=2$<br>∴点$A$向右走$2$个格点，向上走$2$个格点到点$N$<br>∴$N\\rightarrow A$应记为$(-2,-2)$．<br>故答案是：（1）$+3$，$+4$，$+2$，$0$，$D$，$-2$；（2）$(-2,-2)$"
   },
@@ -154785,9 +154785,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.1 用坐标表示地理位置",
     "stem": "107路公交车线路运行图如下：<br><img src=\"assets/images/ch9_2_1_t_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）107路公交车从起始站出发，向______行______$km$到达农场，再向______偏______ ______度方向行______$km$到达公园．<br>（2）由市民广场向______方向行______$km$到达政府大楼，再向______偏______ ______度方向行________$km$到达体育馆．<br>（3）107路公交车从体育馆向南偏东$30^\\circ$的方向行$2km$到达终点站．请在图中画出终点站的位置．",
     "options": [],
-    "answer": "（1）正东方向，$1$，北，东，$50$，$1.6$<br>（2）正南，$1.4$，北，东，$60$，$3$<br>（3）<br>终点站位置如图：<br><img src=\"assets/images/ch9_2_1_t_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "answer": "（1）正东方向，$1$，北，东，$50$，$1.6$<br>（2）正南，$1.4$，北，东，$60$，$3$<br>（3）作图见解析",
     "analysis": "本题考查的是根据方向和距离，确定物体的位置；<br>（1）依据图上标注的各种信息，以及地图上的方向辨别方法“上北下南，左西右东”就可以直接填写答案；<br>（2）依据图上标注的各种信息，以及地图上的方向辨别方法“上北下南，左西右东”就可以直接填写答案；<br>（3）先计算体育馆到终点站的图上距离：$2\\div 1=2$（厘米），再依据距离和方向确定终点站的位置即可；",
-    "detail": "（1）解： 107路公交车从起始站出发，向正东方向行$1km$到达农场，再向北偏东$50^\\circ$方向行$1.6km$到达公园，<br>（2）解：由市民广场向正南方向行$1.4km$到达政府大楼，再向北偏东$60^\\circ$方向行$3km$到达体育馆；<br>（3）解：图上距离：$2\\div 1=2(cm)$；"
+    "detail": "（1）解： 107路公交车从起始站出发，向正东方向行$1km$到达农场，再向北偏东$50^\\circ$方向行$1.6km$到达公园，<br>（2）解：由市民广场向正南方向行$1.4km$到达政府大楼，再向北偏东$60^\\circ$方向行$3km$到达体育馆；<br>（3）解：图上距离：$2\\div 1=2(cm)$，终点站位置如图所示：<br><img src=\"assets/images/ch9_2_1_t_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch9_2_1_t_q21",
@@ -154800,7 +154800,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "实际问题中用坐标表示位置、根据方位描述确定物体的位置",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "（1）用数对表示出下面地点的位置．<br>学校：（       ，       ）；公园：（       ，       ）<br>（2）小明家在学校以西100米，再往北200米处；小红家在学校以东300米处．在图中1分别标出他们两家的位置．<br><img src=\"assets/images/ch9_2_1_t_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "（1）用数对表示出下面地点的位置．<br>学校：（       ，       ）；公园：（       ，       ）<br>（2）小明家在学校以西100米，再往北200米处；小红家在学校以东300米处．在图中分别标出他们两家的位置．<br><img src=\"assets/images/ch9_2_1_t_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "（1）$(3,3),(5,1)$；<br>（2）作图见解析",
     "analysis": "（1）由图中表格，即可得到答案；<br>（2）根据题意，在图中表示出位置即可．",
@@ -154820,8 +154820,8 @@ window.QUESTION_BANK = [
     "stem": "如图，是一个简单的平面示意图，已知OA＝2km，OB＝6km，OC＝BD＝4km，点E为OC的中点，回答下列问题：<br><img src=\"assets/images/ch9_2_1_t_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><br>（1）由图可知，高铁站在小明家南偏西65°方向6km处．请类似这种方法用方向与距离描述学校、博物馆相对于小明家的位置；<br>（2）图中到小明家距离相同的是哪些地方？<br>（3）若小强家在小明家北偏西60°方向2km处，请在图中标出小强家的位置．",
     "options": [],
     "answer": "（1）学校在小明家北偏东45°方向2km处，博物馆在小明家南偏东50°方向4 km处<br>（2）图中到小明家距离相同的是学校和公园和影院<br>（3）作图见解析",
-    "analysis": "（1）由图可知，学校在小明家北偏东45°方向2km处，博物馆在小明家南偏东50方向4km处；<br>（2）观察图形，根据OA， OE， OD的长度及图中各角度，即可得出结论．<br>（3）作北偏西60°角，取OE = 2即可．",
-    "detail": "（1）解：学校在小明家北偏东45°方向2km处，博物馆在小明家南偏东50°方向4 km处；<br>（2）图中到小明家距离相同的是学校和公园和影院；<br>（3）<br>如图，点F即为小强家．<br><img src=\"assets/images/ch9_2_1_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "analysis": "（1）由图可知，学校在小明家北偏东45°方向2km处，博物馆在小明家南偏东50°方向4km处；<br>（2）观察图形，根据OA， OE， OD的长度及图中各角度，即可得出结论．<br>（3）作北偏西60°角，取OF = 2即可．",
+    "detail": "（1）解：学校在小明家北偏东45°方向2km处，博物馆在小明家南偏东50°方向4 km处；<br>（2）∵$OA=2km$，点E为OC中点，∴$OE=\\frac{1}{2}OC=2km$；又$OD=OB-BD=6-4=2km$，∴图中到小明家距离相同的是学校、公园和影院；<br>（3）<br>如图，点F即为小强家．<br><img src=\"assets/images/ch9_2_1_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch9_2_1_t_q23",
@@ -154834,11 +154834,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据方位描述确定物体的位置、行程问题(一元一次方程的应用)",
     "chapter": "9.2.1 用坐标表示地理位置",
-    "stem": "某部队在大西北戈壁滩上进行军事演习，部队司令部把部队分为“蓝军”、“黄军”两方．蓝军的指挥所在$A$地，黄军的指挥所在$B$地，$A$地在$B$地的正西边（如图）．部队司令部在$C$地．$C$在$A$的北偏东$60^\\circ$方向上、在$B$的北偏东$30^\\circ$方向上．<br>（1）$\\angle BAC$=______°；<br>（2）请在图中确定（画出）$C$的位置，标出字母$C$；<br>（3）演习前，司令部要蓝军、黄军派人到$C$地汇报各自的准备情况．黄军一辆吉普车从$B$地出发、蓝军一部越野车在吉普车出发3分钟后从$A$地出发，它们同时到达$C$地．已知吉普车行驶了18分钟．$A$到$C$的距离是$B$到$C$的距离的1.7倍．越野车速度比吉普车速度的2倍多4千米．求越野车、吉普车的速度及$B$地到$C$地的距离（速度单位用：千米/时）．<br><img src=\"assets/images/ch9_2_1_t_q23_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "某部队在大西北戈壁滩上进行军事演习，部队司令部把部队分为“蓝军”、“黄军”两方．蓝军的指挥所在$A$地，黄军的指挥所在$B$地，$A$地在$B$地的正西边（如图）．部队司令部在$C$地．$C$在$A$的北偏东$60^\\circ$方向上、在$B$的北偏东$30^\\circ$方向上．<br>（1）$\\angle BAC$=______°；<br>（2）请在图中确定（画出）$C$的位置，标出字母$C$；<br>（3）演习前，司令部要蓝军、黄军派人到$C$地汇报各自的准备情况．黄军一辆吉普车从$B$地出发、蓝军一部越野车在吉普车出发3分钟后从$A$地出发，它们同时到达$C$地．已知吉普车行驶了18分钟．$A$到$C$的距离是$B$到$C$的距离的1.7倍．越野车速度比吉普车速度的2倍多4千米/时．求越野车、吉普车的速度及$B$地到$C$地的距离（速度单位用：千米/时）．<br><img src=\"assets/images/ch9_2_1_t_q23_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "（1）$30^\\circ$；<br>（2）作图见解析<br>（3）越野车为204千米/时、吉普车的速度为100千米/时，$B$地到$C$地的距离为30千米.",
+    "answer": "（1）30；<br>（2）作图见解析<br>（3）越野车为204千米/时、吉普车的速度为100千米/时，$B$地到$C$地的距离为30千米.",
     "analysis": "（1）由方位角的知识即可求解；<br>（2）根据题意画出方位角，交点即为C点位置；<br>（3）设吉普车的速度为x千米/时，则越野车的速度为（2x+4）千米/时，B到C距离为$\\frac{18}{60}x$千米，A到C的距离为$1.7\\times \\frac{18}{60}x$千米，根据“越野车在吉普车出发3分钟后从$A$地出发，它们同时到达$C$地”找到等量关系列出方程即可求解.",
-    "detail": "（1）由题意可知：$\\angle BAC=90^\\circ-60^\\circ=30^\\circ,$<br>故答案为：$30^\\circ$；<br>（2）如图所示，点C即为所求.<br><img src=\"assets/images/ch9_2_1_t_q23_img2.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）设吉普车的速度为x千米/时，则越野车的速度为（2x+4）千米/时，B到C距离为$\\frac{18}{60}x$千米，A到C的距离为$1.7\\times \\frac{18}{60}x$千米，<br>由题意，得$1.7\\times \\frac{18}{60}x$=（2x+4）$\\times \\frac{18-3}{60}$，<br>解得x=100，<br>2x+4=204，$\\frac{18}{60}x$=30，<br>答：越野车为204千米/时、吉普车的速度为100千米/时，$B$地到$C$地的距离为30千米."
+    "detail": "（1）由题意可知：$\\angle BAC=90^\\circ-60^\\circ=30^\\circ,$<br>故答案为：30；<br>（2）如图所示，点C即为所求.<br><img src=\"assets/images/ch9_2_1_t_q23_img2.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）设吉普车的速度为x千米/时，则越野车的速度为（2x+4）千米/时，B到C距离为$\\frac{18}{60}x$千米，A到C的距离为$1.7\\times \\frac{18}{60}x$千米，<br>由题意，得$1.7\\times \\frac{18}{60}x$=（2x+4）$\\times \\frac{18-3}{60}$，<br>解得x=100，<br>2x+4=204，$\\frac{18}{60}x$=30，<br>答：越野车为204千米/时、吉普车的速度为100千米/时，$B$地到$C$地的距离为30千米."
   },
   {
     "id": "ch9_2_2_b_q1",
@@ -154914,9 +154914,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "$\\triangle ABC$在平面直角坐标系的位置如图．将$\\triangle ABC$向左平移4个单位长度得到$\\triangle A_{1}B_{1}C_{1}$，$A_{1},B_{1},C_{1}$分别为A，B，C的对应点．<br><img src=\"assets/images/ch9_2_2_b_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出$\\triangle A_{1}B_{1}C_{1}$；<br>（2）直接写出$A_{1}$的坐标．",
     "options": [],
-    "answer": "（1）<br>$\\triangle A_{1}B_{1}C_{1}$为所作：<br><img src=\"assets/images/ch9_2_2_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$(-1,3)$",
+    "answer": "（1）作图见解析<br>（2）$(-1,3)$",
     "analysis": "本题考查了作图-平移变换：确定平移后图形的基本要素有两个：平移方向、平移距离．作图时要先找到图形的关键点，分别把这几个关键点按照平移的方向和距离确定对应点后，再顺次连接对应点即可得到平移后的图形．<br>（1）（2）先利用点的坐标平移规律写出点$A_{1},B_{1},C_{1}$的坐标，然后描点即可．",
-    "detail": "（1）解：由图可知，$\\triangle ABC$三个顶点的坐标分别为$A(3,3),B(1,1),C(4,1),$<br>向左平移4个单位后，对应顶点$A_{1},B_{1},C_{1}$的坐标分别为$(-1,3),(-3,1),(0,1)$，描出这三个点，连线，<br>（2）点$A_{1}$的坐标为$(-1,3)$．"
+    "detail": "（1）解：由图可知，$\\triangle ABC$三个顶点的坐标分别为$A(3,3),B(1,1),C(4,1),$<br>向左平移4个单位后，对应顶点$A_{1},B_{1},C_{1}$的坐标分别为$(-1,3),(-3,1),(0,1)$，描出这三个点并顺次连线，如图所示：<br><img src=\"assets/images/ch9_2_2_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）点$A_{1}$的坐标为$(-1,3)$．"
   },
   {
     "id": "ch9_2_2_b_q5",
@@ -155050,7 +155050,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$(1,-2)$",
     "analysis": "根据坐标的平移变换规律，把得到的点倒推即可求解．",
-    "detail": "解：由题意得：<br>点$B(-1,1)$，先向由平移2个单位，得到$(1,1)$，<br>再向下平移3个单位，得到$(1,-2)$，<br>故答案为：$(1,-2)$．"
+    "detail": "解：由题意得：<br>点$B(-1,1)$，先向右平移2个单位，得到$(1,1)$，<br>再向下平移3个单位，得到$(1,-2)$，<br>故答案为：$(1,-2)$．"
   },
   {
     "id": "ch9_2_2_b_q12",
@@ -155080,9 +155080,9 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "由平移方式确定点的坐标、已知点平移前后的坐标，判断平移方式、坐标与图形、平移(作图)",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "在平面直角坐标系中，A、B、C三点的坐标分别为$(-6,7)、(-3,0)、(0,3)$．<br><img src=\"assets/images/ch9_2_2_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出$\\triangle ABC$；<br>（2）在$\\triangle ABC$中，点C经过平移后的对应点为$C'(5,4)$，将$\\triangle ABC$作同样的平移得到$\\triangle A'B'C'$，画出平移后的$\\triangle A'B'C'$，并写出点$A',B'$的坐标；<br>（3）$P(-3,m)$为$\\triangle ABC$中一点，将点P向右平移4个单位后，再向下平移6个单位得到点$Q(n,-3)$，则$m$=             ，$n$=______．",
+    "stem": "在平面直角坐标系中，A、B、C三点的坐标分别为$(-6,7)、(-3,0)、(0,3)$．<br><img src=\"assets/images/ch9_2_2_b_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出$\\triangle ABC$；<br>（2）在$\\triangle ABC$中，点C经过平移后的对应点为$C'(5,4)$，将$\\triangle ABC$作同样的平移得到$\\triangle A'B'C'$，画出平移后的$\\triangle A'B'C'$，并写出点$A',B'$的坐标；<br>（3）$P(-3,m)$为$\\triangle ABC$中一点，将点P向右平移4个单位后，再向下平移6个单位得到点$Q(n,-3)$，则$m=$ ______ ，$n=$ ______ ．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）作图见解析<br>（3）3，1",
+    "answer": "（1）作图见解析<br>（2）作图见解析；$A'(-1,8)$，$B'(2,1)$<br>（3）3，1",
     "analysis": "本题主要考查了坐标与图形变化—平移，坐标与图形：<br>（1）在坐标系中找到A、B、C的位置，即可作图解答；<br>（2）找到点A，B，C的对应点$A',B',C'$，即可解答；<br>（3）根据“上加下减，左减右加”的平移规律，再结合P、Q两点的坐标即可分别求出m、n．",
     "detail": "（1）如图，$\\triangle ABC$即为所求；<br>（2）<br>如图，$\\triangle A'B'C'$即为所求；<br>∴$A'(-1,8),B'(2,1)$；<br><img src=\"assets/images/ch9_2_2_b_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：∵$P(-3,m)$为$\\triangle ABC$中一点，将点P向右平移4个单位后，再向下平移6个单位得到点$Q(n,-3)$，<br>∴$-3+4=n,m-6=-3$，<br>∴$m=3,n=1$．<br>故答案为：3，1．"
   },
@@ -155097,11 +155097,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "已知平移后的坐标求原坐标、写出直角坐标系中点的坐标、利用网格求三角形面积、平移(作图)",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "如图，先将三角形$ABC$向左平移$3$个单位长度，再向下平移$2$个单位长度，得到三角形$A_{1}B_{1}C_{1}$．<br><img src=\"assets/images/ch9_2_2_b_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出三角形$A_{1}B_{1}C_{1}$<br>（2）已知三角形$ABC$内部一点$P$的坐标为$(a,b)$，若点$P$随三角形$ABC$一起平移，平移后点$P$的对应点$P_{1}$的坐标为$(-2,1)$，请求出$a$，$b$的值；<br>（3）求三角形$ABC$面积；<br>（4）设线段$A_{1}C_{1}$与$x$轴的交点为$D$，则点$D$的坐标为          ．",
+    "stem": "如图，先将三角形$ABC$向左平移$3$个单位长度，再向下平移$2$个单位长度，得到三角形$A_{1}B_{1}C_{1}$．<br><img src=\"assets/images/ch9_2_2_b_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出三角形$A_{1}B_{1}C_{1}$<br>（2）已知三角形$ABC$内部一点$P$的坐标为$(a,b)$，若点$P$随三角形$ABC$一起平移，平移后点$P$的对应点$P_{1}$的坐标为$(-2,1)$，请求出$a$，$b$的值；<br>（3）求三角形$ABC$面积；<br>（4）设线段$A_{1}C_{1}$与$x$轴的交点为$D$，则点$D$的坐标为 ______ ．",
     "options": [],
-    "answer": "（1）<br><img src=\"assets/images/ch9_2_2_b_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$a=1$，$b=3$<br>（3）$\\frac{21}{2}$<br>（4）$(-\\frac{13}{4},0)$",
+    "answer": "（1）作图见解析<br>（2）$a=1$，$b=3$<br>（3）$\\frac{21}{2}$<br>（4）$(-\\frac{13}{4},0)$",
     "analysis": "（1）根据三角形$ABC$平移的方向和单位长度分别作出$A$，$B$，$C$的对应点$A_{1}$，$B_{1}$，$C_{1}$，然后顺次连接即可；<br>（2）根据点平移的坐标变化规律：左减右加纵不变，上加下减横不变，构建方程组即可解决问题；<br>（3）利用分割法求出三角形的面积即可；<br>（4）设点$D(m,0)$，则$B_{1}D=2-m$，然后利用$S_{\\triangle ABC}=S_{\\triangle C_{1}DB_{1}}+S_{\\triangle A_{1}DB_{1}}$建立关于$m$的方程，求解即可．",
-    "detail": "（1）解：∵将三角形$ABC$向左平移$3$个单位长度，再向下平移$2$个单位长度，如图，<br>∴$A_{1}(-4,-1)$，$B_{1}(2,0)$，$C_{1}(-1,3)$，<br>连接$A_{1}B_{1}$、$B_{1}C_{1}$、$A_{1}C_{1}$，<br>∴三角形$A_{1}B_{1}C_{1}$即为所作；<br>（2）平移后点$P$的对应点$P_{1}(a-3,b-2)$，<br>∵$P_{1}(-2,1)$，<br>∴$\\begin{cases} a-3=-2 \\\\ b-2=1 \\end{cases}$，<br>解：$\\begin{cases} a=1 \\\\ b=3 \\end{cases}$，<br>∴$a=1$，$b=3$；<br>（3）$S_{\\triangle ABC}=4\\times 6-\\frac{1}{2}\\times 6\\times 1-\\frac{1}{2}\\times 3\\times 3-\\frac{1}{2}\\times 4\\times 3=\\frac{21}{2}$，<br>∴三角形$ABC$面积为$\\frac{21}{2}$；<br>（4）设点$D(m,0)$，<br>∴$B_{1}D=2-m$，<br>∵$S_{\\triangle ABC}=S_{\\triangle C_{1}DB_{1}}+S_{\\triangle A_{1}DB_{1}}$，<br>∴$\\frac{1}{2}\\times (2-m)\\times 3+\\frac{1}{2}\\times (2-m)\\times 1=\\frac{21}{2}$，<br>解得：$m=-\\frac{13}{4}$，<br>∴点$D$的坐标为$(-\\frac{13}{4},0)$，<br>故答案为：$(-\\frac{13}{4},0)$．"
+    "detail": "（1）解：∵将三角形$ABC$向左平移$3$个单位长度，再向下平移$2$个单位长度，如图，<br>∴$A_{1}(-4,-1)$，$B_{1}(2,0)$，$C_{1}(-1,3)$，<br>连接$A_{1}B_{1}$、$B_{1}C_{1}$、$A_{1}C_{1}$，<br>∴三角形$A_{1}B_{1}C_{1}$即为所作，如图所示：<br><img src=\"assets/images/ch9_2_2_b_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）平移后点$P$的对应点$P_{1}(a-3,b-2)$，<br>∵$P_{1}(-2,1)$，<br>∴$\\begin{cases} a-3=-2 \\\\ b-2=1 \\end{cases}$，<br>解：$\\begin{cases} a=1 \\\\ b=3 \\end{cases}$，<br>∴$a=1$，$b=3$；<br>（3）$S_{\\triangle ABC}=4\\times 6-\\frac{1}{2}\\times 6\\times 1-\\frac{1}{2}\\times 3\\times 3-\\frac{1}{2}\\times 4\\times 3=\\frac{21}{2}$，<br>∴三角形$ABC$面积为$\\frac{21}{2}$；<br>（4）设点$D(m,0)$，<br>∴$B_{1}D=2-m$，<br>∵$S_{\\triangle ABC}=S_{\\triangle C_{1}DB_{1}}+S_{\\triangle A_{1}DB_{1}}$，<br>∴$\\frac{1}{2}\\times (2-m)\\times 3+\\frac{1}{2}\\times (2-m)\\times 1=\\frac{21}{2}$，<br>解得：$m=-\\frac{13}{4}$，<br>∴点$D$的坐标为$(-\\frac{13}{4},0)$，<br>故答案为：$(-\\frac{13}{4},0)$．"
   },
   {
     "id": "ch9_2_2_b_q15",
@@ -155233,9 +155233,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，已知$\\triangle ABC$的三个顶点坐标分别是$A(2,-1),B(1,-2),C(3,-3)$．<br><img src=\"assets/images/ch9_2_2_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）将$\\triangle ABC$向上平移$4$个单位长度得到$\\triangle A_{1}B_{1}C_{1}$，请画出$\\triangle A_{1}B_{1}C_{1}$；<br>（2）请直接写出$A_{1}、B_{1}、C_{1}$的坐标；<br>（3）求$\\triangle ABC$的面积．",
     "options": [],
-    "answer": "（1）<br>如图所示，<br><img src=\"assets/images/ch9_2_2_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$A_{1}(2,3)$，$B_{1}(1,2)$，$C_{1}(3,1)$<br>（3）$\\triangle ABC$的面积为$\\frac{3}{2}$",
+    "answer": "（1）作图见解析<br>（2）$A_{1}(2,3)$，$B_{1}(1,2)$，$C_{1}(3,1)$<br>（3）$\\triangle ABC$的面积为$\\frac{3}{2}$",
     "analysis": "（1）根据图形平移的方法即可求解；<br>（2）图形结合，根据坐标与图形的关系即可求解；<br>（3）运用割补法将$\\triangle ABC$补成梯形$BCEF$，根据几何图形面积的计算方法即可求解．",
-    "detail": "（1）解：$\\triangle ABC$向上平移$4$个单位长度，<br>∴$\\triangle A_{1}B_{1}C_{1}$即为所求图形．<br>（2）解：由（1）中的图形的位置可得，$A_{1}(2,3)$，$B_{1}(1,2)$，$C_{1}(3,1)$．<br>（3）解：如图所示，将$\\triangle ABC$补成梯形$BCEF$，<br><img src=\"assets/images/ch9_2_2_b_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$BF=1$，$CE=2$，$EF=2$，$AE=1$，$BF=1$，<br>∴$S_{梯形BCEF}=\\frac{(BF+CE)\\cdot EF}{2}=\\frac{(1+2)\\times 2}{2}=3$，$S_{\\triangle ABF}=\\frac{1}{2}AF\\cdot BF=\\frac{1}{2}\\times 1\\times 1=\\frac{1}{2}$，$S_{\\triangle ACE}=\\frac{1}{2}AE\\cdot CE=\\frac{1}{2}\\times 1\\times 2=1$，<br>∴$S_{\\triangle ABC}=S_{梯形BCEF}-S_{\\triangle ABF}-S_{\\triangle ACE}=3-\\frac{1}{2}-1=\\frac{3}{2}$，<br>∴$\\triangle ABC$的面积为$\\frac{3}{2}$．"
+    "detail": "（1）解：$\\triangle ABC$向上平移$4$个单位长度，<br>∴$\\triangle A_{1}B_{1}C_{1}$即为所求图形，如图所示：<br><img src=\"assets/images/ch9_2_2_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由（1）中的图形的位置可得，$A_{1}(2,3)$，$B_{1}(1,2)$，$C_{1}(3,1)$．<br>（3）解：如图所示，将$\\triangle ABC$补成梯形$BCEF$，<br><img src=\"assets/images/ch9_2_2_b_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$BF=1$，$CE=2$，$EF=2$，$AE=1$，$AF=1$，<br>∴$S_{梯形BCEF}=\\frac{(BF+CE)\\cdot EF}{2}=\\frac{(1+2)\\times 2}{2}=3$，$S_{\\triangle ABF}=\\frac{1}{2}AF\\cdot BF=\\frac{1}{2}\\times 1\\times 1=\\frac{1}{2}$，$S_{\\triangle ACE}=\\frac{1}{2}AE\\cdot CE=\\frac{1}{2}\\times 1\\times 2=1$，<br>∴$S_{\\triangle ABC}=S_{梯形BCEF}-S_{\\triangle ABF}-S_{\\triangle ACE}=3-\\frac{1}{2}-1=\\frac{3}{2}$，<br>∴$\\triangle ABC$的面积为$\\frac{3}{2}$．"
   },
   {
     "id": "ch9_2_2_b_q22",
@@ -155252,7 +155252,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）2；9<br>（2）作图见解析<br>（3）$(m+3,n+2)$",
     "analysis": "（1）根据A点横坐标的变化求出向右平移了3个单位，根据A点的纵坐标变化求出向上平移了2个单位；<br>（2）在坐标系中描出各点，再画$\\triangle A_{1}B_{1}C_{1}$；<br>（3）根据图形的平移规律直接求出$P_{1}$的坐标即可；",
-    "detail": "（1）解：（1）由A点横坐标的变化可得，△ABC向右平移3个单位，由A点的纵坐标变化可得向上平移了2个单位，<br>$\\therefore b=2$；$c=9$<br>故答案为：2；9<br>（2）<br>如图，三角形$A_{1}B_{1}C_{1}$：<br><img src=\"assets/images/ch9_2_2_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：平移后对应点$P_{1}$的坐标为$(m+3,n+2)$.<br>故答案为：$(m+3,n+2)$."
+    "detail": "（1）解：由A点横坐标的变化可得，△ABC向右平移3个单位，由A点的纵坐标变化可得向上平移了2个单位，<br>$\\therefore b=2$；$c=9$<br>故答案为：2；9<br>（2）<br>如图，三角形$A_{1}B_{1}C_{1}$：<br><img src=\"assets/images/ch9_2_2_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：平移后对应点$P_{1}$的坐标为$(m+3,n+2)$.<br>故答案为：$(m+3,n+2)$."
   },
   {
     "id": "ch9_2_2_b_q23",
@@ -155265,9 +155265,9 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "由平移方式确定点的坐标、已知点平移前后的坐标，判断平移方式、坐标与图形、利用网格求三角形面积",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "如图，三角形$ABO$中，$A(-2,-3)$，$B(2,-1)$，△$A'B'O'$是$\\triangle ABO$平移之后得到的图形，并且$O$的对应点$O'$的坐标为$(5,4)$．<br><img src=\"assets/images/ch9_2_2_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）作出$\\triangle ABO$平移之后的图形△$A'B'O'$，并写出$A'$、$B'$两点的坐标分别为     ；<br>（2）求$\\triangle ABO$的面积；<br>（3）$x$轴上有一点$Q$，使$\\triangle AOQ$的面积与$\\triangle ABO$相同，求$Q$坐标．",
+    "stem": "如图，三角形$ABO$中，$A(-2,-3)$，$B(2,-1)$，△$A'B'O'$是$\\triangle ABO$平移之后得到的图形，并且$O$的对应点$O'$的坐标为$(5,4)$．<br><img src=\"assets/images/ch9_2_2_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）作出$\\triangle ABO$平移之后的图形△$A'B'O'$，并写出$A'$、$B'$两点的坐标分别为 ______ ；<br>（2）求$\\triangle ABO$的面积；<br>（3）$x$轴上有一点$Q$，使$\\triangle AOQ$的面积与$\\triangle ABO$相同，求$Q$坐标．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）4<br>（3）$(-\\frac{8}{3},0)$或$(\\frac{8}{3},0)$",
+    "answer": "（1）作图见解析；$A'(3,1)$，$B'(7,3)$<br>（2）4<br>（3）$(-\\frac{8}{3},0)$或$(\\frac{8}{3},0)$",
     "analysis": "本题考查了作图$-$平移变换：作图时要先找到图形的关键点，分别把这几个关键点按照平移的方向和距离确定对应点后，再顺次连接对应点即可得到平移后的图形．<br>（1）利用点$O$和点$O'$的坐标特征得到平移的方向与距离，则利用此平移规律得到$A'$、$B'$两点的坐标，然后描点即可；<br>（2）用一个矩形的面积分别减去三个直角三角形的面积得到$\\triangle ABO$的面积；<br>（3）设$Q$点的坐标为$(t,0)$，利用三角形面积公式得到$\\frac{1}{2}\\times |t|\\times 3=4$，然后解方程得到$t$的值，从而得到$Q$点的坐标．",
     "detail": "（1）<br>如图，△$A'B'O'$为所作，<br><img src=\"assets/images/ch9_2_2_b_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$(3,1)$，$(7,3)$<br>（2）解：$\\triangle ABO$的面积=$4\\times 3-\\frac{1}{2}\\times 2\\times 1-\\frac{1}{2}\\times 2\\times 3-\\frac{1}{2}\\times 4\\times 2=4$；<br>（3）解：设$Q$点的坐标为$(t,0)$，<br>$\\because \\triangle AOQ$的面积与$\\triangle ABO$相同，<br>$\\therefore\\frac{1}{2}\\times |t|\\times 3=4$，<br>解得$t=\\frac{8}{3}$或$t=-\\frac{8}{3}$，<br>$\\therefore Q$点的坐标为$(-\\frac{8}{3}$，$0)$或$(\\frac{8}{3}$，$0)$．"
   },
@@ -155308,7 +155308,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$(4,0)$",
     "analysis": "本题考查了点的平移规律，掌握点的平移规律：“横坐标左减右加，纵坐标上加下减．”是解题的关键．",
-    "detail": "解：由题意得<br>横坐标：$1+3=4$，<br>纵坐标：$2-2=0$，<br>$\\therefore A'(4,0)$；<br>故答案：$(4,0)$．故答案为：$(4,0)$．"
+    "detail": "解：由题意得<br>横坐标：$1+3=4$，<br>纵坐标：$2-2=0$，<br>$\\therefore A'(4,0)$；<br>故答案为：$(4,0)$．"
   },
   {
     "id": "ch9_2_2_g_q3",
@@ -155340,7 +155340,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，在8×8的网格中，每个小正方形的边长都为1个单位长度．<br><img src=\"assets/images/ch9_2_2_g_q4_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）建立适当的平面直角坐标系后，若点B的坐标为$(-2,0)$，点C的坐标为$(3,0)$，则点A的坐标为______；<br>（2）将$\\triangle ABC$向右平移2个单位长度，再向下平移3个单位长度，画出平移后的$\\triangle A'B'C'$；<br>（3）在（1），（2）的条件下，若线段$AC$上有一点$P(m,n)$，则平移后的对应点$P'$的坐标为_____．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）作图见解析<br>（3）$(m+2,n-3)$",
+    "answer": "（1）作图见解析；$A(-1,2)$<br>（2）作图见解析<br>（3）$(m+2,n-3)$",
     "analysis": "本题考查作图-平移变换，解决本题的关键是掌握平移的性质．<br>（1）根据点B的坐标为$(-2,0)$，点C的坐标为$(3,0)$，建立平面直角坐标系，进而可得点A的坐标；<br>（2）根据平移的性质即可将$\\triangle ABC$向右平移2个单位长度，再向下平移3个单位长度，进而画出平移后的$\\triangle A'B'C'$；<br>（3）结合（2）根据点$P(m,n)$，可得平移后的对应点$P'$的坐标．",
     "detail": "（1）<br>如图，平面直角坐标系即为所求，点A的坐标为$(-1,2)$，<br><img src=\"assets/images/ch9_2_2_g_q4_img2.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图，$\\triangle A'B'C'$即为所求；<br>（3）解：∵点$P(m,n)$，<br>∴平移后的对应点$P'$的坐标为$(m+2,n-3)$，<br>故答案为：$(m+2,n-3)$．"
   },
@@ -155425,7 +155425,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$2$",
     "analysis": "本题主要考查了坐标与图形变化—平移，熟练掌握以上知识是解题的关键．<br>根据平移前后对应点的坐标可知平移方式为向右平移1个单位长度，向上平移1个单位长度，再由“上加下减，左减右加”的平移规律求解即可．",
-    "detail": "解：∵点$A$，$B$的坐标分别为$(2,0)$，$(0,1)$，$A_{1}(0,b)$，$B_{1}(a,2)$<br>∴将线段$AB$平移至$A_{1}B_{1}$时的平移方式为向右平移1个单位长度，向上平移1个单位长度，<br>∴$a=0+1=1$，$b=0+1=1$，<br>∴$a+b=1+1=2$，<br>故答案为：$2$．"
+    "detail": "解：∵点$A$，$B$的坐标分别为$(2,0)$，$(0,1)$，$A_{1}(3,b)$，$B_{1}(a,2)$<br>∴将线段$AB$平移至$A_{1}B_{1}$时的平移方式为向右平移1个单位长度，向上平移1个单位长度，<br>∴$a=0+1=1$，$b=0+1=1$，<br>∴$a+b=1+1=2$，<br>故答案为：$2$．"
   },
   {
     "id": "ch9_2_2_g_q9",
@@ -155472,10 +155472,10 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "由平移方式确定点的坐标、已知点平移前后的坐标，判断平移方式、坐标与图形、平移(作图)",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "如图，在平面直角坐标系$xOy$中，三角形$ABC$三个顶点的坐标分别是$A(4,2),B(1,0),C(5,-3)$，三角形$ABC$中任意一点$P(x_{0},y_{0})$，经平移后对应点为$P'(x_{0}-6,y_{0}+2)$，将三角形$ABC$作同样的平移得到三角形$A'B'C'$，点A，B，C的对应点分别为$A',B',C'$．<br><img src=\"assets/images/ch9_2_2_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点$A'$的坐标为              ；点$B'$的坐标为              ．<br>（2）①画出三角形$A'B'C'$；<br>②求出三角形$A'B'C'$的面积．",
+    "stem": "如图，在平面直角坐标系$xOy$中，三角形$ABC$三个顶点的坐标分别是$A(4,2),B(1,0),C(5,-3)$，三角形$ABC$中任意一点$P(x_{0},y_{0})$，经平移后对应点为$P'(x_{0}-6,y_{0}+2)$，将三角形$ABC$作同样的平移得到三角形$A'B'C'$，点A，B，C的对应点分别为$A',B',C'$．<br><img src=\"assets/images/ch9_2_2_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点$A'$的坐标为 ______ ；点$B'$的坐标为 ______ ．<br>（2）①画出三角形$A'B'C'$；<br>②求出三角形$A'B'C'$的面积．",
     "options": [],
     "answer": "（1）$(-2,4),(-5,2)$<br>（2）①见解析②8.5",
-    "analysis": "本题考查坐标与平移：<br>（1）根据题意，确定点的平移规则，进而求出点$A'$，$B'$的坐标即可；<br>（2）①根据平移规则，画出图形即可；②分割法求出三角你的面积即可．",
+    "analysis": "本题考查坐标与平移：<br>（1）根据题意，确定点的平移规则，进而求出点$A'$，$B'$的坐标即可；<br>（2）①根据平移规则，画出图形即可；②分割法求出三角形的面积即可．",
     "detail": "（1）解：∵$P(x_{0},y_{0})$，经平移后对应点为$P'(x_{0}-6,y_{0}+2)$，<br>∴平移规则为：先向左平移6个单位，再向上平移2个单位，<br>∵$A(4,2),B(1,0)$，<br>∴$A'(4-6,2+2),B'(1-6,0+2)$，即：$A'(-2,4),B'(-5,2)$；<br>故答案为：$(-2,4),(-5,2)$<br>（2）①如图，三角形$A'B'C'$为所作；<br><img src=\"assets/images/ch9_2_2_g_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②$\\triangle A'B'C'$的面积=$5\\times 4-\\frac{1}{2}\\times 3\\times 4-\\frac{1}{2}\\times 2\\times 3-\\frac{1}{2}\\times 5\\times 1=8.5$．"
   },
   {
@@ -155491,9 +155491,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，四边形$ABCD$的四个顶点的坐标分别为$A(-4,-2),B(-5,-4),C(-4,-5),D(-2,-4)$．将四边形$ABCD$平移后得到四边形$A'B'C'D'$，点$C$的对应点$C'$的坐标为$(3,1)$．<br><img src=\"assets/images/ch9_2_2_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）在图中画出四边形$A'B'C'D'$（点$A,B,D$的对应点分别为$A',B',D'$）；<br>（2）四边形$A'B'C'D'$是四边形$ABCD$向右平移______个单位长度，向上平移______个单位长度得到的．",
     "options": [],
-    "answer": "（1）<br>四边形$ABCD$平移后的图形如下；<br><img src=\"assets/images/ch9_2_2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">AI<br>（2）7；6",
+    "answer": "（1）作图见解析<br>（2）7；6",
     "analysis": "本题考查了画图形的平移，根据对应点的坐标确定平移；确定平移是关键．<br>（1）由点C的坐标与对应点$C'$的坐标，可确定平移，从而确定点A、B、D的对应点的坐标，依次连接$A',B',D'$即可；<br>（2）由（1）确定的平移即可完成．",
-    "detail": "（1）解：∵点C的坐标为$(-4,-5)$，点$C$的对应点$C'$的坐标为$(3,1)$，<br>∴平移为向右平移7个单位长度，向上平移6个单位长度，<br>∴$A'(3,4),B'(2,2),D'(5,2)$；<br>（2）解：由（1）知，平移为向右平移7个单位长度，向上平移6个单位长度；<br>故答案为：7；6．"
+    "detail": "（1）解：∵点C的坐标为$(-4,-5)$，点$C$的对应点$C'$的坐标为$(3,1)$，<br>∴平移为向右平移7个单位长度，向上平移6个单位长度，<br>∴$A'(3,4),B'(2,2),D'(5,2)$，作图如图所示：<br><img src=\"assets/images/ch9_2_2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由（1）知，平移为向右平移7个单位长度，向上平移6个单位长度；<br>故答案为：7；6．"
   },
   {
     "id": "ch9_2_2_g_q13",
@@ -155506,7 +155506,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "已知图形的平移，求点的坐标、已知平移后的坐标求原坐标、平移(作图)",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "如图，在平面直角坐标系$xOy$中，$\\triangle ABC$的三个顶点的位置如图所示，点$A'$的坐标是$(-2,2)$．现将$\\triangle ABC$平移，使点A与点$A'$重合，点B、C的对应点分别是点$B'$、$C'$．<br><br><img src=\"assets/images/ch9_2_2_g_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请画出平移后的$\\triangle A'B'C'$，并写出点$B'$的坐标；<br>（2）点P是$\\triangle ABC$内的一点，当$\\triangle ABC$平移到$\\triangle A'B'C'$后，若点P的对应点$P'$的坐标为$(a,b)$，则点P的坐标为．",
+    "stem": "如图，在平面直角坐标系$xOy$中，$\\triangle ABC$的三个顶点的位置如图所示，点$A'$的坐标是$(-2,2)$．现将$\\triangle ABC$平移，使点A与点$A'$重合，点B、C的对应点分别是点$B'$、$C'$．<br><br><img src=\"assets/images/ch9_2_2_g_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请画出平移后的$\\triangle A'B'C'$，并写出点$B'$的坐标；<br>（2）点P是$\\triangle ABC$内的一点，当$\\triangle ABC$平移到$\\triangle A'B'C'$后，若点P的对应点$P'$的坐标为$(a,b)$，则点P的坐标为 ______ ．",
     "options": [],
     "answer": "（1）见解析，$(-4,1)$<br>（2）$(a+5,b+2)$",
     "analysis": "本题主要考查了作图-平移变换，正确得出对应点位置是解题关键．<br>（1）先根据题意求出平移方向，从而求出$B',C'$的坐标，画出图形即可；<br>（2）根据（1）中的平移方向，即可求解．",
@@ -155523,11 +155523,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "已知平移后的坐标求原坐标、坐标与图形、利用网格求三角形面积、平移(作图)",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "如图，$A(-3,2)$，$B(-1,-2)$，$C(1,-1)$．将$\\triangle ABC$向右平移3个单位长度，然后再向上平移1个单位长度，可以得到$\\triangle A_{1}B_{1}C_{1}$．<br><img src=\"assets/images/ch9_2_2_g_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出三角形$\\triangle A_{1}B_{1}C_{1}$，并写出$A_{1}$、$B_{1}$、$C_{1}$的坐标；<br>（2）已知$\\triangle ABC$内部一点P的坐标为$(a,b)$，若点P随$\\triangle ABC$一起平移，平移后点P的对应点$P_{1}$的坐标为$(2,1)$，则$a$=______，$b$=______．<br>（3）已知点P在坐标轴上，以$A_{1}$、$C_{1}$、P为顶点的三角形面积为三角形ABC面积的一半，则P点的坐标为______．",
+    "stem": "如图，$A(-3,2)$，$B(-1,-2)$，$C(1,-1)$．将$\\triangle ABC$向右平移3个单位长度，然后再向上平移1个单位长度，可以得到$\\triangle A_{1}B_{1}C_{1}$．<br><img src=\"assets/images/ch9_2_2_g_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出$\\triangle A_{1}B_{1}C_{1}$，并写出$A_{1}$、$B_{1}$、$C_{1}$的坐标；<br>（2）已知$\\triangle ABC$内部一点P的坐标为$(a,b)$，若点P随$\\triangle ABC$一起平移，平移后点P的对应点$P_{1}$的坐标为$(2,1)$，则$a$=______，$b$=______．<br>（3）已知点P在坐标轴上，以$A_{1}$、$C_{1}$、P为顶点的三角形面积为三角形ABC面积的一半，则P点的坐标为______．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）$-1$，0<br>（3）$(0,\\frac{17}{4})$或$(0,\\frac{7}{4})$或$(\\frac{7}{3},0)$或$(\\frac{17}{3},0)$",
+    "answer": "（1）作图见解析；$A_{1}(0,3)$，$B_{1}(2,-1)$，$C_{1}(4,0)$<br>（2）$-1$，0<br>（3）$(0,\\frac{17}{4})$或$(0,\\frac{7}{4})$或$(\\frac{7}{3},0)$或$(\\frac{17}{3},0)$",
     "analysis": "本题考查平移作图，平移坐标变换，坐标与图形．熟练掌握利用平移的性质作图和平移的坐标变换规律是解题的关键．<br>（1）根据平移变换的性质找出对应点即可求解；<br>（2）根据平移的坐标变换规律“左减右加，上加下减”，得出$a+3=2$，$b+1=1$，求解即可；<br>（3）分两种情况：点P在y轴上，点P在x轴上，分别 求解即可．",
-    "detail": "（1）<br>如图，$\\triangle A_{1}B_{1}C_{1}$为所作，$A_{1}(0,3)$；$B_{1}(2,-1)$；$C_{1}(4,0)$；<br><img src=\"assets/images/ch9_2_2_g_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由题意，得$a+3=2$，$b+1=1$，<br>∴$a=-1$，$b=0$，<br>故答案为：$-1$，0．<br>（3）解：如图，<br><img src=\"assets/images/ch9_2_2_g_q14_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$S_{\\triangle ABC}=4\\times 4-\\frac{1}{2}\\times 4\\times 2-\\frac{1}{2}\\times 2\\times 1-\\frac{1}{2}\\times 3\\times 4=5$，<br>∴当点P在y轴上时，$S_{\\triangle A_{1}C_{1}P}=\\frac{1}{2}A_{1}P\\times 4=\\frac{5}{2}$<br>解得：$A_{1}P=\\frac{5}{4}$，<br>∴$OP_{1}=OA_{1}-A_{}P=3-\\frac{5}{4}=\\frac{7}{4}$，$OP_{2}=OA_{1}+A_{1}P=3+\\frac{5}{4}=\\frac{17}{4}$<br>∴$P_{1}(0,\\frac{7}{4})$，$P_{2}(0,\\frac{17}{4})$；<br>当点P在x轴上时，$S_{\\triangle A_{1}C_{1}P}=\\frac{1}{2}C_{1}P\\times 3=\\frac{5}{2}$，<br>解得：$C_{1}P=\\frac{5}{3}$，<br>∴$OP_{3}=OC_{1}-C_{1}P=4-\\frac{5}{3}=\\frac{7}{3}$，$OP_{4}=OC_{1}+C_{1}P=4+\\frac{5}{3}=\\frac{17}{3}$<br>∴$P_{3}(\\frac{7}{3},0)$，$P_{4}(\\frac{17}{3},0)$；<br>综上，点P的坐标为$(0,\\frac{17}{4})$或$(0,\\frac{7}{4})$或$(\\frac{7}{3},0)$或$(\\frac{17}{3},0)$．"
+    "detail": "（1）<br>如图，$\\triangle A_{1}B_{1}C_{1}$为所作，$A_{1}(0,3)$；$B_{1}(2,-1)$；$C_{1}(4,0)$；<br><img src=\"assets/images/ch9_2_2_g_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由题意，得$a+3=2$，$b+1=1$，<br>∴$a=-1$，$b=0$，<br>故答案为：$-1$，0．<br>（3）解：如图，<br><img src=\"assets/images/ch9_2_2_g_q14_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$S_{\\triangle ABC}=4\\times 4-\\frac{1}{2}\\times 4\\times 2-\\frac{1}{2}\\times 2\\times 1-\\frac{1}{2}\\times 3\\times 4=5$，<br>∴当点P在y轴上时，$S_{\\triangle A_{1}C_{1}P}=\\frac{1}{2}A_{1}P\\times 4=\\frac{5}{2}$<br>解得：$A_{1}P=\\frac{5}{4}$，<br>∴$OP_{1}=OA_{1}-A_{1}P=3-\\frac{5}{4}=\\frac{7}{4}$，$OP_{2}=OA_{1}+A_{1}P=3+\\frac{5}{4}=\\frac{17}{4}$<br>∴$P_{1}(0,\\frac{7}{4})$，$P_{2}(0,\\frac{17}{4})$；<br>当点P在x轴上时，$S_{\\triangle A_{1}C_{1}P}=\\frac{1}{2}C_{1}P\\times 3=\\frac{5}{2}$，<br>解得：$C_{1}P=\\frac{5}{3}$，<br>∴$OP_{3}=OC_{1}-C_{1}P=4-\\frac{5}{3}=\\frac{7}{3}$，$OP_{4}=OC_{1}+C_{1}P=4+\\frac{5}{3}=\\frac{17}{3}$<br>∴$P_{3}(\\frac{7}{3},0)$，$P_{4}(\\frac{17}{3},0)$；<br>综上，点P的坐标为$(0,\\frac{17}{4})$或$(0,\\frac{7}{4})$或$(\\frac{7}{3},0)$或$(\\frac{17}{3},0)$．"
   },
   {
     "id": "ch9_2_2_g_q15",
@@ -155626,8 +155626,8 @@ window.QUESTION_BANK = [
     "stem": "如图，把三角形$ABC$经过一定的变换得到三角形$A'B'C'$，如果三角形$ABC$上点$P$的坐标为$(a,b)$，那么点$P$变换后的对应点$P'$的坐标为________．<br><img src=\"assets/images/ch9_2_2_g_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$(a+3,b+2)$",
-    "analysis": "本题考查了图形平移确定坐标，根据对应点的坐标可确定图形平移的规律，由此即可求解，掌握图形平移的规律是解题的关键P",
-    "detail": "解：根据题意，点$B(-2,0)$，点$B(1,2)$，<br>∴图形平移规律是：向右平移3个单位长度，向上平移2个单位长度，<br>∴$P'(a+3,b+2)$，<br>故答案为： $(a+3,b+2)$．"
+    "analysis": "本题考查了图形平移确定坐标，根据对应点的坐标可确定图形平移的规律，由此即可求解，掌握图形平移的规律是解题的关键．",
+    "detail": "解：根据题意，点$B(-2,0)$，点$B'(1,2)$，<br>∴图形平移规律是：向右平移3个单位长度，向上平移2个单位长度，<br>∴$P'(a+3,b+2)$，<br>故答案为： $(a+3,b+2)$．"
   },
   {
     "id": "ch9_2_2_g_q20",
@@ -155644,7 +155644,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$(2,2)$",
     "analysis": "本题主要考查了坐标与图形变化—平移，由$B(3,0)$可得$OB=3$，进而得到$BE=1$，即将$\\triangle OAB$沿x轴正方向平移1个单位得到$\\triangle DCE$，然后将A向右平移1个单位得到C，最后根据平移法则即可解答．",
-    "detail": "解：∵$B(3,0)$<br>∴$OB=3$，<br>∵$OE=4$，<br>∴$BE=OE-OB=1$，<br>∴将$\\triangle OAB$沿x轴正方向平移1个单位得到$\\triangle DCE$，<br>∴点C是将A向右平移1个单位得到的<br>∴点C是的坐标是$(1+1,2)$，即$(2,2)$．<br>故答案为：$(2,2)$．"
+    "detail": "解：∵$B(3,0)$<br>∴$OB=3$，<br>∵$OE=4$，<br>∴$BE=OE-OB=1$，<br>∴将$\\triangle OAB$沿x轴正方向平移1个单位得到$\\triangle DCE$，<br>∴点C是将A向右平移1个单位得到的<br>∴点C的坐标是$(1+1,2)$，即$(2,2)$．<br>故答案为：$(2,2)$．"
   },
   {
     "id": "ch9_2_2_g_q21",
@@ -155659,7 +155659,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，在平面直角坐标系中，三角形$ABC$各顶点的坐标分别为$A(-2,2)$，$B(-5,-3)$，$C(0,-1)$．将三角形$ABC$向右平移5个单位长度，再向上平移3个单位长度得到三角形$A_{1}B_{1}C_{1}$．<br><img src=\"assets/images/ch9_2_2_g_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）写出点A，B，C的对应点$A_{1}$，$B_{1}$，$C_{1}$的坐标；<br>（2）画出平移后的三角形$A_{1}B_{1}C_{1}$；<br>（3）求三角形$ABC$的面积．",
     "options": [],
-    "answer": "（1）$A_{1}(3,5)$，$B_{1}(0,0)$，$C_{1}(5,2)$；（2）见解析；（2）$\\frac{19}{2}$",
+    "answer": "（1）$A_{1}(3,5)$，$B_{1}(0,0)$，$C_{1}(5,2)$；（2）见解析；（3）$\\frac{19}{2}$",
     "analysis": "（1）根据点的坐标表示方法写出点A$_{1}$、B$_{1}$、C$_{1}$的坐标；<br>（2）根据（1）描点连线即可；<br>（3）用一个矩形的面积减去三个三角形的面积去计算三角形ABC的面积．",
     "detail": "解：（1）∵$ABC$向右平移5个单位长度，再向上平移3个单位长度，<br>∴各点的横坐标加5，纵坐标加3，<br>∴对应点$A_{1}$，$B_{1}$，$C_{1}$的坐标为：$A_{1}(3,5)$，$B_{1}(0,0)$，$C_{1}(5,2)$；<br>（2）如图，三角形$A_{1}B_{1}C_{1}$即为所作；<br><img src=\"assets/images/ch9_2_2_g_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）三角形$ABC$的面积=$5\\times 5-\\frac{1}{2}\\times 2\\times 5-\\frac{1}{2}\\times 2\\times 3-\\frac{1}{2}\\times 3\\times 5=\\frac{19}{2}$．"
   },
@@ -155674,9 +155674,9 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "利用平移解决实际问题、由平移方式确定点的坐标、已知点平移前后的坐标，判断平移方式、平移(作图)",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "图形在方格(小正方形的边长为1个单位)上沿着网格线平移，规定：若沿水平方向平移的数量为$a($向右为正，向左为负，平移$|a|$个单位$)$，沿竖直方向平移的数量为$b($向上为正，向下为负，平移$|b|$个单位$)$，则把有序数对$(a$，$b)$叫做这一平移的“平移量”．如图1，已知三角形$ABC$，点$A$按“平移量”$(2,-3)$可平移到点$C$．<br><img src=\"assets/images/ch9_2_2_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点$A$可看作点$B$按“平移量”            平移得到；<br>（2）若将三角形$ABC$按“平移量”$(-1,1)$平移得到三角形$A_{1}B_{1}C_{1}$，请在图1中画出三角形$A_{1}B_{1}C_{1}$；<br>（3）将点$C$按“平移量”$(x,y)$平移得到点$D$，使三角形$ABD$的面积与三角形$ABC$的面积相等，在图$2$中画出三角形$ABD($一种情况即可$)$，并写出对应的$x$，$y$．",
+    "stem": "图形在方格(小正方形的边长为1个单位)上沿着网格线平移，规定：若沿水平方向平移的数量为$a($向右为正，向左为负，平移$|a|$个单位$)$，沿竖直方向平移的数量为$b($向上为正，向下为负，平移$|b|$个单位$)$，则把有序数对$(a$，$b)$叫做这一平移的“平移量”．如图1，已知三角形$ABC$，点$A$按“平移量”$(2,-3)$可平移到点$C$．<br><img src=\"assets/images/ch9_2_2_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）点$A$可看作点$B$按“平移量” ______ 平移得到；<br>（2）若将三角形$ABC$按“平移量”$(-1,1)$平移得到三角形$A_{1}B_{1}C_{1}$，请在图1中画出三角形$A_{1}B_{1}C_{1}$；<br>（3）将点$C$按“平移量”$(x,y)$平移得到点$D$，使三角形$ABD$的面积与三角形$ABC$的面积相等，在图$2$中画出三角形$ABD($一种情况即可$)$，并写出对应的$x$，$y$．",
     "options": [],
-    "answer": "（1）$(2,4)$<br>（2）作图见解析<br>（3）作图见解析",
+    "answer": "（1）$(2,4)$<br>（2）作图见解析<br>（3）作图见解析；$x=1,y=2$（答案不唯一）",
     "analysis": "本题考查作图-平移变换，正数与负数，平移变换等知识．<br>（1）根据“平移量”的定义判断即可；<br>（2）根据定义可得平移方式为向左平移1个单位再向上平移1个单位，利用平移变换的性质分别作出$A,B,C$的对应点$A_{1},B_{1},C_{1}$即可；<br>（3）过点$C$作$AB$的平行线，取格点$D$，结合新定义，可得出点$D$平移量．",
     "detail": "（1）解：依题意可知，点$A$在点$B$的右侧$2$个单位，上方$4$个单位，<br>∴点$A$可看作点$B$按“平移量”$(2,4)$平移得到，<br>故答案为：$(2,4)$．<br>（2）<br>如图所示，$\\triangle A_{1}B_{1}C_{1}$即为所求<br><img src=\"assets/images/ch9_2_2_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）<br>解：要使$S_{\\triangle ABD}=S_{\\triangle ABC}$，则点$D$到$AB$的距离等于点$C$到$AB$的距离，如图（答案不唯一）：<br><img src=\"assets/images/ch9_2_2_g_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$D$由点$C$按“平移量”$(1,2)$平移得到．<br>∴$x=1,y=2$"
   },
@@ -155693,9 +155693,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，图形在方格（小正方形的边长为1个单位）上沿着网格线平移，规定：若沿水平方向平移的数量为x（向右为正，向左为负，平移$|x|$个单位），沿竖直方向平移的数量为y（向上为正，向下为负，平移$|y|$个单位），则把有序数对$(x,y)$叫做这一平移的“平移量”．如图，已知$\\triangle ABC$，点A按“平移量”$(2,3)$可平移到点B．<br><img src=\"assets/images/ch9_2_2_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）填空：点B可看作点C按“平移量”（______，______）平移得到．<br>（2）若将$\\triangle ABC$依次按“平移量”$(3,-4)$、$(-1,1)$平移得到$\\triangle A'B'C'$，请在图中画出$\\triangle A'B'C'$．<br>（3）将点A按“平移量”$(a,b)$平移得到点D（点D在直线$BC$上），使得$S_{\\triangle ABD}=\\frac{3}{2}S_{\\triangle ABC}$，写出此时的平移量$(a,b)$．<br>（4）将点C按“平移量”$(a,b)$平移得到点P，连接$AP,BP$．若$\\triangle ABP$的面积与$\\triangle ABC$的面积相等，写出a、b满足的关系式．",
     "options": [],
-    "answer": "（1）$-2,2$<br>（2）作图见解析<br>（3）$(-1,6)$或$(5,0)$<br>（4）当点$P$在$AB$的下方时$\\frac{a}{b}=\\frac{2}{3}$．点$P$在$AB$的上时，$\\frac{a+4}{b-4}=\\frac{2}{3}$",
+    "answer": "（1）$-2,2$<br>（2）作图见解析<br>（3）$(-1,6)$或$(5,0)$<br>（4）当点$P$在$AB$的下方时，$3a=2b$；当点$P$在$AB$的上方时，$3a-2b=-20$",
     "analysis": "本题考查作图-平移变换，正数与负数，平移变换等知识，解题的关键是理解题意，灵活运用所学知识解决问题．<br>（1）根据“平移量”的定义判断即可；<br>（2）利用平移变换的性质分别作出$A,B,C$的对应点$A',B',C'$即可；<br>（3）判断出点$D$的位置，可得结论；<br>（4）取格点$T$，作直线$CT$，当点$P$在直线$CT$上时，满足条件．",
-    "detail": "（1）解：点$B$可看作点$C$位“平移量”$(-2,2)$平移得到．<br>故答案为：$-2,2$；<br>（2）<br>如图，$\\triangle A'B'C'$即为所求；<br><img src=\"assets/images/ch9_2_2_g_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：如图点$D$或$D'$即为所求，<br>∵$\\frac{S_{\\triangle ABD}}{S_{\\triangle ABC}}=\\frac{3}{2}$，<br>∴$\\frac{BD}{BC}=\\frac{3}{2}$，<br>如图，<br>∴平移量$(-1,6)$或$(5,0)$；<br><img src=\"assets/images/ch9_2_2_g_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（4）解：取格点$T$，作直线$CT\\parallel AB\\parallel l$，且直线$CT$和$l$到直线$AB$的距离相等，<br>当点$P$在直线$CT$上时，满足条件，此时$\\frac{a}{b}=\\frac{2}{3}$．<br>当点$P$在$AB$的上方直线$l$上时，也满足条件，此时$\\frac{a+4}{b-4}=\\frac{2}{3}$．"
+    "detail": "（1）解：点$B$可看作点$C$按“平移量”$(-2,2)$平移得到．<br>故答案为：$-2,2$；<br>（2）<br>如图，$\\triangle A'B'C'$即为所求；<br><img src=\"assets/images/ch9_2_2_g_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：如图点$D$或$D'$即为所求，<br>∵$\\frac{S_{\\triangle ABD}}{S_{\\triangle ABC}}=\\frac{3}{2}$，<br>∴$\\frac{BD}{BC}=\\frac{3}{2}$，<br>如图，<br>∴平移量$(-1,6)$或$(5,0)$；<br><img src=\"assets/images/ch9_2_2_g_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（4）解：取格点$T$，作直线$CT\\parallel AB\\parallel l$，且直线$CT$和$l$到直线$AB$的距离相等，<br>当点$P$在直线$CT$上时，满足条件，此时$3a=2b$．<br>当点$P$在$AB$的上方直线$l$上时，也满足条件，此时$3a-2b=-20$．"
   },
   {
     "id": "ch9_2_2_t_q1",
@@ -155766,7 +155766,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，在直角坐标系中，已知$A(-1,4)$，$B(-2,1)$，$C(-4,1)$，将$\\triangle ABC$向右平移3个单位再向下平移2个单位得到$\\triangle A_{1}B_{1}C_{1}$，点$A$、$B$、$C$的对应点分别是点$A_{1}$、$B_{1}$、$C_{1}$．<br><img src=\"assets/images/ch9_2_2_t_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出$\\triangle A_{1}B_{1}C_{1}$；<br>（2）直接写出点$A_{1}$、$B_{1}$、$C_{1}$的坐标；<br>（3）直接写出$\\triangle A_{1}B_{1}C_{1}$的面积．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）见解析<br>（3）3",
+    "answer": "（1）作图见解析<br>（2）$A_{1}(2,2)$，$B_{1}(1,-1)$，$C_{1}(-1,-1)$<br>（3）3",
     "analysis": "本题考查了点的平移、图形与坐标，正确掌握相关性质内容是解题的关键．<br>（1）先根据平移的性质，分别找到$A_{1},B_{1},C_{1}$，然后依次连线，即可作答；<br>（2）由（1）的图，分别表示出$A_{1},B_{1},C_{1}$的坐标，即可作答；<br>（3）利用三角形的面积公式即可求出$\\triangle A_{1}B_{1}C_{1}$的面积",
     "detail": "（1）<br>解：如图：<br><img src=\"assets/images/ch9_2_2_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">；<br>（2）$A_{1}(2,2),B_{1}(1,-1),C_{1}(-1,-1)$<br>（3）解：$\\frac{1}{2}\\times 2\\times 3=3$，<br>∴$\\triangle A_{1}B_{1}C_{1}$的面积为$3$．"
   },
@@ -155878,9 +155878,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，$\\triangle A'B'C'$由$\\triangle ABC$平移所得，$\\triangle ABC$三个顶点的坐标分别为$A(-4,-1)$，$B(-5,-4)$，$C(-1,-3)$，点A的对应点$A'$的坐标为$(2,3)$．<br><img src=\"assets/images/ch9_2_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请画出平移后的$\\triangle A'B'C'$；<br>（2）写出点$B'$，$C'$的坐标；<br>（3）写出$\\triangle ABC$中任意一点$P(x_{1},y_{1})$平移后的对应点为$P'$的坐标．",
     "options": [],
-    "answer": "（1）<br>如图，$\\triangle A'B'C'$即为所求；<br><img src=\"assets/images/ch9_2_2_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$B'(1,0),C'(5,1)$<br>（3）$P'(x_{1}+6 ,y_{1}+4)$",
+    "answer": "（1）作图见解析<br>（2）$B'(1,0),C'(5,1)$<br>（3）$P'(x_{1}+6 ,y_{1}+4)$",
     "analysis": "本题考查作图$-$平移变换，解题的关键是掌握平移变换的性质，属于中考常考题型．<br>（1）根据平移变换的性质分别作出A，B，C的对应点$A'$，$B'$，$C'$即可；<br>（2）根据点的位置写出坐标即可；<br>（3）利用平移变换的性质求解即可．",
-    "detail": "（1）解：$\\because \\triangle A'B'C'$由$\\triangle ABC$平移所得，点$A(-4,-1)$的对应点$A'$的坐标为$(2,3)$，<br>$\\therefore 2-(-4)=6,3-(-1)=4$，<br>即$\\triangle ABC$向右平移6个单位、向上平移4个单位得到$\\triangle A'B'C'$，<br>$\\therefore \\triangle ABC$的顶点$B(-5,-4)$，$C(-1,-3)$的对应顶点的坐标分别为$B'(1,0),C'(5,1)$，<br>（2）解：由（1）可得$B'(1,0),C'(5,1)$；<br>（3）解：由（1）可得平移规律，可得$\\triangle ABC$中任意一点$P(x_{1},y_{1})$平移后的对应点为$P'$的坐标$P'(x_{1}+6 ,y_{1}+4)$．"
+    "detail": "（1）解：$\\because \\triangle A'B'C'$由$\\triangle ABC$平移所得，点$A(-4,-1)$的对应点$A'$的坐标为$(2,3)$，<br>$\\therefore 2-(-4)=6,3-(-1)=4$，<br>即$\\triangle ABC$向右平移6个单位、向上平移4个单位得到$\\triangle A'B'C'$，<br>$\\therefore \\triangle ABC$的顶点$B(-5,-4)$，$C(-1,-3)$的对应顶点的坐标分别为$B'(1,0),C'(5,1)$，作图如图所示：<br><img src=\"assets/images/ch9_2_2_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由（1）可得$B'(1,0),C'(5,1)$；<br>（3）解：由（1）可得平移规律，可得$\\triangle ABC$中任意一点$P(x_{1},y_{1})$平移后的对应点为$P'$的坐标$P'(x_{1}+6 ,y_{1}+4)$．"
   },
   {
     "id": "ch9_2_2_t_q11",
@@ -155895,9 +155895,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，在平面直角坐标系$xOy$中，三角形$ABC$三个顶点的坐标分别为$A(-5,1)$，$B(-4,4)$，$C(-1,-1)$，将三角形$ABC$向右平移5个单位长度，再向上平移1个单位长度，得到三角形$A'B'C'$，其中点$A'$，$B'$，$C'$分别为点A，B，C的对应点.<br><img src=\"assets/images/ch9_2_2_t_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请在所给坐标系中画出三角形$A'B'C'$，并直接写出点$B'$的坐标：$B'$______；<br>（2）若$AB$边上一点P经过上述平移后的对应点为$P'(x,y)$，用含x，y的式子表示点P的坐标：P______；<br>（3）求三角形$ABC$的面积．",
     "options": [],
-    "answer": "（1）<br>$\\triangle A'B'C'$为所作；$(1,5)$；<br><img src=\"assets/images/ch9_2_2_t_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$(x-5,y-1)$<br>（3）7",
+    "answer": "（1）作图见解析；$B'(1,5)$<br>（2）$(x-5,y-1)$<br>（3）7",
     "analysis": "本题考查了作图−平移，点的平移，网格三角形的面积，熟练掌握知识点是解题的关键．<br>（1）利用点平移的坐标规律写出点$A'$，$B'$，$C'$的坐标，然后描点即可；<br>（2）把点$P'$向左平移5个单位长度，再向下平移1个单位长度得到点P，从而确定P点坐标；<br>（3）用一个矩形的面积分别减去三个直角三角形的面积去计算三角形$ABC$的面积．",
-    "detail": "（1）解：∵$B(-4,4)$，<br>∴将三角形$ABC$向右平移5个单位长度，再向上平移1个单位长度后，$B'(-4+5,4+1)$<br>∴$B'(1,5)$；<br>（2）解：由题意得点$P'(x,y)$向左平移5个单位，向下平移1个单位得到点P，<br>∴点$P(x-5,y-1)$；<br>（3）解：$S_{\\triangle ABC}=4\\times 5-\\frac{1}{2}\\times 4\\times 2-\\frac{1}{2}\\times 3\\times 1-\\frac{1}{2}\\times 5\\times 3=7$．"
+    "detail": "（1）解：∵$B(-4,4)$，<br>∴将三角形$ABC$向右平移5个单位长度，再向上平移1个单位长度后，$B'(-4+5,4+1)$<br>∴$B'(1,5)$，作图如图所示：<br><img src=\"assets/images/ch9_2_2_t_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由题意得点$P'(x,y)$向左平移5个单位，向下平移1个单位得到点P，<br>∴点$P(x-5,y-1)$；<br>（3）解：$S_{\\triangle ABC}=4\\times 5-\\frac{1}{2}\\times 4\\times 2-\\frac{1}{2}\\times 3\\times 1-\\frac{1}{2}\\times 5\\times 3=7$．"
   },
   {
     "id": "ch9_2_2_t_q12",
@@ -155910,7 +155910,7 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "已知点平移前后的坐标，判断平移方式、已知平移后的坐标求原坐标、平移(作图)",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "如图，将三角形ABC平移后，三角形ABC内任意一点P（x$_{0}$，y$_{0}$）的对应点为P$_{1}$（x$_{0}$+5，y$_{0}$﹣3）．<br>（1）三角形ABC的面积为　 　；<br>（2）将三角形ABC平移后，顶点A，B，C的对应点分别为A$_{1}$，B$_{1}$，C$_{1}$，在图中画出三角形A$_{1}$B$_{1}$C$_{1}$；<br>（3）若三角形ABC外有一点M经过同样的平移后得到点M$_{1}$（5，3），则点M的坐标为　 　；若连接线段MM$_{1}$，PP$_{1}$，则这两条线段之间的关系是　 　．<br><img src=\"assets/images/ch9_2_2_t_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，将三角形ABC平移后，三角形ABC内任意一点P（x$_{0}$，y$_{0}$）的对应点为P$_{1}$（x$_{0}$+5，y$_{0}$﹣3）．<br>（1）三角形ABC的面积为 ______ ；<br>（2）将三角形ABC平移后，顶点A，B，C的对应点分别为A$_{1}$，B$_{1}$，C$_{1}$，在图中画出三角形A$_{1}$B$_{1}$C$_{1}$；<br>（3）若三角形ABC外有一点M经过同样的平移后得到点M$_{1}$（5，3），则点M的坐标为 ______ ；若连接线段MM$_{1}$，PP$_{1}$，则这两条线段之间的关系是 ______ ．<br><img src=\"assets/images/ch9_2_2_t_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "（1）8.5；<br>（2）作图见解析<br>（3）$(0,6)$，平行且相等",
     "analysis": "（1）用一个矩形的面积分别减去三个直角三角形的面积得到△ABC的面积；<br>（2）利用点P和P$_{1}$的特征确定平移的方向与距离，再利用此平移规律作图即可；<br>（3）把点M$_{1}$先向左平移5个单位，再向上平移3个单位得到M，从而得到M点的坐标，然后根据平移的性质判断线段MM$_{1}$，PP$_{1}$之间的关系．",
@@ -155971,7 +155971,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "由平移方式确定点的坐标、已知点平移前后的坐标，判断平移方式",
     "chapter": "9.2.2 用坐标表示平移",
-    "stem": "如图，在平面直角坐标系中，将三角形$ABC$平移至三角形$\\triangle A_{1}B_{1}C_{1}$，点$P(a,b)$是三角形$ABC$内一点，经平移后得到三角形$A_{1}B_{1}C_{1}$内对应点$P_{1}(a+8,b-5)$，若点$A_{1}$的坐标为$(5,-1)$，则点A的坐标为（　　）<br><img src=\"assets/images/ch9_2_2_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在平面直角坐标系中，将三角形$ABC$平移至$\\triangle A_{1}B_{1}C_{1}$，点$P(a,b)$是三角形$ABC$内一点，经平移后得到三角形$A_{1}B_{1}C_{1}$内对应点$P_{1}(a+8,b-5)$，若点$A_{1}$的坐标为$(5,-1)$，则点A的坐标为（　　）<br><img src=\"assets/images/ch9_2_2_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $(-4,3)$",
       "B. $(-1,2)$",
@@ -155996,7 +155996,7 @@ window.QUESTION_BANK = [
     "stem": "如图，$\\triangle OAB$的边$OB$在x轴的正半轴上，A的坐标为$(1,a)$，B的坐标为$(3,0)$，把$\\triangle OAB$沿x轴向右平移2个单位长度，得到$\\triangle CDE$，连接$AC$，若$\\triangle ACB$的面积为1，则点D的坐标为________．<br><img src=\"assets/images/ch9_2_2_t_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$(3,2)$",
-    "analysis": "本题考查了坐标与图形变化$-$平移，三角形的面积，解题关键是由$\\triangle ACB$的面积求出a值．<br>先根据平移的性质和三我面积公式求出a值，再根据平移性质求出点D坐标即可．",
+    "analysis": "本题考查了坐标与图形变化$-$平移，三角形的面积，解题关键是由$\\triangle ACB$的面积求出a值．<br>先根据平移的性质和三角形面积公式求出a值，再根据平移性质求出点D坐标即可．",
     "detail": "解：∵点$B$的坐标为$(3,0)$，把三角形$OAB$沿$x$轴向右平移2个单位长度，<br>$\\therefore BE=2$，$BC=3-2=1$，<br>∵$\\triangle ACB$的面积为1，A的坐标为$(1,a)$，<br>∴$\\frac{1}{2}\\times 1\\times a=1$，<br>∴$a=2$，<br>∴A的坐标为$(1,2)$，<br>∵把三角形$OAB$沿$x$轴向右平移2个单位长度，<br>∴点D的坐标为$(3,2)$，<br>故答案为：$(3,2)$．"
   },
   {
@@ -156031,7 +156031,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$(5,-1)$或$(9,3)$或$(4,2)$",
     "analysis": "本题考查了平移的性质，分点$A、B、C$分别平移至点$P(4,2)$的位置三种情况讨论即可求解，得到平移的方向和距离是解答本题的关键．",
-    "detail": "解：当点$A(0,3)$平移至点$P(4,2)$的位置时，即点$A$向右平移$4-0=4$个单位长度，再向下平移$3-2=1$个单位长度，<br>∴点$C(1,0)$向右平移4个单位长度，再向下平移1个单位长度的对应点的坐标是$(1+4,0-1)$，即$(5,-1)$，<br>当点$B(-4,-1)$平移至点$P(4,2)$的位置时，即点$B$向右平移$4-(-4)=8$个单位长度，再向上平移$2-(-1)=3$个单位长度，<br>∴点$C(1,0)$向右平移8个单位长度，再向下平移3个单位长度的对应点的坐标是$(1+8,0+3)$，即$(9,3)$，<br>当点$C(1,0)$平移至点$P(4,2)$的位置时，即点$C$向右平移$4-1=3$个单位长度，再向上平移$2-0=2$个单位长度，<br>∴点$C(1,0)$的对应点的坐标是$(4,2)$，<br>故答案为：$(5,-1)$或$(9,3)$或$(4,2)$．"
+    "detail": "解：当点$A(0,3)$平移至点$P(4,2)$的位置时，即点$A$向右平移$4-0=4$个单位长度，再向下平移$3-2=1$个单位长度，<br>∴点$C(1,0)$向右平移4个单位长度，再向下平移1个单位长度的对应点的坐标是$(1+4,0-1)$，即$(5,-1)$，<br>当点$B(-4,-1)$平移至点$P(4,2)$的位置时，即点$B$向右平移$4-(-4)=8$个单位长度，再向上平移$2-(-1)=3$个单位长度，<br>∴点$C(1,0)$向右平移8个单位长度，再向上平移3个单位长度的对应点的坐标是$(1+8,0+3)$，即$(9,3)$，<br>当点$C(1,0)$平移至点$P(4,2)$的位置时，即点$C$向右平移$4-1=3$个单位长度，再向上平移$2-0=2$个单位长度，<br>∴点$C(1,0)$的对应点的坐标是$(4,2)$，<br>故答案为：$(5,-1)$或$(9,3)$或$(4,2)$．"
   },
   {
     "id": "ch9_2_2_t_q19",
@@ -156046,7 +156046,7 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "在如图所示的方格中，每个小方格都是边长为1个单位长度的正方形，$\\triangle ABC$的三个顶点都在格点（小方格的顶点）上．<br><img src=\"assets/images/ch9_2_2_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请建立适当的平面直角坐标系，使$A(-2,-1)$，$C(1,-1)$，并写出点$B$的坐标；<br>（2）在（1）的条件下，将$\\triangle ABC$先向右平移4个单位长度再向上平移2个单位长度后可得到$\\triangle A'B'C'$，请在图中画出平移后的$\\triangle A'B'C'$，并分别写出点$A'$，$B'$，$C'$的坐标．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）作图见解析",
+    "answer": "（1）作图见解析；$B(0,1)$<br>（2）作图见解析；$A'(2,1)$，$B'(4,3)$，$C'(5,1)$",
     "analysis": "（1）由$A(-2,-1)$，$C(1,-1)$，可确定原点的位置，进而建立平面直角坐标系，然后写出点B的坐标，即可；<br>（2）先找到$\\triangle ABC$各个顶点的对应点的位置，再顺次连接起来，即可．",
     "detail": "（1）(0，1)，坐标系如图<br>（2）$\\triangle A'B'C'$如图所示，$A'$(2，1)，$B'$(4，3)，$C'$(5，1)．<br><img src=\"assets/images/ch9_2_2_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -156114,9 +156114,9 @@ window.QUESTION_BANK = [
     "chapter": "9.2.2 用坐标表示平移",
     "stem": "如图，在平面直角坐标系中，$\\triangle ABC$的顶点坐标分别为$A(-2,4)$，$B(-5,-1)$，$C(0,1)$，把$\\triangle ABC$进行平移，平移后得到$\\triangle A_{1}B_{1}C_{1}$，且$\\triangle ABC$内任意点$P(x,y)$平移后的对应点为$P_{1}(x+3,y-4)$．<br><img src=\"assets/images/ch9_2_2_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出平移后的图形；<br>（2）写出三个顶点$A_{1}$，$B_{1}$，$C_{1}$的坐标．",
     "options": [],
-    "answer": "（1）<br>如图，$\\triangle A_{1}B_{1}C_{1}$即为所求作的三角形<br><img src=\"assets/images/ch9_2_2_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$A_{1}(1,0)$；$B_{1}(-2,-5)$；$C_{1}(3,-3)$",
+    "answer": "（1）作图见解析<br>（2）$A_{1}(1,0)$；$B_{1}(-2,-5)$；$C_{1}(3,-3)$",
     "analysis": "（1）先确定平移方式为$\\triangle ABC$向右平移3个单位长度，再向下平移4个单位长度，再分别确定A，B，C平移后的对应点$A_{1}$，$B_{1}$，$C_{1}$，再顺次连接即可；<br>（2）根据点$A_{1}$，$B_{1}$，$C_{1}$的位置可得其坐标．",
-    "detail": "（1）解：∵$\\triangle ABC$内任意点$P(x,y)$平移后的对应点为$P_{1}(x+3,y-4)$．<br>∴$\\triangle ABC$向右平移3个单位长度，再向下平移4个单位长度．<br>（2）根据$A_{1}$，$B_{1}$，$C_{1}$的位置可得：$A_{1}(1,0)$；$B_{1}(-2,-5)$；$C_{1}(3,-3)$．"
+    "detail": "（1）解：∵$\\triangle ABC$内任意点$P(x,y)$平移后的对应点为$P_{1}(x+3,y-4)$．<br>∴$\\triangle ABC$向右平移3个单位长度，再向下平移4个单位长度，作图如图所示：<br><img src=\"assets/images/ch9_2_2_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）根据$A_{1}$，$B_{1}$，$C_{1}$的位置可得：$A_{1}(1,0)$；$B_{1}(-2,-5)$；$C_{1}(3,-3)$．"
   },
   {
     "id": "ch10_1_b_q1",
@@ -156234,7 +156234,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "判断是否是二元一次方程组",
     "chapter": "10.1 二元一次方程组的概念",
-    "stem": "下列方程组，其中是二元一次方程组的有 ______ （填序号）<br>①$\\begin{cases} 2m-n=1 \\\\ m+n=8 \\end{cases}$②$\\begin{cases} x-2y=0 \\\\ 3z+2y=8 \\end{cases}$<br>③$\\begin{cases} x=1 \\\\ x+2y=5 \\end{cases}$ ______ ④$\\begin{cases} 3a+2b=1 \\\\ a-b^{2}=8 \\end{cases}$．",
+    "stem": "下列方程组，其中是二元一次方程组的有 ______ （填序号）<br>①$\\begin{cases} 2m-n=1 \\\\ m+n=8 \\end{cases}$②$\\begin{cases} x-2y=0 \\\\ 3z+2y=8 \\end{cases}$<br>③$\\begin{cases} x=1 \\\\ x+2y=5 \\end{cases}$ ④$\\begin{cases} 3a+2b=1 \\\\ a-b^{2}=8 \\end{cases}$．",
     "options": [],
     "answer": "①③",
     "analysis": "根据二元一次方程组的定义，即可求解．",
@@ -156255,7 +156255,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "6",
     "analysis": "此题考查了二元一次方程的定义，利用二元一次方程的定义求出m，n的值，然后代入$mn$计算即可．",
-    "detail": "解∶$\\because$ $x^{3m-8}-2y^{n-1}=5$是二元一次方程，<br>$\\therefore 3m-8=1$，$n-1=1$<br>解得∶$m=3,n=2$<br>$\\therefore mn=3\\times 2=6$<br>故答案为：6．"
+    "detail": "解：$\\because$ $x^{3m-8}-2y^{n-1}=5$是二元一次方程，<br>$\\therefore 3m-8=1$，$n-1=1$<br>解得：$m=3,n=2$<br>$\\therefore mn=3\\times 2=6$<br>故答案为：6．"
   },
   {
     "id": "ch10_1_b_q8",
@@ -156287,7 +156287,7 @@ window.QUESTION_BANK = [
     "chapter": "10.1 二元一次方程组的概念",
     "stem": "判断下列方程组是否为二元一次方程组，并说明理由．<br>（1）$\\begin{cases} \\frac{x}{2}-y=5 \\\\ x+\\frac{y}{3}=1 \\end{cases}$<br>（2）$\\begin{cases} x=5-y \\\\ 3y-4x=1 \\end{cases}$",
     "options": [],
-    "answer": "（1）见解析<br>（2）见解析",
+    "answer": "（1）是二元一次方程组<br>（2）是二元一次方程组",
     "analysis": "根据二元一次方程组的定义：两个结合在一起的共含有两个未知数的一次方程，叫二元一次方程组，即可进行解答．",
     "detail": "（1）<br>$\\begin{cases} \\frac{x}{2}-y=5 \\\\ x+\\frac{y}{3}=1 \\end{cases}$中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，<br>∴该方程组符合二元一次方程组的定义，故它是二元一次方程组；<br>（2）<br>$\\begin{cases} x=5-y \\\\ 3y-4x=1 \\end{cases}$中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，<br>∴该方程组符合二元一次方程组的定义，故它是二元一次方程组．"
   },
@@ -156304,9 +156304,9 @@ window.QUESTION_BANK = [
     "chapter": "10.1 二元一次方程组的概念",
     "stem": "判断下列方程组是否为二元一次方程组，并说明理由．<br>（1）$\\begin{cases} x-y=3 \\\\ y+z=4 \\end{cases}$<br>（2）$\\begin{cases} \\frac{x}{2}-y=5 \\\\ x+\\frac{y}{3}=1 \\end{cases}$<br>（3）$\\begin{cases} x-2y+xy=5 \\\\ x=y \\end{cases}$<br>（4）$\\begin{cases} \\frac{1}{x}-y=3 \\\\ x+3y=1 \\end{cases}$<br>（5）$\\begin{cases} x=5-y \\\\ 3y-4x=1 \\end{cases}$<br>（6）$\\begin{cases} 3x-2y=1 \\\\ x=3-2x \\end{cases}$",
     "options": [],
-    "answer": "（1）见解析<br>（2）见解析<br>（3）见解析<br>（4）见解析",
+    "answer": "（1）不是；（2）是；（3）不是；（4）不是；（5）是；（6）是",
     "analysis": "（1）组成二元一次方程组的两个方程应共含有两个未知数，且未知数的项最高次数都应是一次的整式方程，据此作答即可．<br>（2）组成二元一次方程组的两个方程应共含有两个未知数，且未知数的项最高次数都应是一次的整式方程，据此作答即可．<br>（3）组成二元一次方程组的两个方程应共含有两个未知数，且未知数的项最高次数都应是一次的整式方程，据此作答即可．<br>（4）组成二元一次方程组的两个方程应共含有两个未知数，且未知数的项最高次数都应是一次的整式方程，据此作答即可．<br>（5）组成二元一次方程组的两个方程应共含有两个未知数，且未知数的项最高次数都应是一次的整式方程，据此作答即可．<br>（6）组成二元一次方程组的两个方程应共含有两个未知数，且未知数的项最高次数都应是一次的整式方程，据此作答即可．",
-    "detail": "（1）$\\begin{cases} x-y=3 \\\\ y+z=4 \\end{cases}$中含有3个未知数，所以它不是二元一次方程组；<br>（2）$\\begin{cases} \\frac{x}{2}-y=5 \\\\ x+\\frac{y}{3}=1 \\end{cases}$中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，该方程组符合二元一次方程组的定义，故它是二元一次方程组；<br>（3）$\\begin{cases} x-2y+xy=5 \\\\ x=y \\end{cases}$中一个方程的未知数的最高次数是2，所以它不是二元一次方程组；<br>（4）$\\begin{cases} \\frac{1}{x}-y=3 \\\\ x+3y=1 \\end{cases}$中的一个方程不是整式方程，是分式方程，所以它不是二元一次方程组；<br>（5）$\\begin{cases} x=5-y \\\\ 3y-4x=1 \\end{cases}$中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，该方程组符合二元一次方程组的定义，故它是二元一次方程组；<br>（6）$\\begin{cases} 3x-2y=1 \\\\ x=3-2x \\end{cases}$中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，该方程组符合二元一次方程组的定义，故它是二元一次方程组．<br>（5） 略<br>（6） 略"
+    "detail": "（1）$\\begin{cases} x-y=3 \\\\ y+z=4 \\end{cases}$中含有3个未知数，所以它不是二元一次方程组；<br>（2）$\\begin{cases} \\frac{x}{2}-y=5 \\\\ x+\\frac{y}{3}=1 \\end{cases}$中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，该方程组符合二元一次方程组的定义，故它是二元一次方程组；<br>（3）$\\begin{cases} x-2y+xy=5 \\\\ x=y \\end{cases}$中一个方程的未知数的最高次数是2，所以它不是二元一次方程组；<br>（4）$\\begin{cases} \\frac{1}{x}-y=3 \\\\ x+3y=1 \\end{cases}$中的一个方程不是整式方程，是分式方程，所以它不是二元一次方程组；<br>（5）$\\begin{cases} x=5-y \\\\ 3y-4x=1 \\end{cases}$中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，该方程组符合二元一次方程组的定义，故它是二元一次方程组；<br>（6）$\\begin{cases} 3x-2y=1 \\\\ x=3-2x \\end{cases}$中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，该方程组符合二元一次方程组的定义，故它是二元一次方程组．"
   },
   {
     "id": "ch10_1_b_q11",
@@ -156339,7 +156339,7 @@ window.QUESTION_BANK = [
     "stem": "如果$(m-2)x+2y^{|m-3|}+8=0$是关于x、y的二元一次方程，求m的值．",
     "options": [],
     "answer": "$m=4$",
-    "analysis": "本题主要考查了二元一次方程的定义，只含有两个未知数，且含未知数的项的系数为1的整式方程叫做二元一次方程，据此可得$\\begin{cases} m-2\\neq 0 \\\\ |m-3|=1 \\end{cases}$，解之即可得到答案．",
+    "analysis": "本题主要考查了二元一次方程的定义，只含有两个未知数，且含未知数的项的次数为1的整式方程叫做二元一次方程，据此可得$\\begin{cases} m-2\\neq 0 \\\\ |m-3|=1 \\end{cases}$，解之即可得到答案．",
     "detail": "解：∵$(m-2)x+2y^{|m-3|}+8=0$是关于x、y的二元一次方程，<br>∴$\\begin{cases} m-2\\neq 0 \\\\ |m-3|=1 \\end{cases}$，<br>∴$m=4$．"
   },
   {
@@ -156375,7 +156375,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "已知二元一次方程组的解求参数、代入消元法",
     "chapter": "10.1 二元一次方程组的概念",
-    "stem": "关于x，y的方程组$\\begin{cases} y=3x+m, \\\\ my=-x+n \\end{cases}$的解是$\\begin{cases} x=1, \\\\ y=1, \\end{cases}$，则$|n-m|$的值是（　　）",
+    "stem": "关于x，y的方程组$\\begin{cases} y=3x+m \\\\ my=-x+n \\end{cases}$的解是$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$，则$|n-m|$的值是（　　）",
     "options": [
       "A. 1",
       "B. 2",
@@ -156417,7 +156417,7 @@ window.QUESTION_BANK = [
     "stem": "已知$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$是方程$x-ay=1$的解，则$a$= ______ ．",
     "options": [],
     "answer": "$-1$",
-    "analysis": "本题考查了二元一次方程的解和解一元一次方程，解题关键是根据题意得出得出关于$a$的方程．先把$x$、$y$的值代入方程，得到关于$a$的新方程，求出新方程的解即可．",
+    "analysis": "本题考查了二元一次方程的解和解一元一次方程，解题关键是根据题意得出关于$a$的方程．先把$x$、$y$的值代入方程，得到关于$a$的新方程，求出新方程的解即可．",
     "detail": "把$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$ 代入方程，得：$2-a\\times (-1)=1$，<br>解得：$a=-1$．<br>故答案为：$-1$．"
   },
   {
@@ -156431,10 +156431,10 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "二元一次方程的解",
     "chapter": "10.1 二元一次方程组的概念",
-    "stem": "已知二元一次方程$x+3y=10$<br>（1）直接写出它所有的整数解；<br>（2）请你写出一个二元一次方程，使它与已知方程组成的方程组的解为$\\begin{cases} x=-2 \\\\ y=4 \\end{cases}$",
+    "stem": "已知二元一次方程$x+3y=10$<br>（1）直接写出它所有的正整数解；<br>（2）请你写出一个二元一次方程，使它与已知方程组成的方程组的解为$\\begin{cases} x=-2 \\\\ y=4 \\end{cases}$",
     "options": [],
     "answer": "（1）$\\begin{cases} x=1 \\\\ y=3 \\end{cases},\\begin{cases} x=4 \\\\ y=2 \\end{cases},\\begin{cases} x=7 \\\\ y=1 \\end{cases}$；（2）2x+y=0，(不唯一，合理即可).",
-    "analysis": "（1）用看y的式子表示出x，确定出正整数解即可；<br>（2）根据题中方程组的解列出方程即可．",
+    "analysis": "（1）用含y的式子表示出x，确定出正整数解即可；<br>（2）根据题中方程组的解列出方程即可．",
     "detail": "解：（1）方程x+3y=10，<br>解得：x=-3y+10，<br>当y=1时，x=7；当y=2时，x=4；当y=3时，x=1，<br>则方程的正整数解为$\\begin{cases} x=1 \\\\ y=3 \\end{cases}$，$\\begin{cases} x=4 \\\\ y=2 \\end{cases}$，$\\begin{cases} x=7 \\\\ y=1 \\end{cases}$；<br>（2）根据题意得：2x+y=0．"
   },
   {
@@ -156526,11 +156526,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据实际问题列二元一次方程组",
     "chapter": "10.1 二元一次方程组的概念",
-    "stem": "某校去年有$1000$名学生，今年比去年增加$4.4%$，其中住宿学生增加$6%$，走读学生减少$2%$．若设该校去年住宿学生有$x$名，走读学生有$y$名，则可列方程组为 ______ ．",
+    "stem": "某校去年有$1000$名学生，今年比去年增加$4.4\\%$，其中住宿学生增加$6\\%$，走读学生减少$2\\%$．若设该校去年住宿学生有$x$名，走读学生有$y$名，则可列方程组为 ______ ．",
     "options": [],
-    "answer": "$\\begin{cases} x+y=1000 \\\\ (1+6%)x+(1-2%)y=(1+4.4%)\\times 1000 \\end{cases}$",
-    "analysis": "本题考查了二元一次方程组的应用，根据题意正确列出方程组是解题的关键.<br>根据题意列出方程组$\\begin{cases} x+y=1000 \\\\ (1+6%)x+(1-2%)y=(1+4.4%)\\times 1000 \\end{cases}$即可.",
-    "detail": "解：根据题意得：$\\begin{cases} x+y=1000 \\\\ (1+6%)x+(1-2%)y=(1+4.4%)\\times 1000 \\end{cases}$，<br>故答案为：$\\begin{cases} x+y=1000 \\\\ (1+6%)x+(1-2%)y=(1+4.4%)\\times 1000 \\end{cases}$．"
+    "answer": "$\\begin{cases} x+y=1000 \\\\ (1+6\\%)x+(1-2\\%)y=(1+4.4\\%)\\times 1000 \\end{cases}$",
+    "analysis": "本题考查了二元一次方程组的应用，根据题意正确列出方程组是解题的关键.<br>根据题意列出方程组$\\begin{cases} x+y=1000 \\\\ (1+6\\%)x+(1-2\\%)y=(1+4.4\\%)\\times 1000 \\end{cases}$即可.",
+    "detail": "解：根据题意得：$\\begin{cases} x+y=1000 \\\\ (1+6\\%)x+(1-2\\%)y=(1+4.4\\%)\\times 1000 \\end{cases}$，<br>故答案为：$\\begin{cases} x+y=1000 \\\\ (1+6\\%)x+(1-2\\%)y=(1+4.4\\%)\\times 1000 \\end{cases}$．"
   },
   {
     "id": "ch10_1_b_q23",
@@ -156640,9 +156640,9 @@ window.QUESTION_BANK = [
     "chapter": "10.1 二元一次方程组的概念",
     "stem": "哪些是二元一次方程组？为什么？<br>（1）$\\begin{cases} 3x-2y=9 \\\\ y+5x=0 \\end{cases}$；（2）$\\begin{cases} x-3y+9z=8 \\\\ y+3z=5 \\end{cases}$；（3）$\\begin{cases} x=2 \\\\ x+y=1 \\end{cases}$；（4）$\\begin{cases} xy+y=5 \\\\ x-y=4 \\end{cases}$",
     "options": [],
-    "answer": "见解析",
+    "answer": "（1）（3）是二元一次方程组，理由见解析",
     "analysis": "本题考查了二元一次方程组的定义，根据二元一次方程组应共含有两个未知数，且所含未知数的项的次数都是$1$的整式方程逐一判断即可．",
-    "detail": "解：(1)、(3)是二元一次方程组，因为它们是共含有两个未知数的两个一次方程所组成的一组方程"
+    "detail": "解：(1)、(3)是二元一次方程组，因为它们是共含有两个未知数的两个一次方程所组成的一组方程；（2）中含有三个未知数，不是二元一次方程组；（4）中$xy$的次数是2，不是二元一次方程组．"
   },
   {
     "id": "ch10_1_g_q6",
@@ -156657,7 +156657,7 @@ window.QUESTION_BANK = [
     "chapter": "10.1 二元一次方程组的概念",
     "stem": "判断下列方程组是否为二元一次方程组，并说明理由．<br>（1）$\\begin{cases} x-y=3 \\\\ y+z=4 \\end{cases}$；（2）$\\begin{cases} \\frac{x}{2}-y=5 \\\\ x+\\frac{y}{3}=1 \\end{cases}$；（3）$\\begin{cases} x-2y+xy=5 \\\\ x=y \\end{cases}$；（4）$\\begin{cases} \\frac{1}{x}-y=3 \\\\ x+3y=1 \\end{cases}$；（5）$\\begin{cases} x=5-y \\\\ 3y-4x=1. \\end{cases}$．",
     "options": [],
-    "answer": "见解析",
+    "answer": "（1）不是；（2）是；（3）不是；（4）不是；（5）是",
     "analysis": "根据二元一次方程组的定义可以判断．",
     "detail": "解：（1）中含有3个未知数，所以它不是二元一次方程组；<br>（2）中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，该方程组符合二元一次方程组的定义，故它们是二元一次方程组；<br>（3）该方程组中一个方程的含有未知数的项的最高次数是2，所以它不是二元一次方程组；<br>（4）该方程组中的一个方程不是整式方程，是分式方程，所以它不是二元一次方程组；<br>（5）中含有2个未知数，并且未知数的项最高次数都应是一次的整式方程，该方程组符合二元一次方程组的定义，故它们是二元一次方程组．"
   },
@@ -156798,7 +156798,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "②④；①②③；②",
     "analysis": "分别把四组值代入两个方程，如果方程左右两边相等则是方程的解，如果左右两边不相等则不是方程的解．",
-    "detail": "解：当$\\begin{cases} x=1 \\\\ y=0 \\end{cases}$时，$x+y=1\\neq 0,2x+3y=2$，<br>∴$\\begin{cases} x=1 \\\\ y=0 \\end{cases}$不是方程$x+y=0$的解，是方程$2x+3y=2$的解；<br>当$\\begin{cases} x=-2 \\\\ y=2 \\end{cases}$时，$x+y=-2+2=0,2x+3y=-4+6=2$，<br>∴$\\begin{cases} x=-2 \\\\ y=2 \\end{cases}$是方程$x+y=0$的解，是方程$2x+3y$的解；<br>当$\\begin{cases} x=-\\frac{1}{2} \\\\ y=1 \\end{cases}$时，$x+y=-\\frac{1}{2}+1=\\frac{1}{2}\\neq 0,2x+3y=-\\frac{1}{2}\\times 2+3\\times 1=2$，<br>∴$\\begin{cases} x=-\\frac{1}{2} \\\\ y=1 \\end{cases}$不是方程$x+y=0$的解，是方程$2x+3y$的解；<br>当$\\begin{cases} x=-\\frac{1}{2} \\\\ y=\\frac{1}{2} \\end{cases}$时，$x+y=-\\frac{1}{2}+\\frac{1}{2}=0,2x+3y=-\\frac{1}{2}\\times 2+3\\times \\frac{1}{2}=\\frac{1}{2}\\neq 2$，<br>∴$\\begin{cases} x=-\\frac{1}{2} \\\\ y=\\frac{1}{2} \\end{cases}$是方程$x+y=0$的解，不是方程$2x+3y$的解；<br>故答案为：②④；①②③；②．"
+    "detail": "解：当$\\begin{cases} x=1 \\\\ y=0 \\end{cases}$时，$x+y=1\\neq 0,2x+3y=2$，<br>∴$\\begin{cases} x=1 \\\\ y=0 \\end{cases}$不是方程$x+y=0$的解，是方程$2x+3y=2$的解；<br>当$\\begin{cases} x=-2 \\\\ y=2 \\end{cases}$时，$x+y=-2+2=0,2x+3y=-4+6=2$，<br>∴$\\begin{cases} x=-2 \\\\ y=2 \\end{cases}$是方程$x+y=0$的解，是方程$2x+3y=2$的解；<br>当$\\begin{cases} x=-\\frac{1}{2} \\\\ y=1 \\end{cases}$时，$x+y=-\\frac{1}{2}+1=\\frac{1}{2}\\neq 0,2x+3y=-\\frac{1}{2}\\times 2+3\\times 1=2$，<br>∴$\\begin{cases} x=-\\frac{1}{2} \\\\ y=1 \\end{cases}$不是方程$x+y=0$的解，是方程$2x+3y=2$的解；<br>当$\\begin{cases} x=-\\frac{1}{2} \\\\ y=\\frac{1}{2} \\end{cases}$时，$x+y=-\\frac{1}{2}+\\frac{1}{2}=0,2x+3y=-\\frac{1}{2}\\times 2+3\\times \\frac{1}{2}=\\frac{1}{2}\\neq 2$，<br>∴$\\begin{cases} x=-\\frac{1}{2} \\\\ y=\\frac{1}{2} \\end{cases}$是方程$x+y=0$的解，不是方程$2x+3y=2$的解；<br>故答案为：②④；①②③；②．"
   },
   {
     "id": "ch10_1_g_q14",
@@ -156832,7 +156832,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）①②③<br>（2）①④<br>（3）①",
     "analysis": "本题考查了二元一次方程的解，二元一次方程组的解．<br>（1）分别将四对数代入方程$\\frac{1}{2}m-n=6$，验证左边是否等于右边即可得解；<br>（2）分别将四对数代入方程$2m-\\frac{1}{2}n=-11$，验证左边是否等于右边即可得解；<br>（3）结合（1）（2）的结果，同时满足（1）（2）数组即为方程组的解．",
-    "detail": "（1）解：将①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$代入$\\frac{1}{2}m-n=6$得：$\\frac{1}{2}\\times (-8)-(-10)=6$，左边=右边；<br>将②$\\begin{cases} m=0 \\\\ n=-6 \\end{cases}$代入$\\frac{1}{2}m-n=6$得：$\\frac{1}{2}\\times 0-(-6)=6$，左边=右边；<br>将③$\\begin{cases} m=10 \\\\ n=-1 \\end{cases}$代入$\\frac{1}{2}m-n=6$得：$\\frac{1}{2}\\times 10-(-1)=6$，左边=右边；<br>将④$\\begin{cases} m=1 \\\\ n=26 \\end{cases}$代入$\\frac{1}{2}m-n=6$得：$\\frac{1}{2}\\times 1-26=6$，左边$\\neq$右边；<br>∴①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$②$\\begin{cases} m=0 \\\\ n=-6 \\end{cases}$③$\\begin{cases} m=10 \\\\ n=-1 \\end{cases}$是方程$\\frac{1}{2}m-n=6$的解；<br>（2）解：将①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times (-8)-\\frac{1}{2}\\times (-10)=-11$，左边$\\neq$右边；<br>将①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times (-8)-\\frac{1}{2}\\times (-10)=-11$，左边=右边；<br>将②$\\begin{cases} m=0 \\\\ n=-6 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times 0-\\frac{1}{2}\\times (-6)=-11$，左边$\\neq$右边；<br>将③$\\begin{cases} m=10 \\\\ n=-1 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times 10-\\frac{1}{2}\\times (-1)=-11$，左边$\\neq$右边；<br>将④$\\begin{cases} m=1 \\\\ n=26 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times 1-\\frac{1}{2}\\times 26=-11$，左边=右边；<br>∴①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$④$\\begin{cases} m=1 \\\\ n=26 \\end{cases}$是方程$2m-\\frac{1}{2}n=-11$的解；<br>（3）解：由（1）（2），得①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$是方程组$\\begin{cases} \\frac{1}{2}m-n=6 \\\\ 2m-\\frac{1}{2}n=-11 \\end{cases}$的解．"
+    "detail": "（1）解：将①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$代入$\\frac{1}{2}m-n=6$得：$\\frac{1}{2}\\times (-8)-(-10)=6$，左边=右边；<br>将②$\\begin{cases} m=0 \\\\ n=-6 \\end{cases}$代入$\\frac{1}{2}m-n=6$得：$\\frac{1}{2}\\times 0-(-6)=6$，左边=右边；<br>将③$\\begin{cases} m=10 \\\\ n=-1 \\end{cases}$代入$\\frac{1}{2}m-n=6$得：$\\frac{1}{2}\\times 10-(-1)=6$，左边=右边；<br>将④$\\begin{cases} m=1 \\\\ n=26 \\end{cases}$代入$\\frac{1}{2}m-n=6$得：$\\frac{1}{2}\\times 1-26=-25.5\\neq 6$，左边$\\neq$右边；<br>∴①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$②$\\begin{cases} m=0 \\\\ n=-6 \\end{cases}$③$\\begin{cases} m=10 \\\\ n=-1 \\end{cases}$是方程$\\frac{1}{2}m-n=6$的解；<br>（2）解：将①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times (-8)-\\frac{1}{2}\\times (-10)=-11$，左边=右边；<br>将②$\\begin{cases} m=0 \\\\ n=-6 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times 0-\\frac{1}{2}\\times (-6)=3\\neq -11$，左边$\\neq$右边；<br>将③$\\begin{cases} m=10 \\\\ n=-1 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times 10-\\frac{1}{2}\\times (-1)=20.5\\neq -11$，左边$\\neq$右边；<br>将④$\\begin{cases} m=1 \\\\ n=26 \\end{cases}$代入$2m-\\frac{1}{2}n=-11$得：$2\\times 1-\\frac{1}{2}\\times 26=-11$，左边=右边；<br>∴①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$④$\\begin{cases} m=1 \\\\ n=26 \\end{cases}$是方程$2m-\\frac{1}{2}n=-11$的解；<br>（3）解：由（1）（2），得①$\\begin{cases} m=-8 \\\\ n=-10 \\end{cases}$是方程组$\\begin{cases} \\frac{1}{2}m-n=6 \\\\ 2m-\\frac{1}{2}n=-11 \\end{cases}$的解．"
   },
   {
     "id": "ch10_1_g_q16",
@@ -156896,7 +156896,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据实际问题列二元一次方程组",
     "chapter": "10.1 二元一次方程组的概念",
-    "stem": "清代康熙年间编辑的算书《御制数理精蕴》（卷九）中记载一题，“设如有甲乙二人入山采果共得三百枚，但云甲数加六百枚乙数加二百枚，则甲数比乙数多二倍，问甲乙各得几何？”其大意是：甲、乙二人入山采果共得三百枚，若甲的采果数加六百，乙的采果数加二百枚，则新得到的甲的采果数比乙的采果数多二倍，问甲、乙原来各采果多少枚？如果设甲原来采果数是$x$枚，乙原来采果数是$y$枚，则根据题可列方程为（     ）",
+    "stem": "清代康熙年间编辑的算书《御制数理精蕴》（卷九）中记载一题，“设如有甲乙二人入山采果共得三百枚，但云甲数加六百枚乙数加二百枚，则甲数比乙数多二倍，问甲乙各得几何？”其大意是：甲、乙二人入山采果共得三百枚，若甲的采果数加六百，乙的采果数加二百枚，则新得到的甲的采果数比乙的采果数多二倍，问甲、乙原来各采果多少枚？如果设甲原来采果数是$x$枚，乙原来采果数是$y$枚，则根据题意可列方程组为（     ）",
     "options": [
       "A. $\\begin{cases} x+y=300 \\\\ x+600=2(y+200) \\end{cases}$",
       "B. $\\begin{cases} x+y=300 \\\\ 3(x+600)=y+200 \\end{cases}$",
@@ -157013,7 +157013,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "判断是否是二元一次方程组",
     "chapter": "10.1 二元一次方程组的概念",
-    "stem": "下列四个方程组中：①$\\begin{cases} x+y=5 \\\\ y+z=3 \\end{cases}$，②$\\begin{cases} x=2 \\\\ x-3y=7 \\end{cases}$，③$\\begin{cases} 2x-y=4 \\\\ x^{2}+y=6 \\end{cases}$，④$\\begin{cases} 3a-b=1 \\\\ a+2b=8 \\end{cases}$，其中是二元一次方程组的有　　　　个．",
+    "stem": "下列四个方程组中：①$\\begin{cases} x+y=5 \\\\ y+z=3 \\end{cases}$，②$\\begin{cases} x=2 \\\\ x-3y=7 \\end{cases}$，③$\\begin{cases} 2x-y=4 \\\\ x^{2}+y=6 \\end{cases}$，④$\\begin{cases} 3a-b=1 \\\\ a+2b=8 \\end{cases}$，其中是二元一次方程组的有 ______ 个．",
     "options": [],
     "answer": "$2$",
     "analysis": "本题考查了二元一次方程组的定义，组成二元一次方程组应共含有两个未知数，且未知数的项的最高次数都是一次的整式方程，据此逐一判断即可．",
@@ -157107,7 +157107,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题主要考查了二元一次方程组的解的定义，把$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$分别代入各选项中的方程组进行检验即可．",
-    "detail": "解：将$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$ 代入各项中的二元一次方程，<br>A．$x+y=3,x-y=1\\neq 2$，故不符合题意；<br>B．$2x-y=3\\neq 0$，故不符合题意；<br>C．$2x-y=3,x+3y=5$，故符合题意；<br>D．$3x-4y=2,4x-3y=3\\neq 6$，故不符合题意；<br>故选：C．"
+    "detail": "解：将$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$ 代入各项中的二元一次方程，<br>A．$x+y=3,x-y=1\\neq 2$，故不符合题意；<br>B．$2x-y=3\\neq 0$，故不符合题意；<br>C．$2x-y=3,x+3y=5$，故符合题意；<br>D．$3x-4y=2,4x-3y=5\\neq 6$，故不符合题意；<br>故选：C．"
   },
   {
     "id": "ch10_1_t_q9",
@@ -157183,9 +157183,9 @@ window.QUESTION_BANK = [
     "chapter": "10.1 二元一次方程组的概念",
     "stem": "在下列数对中：①$\\begin{cases} x=2 \\\\ y=-2 \\end{cases}$；②$\\begin{cases} x=1 \\\\ y=0 \\end{cases}$；③$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$；④$\\begin{cases} x=5 \\\\ y=2 \\end{cases}$，其中是方程$x+y=0$的解的是 ______ ；是方程$x-4y=5$的解的是 ______ ；既是方程$x+y=0$的解，又是方程$x-4y=5$的解的是 ______ $.($填序号$)$",
     "options": [],
-    "answer": "①③     ③     ③",
+    "answer": "①③；③；③",
     "analysis": "把四组值分别代入方程$x+y=0$和$x-4y=5$，然后根据二元一次方程的解的定义进行判断．",
-    "detail": "解：$\\because 2+(-2)=0$；$1+1\\neq 0$；$1+(-1)=0$；$5+2\\neq 0$，<br>∴①③是方程$x+y=0$的解；<br>$\\because$当$x=2$，$y=-2$时，$x-4y=2-4\\times (-2)=10$，<br>∴①不是方程$x-4y=5$的解；<br>$\\because$当$x=1$，$y=0$时，$x-4y=1-4\\times 0=1$，<br>∴②不是方程$x-4y=5$的解；<br>$\\because$当$x=1$，$y=-1$时，$x-4y=1-4\\times (-1)=5$，<br>∴③是方程$x-4y=5$的解；<br>$\\because$当$x=5$，$y=2$时，$x-4y=5-4\\times 2=-3$，<br>∴④不是方程$x-4y=5$的解．<br>故答案为：①③；③；③．"
+    "detail": "解：$\\because 2+(-2)=0$；$1+0\\neq 0$；$1+(-1)=0$；$5+2\\neq 0$，<br>∴①③是方程$x+y=0$的解；<br>$\\because$当$x=2$，$y=-2$时，$x-4y=2-4\\times (-2)=10$，<br>∴①不是方程$x-4y=5$的解；<br>$\\because$当$x=1$，$y=0$时，$x-4y=1-4\\times 0=1$，<br>∴②不是方程$x-4y=5$的解；<br>$\\because$当$x=1$，$y=-1$时，$x-4y=1-4\\times (-1)=5$，<br>∴③是方程$x-4y=5$的解；<br>$\\because$当$x=5$，$y=2$时，$x-4y=5-4\\times 2=-3$，<br>∴④不是方程$x-4y=5$的解．<br>故答案为：①③；③；③．"
   },
   {
     "id": "ch10_1_t_q13",
@@ -157234,7 +157234,7 @@ window.QUESTION_BANK = [
     "chapter": "10.1 二元一次方程组的概念",
     "stem": "（1）根据表中所给的x的值以及x与y的对应关系，填写下表：<br><table><tr><td>x</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>$y=3x-4$</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br>（2）根据上表，写出二元一次方程$3x-y=4$的三个解．",
     "options": [],
-    "answer": "见解析",
+    "answer": "（1）$-1$，$2$，$5$，$8$，$11$，$14$，$17$<br>（2）$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$，$\\begin{cases} x=2 \\\\ y=2 \\end{cases}$，$\\begin{cases} x=3 \\\\ y=5 \\end{cases}$（答案不唯一）",
     "analysis": "本题侧重考查二元一次方程的解．<br>（1）分别将$x=1$，2，…，7代入$y=3x-4$即可求出y的值；<br>（2）运用表格中的数据找出方程的解．",
     "detail": "（1）填写表格如下：<br><table><tr><td>x</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>$y=3x-4$</td><td>$-1$</td><td>2</td><td>5</td><td>8</td><td>11</td><td>14</td><td>17</td></tr></table><br>（2）由表格知，二元一次方程$3x-y=4$的三个解为：<br>$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$，$\\begin{cases} x=2 \\\\ y=2 \\end{cases}$，$\\begin{cases} x=3 \\\\ y=5 \\end{cases}$（答案不唯一）．"
   },
@@ -157253,7 +157253,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$和$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$是方程$y=3x-1$的解<br>（2）$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$和$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$是方程$3y-4x=7$的解<br>（3）$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$是方程组$\\begin{cases} y=3x-1 \\\\ 3y-4x=7 \\end{cases}$的解",
     "analysis": "本题主要考查了二元一次方程和二元一次方程组的解，熟知二元一次方程的解是使方程左右两边相等的未知数的值，二元一次方程组的解是使方程组左右两边相等的未知数的值是解题的关键．<br>（1）分别把三组值代入方程，计算出方程左边和右边的值，看是否相等即可；<br>（2）同（1）求解即可；<br>（3）根据（1）（2）所求同时满足是方程$y=3x-1$和方程$3y-4x=7$的解即为方程组$\\begin{cases} y=3x-1 \\\\ 3y-4x=7 \\end{cases}$的解．",
-    "detail": "（1）解：把$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$代入方程$y=3x-1$中可得方程左边=$1$，方程右边=$3\\times (-1)-1=-4$，方程左右两边不相等，则$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$不是方程$y=3x-1$的解；<br>把$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$代入方程$y=3x-1$中可得方程左边=$5$，方程右边=$3\\times 2-1=5$，方程左右两边相等，则$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$是方程$y=3x-1$的解；<br>把$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$代入方程$y=3x-1$中可得方程左边=$11$，方程右边=$3\\times 4-1=11$，方程左右两边相等，则$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$是方程$y=3x-1$的解；<br>综上所述，$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$和$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$是是方程$y=3x-1$的解；<br>（2）解：把$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$代入方程$3y-4x=7$中可得方程左边=$3\\times 1-4\\times (-1)=7$，方程左右两边相等，则$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$是方程$3y-4x=7$的解；<br>把$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$代入方程$3y-4x=7$中可得方程左边=$3\\times 5-4\\times 2=7$，方程左右两边相等，则$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$是方程$3y-4x=7$的解；<br>把$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$代入方程$3y-4x=7$中可得方程左边=$3\\times 11-4\\times 4=17$，方程左右两边不相等，则$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$不是方程$3y-4x=7$的解；<br>综上所述，$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$和$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$是是方程$3y-4x=7$的解；<br>（3）解；由（1）（2）得只有$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$同时满足是方程$y=3x-1$和方程$3y-4x=7$的解，<br>∴只有$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$是方程组$\\begin{cases} y=3x-1 \\\\ 3y-4x=7 \\end{cases}$的解．"
+    "detail": "（1）解：把$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$代入方程$y=3x-1$中可得方程左边=$1$，方程右边=$3\\times (-1)-1=-4$，方程左右两边不相等，则$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$不是方程$y=3x-1$的解；<br>把$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$代入方程$y=3x-1$中可得方程左边=$5$，方程右边=$3\\times 2-1=5$，方程左右两边相等，则$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$是方程$y=3x-1$的解；<br>把$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$代入方程$y=3x-1$中可得方程左边=$11$，方程右边=$3\\times 4-1=11$，方程左右两边相等，则$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$是方程$y=3x-1$的解；<br>综上所述，$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$和$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$是方程$y=3x-1$的解；<br>（2）解：把$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$代入方程$3y-4x=7$中可得方程左边=$3\\times 1-4\\times (-1)=7$，方程左右两边相等，则$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$是方程$3y-4x=7$的解；<br>把$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$代入方程$3y-4x=7$中可得方程左边=$3\\times 5-4\\times 2=7$，方程左右两边相等，则$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$是方程$3y-4x=7$的解；<br>把$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$代入方程$3y-4x=7$中可得方程左边=$3\\times 11-4\\times 4=17$，方程左右两边不相等，则$\\begin{cases} x=4 \\\\ y=11 \\end{cases}$不是方程$3y-4x=7$的解；<br>综上所述，$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$和$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$是方程$3y-4x=7$的解；<br>（3）解：由（1）（2）得只有$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$同时满足是方程$y=3x-1$和方程$3y-4x=7$的解，<br>∴只有$\\begin{cases} x=2 \\\\ y=5 \\end{cases}$是方程组$\\begin{cases} y=3x-1 \\\\ 3y-4x=7 \\end{cases}$的解．"
   },
   {
     "id": "ch10_1_t_q17",
@@ -157269,7 +157269,7 @@ window.QUESTION_BANK = [
     "stem": "已知方程组$\\begin{cases} 3x+y=-1 \\\\ 2x-3y=-8 \\end{cases}$．<br>（1）填表，使上下每对$x,y$的值是对应方程的解；<br>$3x+y=-1$<br><table><tr><td>$x$</td><td>$-3$</td><td>$-1$</td><td>0</td><td>2</td></tr><tr><td>$y$</td><td></td><td></td><td></td><td></td></tr></table><br>$2x-3y=-8$<br><table><tr><td>$x$</td><td>$-3$</td><td>$-1$</td><td>0</td><td>2</td></tr><tr><td>$y$</td><td></td><td></td><td></td><td></td></tr></table><br>（2）由（1）中数据可得该方程组的解为___________．",
     "options": [],
     "answer": "（1）8，2，$-1$，$-7$，$\\frac{2}{3}$，2，$\\frac{8}{3}$，4<br>（2）$\\begin{cases} x=-1 \\\\ y=2 \\end{cases}$",
-    "analysis": "本题考查了二元一次方程即二元一次方程组的解，熟练掌握该知识点是本题解题的关键．<br>（1）将x的值代入到方程中依次可得到y的值；<br>（2）由（1）题可知方程组的解为$\\begin{cases} x=-1 \\\\ y=2 \\end{cases}$．",
+    "analysis": "本题考查了二元一次方程及二元一次方程组的解，熟练掌握该知识点是本题解题的关键．<br>（1）将x的值代入到方程中依次可得到y的值；<br>（2）由（1）题可知方程组的解为$\\begin{cases} x=-1 \\\\ y=2 \\end{cases}$．",
     "detail": "（1）解：$3x+y=-1$中，<br>当$x=-3$时，$3\\times (-3)+y=-1$，解得$y=8$，<br>当$x=-1$时，$3\\times (-1)+y=-1$，解得$y=2$，<br>当$x=0$时，$3\\times 0+y=-1$，解得$y=-1$，<br>当$x=2$时，$3\\times 2+y=-1$，解得$y=-7$，<br>$2x-3y=-8$中，<br>当$x=-3$时，$2\\times (-3)-3y=-8$，解得$y=\\frac{2}{3}$，<br>当$x=-1$时，$2\\times (-1)-3y=-8$，解得$y=2$，<br>当$x=0$时，$2\\times 0-3y=-8$，解得$y=\\frac{8}{3}$，<br>当$x=2$时，$2\\times 2-3y=-8$，解得$y=4$，<br>故答案为：8，2，$-1$，$-7$，$\\frac{2}{3}$，2，$\\frac{8}{3}$，4；<br>（2）解：方程组$\\begin{cases} 3x+y=-1 \\\\ 2x-3y=-8 \\end{cases}$的解是$\\begin{cases} x=-1 \\\\ y=2 \\end{cases}$．"
   },
   {
@@ -157309,7 +157309,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了二元一次方程组的应用，根据题目所画图形可得：一个小长方形的长$+$一个小长方形的宽=$40cm$，三个小长方形的长=三个小长方形的宽$+$两个小长方形的长，据此列方程组即可，解答本题的关键是仔细观察图形，找出合适的等量关系，列方程组．",
-    "detail": "解：设小长方形的长为$x cm$，宽为$y cm$，<br>由图可得：$\\begin{cases} x+y=40 \\\\ 3x=2x+3y \\end{cases}$．<br>故选：B．"
+    "detail": "解：设小长方形的长为$x cm$，宽为$y cm$，<br>由图可得：$\\begin{cases} x+y=40 \\\\ 3x=2x+3y \\end{cases}$．<br>故选：B．"
   },
   {
     "id": "ch10_1_t_q20",
@@ -157339,7 +157339,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "解一元一次方程（一）——合并同类项与移项、根据实际问题列二元一次方程组",
     "chapter": "10.1 二元一次方程组的概念",
-    "stem": "疫情期间，一位疑似患上新冠肺炎的病人被送往到医院输液，医生一共给他用了x支专用药剂和y瓶溶液，已知每支专用药剂30元，每瓶溶液10元，该病人每输液一次花去150元．<br>（1）请列出关于x，y的二元一次方程；<br>（2）求当$x=4$时，y的值．",
+    "stem": "疫情期间，一位疑似患上新冠肺炎的病人被送往医院输液，医生一共给他用了x支专用药剂和y瓶溶液，已知每支专用药剂30元，每瓶溶液10元，该病人每输液一次花去150元．<br>（1）请列出关于x，y的二元一次方程；<br>（2）求当$x=4$时，y的值．",
     "options": [],
     "answer": "（1）$30x+10y=150$<br>（2）$y=3$",
     "analysis": "（1）根据x支专用药剂和y瓶溶液共150元，列出二元一次方程即可；<br>（2）把$x=4$代入$30x+10y=150$求出y的值即可．",
@@ -157358,9 +157358,9 @@ window.QUESTION_BANK = [
     "chapter": "10.1 二元一次方程组的概念",
     "stem": "将含铁72%和含铁58%的两种矿石，混合后配成含铁64%的矿石70吨，若设需含铁72%的矿石x吨，含铁58%的矿石y吨，列出方程组．",
     "options": [],
-    "answer": "$\\begin{cases} x+y=70 \\\\ 72%x+58%y=70\\times 64% \\end{cases}$",
-    "analysis": "根据两种矿石总量为70吨，含铁量为$70\\times 64%$，可得出方程组．",
-    "detail": "解：设需含铁$72%$的矿石$x$吨，含铁$58%$的矿石$y$吨，<br>由题意得，$\\begin{cases} x+y=70 \\\\ 72%x+58%y=70\\times 64% \\end{cases}$．"
+    "answer": "$\\begin{cases} x+y=70 \\\\ 72\\%x+58\\%y=70\\times 64\\% \\end{cases}$",
+    "analysis": "根据两种矿石总量为70吨，含铁量为$70\\times 64\\%$，可得出方程组．",
+    "detail": "解：设需含铁$72\\%$的矿石$x$吨，含铁$58\\%$的矿石$y$吨，<br>由题意得，$\\begin{cases} x+y=70 \\\\ 72\\%x+58\\%y=70\\times 64\\% \\end{cases}$．"
   },
   {
     "id": "ch10_1_t_q23",
@@ -157412,12 +157412,12 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "代入消元法",
     "chapter": "10.2.1 代入消元法",
-    "stem": "将方程x＋2y＝11变形为用含x的式子表示y，下列变形中正确的是（       ）",
+    "stem": "将方程$x+2y=11$变形为用含x的式子表示y，下列变形中正确的是（       ）",
     "options": [
-      "A. y＝$\\frac{x-11}{2}$",
-      "B. y＝$\\frac{11-x}{2}$",
-      "C. x＝2y﹣11",
-      "D. x＝11﹣2y"
+      "A. $y=\\frac{x-11}{2}$",
+      "B. $y=\\frac{11-x}{2}$",
+      "C. $x=2y-11$",
+      "D. $x=11-2y$"
     ],
     "answer": "B",
     "analysis": "本题考查了等式的性质及用含一个未知数的式子表示另一个未知数，将含$x$的项移到等号右边，再把$y$的系数化为$1$即可．",
@@ -157655,7 +157655,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$",
     "analysis": "方程组利用代入消元法求出解即可；",
-    "detail": "解：$\\begin{cases} x+2y=3① \\\\ 2x+y=3② \\end{cases}$<br>由①得 x=3-2y ③<br>把③代入②中得2（3-2y）+y=3<br>解得y=1<br>把y=1代入③中得x=1<br>所以方程组的解是$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$故答案为：$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$．"
+    "detail": "解：$\\begin{cases} x+2y=3① \\\\ 2x+y=3② \\end{cases}$<br>由①得 x=3-2y ③<br>把③代入②中得2（3-2y）+y=3<br>解得y=1<br>把y=1代入③中得x=1<br>所以方程组的解是$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$<br>故答案为：$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$．"
   },
   {
     "id": "ch10_2_1_b_q15",
@@ -157668,7 +157668,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "代入消元法",
     "chapter": "10.2.1 代入消元法",
-    "stem": "方程组 $\\begin{cases} x+2y=10 \\\\ y=-3x \\end{cases}$的解是",
+    "stem": "方程组 $\\begin{cases} x+2y=10 \\\\ y=-3x \\end{cases}$的解是 ______ ．",
     "options": [],
     "answer": "$\\begin{cases} x=-2 \\\\ y=6 \\end{cases}$.",
     "analysis": "根据代入消元法解方程组即可.",
@@ -157706,7 +157706,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "这个方程组的解是$\\begin{cases} x=2 \\\\ y=3 \\end{cases}$",
     "analysis": "本题考查了代入消元法解二元一次方程组，先由②用含$x$的式子表示$y$，再代入①消去$y$求解即可．",
-    "detail": "由②，得$y=4-\\frac{1}{2}x$．③<br>把③代入①，得$3x+4(4-\\frac{1}{2}x)=18$，<br>解得$x=2$．<br>把$x=2$代入③，得$y=3$，<br>$\\therefore$这个方程组的解是$\\begin{cases} x=2, \\\\ y=3. \\end{cases}$"
+    "detail": "由②，得$y=4-\\frac{1}{2}x$．③<br>把③代入①，得$3x+4(4-\\frac{1}{2}x)=18$，<br>解得$x=2$．<br>把$x=2$代入③，得$y=3$，<br>$\\therefore$这个方程组的解是$\\begin{cases} x=2 \\\\ y=3 \\end{cases}$"
   },
   {
     "id": "ch10_2_1_b_q18",
@@ -157757,7 +157757,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\begin{cases} x=-\\frac{1}{2} \\\\ y=\\frac{3}{2} \\end{cases}$；<br>（2）$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$．",
     "analysis": "本题考查了代入消元法解二元一次方程组．（1）直接将②代入①消去$x$求解即可；（2）先由①用含$y$的式子表示$x$，再代入②消去$x$求解即可．",
-    "detail": "解：（1）$\\begin{cases} 2x+4y=5① \\\\ x=1-y② \\end{cases}$<br>把②代入①，得2（1－y）＋4y＝5，<br>解得y＝$\\frac{3}{2}$<br>把y＝$\\frac{3}{2}$代入②，得x＝－$\\frac{1}{2}$<br>所以原方程组的解为$\\begin{cases} x=-\\frac{1}{2} \\\\ y=\\frac{3}{2} \\end{cases}$<br>（2）$\\begin{cases} x-3y=-2① \\\\ 2x+y=3② \\end{cases}$<br>由①得x＝3y－2，③<br>把③代入②，得2（3y－2）＋y＝3，<br>解得y＝1<br>把y＝1代入③，得x＝1，<br>所以原方程组的解为$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$．"
+    "detail": "解：（1）$\\begin{cases} 2x+4y=5① \\\\ x=1-y② \\end{cases}$<br>把②代入①，得2（1-y）+4y=5，<br>解得y=$\\frac{3}{2}$<br>把y=$\\frac{3}{2}$代入②，得x=-$\\frac{1}{2}$<br>所以原方程组的解为$\\begin{cases} x=-\\frac{1}{2} \\\\ y=\\frac{3}{2} \\end{cases}$<br>（2）$\\begin{cases} x-3y=-2① \\\\ 2x+y=3② \\end{cases}$<br>由①得x=3y-2，③<br>把③代入②，得2（3y-2）+y=3，<br>解得y=1<br>把y=1代入③，得x=1，<br>所以原方程组的解为$\\begin{cases} x=1 \\\\ y=1 \\end{cases}$．"
   },
   {
     "id": "ch10_2_1_b_q21",
@@ -157791,7 +157791,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$<br>（2）$\\begin{cases} x=3 \\\\ y=1 \\end{cases}$",
     "analysis": "本题考查解二元一次方程组，用代入消元法是最基本的方法，熟练掌握基本方法是解题的关键．<br>（1）用代入消元法求解；<br>（2）用代入消元法求解．",
-    "detail": "（1）解：$\\begin{cases} 3x-y=-4① \\\\ x-2y=-3② \\end{cases}$<br>由①得：$y=3x+4$，代入②得：$x-2(3x+4)=-3$，<br>解得：$x=-1$，<br>将$x=-1$代入$y=3x+4$，解得：$y=1$，<br>∴原方程组的解为$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$．<br>（2）解：$\\begin{cases} 3x-4(x-2y)=5① \\\\ x-2y=1                                         ② \\end{cases}$<br>由②得：$x=2y+1$，代入①得：$3(2y+1)-4(2y+1-2y)=5$，<br>解得：$y=1$，<br>将$y=1$代入$x=2y+1$得：$x=3$，<br>∴原方程组的解为$\\begin{cases} x=3 \\\\ y=1 \\end{cases}$．"
+    "detail": "（1）解：$\\begin{cases} 3x-y=-4① \\\\ x-2y=-3② \\end{cases}$<br>由①得：$y=3x+4$，代入②得：$x-2(3x+4)=-3$，<br>解得：$x=-1$，<br>将$x=-1$代入$y=3x+4$，解得：$y=1$，<br>∴原方程组的解为$\\begin{cases} x=-1 \\\\ y=1 \\end{cases}$．<br>（2）解：$\\begin{cases} 3x-4(x-2y)=5① \\\\ x-2y=1② \\end{cases}$<br>由②得：$x=2y+1$，代入①得：$3(2y+1)-4(2y+1-2y)=5$，<br>解得：$y=1$，<br>将$y=1$代入$x=2y+1$得：$x=3$，<br>∴原方程组的解为$\\begin{cases} x=3 \\\\ y=1 \\end{cases}$．"
   },
   {
     "id": "ch10_2_1_b_q23",
@@ -157807,8 +157807,8 @@ window.QUESTION_BANK = [
     "stem": "解方程组：<br>（1）$\\begin{cases} 3x+4y=16 \\\\ 6x+9y=25 \\end{cases}$；<br>（2）$\\begin{cases} 2x-3y+5=0 \\\\ \\frac{6y-4x+3}{7}=2y+1 \\end{cases}$．",
     "options": [],
     "answer": "（1）$\\begin{cases} x=\\frac{44}{3} \\\\ y=-7 \\end{cases}$<br>（2）$\\begin{cases} x=-\\frac{13}{7} \\\\ y=\\frac{3}{7} \\end{cases}$",
-    "analysis": "本题考查解二元一次方程组，正确计算是解题的关键：<br>（1）利用加减消元法求解即可；<br>（2）利用加减代入消元法求解即可．",
-    "detail": "（1）解：$\\begin{cases} 3x+4y=16① \\\\ 6x+9y=25② \\end{cases}$<br>$①\\times 2-②$，得$-y=7$，解得$y=-7．$<br>将$y=-7$代入$①$，得$3x-28=16$，解得$x=\\frac{44}{3}．$<br>故原方程组的解为  $\\begin{cases} x=\\frac{44}{3} \\\\ y=-7 \\end{cases}$<br>（2）解：$\\begin{cases} 2x-3y+5=0① \\\\ \\frac{6y-4x+3}{7}=2y+1② \\end{cases}$<br>$①\\times 2$可得，$4x-6y+10=0③$<br>将$③$整体代入$②$，<br>可得$\\frac{10+3}{7}=2y+1$，<br>解得$y=\\frac{3}{7}$，<br>将$y=\\frac{3}{7}$代入$①$可得$2x-3\\times \\frac{3}{7}+5=0$，<br>解得$x=-\\frac{13}{7}$，<br>所以原方程组的解为$\\begin{cases} x=-\\frac{13}{7} \\\\ y=\\frac{3}{7} \\end{cases}$"
+    "analysis": "本题考查解二元一次方程组，正确计算是解题的关键：<br>（1）利用加减消元法求解即可；<br>（2）利用整体代入消元法求解即可．",
+    "detail": "（1）解：$\\begin{cases} 3x+4y=16① \\\\ 6x+9y=25② \\end{cases}$<br>$①\\times 2-②$，得$-y=7$，解得$y=-7$．<br>将$y=-7$代入$①$，得$3x-28=16$，解得$x=\\frac{44}{3}$．<br>故原方程组的解为  $\\begin{cases} x=\\frac{44}{3} \\\\ y=-7 \\end{cases}$<br>（2）解：$\\begin{cases} 2x-3y+5=0① \\\\ \\frac{6y-4x+3}{7}=2y+1② \\end{cases}$<br>$①\\times 2$可得，$4x-6y+10=0③$<br>将$③$整体代入$②$，<br>可得$\\frac{10+3}{7}=2y+1$，<br>解得$y=\\frac{3}{7}$，<br>将$y=\\frac{3}{7}$代入$①$可得$2x-3\\times \\frac{3}{7}+5=0$，<br>解得$x=-\\frac{13}{7}$，<br>所以原方程组的解为$\\begin{cases} x=-\\frac{13}{7} \\\\ y=\\frac{3}{7} \\end{cases}$"
   },
   {
     "id": "ch10_2_1_g_q1",
@@ -158043,12 +158043,12 @@ window.QUESTION_BANK = [
     "origNumber": 12,
     "sectionNumber": 35,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "代入消元法",
     "chapter": "10.2.1 代入消元法",
-    "stem": "用代入法解二元一次方程组$\\begin{cases} 3x+2y=-7(1) \\\\ y=x+1(2) \\end{cases}$时，可将（2）方程代入（1）消去y得到           ．",
+    "stem": "用代入法解二元一次方程组$\\begin{cases} 3x+2y=-7(1) \\\\ y=x+1(2) \\end{cases}$时，可将（2）方程代入（1）消去y得到 ______ ．",
     "options": [],
     "answer": "3x+2(x+1)=-7",
     "analysis": "将（1）中的y换成(x+1)即可．",
@@ -158068,8 +158068,8 @@ window.QUESTION_BANK = [
     "stem": "方程组$\\begin{cases} x+y=5 \\\\ 2x+3y=11 \\end{cases}$ 的解是 ______ .",
     "options": [],
     "answer": "$\\begin{cases} x=4 \\\\ y=1 \\end{cases}$",
-    "analysis": "本题可用代入消元法，先将①式2得：x=5-y，然后再代入②式即可求出方程组的解；",
-    "detail": "解：$\\begin{cases} x+y=5① \\\\ 2x+3y=11② \\end{cases}$<br>由①得：x=5-y③<br>将③代入②得：y=1<br>将y=1代入到①得：x=4<br>所以该方程组得解为： $\\begin{cases} x=4 \\\\ y=1 \\end{cases}$故答案为：$\\begin{cases} x=4 \\\\ y=1 \\end{cases}$．"
+    "analysis": "本题可用代入消元法，先将①式变形得：x=5-y，然后再代入②式即可求出方程组的解；",
+    "detail": "解：$\\begin{cases} x+y=5① \\\\ 2x+3y=11② \\end{cases}$<br>由①得：x=5-y③<br>将③代入②得：y=1<br>将y=1代入到①得：x=4<br>所以该方程组的解为： $\\begin{cases} x=4 \\\\ y=1 \\end{cases}$<br>故答案为：$\\begin{cases} x=4 \\\\ y=1 \\end{cases}$．"
   },
   {
     "id": "ch10_2_1_g_q14",
@@ -158086,7 +158086,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\begin{cases} x=1 \\\\ y=5 \\end{cases}$",
     "analysis": "由加减消元法或代入消元法都可求解．",
-    "detail": "$\\begin{cases} x+y=6 ① \\\\ 2x+y=7 ② \\end{cases}$，<br>②﹣①得$x=1$③<br>将③代入①得$y=5$<br>∴$\\begin{cases} x=1 \\\\ y=5 \\end{cases}$<br>故答案为：$\\begin{cases} x=1 \\\\ y=5 \\end{cases}$"
+    "detail": "$\\begin{cases} x+y=6① \\\\ 2x+y=7② \\end{cases}$，<br>②-①得$x=1$③<br>将③代入①得$y=5$<br>∴$\\begin{cases} x=1 \\\\ y=5 \\end{cases}$<br>故答案为：$\\begin{cases} x=1 \\\\ y=5 \\end{cases}$"
   },
   {
     "id": "ch10_2_1_g_q15",
@@ -158154,7 +158154,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\begin{cases} x=3 \\\\ y=-1 \\end{cases}$<br>（2）$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$",
     "analysis": "本题主要考查解二元一次方程组，掌握加减消元法，代入消元法是解题的关键．<br>（1）运用代入消元法求解即可；<br>（2）运用加减消元法求解即可．",
-    "detail": "（1）解：解方程组：$\\begin{cases} y=x-4① \\\\ 3x+y=8② \\end{cases}$，<br>解：①代入②得：$3x+x-4=8$，<br>解得：$x=3$，<br>将$x=3$代入①得：$y=3-4=-1$，<br>∴原方程组的解是$\\begin{cases} x=3 \\\\ y=-1 \\end{cases}$；<br>（2）解：解方程组：$\\begin{cases} x-2y=4① \\\\ x+2y=0② \\end{cases}$<br>解：①＋②得：$2x=4$，<br>解得：$x=2$，<br>将$x=2$代入②得：$2+2y=0$，<br>解得：$y=-1$，<br>∴原方程组的解是$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$．"
+    "detail": "（1）解：$\\begin{cases} y=x-4① \\\\ 3x+y=8② \\end{cases}$，<br>①代入②得：$3x+x-4=8$，<br>解得：$x=3$，<br>将$x=3$代入①得：$y=3-4=-1$，<br>∴原方程组的解是$\\begin{cases} x=3 \\\\ y=-1 \\end{cases}$；<br>（2）解：$\\begin{cases} x-2y=4① \\\\ x+2y=0② \\end{cases}$，<br>①＋②得：$2x=4$，<br>解得：$x=2$，<br>将$x=2$代入②得：$2+2y=0$，<br>解得：$y=-1$，<br>∴原方程组的解是$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$．"
   },
   {
     "id": "ch10_2_1_g_q19",
@@ -158320,7 +158320,7 @@ window.QUESTION_BANK = [
     "chapter": "10.2.1 代入消元法",
     "stem": "关于x，y的二元一次方程组$\\begin{cases} y=x-5 \\\\ 3x-y=8 \\end{cases}$，用代入法消去y，得到的方程是（        ）",
     "options": [
-      "A. $3x-x-5=83$",
+      "A. $3x-x-5=8$",
       "B. $3x+x-5=8$",
       "C. $3x+x+5=8$",
       "D. $3x-x+5=8$"
@@ -158371,7 +158371,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "用代入消元法解方程组即可得出答案．",
-    "detail": "解：$\\begin{cases} 7x-3y=2① \\\\ 2x+y=8② \\end{cases}$，<br>由②得y＝8﹣2x③，<br>把③代入①得7x﹣3（8﹣2x）＝2，<br>解得x＝2，<br>把x＝2代入③得y＝4，<br>∴方程组的解为$\\begin{cases} x=2 \\\\ y=4 \\end{cases}$，<br>故选：B．"
+    "detail": "解：$\\begin{cases} 7x-3y=2① \\\\ 2x+y=8② \\end{cases}$，<br>由②得y=8-2x③，<br>把③代入①得7x-3（8-2x）=2，<br>解得x=2，<br>把x=2代入③得y=4，<br>∴方程组的解为$\\begin{cases} x=2 \\\\ y=4 \\end{cases}$，<br>故选：B．"
   },
   {
     "id": "ch10_2_1_t_q7",
@@ -158456,7 +158456,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\begin{cases} x=1 \\\\ y=-2 \\end{cases}$",
     "analysis": "根据代入消元法，可得答案．",
-    "detail": "解：$\\begin{cases} y=2x-4① \\\\ 3x+y=1② \\end{cases}$，<br>把①代入②，得<br>3x+2x﹣4＝1，<br>解得x＝1，<br>把x＝1代入①，得<br>y＝﹣2，<br>原方程组的解为$\\begin{cases} x=1 \\\\ y=-2 \\end{cases}$，<br>故答案为：$\\begin{cases} x=1 \\\\ y=-2 \\end{cases}$．"
+    "detail": "解：$\\begin{cases} y=2x-4① \\\\ 3x+y=1② \\end{cases}$，<br>把①代入②，得<br>3x+2x-4=1，<br>解得x=1，<br>把x=1代入①，得<br>y=-2，<br>原方程组的解为$\\begin{cases} x=1 \\\\ y=-2 \\end{cases}$，<br>故答案为：$\\begin{cases} x=1 \\\\ y=-2 \\end{cases}$．"
   },
   {
     "id": "ch10_2_1_t_q12",
@@ -158469,7 +158469,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "代入消元法",
     "chapter": "10.2.1 代入消元法",
-    "stem": "方程组$\\begin{cases} x+3y=14 \\\\ y=2x \\end{cases}$的解是",
+    "stem": "方程组$\\begin{cases} x+3y=14 \\\\ y=2x \\end{cases}$的解是 ______ ．",
     "options": [],
     "answer": "$\\begin{cases} x=2 \\\\ y=4 \\end{cases}$",
     "analysis": "本题考查了代入消元法解二元一次方程组，直接把②代入①消去$y$求得$x$的值，再代入②求得$y$的值即可．",
@@ -158507,7 +158507,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$.",
     "analysis": "本题考查了代入消元法解二元一次方程组，把$y=x-1$代入$2x+y=5$，求得$x$的值，再求得$y$的值即可．",
-    "detail": "解：$\\begin{cases} y=x-1① \\\\ 2x+y=5② \\end{cases}$，<br>把①代入②得：3x=6<br>解得：x=2<br>把x=2代入①得：y=1<br>∴方程组的解为：$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$.故答案为：$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$.．"
+    "detail": "解：$\\begin{cases} y=x-1① \\\\ 2x+y=5② \\end{cases}$，<br>把①代入②得：3x=6<br>解得：x=2<br>把x=2代入①得：y=1<br>∴方程组的解为：$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$．<br>故答案为：$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$．"
   },
   {
     "id": "ch10_2_1_t_q15",
@@ -158558,7 +158558,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\begin{cases} x=4 \\\\ y=2 \\end{cases}$<br>（2）$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$",
     "analysis": "本题考查了解二元一次方程组．<br>（1）利用代入消元法解二元一次方程组即可；<br>（2）直接利用加减消元法解二元一次方程组即可．",
-    "detail": "（1）解：$\\begin{cases} x=y+2① \\\\ 3x+2y=16② \\end{cases}$，<br>将①代入②得，$3(y+2)  +2y=16$，<br>解得$y=2$，<br>将$y=2$代入①得，$x=2+2=4$，<br>所以原方程组的解为$\\begin{cases} x=4 \\\\ y=2 \\end{cases}$；<br>（2）解：$\\begin{cases} 5x+2y=3① \\\\ 5x-3y=8② \\end{cases}$，<br>①$-$②得，$5y=-5$，<br>解得$y=-1$，<br>将$y=-1$代入①得，$5x-2=3$，<br>解得$x=1$，<br>所以原方程组的解为$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$．"
+    "detail": "（1）解：$\\begin{cases} x=y+2① \\\\ 3x+2y=16② \\end{cases}$，<br>将①代入②得，$3(y+2)+2y=16$，<br>解得$y=2$，<br>将$y=2$代入①得，$x=2+2=4$，<br>所以原方程组的解为$\\begin{cases} x=4 \\\\ y=2 \\end{cases}$；<br>（2）解：$\\begin{cases} 5x+2y=3① \\\\ 5x-3y=8② \\end{cases}$，<br>①$-$②得，$5y=-5$，<br>解得$y=-1$，<br>将$y=-1$代入①得，$5x-2=3$，<br>解得$x=1$，<br>所以原方程组的解为$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$．"
   },
   {
     "id": "ch10_2_1_t_q18",
@@ -158574,7 +158574,7 @@ window.QUESTION_BANK = [
     "stem": "解方程组：<br>（1）$\\begin{cases} 2x=3-y \\\\ 3x+2y=2 \\end{cases}$<br>（2）$\\begin{cases} 3y-2x=17 \\\\ 4x+2y=6 \\end{cases}$",
     "options": [],
     "answer": "（1）$\\begin{cases} x=4 \\\\ y=-5 \\end{cases}$<br>（2）$\\begin{cases} x=-1 \\\\ y=5 \\end{cases}$",
-    "analysis": "本题考查了解二元一次方程组；<br>（1）由①可得$y=3-2x$③，将③代入②得，解得$x=4$，将$x=4$代入③得，求得$y=-5$，即可求解；<br>（2）根据加减消元法解二元一次方程组，即可求解．",
+    "analysis": "本题考查了解二元一次方程组；<br>（1）由①可得$y=3-2x$③，将③代入②得$3x+2(3-2x)=2$，解得$x=4$，将$x=4$代入③得，求得$y=-5$，即可求解；<br>（2）根据加减消元法解二元一次方程组，即可求解．",
     "detail": "（1）解：$\\begin{cases} 2x=3-y① \\\\ 3x+2y=2② \\end{cases}$<br>由①可得$y=3-2x$③<br>将③代入②得，$3x+2(3-2x)=2$<br>解得：$x=4$，<br>将$x=4$代入③得，$y=3-2\\times 4=3-8=-5$，<br>∴$\\begin{cases} x=4 \\\\ y=-5 \\end{cases}$<br>（2）解：$\\begin{cases} 3y-2x=17① \\\\ 4x+2y=6② \\end{cases}$<br>①×2+②得，$8y=40$，<br>解得：$y=5$，<br>将$y=5$代入①得，$15-2x=17$<br>解得：$x=-1$<br>∴$\\begin{cases} x=-1 \\\\ y=5 \\end{cases}$"
   },
   {
@@ -158608,7 +158608,7 @@ window.QUESTION_BANK = [
     "stem": "解方程组：<br>（1）$\\begin{cases} x=2y \\\\ 3x-2y=8 \\end{cases}$<br>（2）$\\begin{cases} x+y=3 \\\\ \\frac{x-1}{4}+\\frac{y}{2}=\\frac{3}{4} \\end{cases}$",
     "options": [],
     "answer": "（1）$\\begin{cases} x=4 \\\\ y=2 \\end{cases}$；<br>（2）$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$",
-    "analysis": "本题考查了解二元一次方程，熟知计算法则是解题的关键．<br>（1）利用代入消元法，即可解答；<br>（2）先整理，再利用加减消元法即可解答．",
+    "analysis": "本题考查了解二元一次方程组，熟知计算法则是解题的关键．<br>（1）利用代入消元法，即可解答；<br>（2）先整理，再利用加减消元法即可解答．",
     "detail": "（1）解：$\\begin{cases} x=2y① \\\\ 3x-2y=8② \\end{cases}$，<br>将①代入②，可得$6y-2y=8$，<br>解得$y=2$，<br>把$y=2$代入①得，$x=4$，<br>∴原方程组的解是$\\begin{cases} x=4 \\\\ y=2 \\end{cases}$；<br>（2）解：原方程组整理得$\\begin{cases} x+y=3① \\\\ x+2y=4② \\end{cases}$，<br>$①-②$得$-y=-1$，<br>解得$y=1$，<br>把$y=1$代入①，得$x+1=3$，<br>解得$x=2$，<br>∴原方程组的解是$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$．"
   },
   {
@@ -158836,7 +158836,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "首先求出方程组$\\begin{cases} 3x-2y=5 \\\\ 4x+3y=1 \\end{cases}$的解，然后分别代入四个选项中求解即可．",
-    "detail": "解：$\\begin{cases} 3x-2y=5① \\\\ 4x+3y=1② \\end{cases}$<br>$①\\times 3+②\\times 2$得，$17x=17$，<br>∴解得$x=1$，<br>∴将$x=1$代入①得，$y=-1$，<br>∴原方程组的解为$x\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$，<br>∴将$x\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$分别代入四个方程组：<br>A、代入后方程成立，故正确；<br>B、代入后方程成立，故正确；<br>C、代入后方程（1）成立，方程（2）不成立，故错误；<br>D、代入后方程成立，故正确．<br>故选：C．"
+    "detail": "解：$\\begin{cases} 3x-2y=5① \\\\ 4x+3y=1② \\end{cases}$<br>$①\\times 3+②\\times 2$得，$17x=17$，<br>∴解得$x=1$，<br>∴将$x=1$代入①得，$y=-1$，<br>∴原方程组的解为$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$，<br>∴将$\\begin{cases} x=1 \\\\ y=-1 \\end{cases}$分别代入四个方程组：<br>A、代入后方程成立，故正确；<br>B、代入后方程成立，故正确；<br>C、代入后方程（1）成立，方程（2）不成立，故错误；<br>D、代入后方程成立，故正确．<br>故选：C．"
   },
   {
     "id": "ch10_2_2_b_q9",
@@ -158883,7 +158883,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "加减消元法",
     "chapter": "10.2.2 加减消元法",
-    "stem": "关于的x，y的方程$\\begin{cases} x+2y=3 \\\\ 9x-8y=5 \\end{cases}$的解为$x$= ______ ，$y$= ______ ．",
+    "stem": "关于x，y的方程组$\\begin{cases} x+2y=3 \\\\ 9x-8y=5 \\end{cases}$的解为$x$= ______ ，$y$= ______ ．",
     "options": [],
     "answer": "$\\frac{17}{13}$；$\\frac{11}{13}$",
     "analysis": "把方程①变形后，利用加减消元法解二元一次方程组即可．",
@@ -158904,7 +158904,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\begin{cases} x=2 \\\\ y=4 \\end{cases}$",
     "analysis": "①+②得出$2x=4$，求出$x$，再把$x$的值代入①求出$y$即可．",
-    "detail": "解：$\\begin{cases} x+y=6① \\\\ x-y=-2② \\end{cases}$，<br>①＋②，得：$2x=4$，<br>解得：$x=2$，<br>把$x=2$代入①，得：$2+y=6$，<br>解得：$y=4$，<br>∴方程组$\\begin{cases} x+y=6 \\\\ x-y=-2 \\end{cases}$的解为$\\begin{cases} x=2 \\\\ y=4 \\end{cases}$．<br>故答案为：∶ $\\begin{cases} x=2 \\\\ y=4 \\end{cases}$．"
+    "detail": "解：$\\begin{cases} x+y=6① \\\\ x-y=-2② \\end{cases}$，<br>①＋②，得：$2x=4$，<br>解得：$x=2$，<br>把$x=2$代入①，得：$2+y=6$，<br>解得：$y=4$，<br>∴方程组$\\begin{cases} x+y=6 \\\\ x-y=-2 \\end{cases}$的解为$\\begin{cases} x=2 \\\\ y=4 \\end{cases}$．<br>故答案为：$\\begin{cases} x=2 \\\\ y=4 \\end{cases}$．"
   },
   {
     "id": "ch10_2_2_b_q13",
@@ -158955,7 +158955,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\begin{cases} a=2 \\\\ b=3 \\end{cases}$",
     "analysis": "利用加减法解方程组即可．",
-    "detail": "解：$\\begin{cases} 3a+2b=12① \\\\ 5a-b=7② \\end{cases}$<br>②×2＋①得13a＝26，<br>解得a＝2，<br>把a＝2代入①得3×2＋2b＝12，<br>解得b＝3，<br>∴方程组解的解是$\\begin{cases} a=2 \\\\ b=3 \\end{cases}$．<br>故答案为：$\\begin{cases} a=2 \\\\ b=3 \\end{cases}$"
+    "detail": "解：$\\begin{cases} 3a+2b=12① \\\\ 5a-b=7② \\end{cases}$<br>②×2＋①得13a＝26，<br>解得a＝2，<br>把a＝2代入①得3×2＋2b＝12，<br>解得b＝3，<br>∴方程组的解是$\\begin{cases} a=2 \\\\ b=3 \\end{cases}$．<br>故答案为：$\\begin{cases} a=2 \\\\ b=3 \\end{cases}$"
   },
   {
     "id": "ch10_2_2_b_q16",
@@ -159074,7 +159074,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\begin{cases} x=3 \\\\ y=-1 \\end{cases}$；<br>（2）$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$；<br>（3）$\\begin{cases} x=9 \\\\ y=2 \\end{cases}$．",
     "analysis": "本题考查解二元一次方程组，熟练掌握加减消元法是解题的关键．（1）利用加减消元法解方程组即可；（2）先变形，再利用加减消元法解方程组即可；（3）利用代入消元法解方程组即可．",
-    "detail": "（1）解：$\\begin{cases} 3x+y=8① \\\\ 2x-y=7② \\end{cases}$，<br>由$①+②$得，$5x=15$，<br>解得$x=3$，<br>将$x=3$代入$①$得，$3\\times 3+y=8$，<br>解得$y=-1$，<br>$\\therefore$方程组的解为$\\begin{cases} x=3 \\\\ y=-1 \\end{cases}$；<br>（2）解：$\\begin{cases} x-y=1① \\\\ 3x+2y=8② \\end{cases}$，<br>由$①\\times 2$得，$2x-2y=2③$，<br>由$②+③$得，$5x=10$，<br>解得$x=2$，<br>将$x=3$代入$①$得，$2-y=1$，<br>解得$y=1$，<br>$\\therefore$方程组的解为$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$；<br>（3）解：$\\begin{cases} x=4y+1① \\\\ 2x-5y=8② \\end{cases}$，<br>把$①$代入$②$得，$2(4y+1)-5y=8$，<br>解得$y=2$，<br>将$y=2$代入$①$得，$x=4\\times 2+1$，<br>解得$x=9$，<br>$\\therefore$方程组的解为$\\begin{cases} x=9 \\\\ y=2 \\end{cases}$．"
+    "detail": "（1）解：$\\begin{cases} 3x+y=8① \\\\ 2x-y=7② \\end{cases}$，<br>由$①+②$得，$5x=15$，<br>解得$x=3$，<br>将$x=3$代入$①$得，$3\\times 3+y=8$，<br>解得$y=-1$，<br>$\\therefore$方程组的解为$\\begin{cases} x=3 \\\\ y=-1 \\end{cases}$；<br>（2）解：$\\begin{cases} x-y=1① \\\\ 3x+2y=8② \\end{cases}$，<br>由$①\\times 2$得，$2x-2y=2③$，<br>由$②+③$得，$5x=10$，<br>解得$x=2$，<br>将$x=2$代入$①$得，$2-y=1$，<br>解得$y=1$，<br>$\\therefore$方程组的解为$\\begin{cases} x=2 \\\\ y=1 \\end{cases}$；<br>（3）解：$\\begin{cases} x=4y+1① \\\\ 2x-5y=8② \\end{cases}$，<br>把$①$代入$②$得，$2(4y+1)-5y=8$，<br>解得$y=2$，<br>将$y=2$代入$①$得，$x=4\\times 2+1$，<br>解得$x=9$，<br>$\\therefore$方程组的解为$\\begin{cases} x=9 \\\\ y=2 \\end{cases}$．"
   },
   {
     "id": "ch10_2_2_b_q23",
@@ -159195,8 +159195,8 @@ window.QUESTION_BANK = [
     "stem": "二元一次方程组$\\begin{cases} x+y=3 \\\\ x-y=1 \\end{cases}$的解是（     ）",
     "options": [
       "A. $\\begin{cases} x=2 \\\\ y=1 \\end{cases}$",
-      "B. $\\begin{cases} x=1, \\\\ y=2 \\end{cases}$",
-      "C. $\\begin{cases} x=-1, \\\\ y=2 \\end{cases}$",
+      "B. $\\begin{cases} x=1 \\\\ y=2 \\end{cases}$",
+      "C. $\\begin{cases} x=-1 \\\\ y=2 \\end{cases}$",
       "D. $\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$"
     ],
     "answer": "A",
@@ -159214,7 +159214,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "加减消元法",
     "chapter": "10.2.2 加减消元法",
-    "stem": "方程组$\\begin{cases} x+y=2, \\\\ 2x-y=-5 \\end{cases}$的解是（       ）",
+    "stem": "方程组$\\begin{cases} x+y=2 \\\\ 2x-y=-5 \\end{cases}$的解是（       ）",
     "options": [
       "A. $\\begin{cases} x=1 \\\\ y=1 \\end{cases}$",
       "B. $\\begin{cases} x=-1 \\\\ y=3 \\end{cases}$",
@@ -159350,9 +159350,9 @@ window.QUESTION_BANK = [
     "chapter": "10.2.2 加减消元法",
     "stem": "二元一次方程组$\\begin{cases} x+y=10 \\\\ x-2y=4 \\end{cases}$的解是 ______ ．",
     "options": [],
-    "answer": "$x=8$，$y=2$",
+    "answer": "$\\begin{cases} x=8 \\\\ y=2 \\end{cases}$",
     "analysis": "用加减消元法即可求出未知数值．",
-    "detail": "$\\begin{cases} x+y=10① \\\\ x-2y=4② \\end{cases}$<br>①-②得：3y=6<br>∴y=2， 把y=2代入①得x=8<br>故答案为：x=8，y=2"
+    "detail": "$\\begin{cases} x+y=10① \\\\ x-2y=4② \\end{cases}$<br>①-②得：3y=6<br>∴y=2， 把y=2代入①得x=8<br>故答案为：$\\begin{cases} x=8 \\\\ y=2 \\end{cases}$"
   },
   {
     "id": "ch10_2_2_g_q14",
@@ -159537,7 +159537,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "采用加减消元法解二元一次方程组．",
-    "detail": "解：$\\begin{cases} 2x-y=5① \\\\ 3x+4y=2② \\end{cases}$，<br>①×4+②得：11x＝22，<br>解得：x＝2，<br>把x＝2代入①得：4﹣y＝5，<br>解得：y＝﹣1，<br>即方程组得解为$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$，<br>故选：B．"
+    "detail": "解：$\\begin{cases} 2x-y=5① \\\\ 3x+4y=2② \\end{cases}$，<br>①×4+②得：11x＝22，<br>解得：x＝2，<br>把x＝2代入①得：4﹣y＝5，<br>解得：y＝﹣1，<br>即方程组的解为$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$，<br>故选：B．"
   },
   {
     "id": "ch10_2_2_t_q4",
@@ -159581,7 +159581,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "方程组利用加减消元法求出解即可．",
-    "detail": "解：$\\begin{cases} x+4y=7① \\\\ 2x-4y=-1② \\end{cases}$，<br>①+②得：$3x=6$，<br>解得：$x=2$，代入①中，<br>解得：$y=\\frac{5}{4}$，<br>则方程组的解集为$\\begin{cases} x=2 \\\\ y=\\frac{5}{4} \\end{cases}$，<br>故选：D．"
+    "detail": "解：$\\begin{cases} x+4y=7① \\\\ 2x-4y=-1② \\end{cases}$，<br>①+②得：$3x=6$，<br>解得：$x=2$，代入①中，<br>解得：$y=\\frac{5}{4}$，<br>则方程组的解为$\\begin{cases} x=2 \\\\ y=\\frac{5}{4} \\end{cases}$，<br>故选：D．"
   },
   {
     "id": "ch10_2_2_t_q6",
@@ -159662,7 +159662,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "加减消元法",
     "chapter": "10.2.2 加减消元法",
-    "stem": "方程组$\\begin{cases} 3x+y=5, \\\\ x+3y=7 \\end{cases}$的解为 ______ ．",
+    "stem": "方程组$\\begin{cases} 3x+y=5 \\\\ x+3y=7 \\end{cases}$的解为 ______ ．",
     "options": [],
     "answer": "$\\begin{cases} x=1 \\\\ y=2 \\end{cases}$",
     "analysis": "利用加减消元法求解即可．",
@@ -159699,7 +159699,7 @@ window.QUESTION_BANK = [
     "stem": "二元一次方程组$\\begin{cases} 3x-2y=1 \\\\ 2x-y=2 \\end{cases}$的解为坐标的点$(x,y)$在第 ______ 象限．",
     "options": [],
     "answer": "一",
-    "analysis": "本题考查了解二元一次方程，平面直角坐标系的知识；先用加减消元法解二元一次方程组，然后根据平面直角坐标系中各象限内点的坐标特征进行判断即可．",
+    "analysis": "本题考查了解二元一次方程组，平面直角坐标系的知识；先用加减消元法解二元一次方程组，然后根据平面直角坐标系中各象限内点的坐标特征进行判断即可．",
     "detail": "解：$\\begin{cases} 3x-2y=1① \\\\ 2x-y=2② \\end{cases}$<br>$①-2\\times ②$，得：$-x=-3$，<br>解得$x=3$，<br>将$x=3$代入②，得$6-y=2$，<br>解得$y=4$<br>∴$\\begin{cases} 3x-2y=1 \\\\ 2x-y=2 \\end{cases}$的解为$\\begin{cases} x=3 \\\\ y=4 \\end{cases}$，<br>$(3,4)$在第一象限，<br>故答案为：一．"
   },
   {
@@ -159851,7 +159851,7 @@ window.QUESTION_BANK = [
     "chapter": "10.2.2 加减消元法",
     "stem": "请认真阅读下列解二元一次方程组的过程：<br>解方程组：$\\begin{cases} 3x-y=4① \\\\ 6x-3y=10② \\end{cases}$<br>解：$①\\times 2$，得$6x-2y=8$．③（第一步）<br>$②-③$，得$-5y=2$，解得$y=-\\frac{2}{5}$．（第二步）<br>把$y=-\\frac{2}{5}$代入①，得$3x-(-\\frac{2}{5})=4$，解得$x=\\frac{6}{5}$．（第三步）<br>故原方程组的解为$\\begin{cases} x=\\frac{6}{5} \\\\ y=-\\frac{2}{5} \\end{cases}$（第四步）<br>以上求解步骤中，从第几步开始出现错误？请写出正确的解答过程．",
     "options": [],
-    "answer": "见解析",
+    "answer": "从第二步开始出现错误，正确解为$\\begin{cases} x=\\frac{2}{3} \\\\ y=-2 \\end{cases}$",
     "analysis": "本题主要考查了解二元一次方程组，根据解题过程得出第二步开始出现错误，用加减消元法解方程即可．",
     "detail": "从第二步开始出现错误，正确的解答过程如下：<br>$①\\times 2$得$6x-2y=8$．③<br>$②-③$得$-y=2$，<br>解得$y=-2$．<br>把$y=-2$代入①，得$3x+2=4$，<br>解得$x=\\frac{2}{3}$．<br>故原方程组的解为$\\begin{cases} x=\\frac{2}{3} \\\\ y=-2 \\end{cases}$．"
   },
@@ -159866,7 +159866,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "代入消元法、加减消元法、二次根式的加减运算",
     "chapter": "10.2.2 加减消元法",
-    "stem": "（1）计算$(\\sqrt{2}+\\sqrt{3})-\\sqrt{2}$；<br>（2）解方程组$\\begin{cases} x-2y=6① \\\\ 3x-2y=2② \\end{cases}$时，某位同学有如下两种解法：<br>解法一：由①－②，得$2x=4$：解法二：由①得$x=6+2y$③，把③代入②，得$3(6+2y)-2y=2$<br>①反思：上述两种解题过程中你发现解法______的解题过程有错误（填“一”或“二”）；<br>②请运用你喜欢的方法求解此方程组．",
+    "stem": "（1）计算$(\\sqrt{2}+\\sqrt{3})-\\sqrt{2}$；<br>（2）解方程组$\\begin{cases} x-2y=6① \\\\ 3x-2y=2② \\end{cases}$时，某位同学有如下两种解法：<br>解法一：由①－②，得$2x=4$；解法二：由①得$x=6+2y$③，把③代入②，得$3(6+2y)-2y=2$<br>①反思：上述两种解题过程中你发现解法______的解题过程有错误（填“一”或“二”）；<br>②请运用你喜欢的方法求解此方程组．",
     "options": [],
     "answer": "（1）$\\sqrt{3}$；<br>（2）①一；②$\\begin{cases} x=-2 \\\\ y=-4 \\end{cases}$",
     "analysis": "本题考查二次根式的加减法，解二元一次方程组；<br>（1）先去括号，再合并同类二次根式即可；<br>（2）①根据加减消元法即可得到答案；<br>②根据加减消元法和代入消元法求解即可.",
@@ -159891,7 +159891,7 @@ window.QUESTION_BANK = [
       "D. $\\begin{cases} 6x+7y=24 \\\\ 6x+y=7y+x \\end{cases}$"
     ],
     "answer": "A",
-    "analysis": "本题主要考查了二元一次方程组的实际应用，设每只鸡平均重x千克，每只鸭平均重y千克，根据五只鸡、六只鸭共重20千克可得方程$6x+7y=24$，根据互换其中一只，恰好一样重可得方程$5x+y=6y+x$，据此列出方程组即可．",
+    "analysis": "本题主要考查了二元一次方程组的实际应用，设每只鸡平均重x千克，每只鸭平均重y千克，根据六只鸡、七只鸭共重24千克可得方程$6x+7y=24$，根据互换其中一只，恰好一样重可得方程$5x+y=6y+x$，据此列出方程组即可．",
     "detail": "解：由题意得，$\\begin{cases} 6x+7y=24 \\\\ 5x+y=6y+x \\end{cases}$，<br>故选：A．"
   },
   {
@@ -160056,7 +160056,7 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
     "stem": "《九章算术》是我国古代的数学著作，几名学生要凑钱购买1本．若每人出8元，则多了3元；若每人出7元，则少了4元．那么学生人数为 ______ 人，该书的单价为 ______ 元．",
     "options": [],
-    "answer": "7     53",
+    "answer": "7；53",
     "analysis": "本题考查了方程组的应用，熟练掌握解方程组是解题的关键．设有学生x人，书的价格为y元，根据题意，得$\\begin{cases} 8x-y=3 \\\\ 7x+4=y \\end{cases}$，解方程组即可．",
     "detail": "解：设有学生x人，书的价格为y元，根据题意，得：<br>$\\begin{cases} 8x-y=3 \\\\ 7x+4=y \\end{cases}$，<br>解得$\\begin{cases} x=7 \\\\ y=53 \\end{cases}$．<br>即有学生7人，书的价格为53元，<br>故答案为：7，53．"
   },
@@ -160066,14 +160066,14 @@ window.QUESTION_BANK = [
     "origNumber": 10,
     "sectionNumber": 10,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "古代问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
-    "stem": "我国古代数学著作《增删算法统宗》记载有一题：“今有布绢三十正，共卖价钞五百七，四定绢价九十贯，三石布价该五十，欲问绢布各几何？”其大意为：今有绢与布共30疋，卖得570贯钱，4疋绢价90贯，3疋布价50贯，问绢布各有多少？<br>答：（1）绢有         ；（2）布有         ．",
+    "stem": "我国古代数学著作《增删算法统宗》记载有一题：“今有布绢三十疋，共卖价钞五百七，四疋绢价九十贯，三疋布价该五十，欲问绢布各几何？”其大意为：今有绢与布共30疋，卖得570贯钱，4疋绢价90贯，3疋布价50贯，问绢布各有多少？<br>答：（1）绢有 ______ ；（2）布有 ______ ．",
     "options": [],
-    "answer": "$12$疋     $18$疋",
+    "answer": "$12$疋；$18$疋",
     "analysis": "本题主要考查了二元一次方程组的实际应用，设绢有x疋，布有y疋，根据今有绢与布共30疋，卖得570贯钱，4疋绢价90贯，3疋布价50贯列出方程组求解即可．",
     "detail": "解：设绢有x疋，布有y疋，<br>由题意得，$\\begin{cases} x+y=30 \\\\ \\frac{90}{4}x+\\frac{50}{3}y=570 \\end{cases}$，<br>解得$\\begin{cases} x=12 \\\\ y=18 \\end{cases}$ ，<br>答：绢有12疋，布有18疋．<br>故答案为：$12$疋，$18$疋"
   },
@@ -160156,9 +160156,9 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "和差倍分问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
-    "stem": "某班共有学生$45$人，其中男生的$2$倍比女生的$3$倍少$10$人．则男生、女生的人生分别是 ______ ；",
+    "stem": "某班共有学生$45$人，其中男生的$2$倍比女生的$3$倍少$10$人．则男生、女生的人数分别是 ______ ；",
     "options": [],
-    "answer": "男25，女20",
+    "answer": "男生有25人，女生有20人",
     "analysis": "根据题意可得两个等量关系：①男生+女生=45，②男生的2倍=女生的3倍-10．列方程组求解即可.",
     "detail": "设男生有x人，女生有y人，根据题意可得<br>$\\begin{cases} x+y=45 \\\\ 2x=3y-10 \\end{cases}$，<br>解得，$\\begin{cases} x=25 \\\\ y=20 \\end{cases}$<br>即，男生有25人，女生有20人，<br>故答案为：男生有25人，女生有20人．"
   },
@@ -160367,7 +160367,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查了二元一次方程的应用，二元一次方程的正整数解，理清题意正确列出方程是解题的关键．设公鸡$x$只，母鸡$y$只，则小鸡$(100-x-y)$只，由题意可得$5x+3y+\\frac{100-x-y}{3}=100$，整理后求出方程的正整数解即可．",
-    "detail": "解：设公鸡$x$只，母鸡$y$只，则小鸡$(100-x-y)$只<br>由题意得，$5x+3y+\\frac{100-x-y}{3}=100$<br>即$7x+4y=100$<br>由于$x$，$y$，$100-x-y$均为正整数<br>所以方程$7x+4y=100$的正整数解只有$\\begin{cases} x=4 \\\\ y=18 \\end{cases}$或$\\begin{cases} x=8 \\\\ y=11 \\end{cases}$或$x\\begin{cases} x=12 \\\\ y=4 \\end{cases}$<br>故选：D．"
+    "detail": "解：设公鸡$x$只，母鸡$y$只，则小鸡$(100-x-y)$只<br>由题意得，$5x+3y+\\frac{100-x-y}{3}=100$<br>即$7x+4y=100$<br>由于$x$，$y$，$100-x-y$均为正整数<br>所以方程$7x+4y=100$的正整数解只有$\\begin{cases} x=4 \\\\ y=18 \\end{cases}$或$\\begin{cases} x=8 \\\\ y=11 \\end{cases}$或$\\begin{cases} x=12 \\\\ y=4 \\end{cases}$<br>故选：D．"
   },
   {
     "id": "ch10_3_l1_g_q5",
@@ -160389,7 +160389,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了二元一次方程组的应用，设小和尚有x人，大和尚有y人，由题意：100个和尚分100个馒头，正好分完，其中，大和尚一人分3个，小和尚三人分1个．列出二元一次方程组，解方程组即可．",
-    "detail": "解：设小和尚有x人，大和尚有y人，<br>由题意得：$\\begin{cases} x+y=100 \\\\ \\frac{1}{3}x+3y=100 \\end{cases}$，<br>解得：$\\begin{cases} x=75 \\\\ y=25 \\end{cases}$，<br>即大和尚有25人，小和尚有75人，<br>$75-25=50$（人），<br>即大和尚比小和尚少多50人，<br>故选：C．"
+    "detail": "解：设小和尚有x人，大和尚有y人，<br>由题意得：$\\begin{cases} x+y=100 \\\\ \\frac{1}{3}x+3y=100 \\end{cases}$，<br>解得：$\\begin{cases} x=75 \\\\ y=25 \\end{cases}$，<br>即大和尚有25人，小和尚有75人，<br>$75-25=50$（人），<br>即大和尚比小和尚少50人，<br>故选：C．"
   },
   {
     "id": "ch10_3_l1_g_q6",
@@ -160492,7 +160492,7 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
     "stem": "我国古代著作中记载了一道“绳索量竿”问题，译文：有一根竿和一条绳，若用绳去量竿，则绳比竿长1托；若将绳对折后再去量竿，则绳比竿短1托．竿长 ______ 托，绳长 ______ 托．(注：“托”是古代的长度单位)",
     "options": [],
-    "answer": "3     4",
+    "answer": "3；4",
     "analysis": "本题考查二元一次方程组的实际应用．根据题意正确列出二元一次方程组是解题关键．设绳长$x$托，竿长$y$托，根据题意列出二元一次方程组即可求解．",
     "detail": "解：设绳长$x$托，竿长$y$托，由题意得：<br>$\\begin{cases} x=y+1 \\\\ \\frac{1}{2}x+1=y \\end{cases}$<br>解得：$\\begin{cases} x=4 \\\\ y=3 \\end{cases}$<br>故竿长$3$托，绳长4托；<br>故答案为：$3$，4"
   },
@@ -160507,7 +160507,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "古代问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
-    "stem": "我国古代数学著作《九章算术》中有一题：“今有共买物，人出八，盈三；人出七，不足四，问人数、物价各几何？”其大意是：几个人合伙买东西，若每人出$8$钱，则多出$3$钱；若每人出$7$钱，则还差$4$钱．此问题中合伙人数为　　　　人．",
+    "stem": "我国古代数学著作《九章算术》中有一题：“今有共买物，人出八，盈三；人出七，不足四，问人数、物价各几何？”其大意是：几个人合伙买东西，若每人出$8$钱，则多出$3$钱；若每人出$7$钱，则还差$4$钱．此问题中合伙人数为 ______ 人．",
     "options": [],
     "answer": "$7$",
     "analysis": "本题主要考查了二元一次方程组的应用．设合伙人数是$x$人，物价为$y$钱，根据“每人出$8$钱，多出$3$钱；每人出$7$钱，还差$4$钱”列出二元一次方程组求解即可．",
@@ -160562,7 +160562,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "5岁，13岁",
     "analysis": "设小华今年x岁，小丽今年y岁，根据题意列出二元一次方程组即可求解.",
-    "detail": "设小华今年x岁，小丽今年y岁，<br>依题意可得$\\begin{cases} x+4=y-4 \\\\ x+3+y+3=3(y-x) \\end{cases}$，<br>解得$\\begin{cases} x=5 \\\\ y=13 \\end{cases}$<br>故小华和小丽今年的年龄分别为5岁，13岁，<br>故填：5岁，13岁故答案为：5岁，13岁．"
+    "detail": "设小华今年x岁，小丽今年y岁，<br>依题意可得$\\begin{cases} x+4=y-4 \\\\ x+3+y+3=3(y-x) \\end{cases}$，<br>解得$\\begin{cases} x=5 \\\\ y=13 \\end{cases}$<br>故小华和小丽今年的年龄分别为5岁，13岁，<br>故答案为：5岁，13岁．"
   },
   {
     "id": "ch10_3_l1_g_q15",
@@ -160575,11 +160575,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "和差倍分问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
-    "stem": "“众人拾柴火焰高，众人植树树成林”．为发扬中华民族爱植树的好传统，我校红旗班$50$名同学和$28$名社区志愿者共同组织了义务植树活动．$50$名同学分成了甲，乙两组，$28$名社区志愿者分成了丙，丁两组，甲、丙两组到$A$植树点植树，乙、丁两组到$B$植树点植树。植树结束后统计得知：甲组人均植树量比乙组多$2$棵，丙、丁两组人均植树量相同，且是乙组人均植树量的$2.5$倍，$A$，$B$两个植树点的人均植树量相同，且比甲组人均植树量高$25%$，已知人均植树量均为整数，则红旗班同学共植树 ______ 棵．",
+    "stem": "“众人拾柴火焰高，众人植树树成林”．为发扬中华民族爱植树的好传统，我校红旗班$50$名同学和$28$名社区志愿者共同组织了义务植树活动．$50$名同学分成了甲，乙两组，$28$名社区志愿者分成了丙，丁两组，甲、丙两组到$A$植树点植树，乙、丁两组到$B$植树点植树。植树结束后统计得知：甲组人均植树量比乙组多$2$棵，丙、丁两组人均植树量相同，且是乙组人均植树量的$2.5$倍，$A$，$B$两个植树点的人均植树量相同，且比甲组人均植树量高$25\\%$，已知人均植树量均为整数，则红旗班同学共植树 ______ 棵．",
     "options": [],
     "answer": "360",
-    "analysis": "设甲组分得a人，则乙组为（50-a）人，丙组为b人，则丁组为（28-b）人；再设全部人均种树x棵，则甲组人均种x÷（1+25%）=0.8x棵，乙组人均种（0.8x-2）棵，丙、丁两组人均植树2.5（0.8x-2）=（2x-5）棵，根据题意列出方程，整理后可得a=140-13x，再根据a和x的取值范围确定a和x的值，从而得到植树的数量．",
-    "detail": "解：设甲组分得a人，则乙组为（50-a）人，丙组为b人，则丁组为（28-b）人；再设全部人均种树x棵，则甲组人均种x÷（1+25%）=0.8x棵，乙组人均种（0.8x-2）棵，丙、丁两组人均植树2.5（0.8x-2）=（2x-5）棵．根据题意得：$0.8xa+(0.8x-2)(50-a)+28\\times (2x-5)=(50+28)x$<br>=$240+120$<br>整理得：$18x+2a=240$<br>$a=120-9x$<br>因为x，0.8x都是正整数，可得x是5的倍数，又因为0＜a＜50，a是正整数,<br>经试算可得x=10，a=30，<br>所以我校学生一共植树: $0.8xa+(0.8x-2)(50-a)$<br>=$0.8\\times 10\\times 30+(0.8\\times 10-2)\\times (50-30)$<br>=$8\\times 30+(8-2)\\times 20$<br>=$240+120$<br>=360棵<br>故答案为：360."
+    "analysis": "设甲组分得a人，则乙组为（50-a）人，丙组为b人，则丁组为（28-b）人；再设全部人均种树x棵，则甲组人均种x÷（1+25%）=0.8x棵，乙组人均种（0.8x-2）棵，丙、丁两组人均植树2.5（0.8x-2）=（2x-5）棵，根据题意列出方程，整理后可得a=120-9x，再根据a和x的取值范围确定a和x的值，从而得到植树的数量．",
+    "detail": "解：设甲组分得a人，则乙组为（50-a）人，丙组为b人，则丁组为（28-b）人；再设全部人均种树x棵，则甲组人均种x÷（1+25%）=0.8x棵，乙组人均种（0.8x-2）棵，丙、丁两组人均植树2.5（0.8x-2）=（2x-5）棵．根据题意得：$0.8xa+(0.8x-2)(50-a)+28\\times (2x-5)=(50+28)x$<br>整理得：$18x+2a=240$<br>$a=120-9x$<br>因为x，0.8x都是正整数，可得x是5的倍数，又因为0＜a＜50，a是正整数,<br>经试算可得x=10，a=30，<br>所以我校学生一共植树: $0.8xa+(0.8x-2)(50-a)$<br>=$0.8\\times 10\\times 30+(0.8\\times 10-2)\\times (50-30)$<br>=$8\\times 30+(8-2)\\times 20$<br>=$240+120$<br>=360棵<br>故答案为：360."
   },
   {
     "id": "ch10_3_l1_g_q16",
@@ -160592,10 +160592,10 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "和差倍分问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
-    "stem": "5月31日至6月2日，2024年国家非遗道州龙船赛在潇水河上隆重举行．道州龙船船头造型分龙、虎、凤、麒麟四大类，按色彩又分“六龙五虎”和“金凤银麒”，代表着每个村落社区特有的宗族信仰、文化标识和审美意趣．据了解本次比赛共计$212$条龙船参赛，创造了一项新的吉尼斯世界纪录，其中“六龙五虎”龙船数量比“金凤银麟”龙船数量的$17$倍少$4$条，则参赛的“金凤银麒”龙船为 ______ 条．",
+    "stem": "5月31日至6月2日，2024年国家非遗道州龙船赛在潇水河上隆重举行．道州龙船船头造型分龙、虎、凤、麒麟四大类，按色彩又分“六龙五虎”和“金凤银麒”，代表着每个村落社区特有的宗族信仰、文化标识和审美意趣．据了解本次比赛共计$212$条龙船参赛，创造了一项新的吉尼斯世界纪录，其中“六龙五虎”龙船数量比“金凤银麒”龙船数量的$17$倍少$4$条，则参赛的“金凤银麒”龙船为 ______ 条．",
     "options": [],
     "answer": "$12$",
-    "analysis": "本题考查二元一次方程组的应用，设参赛的“六龙五虎”龙船为$x$条，参赛的“金凤银麒”龙船为$y$条，根据：本次比赛共计$212$条龙船参赛，其中“六龙五虎”龙船数量比“金凤银麟”龙船数量的$17$倍少$4$条，可列出方程组，求解即可．正确理解题意，找出等量关系是解题的关键．",
+    "analysis": "本题考查二元一次方程组的应用，设参赛的“六龙五虎”龙船为$x$条，参赛的“金凤银麒”龙船为$y$条，根据：本次比赛共计$212$条龙船参赛，其中“六龙五虎”龙船数量比“金凤银麒”龙船数量的$17$倍少$4$条，可列出方程组，求解即可．正确理解题意，找出等量关系是解题的关键．",
     "detail": "解：设参赛的“六龙五虎”龙船为$x$条，参赛的“金凤银麒”龙船为$y$条，<br>依题意，得：$\\begin{cases} x+y=212 \\\\ x=17y-4 \\end{cases}$，<br>解得：$\\begin{cases} x=200 \\\\ y=12 \\end{cases}$，<br>∴参赛的“金凤银麒”龙船为$12$条．<br>故答案为：$12$．"
   },
   {
@@ -160629,8 +160629,8 @@ window.QUESTION_BANK = [
     "stem": "《张丘建算经》由北魏数学家张丘建所著，其中有这样一个问题：“今有客不知其数．两人共盘，少两盘；三人共盘，长三盘．问客及盘各几何？”意思为：“现有若干名客人．若2个人共用1个盘子，则少2个盘子；若3个人共用1个盘子，则多出来3个盘子．问客人和盘子各有多少？”请你解答这个问题．",
     "options": [],
     "answer": "$30$个客人，$13$个盘子",
-    "analysis": "本题考查二元一次方程，设有$x$个客人，$y$个盘子，根据题意列二元一次方程组并求解，找到正确的等量关系是解题的关键．",
-    "detail": "解：设有$x$个客人，$y$个盘子．<br>根据题意，得$\\begin{cases} \\frac{x}{2}=y+2 \\\\ \\frac{x}{3}+3=y \\end{cases}$ ，<br>解得 $\\begin{cases} x=30 \\\\ y=13 \\end{cases}$，<br>答∶有$30$个客人，$13$个盘子．"
+    "analysis": "本题考查二元一次方程组的应用，设有$x$个客人，$y$个盘子，根据题意列二元一次方程组并求解，找到正确的等量关系是解题的关键．",
+    "detail": "解：设有$x$个客人，$y$个盘子．<br>根据题意，得$\\begin{cases} \\frac{x}{2}=y+2 \\\\ \\frac{x}{3}+3=y \\end{cases}$ ，<br>解得 $\\begin{cases} x=30 \\\\ y=13 \\end{cases}$，<br>答：有$30$个客人，$13$个盘子．"
   },
   {
     "id": "ch10_3_l1_g_q19",
@@ -160664,7 +160664,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "妹妹的年龄是6岁，哥哥的年龄是10岁．",
     "analysis": "设妹妹的年龄是x岁，哥哥的年龄是y岁，根据“今年妹妹和哥哥的年龄和是16岁，两年后，妹妹年龄的3倍和哥哥的年龄相加等于爸爸的年龄”，即可得出关于x，y的二元一次方程组，解之即可得出结论．",
-    "detail": "解：设妹妹的年龄是x岁，哥哥的年龄是y岁，<br>依题意，得：$\\begin{cases} x+y=6 \\\\ 3(x+2)+(y+2)=34+2 \\end{cases}$ ，<br>解得： $\\begin{cases} x=6 \\\\ y=10 \\end{cases}$．<br>答：妹妹的年龄是6岁，哥哥的年龄是10岁．"
+    "detail": "解：设妹妹的年龄是x岁，哥哥的年龄是y岁，<br>依题意，得：$\\begin{cases} x+y=16 \\\\ 3(x+2)+(y+2)=34+2 \\end{cases}$ ，<br>解得： $\\begin{cases} x=6 \\\\ y=10 \\end{cases}$．<br>答：妹妹的年龄是6岁，哥哥的年龄是10岁．"
   },
   {
     "id": "ch10_3_l1_g_q21",
@@ -160681,7 +160681,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "聪聪现在的年龄为14岁，妈妈现在的年龄为41岁.",
     "analysis": "设聪聪的年龄为(10x+y)岁，妈妈的年龄为(10y+x)岁，根据“过10年，妈妈岁数减1(岁)刚好是自己岁数加1(岁)的2倍；再过1年，他们两人的年龄又一次相反，且十位数字与个位数字的和为7”，即可得出关于x，y的二元一次方程，解之即可得出结论．",
-    "detail": "(1)设聪聪的年龄为(10x+y)岁，则妈妈的年龄为(10y+x)岁，<br>根据题意得：$\\begin{cases} x+1+y+1=7 \\\\ 10y+10+x-1=2(10x+10+y+1) \\end{cases}$ ，<br>解得：$\\begin{cases} x=1 \\\\ y=4 \\end{cases}$ ．<br>答：聪聪今年14岁，妈妈今年41岁．"
+    "detail": "解：设聪聪的年龄为(10x+y)岁，则妈妈的年龄为(10y+x)岁，<br>根据题意得：$\\begin{cases} x+1+y+1=7 \\\\ 10y+10+x-1=2(10x+10+y+1) \\end{cases}$ ，<br>解得：$\\begin{cases} x=1 \\\\ y=4 \\end{cases}$ ．<br>答：聪聪今年14岁，妈妈今年41岁．"
   },
   {
     "id": "ch10_3_l1_g_q22",
@@ -160802,8 +160802,8 @@ window.QUESTION_BANK = [
       "D. 12"
     ],
     "answer": "C",
-    "analysis": "设肉价为每两x文，他所带钱数为y文，列方程组求出$x=5、y=55$，由此可求出他所带钱数能买肉的两两数．",
-    "detail": "解：设肉价为每两x文，他所带钱数为y文，<br>由题意得：$\\begin{cases} 16x=y+25 \\\\ 8x=y-15 \\end{cases}$<br>解得$x=5、y=55$，<br>∴他所带钱数能买肉为55÷5=11两．<br>故答案为：C．故选：C．"
+    "analysis": "设肉价为每两x文，他所带钱数为y文，列方程组求出$x=5、y=55$，由此可求出他所带钱数能买肉的两数．",
+    "detail": "解：设肉价为每两x文，他所带钱数为y文，<br>由题意得：$\\begin{cases} 16x=y+25 \\\\ 8x=y-15 \\end{cases}$<br>解得$x=5、y=55$，<br>∴他所带钱数能买肉为55÷5=11两．<br>故选：C．"
   },
   {
     "id": "ch10_3_l1_t_q5",
@@ -160860,7 +160860,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "和差倍分问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
-    "stem": "五一黄金周期间，几位同学一起去郊外游玩男同学都背着红色的旅行包，女同学都背着黄色的旅行包，其中一位男同学说：“我看到的红色旅行包个数是黄色旅行包个数的1.5倍．”另一位女同学却说：“我看到的红色旅行包个数是黄色旅行包个数的2倍．”如果这两位同学说的都对，那么女同学的人数是（       ）",
+    "stem": "五一黄金周期间，几位同学一起去郊外游玩，男同学都背着红色的旅行包，女同学都背着黄色的旅行包，其中一位男同学说：“我看到的红色旅行包个数是黄色旅行包个数的1.5倍．”另一位女同学却说：“我看到的红色旅行包个数是黄色旅行包个数的2倍．”如果这两位同学说的都对，那么女同学的人数是（       ）",
     "options": [
       "A. 2",
       "B. 4",
@@ -160899,10 +160899,10 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "古代问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
-    "stem": "我国古代数学名著《九章算术》中记载：“今有黄金九枚，白银十一枚，称之重适等．交易其一，金轻十三两．问金、银一枚各重几何？”译文为：现有一袋黄金9枚，一袋白银11枚，这两袋的重量恰好相等．若两袋中交换1枚黄金和1枚白银，则原来装黄金的袋子比原来装白银的袋子轻13两，问黄金和白银1枚各重几两．<br>答∶1枚黄金重 ______ 两；1枚白银重 ______ 两．",
+    "stem": "我国古代数学名著《九章算术》中记载：“今有黄金九枚，白银十一枚，称之重适等．交易其一，金轻十三两．问金、银一枚各重几何？”译文为：现有一袋黄金9枚，一袋白银11枚，这两袋的重量恰好相等．若两袋中交换1枚黄金和1枚白银，则原来装黄金的袋子比原来装白银的袋子轻13两，问黄金和白银1枚各重几两．<br>答：1枚黄金重 ______ 两；1枚白银重 ______ 两．",
     "options": [],
-    "answer": "$\\frac{143}{4}$ $\\frac{117}{4}$",
-    "analysis": "本题主要考查了二元一次方程组的应用，理解题意，弄清熟练关系是解题关键．设1枚黄金重$x$两，1枚白银重$y$两，根据题意列出二元一次方程组并求解，即可获得答案．",
+    "answer": "$\\frac{143}{4}$；$\\frac{117}{4}$",
+    "analysis": "本题主要考查了二元一次方程组的应用，理解题意，弄清数量关系是解题关键．设1枚黄金重$x$两，1枚白银重$y$两，根据题意列出二元一次方程组并求解，即可获得答案．",
     "detail": "解：设1枚黄金重$x$两，1枚白银重$y$两，<br>根据题意，可得$\\begin{cases} 9x=11y \\\\ 10y+x-(8x+y)=13 \\end{cases}$，<br>解得$\\begin{cases} x=\\frac{143}{4} \\\\ y=\\frac{117}{4} \\end{cases}$，<br>即1枚黄金重$\\frac{143}{4}$两，1枚白银重$\\frac{117}{4}$两．<br>故答案为：$\\frac{143}{4}$；$\\frac{117}{4}$．"
   },
   {
@@ -160970,8 +160970,8 @@ window.QUESTION_BANK = [
     "stem": "阅读是人类进步的阶梯，现在的中小学生是祖国的未来，“用阅读点燃中国梦”，某校为更丰富读书内容，又新购进书册若干件，为让同学更早更快阅读，初二年级组织了86名同学搬书．为便于管理，把其中50名同学分成A、B两组，另外的36名同学分成C、D两组．A、C两组把书搬到甲地点，B、D两组把书搬到乙地点，A组搬书的人均件数比B组的人均件数多2件，C、D两组人均件数相同，且是B组搬书的人均件数的2.5倍，甲、乙两个地点的人均搬书件数相同，且比A组搬书的人均件数高25%，已知搬书的人均件数为整数．则这次该校又新购进书册共 ______ 件．",
     "options": [],
     "answer": "860",
-    "analysis": "可设$A$组分得$a$人，则$B$组分得$(50-a)$人，全部人均搬书$x$件，则$A$组人均搬书$x\\div (1+25%)=0.8x$件，$B$组人均搬书$(0.8x-2)$件，$C$、$D$两组人均搬书$2.5(0.8x-2)=(2x-5)$件，根据$A$组搬书的件数$+B$组搬书的件数$+C$、$D$两组搬书的件数=一共搬书的件数，列出方程，再根据整数的性质即可求解．",
-    "detail": "解：设$A$组分得$a$人，则$B$组分得$(50-a)$人，全部人均搬书$x$件，则$A$组人均搬书$x\\div (1+25%)=0.8x$件，$B$组人均搬书$(0.8x-2)$件，$C$、$D$两组人均搬书$2.5(0.8x-2)=(2x-5)$件，依题意有，<br>$0.8xa+(0.8x-2)(50-a)+36(2x-5)=(50+36)x$，<br>整理得：$13x+a=140$，<br>则$a=140-13x$，<br>$\\because$书的件数是正整数，<br>$\\therefore x$，$0.8x$是正整数，$x$是5的倍数，<br>$\\because 0\\lt a\\lt 50$，$a$是正整数，<br>$\\therefore x=10$，$a=10$，<br>$86\\times 10=860$（件$)$．<br>故一共有书860件．<br>故答案为：860．"
+    "analysis": "可设$A$组分得$a$人，则$B$组分得$(50-a)$人，全部人均搬书$x$件，则$A$组人均搬书$x\\div (1+25\\%)=0.8x$件，$B$组人均搬书$(0.8x-2)$件，$C$、$D$两组人均搬书$2.5(0.8x-2)=(2x-5)$件，根据$A$组搬书的件数$+B$组搬书的件数$+C$、$D$两组搬书的件数=一共搬书的件数，列出方程，再根据整数的性质即可求解．",
+    "detail": "解：设$A$组分得$a$人，则$B$组分得$(50-a)$人，全部人均搬书$x$件，则$A$组人均搬书$x\\div (1+25\\%)=0.8x$件，$B$组人均搬书$(0.8x-2)$件，$C$、$D$两组人均搬书$2.5(0.8x-2)=(2x-5)$件，依题意有，<br>$0.8xa+(0.8x-2)(50-a)+36(2x-5)=(50+36)x$，<br>整理得：$13x+a=140$，<br>则$a=140-13x$，<br>$\\because$书的件数是正整数，<br>$\\therefore x$，$0.8x$是正整数，$x$是5的倍数，<br>$\\because 0\\lt a\\lt 50$，$a$是正整数，<br>$\\therefore x=10$，$a=10$，<br>$86\\times 10=860$（件$)$．<br>故一共有书860件．<br>故答案为：860．"
   },
   {
     "id": "ch10_3_l1_t_q14",
@@ -160988,7 +160988,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "30",
     "analysis": "可设选物理的人数有$x$人，则选生物的人数有$(x+8)$人，选数学的人数有$a(x+8)$人，选化学的人数有$y$人，根据选生物与数学的人数之和是物理与化学的人数之和的5倍；选化学与数学的人数之和比选物理与生物的人数之和多24人；可得方程组求得$3y+x=20$，再根据整数的性质求得$a$，进一步求得喜欢数学共有的人数．",
-    "detail": "解：设选物理的人数有$x$人，则选生物的人数有$(x+8)$人，选数学的人数有$a(x+8)$人，选化学的人数有$y$人，依题意有<br>$\\begin{cases} (a+1)(x+8)=5(x+y)① \\\\ a(x+8)+y-x-(x+8)=24② \\end{cases}$，<br>②变形为：$(a-1)(x+8)=24+x-y$③，<br>①$+$③得$3y+x=20$，<br>$\\because x$，$y$均为正整数，<br>$\\therefore\\begin{cases} x=17 \\\\ y=-1 \\end{cases}$或$\\begin{cases} x=14 \\\\ y=2 \\end{cases}$或$\\begin{cases} x=11 \\\\ y=3 \\end{cases}$或$\\begin{cases} x=8 \\\\ y=4 \\end{cases}$或$\\begin{cases} x=5 \\\\ y=5 \\end{cases}$或$\\begin{cases} x=2 \\\\ y=6 \\end{cases}$，<br>当$\\begin{cases} x=2 \\\\ y=6 \\end{cases}$时，$a=\\frac{12+3x+2y}{x+8}$为整数，<br>$\\therefore a=3$，<br>$\\therefore$喜欢数学共有$3\\times (2+8)=30$（人）．<br>故答案为：30．"
+    "detail": "解：设选物理的人数有$x$人，则选生物的人数有$(x+8)$人，选数学的人数有$a(x+8)$人，选化学的人数有$y$人，依题意有<br>$\\begin{cases} (a+1)(x+8)=5(x+y)① \\\\ a(x+8)+y-x-(x+8)=24② \\end{cases}$，<br>②变形为：$(a-1)(x+8)=24+x-y$③，<br>①$-$③得$3y+x=20$，<br>$\\because x$，$y$均为正整数，<br>$\\therefore\\begin{cases} x=17 \\\\ y=1 \\end{cases}$或$\\begin{cases} x=14 \\\\ y=2 \\end{cases}$或$\\begin{cases} x=11 \\\\ y=3 \\end{cases}$或$\\begin{cases} x=8 \\\\ y=4 \\end{cases}$或$\\begin{cases} x=5 \\\\ y=5 \\end{cases}$或$\\begin{cases} x=2 \\\\ y=6 \\end{cases}$，<br>当$\\begin{cases} x=2 \\\\ y=6 \\end{cases}$时，$a=\\frac{12+3x+2y}{x+8}$为整数，<br>$\\therefore a=3$，<br>$\\therefore$喜欢数学共有$3\\times (2+8)=30$（人）．<br>故答案为：30．"
   },
   {
     "id": "ch10_3_l1_t_q15",
@@ -161071,7 +161071,7 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第1课时）",
     "stem": "阅读下列材料，解决问题．<br>《张丘建算经》是一部数学问题集，其内容、范围与《九章算术》相仿．其中提出并解决了一个在数学史上非常著名的不定方程问题，通常称为“百鸡问题”：“今有鸡翁一值钱五，鸡母一值钱三，鸡雏三值钱一．凡百钱买鸡百只，问鸡翁、母、雏各几何．”<br>译文：公鸡每只值五文钱，母鸡每只值三文钱，小鸡每三只值一文钱．现在用一百文钱买一百只鸡，问这一百只鸡中，公鸡、母鸡、小鸡各有多少只？<br>（1）【尝试】若设公鸡有x只，母鸡有y只．<br>①小鸡有________只，买小鸡一共花费________文钱（用含x，y的式子表示）．<br>②根据题意，列出一个含有x，y的方程________．<br>（2）【探索】若对“百鸡问题”增加一个条件：公鸡数量是母鸡数量的3倍，求此时公鸡、母鸡、小鸡各有多少只？<br>（3）【拓展】除了问题（2）中的解之外，请写出两组符合“百鸡问题”的解，并简要说明理由．",
     "options": [],
-    "answer": "（1）①$(100-x-y)$，$\\frac{100-x-y}{3}$；②$5x+3y+\\frac{100-x-y}{3}=100$<br>（2）公鸡有12只，母鸡有4只，小鸡有84只<br>（3）见解析",
+    "answer": "（1）①$(100-x-y)$，$\\frac{100-x-y}{3}$；②$5x+3y+\\frac{100-x-y}{3}=100$<br>（2）公鸡有12只，母鸡有4只，小鸡有84只<br>（3）①公鸡8只，母鸡11只，小鸡81只；②公鸡4只，母鸡18只，小鸡78只；③公鸡0只，母鸡25只，小鸡75只（任写两组即可）",
     "analysis": "本题考查了二元一次方程组的应用以及二元一次方程的应用，解题的关键是：（1）①由购买鸡的只数找出购买小鸡的只数；②找准等量关系，正确列出二元一次方程；（2）找准等量关系，正确列出二元一次方程组；（3）结合$x$、$y$均为整数求出二元一次方程的解．<br>（1）①根据共买鸡100只，即可求出小鸡购买的只数，结合小鸡的价格即可求出购买小鸡的总花费；<br>②根据总价=单价$\\times$数量结合用一百文钱买一百只鸡，即可得出关于$x$、$y$的二元一次方程；<br>（2）根据（1）中②的结论结合公鸡数量是母鸡数量的3倍，即可得出关于$x$、$y$的二元一次方程组，解之即可得出结论；<br>（3）根据总价=单价$\\times$数量结合用一百文钱买一百只鸡，即可得出关于$x$、$y$的二元一次方程，结合$x$、$y$均为整数，即可求出结论．",
     "detail": "（1）解：①$\\because$要买100只鸡，且小鸡每三只值一文钱，<br>$\\therefore$买了$(100-x-y)$只小鸡，买小鸡花了$\\frac{100-x-y}{3}$文钱．<br>故答案为：$(100-x-y)$；$\\frac{100-x-y}{3}$．<br>②根据题意得：$5x+3y+\\frac{100-x-y}{3}=100$．<br>故答案为：$5x+3y+\\frac{100-x-y}{3}=100$．<br>（2）解：设公鸡有$x$只，母鸡有$y$只，则小鸡有$(100-x-y)$只，<br>根据题意得：$\\begin{cases} x=3y \\\\ 5x+3y+\\frac{100-x-y}{3}=100 \\end{cases}$，<br>解得：$\\begin{cases} x=12 \\\\ y=4 \\end{cases}$，<br>$\\therefore 100-x-y=84$．<br>答：公鸡有12只，母鸡有4只，小鸡有84只．<br>（3）①公鸡有8只，母鸡有11只，小鸡有81只；②公鸡有4只，母鸡有18只，小鸡有78只；③公鸡有0只，母鸡有25只，小鸡有75只．<br>理由：根据题意得：$5x+3y+\\frac{100-x-y}{3}=100$，<br>化简得：$y=25-\\frac{7}{4}x$，<br>当$x=0$时，$y=25$，$100-x-y=75$；<br>当$x=4$时，$y=18$，$100-x-y=78$；<br>当$x=8$时，$y=11$，$100-x-y=81$；<br>当$x=12$时，$y=4$，$100-x-y=84$；<br>当$x=16$时，$y=-3$，舍去．<br>故除了问题（2）中的解之外，以下三组答案，写出其中任意两组即可：①公鸡有8只，母鸡有11只，小鸡有81只；②公鸡有4只，母鸡有18只，小鸡有78只；③公鸡有0只，母鸡有25只，小鸡有75只．"
   },
@@ -161140,7 +161140,7 @@ window.QUESTION_BANK = [
     "stem": "某学校组织捐物给贫困地区的同学，按书、体育用品进行分类打包，统计得共820件，书比体育用品多150件，用甲、乙两种货车共10辆将物品运往贫困地区，已知甲种货车每辆最多可装书100件和体育用品20件，乙种货车每辆最多可装书30件和体育用品50件．<br>（1）求捐赠物品书和体育用品各几件？<br>（2）学校安排甲、乙两种货车有几种方案？请你帮助设计出来；<br>（3）如果甲货车每辆需付800元，乙种货车每辆需付600元，应选择哪种方案可使总费用最少？最少费用是多少元？",
     "options": [],
     "answer": "（1）捐赠物品书485件，体育用品335件；（2）学校安排甲、乙两种货车有三种方案：①学校安排甲种货车3辆，乙种货车7辆；②学校安排甲种货车4辆，乙种货车6辆；③学校安排甲种货车5辆，乙种货车5辆；（3）选择安排甲种货车3辆，乙种货车7辆可使总费用最少，最少费用是6600元．",
-    "analysis": "（1）设捐赠物品书x件，体育用品y件，然后建立一元二次方程组，解方程组即可；<br>（2）设学校安排甲种货车a辆，则安排乙种货车$(10-a)$辆，根据载重量的不等关系，列出不等式求解即可；<br>（3）分别求出（2）中三种方案的总费用，再比较大小即可．",
+    "analysis": "（1）设捐赠物品书x件，体育用品y件，然后建立二元一次方程组，解方程组即可；<br>（2）设学校安排甲种货车a辆，则安排乙种货车$(10-a)$辆，根据载重量的不等关系，列出不等式求解即可；<br>（3）分别求出（2）中三种方案的总费用，再比较大小即可．",
     "detail": "（1）设捐赠物品书x件，体育用品y件<br>由题意得：$\\begin{cases} x+y=820 \\\\ x-y=150 \\end{cases}$<br>解得$\\begin{cases} x=485 \\\\ y=335 \\end{cases}$<br>答：捐赠物品书485件，体育用品335件；<br>（2）设学校安排甲种货车a辆，则安排乙种货车$(10-a)$辆<br>由题意得：$\\begin{cases} 100a+30(10-a)\\ge 485 \\\\ 20a+50(10-a)\\ge 335 \\end{cases}$<br>解得$\\frac{37}{14}\\le a\\le \\frac{11}{2}$<br>$\\because$a为整数<br>$\\therefore$a的可能取值是$3,4,5$<br>因此，学校安排甲、乙两种货车有三种方案：<br>①学校安排甲种货车3辆，乙种货车7辆<br>②学校安排甲种货车4辆，乙种货车6辆<br>③学校安排甲种货车5辆，乙种货车5辆；<br>（3）①学校安排甲种货车3辆，乙种货车7辆，总费用为$800\\times 3+600\\times 7=6600$（元）<br>②学校安排甲种货车4辆，乙种货车6辆，总费用为$800\\times 4+600\\times 6=6800$（元）<br>③学校安排甲种货车5辆，乙种货车5辆，总费用为$800\\times 5+600\\times 5=7000$（元）<br>因为$7000\\gt 6800\\gt 6600$<br>所以选择安排甲种货车3辆，乙种货车7辆可使总费用最少，最少费用是6600元．"
   },
   {
@@ -161295,7 +161295,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查了由实际问题抽象出二元一次方程组，找准等量关系，正确列出二元一次方程组是解题的关键．<br>利用时间=路程$\\div$速度，结合“从甲地到乙地需$54min$，从乙地到甲地需$42min$”，即可列出关于$x$，y的二元一次方程组，此题得解．",
-    "detail": "解：$\\because$从甲地到乙地需$54min$，<br>$\\therefore \\frac{x}{3}+\\frac{y}{4}=\\frac{54}{60}$；<br>$\\because$从乙地到甲地需$42min$，<br>$\\therefore \\frac{x}{5}+\\frac{y}{4}=\\frac{42}{60}$，<br>根据题意得，可列方程组$\\begin{cases} \\frac{x}{5}+\\frac{y}{4}=\\frac{42}{60} \\\\ \\frac{x}{3}+\\frac{y}{4}=\\frac{54}{60} \\end{cases}$，<br>故答案为：D．故选：D．"
+    "detail": "解：$\\because$从甲地到乙地需$54min$，<br>$\\therefore \\frac{x}{3}+\\frac{y}{4}=\\frac{54}{60}$；<br>$\\because$从乙地到甲地需$42min$，<br>$\\therefore \\frac{x}{5}+\\frac{y}{4}=\\frac{42}{60}$，<br>根据题意得，可列方程组$\\begin{cases} \\frac{x}{5}+\\frac{y}{4}=\\frac{42}{60} \\\\ \\frac{x}{3}+\\frac{y}{4}=\\frac{54}{60} \\end{cases}$，<br>故选：D．"
   },
   {
     "id": "ch10_3_l2_b_q8",
@@ -161347,7 +161347,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "分配问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "某家具厂有$22$名木工，每人每天可加工桌面$12$张或桌腿$18$条，一张桌面配四条桌腿组成一套课桌．为使每天加工的桌面和桌腿刚好配套，应安排　　　　名木工加工桌面，　　　　名木工加工桌腿．",
+    "stem": "某家具厂有$22$名木工，每人每天可加工桌面$12$张或桌腿$18$条，一张桌面配四条桌腿组成一套课桌．为使每天加工的桌面和桌腿刚好配套，应安排 ______ 名木工加工桌面， ______ 名木工加工桌腿．",
     "options": [],
     "answer": "$6$；$16$",
     "analysis": "本题考查了二元一次方程组的应用，设安排$x$名木工加工桌面，$y$名木工加工桌腿，根据总人数为$22$人及桌腿数量是桌面数量的$4$倍列出方程组求解即可．",
@@ -161376,12 +161376,12 @@ window.QUESTION_BANK = [
     "origNumber": 12,
     "sectionNumber": 12,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "工程问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "甲、乙两队筑一条路，甲队每天筑$x$千米，乙队每天筑$y$千米，甲队筑5天和乙队筑4天共完成110千米，甲队筑3天的路正好是乙队筑2天的路，可列方程组         ．",
+    "stem": "甲、乙两队筑一条路，甲队每天筑$x$千米，乙队每天筑$y$千米，甲队筑5天和乙队筑4天共完成110千米，甲队筑3天的路正好是乙队筑2天的路，可列方程组 ______ ．",
     "options": [],
     "answer": "$\\begin{cases} 5x+4y=110 \\\\ 3x=2y \\end{cases}$",
     "analysis": "根据题意列出二元一次方程组即可；",
@@ -161398,11 +161398,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "工程问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "两组工人按计划本月应共生产680个零件，实际第一组超额$20%$、第二组超额$15%$完成了本月任务，因此比原计划多生产118个零件，则本月原计划第一组生产 ______ 个零件、第二组生产 ______ 个零件．",
+    "stem": "两组工人按计划本月应共生产680个零件，实际第一组超额$20\\%$、第二组超额$15\\%$完成了本月任务，因此比原计划多生产118个零件，则本月原计划第一组生产 ______ 个零件、第二组生产 ______ 个零件．",
     "options": [],
-    "answer": "320     360",
+    "answer": "320；360",
     "analysis": "本题考查了二元一次方程的应用，理解题意并正确列方程是解题关键．设原计划第一组生产$x$个零件、第二组生产$y$个零件，根据题意列二元一次方程求解即可．",
-    "detail": "解：设原计划第一组生产$x$个零件、第二组生产$y$个零件，<br>则$\\begin{cases} x+y=680 \\\\ (1+20%)x+(1+15%)y=680+118 \\end{cases}$，<br>解得：$\\begin{cases} x=320 \\\\ y=360 \\end{cases}$，<br>即原计划第一组生产$320$个零件、第二组生产$360$个零件，<br>故答案为：320；360．"
+    "detail": "解：设原计划第一组生产$x$个零件、第二组生产$y$个零件，<br>则$\\begin{cases} x+y=680 \\\\ (1+20\\%)x+(1+15\\%)y=680+118 \\end{cases}$，<br>解得：$\\begin{cases} x=320 \\\\ y=360 \\end{cases}$，<br>即原计划第一组生产$320$个零件、第二组生产$360$个零件，<br>故答案为：320；360．"
   },
   {
     "id": "ch10_3_l2_b_q14",
@@ -161434,9 +161434,9 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
     "stem": "某船顺流航行$36km$用了$3h$，逆流航行$24km$也用了$3h$，则水流的速度为 ______ ，船在静水中的速度为 ______ ．",
     "options": [],
-    "answer": "$2km/h$ $10km/h$",
+    "answer": "$2km/h$；$10km/h$",
     "analysis": "本题考查了二元一次方程组的应用，找准等量关系，正确列出二元一次方程组是解题的关键．<br>设水流速度为$xkm/h$，船在静水中的速度为$ykm/h$，根据“顺流3小时航行$36km$，逆流3小时航行$24km$”，即可得出关于x，y的二元一次方程组，解之即可得出结论．",
-    "detail": "解∶设水流速度为$xkm/h$，船在静水中的速度为$ykm/h$，<br>依题意，得：<br>$\\begin{cases} 3(x+y)=36 \\\\ 3(y-x)=24 \\end{cases}$，<br>解得∶$\\begin{cases} x=2 \\\\ y=10 \\end{cases}$，<br>故答案为：$2km/h$，$10km/h$．"
+    "detail": "解：设水流速度为$xkm/h$，船在静水中的速度为$ykm/h$，<br>依题意，得：<br>$\\begin{cases} 3(x+y)=36 \\\\ 3(y-x)=24 \\end{cases}$，<br>解得：$\\begin{cases} x=2 \\\\ y=10 \\end{cases}$，<br>故答案为：$2km/h$，$10km/h$．"
   },
   {
     "id": "ch10_3_l2_b_q16",
@@ -161451,7 +161451,7 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
     "stem": "小刚去距县城$28km$的景点游玩，先乘车，后步行，全程共用了$1h$．已知汽车的速度为$36km/h$，小刚步行的速度为$4km/h$，则小刚乘车的路程为 ______ $km$，步行的路程为 ______ $km$．",
     "options": [],
-    "answer": "27     1",
+    "answer": "27；1",
     "analysis": "本题主要考查了二元一次方程组的应用，解题关键是正确理解题意，找出题目中的等量关系．设小刚乘车路程为$x$千米，步行路程$y$千米，根据题意可得等量关系：①步行路程＋乘车路程＝28千米；②汽车行驶$x$千米时间＋步行$y$千米的时间＝1小时，根据题意列出方程组即可．",
     "detail": "解：设小刚乘车路程为$x$千米，步行路程$y$千米，<br>由题意得：$\\begin{cases} x+y=28 \\\\ \\frac{x}{36}+\\frac{y}{4}=1 \\end{cases}$，<br>解得：$\\begin{cases} x=27 \\\\ y=1 \\end{cases}$．<br>故答案为：27，1．"
   },
@@ -161468,7 +161468,7 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
     "stem": "某工厂加工螺栓、螺母，已知每块金属原料可以加工成3个螺栓或4个螺母（每块金属原料无法同时既加工螺栓又加工螺母），已知1个螺栓和2个螺母组成一个零件．若把26块相同的金属原料全部加工完，则加工的螺栓和螺母是否存在恰好配套？若存在恰好配套，请求出加工螺栓和螺母各需要的金属原料的块数；若不存在恰好配套，请说明理由．",
     "options": [],
-    "answer": "见解析",
+    "answer": "不存在恰好配套，理由见解析",
     "analysis": "本题主要考查了二元一次方程组的应用，设把x块金属原料加工成螺栓，y块金属原料加工成螺母恰好配套，根据配套可得出$\\begin{cases} x+y=26 \\\\ 2\\times 3x=4y \\end{cases}$，解出x，y的值，即可判断出结果．",
     "detail": "不存在恰好配套，理由：<br>设把x块金属原料加工成螺栓，y块金属原料加工成螺母恰好配套，<br>依题意，得$\\begin{cases} x+y=26 \\\\ 2\\times 3x=4y \\end{cases}$，<br>解得：$\\begin{cases} x=\\frac{52}{5} \\\\ y=\\frac{78}{5} \\end{cases}$<br>因为求出的x，y的值不是整数，<br>所以加工的螺栓和螺母不存在恰好配套．"
   },
@@ -161538,7 +161538,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）快车、慢车的速度分别为$60km/h、40km/h$<br>（2）1小时或者3小时",
     "analysis": "本题考查了二元一次方程组，一元一次方程的应用；<br>（1）设快车、慢车的速度分别为$xkm/h、ykm/h,(x\\gt y)$根据题意列出方程组，方程组即可求解．<br>（2）设时间为$t$小时，根据相距100千米，分情况讨论，列出一元一次方程，解方程，即可求解．",
-    "detail": "（1）解：设快车、慢车的速度分别为$xkm/h、ykm/h,(x\\gt y)$则由题意，得<br>$\\begin{cases} 10x-10y=200 \\\\ 2x+2y=200 \\end{cases}$解得$\\begin{cases} x=60 \\\\ y=40 \\end{cases}$<br>答：快车、慢车的速度分别为$60km/h、40km/h$．<br>（2）设解：时间为$t$小时，则由题意，得<br>$(60+40)t+100=200$或$(60+40)t-100=200$<br>解得$t=1$或$t=3$<br>答：两车相向而行，1小时或者3小时可以相距$100km$．"
+    "detail": "（1）解：设快车、慢车的速度分别为$xkm/h、ykm/h,(x\\gt y)$则由题意，得<br>$\\begin{cases} 10x-10y=200 \\\\ 2x+2y=200 \\end{cases}$解得$\\begin{cases} x=60 \\\\ y=40 \\end{cases}$<br>答：快车、慢车的速度分别为$60km/h、40km/h$．<br>（2）解：设时间为$t$小时，则由题意，得<br>$(60+40)t+100=200$或$(60+40)t-100=200$<br>解得$t=1$或$t=3$<br>答：两车相向而行，1小时或者3小时可以相距$100km$．"
   },
   {
     "id": "ch10_3_l2_b_q22",
@@ -161554,8 +161554,8 @@ window.QUESTION_BANK = [
     "stem": "甲，乙在$400m$的环形跑道上跑步，两人从某起点同时出发．如果同向而行，那么经过$200s$甲比乙多跑一圈；如果反向而行，那么经过$40s$两人第一次相遇．<br>（1）求甲，乙两人的速度；<br>（2）甲，乙同向而行时，丙也在跑道上跑步，且与甲，乙方向一致．若出发$20s$后甲追上丙，出发$100s$后乙追上丙，则出发时丙在甲，乙前面多少米？丙的速度是多少？",
     "options": [],
     "answer": "（1）甲，乙两人的速度分别是$6m/s,4m/s$<br>（2）出发时丙在甲，乙前面$50m$，丙的速度是$3.5m/s$",
-    "analysis": "本题考查了二元一次方程组的应用，正确的理解题意找到等量关系是解题的关键．<br>（1）设甲，乙两人的速度分别为：$xm/s$，$ym/s$；反向而行，两人相遇时所走的路程之和为400米；同向而行，两人相遇时甲比乙多走400米，据此列出方程组求解即可；<br>（2）设丙在甲乙前方$am$，丙的速度是$mm/s$，根据题意列方程组即可得到结论．",
-    "detail": "（1）解：设甲，乙两人的速度分别为：$xm/s$，$ym/s$；<br>根据题意得，$\\begin{cases} 40(x+y)=400 \\\\ 200(x-y)=400 \\end{cases}$，<br>解得：$\\begin{cases} x=6 \\\\ y=4 \\end{cases}$，<br>答：甲，乙两人的速度分别为：$6m/s,4m/s$；<br>（2）解：设丙在甲乙前方$am$，丙的速度是$mm/s$，<br>根据题意得，$\\begin{cases} 20(6-m)=a \\\\ 100(4-m)=a \\end{cases}$，<br>解得：$\\begin{cases} m=3.5 \\\\ a=50 \\end{cases}$，<br>答：丙在甲乙前方$50m$，丙的速度是$3.5m/s$．"
+    "analysis": "本题考查了二元一次方程组的应用，正确的理解题意找到等量关系是解题的关键．<br>（1）设甲，乙两人的速度分别为：$xm/s$，$ym/s$；反向而行，两人相遇时所走的路程之和为400米；同向而行，两人相遇时甲比乙多走400米，据此列出方程组求解即可；<br>（2）设丙在甲乙前方$am$，丙的速度是$m\\ \\text{m/s}$，根据题意列方程组即可得到结论．",
+    "detail": "（1）解：设甲，乙两人的速度分别为：$xm/s$，$ym/s$；<br>根据题意得，$\\begin{cases} 40(x+y)=400 \\\\ 200(x-y)=400 \\end{cases}$，<br>解得：$\\begin{cases} x=6 \\\\ y=4 \\end{cases}$，<br>答：甲，乙两人的速度分别为：$6m/s,4m/s$；<br>（2）解：设丙在甲乙前方$am$，丙的速度是$m\\ \\text{m/s}$，<br>根据题意得，$\\begin{cases} 20(6-m)=a \\\\ 100(4-m)=a \\end{cases}$，<br>解得：$\\begin{cases} m=3.5 \\\\ a=50 \\end{cases}$，<br>答：丙在甲乙前方$50m$，丙的速度是$3.5m/s$．"
   },
   {
     "id": "ch10_3_l2_g_q1",
@@ -161598,7 +161598,7 @@ window.QUESTION_BANK = [
       "D. 60"
     ],
     "answer": "B",
-    "analysis": "本题考查了二元一次方程组的应用，解题的关键是找准等量关系，正确列出二元一次方程组．设安排x名工人加工$A$型零件，则安排$(m-x)$名工人加工B型零件，根据每天加工的零件正好配套，50天恰好完成1200套，列出出关于二元一次方程组，解之可得出m的值即可求出结论．",
+    "analysis": "本题考查了二元一次方程组的应用，解题的关键是找准等量关系，正确列出二元一次方程组．设安排x名工人加工$A$型零件，则安排$(m-x)$名工人加工B型零件，根据每天加工的零件正好配套，50天恰好完成1200套，列出关于二元一次方程组，解之可得出m的值即可求出结论．",
     "detail": "解：设安排x名工人加工A型零件，则安排$m-x$名工人加工B型零件，<br>根据题意得：$\\begin{cases} 3\\times 6x=4\\times 3(m-x) \\\\ 50\\times [6x+3(m-x)]=1200\\times (3+4) \\end{cases}$，<br>整理得：$\\begin{cases} 5x=2m \\\\ x+m=56 \\end{cases}$，<br>解得：$\\begin{cases} x=16 \\\\ m=40 \\end{cases}$，<br>则工厂有40名工人，<br>故选：B．"
   },
   {
@@ -161643,7 +161643,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "根据题意设原计划甲生产x个零件，乙生产y个零件，根据甲、乙两个工人，按计划本月应共生产680个零件，实际甲超额20%、乙超额15%，因此两人一共多生产118个零件列出方程组，求出方程组的解即可得到结果．",
-    "detail": "解：设原计划甲生产x个零件，乙生产y个零件，<br>根据题意得：$\\begin{cases} x+y=680 \\\\ 20%x+15%y=118 \\end{cases}$，<br>解得：$\\begin{cases} x=320 \\\\ y=360 \\end{cases}$，即原计划甲生产320个零件，乙生产360个零件．<br>故选：A．"
+    "detail": "解：设原计划甲生产x个零件，乙生产y个零件，<br>根据题意得：$\\begin{cases} x+y=680 \\\\ 20\\%x+15\\%y=118 \\end{cases}$，<br>解得：$\\begin{cases} x=320 \\\\ y=360 \\end{cases}$，即原计划甲生产320个零件，乙生产360个零件．<br>故选：A．"
   },
   {
     "id": "ch10_3_l2_g_q5",
@@ -161725,7 +161725,7 @@ window.QUESTION_BANK = [
     "stem": "甲，乙两船相距$42nmile$，相向而行，$2h$后相遇；同向而行，甲$14h$后追上乙．水流速度忽略不计，甲，乙两船的速度分别为（     ）",
     "options": [
       "A. $11nmile/h,10nmile/h$",
-      "B. $13 nmile/h$，$12 nmile/h$<br>",
+      "B. $13 nmile/h$，$12 nmile/h$",
       "C. $14 nmile/h$，$11 nmile/h$",
       "D. $12nmile/h,9nmile/h$"
     ],
@@ -161766,7 +161766,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "分配问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "某车间有90名工人，每人每天平均能生产螺栓15个或螺帽24个，要使一个螺栓配套两个螺帽，应该如何分配工人才能便生产的螺栓和螺帽刚好配套？若设生产螺栓$x$人，生产螺帽$y$人，则列方程组得 ______ ．",
+    "stem": "某车间有90名工人，每人每天平均能生产螺栓15个或螺帽24个，要使一个螺栓配套两个螺帽，应该如何分配工人才能使生产的螺栓和螺帽刚好配套？若设生产螺栓$x$人，生产螺帽$y$人，则列方程组得 ______ ．",
     "options": [],
     "answer": "$\\begin{cases} x+y=90 \\\\ 15x=\\frac{24y}{2} \\end{cases}$",
     "analysis": "根据某车间有90名工人，一个螺栓配套两个螺帽，列二元一次方程组即可．",
@@ -161802,9 +161802,9 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
     "stem": "某电动车制造厂接受了在预定期限内生产一批电动车的任务．若每天生产35辆，则差10辆完成任务；若每天生产40辆，则可超额生产20辆．该制造厂生产这批电动车的预定期限是 ______ 天，计划生产 ______ 辆电动车．",
     "options": [],
-    "answer": "6     220",
-    "analysis": "本题主要考查了二元一次方程组的应用，依据题意列出方程组是正确解答此题的关键．<br>设预定期限为$x$天，计划生产$y$辆汽车，然后依据每天生产35辆，则差10辆才能完成任务，每天生产40辆，则可超额生产20辆，列出方程组，接下来解这个关于$x$、$y$的方程组即可．",
-    "detail": "解：设预定期限为$x$天，计划生产$y$辆汽车，<br>根据题意得：$\\begin{cases} 35x=y-10 \\\\ 40x=y+20 \\end{cases}$，<br>解这个方程组得：$\\begin{cases} x=6 \\\\ y=220 \\end{cases}$，<br>故答案为：6，220．"
+    "answer": "6；220",
+    "analysis": "本题主要考查了二元一次方程组的应用，依据题意列出方程组是正确解答此题的关键．<br>设预定期限为$x$天，计划生产$y$辆电动车，然后依据每天生产35辆，则差10辆才能完成任务，每天生产40辆，则可超额生产20辆，列出方程组，接下来解这个关于$x$、$y$的方程组即可．",
+    "detail": "解：设预定期限为$x$天，计划生产$y$辆电动车，<br>根据题意得：$\\begin{cases} 35x=y-10 \\\\ 40x=y+20 \\end{cases}$，<br>解这个方程组得：$\\begin{cases} x=6 \\\\ y=220 \\end{cases}$，<br>故答案为：6，220．"
   },
   {
     "id": "ch10_3_l2_g_q13",
@@ -161819,8 +161819,8 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
     "stem": "有一项要生产154个零件的任务．若甲先做5天，乙再加入合做，则再做3天可超产2个；若乙先做5天，然后两人合做3天，则还有13个零件未完成．甲每天生产 ______ 个零件，乙每天生产 ______ 个零件．",
     "options": [],
-    "answer": "15     12",
-    "analysis": "本题主要考查了二元一次方程组的应用，解答本题的关键是找出等量关系，列方程组求解．<br>设甲每天做$x$个，乙每天做$y$个，等量关系为：甲5天生产的零件$+$甲乙3天生产的零件=$154+2$，乙5天生产的零件$+$甲乙3天生产的零件=$154-3$，列方程组求解．",
+    "answer": "15；12",
+    "analysis": "本题主要考查了二元一次方程组的应用，解答本题的关键是找出等量关系，列方程组求解．<br>设甲每天做$x$个，乙每天做$y$个，等量关系为：甲5天生产的零件$+$甲乙3天生产的零件=$154+2$，乙5天生产的零件$+$甲乙3天生产的零件=$154-13$，列方程组求解．",
     "detail": "解：设甲每天做$x$个，乙每天做$y$个，<br>由题意得：$\\begin{cases} 5x+3(x+y)=154+2 \\\\ 5y+3(x+y)=154-13 \\end{cases}$，<br>解得：$\\begin{cases} x=15 \\\\ y=12 \\end{cases}$，<br>答：甲每天做15个，乙每天做12个．<br>故答案为：15，12．"
   },
   {
@@ -161939,8 +161939,8 @@ window.QUESTION_BANK = [
     "stem": "草场收割队向某大型机械租赁公司租用甲，乙两种型号的割草机来进行割草作业（两种都要租）．已知该公司3台甲型割草机与1台乙型割草机同时工作$4h$共割草104亩，2台甲型割草机和3台乙型割草机同时工作$3h$共割草108亩．<br>（1）每台甲型割草机与每台乙型割草机每小时分别割草多少亩？<br>（2）若该收割队每小时恰好割草54亩，该收割队的租用方案可以是怎样的？",
     "options": [],
     "answer": "（1）每台甲型割草机每小时割草6亩，每台乙型割草机每小时割草8亩<br>（2）可以租用5台甲型割草机，3台乙型割草机或租用1台甲型割草机，6台乙型割草机",
-    "analysis": "本题考查了二元一次方程组的应用以及二元一次方程的应用，解题的关键是∶（1）找准等量关系，正确列出二元一次方程组；（2）找准等量关系，正确列出二元一次方程．<br>（1）设每台甲型收割机每小时割草x亩，每台乙型收割机每小时割草y亩，根据“已知3台甲型割草机与1台乙型割草机同时工作$4h$共割草104亩，2台甲型割草机和3台乙型割草机同时工作$3h$共割草108亩”，即可得出关于x，y的二元一次方程组，解之即可得出结论；<br>（2）设租用m台甲型收割机，台乙型收割机，根据每小时需要割草54亩，即可得出关于m，n的二元一次方程，结合m，n均为正整数，即可得出各租用方案．",
-    "detail": "（1）解∶设每台甲型收割机每小时割草x亩，每台乙型收割机每小时割草y亩，<br>依题意得$\\begin{cases} 4(3x+y)=104 \\\\ 3(2x+3y)=108 \\end{cases}$，<br>解得∶$\\begin{cases} x=6 \\\\ y=8 \\end{cases}$，<br>答∶每台甲型收割机每小时割草6亩，每台乙型收割机每小时割草8亩；<br>（2）解∶ 设租用m台甲型收割机，n台乙型收割机，<br>依题意得∶$6m+8n=54$，<br>$\\therefore m=9-\\frac{4}{3}n$，<br>又$\\because m、n$均为正整数，<br>$\\therefore \\begin{cases} m=5 \\\\ n=3 \\end{cases}$或$\\begin{cases} m=1 \\\\ n=6 \\end{cases}$，<br>$\\therefore$该收割队共有2种租用方案，<br>方案1∶租用5台甲型收割机，3台乙型收割机；<br>方案2∶租用1台甲型收割机，6台乙型收割机．"
+    "analysis": "本题考查了二元一次方程组的应用以及二元一次方程的应用，解题的关键是：（1）找准等量关系，正确列出二元一次方程组；（2）找准等量关系，正确列出二元一次方程．<br>（1）设每台甲型收割机每小时割草x亩，每台乙型收割机每小时割草y亩，根据“已知3台甲型割草机与1台乙型割草机同时工作$4h$共割草104亩，2台甲型割草机和3台乙型割草机同时工作$3h$共割草108亩”，即可得出关于x，y的二元一次方程组，解之即可得出结论；<br>（2）设租用m台甲型收割机，n台乙型收割机，根据每小时需要割草54亩，即可得出关于m，n的二元一次方程，结合m，n均为正整数，即可得出各租用方案．",
+    "detail": "（1）解：设每台甲型收割机每小时割草x亩，每台乙型收割机每小时割草y亩，<br>依题意得$\\begin{cases} 4(3x+y)=104 \\\\ 3(2x+3y)=108 \\end{cases}$，<br>解得：$\\begin{cases} x=6 \\\\ y=8 \\end{cases}$，<br>答：每台甲型收割机每小时割草6亩，每台乙型收割机每小时割草8亩；<br>（2）解： 设租用m台甲型收割机，n台乙型收割机，<br>依题意得：$6m+8n=54$，<br>$\\therefore m=9-\\frac{4}{3}n$，<br>又$\\because m、n$均为正整数，<br>$\\therefore \\begin{cases} m=5 \\\\ n=3 \\end{cases}$或$\\begin{cases} m=1 \\\\ n=6 \\end{cases}$，<br>$\\therefore$该收割队共有2种租用方案，<br>方案1：租用5台甲型收割机，3台乙型收割机；<br>方案2：租用1台甲型收割机，6台乙型收割机．"
   },
   {
     "id": "ch10_3_l2_g_q21",
@@ -162056,7 +162056,7 @@ window.QUESTION_BANK = [
       "D. 9台"
     ],
     "answer": "B",
-    "analysis": "设同时开动x台机组，每台机组每小时处理a吨污水，根据“如果同时开动2台机组要30小时刚好处理完污水，同时开动3台机组要15小时刚好处理完污水”，即可得出关于m，n的二元一次方程组，解之即可得出m，n的值（用含a的代数式表示），再由5小时内将污水处理完毕，即可得出关于关于x的一元一次方程，解之可得出结论．",
+    "analysis": "设同时开动x台机组，每台机组每小时处理a吨污水，根据“如果同时开动2台机组要30小时刚好处理完污水，同时开动3台机组要15小时刚好处理完污水”，即可得出关于m，n的二元一次方程组，解之即可得出m，n的值（用含a的代数式表示），再由5小时内将污水处理完毕，即可得出关于x的一元一次方程，解之可得出结论．",
     "detail": "解：设同时开动x台机组，每台机组每小时处理a吨污水，<br>依题意，得$\\begin{cases} 2\\times 30a=m+30n \\\\ 3\\times 15a=m+15n \\end{cases}$，<br>解得：$\\begin{cases} m=30a \\\\ n=a \\end{cases}$，<br>∵5ax=30a+5a，<br>∴x=7．<br>答：要同时开动7台机组．<br>故选：B．"
   },
   {
@@ -162070,7 +162070,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "工程问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "羊城某工程公司下属的甲工程队、乙工程队分别承包了白云区人和镇的$A$工程、$B$工程，甲工程队晴天需要$14$天完成，雨天工作效率下降$30%$；乙工程队晴天需$15$天完成，雨天工作效率下降$20%$，实际上两个工程队同时开工，同时完工，两个工程队各工作了（       ）天．",
+    "stem": "羊城某工程公司下属的甲工程队、乙工程队分别承包了白云区人和镇的$A$工程、$B$工程，甲工程队晴天需要$14$天完成，雨天工作效率下降$30\\%$；乙工程队晴天需$15$天完成，雨天工作效率下降$20\\%$，实际上两个工程队同时开工，同时完工，两个工程队各工作了（       ）天．",
     "options": [
       "A. $15$",
       "B. $16$",
@@ -162079,7 +162079,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了二元一次方程组的应用，设两工程队各工作了$x$天，在施工期间有$y$天有雨，根据题意列出方程组即可求解，根据题意正确列出方程组是解题的关键．",
-    "detail": "解：设两工程队各工作了$x$天，在施工期间有$y$天有雨，<br>由题意得，$\\begin{cases} \\frac{1}{14}(x-y)+\\frac{1}{14}\\times (1-30%)y=1 \\\\ \\frac{1}{15}(x-y)+\\frac{1}{15}\\times (1-20%)y=1 \\end{cases}$，<br>解得$\\begin{cases} x=17 \\\\ y=10 \\end{cases}$<br>∴两个工程队各工作了$17$天，<br>故选：$C$．"
+    "detail": "解：设两工程队各工作了$x$天，在施工期间有$y$天有雨，<br>由题意得，$\\begin{cases} \\frac{1}{14}(x-y)+\\frac{1}{14}\\times (1-30\\%)y=1 \\\\ \\frac{1}{15}(x-y)+\\frac{1}{15}\\times (1-20\\%)y=1 \\end{cases}$，<br>解得$\\begin{cases} x=17 \\\\ y=10 \\end{cases}$<br>∴两个工程队各工作了$17$天，<br>故选：$C$．"
   },
   {
     "id": "ch10_3_l2_t_q5",
@@ -162123,7 +162123,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题主要考查了二元一次方程组的应用，设水流的速度为$xkm/h$，船在静水中的速度为$ykm/h$，根据题意列出关于x，y的二元一次方程组求解即可得出结果．",
-    "detail": "解：设水流的速度为$xkm/h$，船在静水中的速度为$ykm/h$，<br>根据同意有：$\\begin{cases} 4(x+y)=48 \\\\ 4(y-x)=32 \\end{cases}$，<br>解得：$\\begin{cases} x=2 \\\\ y=10 \\end{cases}$，<br>故水流的速度为$2km/h$，船在静水中的速度为$10km/h$，<br>故选：A．"
+    "detail": "解：设水流的速度为$xkm/h$，船在静水中的速度为$ykm/h$，<br>根据题意有：$\\begin{cases} 4(x+y)=48 \\\\ 4(y-x)=32 \\end{cases}$，<br>解得：$\\begin{cases} x=2 \\\\ y=10 \\end{cases}$，<br>故水流的速度为$2km/h$，船在静水中的速度为$10km/h$，<br>故选：A．"
   },
   {
     "id": "ch10_3_l2_t_q7",
@@ -162170,14 +162170,14 @@ window.QUESTION_BANK = [
     "origNumber": 9,
     "sectionNumber": 54,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题、分配问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "用如图1所示的若干张长方形和正方形纸板，制作成如图2所示的竖式和横式两款长方体形状的无盖纸盒．<br><img src=\"assets/images/ch10_3_l2_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若制作两款纸盒各一个，则共需长方形纸板       张．<br>（2）正方形纸板有20张，长方形纸板有$a$张，做成上述两款纸盒，且两款纸板恰好用完．若$a\\le 55$，则最多能做       个竖式纸盒．",
+    "stem": "用如图1所示的若干张长方形和正方形纸板，制作成如图2所示的竖式和横式两款长方体形状的无盖纸盒．<br><img src=\"assets/images/ch10_3_l2_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若制作两款纸盒各一个，则共需长方形纸板 ______ 张．<br>（2）正方形纸板有20张，长方形纸板有$a$张，做成上述两款纸盒，且两款纸板恰好用完．若$a\\le 55$，则最多能做 ______ 个竖式纸盒．",
     "options": [],
-    "answer": "$7$ $10$",
+    "answer": "$7$；$10$",
     "analysis": "本题考查的是二元一次方程组的应用，一元一次不等式组的应用，将现实生活中的事件与数学思想联系起来，读懂题列出关系式即可求解．<br>（1）直接列式计算即可．<br>（2）由x个竖式需要正方形纸板x张，长方形纸板横4x张；y个横式需要正方形纸板2y张，长方形纸板横3y张，可列出方程组，再根据a的取值范围求出x的取值范围即可．",
     "detail": "解：（1）制作两款纸盒各一个，则共需长方形纸板$4+3=7$；<br>故答案为：$7$<br>（2）设生产竖式纸盒x个，则生产横式纸盒y个．<br>由题意得$\\begin{cases} x+2y=20 \\\\ 4x+3y=a \\end{cases}$<br>解得：$x=\\frac{2}{5}a-12$；<br>即$a=30+\\frac{5}{2}x$；<br>∵$a\\le 55$，<br>∴$30+\\frac{5}{2}x\\le 55$，<br>解得：$x\\le 10$；<br>∵x是整数，<br>∴$x$的最大整数为$10$．<br>∴最多能做$10$个竖式纸盒．<br>故答案为：$10$"
   },
@@ -162187,16 +162187,16 @@ window.QUESTION_BANK = [
     "origNumber": 10,
     "sectionNumber": 55,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "分配问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "某旅店的客房有两人间和三人间两种，两人间每间200元，三人间每间250元，某学校50人的研学团到该旅店住宿，租住了若干客房.其中男生27人，女生23人.若要求男女不能混住，且所有租住房间必须住满.<br>（1）要想使花费最少，需要           间两人间；<br>（2）现旅店对两人间打八折优惠，且仅剩15间两人间，此时要想花费最少，需要           间三人间.",
+    "stem": "某旅店的客房有两人间和三人间两种，两人间每间200元，三人间每间250元，某学校50人的研学团到该旅店住宿，租住了若干客房.其中男生27人，女生23人.若要求男女不能混住，且所有租住房间必须住满.<br>（1）要想使花费最少，需要 ______ 间两人间；<br>（2）现旅店对两人间打八折优惠，且仅剩15间两人间，此时要想花费最少，需要 ______ 间三人间.",
     "options": [],
-    "answer": "1     8",
+    "answer": "1；8",
     "analysis": "（1）要想使花费最少，则应尽可能多租三人间；<br>（2）两人间打八折优惠时，应尽可能多租两人间，注意所有租住房间必须住满．",
-    "detail": "解：（1）由题意知，两人间每间200元，平均每人100元，三人间每间250元，平均每人$\\frac{250}{3}$元，<br>因此要想花费最少，则应尽可能多租三人间，<br>花费最少时，27个男生租9个三人间，23个女生可以租7个三人间和1个两个间，<br>故答案为：1；<br>（2）两人间打八折优惠，则160元，平均每人80元，<br>此时，要想花费最少，则应尽可能多租两人间，<br>设27个男生租x个两个间，y个三个间，23个女生租m个两个间，n个三个间，<br>则$2x+3y=27$，$2m+3n=23$，<br>当$x=12$，$y=1$时，满足$2x+3y=27$，<br>因此27个男生租12个两个间，1个三个间，<br>此时还剩两人间：$15-12=3$（个），<br>因此m可以取3，2，1，0，<br>当$m=3$时，女生需要租三人间$n=\\frac{23-3\\times 2}{3}=\\frac{17}{3}$个，不合题意；<br>当$m=2$时，女生需要租三人间$n=\\frac{23-2\\times 2}{3}=\\frac{19}{3}$个，不合题意；<br>当$m=1$时，女生需要租三人间$n=\\frac{23-1\\times 2}{3}=7$个，符合题意；<br>因此需要租三人间：$y+n=1+7=8$（个），<br>故答案为：8．"
+    "detail": "解：（1）由题意知，两人间每间200元，平均每人100元，三人间每间250元，平均每人$\\frac{250}{3}$元，<br>因此要想花费最少，则应尽可能多租三人间，<br>花费最少时，27个男生租9个三人间，23个女生可以租7个三人间和1个两人间，<br>故答案为：1；<br>（2）两人间打八折优惠，则160元，平均每人80元，<br>此时，要想花费最少，则应尽可能多租两人间，<br>设27个男生租x个两人间，y个三人间，23个女生租m个两人间，n个三人间，<br>则$2x+3y=27$，$2m+3n=23$，<br>当$x=12$，$y=1$时，满足$2x+3y=27$，<br>因此27个男生租12个两人间，1个三人间，<br>此时还剩两人间：$15-12=3$（个），<br>因此m可以取3，2，1，0，<br>当$m=3$时，女生需要租三人间$n=\\frac{23-3\\times 2}{3}=\\frac{17}{3}$个，不合题意；<br>当$m=2$时，女生需要租三人间$n=\\frac{23-2\\times 2}{3}=\\frac{19}{3}$个，不合题意；<br>当$m=1$时，女生需要租三人间$n=\\frac{23-1\\times 2}{3}=7$个，符合题意；<br>因此需要租三人间：$y+n=1+7=8$（个），<br>故答案为：8．"
   },
   {
     "id": "ch10_3_l2_t_q11",
@@ -162211,7 +162211,7 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
     "stem": "某市在落实国家“精准扶贫”政策的过程中，为某村修建一条长为400米的公路，由甲、乙两个工程队负责施工．甲工程队独立施工2天后，乙工程队加入，两工程队联合施工3天后，还剩50米的工程．已知甲工程队每天比乙工程队多施工2米，则甲工程队每天施工 ______ 米，乙工程队每天施工 ______ 米．",
     "options": [],
-    "answer": "44.5     42.5",
+    "answer": "44.5；42.5",
     "analysis": "本题考查二元一次方程组的实际应用，设甲工程队每天施工$x$米，乙工程队每天施工$y$米，根据题意，列出方程组进行求解即可．",
     "detail": "解：设甲工程队每天施工$x$米，乙工程队每天施工$y$米，由题意，得：<br>$\\begin{cases} (2+3)x+3y=400-50 \\\\ x=y+2 \\end{cases}$，解得：$\\begin{cases} x=44.5 \\\\ y=42.5 \\end{cases}$，<br>答：甲工程队每天施工$44.5$米，乙工程队每天施工$42.5$米；<br>故答案为：$44.5$，$42.5$．"
   },
@@ -162228,9 +162228,9 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
     "stem": "一队工人制造某种工件，若平均每人一天做5件，那么全队一天就比定额少完成30件；若平均每人一天做7件，那么全队一天就超额20件．则这队工人有 ______ 人，全队每天制造的工件数额为 ______ 件．",
     "options": [],
-    "answer": "25     155",
+    "answer": "25；155",
     "analysis": "根据一天完成的工件数量与计划完成的工件数额之间的数量关系列出方程组，其中工件数量计算式为：工人数量×平均每人一天完成的件数．",
-    "detail": "解：设这队工人有x人，全队每天制造的工件数额为y件．<br>由题意得：$\\begin{cases} 5x=y-30 \\\\ 7x=y+20 \\end{cases}$<br><br>解得：$\\begin{cases} x=25 \\\\ y=155 \\end{cases}$<br><br>即：工人有25人，全队每天制造工件数额为155件．<br>故答案为： ：25；155"
+    "detail": "解：设这队工人有x人，全队每天制造的工件数额为y件．<br>由题意得：$\\begin{cases} 5x=y-30 \\\\ 7x=y+20 \\end{cases}$<br><br>解得：$\\begin{cases} x=25 \\\\ y=155 \\end{cases}$<br><br>即：工人有25人，全队每天制造工件数额为155件．<br>故答案为：25；155"
   },
   {
     "id": "ch10_3_l2_t_q13",
@@ -162243,7 +162243,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "工程问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "为落实习总书记“绿水青山就是金山银山”的发展理念，我区政府部门决定由甲、乙、丙三个工程队负责完成一条总工作量为a的公园改造的施工任务．经过一段时间，甲、乙、丙三个工程队完成的工程量之比是$3:4:5$为更合理的分任务，经测算，将剩余工程量的$\\frac{9}{16}$交给了丙队，其余工程量由甲、乙两个工程队共同完成，乙工程队再工作一段时间后因另有任务先离开．工程结束时发现，丙队完成的工程量占总工程量的$\\frac{19}{40}$，甲、乙两队完成其余工程的工程量之比为$4:3$．则乙队完成的工程量与总工程量之比是： ______ ．",
+    "stem": "为落实习总书记“绿水青山就是金山银山”的发展理念，我区政府部门决定由甲、乙、丙三个工程队负责完成一条总工作量为a的公园改造的施工任务．经过一段时间，甲、乙、丙三个工程队完成的工程量之比是$3:4:5$．为更合理地分配任务，经测算，将剩余工程量的$\\frac{9}{16}$交给了丙队，其余工程量由甲、乙两个工程队共同完成，乙工程队再工作一段时间后因另有任务先离开．工程结束时发现，丙队完成的工程量占总工程量的$\\frac{19}{40}$，甲、乙两队完成其余工程的工程量之比为$4:3$．则乙队完成的工程量与总工程量之比是： ______ ．",
     "options": [],
     "answer": "$11:40$．",
     "analysis": "设一开始甲、乙、丙三个工程队完成的工程量为b，则剩余工程量为a-b，然后表示出丙队完成的工程量，根据丙队完成的工程量占总工程量的$\\frac{19}{40}$列出等式，从而得到a与b的数量关系，再表示出乙队完成的工程量，把a与b的数量关系代入计算即可．",
@@ -162294,7 +162294,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "行程问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第2课时）",
-    "stem": "自行车轮胎安装在后轮上只能行驶$3000km$就要报废，安装在前轮上，则可以行驶$5000km$才报废．为使一对轮胎能够行驶尽可能多的路程后报废，在自行车行驶一段路程后，将前后轮胎进行调换，这样安装在自行车上的一对轮胎最多可以行驶多少 ______ 千米．",
+    "stem": "自行车轮胎安装在后轮上只能行驶$3000km$就要报废，安装在前轮上，则可以行驶$5000km$才报废．为使一对轮胎能够行驶尽可能多的路程后报废，在自行车行驶一段路程后，将前后轮胎进行调换，这样安装在自行车上的一对轮胎最多可以行驶 ______ 千米．",
     "options": [],
     "answer": "$3750$",
     "analysis": "本题考查了应用类问题．解题关键是要读懂题目的意思，根据题目给出的条件，找出合适的等量关系，列出方程组，再求解．利用二元一次方程组求解的应用题一般情况下题中要给出两个等量关系，准确的找到等量关系并用方程组表示出来是解题的关键．设每个新轮胎报废时的总磨损量为$k$，一对新轮胎交换位置前走了$xkm$，交换位置后走了$ykm$，根据交换前磨损总量和交换后的磨损总量相等，可列出方程组，解方程组即可．",
@@ -162430,7 +162430,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "销售、利润问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "已知$A,B$两件服装的成本共500元，某服装店老板分别以$30%$和$20%$的利润率定价后进行销售，共获利130元，则$A,B$两件服装的成本分别为（     ）",
+    "stem": "已知$A,B$两件服装的成本共500元，某服装店老板分别以$30\\%$和$20\\%$的利润率定价后进行销售，共获利130元，则$A,B$两件服装的成本分别为（     ）",
     "options": [
       "A. 300元，200元",
       "B. 200元，300元",
@@ -162439,7 +162439,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "此题考查了二元一次方程组的应用，<br>设A服装成本为x元，B服装成本y元，由题意得等量关系：①成本共500元；②共获利130元，根据等量关系列出方程组，再解即可．",
-    "detail": "解：设A服装成本为x元，B服装成本y元，<br>由题意得：$\\begin{cases} x+y=500 \\\\ 30%x+20%y=130 \\end{cases}$，<br>解得：$\\begin{cases} x=300 \\\\ y=200 \\end{cases}$．<br>答：A服装成本为300元，B服装成本200元．<br>故选：A．"
+    "detail": "解：设A服装成本为x元，B服装成本y元，<br>由题意得：$\\begin{cases} x+y=500 \\\\ 30\\%x+20\\%y=130 \\end{cases}$，<br>解得：$\\begin{cases} x=300 \\\\ y=200 \\end{cases}$．<br>答：A服装成本为300元，B服装成本200元．<br>故选：A．"
   },
   {
     "id": "ch10_3_l3_b_q2",
@@ -162474,7 +162474,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "销售、利润问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "根据经营情况，公司对某商品在甲、乙两地的销售单价进行了如下调整：甲地上涨$10%$，乙地降价$5$元．已知销售单价调整前甲地比乙地少$10$元，调整后甲地比乙地少$1$元，则调整前甲、乙两地该商品的销售单价分别为（     ）",
+    "stem": "根据经营情况，公司对某商品在甲、乙两地的销售单价进行了如下调整：甲地上涨$10\\%$，乙地降价$5$元．已知销售单价调整前甲地比乙地少$10$元，调整后甲地比乙地少$1$元，则调整前甲、乙两地该商品的销售单价分别为（     ）",
     "options": [
       "A. $50$元、$40$元",
       "B. $44$元、$45$元",
@@ -162482,8 +162482,8 @@ window.QUESTION_BANK = [
       "D. $45$元、$44$元"
     ],
     "answer": "C",
-    "analysis": "本题考查了二元一次方程组的应用，根据题意，正确列出方程组是解题的关键.<br>设调整前甲、乙两地该商品的销售单价分别为$x$元、$y$元，根据题意列方程组$\\begin{cases} x+10=y \\\\ x(1+10%)+1=y-5 \\end{cases}$，解方程组即可得到答案.",
-    "detail": "解：设调整前甲、乙两地该商品的销售单价分别为$x$元、$y$元，<br>根据题意列方程组得：$\\begin{cases} x+10=y \\\\ x(1+10%)+1=y-5 \\end{cases}$，<br>解得：$\\begin{cases} x=40 \\\\ y=50 \\end{cases}$，<br>$\\therefore$调整前甲、乙两地该商品的销售单价分别为$40$元、$50$元，<br>故选：C．"
+    "analysis": "本题考查了二元一次方程组的应用，根据题意，正确列出方程组是解题的关键.<br>设调整前甲、乙两地该商品的销售单价分别为$x$元、$y$元，根据题意列方程组$\\begin{cases} x+10=y \\\\ x(1+10\\%)+1=y-5 \\end{cases}$，解方程组即可得到答案.",
+    "detail": "解：设调整前甲、乙两地该商品的销售单价分别为$x$元、$y$元，<br>根据题意列方程组得：$\\begin{cases} x+10=y \\\\ x(1+10\\%)+1=y-5 \\end{cases}$，<br>解得：$\\begin{cases} x=40 \\\\ y=50 \\end{cases}$，<br>$\\therefore$调整前甲、乙两地该商品的销售单价分别为$40$元、$50$元，<br>故选：C．"
   },
   {
     "id": "ch10_3_l3_b_q4",
@@ -162606,7 +162606,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题、销售、利润问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "某服装店用10000元购进A，B两种新式服装，按标价售出后可获得毛利润5400元（毛利润=售价-进价），这两种服装的进价、标价如下表：<br><table><tr><td>价格/（元/件）</td><td>类型</td></tr><tr><td></td><td>A</td><td>B</td></tr><tr><td>进价</td><td>80</td><td>100</td></tr><tr><td>标价</td><td>120</td><td>160</td></tr></table><br>如果A种服装按标价的8折出售，要使这批服装全部售出后毛利润不低于2000元，那么B种服装至少要按标价的 ______ 折出售．",
+    "stem": "某服装店用10000元购进A，B两种新式服装，按标价售出后可获得毛利润5400元（毛利润=售价-进价），这两种服装的进价、标价如下表：<br><table><tr><td>价格/（元/件）</td><td colspan=\"2\">类型</td></tr><tr><td></td><td>A</td><td>B</td></tr><tr><td>进价</td><td>80</td><td>100</td></tr><tr><td>标价</td><td>120</td><td>160</td></tr></table><br>如果A种服装按标价的8折出售，要使这批服装全部售出后毛利润不低于2000元，那么B种服装至少要按标价的 ______ 折出售．",
     "options": [],
     "answer": "7.5",
     "analysis": "本题主要考查一元一次不等式与二元一次方程组的应用，解题的关键是理解题意；设该服装店购进A种服装$x$件，购进B种服装$y$件，由题意易得$\\begin{cases} 80x+100y=10000 \\\\ (120-80)x+(160-100)y=5400 \\end{cases}$，然后可设B种服装打$m$折出售，则有$(120\\times 0.8-80)\\times 75+(160\\times \\frac{m}{10}-100)\\times 40\\ge 2000$，进而求解即可",
@@ -162625,7 +162625,7 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
     "stem": "买2千克荔枝和3千克桂圆，共付40元．已知2千克荔枝的价钱等于1千克桂圆的价钱．荔枝每千克 ______ 元，桂圆每千克 ______ 元．<br><img src=\"assets/images/ch10_3_l3_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "5     10",
+    "answer": "5；10",
     "analysis": "本题考查了二元一次方程组的应用，找准等量关系，正确列出二元一次方程组是解题的关键．设荔枝每千克$x$元，桂圆每千克$y$元，根据买2千克荔枝和3千克桂圆，共付40元．2千克荔枝的价钱等于1千克桂圆的价钱．列出二元一次方程组，解方程组即可．",
     "detail": "解：设荔枝每千克$x$元，桂圆每千克$y$元，<br>由题意得：$\\begin{cases} 2x+3y=40 \\\\ 2x=y \\end{cases}$，<br>解得：$\\begin{cases} x=5 \\\\ y=10 \\end{cases}$，<br>即荔枝每千克5元，桂圆每千克10元，<br>故答案为：5，10．"
   },
@@ -162708,11 +162708,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "二元一次方程的解、数字问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "(数字与数位)把一个数的数字顺序颠倒过来得到的数称为这个数的逆序数，比如$89$的逆序数为$98$，如果一个两位数等于其逆序数与$1$的平均数，这个两位数是 ______ ．",
+    "stem": "把一个数的数字顺序颠倒过来得到的数称为这个数的逆序数，比如$89$的逆序数为$98$，如果一个两位数等于其逆序数与$1$的平均数，这个两位数是 ______ ．",
     "options": [],
     "answer": "$37$",
-    "analysis": "本题考查数字与数位问题，求解不定方程，能正确用字母表示出数字，并根据题意列式是解题的关键．设这个两位数为$\\overset{¯}{ab}$，则其逆序数为$\\overset{¯}{ba}$，列出式子，并求解不定方程即可．",
-    "detail": "解：设这个两位数为$\\overset{¯}{ab}$，则其逆序数为$\\overset{¯}{ba}$，<br>根据题意得：$10a+b=(10b+a+1)\\div 2$，<br>化简得：$19a=8b+1$，<br>又由$a$、$b$的取值只能从$1$到$9$，<br>则其解为：$\\begin{cases} a=3 \\\\ b=7 \\end{cases}$，<br>这个两位数是$37$，<br>故答案为：$37$．"
+    "analysis": "本题考查数字与数位问题，求解不定方程，能正确用字母表示出数字，并根据题意列式是解题的关键．设这个两位数为$\\overline{ab}$，则其逆序数为$\\overline{ba}$，列出式子，并求解不定方程即可．",
+    "detail": "解：设这个两位数为$\\overline{ab}$，则其逆序数为$\\overline{ba}$，<br>根据题意得：$10a+b=(10b+a+1)\\div 2$，<br>化简得：$19a=8b+1$，<br>又由$a$、$b$的取值只能从$1$到$9$，<br>则其解为：$\\begin{cases} a=3 \\\\ b=7 \\end{cases}$，<br>这个两位数是$37$，<br>故答案为：$37$．"
   },
   {
     "id": "ch10_3_l3_b_q16",
@@ -162742,11 +162742,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "列代数式、销售、利润问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "在当地农业技术部门的指导下，小明家种植的菠萝喜获丰收．去年出售菠萝的利润是12000元，今年出售菠萝的收入比去年增加了$20%$，支出减少了$10%$，预计今年出售菠萝获得的利润比去年多11400元．<br>（1）若设去年的收入为x元，支出为y元，则今年的收入为________元，支出为________元；（以上两空用含x，y的式子表示）<br>（2）根据题意列方程组，求出x，y的值．",
+    "stem": "在当地农业技术部门的指导下，小明家种植的菠萝喜获丰收．去年出售菠萝的利润是12000元，今年出售菠萝的收入比去年增加了$20\\%$，支出减少了$10\\%$，预计今年出售菠萝获得的利润比去年多11400元．<br>（1）若设去年的收入为x元，支出为y元，则今年的收入为________元，支出为________元；（以上两空用含x，y的式子表示）<br>（2）根据题意列方程组，求出x，y的值．",
     "options": [],
     "answer": "（1）$1.2x$，$0.9y$<br>（2）去年的收入为$42000$元，支出为$30000$元",
-    "analysis": "（1）根据今年出售菠萝的收入比去年增加了$20%$，支出减少了$10%$，可以表示出今年的收入和支出；<br>（2）依题意，先列出方程组，再解出x，y的值，即可作答．<br>本题考查由实际问题抽象出二元一次方程组，解答本题的关键是明确题意，列出相应的方程组，利用方程的知识解答．",
-    "detail": "（1）解：今年的收入为：$(1+20%)x=1.2x$（元），<br>支出为：$(1-10%)y=0.9y$（元），<br>故答案为：$1.2x$，$0.9y$；<br>（2）解：由题意可得，<br>$\\begin{cases} x-y=12000 \\\\ 1.2x-0.9y=23400 \\end{cases}$，<br>解得$\\begin{cases} x=42000 \\\\ y=30000 \\end{cases}$，<br>∴去年的收入为$42000$元，支出为$30000$元．"
+    "analysis": "（1）根据今年出售菠萝的收入比去年增加了$20\\%$，支出减少了$10\\%$，可以表示出今年的收入和支出；<br>（2）依题意，先列出方程组，再解出x，y的值，即可作答．<br>本题考查由实际问题抽象出二元一次方程组，解答本题的关键是明确题意，列出相应的方程组，利用方程的知识解答．",
+    "detail": "（1）解：今年的收入为：$(1+20\\%)x=1.2x$（元），<br>支出为：$(1-10\\%)y=0.9y$（元），<br>故答案为：$1.2x$，$0.9y$；<br>（2）解：由题意可得，<br>$\\begin{cases} x-y=12000 \\\\ 1.2x-0.9y=23400 \\end{cases}$，<br>解得$\\begin{cases} x=42000 \\\\ y=30000 \\end{cases}$，<br>∴去年的收入为$42000$元，支出为$30000$元．"
   },
   {
     "id": "ch10_3_l3_b_q18",
@@ -162761,9 +162761,9 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
     "stem": "北京时间$2024$年$6$月$25$日，嫦娥六号返回器准确着陆，标志着我国探月工程嫦娥六号任务取得圆满成功．某超市为了满足广大航天爱好者的需求，计划购进$A$，$B$两种航天飞船模型进行销售，据了解，$2$件$A$种航天飞船模型和$1$件$B$种航天飞船模型的进价共计$200$元；$3$件$A$种航天飞船模型和$2$件$B$种航天飞船模型的进价共计$340$元．<br>（1）求$A$，$B$两种航天飞船模型每件的进价分别为多少元？<br>（2）若该超市计划用$520$元购进以上两种航天飞船模型（两种航天飞船模型均有购买），请你求出所有购买方案．",
     "options": [],
-    "answer": "（1）$A$，$B$两种航天模型飞机的进价分别为$60$元，$80$元．<br>（2）一共有$2$种方案：$A$种模型买$6$个，$B$种模型买$2$个或$A$种模型买$2$个，$B$种模型买$5$个．",
-    "analysis": "本题主要考查了二元一次方程组的实际应用、二元一次方程的正整数解的应用，找准等量关系列出二元一次方程或方程组是解题关键．<br>（1）设$A$，$B$两种航天模型飞机的进价分别为$x$，$y$，根据题意可得$x$、$y$的二元一次方程组，解方程组即可；<br>（2）设购买$A$，$B$两种航天模型飞机分别为$a$个，$b$个，根据总价=单价×数量，得到关于$a$、$b$的二元一次方程，结合$a$、$b$是正整数即可得所有购买方案．",
-    "detail": "（1）解：设$A$，$B$两种航天模型飞机的进价分别为$x$，$y$，<br>由题意可知：$\\begin{cases} 2x+y=200 \\\\ 3x+2y=340 \\end{cases}$，<br>解得：$\\begin{cases} x=60 \\\\ y=80 \\end{cases}$<br>答：$A$，$B$两种航天模型飞机的进价分别为$60$元，$80$元．<br>（2）解：设购买$A$，$B$两种航天模型飞机分别为$a$个，$b$个，<br>由题意可知：$60a+80b=520$，则$a=\\frac{26-4b}{3}$，<br>当$b=2$时，$a=6$；当$b=5$时，$a=2$，<br>所以一共有2种方案：<br>$A$种模型买$6$个，$B$种模型买$2$个或$A$种模型买$2$个，$B$种模型买$5$个．"
+    "answer": "（1）$A$，$B$两种航天飞船模型的进价分别为$60$元，$80$元．<br>（2）一共有$2$种方案：$A$种模型买$6$个，$B$种模型买$2$个或$A$种模型买$2$个，$B$种模型买$5$个．",
+    "analysis": "本题主要考查了二元一次方程组的实际应用、二元一次方程的正整数解的应用，找准等量关系列出二元一次方程或方程组是解题关键．<br>（1）设$A$，$B$两种航天飞船模型的进价分别为$x$，$y$，根据题意可得$x$、$y$的二元一次方程组，解方程组即可；<br>（2）设购买$A$，$B$两种航天飞船模型分别为$a$个，$b$个，根据总价=单价×数量，得到关于$a$、$b$的二元一次方程，结合$a$、$b$是正整数即可得所有购买方案．",
+    "detail": "（1）解：设$A$，$B$两种航天飞船模型的进价分别为$x$，$y$，<br>由题意可知：$\\begin{cases} 2x+y=200 \\\\ 3x+2y=340 \\end{cases}$，<br>解得：$\\begin{cases} x=60 \\\\ y=80 \\end{cases}$<br>答：$A$，$B$两种航天飞船模型的进价分别为$60$元，$80$元．<br>（2）解：设购买$A$，$B$两种航天飞船模型分别为$a$个，$b$个，<br>由题意可知：$60a+80b=520$，则$a=\\frac{26-4b}{3}$，<br>当$b=2$时，$a=6$；当$b=5$时，$a=2$，<br>所以一共有2种方案：<br>$A$种模型买$6$个，$B$种模型买$2$个或$A$种模型买$2$个，$B$种模型买$5$个．"
   },
   {
     "id": "ch10_3_l3_b_q19",
@@ -162797,7 +162797,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "能做成图3规格的纸盒9个，图4规格的纸盒0个",
     "analysis": "设需要图1长方形纸板$x$张，图2长方形纸板$(21-x)$张，则有小长方形纸板$2x$张，小正方形纸板$3(21-x)$张；再设可制作图3规格的纸盒$m$个，图4规格的纸盒$n$个，则需小长方形纸板$(4m+3n)$张，需小正方形纸板$(m+2n)$张，根据题意列式再分析代入数值即可得到本题答案．<br>本题考查二元一次方程组的应用，关键是根据题意找到等量关系式．",
-    "detail": "解：设需要图1长方形纸板$x$张，图2长方形纸板$(21-x)$张，则有小长方形纸板$2x$张，小正方形纸板$3(21-x)$张；<br>再设可制作图3规格的纸盒$m$个，图4规格的纸盒$n$个，则需小长方形纸板$(4m+3n)$张，需小正方形纸板$(m+2n)$张，<br>由题意得$\\begin{cases} m+2n=3(21-x)① \\\\ 4m+3n=2x② \\end{cases}$，<br>解得$\\begin{cases} m=\\frac{13x-189}{5} \\\\ n=\\frac{252-14x}{5} \\end{cases}$，<br>$\\therefore \\begin{cases} 252-14x\\ge 0 \\\\ 13x-189\\ge 0 \\end{cases}$，<br>$\\therefore \\frac{189}{13}\\le x\\le 18$，<br>$\\because x$为整数，<br>$\\therefore x=15,16,17,18$，<br>由$①+②$，得$5(m+n)=63-x$，<br>$\\therefore m+n=\\frac{63-x}{5}$，<br>$\\because m$、$n$都是正整数，<br>$\\therefore x=18$<br>$\\therefore m=9,n=0$<br>$\\therefore$能做成图3规格的纸盒9个，图4规格的纸盒0个．"
+    "detail": "解：设需要图1长方形纸板$x$张，图2长方形纸板$(21-x)$张，则有小长方形纸板$2x$张，小正方形纸板$3(21-x)$张；<br>再设可制作图3规格的纸盒$m$个，图4规格的纸盒$n$个，则需小长方形纸板$(4m+3n)$张，需小正方形纸板$(m+2n)$张，<br>由题意得$\\begin{cases} m+2n=3(21-x)① \\\\ 4m+3n=2x② \\end{cases}$，<br>解得$\\begin{cases} m=\\frac{13x-189}{5} \\\\ n=\\frac{252-14x}{5} \\end{cases}$，<br>$\\therefore \\begin{cases} 252-14x\\ge 0 \\\\ 13x-189\\ge 0 \\end{cases}$，<br>$\\therefore \\frac{189}{13}\\le x\\le 18$，<br>$\\because x$为整数，<br>$\\therefore x=15,16,17,18$，<br>由$①+②$，得$5(m+n)=63-x$，<br>$\\therefore m+n=\\frac{63-x}{5}$，<br>$\\because m$、$n$都是非负整数，<br>$\\therefore x=18$<br>$\\therefore m=9,n=0$<br>$\\therefore$能做成图3规格的纸盒9个，图4规格的纸盒0个．"
   },
   {
     "id": "ch10_3_l3_b_q21",
@@ -162844,7 +162844,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "数字问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "算盘起源于中国，算盘是我国的优秀文化遗产.以排列成串的算珠作为计算工具，成串算珠称为档，中间横梁把上珠分为上、下两部分，每个上珠代表5，每个下珠代表1，每串算珠从右至左依次代表十进位值制的个位、十位、百位、千位、万位数可以任意选定某档为个位，不拨出空档表示0．<br>小华在百位拨了一颗上珠和一颗下珠，对小明说：我拨的三位数中，个位数字与十位数字的和等于百位上的数，个位数字与十位数字的差是4，请求出这个三位数，并回答怎样在算盘上拨出十位数和个位数．<br><img src=\"assets/images/ch10_3_l3_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "算盘起源于中国，算盘是我国的优秀文化遗产.以排列成串的算珠作为计算工具，成串算珠称为档，中间横梁把算珠分为上、下两部分，每个上珠代表5，每个下珠代表1，每串算珠从右至左依次代表十进位值制的个位、十位、百位、千位、万位等，可以任意选定某档为个位，不拨出空档表示0．<br>小华在百位拨了一颗上珠和一颗下珠，对小明说：我拨的三位数中，个位数字与十位数字的和等于百位上的数，个位数字与十位数字的差是4，请求出这个三位数，并回答怎样在算盘上拨出十位数和个位数．<br><img src=\"assets/images/ch10_3_l3_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "这个三位数是615，小华应当在十位拨一颗下珠，在个位拨一颗上珠",
     "analysis": "本题考查二元一次方程组的应用，由题意得出百位拨的数字是6，再根据个位数字与十位数字的和等于百位上的数，个位数字与十位数字的差是4，设出未知数列方程组并解出即可解决．找出等量关系列方程组是解题关键．",
@@ -162993,7 +162993,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "数字问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "幻方是古老的数字问题，我国古代的《洛书》中记载了最早的幻方——九宫格．将9个数填入幻方的空格中，要求每一横行、每一竖列以及两条斜对角线上的3个数之和相等．如图是一个未完成的幻方，则$x-y$的值是（     ）<br><table><tr><td>$x$</td><td>6</td><td>20</td></tr><tr><td>22</td><td></td><td>$y$</td></tr></table>",
+    "stem": "幻方是古老的数字问题，我国古代的《洛书》中记载了最早的幻方——九宫格．将9个数填入幻方的空格中，要求每一横行、每一竖列以及两条斜对角线上的3个数之和相等．如图是一个未完成的幻方，则$x-y$的值是（     ）<br><table><tr><td>$x$</td><td>6</td><td>20</td></tr><tr><td>22</td><td></td><td>$y$</td></tr><tr><td>4</td><td>18</td><td></td></tr></table>",
     "options": [
       "A. 6",
       "B. 7",
@@ -163063,7 +163063,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "500元，460元",
     "analysis": "本题考查二元一次方程组的应用．设打折前A、B售价分别为x，y元，根据题意列二元一次方程组即可．",
-    "detail": "设打折前A、B售价分别为x，y元<br>由题意得：$\\begin{cases} x+y=960 \\\\ 0.8x+0.9y=814 \\end{cases}$，解得：$\\begin{cases} x=500 \\\\ y=460 \\end{cases}$<br>∴打折前A、B售价分别为500元，460元<br>故答案为：500，460．"
+    "detail": "设打折前A、B售价分别为x，y元<br>由题意得：$\\begin{cases} x+y=960 \\\\ 0.8x+0.9y=814 \\end{cases}$，解得：$\\begin{cases} x=500 \\\\ y=460 \\end{cases}$<br>∴打折前A、B售价分别为500元，460元<br>故答案为：500元，460元．"
   },
   {
     "id": "ch10_3_l3_g_q11",
@@ -163095,8 +163095,8 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
     "stem": "某商场在按标价销售某种工艺品时，每件可获利45元．若按标价的八五折销售该工艺品8件与将标价降低35元销售该工艺品12件所获得的利润相等，则该工艺品每件的进价为 ______ 元，标价为 ______ 元．",
     "options": [],
-    "answer": "155     200",
-    "analysis": "本题主要考查二元一次方程组的应用，设工艺品每件的进价是$x$元，则标价为则标价为y元，元，根据“每件可获利45元”和“按标价的八五折销售该工艺品$12$件与将标价降低$25$元销售该工艺品$8$件所获利润相等”列出方程组即可求解．解题的关键是找到等量关系，列出方程组并解答．",
+    "answer": "155；200",
+    "analysis": "本题主要考查二元一次方程组的应用，设工艺品每件的进价是$x$元，则标价为$y$元，根据“每件可获利45元”和“按标价的八五折销售该工艺品$8$件与将标价降低$35$元销售该工艺品$12$件所获利润相等”列出方程组即可求解．解题的关键是找到等量关系，列出方程组并解答．",
     "detail": "解：设工艺品每件的进价是$x$元，则标价为y元，<br>根据题意得：$\\begin{cases} y-x=45 \\\\ 8\\times 0.85y-8x=(y-35)\\times 12-12x \\end{cases}$，<br>解得：$\\begin{cases} x=155 \\\\ y=200 \\end{cases}$，<br>∴工艺品每件的进价是155元，则标价为200元，<br>故答案为：155，200．"
   },
   {
@@ -163178,7 +163178,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "数字问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "一个两位数的各位数字之和是$8$，十位数字与各位数字互换后，所得新数比原数小$18$，则原来的两位数是 ______ ．",
+    "stem": "一个两位数的各位数字之和是$8$，十位数字与个位数字互换后，所得新数比原数小$18$，则原来的两位数是 ______ ．",
     "options": [],
     "answer": "$53$",
     "analysis": "本题考查了二元一次方程组的应用，原两位数的个位数字为$x$，十位数字为$y$，根据题意列出方程组$\\begin{cases} x+y=8 \\\\ (10y+x)-(10x+y)=18 \\end{cases}$，然后求解即可，解题的关键是熟练掌握两位数与各数位上的数字之间的关系．",
@@ -163195,11 +163195,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "销售、利润问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "“预防为主，生命至上”．商场计划购进一批消防器材进行销售，已知购进15个干粉灭火器和20个消防自救呼吸器共需1500元，购进20个干粉灭火器和25个消防自救呼吸器共需1950元．<br>（1）求一个干粉灭火器和一个消防自救呼吸器的进价分别是多少元；<br>（2）该商场计划用4800元购进干粉灭火器和消防自救呼吸器共100个，销售时，干粉灭火器在进价的基础上加价$30%$进行销售；消防自救呼吸器每件加价10元进行销售，求全部售出后共可获利多少元．",
+    "stem": "“预防为主，生命至上”．商场计划购进一批消防器材进行销售，已知购进15个干粉灭火器和20个消防自救呼吸器共需1500元，购进20个干粉灭火器和25个消防自救呼吸器共需1950元．<br>（1）求一个干粉灭火器和一个消防自救呼吸器的进价分别是多少元；<br>（2）该商场计划用4800元购进干粉灭火器和消防自救呼吸器共100个，销售时，干粉灭火器在进价的基础上加价$30\\%$进行销售；消防自救呼吸器每件加价10元进行销售，求全部售出后共可获利多少元．",
     "options": [],
     "answer": "（1）一个干粉灭火器的进价为60元，一个消防自救呼吸器的进价为30元<br>（2）全部售出后共可获利1480元",
     "analysis": "本题考查了二元一次方程组的应用，理解题意找准等量关系列出方程是解题的关键．<br>（1）设一个干粉灭火器的进价为$x$元，一个消防自救呼吸器的进价为$y$元，根据题意列出方程组，解出$x,y$的值即可解答；<br>（2）设购进干粉灭火器$m$个，购进消防自救呼吸器$n$个，根据题意列出方程组，解出$m,n$的值，再计算获利即可解答．",
-    "detail": "（1）解：设一个干粉灭火器的进价为$x$元，一个消防自救呼吸器的进价为$y$元，<br>由题意得，$\\begin{cases} 15x+20y=1500 \\\\ 20x+25y=1950 \\end{cases}$，<br>解得：$\\begin{cases} x=60 \\\\ y=30 \\end{cases}$，<br>答：一个干粉灭火器的进价为60元，一个消防自救呼吸器的进价为30元．<br>（2）解：设购进干粉灭火器$m$个，购进消防自救呼吸器$n$个，<br>由题意得，$\\begin{cases} m+n=100 \\\\ 60m+30n=4800 \\end{cases}$，<br>解得：$\\begin{cases} m=60 \\\\ n=40 \\end{cases}$，<br>$\\therefore$购进干粉灭火器60个，购进消防自救呼吸器40个，<br>$\\therefore$全部售出后共可获利$60\\times 30%\\times 60+10\\times 40=1480$（元），<br>答：全部售出后共可获利1480元．"
+    "detail": "（1）解：设一个干粉灭火器的进价为$x$元，一个消防自救呼吸器的进价为$y$元，<br>由题意得，$\\begin{cases} 15x+20y=1500 \\\\ 20x+25y=1950 \\end{cases}$，<br>解得：$\\begin{cases} x=60 \\\\ y=30 \\end{cases}$，<br>答：一个干粉灭火器的进价为60元，一个消防自救呼吸器的进价为30元．<br>（2）解：设购进干粉灭火器$m$个，购进消防自救呼吸器$n$个，<br>由题意得，$\\begin{cases} m+n=100 \\\\ 60m+30n=4800 \\end{cases}$，<br>解得：$\\begin{cases} m=60 \\\\ n=40 \\end{cases}$，<br>$\\therefore$购进干粉灭火器60个，购进消防自救呼吸器40个，<br>$\\therefore$全部售出后共可获利$60\\times 30\\%\\times 60+10\\times 40=1480$（元），<br>答：全部售出后共可获利1480元．"
   },
   {
     "id": "ch10_3_l3_g_q19",
@@ -163229,10 +163229,10 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "几何问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "[教材探究2变式]甲、乙两种作物单位面积产量的比是$7:8$．现要把一块长$150m$，宽为$100m$的长方形土地，如图分为两块小长方形土地，左边长方形种甲种作物，右边长方形种乙种作物．怎样划分这块土地，使甲、乙两种作物的总产量相等？<br><img src=\"assets/images/ch10_3_l3_g_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "甲、乙两种作物单位面积产量的比是$7:8$．现要把一块长$150m$，宽为$100m$的长方形土地，如图分为两块小长方形土地，左边长方形种甲种作物，右边长方形种乙种作物．怎样划分这块土地，使甲、乙两种作物的总产量相等？<br><img src=\"assets/images/ch10_3_l3_g_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "把长方形土地分成左边长为$80m$，右边长$70m$，可使甲，乙两种作物的总产量相等",
-    "analysis": "本题考查了二元一次方程组的应用，设$AE=xm$，$ED=ym$，根据题意列出法方程组解答即可求解，根据题意找到等量关系是解题的关键．",
+    "analysis": "本题考查了二元一次方程组的应用，设$AE=xm$，$ED=ym$，根据题意列出方程组解答即可求解，根据题意找到等量关系是解题的关键．",
     "detail": "解：设$AE=xm$，$ED=ym$，<br>由题意得，$\\begin{cases} x+y=150 \\\\ 100x\\times 7=100y\\times 8 \\end{cases}$，<br>解得$\\begin{cases} x=80 \\\\ y=70 \\end{cases}$，<br>答：把长方形土地分成左边长为$80m$，右边长$70m$，可使甲，乙两种作物的总产量相等．"
   },
   {
@@ -163241,8 +163241,8 @@ window.QUESTION_BANK = [
     "origNumber": 21,
     "sectionNumber": 44,
     "grade": "初一",
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "几何问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
@@ -163250,7 +163250,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "长方形$ABCD$长为$20cm$，宽为$14cm$．",
     "analysis": "本题考查了二元一次方程组的应用，根据实际问题中的条件列方程组时，要注意抓住题目中的一些隐含条件，找出合适的等量关系，列出方程组．设小长方形的长和宽分别为$xcm,ycm$，根据周长为$68cm$可以列出方程$4x+7y=68$，根据图中信息可以列出方程$2x=5y$，联立两个方程组成方程组，解方程组即可求出结果．",
-    "detail": "解：设小长方形的长和宽分别为$xcm,ycm$，<br>依题意得$\\begin{cases} 4x+7y=68 \\\\ 2x=5y \\end{cases}$，<br>$\\therefore\\begin{cases} x=10 \\\\ y=4 \\end{cases}$，<br>$\\therefore$长方形$ABCD$的长宽分别为$5\\times 4=20(cm)$，$10+4=14(cm)$．<br>答：长方形$ABCD$长为$20cm$，宽为$14cm$．故答案为：长方形$ABCD$长为$20cm$，宽为$14cm$．．"
+    "detail": "解：设小长方形的长和宽分别为$xcm,ycm$，<br>依题意得$\\begin{cases} 4x+7y=68 \\\\ 2x=5y \\end{cases}$，<br>$\\therefore\\begin{cases} x=10 \\\\ y=4 \\end{cases}$，<br>$\\therefore$长方形$ABCD$的长宽分别为$5\\times 4=20(cm)$，$10+4=14(cm)$．<br>答：长方形$ABCD$长为$20cm$，宽为$14cm$．"
   },
   {
     "id": "ch10_3_l3_g_q22",
@@ -163263,7 +163263,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "列代数式、数字问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "有一个两位数，设它的十位数字为x，个位数字为y，已知十位数字与个位数字之和为8，把十位数字和个位数字互换位置后得到一个新的两位数，新的两位数比原来的两位数大18．<br>（1）原来的两位数为                       ，新的两位数为                    ．（用含有x、y的代数式表示）<br>（2）根据题意，求原来的两位数．",
+    "stem": "有一个两位数，设它的十位数字为x，个位数字为y，已知十位数字与个位数字之和为8，把十位数字和个位数字互换位置后得到一个新的两位数，新的两位数比原来的两位数大18．<br>（1）原来的两位数为 ______ ，新的两位数为 ______ ．（用含有x、y的代数式表示）<br>（2）根据题意，求原来的两位数．",
     "options": [],
     "answer": "（1）$10x+y$；$10y+x$<br>（2）35",
     "analysis": "本题主要考查了列代数式，二元一次方程的应用：<br>（1）一个两位数的值等于其十位数字乘以10再加上个位数字，据此求解即可；<br>（2）根据原来两位数得到十位数字与个位数字之和为8，把十位数字和个位数字互换位置后得到一个新的两位数，新的两位数比原来的两位数大18列出方程组求解即可．",
@@ -163415,8 +163415,8 @@ window.QUESTION_BANK = [
       "D. 94"
     ],
     "answer": "B",
-    "analysis": "本题考查了二元一次方程的应用，找准等量关系、正确列出二元一次方程是解答本题的关键．设小明在$12:00$点时看到的两位数的十位数字为x、个位数字为y；则$12:00$点时看到的两位数是$(10x+y)$，$13:00$点时看到的两位数是$(10y+x)$，$14:00$点时看到的三位数是$(100x+y)$，根据摩托车的速度不变，$12:00$到$13:00$和$13:00$到$14:00$行驶的路程一样，即可得出关于x，y的二元一次方程，求解方程，结合x、y均为一位整数，即可解答．",
-    "detail": "解：设小明在$12:00$点时看到的两位数的十位数字为x、个位数字为y；则$12:00$点时看到的两位数是$(10x+y)$，$13:00$点时看到的两位数是$(10y+x)$，$14:00$点时看到的三位数是$(100x+y)$，根据题意：<br>$(10y+x)-(10x+y)=(100x+y)-(10y+x)$，即$6x=y$，<br>又∵x，y均为一位整数，<br>∴$x=1,y=6$，<br>∴$10y +x=10\\times 6+1=61$．<br>故选：B．"
+    "analysis": "本题考查了二元一次方程的应用，找准等量关系、正确列出二元一次方程是解答本题的关键．设小明在$12:00$时看到的两位数的十位数字为x、个位数字为y；则$12:00$时看到的两位数是$(10x+y)$，$13:00$时看到的两位数是$(10y+x)$，$14:00$时看到的三位数是$(100x+y)$，根据摩托车的速度不变，$12:00$到$13:00$和$13:00$到$14:00$行驶的路程一样，即可得出关于x，y的二元一次方程，求解方程，结合x、y均为一位整数，即可解答．",
+    "detail": "解：设小明在$12:00$时看到的两位数的十位数字为x、个位数字为y；则$12:00$时看到的两位数是$(10x+y)$，$13:00$时看到的两位数是$(10y+x)$，$14:00$时看到的三位数是$(100x+y)$，根据题意：<br>$(10y+x)-(10x+y)=(100x+y)-(10y+x)$，即$6x=y$，<br>又∵x，y均为一位整数，<br>∴$x=1,y=6$，<br>∴$10y +x=10\\times 6+1=61$．<br>故选：B．"
   },
   {
     "id": "ch10_3_l3_t_q7",
@@ -163437,7 +163437,7 @@ window.QUESTION_BANK = [
       "D. 51"
     ],
     "answer": "D",
-    "analysis": "解：设小明9:00看到的两位数，十位数为x，个位数为y，根据车的速度不变和12:00时看到的两位数字之和为6，即可列出二元一次方程组，解方程组即可求解．",
+    "analysis": "解：设小明9:00看到的两位数，十位数为x，个位数为y，根据车的速度不变和9:00时看到的两位数字之和为6，即可列出二元一次方程组，解方程组即可求解．",
     "detail": "解：设小明9:00看到的两位数，十位数为x，个位数为y，由题意列方程组得：$\\begin{cases} x+y=6 \\\\ \\frac{100x+y-(10y+x)}{1.5}=10y+x-(10x+y) \\end{cases}$，<br>解得：$\\begin{cases} x=1 \\\\ y=5 \\end{cases}$，<br>∴9：00时看到的两位数是15．<br>$\\therefore$10：00时看到里程碑上的数是$51$<br>故选：D．"
   },
   {
@@ -163451,11 +163451,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "销售、利润问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "甲，乙两件服装的成本共500元，商店老板决定将甲服装按$50%$的利润率定价，乙服装按$40%$的利润率定价．在实际出售时，为吸引顾客，两件服装均按九折出售，这样商店共获得157元的利润．在这个情境中，甲，乙两件服装的成本分别是 ______ 元和 ______ 元．",
+    "stem": "甲，乙两件服装的成本共500元，商店老板决定将甲服装按$50\\%$的利润率定价，乙服装按$40\\%$的利润率定价．在实际出售时，为吸引顾客，两件服装均按九折出售，这样商店共获得157元的利润．在这个情境中，甲，乙两件服装的成本分别是 ______ 元和 ______ 元．",
     "options": [],
-    "answer": "300     200",
+    "answer": "300；200",
     "analysis": "本题主要考查二元一次方程组的应用；设甲服装的成本是x元，乙服装的成本是y元，根据题意列出关于x，y二元一次方程组，解方程组即可得出答案．",
-    "detail": "解：设甲服装的成本是x元，乙服装的成本是y元，<br>根据题意：$\\begin{cases} x+y=500 \\\\ 0．9[(1+50%)x+(1+40%)y]=500+157 \\end{cases}$<br>解得：$\\begin{cases} x=300 \\\\ y=200 \\end{cases}$<br>则甲、乙两件服装的成本分别是300元和200元．<br>故答案为：300，200．"
+    "detail": "解：设甲服装的成本是x元，乙服装的成本是y元，<br>根据题意：$\\begin{cases} x+y=500 \\\\ 0.9[(1+50\\%)x+(1+40\\%)y]=500+157 \\end{cases}$<br>解得：$\\begin{cases} x=300 \\\\ y=200 \\end{cases}$<br>则甲、乙两件服装的成本分别是300元和200元．<br>故答案为：300，200．"
   },
   {
     "id": "ch10_3_l3_t_q9",
@@ -163506,7 +163506,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$36$",
     "analysis": "本题主要考查了二元一次方程组的应用，设小长方形的长为x，宽为y，根据题意可知长加上宽的两倍等于15，长为宽的三倍，据此列出方程组求解即可．",
-    "detail": "解；设小长方形的长为x，宽为y，<br>由题意得，$\\begin{cases} x+2y=15 \\\\ x=3y \\end{cases}$，<br>解得$\\begin{cases} x=9 \\\\ y=3 \\end{cases}$，<br>∴阴影部分的正方形边长为$2y=6$，<br>∴阴影部分的面积为：$6^{2}=36$．<br>故答案为：$36$．"
+    "detail": "解：设小长方形的长为x，宽为y，<br>由题意得，$\\begin{cases} x+2y=15 \\\\ x=3y \\end{cases}$，<br>解得$\\begin{cases} x=9 \\\\ y=3 \\end{cases}$，<br>∴阴影部分的正方形边长为$2y=6$，<br>∴阴影部分的面积为：$6^{2}=36$．<br>故答案为：$36$．"
   },
   {
     "id": "ch10_3_l3_t_q12",
@@ -163607,7 +163607,7 @@ window.QUESTION_BANK = [
     "stem": "某体育用品商场销售A，B两款足球，售价和进价如表：<br><table><tr><td>类型</td><td>进价</td><td>售价</td></tr><tr><td>A款</td><td>m元</td><td>120元</td></tr><tr><td>B款</td><td>n元</td><td>90元</td></tr></table><br>若商场购进5个A款足球和12个B款足球需1120元；<br>该商场购进10个A款足球和15个B款足球需1700元．<br>（1）求m和n的值；<br>（2）某校在该商场一次性购买A款足球x个和B款足球y个，共消费3300元，那么该商场可获利多少元？",
     "options": [],
     "answer": "（1）$m$的值为80，$n$的值为60<br>（2）该商场可获利$1100$元",
-    "analysis": "本题考查了二元一次方程（组）的应用以及有理数四则运算的实际应用．<br>（1）根据“该商场购进5个$A$款足球和12个$B$款足球需1120元；购进10个$A$款足球和15个$B$款足球需1700元”，可得出关于$m$，$n$的二元一次方程组，解之即可得出$m$，$n$的值；<br>（2）根据购买A款足球x个和B款足球y个，共消费3300元，列出二元一次方程，根据$x,y$为正整数，求出$x,y$的值，再列式计算即可解答．",
+    "analysis": "本题考查了二元一次方程（组）的应用以及有理数四则运算的实际应用．<br>（1）根据“该商场购进5个$A$款足球和12个$B$款足球需1120元；购进10个$A$款足球和15个$B$款足球需1700元”，可得出关于$m$，$n$的二元一次方程组，解之即可得出$m$，$n$的值；<br>（2）根据购买A款足球x个和B款足球y个，共消费3300元，列出二元一次方程，整理方程后整体代入利润表达式即可求得获利．",
     "detail": "（1）解：根据题意得：<br>$\\begin{cases} 5m+12n=1120 \\\\ 10m+15n=1700 \\end{cases}$，<br>解得：$\\begin{cases} m=80 \\\\ n=60 \\end{cases}$，<br>答：$m$的值为80，$n$的值为60；<br>（2）解：根据题意得$120x+90y=3300$，即$40x+30y=1100$，<br>∴$(120-80)x+(90-60)y=40x+30y=1100$（元）<br>答：该商场可获利$1100$元．"
   },
   {
@@ -163623,9 +163623,9 @@ window.QUESTION_BANK = [
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
     "stem": "2024年12月4日，“春节——中国人庆祝传统新年的社会实践”列入联合国教科文组织人类非文化遗产代表作名录．截至目前，我国有44个项目列入联合国教科文组织非物质文化遗产名录、名册，总数位居世界第一．每逢春节，为了营造喜庆祥和的氛围，家家户户都会挂上红红的灯笼．在春节前夕，某商家购进$A,B$两种型号的灯笼共100对，共用去3780元，这两种型号的灯笼的进价、售价如下表：<br><table><tr><td>型号</td><td>进价（元/对）</td><td>售价（元/对）</td></tr><tr><td>$A$</td><td>54</td><td>72</td></tr><tr><td>$B$</td><td>27</td><td>32</td></tr></table><br>（1）求该商家购进$A,B$两种型号的灯笼各多少对？<br>（2）为迎接新春到来，某单位购买$A,B$两种型号的灯笼（两种型号都购买）共花费336元，请你计算购买$A,B$两种型号的灯笼各多少对？并计算此时商家获利多少元？",
     "options": [],
-    "answer": "（1）购进$A$种型号的灯笼40对，$B$种型号的灯笼60对<br>（2）购进$A$种型号的灯笼2对，$B$种型号的灯笼6对，此时商家获利66元",
-    "analysis": "本题主要查了二元一次方程组的应用，根据题意，列出方程组或方程是解题的关键：<br>（1）设商家购进$A$种型号的灯笼a对，$B$种型号的灯笼b对，根据题意，列出方程组，即可求解；<br>（2）设商家购进$A$种型号的灯笼x对，$B$种型号的灯笼y对，根据题意，列出方程，再由x，y均为正整数，即可求解．",
-    "detail": "（1）解：设商家购进$A$种型号的灯笼a对，$B$种型号的灯笼b对，根据题意得：<br>$\\begin{cases} a+b=100 \\\\ 54a+27b=3780 \\end{cases}$，<br>解得：$\\begin{cases} a=40 \\\\ b=60 \\end{cases}$，<br>答：商家购进$A$种型号的灯笼40对，$B$种型号的灯笼60对；<br>（2）解：设商家购进$A$种型号的灯笼x对，$B$种型号的灯笼y对，根据题意得：<br>$72x+32y=336$，<br>即$9x+4y=42$，<br>∵两种型号都购买，<br>∴x，y均为正整数，<br>当$x=1$时，$y=\\frac{33}{4}$不为整数；<br>当$x=2$时，$y=6$，符合题意；<br>当$x=3$时，$y=\\frac{15}{4}$不为整数；<br>当$x=4$时，$y=\\frac{3}{2}$，不为整数；不符合题意；<br>当$x=5$时，$y=-\\frac{3}{4}$，不符合题意；<br>∴购进$A$种型号的灯笼2对，$B$种型号的灯笼6对，<br>此时商家获利$2\\times (72-54)+6\\times (32-27)=66$元．<br>答：购进$A$种型号的灯笼2对，$B$种型号的灯笼6对，此时商家获利66元．"
+    "answer": "（1）购进$A$种型号的灯笼40对，$B$种型号的灯笼60对<br>（2）购买$A$种型号的灯笼2对，$B$种型号的灯笼6对，此时商家获利66元",
+    "analysis": "本题主要考查了二元一次方程组的应用，根据题意，列出方程组或方程是解题的关键：<br>（1）设商家购进$A$种型号的灯笼a对，$B$种型号的灯笼b对，根据题意，列出方程组，即可求解；<br>（2）设该单位购买$A$种型号的灯笼x对，$B$种型号的灯笼y对，根据题意，列出方程，再由x，y均为正整数，即可求解．",
+    "detail": "（1）解：设商家购进$A$种型号的灯笼a对，$B$种型号的灯笼b对，根据题意得：<br>$\\begin{cases} a+b=100 \\\\ 54a+27b=3780 \\end{cases}$，<br>解得：$\\begin{cases} a=40 \\\\ b=60 \\end{cases}$，<br>答：商家购进$A$种型号的灯笼40对，$B$种型号的灯笼60对；<br>（2）解：设该单位购买$A$种型号的灯笼x对，$B$种型号的灯笼y对，根据题意得：<br>$72x+32y=336$，<br>即$9x+4y=42$，<br>∵两种型号都购买，<br>∴x，y均为正整数，<br>当$x=1$时，$y=\\frac{33}{4}$不为整数；<br>当$x=2$时，$y=6$，符合题意；<br>当$x=3$时，$y=\\frac{15}{4}$不为整数；<br>当$x=4$时，$y=\\frac{3}{2}$，不为整数；不符合题意；<br>当$x=5$时，$y=-\\frac{3}{4}$，不符合题意；<br>∴购买$A$种型号的灯笼2对，$B$种型号的灯笼6对，<br>此时商家获利$2\\times (72-54)+6\\times (32-27)=66$元．<br>答：购买$A$种型号的灯笼2对，$B$种型号的灯笼6对，此时商家获利66元．"
   },
   {
     "id": "ch10_3_l3_t_q19",
@@ -163638,7 +163638,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "几何问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "用如图①中的长方形和正方形纸板作侧面和底面，做成如图②的竖式和横式的两种无盖纸盒．现在仓库里有$110$张长方形纸板和$40$张正方形纸板，如果做两种纸盒若干个，恰好使库存的纸板用完，求竖式和横式的纸盒各做了多少个？<br><img src=\"assets/images/ch10_3_l3_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "用如图1中的长方形和正方形纸板作侧面和底面，做成如图2的竖式和横式的两种无盖纸盒．现在仓库里有$110$张长方形纸板和$40$张正方形纸板，如果做两种纸盒若干个，恰好使库存的纸板用完，求竖式和横式的纸盒各做了多少个？<br><img src=\"assets/images/ch10_3_l3_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "竖式的纸盒做了$20$个，横式的纸盒做了$10$个",
     "analysis": "本题考查了二元一次方程组的应用，设竖式的纸盒做了$x$个，横式的纸盒做了$y$个，根据题意列出方程组即可求解，根据题意找到等量关系是解题的关键．",
@@ -163655,7 +163655,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "多个有理数的乘法运算、几何问题(二元一次方程组的应用)",
     "chapter": "10.3 实际问题与二元一次方程组（第3课时）",
-    "stem": "“争创文明城市，建设美丽台儿庄”．台儿庄某居民小区为了绿化小区环境，建设和谐家园．准备将块周长为$76$米的长方形空地，设计成长和宽分别相等的$9$块小长方形，如图所示．计划在空地上种上各种花卉，经市场预测，绿化每平方米空地造价$210$元．<br><img src=\"assets/images/ch10_3_l3_t_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）小长方形的长和宽各是多少米？<br>（2）请计算，要完成这块绿化工程，预计花费多少元？",
+    "stem": "“争创文明城市，建设美丽台儿庄”．台儿庄某居民小区为了绿化小区环境，建设和谐家园．准备将一块周长为$76$米的长方形空地，设计成长和宽分别相等的$9$块小长方形，如图所示．计划在空地上种上各种花卉，经市场预测，绿化每平方米空地造价$210$元．<br><img src=\"assets/images/ch10_3_l3_t_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）小长方形的长和宽各是多少米？<br>（2）请计算，要完成这块绿化工程，预计花费多少元？",
     "options": [],
     "answer": "（1）小长方形的长为$10$米，宽为$4$米；<br>（2）要完成这块绿化工程，预计花费$75600$元．",
     "analysis": "（$1$）设小长方形的长为$x$米，宽为$y$米，根据题意可列方程组$\\begin{cases} 5y=2x \\\\ 2(2x+x+2y)=76 \\end{cases}$，然后求解即可；<br>（$2$）利用“平方米造价$\\times$总面积”即可；<br>本题考查了二元一次方程组的应用，读懂题意，根据图形，设出未知数，找出合适的等量关系，列方程组求解是解题的关键．",
@@ -163731,7 +163731,7 @@ window.QUESTION_BANK = [
       "D. $\\begin{cases} x+y+3z=5 \\\\ x-3y=4z \\\\ xy+yz=1 \\end{cases}$"
     ],
     "answer": "D",
-    "analysis": "根据三元一次方程组的定义，含有三个未知数，每个方程的未知项的次数都是1，并且共有三个方程，这样的方程组叫做三元一次方程组，找不不符合定义的选项即可．",
+    "analysis": "根据三元一次方程组的定义，含有三个未知数，每个方程的未知项的次数都是1，并且共有三个方程，这样的方程组叫做三元一次方程组，找出不符合定义的选项即可．",
     "detail": "三元一次方程组要同时满足三个条件：①含有三个未知数；②所含未知数的项的次数都是1；③是整式方程.由定义可得：<br>A、B、C选项都符合定义，而D选项中的xy，yz项的次数是2，不符合三元一次方程组的定义.<br>故选：D．"
   },
   {
@@ -163815,7 +163815,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\begin{cases} x=-2 \\\\ y=2 \\\\ z=-4 \\end{cases}$",
     "analysis": "直接利用代入消元法求解即可．",
-    "detail": "解：$\\begin{cases} y=2  ① \\\\ x+y=0  ② \\\\ x-y-z=0  ③ \\end{cases}$，<br>将①代入②得，$x+2=0$，<br>解得：$x=-2$，<br>将①和$x=-2$代入③得，$-2-2-z=0$，<br>解得：$z=-4$，<br>$\\therefore$方程组的解为$\\begin{cases} x=-2 \\\\ y=2 \\\\ z=-4 \\end{cases}$，<br>故答案为：$\\begin{cases} x=-2 \\\\ y=2 \\\\ z=-4 \\end{cases}$．"
+    "detail": "解：$\\begin{cases} y=2① \\\\ x+y=0② \\\\ x-y-z=0③ \\end{cases}$，<br>将①代入②得，$x+2=0$，<br>解得：$x=-2$，<br>将①和$x=-2$代入③得，$-2-2-z=0$，<br>解得：$z=-4$，<br>$\\therefore$方程组的解为$\\begin{cases} x=-2 \\\\ y=2 \\\\ z=-4 \\end{cases}$，<br>故答案为：$\\begin{cases} x=-2 \\\\ y=2 \\\\ z=-4 \\end{cases}$．"
   },
   {
     "id": "ch10_4_b_q6",
@@ -163879,11 +163879,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "解一元一次方程（三）——去分母、三元一次方程组的定义及解",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "解方程(组)∶<br>（1）$1-\\frac{x-7}{3}=4(x-10)$<br>（2）$\\begin{cases} a-2b+4c=12 \\\\ 3a+2b=1 \\\\ 4a-c=3 \\end{cases}$",
+    "stem": "解方程(组)：<br>（1）$1-\\frac{x-7}{3}=4(x-10)$<br>（2）$\\begin{cases} a-2b+4c=12 \\\\ 3a+2b=1 \\\\ 4a-c=3 \\end{cases}$",
     "options": [],
     "answer": "（1）$x=10$<br>（2）$\\begin{cases} a=\\frac{5}{4} \\\\ b=-\\frac{11}{8} \\\\ c=2 \\end{cases}$",
-    "analysis": "本题主要考查解一元一次方程、二元一次方程组，利用去分母，去括号解方程是解题关键，和加减消元法是解题的关键．<br>（1）通过去分母，去括号解方程即可；<br>（2）运用加减消元法解方程即可．",
-    "detail": "（1）$1-\\frac{x-7}{3}=4(x-10)$<br>去分母，得 $3-(x-7)=12(x-10),$<br>去括号，得 $3-x+7=12x-120,$<br>移项，得 $-x-12x=-120-3-7$<br>合并同类项，得$-13x=-130$，<br>系数化为1，得$x=10$．<br>（2）$\\begin{cases} a-2b+4c=12① \\\\ 3a+2b=1② \\\\ 4a-c=3③ \\end{cases}$，<br>$①+②$，得$4a+4c=13$，④<br>$④-③$，得$5c=10$，解得$c=2$，<br>将$c=2$代入③得$a=\\frac{5}{4},$<br>将$a=\\frac{5}{4}$代入②上得$b=-\\frac{11}{8},$<br>所以原方程组的解为 $\\begin{cases} a=\\frac{5}{4} \\\\ b=-\\frac{11}{8} \\\\ c=2 \\end{cases}$"
+    "analysis": "本题主要考查解一元一次方程、三元一次方程组，利用去分母，去括号解方程是解题关键，和加减消元法是解题的关键．<br>（1）通过去分母，去括号解方程即可；<br>（2）运用加减消元法解方程即可．",
+    "detail": "（1）$1-\\frac{x-7}{3}=4(x-10)$<br>去分母，得 $3-(x-7)=12(x-10),$<br>去括号，得 $3-x+7=12x-120,$<br>移项，得 $-x-12x=-120-3-7$<br>合并同类项，得$-13x=-130$，<br>系数化为1，得$x=10$．<br>（2）$\\begin{cases} a-2b+4c=12① \\\\ 3a+2b=1② \\\\ 4a-c=3③ \\end{cases}$，<br>$①+②$，得$4a+4c=13$，④<br>$④-③$，得$5c=10$，解得$c=2$，<br>将$c=2$代入③得$a=\\frac{5}{4},$<br>将$a=\\frac{5}{4}$代入②得$b=-\\frac{11}{8},$<br>所以原方程组的解为 $\\begin{cases} a=\\frac{5}{4} \\\\ b=-\\frac{11}{8} \\\\ c=2 \\end{cases}$"
   },
   {
     "id": "ch10_4_b_q10",
@@ -163900,7 +163900,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\begin{cases} x=-3 \\\\ y=-8 \\end{cases}$<br>（2）$\\begin{cases} x=0 \\\\ y=\\frac{1}{3} \\\\ z=1 \\end{cases}$",
     "analysis": "本题考查了解二元一次方程组和解三元一次方程组，熟练掌握加减消元法和代入消元法是解题的关键．<br>（1）先整理，再用加减消元法进行运算即可；<br>（2）先运用加减消元法把三元一次方程组化成二元一次方程组，再运用代入消元法进行运算即可．",
-    "detail": "（1）解：整理得$\\begin{cases} 4x-3y=12① \\\\ 3x-y=-1② \\end{cases}$，<br>$①-②\\times 3$得$-5x=15$，<br>解得$x=-3$，<br>把$x=3$代入②，得$-9-y=-1$，<br>解得$y=-8$，<br>方程组的解为$\\begin{cases} x=-3 \\\\ y=-8 \\end{cases}$；<br>（2）解：$\\begin{cases} x+3y+2z=3① \\\\ 2x-3y-z=-2② \\\\ 4x+3y-3z=-2③ \\end{cases}$，<br>$①+②$得$3x+z=1④$，<br>$②+③$得$6x-4z=-4$，即$3x-2z=-2⑤$，<br>$④-⑤$得$3z=3$，<br>解得$z=1$，<br>把$z=1$代入④得$3x+1=1$，<br>解得$x=0$，<br>把$x=0$，$z=1$代入①得$0+3y+2=3$，<br>解得$y=\\frac{1}{3}$，<br>方程组的解为$\\begin{cases} x=0 \\\\ y=\\frac{1}{3} \\\\ z=1 \\end{cases}$．"
+    "detail": "（1）解：整理得$\\begin{cases} 4x-3y=12① \\\\ 3x-y=-1② \\end{cases}$，<br>$①-②\\times 3$得$-5x=15$，<br>解得$x=-3$，<br>把$x=-3$代入②，得$-9-y=-1$，<br>解得$y=-8$，<br>方程组的解为$\\begin{cases} x=-3 \\\\ y=-8 \\end{cases}$；<br>（2）解：$\\begin{cases} x+3y+2z=3① \\\\ 2x-3y-z=-2② \\\\ 4x+3y-3z=-2③ \\end{cases}$，<br>$①+②$得$3x+z=1④$，<br>$②+③$得$6x-4z=-4$，即$3x-2z=-2⑤$，<br>$④-⑤$得$3z=3$，<br>解得$z=1$，<br>把$z=1$代入④得$3x+1=1$，<br>解得$x=0$，<br>把$x=0$，$z=1$代入①得$0+3y+2=3$，<br>解得$y=\\frac{1}{3}$，<br>方程组的解为$\\begin{cases} x=0 \\\\ y=\\frac{1}{3} \\\\ z=1 \\end{cases}$．"
   },
   {
     "id": "ch10_4_b_q11",
@@ -163952,7 +163952,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "童威购买7块橡皮、5个作业本、1支圆珠笔共花费20元；购买10块橡皮、7个作业本、1支圆珠笔共花费26元；若购买11个橡皮、8个作业本、2支圆珠笔则要花费（       ）元",
+    "stem": "童威购买7块橡皮、5个作业本、1支圆珠笔共花费20元；购买10块橡皮、7个作业本、1支圆珠笔共花费26元；若购买11块橡皮、8个作业本、2支圆珠笔则要花费（       ）元",
     "options": [
       "A. 31",
       "B. 32",
@@ -163960,8 +163960,8 @@ window.QUESTION_BANK = [
       "D. 36"
     ],
     "answer": "C",
-    "analysis": "此题主要考查了方程组的应用．首先假设橡皮的单价是$x$元，作业本的单价是$y$元，圆珠笔的单价是$z$元．购买橡皮11支，作业本8本，圆珠笔2支共需$a$元．根据题意列出方程组，解方程组求出$a$的值，即为所求结果．",
-    "detail": "解：设橡皮的单价是$x$元，作业本的单价是$y$元，圆珠笔的单价是$z$元．购买橡皮11支，作业本8本，圆珠笔2支共需$a$元．<br>则由题意得：$\\begin{cases} 7x+5y+z=20① \\\\ 10x+7y+z=26② \\\\ 11x+8y+2z=a③ \\end{cases}$，<br>由②$-$①得$3x+2y=6$④<br>由②$+$①得$17x+12y+2z=46$⑤<br>由⑤$-$④$\\times 2-$③得$0=46-12-a$<br>$\\therefore a=34$<br>故选：C．"
+    "analysis": "此题主要考查了方程组的应用．首先假设橡皮的单价是$x$元，作业本的单价是$y$元，圆珠笔的单价是$z$元．购买橡皮11块，作业本8本，圆珠笔2支共需$a$元．根据题意列出方程组，解方程组求出$a$的值，即为所求结果．",
+    "detail": "解：设橡皮的单价是$x$元，作业本的单价是$y$元，圆珠笔的单价是$z$元．购买橡皮11块，作业本8本，圆珠笔2支共需$a$元．<br>则由题意得：$\\begin{cases} 7x+5y+z=20① \\\\ 10x+7y+z=26② \\\\ 11x+8y+2z=a③ \\end{cases}$，<br>由②$-$①得$3x+2y=6$④<br>由②$+$①得$17x+12y+2z=46$⑤<br>由⑤$-$④$\\times 2-$③得$0=46-12-a$<br>$\\therefore a=34$<br>故选：C．"
   },
   {
     "id": "ch10_4_b_q14",
@@ -163974,7 +163974,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "[传统文化]《孙子算经》中有这么一个问题：今有甲乙丙三人持钱．甲语乙、丙：“各将公等所持钱半以益我，钱成九十．”乙复语甲、丙：“各将公等所持钱，半以益我，钱成七十．”丙复语甲、乙：“各将公等所持钱，半以益我，钱成五十六．”若设甲、乙手中的钱数分别为x，y，则根据乙说的话，丙手中的钱数可以表示为 ______ ．",
+    "stem": "《孙子算经》中有这么一个问题：今有甲乙丙三人持钱．甲语乙、丙：“各将公等所持钱半以益我，钱成九十．”乙复语甲、丙：“各将公等所持钱，半以益我，钱成七十．”丙复语甲、乙：“各将公等所持钱，半以益我，钱成五十六．”若设甲、乙手中的钱数分别为x，y，则根据乙说的话，丙手中的钱数可以表示为 ______ ．",
     "options": [],
     "answer": "$140-x-2y$",
     "analysis": "本题考查列三元一次方程，用含x、y的代数式表示丙，掌握列三元一次方程，用含x、y的代数式表示丙的方法是解题关键．设丙的钱数为z，根据乙语列方程$y+\\frac{x}{2}+\\frac{z}{2}=70$，然后用含x、y的代数式表示z即可 ．",
@@ -164025,11 +164025,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "明明和丽丽去书店买书，若已知明明买了$A、B$两本书共花费$100.5$元，丽丽买了$A、C$本书共花费$88.5$，则B书比C书贵 ______ 元；若又知$B、C$两本书的总价钱恰好等于A书的价钱，则$A、B、C$三本书的总价钱为 ______ ．",
+    "stem": "明明和丽丽去书店买书，若已知明明买了$A、B$两本书共花费$100.5$元，丽丽买了$A、C$两本书共花费$88.5$元，则B书比C书贵 ______ 元；若又知$B、C$两本书的总价钱恰好等于A书的价钱，则$A、B、C$三本书的总价钱为 ______ ．",
     "options": [],
-    "answer": "$12$ $126$",
-    "analysis": "本题考查三元一次方程组的应用，解题的关键是设出未知数，正确解读题意，找出等量关系列出方程组．设A、B、C书的单钱分别是$x、y、z$元，根据题意可得：<br>$\\begin{cases} x+y=100.5① \\\\ x+z=88.5② \\\\ y+z=x③ \\end{cases}$；$①-②$可求问题一；$①+②$得：$2x+y+z=189④$；将③代入④可得$x=63$，据此即可求解问题二；",
-    "detail": "解：设A、B、C书的单钱分别是$x、y、z$元，根据题意可得：<br>$\\begin{cases} x+y=100.5① \\\\ x+z=88.5② \\\\ y+z=x③ \\end{cases}$<br>∴$①-②$得：$y-z=12$<br>∴B书比C书贵$12$元；<br>$①+②$得：$2x+y+z=189④$；<br>将③代入④得：$3x=189$，<br>解得：$x=63$；<br>∴$y+z=x=63,x+y+z=126$<br>∴$A、B、C$三本书的总价钱为$126$元，<br>故答案为：①$12$②$126$"
+    "answer": "$12$；$126$",
+    "analysis": "本题考查三元一次方程组的应用，解题的关键是设出未知数，正确解读题意，找出等量关系列出方程组．设A、B、C书的单价分别是$x、y、z$元，根据题意可得：<br>$\\begin{cases} x+y=100.5① \\\\ x+z=88.5② \\\\ y+z=x③ \\end{cases}$；$①-②$可求问题一；$①+②$得：$2x+y+z=189④$；将③代入④可得$x=63$，据此即可求解问题二；",
+    "detail": "解：设A、B、C书的单价分别是$x、y、z$元，根据题意可得：<br>$\\begin{cases} x+y=100.5① \\\\ x+z=88.5② \\\\ y+z=x③ \\end{cases}$<br>∴$①-②$得：$y-z=12$<br>∴B书比C书贵$12$元；<br>$①+②$得：$2x+y+z=189④$；<br>将③代入④得：$3x=189$，<br>解得：$x=63$；<br>∴$y+z=x=63,x+y+z=126$<br>∴$A、B、C$三本书的总价钱为$126$元，<br>故答案为：①$12$②$126$"
   },
   {
     "id": "ch10_4_b_q18",
@@ -164076,7 +164076,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "例3．林芳、向民、艳君三位同学去商店买文具用品，林芳说：“我买了4支水笔，2本笔记本，10本作文本共用了19元.”向民说：“我买了2支水笔，3本笔记本，10本练习本共用了20元，”艳君说：“我买了12本练习本，8本作文本共用了10元；作文本与练习本的价格是一样哦！”请根据以上内容，求出笔记本，水笔，练习本的价格．",
+    "stem": "林芳、向民、艳君三位同学去商店买文具用品，林芳说：“我买了4支水笔，2本笔记本，10本作文本共用了19元.”向民说：“我买了2支水笔，3本笔记本，10本练习本共用了20元，”艳君说：“我买了12本练习本，8本作文本共用了10元；作文本与练习本的价格是一样哦！”请根据以上内容，求出笔记本，水笔，练习本的价格．",
     "options": [],
     "answer": "笔记本每本的价格是4元，水笔每支1.5元，练习本每本0.5元.",
     "analysis": "设笔记本每本的价格是x元，水笔每支y元，练习本或作文本每本的价格为z元，根据林芳、向民、艳君三个人的话可以建立三个方程，从而构成三元一次方程组，求出其解即可.",
@@ -164179,8 +164179,8 @@ window.QUESTION_BANK = [
       "D. $①+③$，$②+③$"
     ],
     "answer": "C",
-    "analysis": "由题意知，$①+②$得，$5x-2y=16$，$②\\times 2+③5x-y=30$，即$\\begin{cases} 5x-2y=16 \\\\ 5x-y=30 \\end{cases}$，然后判断作答即可．",
-    "detail": "解：由题意知，$①+②$得，$5x-2y=16$，$②\\times 2+③5x-y=30$，<br>∴消去z，组成关于x、y的方程组为$\\begin{cases} 5x-2y=16 \\\\ 5x-y=30 \\end{cases}$，<br>故选：C．"
+    "analysis": "由题意知，$①+②$得，$5x-2y=16$，$②\\times 2+③$得，$5x-y=30$，即$\\begin{cases} 5x-2y=16 \\\\ 5x-y=30 \\end{cases}$，然后判断作答即可．",
+    "detail": "解：由题意知，$①+②$得，$5x-2y=16$，$②\\times 2+③$得，$5x-y=30$，<br>∴消去z，组成关于x、y的方程组为$\\begin{cases} 5x-2y=16 \\\\ 5x-y=30 \\end{cases}$，<br>故选：C．"
   },
   {
     "id": "ch10_4_g_q4",
@@ -164237,7 +164237,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三元一次方程组的定义及解",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "三元一次方程组$\\begin{cases} y=2x \\\\ x+y+z=14 \\\\ y-z=1 \\end{cases}$的解为　　　　　．",
+    "stem": "三元一次方程组$\\begin{cases} y=2x \\\\ x+y+z=14 \\\\ y-z=1 \\end{cases}$的解为 ______ ．",
     "options": [],
     "answer": "$\\begin{cases} x=3 \\\\ y=6 \\\\ z=5 \\end{cases}$",
     "analysis": "本题考查了解三元一次方程组，利用代入消元法和加减消元法先消去$y$，求出$x$、$z$的值，再求$y$的值即可．",
@@ -164254,7 +164254,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "三元一次方程组的定义及解",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "方程组的$\\begin{cases} x+y=2 \\\\ y+z=3 \\\\ x+z=1 \\end{cases}$解是 ______ ．",
+    "stem": "方程组$\\begin{cases} x+y=2 \\\\ y+z=3 \\\\ x+z=1 \\end{cases}$的解是 ______ ．",
     "options": [],
     "answer": "$\\begin{cases} x=0 \\\\ y=2 \\\\ z=1 \\end{cases}$",
     "analysis": "先计算$①+②+③$得：$x+y+z=3④$，然后再用$④-①$，$④-②$，$④-③$，进行计算即可解答.",
@@ -164339,7 +164339,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "解一元一次方程（三）——去分母、加减消元法、三元一次方程组的定义及解",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "解方程（组）<br>（1）$\\frac{1-2x}{3}=\\frac{2x+1}{5}-2$<br>（2）$\\begin{cases} 2x+y=3 \\\\ x-2y=4 \\end{cases}$<br>（3）$\\begin{cases} 2x+3x+z=11 \\\\ x+y+z=6 \\\\ 3x-y-z=-2 \\end{cases}$．",
+    "stem": "解方程（组）<br>（1）$\\frac{1-2x}{3}=\\frac{2x+1}{5}-2$<br>（2）$\\begin{cases} 2x+y=3 \\\\ x-2y=4 \\end{cases}$<br>（3）$\\begin{cases} 2x+3y+z=11 \\\\ x+y+z=6 \\\\ 3x-y-z=-2 \\end{cases}$．",
     "options": [],
     "answer": "（1）$x=2$<br>（2）$\\begin{cases} x=2 \\\\ y=-1 \\end{cases}$<br>（3）$\\begin{cases} x=1 \\\\ y=2 \\\\ z=3 \\end{cases}$",
     "analysis": "此题考查解三元一次方程组，二元一次方程组，一元一次方程，掌握方法与步骤是解决问题的关键．<br>（1）利用解一元一次方程的步骤与方法求得方程的解即可；<br>（2）利用加减消元法求得方程组的解即可；<br>（3）利用消元法把方程化为二元一次方程组，进一步求得方程组的解，代入原方程中的一个方程，进一步求得原方程组的解．",
@@ -164386,7 +164386,7 @@ window.QUESTION_BANK = [
       "D. 50元"
     ],
     "answer": "B",
-    "analysis": "本题考查了三元一次方程组的应用，设三等奖奖品的单价是x元，二等奖奖品的单价是y元，一等奖奖品的单价是z元，根据“若购买一等奖奖品$1$件，二等奖奖品$4$件，三等奖奖品$4$件，共需$250$元；若购买一等奖奖品$2$件，二等奖奖品$2$件，三等奖奖品$8$件，共需$320$元．”可得出关于$x,y,z$的三元一次方程组，$①\\times 2-②$得，$6y=180$，即可求出购买一件二等奖所需的费用．",
+    "analysis": "本题考查了三元一次方程组的应用，设一等奖奖品的单价是$x$元，二等奖奖品的单价是$y$元，三等奖奖品的单价是$z$元，根据“若购买一等奖奖品$1$件，二等奖奖品$4$件，三等奖奖品$4$件，共需$250$元；若购买一等奖奖品$2$件，二等奖奖品$2$件，三等奖奖品$8$件，共需$320$元．”可得出关于$x,y,z$的三元一次方程组，$①\\times 2-②$得，$6y=180$，即可求出购买一件二等奖所需的费用．",
     "detail": "解：设一等奖奖品的单价是$x$元，二等奖奖品的单价是$y$元，三等奖奖品的单价是$z$元，根据题意得，<br>$\\begin{cases} x+4y+4z=250① \\\\ 2x+2y+8z=320② \\end{cases}$<br>$①\\times 2-②$得，$6y=180$<br>解得：$y=30$<br>故选：B．"
   },
   {
@@ -164409,7 +164409,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题主要考查了三元一次方程组的实际应用，设1角、5角、1元硬币各取了x枚，y枚，z枚，根据题意可得方程组$\\begin{cases} x+y+z=15 \\\\ x+5y+10z=70 \\end{cases}$，求出方程组的非负整数解即可得到答案．",
-    "detail": "解：设1角、5角、1元硬币各取了x枚，y枚，z枚，<br>由题意得，$\\begin{cases} x+y+z=15 \\\\ x+5y+10z=70 \\end{cases}$，<br>∴$x+5y+10(15-x-y)=70$，<br>∴$y=16-\\frac{9x}{5}$，<br>∵x、y、z都是非负整数，<br>∴$\\frac{9}{5}x$是非负整数，<br>∴x一定是5的倍数，<br>当$x=5$时，$y=7$，则$z=3$；<br>当$x=10$时，$y=-2$，则$z=7$，不符合题意；<br>综上所述，只有一种取法，1角、5角、1元硬币各取了5枚，7枚，3枚，<br>故选：B．"
+    "detail": "解：设1角、5角、1元硬币各取了x枚，y枚，z枚，<br>由题意得，$\\begin{cases} x+y+z=15 \\\\ x+5y+10z=70 \\end{cases}$，<br>∴$x+5y+10(15-x-y)=70$，<br>∴$y=16-\\frac{9x}{5}$，<br>∵$x$、$y$、$z$都是非负整数，且$0\\le x,y,z\\le 10$，<br>∴$\\frac{9}{5}x$是非负整数，<br>∴x一定是5的倍数，<br>当$x=0$时，$y=16\\gt 10$，不符合题意；<br>当$x=5$时，$y=7$，则$z=3$；<br>当$x=10$时，$y=-2$，则$z=7$，不符合题意；<br>综上所述，只有一种取法，1角、5角、1元硬币各取了5枚，7枚，3枚，<br>故选：B．"
   },
   {
     "id": "ch10_4_g_q16",
@@ -164425,7 +164425,7 @@ window.QUESTION_BANK = [
     "stem": "“六一儿童节”当天，商场推出铅笔，练习本、圆珠笔三种特价学习用品，若购铅笔2支，练习本1本、圆珠笔3支共需6元；若购铅笔3支、练习本4本、圆珠笔2支共需9元．现购铅笔1支，练习本1本，圆珠笔1支，共需 ______ 元．",
     "options": [],
     "answer": "$3$",
-    "analysis": "本题考查了三元一次方程组的应用；设一支铅笔、一本练习本和一支圆珠笔的单价分别为$x$、$y$和$z$元，根据$“$购铅笔$3$支，练习本$7$本，圆珠笔$1$支共需$3.15$元；购铅笔$4$支，练习本$10$本，圆珠笔$1$支共需$4.2$元$”$建立三元一次方程组，然后将两个方程联立，即可求得$x+y+z$的值．",
+    "analysis": "本题考查了三元一次方程组的应用；设一支铅笔、一本练习本和一支圆珠笔的单价分别为$x$、$y$和$z$元，根据“购铅笔2支，练习本1本、圆珠笔3支共需6元；购铅笔3支、练习本4本、圆珠笔2支共需9元”建立三元一次方程组，然后将两个方程相加，即可求得$x+y+z$的值．",
     "detail": "解：设一支铅笔、一本练习本和一支圆珠笔的单价分别为$x$、$y$和$z$元，<br>根据题意得：$\\begin{cases} 2x+y+3z=6① \\\\ 3x+4y+2z=9② \\end{cases}$，<br>②$+$①得：$5x+5y+5z=15$③，<br>$\\therefore x+y+z=3$<br>$\\therefore$购铅笔$1$支，练习本$1$本，圆珠笔$1$支，共需$3$元，<br>故答案为：$3$．"
   },
   {
@@ -164544,8 +164544,8 @@ window.QUESTION_BANK = [
     "stem": "一方有难八方支援，某市政府筹集了抗洪必需物资$138t$打算运往灾区．现有甲、乙、丙三种车型供选择，每辆车的运载能力和运费如下表所示：（假设每辆车均满载）<br><table><tr><td>车型</td><td>甲</td><td>乙</td><td>丙</td></tr><tr><td>汽车运载量/（t/辆）</td><td>6</td><td>9</td><td>10</td></tr><tr><td>汽车运费/（元/辆）</td><td>500</td><td>600</td><td>600</td></tr></table><br>（1）若全部物资都用甲、乙两种车型来运送，需运费10000元，分别需要甲、乙两种车型各几辆？<br>（2）为了节约运费，该市政府可以调用甲、乙、丙三种车型参与运送，已知它们的总辆数为16，要求三种车型同时参与运货，请用列方程组的方法求出满足条件的所有运送方案；<br>（3）在（2）的基础上，哪种方案的运费最省？最省的运费是多少元？",
     "options": [],
     "answer": "（1）需要甲种车型8辆、乙种车型10辆<br>（2）共有三种方案：①甲种车型3辆，乙种车型10辆，丙种车型3辆；②甲种车型4辆，乙种车型6辆，丙种车型6辆；③甲种车型5辆，乙种车型2辆，丙种车型9辆<br>（3）甲种车型5辆、乙种车型2辆、丙种车型9辆时运费最省，最省的运费是9100元",
-    "analysis": "本题考查二元一次方程组和三元一次方程组的实际应用．找准等量关系，正确的列出方程组是解题的关键．<br>（1）找准等量关系：甲运物资$+$乙运物资=$138$，甲运费$+$乙运费=$10000$，列二元一次方程组求解即可．<br>（2）找准等量关系：甲运物资$+$乙运物资$+$丙运物资=$138$，甲车数量$+$乙车数量$+$丙车数量=$16$辆，列三元一次方程组然后消元变成二元一次方程组，注意结合实际情况，甲乙丙车辆数均为非负整数，列出可行的方案．<br>（3）分别计算各个方案需要的运费，对比得出最省运费．",
-    "detail": "（1）解：设需要甲种车型a辆，需要乙种车型b辆．<br>根据题意，得$\\begin{cases} 6a+9b=138, \\\\ 500a+600b=10000, \\end{cases}$<br>解得$\\begin{cases} a=8, \\\\ b=10. \\end{cases}$<br>故需要甲种车型8辆、乙种车型10辆．<br>（2）解：设三种车型同时参与时，需要甲种车型x辆，乙种车型y辆，丙种车型z辆．<br>根据题意，得$\\begin{cases} x+y+z=16,① \\\\ 6x+9y+10z=138,② \\end{cases}$<br>$①\\times 10-②$，得$4x+y=22$，即$y=22-4x$．<br>$\\because x,y,z$均是非负整数，且三种车型共16辆，要求同时参与运货，<br>$\\therefore x\\le 14,y\\le 14$，且$z\\ge 1$，<br>$\\therefore x$的取值可以为3，4，5，<br>解得$\\begin{cases} x=3, \\\\ y=10, \\\\ z=3 \\end{cases}$或$\\begin{cases} x=4, \\\\ y=6, \\\\ z=6 \\end{cases}$或$\\begin{cases} x=5, \\\\ y=2, \\\\ z=9, \\end{cases}$<br>∴共有三种方案：①甲种车型3辆，乙种车型10辆，丙种车型3辆；②甲种车型4辆，乙种车型6辆，丙种车型6辆；③甲种车型5辆，乙种车型2辆，丙种车型9辆．<br>（3）解：三种方案的运费分别是①$3\\times 500+10\\times 600+3\\times 600=9300$（元）；<br>②$4\\times 500+6\\times 600+6\\times 600=9200$（元）；<br>③$5\\times 500+2\\times 600+9\\times 600=9100$（元）．<br>$\\because 9100\\lt 9200\\lt 9300$，<br>∴第三种方案即甲种车型5辆、乙种车型2辆、丙种车型9辆时运费最省，最省的运费是9100元．"
+    "analysis": "本题考查二元一次方程组和三元一次方程组的实际应用．找准等量关系，正确的列出方程组是解题的关键．<br>（1）找准等量关系：甲运物资$+$乙运物资=$138$，甲运费$+$乙运费=$10000$，列二元一次方程组求解即可．<br>（2）找准等量关系：甲运物资$+$乙运物资$+$丙运物资=$138$，甲车数量$+$乙车数量$+$丙车数量=$16$辆，列三元一次方程组然后消元变成二元一次方程组，注意结合实际情况，甲乙丙车辆数均为正整数，列出可行的方案．<br>（3）分别计算各个方案需要的运费，对比得出最省运费．",
+    "detail": "（1）解：设需要甲种车型a辆，需要乙种车型b辆．<br>根据题意，得$\\begin{cases} 6a+9b=138, \\\\ 500a+600b=10000, \\end{cases}$<br>解得$\\begin{cases} a=8, \\\\ b=10. \\end{cases}$<br>故需要甲种车型8辆、乙种车型10辆．<br>（2）解：设三种车型同时参与时，需要甲种车型x辆，乙种车型y辆，丙种车型z辆．<br>根据题意，得$\\begin{cases} x+y+z=16,① \\\\ 6x+9y+10z=138,② \\end{cases}$<br>$①\\times 10-②$，得$4x+y=22$，即$y=22-4x$．<br>$\\because x,y,z$均是正整数，且三种车型共16辆，要求同时参与运货，<br>$\\therefore x\\le 14,y\\le 14$，且$z\\ge 1$，<br>$\\therefore x$的取值可以为3，4，5，<br>解得$\\begin{cases} x=3, \\\\ y=10, \\\\ z=3 \\end{cases}$或$\\begin{cases} x=4, \\\\ y=6, \\\\ z=6 \\end{cases}$或$\\begin{cases} x=5, \\\\ y=2, \\\\ z=9, \\end{cases}$<br>∴共有三种方案：①甲种车型3辆，乙种车型10辆，丙种车型3辆；②甲种车型4辆，乙种车型6辆，丙种车型6辆；③甲种车型5辆，乙种车型2辆，丙种车型9辆．<br>（3）解：三种方案的运费分别是①$3\\times 500+10\\times 600+3\\times 600=9300$（元）；<br>②$4\\times 500+6\\times 600+6\\times 600=9200$（元）；<br>③$5\\times 500+2\\times 600+9\\times 600=9100$（元）．<br>$\\because 9100\\lt 9200\\lt 9300$，<br>∴第三种方案即甲种车型5辆、乙种车型2辆、丙种车型9辆时运费最省，最省的运费是9100元．"
   },
   {
     "id": "ch10_4_t_q1",
@@ -164663,11 +164663,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "三元一次方程组的定义及解",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "方程组$\\begin{cases} x+y=3 \\\\ y+z=4 \\\\ z+x=5 \\end{cases}$，的解为 ______ ．",
+    "stem": "方程组$\\begin{cases} x+y=3 \\\\ y+z=4 \\\\ z+x=5 \\end{cases}$的解为 ______ ．",
     "options": [],
     "answer": "$\\begin{cases} x=2 \\\\ y=1 \\\\ z=3 \\end{cases}$",
     "analysis": "把这三个方程相加后，分别减去每一个方程则可求解．",
-    "detail": "解：$\\begin{cases} x+y=3① \\\\ y+z=4② \\\\ z+x=5③ \\end{cases}$，<br>①＋②＋③得，2(x＋y＋z)＝12，<br>化简得，x＋y＋z＝6④，<br>④－①得z＝3，<br>④－②得x＝2，<br>④－③得y＝1．<br>∴原方程组的解为$\\begin{cases} x=2 \\\\ y=1 \\\\ z=3 \\end{cases}$<br>故答案为：$\\begin{cases} x=2 \\\\ y=1 \\\\ z=3 \\end{cases}$．"
+    "detail": "解：$\\begin{cases} x+y=3① \\\\ y+z=4② \\\\ z+x=5③ \\end{cases}$，<br>①+②+③得，2(x+y+z)=12，<br>化简得，x+y+z=6④，<br>④-①得z=3，<br>④-②得x=2，<br>④-③得y=1．<br>∴原方程组的解为$\\begin{cases} x=2 \\\\ y=1 \\\\ z=3 \\end{cases}$<br>故答案为：$\\begin{cases} x=2 \\\\ y=1 \\\\ z=3 \\end{cases}$．"
   },
   {
     "id": "ch10_4_t_q7",
@@ -164701,7 +164701,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$-\\frac{8}{3}$",
     "analysis": "先将三元一次方程组解得$\\begin{cases} x=3 \\\\ y=2 \\\\ z=-4 \\end{cases}$，代入$ax+2y-z=0$即可求得$a$的值．",
-    "detail": "解：$\\begin{cases} x+y=5① \\\\ x+z=-1② \\\\ y+z=-2③ \\end{cases}$，<br>$①-②$得：$y-x=6④$，<br>$③+④$得：$2y=4$，解得$y=2$，<br>把$y=2$代入$④$得，$z=-4$，<br>把$y=2$代入$①$得：$x=3$，<br>$\\therefore$三元一次方程组的解为：$\\begin{cases} x=3 \\\\ y=2 \\\\ z=-4 \\end{cases}$，<br>把$\\begin{cases} x=3 \\\\ y=2 \\\\ z=-4 \\end{cases}$代入$ax+2y-z=0$得，$3a+2\\times 2-(-4)=0$，<br>解得：$a=-\\frac{8}{3}$，<br>故答案为：$-\\frac{8}{3}$．"
+    "detail": "解：$\\begin{cases} x+y=5① \\\\ x+z=-1② \\\\ y+z=-2③ \\end{cases}$，<br>$①-②$得：$y-z=6④$，<br>$③+④$得：$2y=4$，解得$y=2$，<br>把$y=2$代入$④$得，$z=-4$，<br>把$y=2$代入$①$得：$x=3$，<br>$\\therefore$三元一次方程组的解为：$\\begin{cases} x=3 \\\\ y=2 \\\\ z=-4 \\end{cases}$，<br>把$\\begin{cases} x=3 \\\\ y=2 \\\\ z=-4 \\end{cases}$代入$ax+2y-z=0$得，$3a+2\\times 2-(-4)=0$，<br>解得：$a=-\\frac{8}{3}$，<br>故答案为：$-\\frac{8}{3}$．"
   },
   {
     "id": "ch10_4_t_q9",
@@ -164813,7 +164813,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了三元一次方程组的应用，找准等量关系，正确列出三元一次方程组是解题的关键．设每盒甲种礼盒的价钱为$x$元，每盒乙种礼盒的价钱为$y$元，晓雨身上有$z$元钱，根据题意列出关于$x$，$y$，$z$的三元一次方程组，解之即可求解．",
-    "detail": "解：设每盒甲种礼盒的价钱为$x$元，每盒乙种礼盒的价钱为$y$元，晓雨身上有$z$元钱，<br>根据题意得：$\\begin{cases} 2x+5y-3=z \\\\ 5x+2y+3=z \\end{cases}$，<br>$(①-②)\\div 3$得：<br>$[2x+5y-3-(5x+2y+3)]\\div 3=(z-z)\\div 3$，<br>$(3y-3x-6)\\div 3=0$，<br>$y-x-2=0$，<br>$y-x=2$，<br>$\\therefore$每盒乙种礼盒比甲种礼盒贵$2$元，<br>故选：B．"
+    "detail": "解：设每盒甲种礼盒的价钱为$x$元，每盒乙种礼盒的价钱为$y$元，晓雨身上有$z$元钱，<br>根据题意得：$\\begin{cases} 2x+5y-3=z① \\\\ 5x+2y+3=z② \\end{cases}$，<br>$(①-②)\\div 3$得：<br>$[2x+5y-3-(5x+2y+3)]\\div 3=(z-z)\\div 3$，<br>$(3y-3x-6)\\div 3=0$，<br>$y-x-2=0$，<br>$y-x=2$，<br>$\\therefore$每盒乙种礼盒比甲种礼盒贵$2$元，<br>故选：B．"
   },
   {
     "id": "ch10_4_t_q15",
@@ -164848,7 +164848,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "(整体代换)有甲、乙、丙三种货物．如果买甲3件，乙7件，丙1件，共花去3.15元；如果买甲4件，乙10件，丙1件，共花去4.20元．现在买甲、乙、丙各1件，需要花 ______ 元．",
+    "stem": "有甲、乙、丙三种货物．如果买甲3件，乙7件，丙1件，共花去3.15元；如果买甲4件，乙10件，丙1件，共花去4.20元．现在买甲、乙、丙各1件，需要花 ______ 元．",
     "options": [],
     "answer": "1.05",
     "analysis": "本题考查三元一次方程组的应用，设购买甲、乙、丙各1件分别需要x，y，z元，根据题意，列出三元一次方程组进行求解即可．",
@@ -164865,11 +164865,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "近来受新冠疫情影响，大家一起“宅”行动．小区物业为封控在家的业主精心配制了3种蔬菜包$A$、$B、C$，其中每包蔬菜包$A$的成本是蔬菜包$C$的2倍，每包蔬菜包$A$、蔬菜包$B$、蔬菜包$C$的售价分别比其成本高$4%,6%,4%.11$月份第一周销售蔬菜包$A$、蔬菜包$B$、蔬菜包$C$的数量之比为$2:5:4$，三种蔬菜包的总利润是总成本的$5%$，则每包蔬菜包$B$与每包蔬菜包$C$的成本之比为 ______ ．",
+    "stem": "近来受新冠疫情影响，大家一起“宅”行动．小区物业为封控在家的业主精心配制了3种蔬菜包$A$、$B、C$，其中每包蔬菜包$A$的成本是蔬菜包$C$的2倍，每包蔬菜包$A$、蔬菜包$B$、蔬菜包$C$的售价分别比其成本高$4\\%,6\\%,4\\%$．$11$月份第一周销售蔬菜包$A$、蔬菜包$B$、蔬菜包$C$的数量之比为$2:5:4$，三种蔬菜包的总利润是总成本的$5\\%$，则每包蔬菜包$B$与每包蔬菜包$C$的成本之比为 ______ ．",
     "options": [],
     "answer": "$8:5$",
-    "analysis": "本题考查三元方程的应用，设每包蔬菜包$B$、蔬菜包$C$的成本为$a,b$，第一周销售蔬菜包$A$、蔬菜包$B$、蔬菜包$C$的数量分别为$2x,5x,4x$，根据三种蔬菜包的总利润是总成本的$5%$，列出方程进行求解即可．",
-    "detail": "解：设每包蔬菜包$B$、蔬菜包$C$的成本为$a,b$，第一周销售蔬菜包$A$、蔬菜包$B$、蔬菜包$C$的数量分别为$2x,5x,4x$，则每包蔬菜包$A$的成本为$2b$，由题意，得：<br>$4%\\cdot 2b\\cdot 2x+6%\\cdot a\\cdot 5x+4%\\cdot b\\cdot 4x=(a\\cdot 5x+b\\cdot 4x+2b\\cdot 2x)\\cdot 5%$，<br>整理，得：$0.05a=0.08b$，<br>∴$a:b=8:5$；<br>即：每包蔬菜包$B$与每包蔬菜包$C$的成本之比为$8:5$；<br>故答案为：$8:5$．"
+    "analysis": "本题考查三元方程的应用，设每包蔬菜包$B$、蔬菜包$C$的成本为$a,b$，第一周销售蔬菜包$A$、蔬菜包$B$、蔬菜包$C$的数量分别为$2x,5x,4x$，根据三种蔬菜包的总利润是总成本的$5\\%$，列出方程进行求解即可．",
+    "detail": "解：设每包蔬菜包$B$、蔬菜包$C$的成本为$a,b$，第一周销售蔬菜包$A$、蔬菜包$B$、蔬菜包$C$的数量分别为$2x,5x,4x$，则每包蔬菜包$A$的成本为$2b$，由题意，得：<br>$4\\%\\cdot 2b\\cdot 2x+6\\%\\cdot a\\cdot 5x+4\\%\\cdot b\\cdot 4x=(a\\cdot 5x+b\\cdot 4x+2b\\cdot 2x)\\cdot 5\\%$，<br>整理，得：$0.05a=0.08b$，<br>∴$a:b=8:5$；<br>即：每包蔬菜包$B$与每包蔬菜包$C$的成本之比为$8:5$；<br>故答案为：$8:5$．"
   },
   {
     "id": "ch10_4_t_q18",
@@ -164882,11 +164882,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "古语说：“春眠不觉晓”，每到初春时分，想必有不少人变得嗜睡，而且睡醒后精神不佳．我们可以在饮食方面进行防治，比如以下食物可防治春困：香椿、大蒜、韭菜、山药、麦片．春天即将来临时，某商人抓住商机，购进甲、乙、丙三种麦片，已知销售每袋甲种麦片的利润率为$10%$，每袋乙种麦片的利润率为$20%$，每袋丙种麦片的利润率为$30%$，当售出的甲、乙、丙三种麦片的袋数之比为$1:3:1$时，商人得到的总利润率为$22%$；当售出的甲、乙、丙三种变片的袋数之比为$3:2:1$时，商人得到的总利润率为$20%$：那么当售出的甲、乙、丙三种麦片的袋数之比为$2:3:4$时，这个商人得到的总利润率为",
+    "stem": "古语说：“春眠不觉晓”，每到初春时分，想必有不少人变得嗜睡，而且睡醒后精神不佳．我们可以在饮食方面进行防治，比如以下食物可防治春困：香椿、大蒜、韭菜、山药、麦片．春天即将来临时，某商人抓住商机，购进甲、乙、丙三种麦片，已知销售每袋甲种麦片的利润率为$10\\%$，每袋乙种麦片的利润率为$20\\%$，每袋丙种麦片的利润率为$30\\%$，当售出的甲、乙、丙三种麦片的袋数之比为$1:3:1$时，商人得到的总利润率为$22\\%$；当售出的甲、乙、丙三种麦片的袋数之比为$3:2:1$时，商人得到的总利润率为$20\\%$：那么当售出的甲、乙、丙三种麦片的袋数之比为$2:3:4$时，这个商人得到的总利润率为 ______ ．",
     "options": [],
-    "answer": "$25%$",
-    "analysis": "设甲、乙、丙三种蜂蜜的进价分别为$a$、$b$、$c$，丙蜂蜜售出瓶数为$cx$，则当售出的甲、乙、丙蜂蜜瓶数之比为$1:3:1$时，甲、乙蜂蜜售出瓶数分别为$ax$、$3bx$；当售出的甲、乙、丙蜂蜜瓶数之比为$3:2:1$时，甲、乙蜂蜜售出瓶数分别为$3ax$、$2bx$；列出方程，解方程求出$\\begin{cases} b=2a \\\\ c=3a \\end{cases}$，即可得出结果．<br>本题考查了利用三元一次方程组解决实际问题，正确理解题意设出未知数，列出方程组是解题的关键．",
-    "detail": "解：设甲、乙、丙三种麦片的进价分别为$a$、$b$、$c$，丙麦片售出袋数为$cx$，<br>由题意得：$\\begin{cases} \\frac{10%ax+3\\times 20%bx+30%cx}{ax+3bx+cx}=22% \\\\ \\frac{3\\times 10%ax+2\\times 20%bx+30%cx}{3ax+2bx+cx}=20% \\end{cases}$，<br>解得：$\\begin{cases} b=2a \\\\ c=3a \\end{cases}$，<br>$\\therefore\\frac{2\\times 10%ax+3\\times 20%bx+4\\times 30%cx}{2ax+3bx+4cx}=\\frac{0.2a+1.2a+3.6a}{2a+6a+12a}=\\frac{5}{20}=25%$，<br>故答案为：$25%$．"
+    "answer": "$25\\%$",
+    "analysis": "设甲、乙、丙三种麦片每袋的进价分别为$a$、$b$、$c$，在各组销售比例中设每份的袋数为$x$，则当售出的甲、乙、丙三种麦片袋数之比为$1:3:1$时，售出袋数分别为$x$、$3x$、$x$；当售出袋数之比为$3:2:1$时，售出袋数分别为$3x$、$2x$、$x$；根据总利润率列出方程组求出$\\begin{cases} b=2a \\\\ c=3a \\end{cases}$，再代入袋数之比为$2:3:4$的情况计算总利润率即可．<br>本题考查了利用三元一次方程组解决实际问题，正确理解题意设出未知数，列出方程组是解题的关键．",
+    "detail": "解：设甲、乙、丙三种麦片每袋的进价分别为$a$、$b$、$c$，在各组销售比例中设每份的袋数为$x$，<br>由题意得：$\\begin{cases} \\frac{10\\%ax+3\\times 20\\%bx+30\\%cx}{ax+3bx+cx}=22\\% \\\\ \\frac{3\\times 10\\%ax+2\\times 20\\%bx+30\\%cx}{3ax+2bx+cx}=20\\% \\end{cases}$，<br>解得：$\\begin{cases} b=2a \\\\ c=3a \\end{cases}$，<br>$\\therefore\\frac{2\\times 10\\%ax+3\\times 20\\%bx+4\\times 30\\%cx}{2ax+3bx+4cx}=\\frac{0.2a+1.2a+3.6a}{2a+6a+12a}=\\frac{5}{20}=25\\%$，<br>故答案为：$25\\%$．"
   },
   {
     "id": "ch10_4_t_q19",
@@ -164902,7 +164902,7 @@ window.QUESTION_BANK = [
     "stem": "中国的元旦，距今已有 3000 多年的历史，“元旦 ”一词 最早出现于《晋书》．“元旦节 ”前夕，某超市分别以每袋 30元、20 元、10 元的价格购进腊排骨、腊香肠、腊肉各若干，由于该食品均是真空包装，只能成袋出售，每袋的售价分别为 50 元、40 元、20 元，元旦节当天卖出三种年货若干袋，元月2日腊排骨卖出的数量是第一天腊排骨卖出数量的 3 倍，腊香肠卖出的数量是第一天腊香肠卖出数量的 2 倍，腊肉卖出的数量是第一天腊肉卖出数量的4倍；元月3日卖出的腊排骨的数量是这三天卖出腊排骨的总数量的$\\frac{1}{5}$ ，卖出腊香肠的数量是前两天卖出腊香肠数量和的$\\frac{4}{3}$，卖出腊肉的数量是第二天卖出腊肉数量的一半．若第三天三种年货的销售总额比第一天三种年货销售总额多1600元，这三天三种年货的销售总额为9350元，则这三天销售的腊排骨和腊肉两种年货的利润之比为 ______ ．",
     "options": [],
     "answer": "$15∶14$",
-    "analysis": "设元旦节当天三种年货腊排骨、腊香肠、腊肉的数量分别是$x$、$y$、$z$袋，则元月2日的数量分别为$3x$，$2y$，$4z$袋，元月3日为$x$，$4y$，$2z$袋，根据“第三天三种年货的销售总额比第一天三种年货销售总额多1600元，这三天三种年货的销售总额为9350元”建立方程组$\\begin{cases} 40\\cdot 3y+20z=1600 \\\\ 50\\cdot 5x+40\\cdot 7y+20\\cdot 7z=9350 \\end{cases}$，化简得到$56y-25x=185$，可求出$x$，$y$，$z$的值，进而利用利润=（售价$-$成本）$\\times$数量即可求解．本题考查了销售中的利润问题，灵活运用方程思想，本题通过设设元旦节当天三种年货的数量分别是$x$、$y$、$z$，根据题意算出元月2日，元月3日的销售量，得出方程组是解题关键．",
+    "analysis": "设元旦节当天三种年货腊排骨、腊香肠、腊肉的数量分别是$x$、$y$、$z$袋，则元月2日的数量分别为$3x$，$2y$，$4z$袋，元月3日为$x$，$4y$，$2z$袋，根据“第三天三种年货的销售总额比第一天三种年货销售总额多1600元，这三天三种年货的销售总额为9350元”建立方程组$\\begin{cases} 40\\cdot 3y+20z=1600 \\\\ 50\\cdot 5x+40\\cdot 7y+20\\cdot 7z=9350 \\end{cases}$，化简得到$56y-25x=185$，可求出$x$，$y$，$z$的值，进而利用利润=（售价$-$成本）$\\times$数量即可求解．本题考查了销售中的利润问题，灵活运用方程思想，本题通过设元旦节当天三种年货的数量分别是$x$、$y$、$z$，根据题意算出元月2日，元月3日的销售量，得出方程组是解题关键．",
     "detail": "解：设元旦节当天三种年货腊排骨、腊香肠、腊肉的数量分别是$x$、$y$、$z$袋$(x$、$y$、$z$均为正整数），<br>由题意可得，$\\begin{cases} 50x+40\\cdot 4y+20\\cdot 2z-(50x+40y+20z)=1600 \\\\ 50(x+3x+x)+40(y+2y+4y)+20(z+4z+2z)=9350 \\end{cases}$<br>$\\begin{cases} 40\\cdot 3y+20z=1600 \\\\ 50\\cdot 5x+40\\cdot 7y+20\\cdot 7z=9350 \\end{cases}$，<br>整理得$\\begin{cases} 6y+z=80 \\\\ 25x+28y+14z=935 \\end{cases}$，<br>解得$56y-25x=185$，<br>∴$56y=185+25x$<br>∵$x$、$y$、$z$均为正整数，<br>∴$25x$的个位数是$0$或5<br>∴$185+25x$的个位数是5或$0$<br>∵$56y=185+25x$<br>∴$y=5$时，$x=\\frac{19}{5}$，不合题意，舍去；<br>$y=10$时，$x=15$，$z=20$；<br>$y=15$时，$x=\\frac{131}{5}$，不合题意，舍去；<br>$……$<br>则$y=10$，$x=15$，$z=20$，<br>$\\therefore$腊排骨利润为：$(50-30)\\times 5\\times 15=1500$（元）<br>腊肉利润为：$(20-10)\\times 7\\times 20=1400$（元），<br>∴$1500∶1400=15∶14$<br>故答案为：$15∶14$"
   },
   {
@@ -164916,11 +164916,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题、三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "春节期间，为迎接“新春大庙会”的到来，重庆某商家推出了两款具有重庆特色的伴手礼盒，分别是重庆坝坝茶和千年非遗荣昌陶．其中，坝坝茶的售价为$200$元一盒，荣昌陶的售价为$300$元一盒．已知在$1$月份商家技售价销售两款商品共$300$件，且销售额不低于$85000$元．<br>（1）求1月份至多卖出坝坝茶多少盒？<br>（2）随着春节即将结束，$2$月份商家推出了促销活动．在$1$月份的售价基础上，每盒坝坝茶的售价降低$a%$，每盒荣昌陶进行九折促销活动．现已知$2$月份坝坝茶的销售额为$56000$元．荣昌陶的销售额为$67500$元，而两款伴手礼盒的总销量相较$1$月份增长了$1$倍，求$a$的值．",
+    "stem": "春节期间，为迎接“新春大庙会”的到来，重庆某商家推出了两款具有重庆特色的伴手礼盒，分别是重庆坝坝茶和千年非遗荣昌陶．其中，坝坝茶的售价为$200$元一盒，荣昌陶的售价为$300$元一盒．已知在$1$月份商家按售价销售两款商品共$300$件，且销售额不低于$85000$元．<br>（1）求1月份至多卖出坝坝茶多少盒？<br>（2）随着春节即将结束，$2$月份商家推出了促销活动．在$1$月份的售价基础上，每盒坝坝茶的售价降低$a\\%$，每盒荣昌陶进行九折促销活动．现已知$2$月份坝坝茶的销售额为$56000$元．荣昌陶的销售额为$67500$元，而两款伴手礼盒的总销量相较$1$月份增长了$1$倍，求$a$的值．",
     "options": [],
     "answer": "（1）1月份至多卖出坝坝茶$50$盒<br>（2）$a=20$",
-    "analysis": "本题考查了一元一次不等式以及三元一次方程组的应用；<br>（1）设1月份卖出坝坝茶$x$盒，荣昌陶$(300-x)$盒，根据题意1月份总销售额至少为$85000$元，列出一元一次不等式，解不等式，即可求解；<br>（2）2月份的促销中，坝坝茶每盒售价变为$200(1-a%)$元，荣昌陶每盒售价变为$300\\times 0.9=270$元，设2月份卖出坝坝茶$x$盒，荣昌陶$y$盒，根据题意可得$\\begin{cases} 200(1-a%)x=56000 \\\\ 270y=67500 \\\\ x+y=600 \\end{cases}$，解方程组，即可求解．",
-    "detail": "（1）解：设1月份卖出坝坝茶$x$盒，荣昌陶$(300-x)$盒．<br>根据题目描述，1月份总销售额至少为$85000$元，即$200x+300(300-x)\\ge 85000$．<br>化简得到$200x+90000-300x\\ge 85000$，<br>即$-100x\\ge -5000$，<br>解得：$x\\le 50$．<br>答：1月份至多卖出坝坝茶$50$盒．<br>（2）2月份的促销中，坝坝茶每盒售价变为$200(1-a%)$元，荣昌陶每盒售价变为$300\\times 0.9=270$元．<br>设2月份卖出坝坝茶$x$盒，荣昌陶$y$盒，根据2月份总销量相较1月份增长了1倍，即$x+y=600$．<br>根据2月份的销售数据，可建立方程组<br>$\\begin{cases} 200(1-a%)x=56000① \\\\ 270y=67500② \\\\ x+y=600③ \\end{cases}$<br>由②可得$y=\\frac{67500}{270}=250$．<br>由于$x+y=600$，得到$x=600-250=350$．<br>将$x=350$代入方程①中解出$a$的值：$200(1-a%)\\times 350=56000$，<br>即$(1-a%)=\\frac{56000}{200\\times 350}=0.8$．<br>解得$a=20$．"
+    "analysis": "本题考查了一元一次不等式以及三元一次方程组的应用；<br>（1）设1月份卖出坝坝茶$x$盒，荣昌陶$(300-x)$盒，根据题意1月份总销售额至少为$85000$元，列出一元一次不等式，解不等式，即可求解；<br>（2）2月份的促销中，坝坝茶每盒售价变为$200(1-a\\%)$元，荣昌陶每盒售价变为$300\\times 0.9=270$元，设2月份卖出坝坝茶$x$盒，荣昌陶$y$盒，根据题意可得$\\begin{cases} 200(1-a\\%)x=56000 \\\\ 270y=67500 \\\\ x+y=600 \\end{cases}$，解方程组，即可求解．",
+    "detail": "（1）解：设1月份卖出坝坝茶$x$盒，荣昌陶$(300-x)$盒．<br>根据题目描述，1月份总销售额至少为$85000$元，即$200x+300(300-x)\\ge 85000$．<br>化简得到$200x+90000-300x\\ge 85000$，<br>即$-100x\\ge -5000$，<br>解得：$x\\le 50$．<br>答：1月份至多卖出坝坝茶$50$盒．<br>（2）2月份的促销中，坝坝茶每盒售价变为$200(1-a\\%)$元，荣昌陶每盒售价变为$300\\times 0.9=270$元．<br>设2月份卖出坝坝茶$x$盒，荣昌陶$y$盒，根据2月份总销量相较1月份增长了1倍，即$x+y=600$．<br>根据2月份的销售数据，可建立方程组<br>$\\begin{cases} 200(1-a\\%)x=56000① \\\\ 270y=67500② \\\\ x+y=600③ \\end{cases}$<br>由②可得$y=\\frac{67500}{270}=250$．<br>由于$x+y=600$，得到$x=600-250=350$．<br>将$x=350$代入方程①中解出$a$的值：$200(1-a\\%)\\times 350=56000$，<br>即$(1-a\\%)=\\frac{56000}{200\\times 350}=0.8$．<br>解得$a=20$．"
   },
   {
     "id": "ch10_4_t_q21",
@@ -164933,11 +164933,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "其他问题(二元一次方程组的应用)、三元一次方程组的应用",
     "chapter": "10.4 三元一次方程组的解法",
-    "stem": "合肥市某中学学生张强到某服装商场进行社会调查，了解到该商场为了激励营业员的工作积极性，实行“月总收入＝基本工资$+$计件奖金”的方法（即营业员月总收入由基本工资和计件金两部分构成），并获得如下信息：<br>营业员$A$：月销售件数$200$件，月总收入$4500$元；<br>营业员$B$：月销售件数$300$件，月总收入$5000$元．<br>假设营业员的月基本工资为$x$元，销售每件服装奖励$y$元．<br>（1）求$x$、$y$的值；<br>（2）商场为了多销售服装，对顾客推荐一种购买方式：如果购买甲服装$3$件，乙服装$2$件，丙服装$1$件共需$1500$元；如果购买甲服装$1$件，乙服装$2$件，丙服装$3$件共需$1620$元．某顾客想购买甲、乙、丙服装各一件，共需多少元？",
+    "stem": "合肥市某中学学生张强到某服装商场进行社会调查，了解到该商场为了激励营业员的工作积极性，实行“月总收入＝基本工资$+$计件奖金”的方法（即营业员月总收入由基本工资和计件奖金两部分构成），并获得如下信息：<br>营业员$A$：月销售件数$200$件，月总收入$4500$元；<br>营业员$B$：月销售件数$300$件，月总收入$5000$元．<br>假设营业员的月基本工资为$x$元，销售每件服装奖励$y$元．<br>（1）求$x$、$y$的值；<br>（2）商场为了多销售服装，对顾客推荐一种购买方式：如果购买甲服装$3$件，乙服装$2$件，丙服装$1$件共需$1500$元；如果购买甲服装$1$件，乙服装$2$件，丙服装$3$件共需$1620$元．某顾客想购买甲、乙、丙服装各一件，共需多少元？",
     "options": [],
     "answer": "（1）$\\begin{cases} x=3500 \\\\ y=5 \\end{cases}$<br>（2）$780$元",
     "analysis": "（1）设营业员的月基本工资为$x$元，销售每件服装奖励$y$元，根据题意列出二元一次方程组，解方程组即可求解；<br>（2）设购买一件甲服装需要$a$元，购买一件乙服装需要$b$元，购买一件丙服装需要$c$元，根据题意列出三元一次方程组，得出$a+b+c=780$，即可求解．",
-    "detail": "（1）解：设营业员的月基本工资为$x$元，销售每件服装奖励$y$元，<br>根据题意得：$\\begin{cases} x+200y=4500 \\\\ x+300y=5000 \\end{cases}$，<br>$\\begin{cases} x=3500 \\\\ y=5 \\end{cases}$，<br>（2）解：设购买一件甲服装需要$a$元，购买一件乙服装需要$b$元，购买一件丙服装需要$c$元，<br>根据题意得：$\\begin{cases} 3a+2b+c=1500 \\\\ a+2b+3c=1620 \\end{cases}$，<br>$(①+②)\\div 4$，得：$a+b+c=780$．<br>答：购买甲、乙、丙服装各一件共需$780$元．"
+    "detail": "（1）解：设营业员的月基本工资为$x$元，销售每件服装奖励$y$元，<br>根据题意得：$\\begin{cases} x+200y=4500 \\\\ x+300y=5000 \\end{cases}$，<br>$\\begin{cases} x=3500 \\\\ y=5 \\end{cases}$，<br>（2）解：设购买一件甲服装需要$a$元，购买一件乙服装需要$b$元，购买一件丙服装需要$c$元，<br>根据题意得：$\\begin{cases} 3a+2b+c=1500① \\\\ a+2b+3c=1620② \\end{cases}$，<br>$(①+②)\\div 4$，得：$a+b+c=780$．<br>答：购买甲、乙、丙服装各一件共需$780$元．"
   },
   {
     "id": "ch10_4_t_q22",
@@ -165020,7 +165020,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了不等式的意义；根据限速牌的实际意义：速度不超过50$km/h$，即可得到不等式；",
-    "detail": "限速牌的实际意义 ：速度不超过50$km/h$，<br>$\\therefore x\\le 50$，<br>故选：B；故选：B．"
+    "detail": "限速牌的实际意义 ：速度不超过50$km/h$，<br>$\\therefore x\\le 50$，<br>故选：B．"
   },
   {
     "id": "ch11_1_1_b_q4",
@@ -165076,7 +165076,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$29\\le x\\le 44$",
     "analysis": "此题考查了不等式的应用，根据题意正确列出不等式即可．",
-    "detail": "解：∵小明中午$11:50$在订餐软件下单订餐，立即送出，在$12:19\\sim 12:34$送达，<br>∴小明接到餐的时长$x$（分钟）用不等式表示为$29\\le x\\le 44$，<br>故答案为；$29\\le x\\le 44$"
+    "detail": "解：∵小明中午$11:50$在订餐软件下单订餐，立即送出，在$12:19\\sim 12:34$送达，<br>∴小明接到餐的时长$x$（分钟）用不等式表示为$29\\le x\\le 44$，<br>故答案为：$29\\le x\\le 44$"
   },
   {
     "id": "ch11_1_1_b_q7",
@@ -165313,7 +165313,7 @@ window.QUESTION_BANK = [
     "chapter": "11.1.1 不等式及其解集",
     "stem": "在$-4$，$-2$，$-1$，0，1，3中，是不等式$x+5\\gt 3$的解的有 ______ ，是不等式$3x\\lt 5$的解的有 ______ ．",
     "options": [],
-    "answer": "$-1$，0，1，3     $-4$，$-2$，$-1$，0，1",
+    "answer": "$-1$，0，1，3；$-4$，$-2$，$-1$，0，1",
     "analysis": "本题考查了不等式的解的定义，将各数分别代入不等式检验左右两边是否满足不等关系即可．",
     "detail": "分别代入即可，<br>故答案为：$-1$，0，1，3        $-4$，$-2$，$-1$，0，1"
   },
@@ -165345,7 +165345,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "在数轴上表示不等式的解集",
     "chapter": "11.1.1 不等式及其解集",
-    "stem": "数轴上表示解集→由数轴得出解集某个关于x的不等式的解集在数轴上的表示如图所示，这个不等式的解集是 ______ ．<br><img src=\"assets/images/ch11_1_1_b_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "某个关于x的不等式的解集在数轴上的表示如图所示，这个不等式的解集是 ______ ．<br><img src=\"assets/images/ch11_1_1_b_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$x\\ge -2$",
     "analysis": "本题考查的是在数轴上表示不等式的解集，根据不等式的解集在数轴上的表示方法即可得出结论．",
@@ -165357,12 +165357,12 @@ window.QUESTION_BANK = [
     "origNumber": 21,
     "sectionNumber": 21,
     "grade": "初一",
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "容易",
     "knowledge": "不等式的定义",
     "chapter": "11.1.1 不等式及其解集",
-    "stem": "判断下列各式哪些是等式，哪些是不等式，哪些既不是等式也不是不等式．<br>① x＋y；② 3x＞7；③ 5＝2x＋3；④ x$^{2}$＞0；⑤ 2x－3y＝1；⑥ 52；⑦ 2＞3.",
+    "stem": "判断下列各式哪些是等式，哪些是不等式，哪些既不是等式也不是不等式．<br>① $x+y$；② $3x\\gt 7$；③ $5=2x+3$；④ $x^{2}\\gt 0$；⑤ $2x-3y=1$；⑥ $52$；⑦ $2\\gt 3$．",
     "options": [],
     "answer": "等式有③⑤，不等式有②④⑦，既不是等式也不是不等式的有①⑥.",
     "analysis": "本题考查了等式与不等式的概念，用等号连接表示相等关系的式子是等式，用不等号连接表示不等关系的式子是不等式，据此逐一判断即可．",
@@ -165533,7 +165533,7 @@ window.QUESTION_BANK = [
     "stem": "用不等式表示下列数量之间的关系：<br>（1）哥哥存款x元，弟弟存款y元，兄弟二人的存款总数少于2000元；<br>（2）长为$a+5$，宽为$a-3$的长方形的面积小于边长为$a+2$的正方形的面积；<br>（3）一列动车有n节车厢，每节车厢有100个座位．在五一期间，这列动车上有m个人，其中有一些人没有座位．",
     "options": [],
     "answer": "（1）$x+y\\lt 2000$<br>（2）$(a+5)(a-3)\\lt (a+2)^{2}$<br>（3）$100n\\lt m$",
-    "analysis": "本题重点考查根据实际问题列不等关系<br>（1）根据题意直接列出不等式即可．<br>（2）根据长方形以及正方形的面积列出不等式即可．<br>（3）根据总座位数为$100n$，以及有一些人没有座位即人数大于座位上列出不等式即可．",
+    "analysis": "本题重点考查根据实际问题列不等关系<br>（1）根据题意直接列出不等式即可．<br>（2）根据长方形以及正方形的面积列出不等式即可．<br>（3）根据总座位数为$100n$，以及有一些人没有座位即人数大于座位数列出不等式即可．",
     "detail": "（1）解：根据题意可知：$x+y\\lt 2000$<br>（2）解：根据题意可知：$(a+5)(a-3)\\lt (a+2)^{2}$<br>（3）解：根据题意可知：$100n\\lt m$"
   },
   {
@@ -165765,7 +165765,7 @@ window.QUESTION_BANK = [
     "stem": "不等式$x+3\\le 4$的解集是 ______ .",
     "options": [],
     "answer": "$x\\le 1$",
-    "analysis": "先移项，再合并同类型，即可得到不等式的解集．",
+    "analysis": "先移项，再合并同类项，即可得到不等式的解集．",
     "detail": "解：$x+3\\le 4$,<br>移项：$x\\le 4-3$,<br>合并同类项：$x\\le 1$,<br>故答案为：$x\\le 1$．"
   },
   {
@@ -165849,7 +165849,7 @@ window.QUESTION_BANK = [
     "chapter": "11.1.1 不等式及其解集",
     "stem": "在数轴上表示下列不等式的解集．<br>（1）$x\\gt 2.5$；<br>（2）$x+3\\gt 0$；<br>（3）$2x\\lt -4$．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）作图见解析<br>（3）作图见解析",
+    "answer": "（1）数轴表示如图：<br><img src=\"assets/images/ch11_1_1_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$x\\gt -3$，数轴表示如图：<br><img src=\"assets/images/ch11_1_1_g_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）$x\\lt -2$，数轴表示如图：<br><img src=\"assets/images/ch11_1_1_g_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "analysis": "本题考查的是解不等式，以及在数轴上表示解集，<br>（1）将解集在数轴上表示出来即可；<br>（2）先解不等式，再将解集在数轴上表示出来即可；<br>（3）先解不等式，再将解集在数轴上表示出来即可．",
     "detail": "（1）$x\\gt 2.5$的解集在数轴上表示如下图：<img src=\"assets/images/ch11_1_1_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）$x+3\\gt 0$的解集为$x\\gt -3$，在数轴上表示如下图：<img src=\"assets/images/ch11_1_1_g_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）$2x\\lt -4$的解集为$x\\lt -2$，在数轴上表示如下图：<img src=\"assets/images/ch11_1_1_g_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -165933,7 +165933,7 @@ window.QUESTION_BANK = [
     "stem": "在下列数学表达式中，属于不等式的是 ______ ．<br>①$-3\\lt 0$；②$a+b$；③$x=3$；④$x+2\\gt y+3$．",
     "options": [],
     "answer": "①④",
-    "analysis": "本题主要考查了不等式的定义，由不等号<$(、\\gt 、\\ge 、\\le 、\\neq)$连接的式子叫不等式，据此进行判断，熟练掌握不等式的定义是解题的关键．",
+    "analysis": "本题主要考查了不等式的定义，由不等号（$\\lt 、\\gt 、\\ge 、\\le 、\\neq$）连接的式子叫不等式，据此进行判断，熟练掌握不等式的定义是解题的关键．",
     "detail": "解：①$-3\\lt 0$是不等式；<br>②$a+b$不是不等式；<br>③$x=3$不是不等式；<br>④$x+2\\gt y+3$是不等式．<br>故答案为：①④．"
   },
   {
@@ -165951,7 +165951,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "②③④⑥",
     "analysis": "根据不等式的定义判断即可．",
-    "detail": "解：①a（b+c）=ab+ac是等式；<br>②-2＜0是用不等号连接的式子，故是不等式；<br>③x≠5是用不等号连接的式子，故是不等式；<br>④2a＞b+1是用不等号连接的式子，故是不等式；<br>⑤x$^{2}$-2xy+y$^{2}$是代数式；<br>⑥2x-3＞6是用不等号连接的式子，故是不等式，<br>故答案为：②③④⑥．"
+    "detail": "解：①$a(b+c)=ab+ac$是等式；<br>②$-2\\lt 0$是用不等号连接的式子，故是不等式；<br>③$x\\neq 5$是用不等号连接的式子，故是不等式；<br>④$2a\\gt b+1$是用不等号连接的式子，故是不等式；<br>⑤$x^{2}-2xy+y^{2}$是代数式；<br>⑥$2x-3\\gt 6$是用不等号连接的式子，故是不等式，<br>故答案为：②③④⑥．"
   },
   {
     "id": "ch11_1_1_t_q6",
@@ -165998,11 +165998,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "不等式的定义",
     "chapter": "11.1.1 不等式及其解集",
-    "stem": "用适当的符号表示下列关系：<br>（1）x的$\\frac{1}{3}$与x的2倍的和是非正数；<br>（2）一枚炮弹的杀伤半径不小于300米；<br>（3）三件上衣与四条长裤的总价钱不高于268元；<br>（4）明天下雨的可能性不小于$70%$；<br>（5）小明的体重不比小刚轻．",
+    "stem": "用适当的符号表示下列关系：<br>（1）x的$\\frac{1}{3}$与x的2倍的和是非正数；<br>（2）一枚炮弹的杀伤半径不小于300米；<br>（3）三件上衣与四条长裤的总价钱不高于268元；<br>（4）明天下雨的可能性不小于$70\\%$；<br>（5）小明的体重不比小刚轻．",
     "options": [],
-    "answer": "（1）$\\frac{1}{3}x+2x\\le 0$<br>（2）设炮弹的杀伤半径为r，则应有$r\\ge 300$<br>（3）设每件上衣为a元，每条长裤是b元，应有$3a+4b\\le 268$<br>（4）用P表示明天下雨的可能性，则有$P\\ge 70%$<br>（5）设小明的体重为a千克，小刚的体重为b千克，则应有$a\\ge b$",
+    "answer": "（1）$\\frac{1}{3}x+2x\\le 0$<br>（2）设炮弹的杀伤半径为r，则应有$r\\ge 300$<br>（3）设每件上衣为a元，每条长裤是b元，应有$3a+4b\\le 268$<br>（4）用P表示明天下雨的可能性，则有$P\\ge 70\\%$<br>（5）设小明的体重为a千克，小刚的体重为b千克，则应有$a\\ge b$",
     "analysis": "（1）非正数用“$\\le 0$”表示；<br>（2）、（4）不小于就是大于等于，用“≥”来表示；<br>（3）不高于就是等于或低于，用“≤”表示；<br>（5）不比小刚轻，就是与小刚一样重或者比小刚重．用“≥”表示．",
-    "detail": "（1）$\\frac{1}{3}x+2x\\le 0$；<br>（2）设炮弹的杀伤半径为r，则应有$r\\ge 300$；<br>（3）设每件上衣为a元，每条长裤是b元，应有$3a+4b\\le 268$；<br>（4）用P表示明天下雨的可能性，则有$P\\ge 70%$；<br>（5）设小明的体重为a千克，小刚的体重为b千克，则应有$a\\ge b$．"
+    "detail": "（1）$\\frac{1}{3}x+2x\\le 0$；<br>（2）设炮弹的杀伤半径为r，则应有$r\\ge 300$；<br>（3）设每件上衣为a元，每条长裤是b元，应有$3a+4b\\le 268$；<br>（4）用P表示明天下雨的可能性，则有$P\\ge 70\\%$；<br>（5）设小明的体重为a千克，小刚的体重为b千克，则应有$a\\ge b$．"
   },
   {
     "id": "ch11_1_1_t_q9",
@@ -166046,7 +166046,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "由移项，系数化为1即可得到答案．",
-    "detail": "解：∵$2x+1\\lt 3$，<br>∴$2x\\lt 2$，<br>∴$x\\lt 1$，<br>∴$-3$是不等式$2x+1\\lt 3$的一个解；<br>故选择：C．故选：C．"
+    "detail": "解：∵$2x+1\\lt 3$，<br>∴$2x\\lt 2$，<br>∴$x\\lt 1$，<br>∴$-3$是不等式$2x+1\\lt 3$的一个解；<br>故选：C．"
   },
   {
     "id": "ch11_1_1_t_q11",
@@ -166068,7 +166068,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "因为$x-2\\gt 2x$，所以-2＞x，找到小于-2的数的个数",
-    "detail": "解：因为$x-2\\gt 2x$，所以-2＞x，所以满足要求的有$-4,-\\frac{10}{3},-3$<br>三个故选：C．"
+    "detail": "解：因为$x-2\\gt 2x$，所以-2＞x，所以满足要求的有$-4,-\\frac{10}{3},-3$<br>三个，<br>故选：C．"
   },
   {
     "id": "ch11_1_1_t_q12",
@@ -166081,16 +166081,16 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "不等式的解集",
     "chapter": "11.1.1 不等式及其解集",
-    "stem": "在下列所表示的不等式的解集中，不包括–5的是（　　）",
+    "stem": "在下列所表示的不等式的解集中，不包括$-5$的是（　　）",
     "options": [
-      "A. x≤–4",
-      "B. x≥–5",
-      "C. x≤–6",
-      "D. x≥–7"
+      "A. $x\\le -4$",
+      "B. $x\\ge -5$",
+      "C. $x\\le -6$",
+      "D. $x\\ge -7$"
     ],
     "answer": "C",
     "analysis": "根据各选项中不等式的解集判断即可.",
-    "detail": "A，∵–5<–4，∴x≤–4包括–5；<br>B，∵–5=–5，∴x≥–5包括–5；<br>C，∵–5＞–6，∴x≤–6不包括–5；<br>D，∵–5＞–7，∴x≥–7包括–5；<br>故选：C．"
+    "detail": "A，∵$-5\\lt -4$，∴$x\\le -4$包括$-5$；<br>B，∵$-5=-5$，∴$x\\ge -5$包括$-5$；<br>C，∵$-5\\gt -6$，∴$x\\le -6$不包括$-5$；<br>D，∵$-5\\gt -7$，∴$x\\ge -7$包括$-5$；<br>故选：C．"
   },
   {
     "id": "ch11_1_1_t_q13",
@@ -166194,7 +166194,7 @@ window.QUESTION_BANK = [
     "stem": "不等式$3m\\ge -6$的解集为 ______ ．",
     "options": [],
     "answer": "$m\\ge -2$",
-    "analysis": "先移项，再化系数为1即可．",
+    "analysis": "两边同时除以3（系数化为1）即可．",
     "detail": "解：系数化为1得$m\\ge -2$．<br>故答案为：$m\\ge -2$．"
   },
   {
@@ -166211,7 +166211,7 @@ window.QUESTION_BANK = [
     "stem": "不等式$3x\\le 6$的解集是 ______ ．",
     "options": [],
     "answer": "$x\\le 2$",
-    "analysis": "通过去分母、去括号、移项、合并同类项，系数化成$1$这些步骤即可求解．",
+    "analysis": "两边同时除以3（系数化为1）即可求解．",
     "detail": "解：系数化为$1$，得：$x\\le 2$，<br>∴不等式$3x\\le 6$的解集是$x\\le 2$．<br>故答案为：$x\\le 2$．"
   },
   {
@@ -166271,14 +166271,14 @@ window.QUESTION_BANK = [
     "origNumber": 22,
     "sectionNumber": 68,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "在数轴上表示不等式的解集",
     "chapter": "11.1.1 不等式及其解集",
-    "stem": "下图分别是三个不等式解集在数轴上的表示，请分别写出这三个不等式的解集：<br>（1）<img src=\"assets/images/ch11_1_1_t_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）<img src=\"assets/images/ch11_1_1_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）<img src=\"assets/images/ch11_1_1_t_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）           （2）           （3）",
+    "stem": "下图分别是三个不等式解集在数轴上的表示，请分别写出这三个不等式的解集：<br>（1）<img src=\"assets/images/ch11_1_1_t_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）<img src=\"assets/images/ch11_1_1_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）<img src=\"assets/images/ch11_1_1_t_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1） ______ ；（2） ______ ；（3） ______ ．",
     "options": [],
-    "answer": "$x\\lt -1$ $x\\ge -2$ $x\\le 6$",
+    "answer": "$x\\lt -1$；$x\\ge -2$；$x\\le 6$",
     "analysis": "根据数轴写出三个不等式的解集即可．",
     "detail": "解：（1）不等式的解集为$x\\lt -1$；<br>故答案为：$x\\lt -1$；<br>（2）不等式的解集为$x\\ge -2$；<br>故答案为：$x\\ge -2$；<br>（3）不等式的解集为$x\\le 6$．<br>故答案为：$x\\le 6$．"
   },
@@ -166341,7 +166341,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查不等式的性质，解题的关键是熟练掌握不等式的基本性质．根据不等式性质结合取特殊值逐项判断即可．",
-    "detail": "解：∵$m\\gt n$，<br>$\\therefore m+3\\gt n+3\\gt n\\gt n-3$，故A正确，符合题意；<br>若$m=3,n=-1$，则$m-3=0\\gt n=-1$，故B错误，不符合题意；<br>若$m=3,n=-1$，则$m-3=0\\lt n+3=2$，故C错误，不符合题意；<br>若$m=3,n=-1$，则$n+3=2\\lt m=3$，故D错误，不符合题意；<br>故选：A．"
+    "detail": "解：∵$m\\gt n$，<br>$\\therefore m+3\\gt n+3\\gt n\\gt n-3$，故A正确，符合题意；<br>若$m=3,n=2$，则$m-3=0\\lt n=2$，故B错误，不符合题意；<br>若$m=3,n=-1$，则$m-3=0\\lt n+3=2$，故C错误，不符合题意；<br>若$m=3,n=-1$，则$n+3=2\\lt m=3$，故D错误，不符合题意；<br>故选：A．"
   },
   {
     "id": "ch11_1_2_b_q3",
@@ -166457,8 +166457,8 @@ window.QUESTION_BANK = [
     "stem": "已知不等式$3x\\le -6$，两边同时除以3得 ______ ．",
     "options": [],
     "answer": "$x\\le -2$",
-    "analysis": "不等式的两边都除以2，不等号的方向不变，从而可得答案.",
-    "detail": "解：不等式$3x\\le ﹣6$，两边同时除以3得：<br>$x\\le -2$，<br>故答案为：$x\\le -2$"
+    "analysis": "不等式的两边都除以3，不等号的方向不变，从而可得答案.",
+    "detail": "解：不等式$3x\\le -6$，两边同时除以3得：<br>$x\\le -2$，<br>故答案为：$x\\le -2$"
   },
   {
     "id": "ch11_1_2_b_q9",
@@ -166500,12 +166500,12 @@ window.QUESTION_BANK = [
     "origNumber": 11,
     "sectionNumber": 11,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "不等式的性质",
     "chapter": "11.1.2 不等式的性质",
-    "stem": "用“＜”或“＞”填空．<br>若$a\\gt b$，且$c\\neq 0$，则：<br>（1）$-a____-b$<br>（2）$\\frac{a}{c^{2}}$______$\\frac{b}{c^{2}}$<br>（3）$c-a____c-b$<br>（4）$2a____a+b$",
+    "stem": "用“＜”或“＞”填空．<br>若$a\\gt b$，且$c\\neq 0$，则：<br>（1）$-a$ ______ $-b$<br>（2）$\\frac{a}{c^{2}}$______$\\frac{b}{c^{2}}$<br>（3）$c-a$ ______ $c-b$<br>（4）$2a$ ______ $a+b$",
     "options": [],
     "answer": "（1）＜   （2）＞   （3）＜   （4）＞",
     "analysis": "根据不等式的基本性质即可解答：<br>不等式的性质1:不等式两边加(或减)同一个数(或式子),不等号的方向不变.<br>不等式的性质2:不等式两边乘(或除以)同一个正数,不等号的方向不变.<br>不等式的性质3:不等式两边乘(或除以)同一个负数,不等号的方向改变.",
@@ -166517,12 +166517,12 @@ window.QUESTION_BANK = [
     "origNumber": 12,
     "sectionNumber": 12,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "不等式的性质",
     "chapter": "11.1.2 不等式的性质",
-    "stem": "说出下列不等式的变形是根据不等式的哪一条性质：<br>（1）由$\\frac{1}{2}$x＞－3，得x＞－6；___________________________;<br>（2）由3＋x≤5，得x≤2；______________________________;<br>（3）由－2x＜6，得x＞－3；____________________________;<br>（4）由3x≥2x－4，得x≥－4.___________________________．",
+    "stem": "说出下列不等式的变形是根据不等式的哪一条性质：<br>（1）由$\\frac{1}{2}x\\gt -3$，得$x\\gt -6$； ______ ；<br>（2）由$3+x\\le 5$，得$x\\le 2$； ______ ；<br>（3）由$-2x\\lt 6$，得$x\\gt -3$； ______ ；<br>（4）由$3x\\ge 2x-4$，得$x\\ge -4$． ______ ．",
     "options": [],
     "answer": "（1）不等式的基本性质2；（2）不等式的基本性质1；（3）不等式的基本性质3；（4）不等式的基本性质1．",
     "analysis": "根据不等式的基本性质依次分析各小题即可得到结果．",
@@ -166541,7 +166541,7 @@ window.QUESTION_BANK = [
     "chapter": "11.1.2 不等式的性质",
     "stem": "如果$a\\lt b$，是否一定有$-3a-2\\gt -3b-2$？请说明理由．",
     "options": [],
-    "answer": "见解析",
+    "answer": "一定有，理由见解析",
     "analysis": "本题考查了不等式的性质，先根据不等式的两边同时乘同一个负数，不等号的方向改变得$-3a\\gt -3b$，再根据不等式的两边同时减去同一个数，不等号的方向不变得$-3a-2\\gt -3b-2$．",
     "detail": "解：如果$a\\lt b$，一定有$-3a-2\\gt -3b-2$，理由如下：<br>因为$a\\lt b$，<br>所以$-3a\\gt -3b$，<br>所以$-3a-2\\gt -3b-2$．"
   },
@@ -166568,8 +166568,8 @@ window.QUESTION_BANK = [
     "origNumber": 15,
     "sectionNumber": 15,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "不等式的性质",
     "chapter": "11.1.2 不等式的性质",
@@ -166694,7 +166694,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "根据不等关系列出不等式即可求解．",
-    "detail": "解：由题意得：<br>$(220-50)\\times 0.6\\lt P\\lt (220-50)\\times 0.8$，<br>即：$102\\le p\\le 136$，<br>故选：D．"
+    "detail": "解：由题意得：<br>$(220-50)\\times 0.6\\le p\\le (220-50)\\times 0.8$，<br>即：$102\\le p\\le 136$，<br>故选：D．"
   },
   {
     "id": "ch11_1_2_b_q22",
@@ -166709,9 +166709,9 @@ window.QUESTION_BANK = [
     "chapter": "11.1.2 不等式的性质",
     "stem": "“小旭种了一株$40cm$的树苗，这株树苗平均每周长高$5cm$，$x$周后这株树苗超过$100cm$”，用不等式表示其数量之间的关系为 ______ ．",
     "options": [],
-    "answer": "$40+5x\\ge 100$",
-    "analysis": "根据题意可得数量关系：树苗的原高$40cm+x$周长得高度$\\ge 100cm$，即可得不等式．",
-    "detail": "解：设$x$周后树苗长高到$100cm$，由题意得：$40+5x\\ge 100$，<br>故答案为：$40+5x\\ge 100$．"
+    "answer": "$40+5x\\gt 100$",
+    "analysis": "根据题意可得数量关系：树苗的原高$40cm+x$周长得高度$\\gt 100cm$，即可得不等式．",
+    "detail": "解：由题意得：$40+5x\\gt 100$，<br>故答案为：$40+5x\\gt 100$．"
   },
   {
     "id": "ch11_1_2_b_q23",
@@ -166728,7 +166728,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$3x+8\\gt 5x$；（2）$x^{2}\\ge 0$；（3）$S_{1}\\gt S_{2}$（$S_{1}$表示地球上的海洋面积，$S_{2}$表示陆地面积）；（4）$x\\gt 2y$（x表示老师的年龄，y表示你的年龄）；（5）$m_{1}\\gt m_{2}$（$m_{1}$表示铅球的质量，$m_{2}$表示篮球的质量）",
     "analysis": "（1）直接利用已知关系得出不等式；<br>（2）直接利用非负数的定义（大于或等于0的数是非负数）得出不等式；<br>（3）利用未知数表示出海洋与陆地面积进而得出答案；<br>（4）利用未知数表示出老师与自己的年龄进而得出答案；<br>（5）利用未知数表示出铅球与篮球的质量进而得出答案．",
-    "detail": "解：（1）由题意可得：3x+8＞5x；<br>（2）由题意可得：x$^{2}$≥0；<br>（3）设地球上海洋面积为$S_{1}$，陆地面积为$S_{2}$，根据题意可得：$S_{1}$＞$S_{2}$；<br>（4）设老师的年龄为x，我年龄为y，根据题意莪哭的：x＞2y；<br>（5）设铅球的质量为$m_{1}$，篮球的质量为$m_{2}$，根据题意可得：$m_{1}$＞$m_{2}$．"
+    "detail": "解：（1）由题意可得：$3x+8\\gt 5x$；<br>（2）由题意可得：$x^{2}\\ge 0$；<br>（3）设地球上海洋面积为$S_{1}$，陆地面积为$S_{2}$，根据题意可得：$S_{1}\\gt S_{2}$；<br>（4）设老师的年龄为x，我年龄为y，根据题意可得：$x\\gt 2y$；<br>（5）设铅球的质量为$m_{1}$，篮球的质量为$m_{2}$，根据题意可得：$m_{1}\\gt m_{2}$．"
   },
   {
     "id": "ch11_1_2_g_q1",
@@ -166746,7 +166746,7 @@ window.QUESTION_BANK = [
       "A. $a+3\\gt b+3$",
       "B. $a+3\\lt b+3$",
       "C. $a+3=b+3$",
-      "D. $a+3\\ge b+3$"
+      "D. $a+3\\le b+3$"
     ],
     "answer": "A",
     "analysis": "本题考查了不等式的基本性质，根据不等式的基本性质逐个判断即可．",
@@ -166849,7 +166849,7 @@ window.QUESTION_BANK = [
     "stem": "若$a\\lt b$，则$2-3a$ ______ $2-3b$．",
     "options": [],
     "answer": ">",
-    "analysis": "本题主要考查了不等式的性质，熟知不等式的性质是解题的关键：不等式两边同时加上或减去一个数或者式子，不等号不改变方向，不等式两边乘以乘以或除以一个正数，不等号不改变方向，不等式两边同时乘以或除以一个负数，不等号改变方向．",
+    "analysis": "本题主要考查了不等式的性质，熟知不等式的性质是解题的关键：不等式两边同时加上或减去一个数或者式子，不等号不改变方向，不等式两边乘以或除以一个正数，不等号不改变方向，不等式两边同时乘以或除以一个负数，不等号改变方向．",
     "detail": "解：∵$a\\lt b$，<br>∴$-3a\\gt -3b$，<br>∴$2-3a\\gt 2-3b$，<br>故答案为：>．"
   },
   {
@@ -166875,14 +166875,14 @@ window.QUESTION_BANK = [
     "origNumber": 8,
     "sectionNumber": 31,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "不等式的性质",
     "chapter": "11.1.2 不等式的性质",
     "stem": "设$x\\lt y$，用“＜”或“＞”号填空<br>（1）$x+3$ ______ $y+3$；<br>（2）$\\frac{2}{3}x$ ______ $\\frac{2}{3}y$；<br>（3）$-2x$ ______ $-2y$；<br>（4）$x-n$ ______ $y-n$．",
     "options": [],
-    "answer": "<     <     >     <",
+    "answer": "<；<；>；<",
     "analysis": "本题考查了不等式的基本性质．不等式的性质：不等式的基本性质1：不等式的两边都加上（或减去）同一个数（或式子），不等号的方向不变；不等式的基本性质2：不等式的两边都乘以（或除以）同一个正数，不等号的方向不变；不等式的基本性质3：不等式的两边都乘以（或除以）同一个负数，不等号的方向改变．根据不等式的性质即可求解．",
     "detail": "解：∵$x\\lt y$，<br>∴$x+3\\lt y+3$，$\\frac{2}{3}x\\lt \\frac{2}{3}y$，$-2x\\gt -2y$，$x-n\\lt y-n$，<br>故答案为：<，<，>，<．"
   },
@@ -166899,7 +166899,7 @@ window.QUESTION_BANK = [
     "chapter": "11.1.2 不等式的性质",
     "stem": "（1）已知$x\\gt y$，利用不等式的性质比较$-3x+5$与$-3y+5$的大小，并说明理由；<br>（2）若$x\\lt y$，且$(4-a)x\\gt (4-a)y$，求a的取值范围．",
     "options": [],
-    "answer": "（1）见解析<br>（2）$a\\gt 4$",
+    "answer": "（1）$-3x+5\\lt -3y+5$，理由见解析<br>（2）$a\\gt 4$",
     "analysis": "本题主要考查了解一元一次不等式，不等式的基本性质，不等式两边加（或减）同一个数（或式子），不等号的方向不变；不等式两边乘（或除以）同一个正数，不等号的方向不变；不等式两边乘（或除以）同一个负数，不等号的方向改变．<br>（1）结合不等式的性质进行作答即可．<br>（2）结合$x\\lt y$，且$(4-a)x\\gt (4-a)y$，即不等式$x\\lt y$的两边同时乘$(4-a)$时，不等号的方向改变，则$4-a\\lt 0$，进行作答即可．",
     "detail": "（1）$-3x+5\\lt -3y+5$．理由如下：<br>$\\because x\\gt y$，<br>∴不等式的两边都乘$-3$，得$-3x\\lt -3y$，<br>∴不等式的两边都加5，得$-3x+5\\lt -3y+5$．<br>（2）由题意知，在不等式$x\\lt y$的两边同时乘$(4-a)$时，不等号的方向改变，<br>$\\therefore 4-a\\lt 0$．<br>在不等式$4-a\\lt 0$的两边同时加a，得$4\\lt a$，<br>即$a\\gt 4$．"
   },
@@ -166933,7 +166933,7 @@ window.QUESTION_BANK = [
     "chapter": "11.1.2 不等式的性质",
     "stem": "若$x\\gt y$，比较$5-2x$与$5-2y$的大小关系，并说明理由．",
     "options": [],
-    "answer": "见解析",
+    "answer": "$5-2x\\lt 5-2y$，理由见解析",
     "analysis": "本题考查不等式的基本性质，先根据不等式的基本性质3，不等式两边同乘以$-2$，得到$-2x\\lt -2y$；再在不等式两边同加上5，得到$5-2x\\lt 5-2y$，即可解答．",
     "detail": "$5-2x\\lt 5-2y$，<br>理由如下：<br>∵$x\\gt y$，<br>∴$-2x\\lt -2y$，<br>∴$5-2x\\lt 5-2y$．"
   },
@@ -166948,7 +166948,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "不等式的性质、整式的加减运算",
     "chapter": "11.1.2 不等式的性质",
-    "stem": "解答下列各题：<br>（1）如果$a-b\\lt 0$，那么a b；如果$a-b=0$，那么a b；如果$a-b\\gt 0$，那么a b．（填<、>、=）<br>（2）试用（1）提供的方法比较$3x^{2}-2x+7$与$4x^{2}-2x+7$的大小．",
+    "stem": "解答下列各题：<br>（1）如果$a-b\\lt 0$，那么$a$ ______ $b$；如果$a-b=0$，那么$a$ ______ $b$；如果$a-b\\gt 0$，那么$a$ ______ $b$．（填<、>、=）<br>（2）试用（1）提供的方法比较$3x^{2}-2x+7$与$4x^{2}-2x+7$的大小．",
     "options": [],
     "answer": "（1）<；=；><br>（2）$3x^{2}-2x+7\\le 4x^{2}-2x+7$",
     "analysis": "（1）根据不等式的性质逐项进行判断即可；<br>（2）将两个式子作差计算，即可得到结论．",
@@ -166960,12 +166960,12 @@ window.QUESTION_BANK = [
     "origNumber": 13,
     "sectionNumber": 36,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "不等式的性质",
     "chapter": "11.1.2 不等式的性质",
-    "stem": "完成下列填空：若$x\\gt y$，比较$2-3x$与$2-3y$的大小．<br>解：$\\because x\\gt y$<br>$\\therefore -3x$ ______ $-3y$（依据：      ）<br>$\\therefore 2-3x$ ______ $2-3y$（依据：      ）",
+    "stem": "完成下列填空：若$x\\gt y$，比较$2-3x$与$2-3y$的大小．<br>解：$\\because x\\gt y$<br>$\\therefore -3x$ ______ $-3y$（依据： ______ ）<br>$\\therefore 2-3x$ ______ $2-3y$（依据： ______ ）",
     "options": [],
     "answer": "<，<，不等式的基本性质3：不等式的两边都乘以（或除以）同一个负数，不等号的方向改变；不等式的基本性质1：不等式的两边都加上（或减去）同一个数（或式子），不等号的方向不变．",
     "analysis": "本题考查了不等式的基本性质，熟练掌握不等式的基本性质是解题的关键．不等式的性质：不等式的基本性质1：不等式的两边都加上（或减去）同一个数（或式子），不等号的方向不变；不等式的基本性质2：不等式的两边都乘以（或除以）同一个正数，不等号的方向不变；不等式的基本性质3：不等式的两边都乘以（或除以）同一个负数，不等号的方向改变．根据不等式的性质分析即可求解．",
@@ -167104,7 +167104,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.1.2 不等式的性质",
-    "stem": "应用意识：小明的妈妈从水果超市买回来一些大小均匀的苹果和梨，小明用天平称了两次，情况如图所示．若每个苹果的质量均为$160g$，设每个梨的质量均为$ag$，则$a$的取值范围为 ______ ．<br><img src=\"assets/images/ch11_1_2_g_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "小明的妈妈从水果超市买回来一些大小均匀的苹果和梨，小明用天平称了两次，情况如图所示．若每个苹果的质量均为$160g$，设每个梨的质量均为$ag$，则$a$的取值范围为 ______ ．<br><img src=\"assets/images/ch11_1_2_g_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$160\\lt a\\lt 240$",
     "analysis": "本题考查了不等式解实际问题，理解数量图示，掌握不等式的性质是解题的关键．<br>根据图示列不等式求解即可．",
@@ -167121,11 +167121,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "函数解析式、用一元一次不等式解决实际问题",
     "chapter": "11.1.2 不等式的性质",
-    "stem": "一个用电器的电阻是可调节的，其调节范围为：110~220Ω．已知电压为220ᴠ，这个用电器的功率P的范围是： ______ w．（P表示功率，R表示电阻，U表示电压，三者关系式为：P·R=U²）",
+    "stem": "一个用电器的电阻是可调节的，其调节范围为：110~220Ω．已知电压为220V，这个用电器的功率P的范围是： ______ W．（P表示功率，R表示电阻，U表示电压，三者关系式为：P·R=U²）",
     "options": [],
     "answer": "220≤P≤440",
     "analysis": "由题意根据题目所给的公式分析可知，电阻越大则功率越小，当电阻为110Ω时，功率最大，当电阻为220Ω时，功率最小，从而求出功率P的取值范围．",
-    "detail": "解：三者关系式为：P·R=U²，可得$P=\\frac{U^{2}}{R}$,<br>把电阻的最小值R=110代入$P=\\frac{U^{2}}{R}$得，得到输出功率的最大值$P=\\frac{220^{2}}{110}=440$,<br>把电阻的最大值R=220代入$P=\\frac{U^{2}}{R}$得，得到输处功率的最小值$P=\\frac{220^{2}}{220}=220$,<br>即用电器输出功率P的取值范围是220≤P≤440．<br>故答案为：220≤P≤440．"
+    "detail": "解：三者关系式为：P·R=U²，可得$P=\\frac{U^{2}}{R}$,<br>把电阻的最小值R=110代入$P=\\frac{U^{2}}{R}$得，得到输出功率的最大值$P=\\frac{220^{2}}{110}=440$,<br>把电阻的最大值R=220代入$P=\\frac{U^{2}}{R}$得，得到输出功率的最小值$P=\\frac{220^{2}}{220}=220$,<br>即用电器输出功率P的取值范围是220≤P≤440．<br>故答案为：220≤P≤440．"
   },
   {
     "id": "ch11_1_2_g_q22",
@@ -167141,7 +167141,7 @@ window.QUESTION_BANK = [
     "stem": "用不等式表示下列数量之间的关系：<br>（1）某种小客车载有乘客x人，它的最大载客量为14人；<br>（2）小明今天锻炼身体用了$tmin$，他每天锻炼身体的时间不少于$30min$；<br>（3）正方形的边长为$acm$，它的面积不超过$25cm^{2}$；<br>（4）一条裤子进价80元，标价x元，打八折销售后至少盈利20元．",
     "options": [],
     "answer": "（1）$x\\le 14$且x为正整数<br>（2）$t\\ge 30$<br>（3）$a^{2}\\le 25$<br>（4）$0.8x-80\\ge 20$",
-    "analysis": "本题主要考查了根据题意列不等式．<br>（1）根据最大载客量为14人即小于14列不等式即可．<br>（2）根据不少于即大于等于列不等式即可．<br>（3）根据正方形的面积以及不超过即小于等于列不等式即可．<br>（4）根据至少即大于等于列出不等式即可．",
+    "analysis": "本题主要考查了根据题意列不等式．<br>（1）根据最大载客量为14人即小于或等于14列不等式即可．<br>（2）根据不少于即大于等于列不等式即可．<br>（3）根据正方形的面积以及不超过即小于等于列不等式即可．<br>（4）根据至少即大于等于列出不等式即可．",
     "detail": "（1）解：根据题意：$x\\le 14$且x为正整数<br>（2）解：根据题意：$t\\ge 30$<br>（3）解：根据题意：$a^{2}\\le 25$<br>（4）解：根据题意：$0.8x-80\\ge 20$"
   },
   {
@@ -167250,16 +167250,16 @@ window.QUESTION_BANK = [
     "origNumber": 5,
     "sectionNumber": 51,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "不等式的性质",
     "chapter": "11.1.2 不等式的性质",
     "stem": "用“>”或“<”填空：<br>（1）已知$a\\lt b$，那么$4a$ ______ $4b$；<br>（2）已知$a\\gt b$，那么$\\frac{a}{2}$ ______ $\\frac{b}{2}$．",
     "options": [],
-    "answer": "<     >",
+    "answer": "<；>",
     "analysis": "本题主要考查了不等式的基本性质，不等式两边加（或减）同一个数（或式子），不等号的方向不变；不等式两边乘（或除以）同一个正数，不等号的方向不变；不等式两边乘（或除以）同一个负数，不等号的方向改变．<br>（1）根据不等式两边乘同一个正数，不等号的方向不变，即可作答；<br>（2）根据不等式两边除以同一个正数，不等号的方向不变，即可作答；",
-    "detail": "解：（1）∵$a\\lt b$，<br>∴$4a\\lt 4b$，<br>故答案为：<；<br>（2）∵$a\\gt b$，<br>∴$\\frac{a}{2}\\lt \\frac{b}{2}$，<br>故答案为：>．"
+    "detail": "解：（1）∵$a\\lt b$，<br>∴$4a\\lt 4b$，<br>故答案为：<；<br>（2）∵$a\\gt b$，<br>∴$\\frac{a}{2}\\gt \\frac{b}{2}$，<br>故答案为：>．"
   },
   {
     "id": "ch11_1_2_t_q6",
@@ -167301,14 +167301,14 @@ window.QUESTION_BANK = [
     "origNumber": 8,
     "sectionNumber": 54,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "不等式的性质",
     "chapter": "11.1.2 不等式的性质",
     "stem": "用“>”或“<”填空：<br>（1）$a+3$ ______ $a+5$；<br>（2）$-\\frac{3}{7}a-1$ ______ $-\\frac{3}{7}a-3$；<br>（3）若$m+3\\lt n+3$，则有$m-2$ ______ $n-2$，$-6m$ ______ $-6n$；<br>（4）若$ac^{2}\\gt bc^{2}$，则$a$ ______ $b$，$-a-4$ ______ $-b-4$．",
     "options": [],
-    "answer": "<     >     <     >     >     <",
+    "answer": "<；>；<；>；>；<",
     "analysis": "本题考查了不等式的基本性质；熟记不等式的基本性质是解决问题的关键．根据不等式的性质：不等式两边加（或减）同一个数（或式子），不等号的方向不变；不等式两边乘（或除以）同一个正数，不等号的方向不变；不等式两边乘（或除以）同一个负数，不等号的方向改变，可得答案．",
     "detail": "解：（1）$\\because 3\\lt 5$，<br>$\\therefore a+3\\lt a+5$，<br>故答案为：<；<br>（2）$\\because-1\\gt -3$，<br>$\\therefore-\\frac{3}{7}a-1\\gt -\\frac{3}{7}a-3$，<br>故答案为：>；<br>（3）$\\because m+3\\lt n+3$，<br>$\\therefore m\\lt n$，<br>$\\therefore m-2\\lt n-2$，$-6m\\gt -6n$，<br>故答案为：<，>；<br>（4）$\\because ac^{2}\\gt bc^{2}$，<br>$\\therefore a\\gt b$，<br>$\\therefore-a\\lt -b$，<br>$\\therefore-a-4\\lt -b-4$，<br>故答案为：>，<．"
   },
@@ -167359,7 +167359,7 @@ window.QUESTION_BANK = [
     "chapter": "11.1.2 不等式的性质",
     "stem": "（1）已知$m\\gt n$，是否一定有$-2m+3\\lt -2n+3$？请说明理由．<br>（2）已知$m\\lt n$，是否一定有$am\\lt an$？请说明理由．",
     "options": [],
-    "answer": "见解析",
+    "answer": "（1）一定有；（2）不一定有，理由见解析",
     "analysis": "本题考查了不等式的性质，掌握不等式的性质是解题的关键．<br>（1）根据不等式的性质即可判断；<br>（2）根据不等式的性质即可判断．",
     "detail": "解：（1）一定有$-2m+3\\lt -2n+3$，理由如下：<br>∵$m\\gt n$，<br>∴$-2m\\lt -2n$，<br>∴$-2m+3\\lt -2n+3$；<br>（2）不一定有$am\\lt an$，理由如下：<br>①当$a=0$时，$am=an$；<br>②当$a\\gt 0$时，<br>∵$m\\lt n$，<br>∴$am\\lt an$；<br>③当$a\\lt 0$时，<br>∵$m\\lt n$，<br>∴$am\\gt an$．"
   },
@@ -167450,7 +167450,7 @@ window.QUESTION_BANK = [
     "stem": "已知$x$，y满足二元一次方程$3x+y=9$，若$y\\gt 0$，则$x$的取值范围是 ______ ．",
     "options": [],
     "answer": "$x\\lt 3$",
-    "analysis": "本题考查了二元一次方程组的解，解一元一次不等式．熟练掌握二元一次方程组的解，解一元一次不等式是解题的关键．<br>由$3x+y=9$，可得$y=9-3x$，由$y\\gt 0$，可得$9-3x\\gt 0$，计算求解即可．",
+    "analysis": "本题考查了二元一次方程的解，解一元一次不等式．熟练掌握二元一次方程的解，解一元一次不等式是解题的关键．<br>由$3x+y=9$，可得$y=9-3x$，由$y\\gt 0$，可得$9-3x\\gt 0$，计算求解即可．",
     "detail": "解：∵$3x+y=9$，<br>∴$y=9-3x$，<br>∵$y\\gt 0$，<br>∴$9-3x\\gt 0$，<br>解得，$x\\lt 3$，<br>故答案为：$x\\lt 3$．"
   },
   {
@@ -167520,7 +167520,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.1.2 不等式的性质",
-    "stem": "一种电子琴每台进价为$1800$元，如果商店按标价的八折出售，所得利润仍不低于实际售价的$10%$，那么每台电子琴的标价x（元）在什么范围内？（       ）",
+    "stem": "一种电子琴每台进价为$1800$元，如果商店按标价的八折出售，所得利润仍不低于实际售价的$10\\%$，那么每台电子琴的标价x（元）在什么范围内？（       ）",
     "options": [
       "A. $x\\ge 2500$",
       "B. $x\\ge 2475$",
@@ -167528,8 +167528,8 @@ window.QUESTION_BANK = [
       "D. $x\\le 2475$"
     ],
     "answer": "A",
-    "analysis": "本题考查了用一元一次不等式解决实际问题，由题意得$0.8x-1800\\ge 10%\\times 0.8x$，即可求解．",
-    "detail": "解：由题意得：$0.8x-1800\\ge 10%\\times 0.8x$，<br>解得：$x\\ge 2500$<br>故选：A．"
+    "analysis": "本题考查了用一元一次不等式解决实际问题，由题意得$0.8x-1800\\ge 10\\%\\times 0.8x$，即可求解．",
+    "detail": "解：由题意得：$0.8x-1800\\ge 10\\%\\times 0.8x$，<br>解得：$x\\ge 2500$<br>故选：A．"
   },
   {
     "id": "ch11_1_2_t_q21",
@@ -167544,9 +167544,9 @@ window.QUESTION_BANK = [
     "chapter": "11.1.2 不等式的性质",
     "stem": "已知机器工作时，每小时耗油9 kg，现油箱中存油多于38 kg但不超过45 kg，则该油箱中的油可供这台机器工作的时间t(h)的范围为 ______ ．",
     "options": [],
-    "answer": "$\\frac{38}{9}$＜t≤5",
+    "answer": "$\\frac{38}{9}\\lt t\\le 5$",
     "analysis": "机器工作时间t小时，则耗油9t(kg)，根据题意列出不等式求解．",
-    "detail": "解：根据题意可知这台机器工作t小时的耗油为9t（kg），<br>列不等得，<br>38＜9t≤45，<br>解得：$\\frac{38}{9}$＜t≤5.<br>故答案为：$\\frac{38}{9}$＜t≤5."
+    "detail": "解：根据题意可知这台机器工作t小时的耗油为9t（kg），<br>列不等式得，<br>$38\\lt 9t\\le 45$，<br>解得：$\\frac{38}{9}\\lt t\\le 5$.<br>故答案为：$\\frac{38}{9}\\lt t\\le 5$."
   },
   {
     "id": "ch11_1_2_t_q22",
@@ -167559,11 +167559,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "列一元一次不等式、用一元一次不等式解决实际问题",
     "chapter": "11.1.2 不等式的性质",
-    "stem": "苹果的进价是每千克1.5元，销售中估计有5%的苹果正常损耗商家把售价至少定为多少，才能避免亏本？",
+    "stem": "苹果的进价是每千克1.5元，销售中估计有5%的苹果正常损耗，商家把售价至少定为多少，才能避免亏本？",
     "options": [],
     "answer": "$\\frac{30}{19}$元",
     "analysis": "根据刚好维持不亏本时，销售额=总进价，销售额=损耗后剩余苹果×售价，列不等式求解即可．",
-    "detail": "解：设售价定为每千克$x$元，<br>则$(1-5%)x\\ge 1.5$，解得$x\\ge \\frac{30}{19}$．<br>答：把售价至少定为$\\frac{30}{19}$元，才能避免亏本．"
+    "detail": "解：设售价定为每千克$x$元，<br>则$(1-5\\%)x\\ge 1.5$，解得$x\\ge \\frac{30}{19}$．<br>答：把售价至少定为$\\frac{30}{19}$元，才能避免亏本．"
   },
   {
     "id": "ch11_1_2_t_q23",
@@ -167579,7 +167579,7 @@ window.QUESTION_BANK = [
     "stem": "某公交公司年初用120万元购进一批新车，在投入运输后，估计每年的总收入为72万元，需要支出的各种费用为40万元．若设这批新车x年后开始盈利（盈利即指总收入减去购车费及所有支出费用之差为正值）．<br>（1）怎样用不等式表示题中的数量关系？<br>（2）问：3年后该公交公司能盈利吗？",
     "options": [],
     "answer": "（1）$72x-40x-120\\gt 0$<br>（2）3年后该公交公司还没有盈利",
-    "analysis": "本题主要考查了列不等式，不等式得应用：<br>（1）x年后的总收入为$72x$万元，总投入为$(40x+120)$万元，再根据盈利即指总收入减去购车费及所有支出费用之差为正值列出不等式即可；<br>（2）求出当$x=3$时$72x-40x-120$的值即可得到结论．",
+    "analysis": "本题主要考查了列不等式，不等式的应用：<br>（1）x年后的总收入为$72x$万元，总投入为$(40x+120)$万元，再根据盈利即指总收入减去购车费及所有支出费用之差为正值列出不等式即可；<br>（2）求出当$x=3$时$72x-40x-120$的值即可得到结论．",
     "detail": "（1）解：由题意得，$72x-40x-120\\gt 0$；<br>（2）解：当$x=3$时，$72x-40x-120=72\\times 3-40\\times 3-120=-24\\lt 0$，<br>∴3年后该公交公司还没有盈利．"
   },
   {
@@ -167690,7 +167690,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据一元一次不等式的定义，即可求解．",
-    "detail": "解：∵$(3-m)x|^{|m|-2}\\lt 0$是关于x的一元一次不等式，<br>∴$|m|-2=1$且$3-m\\neq 0$，<br>解得：$m=-3$．<br>故选：B．"
+    "detail": "解：∵$(3-m)x^{|m|-2}\\lt 0$是关于x的一元一次不等式，<br>∴$|m|-2=1$且$3-m\\neq 0$，<br>解得：$m=-3$．<br>故选：B．"
   },
   {
     "id": "ch11_2_l1_b_q6",
@@ -167758,7 +167758,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$2$",
     "analysis": "本题主要考查了一元一次不等式的定义，正确把握定义是解题关键．根据一元一次不等式的定义可得$m-1=1$，求解即可．",
-    "detail": "解：根据题意得$m-1=1$，<br>解得；$m=2$，<br>故答案为：$2$．"
+    "detail": "解：根据题意得$m-1=1$，<br>解得：$m=2$，<br>故答案为：$2$．"
   },
   {
     "id": "ch11_2_l1_b_q10",
@@ -167830,8 +167830,8 @@ window.QUESTION_BANK = [
       "D. $x\\le 2$"
     ],
     "answer": "C",
-    "analysis": "本题主要查了解一元一次不等式，熟练掌握解一元一次不等式的步骤是解题的关键．<br>先去括号，再移项合并同类项，即可求解．",
-    "detail": "解∶ $4x-7\\ge 5(x-1)$<br>去括号得∶ $4x-7\\ge 5x-5$，<br>移项合并同类项得∶ $-x\\ge 2$，<br>解得∶ $x\\le -2$．<br>故选∶C故选：C．"
+    "analysis": "本题主要考查了解一元一次不等式，熟练掌握解一元一次不等式的步骤是解题的关键．<br>先去括号，再移项合并同类项，即可求解．",
+    "detail": "解： $4x-7\\ge 5(x-1)$<br>去括号得： $4x-7\\ge 5x-5$，<br>移项合并同类项得： $-x\\ge 2$，<br>解得： $x\\le -2$．<br>故选：C．"
   },
   {
     "id": "ch11_2_l1_b_q14",
@@ -168007,16 +168007,16 @@ window.QUESTION_BANK = [
     "origNumber": 23,
     "sectionNumber": 23,
     "grade": "初一",
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "容易",
     "knowledge": "求一元一次不等式的解集、在数轴上表示不等式的解集",
     "chapter": "11.2 一元一次不等式（第1课时）",
     "stem": "解不等式：$3x+1\\ge 2(x-1)$，并把它的解集在数轴上表示出来．<br><img src=\"assets/images/ch11_2_l1_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "把解集在数轴上表示出来如下：<br><img src=\"assets/images/ch11_2_l1_b_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "answer": "$x\\ge -3$，把解集在数轴上表示出来如下：<br><img src=\"assets/images/ch11_2_l1_b_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "analysis": "根据不等式的性质即可求解出不等式的解集，再把它的解集在数轴上表示出来即可．",
-    "detail": "$3x+1\\ge 2(x-1)$<br>$3x+1\\ge 2x-2$<br>$3x-2x\\ge -2-1$<br>$x\\ge -3$，故答案为：把解集在数轴上表示出来如下：．"
+    "detail": "$3x+1\\ge 2(x-1)$<br>$3x+1\\ge 2x-2$<br>$3x-2x\\ge -2-1$<br>$x\\ge -3$，<br>把解集在数轴上表示出来如下：<br><img src=\"assets/images/ch11_2_l1_b_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch11_2_l1_g_q1",
@@ -168082,7 +168082,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了一元一次不等式“含有一个未知数，未知数的次数是1的不等式，叫做一元一次不等式”，熟记一元一次不等式的定义是解题关键．根据一元一次不等式的定义可得$m+4\\neq 0$，且$|m|-3=1$，由此即可得解．",
-    "detail": "解：∵$(m+4)x^{|m|-3}+6\\gt 0$是关于x的一元一次不等式，<br>∴$m+4\\neq 0$，且$|m|-3=1$，<br>∴$m=4$．<br>故答案为：4．故选：B．"
+    "detail": "解：∵$(m+4)x^{|m|-3}+6\\gt 0$是关于x的一元一次不等式，<br>∴$m+4\\neq 0$，且$|m|-3=1$，<br>∴$m=4$．<br>故选：B．"
   },
   {
     "id": "ch11_2_l1_g_q4",
@@ -168283,8 +168283,8 @@ window.QUESTION_BANK = [
     "stem": "关于x的不等式$3\\ge k-x$的解集在数轴上表示如图，则k的值为 ______ ．<br><img src=\"assets/images/ch11_2_l1_g_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "2",
-    "analysis": "解不等式$3\\ge k﹣x$得到$x\\ge k-3$，根据数轴可得不等式的解集为$x\\ge -1$，故可得方程$k-3=-1$，即可解答．",
-    "detail": "解：解不等式$3\\ge k﹣x$，<br>可得$x\\ge k-3$，<br>根据数轴可得不等式的解集为$x\\ge -1$，<br>可得方程$k-3=-1$，<br>解得$k=2$，<br>故答案为：2．"
+    "analysis": "解不等式$3\\ge k-x$得到$x\\ge k-3$，根据数轴可得不等式的解集为$x\\ge -1$，故可得方程$k-3=-1$，即可解答．",
+    "detail": "解：解不等式$3\\ge k-x$，<br>可得$x\\ge k-3$，<br>根据数轴可得不等式的解集为$x\\ge -1$，<br>可得方程$k-3=-1$，<br>解得$k=2$，<br>故答案为：2．"
   },
   {
     "id": "ch11_2_l1_g_q15",
@@ -168301,7 +168301,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "-5",
     "analysis": "先根据运算法则变形不等式，然后再进行计算即可．",
-    "detail": "解：$x\\triangle k\\ge 3$<br>2x-k≥3<br>x≥$\\frac{3+k}{2}$<br>∵x≥-1<br>∴$\\frac{3+k}{2}$=-1，解得k=-5．<br>故填-5．故答案为：-5．"
+    "detail": "解：$x\\triangle k\\ge 3$<br>2x-k≥3<br>x≥$\\frac{3+k}{2}$<br>∵x≥-1<br>∴$\\frac{3+k}{2}$=-1，解得k=-5．<br>故答案为：-5．"
   },
   {
     "id": "ch11_2_l1_g_q16",
@@ -168528,11 +168528,11 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "一元一次不等式的定义",
     "chapter": "11.2 一元一次不等式（第1课时）",
-    "stem": "若不等式3（x﹣1）≤mx$^{2}$+nx﹣3是关于x的一元一次不等式，求m、n的取值．",
+    "stem": "若不等式$3(x-1)\\le mx^{2}+nx-3$是关于x的一元一次不等式，求m、n的取值．",
     "options": [],
     "answer": "m=0， n≠3．",
     "analysis": "根据一元一次不等式的定义知道二次项系数为零，一次项系数不为零，即可求出m、n的取值.",
-    "detail": "解∵不等式3（x﹣1）≤mx$^{2}$+nx﹣3是关于x的一元一次不等式，<br>∴二次项系数为零，一次项系数不为零，<br>又∵3（x﹣1）≤mx$^{2}$+nx﹣3化简为:<br>mx$^{2}$+(n-3)x≥0<br>∴解得：m=0，n﹣3≠0．<br>故m=0，n≠3．"
+    "detail": "解∵不等式$3(x-1)\\le mx^{2}+nx-3$是关于x的一元一次不等式，<br>∴二次项系数为零，一次项系数不为零，<br>又∵$3(x-1)\\le mx^{2}+nx-3$化简为:<br>mx$^{2}$+(n-3)x≥0<br>∴解得：m=0，$n-3\\neq 0$．<br>故m=0，n≠3．"
   },
   {
     "id": "ch11_2_l1_t_q7",
@@ -168547,14 +168547,14 @@ window.QUESTION_BANK = [
     "chapter": "11.2 一元一次不等式（第1课时）",
     "stem": "解不等式$\\frac{x+2}{3}\\gt 1-\\frac{x-3}{2}$时，去分母后结果正确的为（　　）",
     "options": [
-      "A. 2（x+2）＞1﹣3（x﹣3）",
-      "B. 2x+4＞6﹣3x﹣9",
-      "C. 2x+4＞6﹣3x+3",
-      "D. 2（x+2）＞6﹣3（x﹣3）"
+      "A. $2(x+2)\\gt 1-3(x-3)$",
+      "B. $2x+4\\gt 6-3x-9$",
+      "C. $2x+4\\gt 6-3x+3$",
+      "D. $2(x+2)\\gt 6-3(x-3)$"
     ],
     "answer": "D",
     "analysis": "利用不等式的性质把不等式两边乘以6可去分母．",
-    "detail": "解：去分母得2（x+2）＞6﹣3（x﹣3）．<br>故选：D．"
+    "detail": "解：去分母得$2(x+2)\\gt 6-3(x-3)$．<br>故选：D．"
   },
   {
     "id": "ch11_2_l1_t_q8",
@@ -168576,7 +168576,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "根据不等式的基本性质求得不等式的解集为$x\\le 4$，从而可求解．<br>本题主要考查在数轴上表示不等式的解集，用数轴表示不等式的解集时，要注意“两定”：一是定界点，一般在数轴上只标出原点和界点即可．定边界点时要注意，点是实心还是空心，若边界点含于解集为实心点，不含于解集即为空心点；二是定方向，定方向的原则是：“小于向左，大于向右”．",
-    "detail": "解：$3x-1\\le 2x+3$，<br>$3x-2x\\le 3+1$，<br>$x\\le 4$．<br>在数轴上表示为：<br>．<img src=\"assets/images/ch11_2_l1_t_q8_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：$A$．"
+    "detail": "解：$3x-1\\le 2x+3$，<br>$3x-2x\\le 3+1$，<br>$x\\le 4$．<br>在数轴上表示为：<br><img src=\"assets/images/ch11_2_l1_t_q8_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：$A$．"
   },
   {
     "id": "ch11_2_l1_t_q9",
@@ -168615,7 +168615,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$x\\lt \\frac{1}{2}$",
     "analysis": "本题考查了求不等式的解集．按解不等式的解题步骤，去括号，移项合并同类项，然后系数化$1$即可．",
-    "detail": "解：去括号得$4x-2\\gt 10x-5$，<br>移项得$4x-10x\\gt 2-5$，<br>移项得$-6x\\gt -3$，<br>解得$x\\lt \\frac{1}{2}$，<br>故答案为：$x\\lt \\frac{1}{2}$．"
+    "detail": "解：去括号得$4x-2\\gt 10x-5$，<br>移项得$4x-10x\\gt 2-5$，<br>合并同类项得$-6x\\gt -3$，<br>解得$x\\lt \\frac{1}{2}$，<br>故答案为：$x\\lt \\frac{1}{2}$．"
   },
   {
     "id": "ch11_2_l1_t_q11",
@@ -168649,7 +168649,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "-3",
     "analysis": "根据不等式的解集及其在数轴上的表示得出关于a的方程，解之可得答案．",
-    "detail": "解：根据题意知：$\\frac{a-1}{2}$＝﹣2，<br>∴a﹣1＝﹣4，<br>则a＝﹣3，<br>故答案为：﹣3．"
+    "detail": "解：根据题意知：$\\frac{a-1}{2}=-2$，<br>∴$a-1=-4$，<br>则$a=-3$，<br>故答案为：$-3$．"
   },
   {
     "id": "ch11_2_l1_t_q13",
@@ -168665,8 +168665,8 @@ window.QUESTION_BANK = [
     "stem": "在实数范围内规定一种新的运算“☆”，其规则是：a☆b=3a+b，已知关于x的不等式：x☆m>1的解集在数轴上表示出来如图所示．则m的值是 ______ ．<br><img src=\"assets/images/ch11_2_l1_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "-2",
-    "analysis": "根据新运算法则得到不等式3$x+m\\gt 1$，通过解不等式即可求$m$的取值范围，结合图象可以求得$m$的值．",
-    "detail": "∵$x$☆$m =3x+m\\gt 1$，<br>∴$x\\gt \\frac{1-m}{3}$，<br>根据图示知，已知不等式的解集是$x\\gt 1$，<br>∴$\\frac{1-m}{3}=1$，<br>故答案为：$m=-2$．"
+    "analysis": "根据新运算法则得到不等式$3x+m\\gt 1$，通过解不等式即可求$m$的取值范围，结合图象可以求得$m$的值．",
+    "detail": "∵$x$☆$m =3x+m\\gt 1$，<br>∴$x\\gt \\frac{1-m}{3}$，<br>根据图示知，已知不等式的解集是$x\\gt 1$，<br>∴$\\frac{1-m}{3}=1$，<br>解得$m=-2$，<br>故答案为：$-2$．"
   },
   {
     "id": "ch11_2_l1_t_q14",
@@ -168716,7 +168716,7 @@ window.QUESTION_BANK = [
     "stem": "解方程或不等式：<br>（1）$\\frac{x+2}{4}-\\frac{2x-1}{6}=1$<br>（2）$3(x+2)\\ge 4(x-1)+7$",
     "options": [],
     "answer": "（1）$x=-4$<br>（2）$x\\le 3$",
-    "analysis": "（1）方程去分母，去括号，移项合并，把x系数化为1，即可求出解．<br>（2）方程去括号，移项合并，把x系数化为1，即可求出解．",
+    "analysis": "（1）方程去分母，去括号，移项合并，把x系数化为1，即可求出解．<br>（2）不等式去括号，移项合并，把x系数化为1，即可求出解．",
     "detail": "（1）$\\frac{x+2}{4}-\\frac{2x-1}{6}=1$<br>解：$3(x+2)-2(2x-1)=12$<br>$3x+6-4x+2=12$<br>$-x=12-6-2$<br>$x=-4$<br>（2）$3(x+2)\\ge 4(x-1)+7$<br>$3x+6\\ge 4x-4+7$<br>$3x-4x\\ge -4+7-6$<br>$-x\\ge -3$<br>$x\\le 3$"
   },
   {
@@ -168856,14 +168856,14 @@ window.QUESTION_BANK = [
     "chapter": "11.2 一元一次不等式（第2课时）",
     "stem": "某服装店现有一款热卖的羽绒服，进价为280元/件，售价为400元/件．现准备打折销售，在保证利润率（利润率=$\\frac{售价-进价}{进价}$）不低于10%的情况下，打x折，则下列说法正确的是（     ）",
     "options": [
-      "A. 依据题意得$400x-280\\ge 280\\times 10%$",
-      "B. 依据题意得$400\\times \\frac{x}{10}-280\\ge 400\\times 10%$",
+      "A. 依据题意得$400x-280\\ge 280\\times 10\\%$",
+      "B. 依据题意得$400\\times \\frac{x}{10}-280\\ge 400\\times 10\\%$",
       "C. 该款羽绒服可以打$7.5$折",
       "D. 该款羽绒服最多打$7.7$折"
     ],
     "answer": "D",
     "analysis": "本题考查了一元一次不等式的应用，根据标价×打折-进价=利润，列出一元一次不等式，解不等式即可．",
-    "detail": "解：根据题意可列不等式，$400\\times \\frac{x}{10}-280\\ge 280\\times 10%$．<br>解不等式得$x\\ge 7.7$，<br>∴最多打$7.7$折．<br>故选：D．"
+    "detail": "解：根据题意可列不等式，$400\\times \\frac{x}{10}-280\\ge 280\\times 10\\%$．<br>解不等式得$x\\ge 7.7$，<br>∴最多打$7.7$折．<br>故选：D．"
   },
   {
     "id": "ch11_2_l2_b_q3",
@@ -168876,7 +168876,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "台灯的光亮照射范围相对比较集中，便于阅读、学习、工作且节省能源．某款稻草人小台灯进价10元，标价15元，商店为了促销，决定打折销售，但每台利润不少于2元，则最多可打（       ）折销售",
+    "stem": "台灯的光亮照射范围相对比较集中，便于阅读、学习、工作且节省能源．某款稻草人小台灯进价10元，标价15元，商店为了促销，决定打折销售，但每台利润不少于2元，则最多可打（       ）折销售．",
     "options": [
       "A. 6",
       "B. 7",
@@ -168929,7 +168929,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了不等式的应用．设买饮料$x$瓶，花费$4x$元，则买口香糖可以花费$(30-4x)$元，根据两样东西都有买，列不等式求解即可．",
-    "detail": "解：设买饮料$x$瓶，花费$4x$元，则买口香糖可以花费$(30-4x)$元，<br>由题意得$\\frac{30-4x}{3}\\ge 1$，<br>解得$x\\le 6.75$，<br>∴最多买到的饮料瓶数为6瓶，<br>故选：C．"
+    "detail": "解：设买饮料$x$瓶，花费$4x$元，则买口香糖可以花费$(30-4x)$元，<br>由题意得$\\frac{30-4x}{3}\\ge 1$，<br>解得$x\\le 6.75$，<br>又当$x=6$时，口香糖包数为$\\frac{30-4\\times 6}{3}=2$（正整数），符合题意，<br>∴最多买到的饮料瓶数为6瓶，<br>故选：C．"
   },
   {
     "id": "ch11_2_l2_b_q6",
@@ -168942,7 +168942,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "某商店购进一批进价为$160$元/件的运动服，标价为$240$元/件，现准备打折销售．若要保证利润率不低于$20%$，则最多可以打几折销售？（　　）",
+    "stem": "某商店购进一批进价为$160$元/件的运动服，标价为$240$元/件，现准备打折销售．若要保证利润率不低于$20\\%$，则最多可以打几折销售？（　　）",
     "options": [
       "A. $7$折",
       "B. $7.5$折",
@@ -168950,8 +168950,8 @@ window.QUESTION_BANK = [
       "D. $8.5$折"
     ],
     "answer": "C",
-    "analysis": "本题考查了一元一次不等式的实际应用，设打$x$折销售，根据“打折后的售价$-$进价≥进价$\\times 20%$”列出不等式求解即可．",
-    "detail": "解：设打$x$折销售，由题意得：$240\\times \\frac{x}{10}-160\\ge 160\\times 20%$，<br>解得$x\\ge 8$，<br>∴最多可以打$8$折销售．<br>故选：C．"
+    "analysis": "本题考查了一元一次不等式的实际应用，设打$x$折销售，根据“打折后的售价$-$进价≥进价$\\times 20\\%$”列出不等式求解即可．",
+    "detail": "解：设打$x$折销售，由题意得：$240\\times \\frac{x}{10}-160\\ge 160\\times 20\\%$，<br>解得$x\\ge 8$，<br>∴最多可以打$8$折销售．<br>故选：C．"
   },
   {
     "id": "ch11_2_l2_b_q7",
@@ -168973,7 +168973,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了一元一次不等式的应用，根据各数量之间的关系，正确列出一元一次不等式是解题的关键． 利用已知数量关系可求出该校最后参加活动的总人数，设租用小客车x辆，则租用大客车$(6+5-x)$辆，利用租用的客车可乘坐人数不少于$330$人，即可得出关于x的一元一次不等式，解之即可得出x的取值范围，再结合x为整数，即可得出所租用小客车数量的最大值为3辆．",
-    "detail": "解∶该校最后参加活动的总人数为$35\\times 6+18\\times 5+30=330$ (人)．<br>设租用小客车x辆，则租用大客车$(6+5-x)$辆．<br>依题意得∶$18x+35(6+5-x)\\ge 330$，<br>解得∶$x\\le \\frac{55}{17}$．<br>又∵x为整数，<br>$\\therefore$x的最大值为3，<br>故选∶B ．故选：B．"
+    "detail": "解：该校最后参加活动的总人数为$35\\times 6+18\\times 5+30=330$ (人)．<br>设租用小客车x辆，则租用大客车$(6+5-x)$辆．<br>依题意得：$18x+35(6+5-x)\\ge 330$，<br>解得：$x\\le \\frac{55}{17}$．<br>又∵x为整数，<br>$\\therefore$x的最大值为3，<br>故选：B．"
   },
   {
     "id": "ch11_2_l2_b_q8",
@@ -168986,11 +168986,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "某品牌护眼仪进价200元，标价320元出售，商店规定可以打折销售，但其利润率不能低于$20%$，那么这种商品最多可以打 ______ 折．<br><img src=\"assets/images/ch11_2_l2_b_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "某品牌护眼仪进价200元，标价320元出售，商店规定可以打折销售，但其利润率不能低于$20\\%$，那么这种商品最多可以打 ______ 折．<br><img src=\"assets/images/ch11_2_l2_b_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "7.5",
-    "analysis": "本题考查了一元一次不等式的应用，设这种商品可以打$x$折，根据其利润率不能低于$20%$，列出一元一次不等式，解不等式即可．",
-    "detail": "解：设这种商品可以打$x$折，<br>根据题意得：$320\\times 0.1x-200\\ge 200\\times 20%$，<br>解得：$x\\ge 7.5$，<br>即这种商品最多可以打7.5折，<br>故答案为：7.5．"
+    "analysis": "本题考查了一元一次不等式的应用，设这种商品可以打$x$折，根据其利润率不能低于$20\\%$，列出一元一次不等式，解不等式即可．",
+    "detail": "解：设这种商品可以打$x$折，<br>根据题意得：$320\\times 0.1x-200\\ge 200\\times 20\\%$，<br>解得：$x\\ge 7.5$，<br>即这种商品最多可以打7.5折，<br>故答案为：7.5．"
   },
   {
     "id": "ch11_2_l2_b_q9",
@@ -169020,7 +169020,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "小华从家出发去距离$1800 m$的图书馆，他先步行$5 min$，平均速度为$80 m/min$，之后改骑共享单车，要求全程用时不超过$12 min$，则小华骑行的平均速度至少为　　　　$m/min$．",
+    "stem": "小华从家出发去距离$1800 m$的图书馆，他先步行$5 min$，平均速度为$80 m/min$，之后改骑共享单车，要求全程用时不超过$12 min$，则小华骑行的平均速度至少为 ______ $m/min$．",
     "options": [],
     "answer": "$200$",
     "analysis": "本题考查了一元一次不等式的实际应用，设小华骑行的平均速度为$x m/min$，根据“步行路程$+$骑行路程$\\ge 1800$”列出不等式求解即可．",
@@ -169041,7 +169041,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$6$",
     "analysis": "本题考查了不等式的应用．设可打$x$折，根据题意列不等式，求解即可．",
-    "detail": "解：设可打$x$折．<br>根据题意得$100\\times \\frac{x}{10}\\ge 50\\times 120%$，<br>解得$x\\ge 6$，<br>最多可打$6$折．<br>故答案为：$6$．"
+    "detail": "解：设可打$x$折．<br>根据题意得$100\\times \\frac{x}{10}\\ge 50\\times 120\\%$，<br>解得$x\\ge 6$，<br>最多可打$6$折．<br>故答案为：$6$．"
   },
   {
     "id": "ch11_2_l2_b_q12",
@@ -169105,11 +169105,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "某商店老板销售一种商品，该商品进价为200元，标价为360元．活动期间要降价销售，他要以不低于进价$20%$的利润才能出售，求商店老板最多可以降价 ______ 元．",
+    "stem": "某商店老板销售一种商品，该商品进价为200元，标价为360元．活动期间要降价销售，他要以不低于进价$20\\%$的利润才能出售，求商店老板最多可以降价 ______ 元．",
     "options": [],
     "answer": "120",
     "analysis": "本题考查了一元一次不等式的应用，理清题意，找准不等关系，列出不等式是解题的关键．设商店老板降价x元，根据题意列出不等式，求解不等式即可．",
-    "detail": "解：设商店老板降价x元，<br>由题意得，$360-x-200\\ge 200\\times 20%$，<br>解得$x\\le 120$，<br>答：商店老板最多可以降价120元．<br>故答案为：120．"
+    "detail": "解：设商店老板降价x元，<br>由题意得，$360-x-200\\ge 200\\times 20\\%$，<br>解得$x\\le 120$，<br>答：商店老板最多可以降价120元．<br>故答案为：120．"
   },
   {
     "id": "ch11_2_l2_b_q16",
@@ -169175,9 +169175,9 @@ window.QUESTION_BANK = [
     "chapter": "11.2 一元一次不等式（第2课时）",
     "stem": "第12届世界运动会将于2025年8月在成都举行，为迎接此次盛会，某社区举办了趣味运动比赛，并购买了A，B两种奖品．已知购买3份A种奖品和2份B种奖品需164元，购买5份A种奖品和4份B种奖品需292元．<br>（1）每份A种奖品与每份B种奖品的价格分别为多少元？<br>（2）该社区计划购进A，B两种奖品共100份，且总费用不超过3120元，那么最多能购进A种奖品多少份？",
     "options": [],
-    "answer": "（1）每份A种奖品的价格为36元，每份B种奖品的价格分别为28元<br>（2）最多购进A种奖品40个",
-    "analysis": "本题主要考查了二元一次方程组的应用以及一元一次不等式的应用，熟练掌握总价与单价和数量的关系列二元一次方程组，列一元一次不等式，是解题的关键．<br>（1）设每份A种奖品的价格为x元，每份B种奖品的价格分别为y元，根据购买3份A种奖品和2份B种奖品需164元，购买5份A种奖品和4份B种奖品需292元．列出二元一次方程组，解方程组即可；<br>（2）设购进m个A种奖品，则购进$(100-m)$个B种奖品，根据总费用不超过3120元，列出一元一次不等式，解不等式即可．",
-    "detail": "（1）解：设每份A种奖品的价格为x元，每份B种奖品的价格分别为y元，<br>由题意得：$\\begin{cases} 3x+2y=164 \\\\ 5x+4y=292 \\end{cases}$，<br>解得：$\\begin{cases} x=36 \\\\ y=28 \\end{cases}$，<br>答：每份A种奖品的价格为36元，每份B种奖品的价格分别为28元；<br>（2）解：购进m个A种奖品，则购进$(100-m)$个B种奖品，由题意得：<br>$36m+28(100-m)\\le 3120$，<br>解得：$m\\le 40$，<br>答：最多购进A种奖品40个．"
+    "answer": "（1）每份A种奖品的价格为36元，每份B种奖品的价格分别为28元<br>（2）最多购进A种奖品40份",
+    "analysis": "本题主要考查了二元一次方程组的应用以及一元一次不等式的应用，熟练掌握总价与单价和数量的关系列二元一次方程组，列一元一次不等式，是解题的关键．<br>（1）设每份A种奖品的价格为x元，每份B种奖品的价格分别为y元，根据购买3份A种奖品和2份B种奖品需164元，购买5份A种奖品和4份B种奖品需292元．列出二元一次方程组，解方程组即可；<br>（2）设购进m份A种奖品，则购进$(100-m)$份B种奖品，根据总费用不超过3120元，列出一元一次不等式，解不等式即可．",
+    "detail": "（1）解：设每份A种奖品的价格为x元，每份B种奖品的价格分别为y元，<br>由题意得：$\\begin{cases} 3x+2y=164 \\\\ 5x+4y=292 \\end{cases}$，<br>解得：$\\begin{cases} x=36 \\\\ y=28 \\end{cases}$，<br>答：每份A种奖品的价格为36元，每份B种奖品的价格分别为28元；<br>（2）解：购进m份A种奖品，则购进$(100-m)$份B种奖品，由题意得：<br>$36m+28(100-m)\\le 3120$，<br>解得：$m\\le 40$，<br>答：最多购进A种奖品40份．"
   },
   {
     "id": "ch11_2_l2_b_q20",
@@ -169228,7 +169228,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）大号的中国结2个，小号的中国结4个<br>（2）5个",
     "analysis": "本题考查了一元一次方程的应用，一元一次不等式的应用，正确掌握相关性质内容是解题的关键．<br>（1）先根据小明用20米的绳子编织了6个大小两种规格的中国结，设大号的中国结编织了$r$个，则小号的中国结编织了$(6-r)$个，再结合一个大号的需要用绳4米，一个小号的需要用绳3米进行列式计算，即可作答．<br>（2）先根据小芳编织这两款中国结共15个，设大号的中国结编织了$x$个，则小号的中国结编织了$(15-x)$个，再结合“50米的绳子”这个条件进行列式计算，即可作答．",
-    "detail": "（1）解：设大号的中国结编织了$r$个，则小号的中国结编织了$(6-r)$个，<br>依题意，$4r+3(6-r)=20$，<br>解得$r=2$，<br>∴$6-2=4$（个），<br>∴大号的中国结2个，小号的中国结4个；<br>（2）解：设大号的中国结编织了$x$个，则小号的中国结编织了$(15-x)$个，<br>依题意，$4x+3(15-x)\\le 50$，<br>解得$r\\le 5$，<br>则50米的绳子最多可以编织$5$个大号的中国结．"
+    "detail": "（1）解：设大号的中国结编织了$r$个，则小号的中国结编织了$(6-r)$个，<br>依题意，$4r+3(6-r)=20$，<br>解得$r=2$，<br>∴$6-2=4$（个），<br>∴大号的中国结2个，小号的中国结4个；<br>（2）解：设大号的中国结编织了$x$个，则小号的中国结编织了$(15-x)$个，<br>依题意，$4x+3(15-x)\\le 50$，<br>解得$x\\le 5$，<br>则50米的绳子最多可以编织$5$个大号的中国结．"
   },
   {
     "id": "ch11_2_l2_b_q23",
@@ -169267,7 +169267,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查了不等式的应用．设至少答对x道题才能获奖，根据题意列出不等式，解不等式求得其最小整数解即可．",
-    "detail": "解：设至少答对x道题才能获奖，根据题意得：<br>$10x-5\\times (20-x)\\ge 90$，<br>解得：解得$x\\ge 12\\frac{2}{3}$，<br>∵$x$只能取整数，<br>∴$x$的最小整数解为13，即至少要选对13道题才能获奖．<br>故选：A．"
+    "detail": "解：设至少答对x道题才能获奖，根据题意得：<br>$10x-5\\times (20-x)\\ge 90$，<br>解得：$x\\ge 12\\frac{2}{3}$，<br>∵$x$只能取整数，<br>∴$x$的最小整数解为13，即至少要选对13道题才能获奖．<br>故选：A．"
   },
   {
     "id": "ch11_2_l2_g_q2",
@@ -169280,7 +169280,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "某环保知识竞赛一共有20道题，规定：答对一道题得5分，答错或不答一道题扣2分．在这次竞赛中，小明被评为优秀（85分或85分以上），则小明至少答对了_______道题（     ）",
+    "stem": "某环保知识竞赛一共有20道题，规定：答对一道题得5分，答错或不答一道题扣2分．在这次竞赛中，小明被评为优秀（85分或85分以上），则小明至少答对了道题（     ）",
     "options": [
       "A. 17",
       "B. 18",
@@ -169324,7 +169324,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "某品牌台灯的生产成本为220元，春节期间，商店为了让利给顾客，要求原价满300元的产品，需在原价的基础上减去50元出售，该品牌台灯为了保证利润率不低于$30%$，以下定价不能达到品牌要求的是（     ）",
+    "stem": "某品牌台灯的生产成本为220元，春节期间，商店为了让利给顾客，要求原价满300元的产品，需在原价的基础上减去50元出售，该品牌台灯为了保证利润率不低于$30\\%$，以下定价不能达到品牌要求的是（     ）",
     "options": [
       "A. 290元",
       "B. 330元",
@@ -169332,8 +169332,8 @@ window.QUESTION_BANK = [
       "D. 350元"
     ],
     "answer": "B",
-    "analysis": "本题考查了一元一次不等式的应用，根据题意得出台灯的最低售价为$286$元才能保证利润率不低于$30%$，逐一分析各项即可得出答案，掌握一元一次不等式的应用是解题的关键．",
-    "detail": "解：根据题意可得，设台灯的最低售价为$x$元，<br>$\\frac{x-220}{220}\\ge 30%$<br>解得：$x\\ge 286$，<br>A、$290\\gt 286$，故选项不符合题意；<br>B、$330-50\\lt 286$，故选项符合题意；<br>C、$340-50\\gt 286$，故选项不符合题意；<br>D、$350-50\\gt 286$，故选项不符合题意；<br>故选：B．"
+    "analysis": "本题考查了一元一次不等式的应用，根据题意得出台灯的最低售价为$286$元才能保证利润率不低于$30\\%$，逐一分析各项即可得出答案，掌握一元一次不等式的应用是解题的关键．",
+    "detail": "解：根据题意可得，设台灯的最低售价为$x$元，<br>$\\frac{x-220}{220}\\ge 30\\%$<br>解得：$x\\ge 286$，<br>A、$290\\gt 286$，故选项不符合题意；<br>B、$330-50\\lt 286$，故选项符合题意；<br>C、$340-50\\gt 286$，故选项不符合题意；<br>D、$350-50\\gt 286$，故选项不符合题意；<br>故选：B．"
   },
   {
     "id": "ch11_2_l2_g_q5",
@@ -169346,7 +169346,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "为丰富复学复课后学生的课间生活，某校筹集资金6000元，投资建设1500元一个的乒乓球场地、1200元一个的羽毛球场地和1000元一个的跳绳场地，已知建乒乓球场地不超过2个，则学校的建设方案有（   ）种．",
+    "stem": "为丰富复学复课后学生的课间生活，某校筹集资金6000元，投资建设1500元一个的乒乓球场地、1200元一个的羽毛球场地和1000元一个的跳绳场地（三种场地均至少建设1个），已知建乒乓球场地不超过2个，则学校的建设方案有（   ）种．",
     "options": [
       "A. 4",
       "B. 5",
@@ -169355,7 +169355,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "当建设1个乒乓球场地时，设建设a个羽毛球场地，b个跳绳场地，利用总价=单价$\\times$数量，结合总价不超过6000元，可列出关于a，b的二元一次不等式，结合a，b均为正整数，可得出此时学校有5种建设方案；当建设2个乒乓球场地时，设建设c个羽毛球场地，d个跳绳场地，利用总价=单价$\\times$数量，结合总价不超过6000元，可列出关于c，d的二元一次不等式，结合c，d均为正整数，可得出此时学校有1种建设方案，再将两种情况下的建设方案相加，即可得出结论．<br>本题考查了一元一次不等式的应用，根据各数量之间的关系，正确列出不等式是解题的关键．",
-    "detail": "解：当建设1个乒乓球场地时，设建设a个羽毛球场地，b个跳绳场地，<br>根据题意得：$1500\\times 1+1200a+1000b\\le 6000$，<br>$\\therefore b\\le 6-1.2a$，<br>又$\\because a$，b均为正整数，<br>$\\therefore \\begin{cases} a=1 \\\\ b=1 \\end{cases}$或$\\begin{cases} a=1 \\\\ b=2 \\end{cases}$或$\\begin{cases} a=1 \\\\ b=3 \\end{cases}$或$\\begin{cases} a=2 \\\\ b=1 \\end{cases}$或$\\begin{cases} a=2 \\\\ b=2 \\end{cases}$，<br>$\\therefore$此时学校有5种建设方案；<br>当建设2个乒乓球场地时，设建设c个羽毛球场地，d个跳绳场地，<br>根据题意得：$1500\\times 2+1200c+1000d\\le 6000$，<br>$\\therefore d\\le 3-1.2c$，<br>又$\\because c$，d均为正整数，<br>$\\therefore \\begin{cases} c=1 \\\\ d=1 \\end{cases}$，<br>$\\therefore$此时学校有1种建设方案．<br>综上所述，学校共有$5+1=6($种$)$建设方案．<br>故选：C．"
+    "detail": "解：当建设1个乒乓球场地时，设建设a个羽毛球场地，b个跳绳场地，<br>根据题意得：$1500\\times 1+1200a+1000b\\le 6000$，<br>$\\therefore b\\le 4.5-1.2a$，<br>又$\\because a$，b均为正整数，<br>$\\therefore \\begin{cases} a=1 \\\\ b=1 \\end{cases}$或$\\begin{cases} a=1 \\\\ b=2 \\end{cases}$或$\\begin{cases} a=1 \\\\ b=3 \\end{cases}$或$\\begin{cases} a=2 \\\\ b=1 \\end{cases}$或$\\begin{cases} a=2 \\\\ b=2 \\end{cases}$，<br>$\\therefore$此时学校有5种建设方案；<br>当建设2个乒乓球场地时，设建设c个羽毛球场地，d个跳绳场地，<br>根据题意得：$1500\\times 2+1200c+1000d\\le 6000$，<br>$\\therefore d\\le 3-1.2c$，<br>又$\\because c$，d均为正整数，<br>$\\therefore \\begin{cases} c=1 \\\\ d=1 \\end{cases}$，<br>$\\therefore$此时学校有1种建设方案．<br>综上所述，学校共有$5+1=6($种$)$建设方案．<br>故选：C．"
   },
   {
     "id": "ch11_2_l2_g_q6",
@@ -169368,7 +169368,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "一个工程原定在10天内至少要挖土$600m^{3}$；在前两天一共完成了$120m^{3}$，由于整个工程调整工期，要求提前两天完成挖土任务，以后6天平均每天至少要挖土（     ）$m^{3}$",
+    "stem": "一个工程原定在10天内至少要挖土$600m^{3}$；在前两天一共完成了$120m^{3}$，由于整个工程调整工期，要求提前两天完成挖土任务，以后6天平均每天至少要挖土（     ）$m^{3}$．",
     "options": [
       "A. 56",
       "B. 60",
@@ -169416,7 +169416,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "22",
     "analysis": "本题考查了一元一次不等式的应用，解决问题的关键是读懂题意，找到关键描述语，进而找到所求的量的等量关系．设他答对了x道题，则他答错的共有$(25-1-x)$道题，列出不等式即可．",
-    "detail": "解：设他答对了x道题，则他答错的共有$(25-1-x)$道题，由题意得<br>$4x-2(25-1-x)\\ge 80$，<br>解得$x\\ge \\frac{64}{3}$．<br>因为$x$为整数，<br>所以$x$的最小值为22，<br>所以他至少答对了22道题．<br>故答案为：22"
+    "detail": "解：设他答对了x道题，则他答错的共有$(25-1-x)$道题，由题意得<br>$4x-2(25-1-x)\\gt 80$，<br>解得$x\\gt \\frac{64}{3}$．<br>因为$x$为整数，<br>所以$x$的最小值为22，<br>所以他至少答对了22道题．<br>故答案为：22"
   },
   {
     "id": "ch11_2_l2_g_q9",
@@ -169463,7 +169463,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "某乒乓球馆有两种计费方案，如下表．李强和同学们打算周末去此乒乓球馆连续打球4小时，经服务生测算后，告知他们包场计费方案会比人数计费方案便宜，则他们参与包场的人数至少为<br><table><tr><td>包场计费：包场每场每小时50元，每人须另付入场费5元</td></tr><tr><td>人数计费：每人打球2小时20元，接着续打球每人每小时6元</td></tr></table>",
+    "stem": "某乒乓球馆有两种计费方案，如下表．李强和同学们打算周末去此乒乓球馆连续打球4小时，经服务生测算后，告知他们包场计费方案会比人数计费方案便宜，则他们参与包场的人数至少为 ______ 人．<br><table><tr><td>包场计费：包场每场每小时50元，每人须另付入场费5元</td></tr><tr><td>人数计费：每人打球2小时20元，接着续打球每人每小时6元</td></tr></table>",
     "options": [],
     "answer": "$8$",
     "analysis": "本题考查一元一次不等式的应用，设参与包场的人数为$x$人，根据题意列不等式求出$x$的取值范围，然后取最小整数解题即可．",
@@ -169518,7 +169518,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "18",
     "analysis": "本题考查一元一次不等式应用，解决问题的关键是读懂题意，找到关键描述语，进而找到所求的量的不等量关系．设应选对x道题，则不选或错选的有$(30-x)$道，根据题意列不等式求解即可．",
-    "detail": "解:：设应选对x道题，则不选或错选的有$(30-x)$道，<br>依题意得：$5x-2(30-x)\\ge 60$，<br>解得：$x\\ge 17\\frac{1}{7}$<br>∴至少应选对18道题才能获奖，<br>故答案为：18．"
+    "detail": "解：设应选对x道题，则不选或错选的有$(30-x)$道，<br>依题意得：$5x-2(30-x)\\ge 60$，<br>解得：$x\\ge 17\\frac{1}{7}$<br>∴至少应选对18道题才能获奖，<br>故答案为：18．"
   },
   {
     "id": "ch11_2_l2_g_q15",
@@ -169534,8 +169534,8 @@ window.QUESTION_BANK = [
     "stem": "某种商品每件的进价为120元，标价为180元，为扩大营销，某网店准备打折销售，若要保证利润率不低于20%，商店最多打 ______ 折．",
     "options": [],
     "answer": "八",
-    "analysis": "本题考查一元一次不等式的实际应用，解题关键是读懂题意，找到符合题意的不等量关系式，同时要注意掌握利润率的计算方法．打折销售后要保证打折后利率为$20%$，因而可以得到不等关系为：利润大于等于进价乘以$20%$，设可以打x折，根据不等关系列出不等式求解即可．",
-    "detail": "解：设应打x折，<br>则根据题意得：$180\\times \\frac{x}{10}-120\\ge 120\\times 20%$，<br>解得：$x\\ge 8$．<br>故商店最多打八折．<br>故答案为：八．"
+    "analysis": "本题考查一元一次不等式的实际应用，解题关键是读懂题意，找到符合题意的不等量关系式，同时要注意掌握利润率的计算方法．打折销售后要保证打折后利润率为$20\\%$，因而可以得到不等关系为：利润大于等于进价乘以$20\\%$，设可以打x折，根据不等关系列出不等式求解即可．",
+    "detail": "解：设应打x折，<br>则根据题意得：$180\\times \\frac{x}{10}-120\\ge 120\\times 20\\%$，<br>解得：$x\\ge 8$．<br>故商店最多打八折．<br>故答案为：八．"
   },
   {
     "id": "ch11_2_l2_g_q16",
@@ -169551,8 +169551,8 @@ window.QUESTION_BANK = [
     "stem": "某充电站推出夜间充电优惠活动，晚上10点到早上6点电价为每度0.4元，其他时间段则为每度0.7元．小明的电动汽车电池容量为60度，目前剩余20%的电量，需要将其充满．若小明希望总费用比全部在非优惠时段充电节省至少10元，那么他至少需要在优惠时段充电多少度？（充电度数保留整数）<br><img src=\"assets/images/ch11_2_l2_g_q16_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "34度",
-    "analysis": "本题考查了一元一次不等式的实际应用，合理分析题意列出不等式方程是解题的关键．设小明在优惠时段充电$x$度，根据总费用比全部在非优惠时段充电节省至少10元，列出不等式运算即可．",
-    "detail": "解：设小明在优惠时段充电$x$度．<br>小明需要充电的度数为$60\\times (1-20%)=48$度．<br>由题意可得$0.4x+0.7(48-x)\\le 48\\times 0.7-10$．<br>解得$x\\ge \\frac{100}{3}$．<br>$\\therefore x$的最小整数值为34．<br>答：当总费用比全部在非优惠时段充电节省至少10元时，至少需要在优惠时段充电34度．"
+    "analysis": "本题考查了一元一次不等式的实际应用，合理分析题意列出不等式是解题的关键．设小明在优惠时段充电$x$度，根据总费用比全部在非优惠时段充电节省至少10元，列出不等式运算即可．",
+    "detail": "解：设小明在优惠时段充电$x$度．<br>小明需要充电的度数为$60\\times (1-20\\%)=48$度．<br>由题意可得$0.4x+0.7(48-x)\\le 48\\times 0.7-10$．<br>解得$x\\ge \\frac{100}{3}$．<br>$\\therefore x$的最小整数值为34．<br>答：当总费用比全部在非优惠时段充电节省至少10元时，至少需要在优惠时段充电34度．"
   },
   {
     "id": "ch11_2_l2_g_q17",
@@ -169585,7 +169585,7 @@ window.QUESTION_BANK = [
     "stem": "为了筹备数学知识大赛，小星借读了一本与此相关的500页的书籍，计划10天内读完．前6天因种种原因只读了240页，那么从第七天起平均每天至少要读多少页，才能按计划读完这本书？",
     "options": [],
     "answer": "从第7天起平均每天至少要读65页，才能按计划读完这本书．",
-    "analysis": "本题考查了一元一次不等式的应用，先设从第7天起平均每天要读$x$页．因为500页的科普书计划10天内读完．前5天因种种原因只读了240页，故得$240+(10-6)x\\ge 500$，再解得$x\\ge 65$，即可作答．",
+    "analysis": "本题考查了一元一次不等式的应用，先设从第7天起平均每天要读$x$页．因为500页的科普书计划10天内读完．前6天因种种原因只读了240页，故得$240+(10-6)x\\ge 500$，再解得$x\\ge 65$，即可作答．",
     "detail": "解：设从第7天起平均每天要读$x$页．<br>根据题意，得$240+(10-6)x\\ge 500$，<br>解得$x\\ge 65$．<br>答：从第7天起平均每天至少要读65页，才能按计划读完这本书．"
   },
   {
@@ -169602,7 +169602,7 @@ window.QUESTION_BANK = [
     "stem": "随着旅游旺季的来临，某酒店入住客人不断增多．现酒店需要订购一批两种规格的洗漱用品，经理计划采购A，B两款洗漱用品共24箱（采购数量只能为整箱）．已知某公司报价A款洗漱用品1700元/箱，B款洗漱用品1300元/箱．若本次采购预算最高为32400元，则共有几种采购方案？并写出具体方案．",
     "options": [],
     "answer": "共有三种方案，分别为：<br>方案一：购买A款洗漱用品1箱，B款洗漱用品23箱；<br>方案二：购买A款洗漱用品2箱，B款洗漱用品22箱；<br>方案三：购买A款洗漱用品3箱，B款洗漱用品21箱．",
-    "analysis": "本题考查了一元一次不等式的应用，先设该酒店购买A款洗漱用品$x$箱，B款洗漱用品$(24-x)$箱，再结合某公司报价A款洗漱用品1700元/箱，B款洗漱用品1300元/箱，本次采购预算最高为32400元，则$1700+1300(24-x)\\le 32400$，解出$x\\le 3$，结合实际情况进行分析，即可作答．",
+    "analysis": "本题考查了一元一次不等式的应用，先设该酒店购买A款洗漱用品$x$箱，B款洗漱用品$(24-x)$箱，再结合某公司报价A款洗漱用品1700元/箱，B款洗漱用品1300元/箱，本次采购预算最高为32400元，则$1700x+1300(24-x)\\le 32400$，解出$x\\le 3$，结合实际情况进行分析，即可作答．",
     "detail": "解：设该酒店购买A款洗漱用品$x$箱，B款洗漱用品$(24-x)$箱，<br>根据题意可得：$1700x+1300(24-x)\\le 32400$，<br>解得：$x\\le 3$，<br>∵$x$为箱数，<br>∴$x$为整数，<br>∴$x=1$，2，3<br>∴共有三种方案，分别为：<br>方案一：购买A款洗漱用品1箱，B款洗漱用品23箱；<br>方案二：购买A款洗漱用品2箱，B款洗漱用品22箱；<br>方案三：购买A款洗漱用品3箱，B款洗漱用品21箱．"
   },
   {
@@ -169670,8 +169670,8 @@ window.QUESTION_BANK = [
     "stem": "随着交通安全意识的增强，某城镇居民开始积极购买头盔以保证骑行安全．某小商店购进$A$种头盔$3$个和$B$种头盔$4$个共需$345$元，$A$种头盔$4$个和$B$种头盔$3$个共需$390$元．<br>（1）求$A$，$B$两种头盔的单价各是多少元；<br>（2）若该商店计划用不超过$570$元购进$A$，$B$两种头盔共$10$个，销售$1$个$A$种头盔可获利$35$元，销售1个$B$种头盔可获利$15$元，假如这些头盔能全部售出，请你帮商店设计利润最大的进货方案，并求出最大利润，说明理由．",
     "options": [],
     "answer": "（1）$A$种头盔的单价是$75$元，$B$种头盔的单价是$30$元；<br>（2）购进$A$类头盔$6$个，$B$类头盔$4$个时，获得最大利润为$270$元．",
-    "analysis": "本题主要考查了二元一次方程组的应用、一元一次不等式的应用、一次函数的应用，解决本题的关键是根据一次函数的性质求最大利润．<br>$(1)$设$A$种头盔的单价是$x$元，$B$种头盔的单价是$y$元，根据两种购买方式列出二元一次方程组，解方程组即可；<br>$(2)$：设购进$A$类头盔$m$个，$B$类头盔$(10-m)$个，根据总费用不超过$570$元，可得不等式$75m+30(10-m)\\le 570$，解不等式得到$m$的取值范围；设总利润为$w$元，根据每个头盔的利润可得一次函数$w=20m+150$，根据一次函数的性质可知$m$的值越大，利润越大，从而可知购进$A$类头盔$6$个，$B$类头盔$4$个时，获得最大利润为$270$元．",
-    "detail": "（1）解：设$A$种头盔的单价是$x$元，$B$种头盔的单价是$y$元，<br>由题意得：$\\begin{cases} 3x+4y=345 \\\\ 4x+3y=390 \\end{cases}$，<br>解得$\\begin{cases} x=75 \\\\ y=30 \\end{cases}$，<br>答：$A$种头盔的单价是$75$元，$B$种头盔的单价是$30$元；<br>（2）解：设购进$A$类头盔$m$个，$B$类头盔$(10-m)$个，则$75m+30(10-m)\\le 570$，解得$m\\le 6$．设总利润为$w$元，则$w=35m+15(10-m)=20m+150$．∵$20\\gt 0$，∴$w$随$m$的增大而增大，∴当$m=6$时，$w$取得最大值$270$元，即购进$A$类头盔$6$个，$B$类头盔$4$个时，获得最大利润为$270$元．"
+    "analysis": "本题主要考查了二元一次方程组的应用与一元一次不等式的应用，解题的关键是根据题意列出方程组和不等式．<br>(1)设$A$种头盔的单价是$x$元，$B$种头盔的单价是$y$元，根据两种购买方式列出二元一次方程组，解方程组即可；<br>(2)设购进$A$类头盔$m$个，$B$类头盔$(10-m)$个，根据总费用不超过$570$元，可得不等式$75m+30(10-m)\\le 570$，解不等式得$m\\le 6$；设总利润为$w$元，则$w=35m+15(10-m)=20m+150$，因为$m$越大，$20m+150$的值越大，所以当$m=6$时利润最大，最大利润为$270$元．",
+    "detail": "（1）解：设$A$种头盔的单价是$x$元，$B$种头盔的单价是$y$元，<br>由题意得：$\\begin{cases} 3x+4y=345 \\\\ 4x+3y=390 \\end{cases}$，<br>解得$\\begin{cases} x=75 \\\\ y=30 \\end{cases}$，<br>答：$A$种头盔的单价是$75$元，$B$种头盔的单价是$30$元；<br>（2）解：设购进$A$类头盔$m$个，$B$类头盔$(10-m)$个，则$75m+30(10-m)\\le 570$，解得$m\\le 6$．设总利润为$w$元，则$w=35m+15(10-m)=20m+150$．∵$m$越大，$20m+150$的值越大，又$m\\le 6$，∴当$m=6$时，$w$取得最大值$20\\times 6+150=270$（元），即购进$A$类头盔$6$个，$B$类头盔$4$个时，获得最大利润为$270$元．"
   },
   {
     "id": "ch11_2_l2_t_q1",
@@ -169692,8 +169692,8 @@ window.QUESTION_BANK = [
       "D. 20名"
     ],
     "answer": "C",
-    "analysis": "本题考查的是一元一次不等式的应用，根据题意正确列出不等式是解题的关键．<br>设有x人．则买团体票需要的钱数是$25\\times 0.8\\times 10$，买单人票需要的钱数是$10x$购买单人票比选择购买团体票更划算列出不等式求解即可．",
-    "detail": "解：设有x人．则$25\\times 0.8\\times 10\\gt 10x$，解得：$x\\lt 20$，<br>所以他们至少有19名．<br>故选：C．"
+    "analysis": "本题考查的是一元一次不等式的应用，根据题意正确列出不等式是解题的关键．<br>设有x人．则买团体票需要的钱数是$25\\times 0.8\\times 10$，买单人票需要的钱数是$10x$，根据购买单人票比选择购买团体票更划算列出不等式求解即可．",
+    "detail": "解：设有x人．则$25\\times 0.8\\times 10\\gt 10x$，解得：$x\\lt 20$，<br>所以他们最多有19名．<br>故选：C．"
   },
   {
     "id": "ch11_2_l2_t_q2",
@@ -169794,7 +169794,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "某商场购进一批精美的节日礼盒，每盒的进价为100元，出售标价为150元，后来商场为了促销，准备打折销售，但要保证每盒的利润率不低于$20%$，则每盒最多可打（     ）",
+    "stem": "某商场购进一批精美的节日礼盒，每盒的进价为100元，出售标价为150元，后来商场为了促销，准备打折销售，但要保证每盒的利润率不低于$20\\%$，则每盒最多可打（     ）",
     "options": [
       "A. 七折",
       "B. 八折",
@@ -169802,8 +169802,8 @@ window.QUESTION_BANK = [
       "D. 九折"
     ],
     "answer": "B",
-    "analysis": "本题考查一元一次不等式的应用，设打x折销售，根据利润不低于$20%$，即可列出一元一次不等式$150\\times \\frac{x}{10}-100\\ge 100\\times 20%$，解不等式即可得出结论．",
-    "detail": "解：设打x折销售，根据题意可得：<br>$150\\times \\frac{x}{10}-100\\ge 100\\times 20%$，<br>解得$x\\ge 8$．<br>∴最多可以打八折．<br>故选：B．"
+    "analysis": "本题考查一元一次不等式的应用，设打x折销售，根据利润不低于$20\\%$，即可列出一元一次不等式$150\\times \\frac{x}{10}-100\\ge 100\\times 20\\%$，解不等式即可得出结论．",
+    "detail": "解：设打x折销售，根据题意可得：<br>$150\\times \\frac{x}{10}-100\\ge 100\\times 20\\%$，<br>解得$x\\ge 8$．<br>∴最多可以打八折．<br>故选：B．"
   },
   {
     "id": "ch11_2_l2_t_q7",
@@ -169816,16 +169816,16 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "某超市以160元的价格购进某种商品，将进价提高一定百分比后标价出售，并在标价的基础上推出8折优惠活动，若利润率仍不少于$28%$，则提高的百分比至少为（       ）",
+    "stem": "某超市以160元的价格购进某种商品，将进价提高一定百分比后标价出售，并在标价的基础上推出8折优惠活动，若利润率仍不少于$28\\%$，则提高的百分比至少为（       ）",
     "options": [
-      "A. $50%$",
-      "B. $55%$",
-      "C. $60%$",
-      "D. $65%$"
+      "A. $50\\%$",
+      "B. $55\\%$",
+      "C. $60\\%$",
+      "D. $65\\%$"
     ],
     "answer": "C",
-    "analysis": "本题主要考查一元一次不等式的应用，设提高的百分比至少为$x%$，根据利润率=（售价-进价）÷进价$\\times 100%\\ge 28%$列不等式求解即可．",
-    "detail": "解：提高的百分比至少为$x%$，根据题意得，<br>$\\frac{160(1+x%)\\times 0.8-160}{160}\\ge 28%$，<br>解得，$x%\\ge 60$，<br>即：提高的百分比至少为$60%$，<br>故选：C．"
+    "analysis": "本题主要考查一元一次不等式的应用，设提高的百分比至少为$x\\%$，根据利润率=（售价-进价）÷进价$\\times 100\\%\\ge 28\\%$列不等式求解即可．",
+    "detail": "解：提高的百分比至少为$x\\%$，根据题意得，<br>$\\frac{160(1+x\\%)\\times 0.8-160}{160}\\ge 28\\%$，<br>解得，$x\\%\\ge 60\\%$，<br>即：提高的百分比至少为$60\\%$，<br>故选：C．"
   },
   {
     "id": "ch11_2_l2_t_q8",
@@ -169847,7 +169847,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查一元一次不等式的实际应用，设最多允许x个人打车，则有$(32-x)$人骑行包日畅骑，根据总交通预算为200元，列出不等式求解即可．",
-    "detail": "解：设允许x个人打车，则有$(32-x)$人骑行包日畅骑，<br>根据题意：$36\\times \\frac{x}{4}+10(32-x)\\times 40%\\le 200$，$x$为4的倍数且为正整数，<br>整理得：$5x\\le 72$，<br>解得：$x\\le 14\\frac{2}{5}$，<br>则最多允许$12$个人打车，<br>故选：B．"
+    "detail": "解：设允许x个人打车，则有$(32-x)$人骑行包日畅骑，<br>根据题意：$36\\times \\frac{x}{4}+10(32-x)\\times 40\\%\\le 200$，$x$为4的倍数且为正整数，<br>整理得：$5x\\le 72$，<br>解得：$x\\le 14\\frac{2}{5}$，<br>则最多允许$12$个人打车，<br>故选：B．"
   },
   {
     "id": "ch11_2_l2_t_q9",
@@ -169860,10 +169860,10 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "采石场工人爆破时，为了确保安全，点燃炸药导火线后要在爆破前转移到离点火点$400m$以外的安全区域．已知导火线燃烧的速度是$1cm/s$，人离开的速度是$5m/s$，则需要导火线的长至少是 ______ $cm$．",
+    "stem": "采石场工人爆破时，为了确保安全，点燃炸药导火线后要在爆破前转移到离点火点不小于$400m$的安全区域．已知导火线燃烧的速度是$1cm/s$，人离开的速度是$5m/s$，则需要导火线的长至少是 ______ $cm$．",
     "options": [],
     "answer": "80",
-    "analysis": "本题考查一元一次不等式的应用，设导火线的长度至少需要$xcm$，根据导火线燃烧速度是$1cm/s$，人离开的速度是$5m/s$，到$400m$以外的安全区域可列不等式求解．",
+    "analysis": "本题考查一元一次不等式的应用，设导火线的长度至少需要$xcm$，根据导火线燃烧速度是$1cm/s$，人离开的速度是$5m/s$，到离点火点不小于$400m$的安全区域可列不等式求解．",
     "detail": "解：设导火线的长度需要$xcm$，<br>$\\frac{x}{1}\\cdot 5\\ge 400$，<br>解得$x\\ge 80$．<br>故导火线的长度至少需要$80cm$，<br>故答案为：80．"
   },
   {
@@ -169915,7 +169915,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$300$",
     "analysis": "本题考查了一元一次不等式的应用，找出数量关系，正确列出一元一次不等式是解题的关键．<br>先判断出电费是否超过$400$度，然后根据不等关系：七月份电费支出不超过$148$元，列不等式计算即可．",
-    "detail": "解：$\\because 0.48\\times 200+0.52\\times 200=96+104=200$（元），<br>$\\therefore$李叔家七月份用电量不超过$400kW\\cdot h$，<br>设李叔家七月份最用电$xkW\\cdot h$，<br>依据题意可得，<br>$0.48\\times 200+0.52\\times (x-200)\\le 148$，<br>解得，$x\\le 300$，<br>故李叔家七月份最多可用电$300kW\\cdot h$，<br>故答案为：$300$．"
+    "detail": "解：$\\because 0.48\\times 200+0.52\\times 200=96+104=200$（元），<br>$\\therefore$李叔家七月份用电量不超过$400kW\\cdot h$，<br>设李叔家七月份最多用电$xkW\\cdot h$，<br>依据题意可得，<br>$0.48\\times 200+0.52\\times (x-200)\\le 148$，<br>解得，$x\\le 300$，<br>故李叔家七月份最多可用电$300kW\\cdot h$，<br>故答案为：$300$．"
   },
   {
     "id": "ch11_2_l2_t_q13",
@@ -169962,11 +169962,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "不等式的性质、用一元一次不等式解决实际问题",
     "chapter": "11.2 一元一次不等式（第2课时）",
-    "stem": "李明自主创业，在网上经营一家水果店，销售的水果中有草莓、京白梨、西瓜、桃，价格依次为60元/盒、65元/盒、80元/盒、90元/盒．为增加销量，李明对这四种水果进行促销：一次购买水果的总价达到120元，顾客就少付x元．每笔订单顾客手机支付成功后，李明会得到支付款的$80%$．<br>①当$x=10$时，顾客一次购买草莓和西瓜各1盒，需要支付 ______ 元；<br>② 在促销活动中，为保证李明每笔订单得到的金额均不低于促销前总价的七折，则x的最大值为 ______ ．",
+    "stem": "李明自主创业，在网上经营一家水果店，销售的水果中有草莓、京白梨、西瓜、桃，价格依次为60元/盒、65元/盒、80元/盒、90元/盒．为增加销量，李明对这四种水果进行促销：一次购买水果的总价达到120元，顾客就少付x元．每笔订单顾客手机支付成功后，李明会得到支付款的$80\\%$．<br>①当$x=10$时，顾客一次购买草莓和西瓜各1盒，需要支付 ______ 元；<br>② 在促销活动中，为保证李明每笔订单得到的金额均不低于促销前总价的七折，则x的最大值为 ______ ．",
     "options": [],
-    "answer": "$130$ $15$",
-    "analysis": "本题主要考查了一元一次不等式的应用，不等式的性质等知识点，读懂题意，根据题中的数量关系正确列出算式和不等式是解题的关键．<br>①先求出该笔订单的总金额，然后求出优惠后的金额即可；<br>②在促销活动中，设订单总金额为$m$元，若$0\\lt m\\lt 120$，则没有优惠，可得到支付款为$80%m$（>$70%m$），符合题意；若$m\\ge 120$，依题意可得$(m-x)\\times 80%\\ge m\\times 70%$，解得$x\\le \\frac{m}{8}$，由$m\\ge 120$即可得出$x$的最大值．",
-    "detail": "解：①当$x=10$时，顾客一次购买草莓和西瓜各1盒，总金额为：<br>$60+80=140$（元），<br>$\\because$一次购买水果的总价已达到120元，<br>$\\therefore$需要支付：$140-10=130$（元）；<br>②在促销活动中，设订单总金额为$m$元，<br>若$0\\lt m\\lt 120$，则没有优惠，可得到支付款为$80%m$（>$70%m$），符合题意，<br>若$m\\ge 120$，依题意可得：$(m-x)\\times 80%\\ge m\\times 70%$，<br>解得：$x\\le \\frac{m}{8}$，<br>$\\because m\\ge 120$，<br>$\\therefore \\frac{m}{8}\\ge \\frac{120}{8}=15$，<br>$\\therefore x\\le 15$，<br>即：$x$的最大值为$15$；<br>故答案为：$130$，$15$．"
+    "answer": "$130$；$15$",
+    "analysis": "本题主要考查了一元一次不等式的应用，不等式的性质等知识点，读懂题意，根据题中的数量关系正确列出算式和不等式是解题的关键．<br>①先求出该笔订单的总金额，然后求出优惠后的金额即可；<br>②在促销活动中，设订单总金额为$m$元，若$0\\lt m\\lt 120$，则没有优惠，可得到支付款为$80\\%m$（>$70\\%m$），符合题意；若$m\\ge 120$，依题意可得$(m-x)\\times 80\\%\\ge m\\times 70\\%$，解得$x\\le \\frac{m}{8}$，由$m\\ge 120$即可得出$x$的最大值．",
+    "detail": "解：①当$x=10$时，顾客一次购买草莓和西瓜各1盒，总金额为：<br>$60+80=140$（元），<br>$\\because$一次购买水果的总价已达到120元，<br>$\\therefore$需要支付：$140-10=130$（元）；<br>②在促销活动中，设订单总金额为$m$元，<br>若$0\\lt m\\lt 120$，则没有优惠，可得到支付款为$80\\%m$（>$70\\%m$），符合题意，<br>若$m\\ge 120$，依题意可得：$(m-x)\\times 80\\%\\ge m\\times 70\\%$，<br>解得：$x\\le \\frac{m}{8}$，<br>$\\because m\\ge 120$，<br>$\\therefore \\frac{m}{8}\\ge \\frac{120}{8}=15$，<br>$\\therefore x\\le 15$，<br>即：$x$的最大值为$15$；<br>故答案为：$130$，$15$．"
   },
   {
     "id": "ch11_2_l2_t_q16",
@@ -169982,8 +169982,8 @@ window.QUESTION_BANK = [
     "stem": "为增强学生体质，丰富学生课外活动．某学校从一家体育用品商店购买若干个篮球和气排球（每个篮球的价格都相同，每个气排球的价格都相同）．经了解，购买两类球的数量与金额如下：<br><table><tr><td>购买篮球（个）</td><td>购买气排球（个）</td><td>金额（元）</td></tr><tr><td>1</td><td>2</td><td>260</td></tr><tr><td>3</td><td>4</td><td>620</td></tr></table><br>（1）每个篮球和气排球的价格各是多少元？<br>（2）该校决定从这家体育用品商店购买篮球和气排球共40个，总费用不超过3660元，问这次最多可以购买篮球多少个？",
     "options": [],
     "answer": "（1）篮球每个100元，气排球每个80元<br>（2）23个",
-    "analysis": "本题考查了二元一次方程组的应用，一元一不等式的应用，理解题意并正确列方程和不等式即可．<br>（1）设每个篮球的价格为$x$元，每个气排球的价格为$y$元，根据表格列二元一次方程组求解即可；<br>（2）设购买篮球$a$个，则购买气排球$(40-a)$个，根据“总费用不超过3660元”列不等式求解即可．",
-    "detail": "（1）解：设每个篮球的价格为$x$元，每个气排球的价格为$y$元，<br>根据题意得：$\\begin{cases} x+2y=260 \\\\ 3x+4y=620 \\end{cases}$，解得：$\\begin{cases} x=100 \\\\ y=80 \\end{cases}$，<br>答：篮球每个100元，气排球每个80元．<br>（2）解：设购买篮球$a$个，则购买气排球$(40-a)$个，<br>根据题意得：$100a+80(40-a)\\le 3660$，<br>解得：$x\\le 23$，<br>答：最多可以购买篮球23个．"
+    "analysis": "本题考查了二元一次方程组的应用，一元一次不等式的应用，理解题意并正确列方程和不等式即可．<br>（1）设每个篮球的价格为$x$元，每个气排球的价格为$y$元，根据表格列二元一次方程组求解即可；<br>（2）设购买篮球$a$个，则购买气排球$(40-a)$个，根据“总费用不超过3660元”列不等式求解即可．",
+    "detail": "（1）解：设每个篮球的价格为$x$元，每个气排球的价格为$y$元，<br>根据题意得：$\\begin{cases} x+2y=260 \\\\ 3x+4y=620 \\end{cases}$，解得：$\\begin{cases} x=100 \\\\ y=80 \\end{cases}$，<br>答：篮球每个100元，气排球每个80元．<br>（2）解：设购买篮球$a$个，则购买气排球$(40-a)$个，<br>根据题意得：$100a+80(40-a)\\le 3660$，<br>解得：$a\\le 23$，<br>答：最多可以购买篮球23个．"
   },
   {
     "id": "ch11_2_l2_t_q17",
@@ -170049,8 +170049,8 @@ window.QUESTION_BANK = [
     "chapter": "11.2 一元一次不等式（第2课时）",
     "stem": "炎炎夏日，外观迷你、携带方便的迷你小电扇受到越来越多人的喜爱，某商家计划购进$A,B$两款迷你小电扇进行销售，已知$A$款迷你小电扇的进价为30元，$B$款迷你小电扇的进价为40元．该商家购进这两种迷你小电扇共100台，用去了3350元．<br><img src=\"assets/images/ch11_2_l2_t_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）该商家分别购进这两款迷你小电扇多少台？<br>（2）为了满足市场需求，该商家决定用不超过5200元的资金再购进一批这两款迷你小电扇共150台，问该商家这次至少购进$A$款迷你小电扇多少台？",
     "options": [],
-    "answer": "（1）购进A款小电扇65台，$B$款小电扇35台．<br>（2）80",
-    "analysis": "此题考查一元一次方程的实际应用，一元一次不等式的应用，正确理解题意是解题的关键．<br>（1） 设购进A款小电扇$x$台，则$B$款小电扇$(100-x)$台，根据小电扇共100台，用去了3350元列一元一次方程，即可得出结论；<br>（2） 设购进$A$款小电扇$a$台，则购进$B$款小电扇$(150-a)$台，根据用不超过$5200$元的资金购进$A$，$B$两款小电扇共$150$台，即可得出关于y的一元一次不等式，解不等式即可得出结论．",
+    "answer": "（1）购进A款小电扇65台，$B$款小电扇35台．<br>（2）80台",
+    "analysis": "此题考查一元一次方程的实际应用，一元一次不等式的应用，正确理解题意是解题的关键．<br>（1） 设购进A款小电扇$x$台，则$B$款小电扇$(100-x)$台，根据小电扇共100台，用去了3350元列一元一次方程，即可得出结论；<br>（2） 设购进$A$款小电扇$a$台，则购进$B$款小电扇$(150-a)$台，根据用不超过$5200$元的资金购进$A$，$B$两款小电扇共$150$台，即可得出关于a的一元一次不等式，解不等式即可得出结论．",
     "detail": "（1）解：设购进A款小电扇$x$台，则$B$款小电扇$(100-x)$台，<br>$30x+40(100-x)=3350$<br>解得：$x=65$<br>$\\therefore 100-x=35$<br>答：购进A款小电扇65台，$B$款小电扇35台．<br>（2）解：设购进$A$款小电扇$a$台，则购进$B$款小电扇$(150-a)$台．<br>$\\therefore 30a+40(150-a)\\le 5200$<br>$\\therefore a\\ge 80$<br>$\\therefore$购进$A$款小电扇至少80台．"
   },
   {
@@ -170066,9 +170066,9 @@ window.QUESTION_BANK = [
     "chapter": "11.2 一元一次不等式（第2课时）",
     "stem": "2025年亚冬会在哈尔滨举办，吉祥物“滨滨”和“妮妮”深受广大游客的喜爱，某专营店计划购进A、B两款纪念品，若购进A款纪念品3件和B款纪念品2件共需150元，若购进A款纪念品1件和B款纪念品4件共需160元．<br>（1）求A、B两款纪念品每件的进价分别为多少元？<br>（2）若A款纪念品售价为38元，B款纪念品售价为45元，该专营店计划购进A、B两款纪念品共50件，这两种纪念品全部售出后总获利不低于540元，那么该专营店最多可以购进A款纪念品多少件？",
     "options": [],
-    "answer": "（1）A、B两种工艺品每件的进价分别为28元和33元<br>（2）该专营店最多购进A种工艺品30件",
-    "analysis": "本题考查的是二元一次方程组的应用，一元一次不等式的应用，确定相等关系与不等关系是解本题的关键．<br>（1）设A、B两款纪念品每件的进价分别为x元和y元，再由“若购进A款纪念品3件和B款纪念品2件共需150元，若购进A款纪念品1件和B款纪念品4件共需160元”列方程，再解方程即可；<br>（2）设该专营店购进A种工艺品a件，由总获利不低于540元，再列不等式，再解不等式即可．",
-    "detail": "（1）解：设A、B两款纪念品每件的进价分别为x元和y元，<br>则$\\begin{cases} 3x+2y=150 \\\\ x+4y=160 \\end{cases}$，<br>解得：$\\begin{cases} x=28 \\\\ y=33 \\end{cases}$，<br>答：A、B两种工艺品每件的进价分别为28元和33元．<br>（2）解：设该专营店购进A种工艺品a件，<br>则$(38-28)a+(45-33)(50-a)\\ge 540$，<br>解得：$a\\le 30$．<br>答：该专营店最多购进A种工艺品30件．"
+    "answer": "（1）A、B两种纪念品每件的进价分别为28元和33元<br>（2）该专营店最多购进A种纪念品30件",
+    "analysis": "本题考查的是二元一次方程组的应用，一元一次不等式的应用，确定相等关系与不等关系是解本题的关键．<br>（1）设A、B两款纪念品每件的进价分别为x元和y元，再由“若购进A款纪念品3件和B款纪念品2件共需150元，若购进A款纪念品1件和B款纪念品4件共需160元”列方程，再解方程即可；<br>（2）设该专营店购进A种纪念品a件，由总获利不低于540元，再列不等式，再解不等式即可．",
+    "detail": "（1）解：设A、B两款纪念品每件的进价分别为x元和y元，<br>则$\\begin{cases} 3x+2y=150 \\\\ x+4y=160 \\end{cases}$，<br>解得：$\\begin{cases} x=28 \\\\ y=33 \\end{cases}$，<br>答：A、B两种纪念品每件的进价分别为28元和33元．<br>（2）解：设该专营店购进A种纪念品a件，<br>则$(38-28)a+(45-33)(50-a)\\ge 540$，<br>解得：$a\\le 30$．<br>答：该专营店最多购进A种纪念品30件．"
   },
   {
     "id": "ch11_2_l2_t_q22",
@@ -170101,8 +170101,8 @@ window.QUESTION_BANK = [
     "stem": "第9届哈尔滨亚冬会于2025年2月8日-2月14日举行．亚冬会期间其吉祥物“滨滨和妮妮”系列产品热卖．某商店计划购进A、B两款型号的吉祥物．已知购买A型号吉祥物10套、B型号吉祥物4套共需1000元，且B型号吉祥物每套价格是A型号吉祥物每套价格的$\\frac{5}{3}$倍．<br><img src=\"assets/images/ch11_2_l2_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）分别求A、B型号吉祥物每套的价格；<br>（2）经市场调研，A型号吉祥物每套零售价为80元，B型号吉祥物每套零售价为150元．该商家决定购进A、B两种型号吉祥物共200套，若要使这批吉祥物按零售价全部售完后的利润不低于8500元，求A型号吉祥物最多购进多少套．",
     "options": [],
     "answer": "（1）A、B型号吉祥物每套的价格为$60$元、$100$元<br>（2）A型号吉祥物最多购进$50$套",
-    "analysis": "本题主要考查了分式方程的应用、一元一次不等式的应用等知识点，根据题意正确列出分式方程和一元一次不等式成为解题的关键．<br>（1）设A型号吉祥物每套的价格为x元，则B型号吉祥物每套的价格为$\\frac{5}{3}x$元．然后根据题意列分式方程求解即可；<br>（2）设A型号吉祥物购进$a$套，则B型号吉祥物购进$(200-a)$套，然后根据题意列一元一次不等式并求最大整数值即可解答．",
-    "detail": "（1）解：设A型号吉祥物每套的价格为x元，则B型号吉祥物每套的价格为$\\frac{5}{3}x$元．<br>则$10x+4\\times \\frac{5}{3}x=1000$，<br>解得：$x=60$，<br>∴B型号吉祥物每套的价格为$60\\times \\frac{5}{3}=100$元，<br>答：A、B型号吉祥物每套的价格为$60$元、$100$元；<br>（2）解：A型号吉祥物购进$a$套，<br>则$(80-60)a+(150-100)(200-a)\\ge 8500$，<br>解得：$y\\le 50$，<br>∴A型号吉祥物最多购进$50$套，<br>答：A型号吉祥物最多购进$50$套．"
+    "analysis": "本题主要考查了一元一次方程的应用、一元一次不等式的应用等知识点，根据题意正确列出一元一次方程和一元一次不等式成为解题的关键．<br>（1）设A型号吉祥物每套的价格为x元，则B型号吉祥物每套的价格为$\\frac{5}{3}x$元．然后根据题意列一元一次方程求解即可；<br>（2）设A型号吉祥物购进$a$套，则B型号吉祥物购进$(200-a)$套，然后根据题意列一元一次不等式并求最大整数值即可解答．",
+    "detail": "（1）解：设A型号吉祥物每套的价格为x元，则B型号吉祥物每套的价格为$\\frac{5}{3}x$元．<br>则$10x+4\\times \\frac{5}{3}x=1000$，<br>解得：$x=60$，<br>∴B型号吉祥物每套的价格为$60\\times \\frac{5}{3}=100$元，<br>答：A、B型号吉祥物每套的价格为$60$元、$100$元；<br>（2）解：A型号吉祥物购进$a$套，<br>则$(80-60)a+(150-100)(200-a)\\ge 8500$，<br>解得：$a\\le 50$，<br>∴A型号吉祥物最多购进$50$套，<br>答：A型号吉祥物最多购进$50$套．"
   },
   {
     "id": "ch11_3_b_q1",
@@ -170268,7 +170268,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$x\\gt -\\frac{2}{3}$",
     "analysis": "本题考查了解一元一次不等式组，分别求出不等式组中两不等式的解集，用“同大取大，同小取小，大小小大取中间，大大小小是无解”进行判断，再在数轴上表示出解集，即可求解；掌握不等式组的解法是解题的关键．",
-    "detail": "$\\begin{cases} x+4\\gt 2(1-x) \\\\ 3-2x\\le 5 \\end{cases}\\begin{matrix} ① \\\\ ② \\end{matrix}$<br>解：解不等式①，得：$x\\gt -\\frac{2}{3}$，<br>解不等式②，得：$x\\ge -1$，<br>$\\therefore$原不等式组的解集为$x\\gt -\\frac{2}{3}$；<br>故答案：$x\\gt -\\frac{2}{3}$．故答案为：$x\\gt -\\frac{2}{3}$．"
+    "detail": "$\\begin{cases} x+4\\gt 2(1-x) \\\\ 3-2x\\le 5 \\end{cases}\\begin{matrix} ① \\\\ ② \\end{matrix}$<br>解：解不等式①，得：$x\\gt -\\frac{2}{3}$，<br>解不等式②，得：$x\\ge -1$，<br>$\\therefore$原不等式组的解集为$x\\gt -\\frac{2}{3}$；<br>故答案为：$x\\gt -\\frac{2}{3}$．"
   },
   {
     "id": "ch11_3_b_q9",
@@ -170298,7 +170298,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "求不等式组的解集",
     "chapter": "11.3 一元一次不等式组",
-    "stem": "在数轴上所表示的关于x的不等式组的解集如图所示，则该解集 ______ ．<br><img src=\"assets/images/ch11_3_b_q10_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "在数轴上所表示的关于x的不等式组的解集如图所示，则该解集为 ______ ．<br><img src=\"assets/images/ch11_3_b_q10_img1.jpg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$x\\ge 2$",
     "analysis": "本题考查了在数轴上表示不等式组解集；<br>根据在数轴上表示不等式组解集的方法可直接得出答案．",
@@ -170404,7 +170404,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$-3\\lt x\\le 1$",
     "analysis": "本题主要考查了解一元一次不等式组，熟练掌握解不等式组解集的口诀：同大取大，同小取小大小小大中间找，大大小小找不到（无解）是解题的关键．",
-    "detail": "解：由①得$x\\gt -3$．<br>由②得$2x-2+3\\ge 3x$，即$2x-3x\\ge 2-3$．$-x\\ge -1$，$x\\le 1$，<br>$\\therefore$原不等式组的解集为$-3\\lt x\\le 1$．"
+    "detail": "解：$\\begin{cases} \\frac{1}{3}x\\gt -1① \\\\ 2(x-1)+3\\ge 3x② \\end{cases}$<br>由①得$x\\gt -3$．<br>由②得$2x-2+3\\ge 3x$，即$2x-3x\\ge 2-3$．$-x\\ge -1$，$x\\le 1$，<br>$\\therefore$原不等式组的解集为$-3\\lt x\\le 1$．"
   },
   {
     "id": "ch11_3_b_q17",
@@ -170419,7 +170419,7 @@ window.QUESTION_BANK = [
     "chapter": "11.3 一元一次不等式组",
     "stem": "解不等式组： $\\begin{cases} x+2\\le 3① \\\\ \\frac{1+2x}{3}\\gt x-1② \\end{cases}$并把不等式组解集表示在数轴上．",
     "options": [],
-    "answer": "$x\\le 1$，在数轴上表示解析",
+    "answer": "$x\\le 1$，在数轴上表示如图：<br><img src=\"assets/images/ch11_3_b_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "analysis": "本题考查了解不等式组，熟练掌握不等式的求解方法是解题的关键，在数轴上表示时注意大于向右画，小于向左画，有等实心点，无等空心圆．<br>分别解两个不等式，再取公共解集，在数轴上表示即可．",
     "detail": "解：解不等式①：<br>移项、合并同类项得：$x\\le 1$<br>解不等式②：<br>去分母得：$1+2x\\gt 3x-3$，<br>移项、合并同类项得：$-x\\gt -4$<br>系数化为1得：$x\\lt 4$．<br>所以原不等式组的解集是$x\\le 1$．<br>把解集在数轴上表示为：<br><img src=\"assets/images/ch11_3_b_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -170436,7 +170436,7 @@ window.QUESTION_BANK = [
     "chapter": "11.3 一元一次不等式组",
     "stem": "解不等式组：$\\begin{cases} 3x-8\\lt 2(1-x) \\\\ \\frac{5x+3}{2}\\ge x \\end{cases}$，并将解集表示在数轴上．",
     "options": [],
-    "answer": "$-1\\le x\\lt 2$，数轴表示见解析",
+    "answer": "$-1\\le x\\lt 2$，在数轴上表示如图：<br><img src=\"assets/images/ch11_3_b_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "analysis": "本题考查了解一元一次不等式组，并在数轴上表示解集，熟练掌握解不等式组的步骤和数轴上表示解集的方法是解题的关键．先解不等式组，再在数轴上表示即可．",
     "detail": "解：$\\begin{cases} 3x-8\\lt 2(1-x)① \\\\ \\frac{5x+3}{2}\\ge x② \\end{cases}$，<br>解不等式①，得：$x\\lt 2$；<br>解不等式②，得：$x\\ge -1$，<br>所以不等式组的解集为：$-1\\le x\\lt 2$，<br>在数轴上表示如图：<br><img src=\"assets/images/ch11_3_b_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -170455,7 +170455,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$1$，$2$",
     "analysis": "本题考查了解一元一次不等式组，分别求出每一个不等式的解集，根据口诀：同大取大、同小取小、大小小大中间找、大大小小找不到确定不等式组的解集，进而求得正整数解．",
-    "detail": "解：$\\begin{cases} x+3\\gt 2① \\\\ 2x+1\\le 5② \\end{cases}$<br>解不等式①得：$x\\gt -1$<br>解不等式②得：$x\\le 2$<br>∴不等式组的解集为：$-1\\lt x\\le 2$，<br>∴故正整数解为：$1$，$2$．"
+    "detail": "解：$\\begin{cases} x+3\\gt 2① \\\\ 2x+1\\le 5② \\end{cases}$<br>解不等式①得：$x\\gt -1$<br>解不等式②得：$x\\le 2$<br>∴不等式组的解集为：$-1\\lt x\\le 2$，<br>∴正整数解为：$1$，$2$．"
   },
   {
     "id": "ch11_3_b_q20",
@@ -170494,7 +170494,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "此题主要考查了一元一次不等式的应用，正确表示出购买总费用是解题关键．设购买$A$型设备$x$台，$B$型设备$(20-x)$台，根据题意列不等式组，再根据$x$为整数求出$x$的值即可．",
-    "detail": "解：设购买$A$型设备$x$台，$B$型设备$(10-x)$台，根据题意可得：<br>$\\begin{cases} 10x+15(20-x)\\le 215 \\\\ 20-x\\ge 0 \\end{cases}$，<br>解得：$17\\le x\\le 20$<br>又∵$x$为整数，<br>∴$x=17$，$18$，$19$，$20$<br>故购买方案有$4$种．<br>故选：A．"
+    "detail": "解：设购买$A$型设备$x$台，$B$型设备$(20-x)$台，根据题意可得：<br>$\\begin{cases} 10x+15(20-x)\\le 215 \\\\ 20-x\\ge 0 \\end{cases}$，<br>解得：$17\\le x\\le 20$<br>又∵$x$为整数，<br>∴$x=17$，$18$，$19$，$20$<br>故购买方案有$4$种．<br>故选：A．"
   },
   {
     "id": "ch11_3_b_q22",
@@ -170550,7 +170550,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据一元一次不等式组的定义判断即可．本题考查一元一次不等式组的定义，根据共含有一个未知数，未知数的次数是1来判断．",
-    "detail": "解：①$\\begin{cases} x\\gt -2 \\\\ x\\lt 3 \\end{cases}$是一元一次不等式组；<br>②$\\begin{cases} x\\gt 0 \\\\ x+2\\gt 4 \\end{cases}$是一元一次不等式组；<br>③$\\begin{cases} x+1\\gt 0 \\\\ y-4\\lt 0 \\end{cases}$含有两个未知数，不是一元一次不等式组；<br>④$\\begin{cases} x+3\\gt 0 \\\\ x\\lt -7 \\end{cases}$是一元一次不等式组；<br>⑤$\\begin{cases} x^{2}+1\\lt x \\\\ x^{2}+2\\gt 4 \\end{cases}$，未知数是2次，不是一元一次不等式组，<br>其中是一元一次不等式组的有3个，<br>故选：B．"
+    "detail": "解：①$\\begin{cases} x\\gt -2 \\\\ x\\lt 3 \\end{cases}$是一元一次不等式组；<br>②$\\begin{cases} x\\gt 0 \\\\ x+2\\gt 4 \\end{cases}$是一元一次不等式组；<br>③$\\begin{cases} x+1\\gt 0 \\\\ y-4\\lt 0 \\end{cases}$含有两个未知数，不是一元一次不等式组；<br>④$\\begin{cases} x+3\\gt 0 \\\\ x\\lt -7 \\end{cases}$是一元一次不等式组；<br>⑤$\\begin{cases} x^{2}+1\\lt x \\\\ x^{3}+2\\gt 4 \\end{cases}$，未知数的最高次数是3次，不是一元一次不等式组，<br>其中是一元一次不等式组的有3个，<br>故选：B．"
   },
   {
     "id": "ch11_3_g_q2",
@@ -170563,11 +170563,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "一元一次不等式组的定义",
     "chapter": "11.3 一元一次不等式组",
-    "stem": "下列不等式组中，是一元一次不等式组的有 ______ ．（填序号）<br>①$\\begin{cases} x\\gt -2 \\\\ x\\lt 3 \\end{cases}$ ______ ②$\\begin{cases} x\\gt 0 \\\\ x+2\\gt 4 \\end{cases}$ ______ ③$\\begin{cases} x+1\\gt 0 \\\\ y-4\\lt 0 \\end{cases}$ ______ ④$\\begin{cases} x+3\\gt 0 \\\\ x\\lt -7 \\end{cases}$ ______ ⑤$\\begin{cases} x^{2}+1\\lt x \\\\ x^{3}+2\\gt 4 \\end{cases}$",
+    "stem": "下列不等式组中，是一元一次不等式组的有 ______ ．（填序号）<br>①$\\begin{cases} x\\gt -2 \\\\ x\\lt 3 \\end{cases}$，②$\\begin{cases} x\\gt 0 \\\\ x+2\\gt 4 \\end{cases}$，③$\\begin{cases} x+1\\gt 0 \\\\ y-4\\lt 0 \\end{cases}$，④$\\begin{cases} x+3\\gt 0 \\\\ x\\lt -7 \\end{cases}$，⑤$\\begin{cases} x^{2}+1\\lt x \\\\ x^{3}+2\\gt 4 \\end{cases}$",
     "options": [],
     "answer": "①②④",
     "analysis": "本题主要考查一元一次不等式组的定义，熟练掌握定义并灵活运用是解题的关键．根据一元一次不等式组的定义，含有两个或两个以上的不等式，不等式中的未知数相同，并且未知数的最高次数是一次，对各选项判断后即可得解．",
-    "detail": "解：根据一元一次不等式组的定义，①②④都只含有一个未知数，并且未知数的最高次数是1，所以都是一元一次不等式组；<br>③含有两个未知数，<br>⑤含有一个未知数，但未知数的最高次数是2，<br>所以③⑤都不是一元一次不等式组．<br>故答案为：①②④．"
+    "detail": "解：根据一元一次不等式组的定义，①②④都只含有一个未知数，并且未知数的最高次数是1，所以都是一元一次不等式组；<br>③含有两个未知数，<br>⑤含有一个未知数，但未知数的最高次数是3，<br>所以③⑤都不是一元一次不等式组．<br>故答案为：①②④．"
   },
   {
     "id": "ch11_3_g_q3",
@@ -170685,7 +170685,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "求不等式组的解集",
     "chapter": "11.3 一元一次不等式组",
-    "stem": "不等式组$\\begin{cases} x\\gt \\frac{x-1}{2} \\\\ 5x-3\\lt 1+x \\end{cases}$的解集为",
+    "stem": "不等式组$\\begin{cases} x\\gt \\frac{x-1}{2} \\\\ 5x-3\\lt 1+x \\end{cases}$的解集为 ______ ．",
     "options": [],
     "answer": "$-1\\lt x\\lt 1$",
     "analysis": "本题考查一元一次不等式组的解法．可先求出每个不等式的解集，再求出解集的公共部分即可．",
@@ -170791,7 +170791,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$-4\\lt x\\le 2$",
     "analysis": "本题考查解一元一次不等式组，正确计算是解题的关键，先分别解两个不等式，再求出不等式组的解集即可．",
-    "detail": "解：$\\begin{cases} 5x-1\\le 3(x+1)① \\\\ \\frac{x+1}{3}-x\\lt 3② \\end{cases}$，<br>解不等式①得：$x\\le 2$，<br>解不等式②得：$x\\gt -4$，<br>∴不等式的解集为：$-4\\lt x\\le 2$．"
+    "detail": "解：$\\begin{cases} 5x-1\\le 3(x+1)① \\\\ \\frac{x+1}{3}-x\\lt 3② \\end{cases}$，<br>解不等式①得：$x\\le 2$，<br>解不等式②得：$x\\gt -4$，<br>∴不等式组的解集为：$-4\\lt x\\le 2$．"
   },
   {
     "id": "ch11_3_g_q15",
@@ -170806,7 +170806,7 @@ window.QUESTION_BANK = [
     "chapter": "11.3 一元一次不等式组",
     "stem": "解不等式组 $\\begin{cases} 7x-13\\lt 3(x+1) \\\\ \\frac{1-3x}{2}\\le 2 \\end{cases}$ 并将解集在数轴上表示出来.<br><img src=\"assets/images/ch11_3_g_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$-1\\le x\\lt 4$，图见解析",
+    "answer": "$-1\\le x\\lt 4$，在数轴上表示如图：<br><img src=\"assets/images/ch11_3_g_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "analysis": "本题考查了一元一次不等式组的解法，熟练掌握一元一次不等式组的解法是解答本题的关键．先分别解两个不等式，求出它们的解集，再求两个不等式解集的公共部分即可得到不等式组的解集，然后在数轴上表示即可．",
     "detail": "解：$\\begin{cases} 7x-13\\lt 3(x+1) \\\\ \\frac{1-3x}{2}\\le 2 \\end{cases}\\begin{matrix} ① \\\\ ② \\end{matrix}$<br>解不等式①得：$x\\lt 4$，<br>解不等式②得：$x\\ge -1$，<br>在数轴上表示不等式组的解集为：<br><img src=\"assets/images/ch11_3_g_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴不等式组的解集为：$-1\\le x\\lt 4$．"
   },
@@ -170823,7 +170823,7 @@ window.QUESTION_BANK = [
     "chapter": "11.3 一元一次不等式组",
     "stem": "解不等式组：$\\begin{cases} 2(x-1)\\ge -4 \\\\ \\frac{3x-6}{2}\\lt x-1 \\end{cases}$，并把解集表示在数轴上．<br><img src=\"assets/images/ch11_3_g_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$-1\\le x\\lt 4$，数轴表示见解答．",
+    "answer": "$-1\\le x\\lt 4$，在数轴上表示如图：<br><img src=\"assets/images/ch11_3_g_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "analysis": "分别求出不等式组中两不等式的解集，找出两解集的公共部分确定出不等式组的解集，表示在数轴上即可．<br>此题考查了在数轴上表示不等式的解集，正确求出每一个不等式解集是基础，熟知“同大取大；同小取小；大小小大中间找；大大小小找不到”的原则是解答此题的关键．",
     "detail": "解：$\\begin{cases} 2(x-1)\\ge -4① \\\\ \\frac{3x-6}{2}\\lt x-1② \\end{cases}$<br>解不等式①，得$x\\ge -1$<br>解不等式②，得$x\\lt 4$<br>∴原不等式组的解集为：$-1\\le x\\lt 4$<br><img src=\"assets/images/ch11_3_g_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -170857,7 +170857,7 @@ window.QUESTION_BANK = [
     "chapter": "11.3 一元一次不等式组",
     "stem": "解不等式组 $\\begin{cases} \\frac{x+3}{2}\\ge x+1 \\\\ 3+4(x-1)\\gt -9 \\end{cases}$并写出不等式组的整数解．",
     "options": [],
-    "answer": "$-2\\lt x\\le 1$，整数解为整数解为$-1$、0、1．",
+    "answer": "$-2\\lt x\\le 1$，整数解为$-1$、0、1．",
     "analysis": "本题考查的是解一元一次不等式组，正确求出每一个不等式解集是基础，熟知“同大取大；同小取小；大小小大中间找；大大小小找不到”的原则是解答此题的关键．<br>分别求出每一个不等式的解集，根据口诀：同大取大、同小取小、大小小大中间找、大大小小找不到确定不等式组的解集．",
     "detail": "解：$\\begin{cases} \\frac{x+3}{2}\\ge x+1 \\\\ 3+4(x-1)\\gt -9 \\end{cases}\\begin{matrix} ① \\\\ ② \\end{matrix}$，<br>解不等式①得：$x\\le 1$，<br>解不等式②得：$x\\gt -2$，<br>则不等式组的解集为$-2\\lt x\\le 1$，<br>所以其整数解为$-1$、0、1．"
   },
@@ -170947,9 +170947,9 @@ window.QUESTION_BANK = [
     "chapter": "11.3 一元一次不等式组",
     "stem": "在某市中小学标准化建设工程中，某学校计划购进一批电脑和电子白板，已知每台电脑、每台电子白板各0.5和1.5 万元，根据学校实际，需购进电脑和电子白板共30台，总费用不超过30万元．但不低于28万元．请你通过计算求出有哪几种购买方案．",
     "options": [],
-    "answer": "方案一：购进电脑15台，电子白板15台；方案二：购进电脑16台，电子白板14台；方案三：购进电脑17台，电子白板13台．方案三费用最低．",
+    "answer": "方案一：购进电脑15台，电子白板15台；方案二：购进电脑16台，电子白板14台；方案三：购进电脑17台，电子白板13台．",
     "analysis": "本题考查一元一次不等式组的应用，正确得出不等关系列出不等式组是解题关键．<br>设计方案题一般是根据题意列出不等式组，求不等式组的整数解．设需购进电脑a台，则购进电子白板$(30-a)$台，然后根据题目中的不等关系“总费用不超过30万元，但不低于28万元”列不等式组解答即可．",
-    "detail": "解：设需购进电脑a台，则购进电子白板$(30-a)$台，<br>则$\\begin{cases} 0.5a+1.5(30-a)\\ge 28 \\\\ 0.5a+1.5(30-a)\\le 30 \\end{cases}$，<br>解得：$15\\le a\\le 17$，即$a=15$，16，17．<br>故共有三种方案：<br>方案一：购进电脑15台，电子白板15台.总费用为$0.5\\times 15+1.5\\times 15=30$万元；<br>方案二：购进电脑16台，电子白板14台.总费用为$0.5\\times 16+1.5\\times 14=29$万元；<br>方案三：购进电脑17台，电子白板13台．总费用为$0.5\\times 17+1.5\\times 13=28$万元．<br>∴方案三费用最低．"
+    "detail": "解：设需购进电脑a台，则购进电子白板$(30-a)$台，<br>则$\\begin{cases} 0.5a+1.5(30-a)\\ge 28 \\\\ 0.5a+1.5(30-a)\\le 30 \\end{cases}$，<br>解得：$15\\le a\\le 17$，即$a=15$，16，17．<br>故共有三种方案：<br>方案一：购进电脑15台，电子白板15台.总费用为$0.5\\times 15+1.5\\times 15=30$万元；<br>方案二：购进电脑16台，电子白板14台.总费用为$0.5\\times 16+1.5\\times 14=29$万元；<br>方案三：购进电脑17台，电子白板13台．总费用为$0.5\\times 17+1.5\\times 13=28$万元．"
   },
   {
     "id": "ch11_3_t_q1",
@@ -170979,12 +170979,12 @@ window.QUESTION_BANK = [
     "origNumber": 2,
     "sectionNumber": 48,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "一元一次不等式组的定义",
     "chapter": "11.3 一元一次不等式组",
-    "stem": "下列不等式组：<br>（1）$\\begin{cases} x\\gt 0 \\\\ x\\lt 5 \\end{cases}$<br>（2）$\\begin{cases} x+y\\gt 0 \\\\ 2x+3\\gt 0 \\end{cases}$<br>（3）$\\begin{cases} \\frac{x+5}{2}\\gt \\frac{1}{x} \\\\ 4x-3\\lt -1 \\end{cases}$<br>（4）$\\begin{cases} 2x-4\\gt 0 \\\\ 2-\\frac{1-3x}{2}\\lt 0 \\end{cases}$<br>其中           是一元一次不等式组．（用序号表示）",
+    "stem": "下列不等式组：<br>（1）$\\begin{cases} x\\gt 0 \\\\ x\\lt 5 \\end{cases}$<br>（2）$\\begin{cases} x+y\\gt 0 \\\\ 2x+3\\gt 0 \\end{cases}$<br>（3）$\\begin{cases} \\frac{x+5}{2}\\gt \\frac{1}{x} \\\\ 4x-3\\lt -1 \\end{cases}$<br>（4）$\\begin{cases} 2x-4\\gt 0 \\\\ 2-\\frac{1-3x}{2}\\lt 0 \\end{cases}$<br>其中 ______ 是一元一次不等式组．（用序号表示）",
     "options": [],
     "answer": "（1）（4）",
     "analysis": "根据不等式组的定义进行判断即可．把两个含有同一个未知数的一元一次不等式合起来，组成一个一元一次不等式组．掌握不等式组的定义是解题的关键．",
@@ -171054,7 +171054,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "分别求出不等式组中两不等式的解集，找出两解集的公共部分求出不等式组的解集，进而求出整数解之和即可．",
-    "detail": "解：$\\begin{cases} 2x\\gt 3x-2① \\\\ \\frac{2x-1}{3}\\ge \\frac{1}{2}x-\\frac{2}{3}② \\end{cases}$，<br>由①得：$x\\lt 2$，<br>由②得：$x\\ge -2$，<br>∴不等式组的解集为$-2\\le x\\lt 2$，即整数解为﹣2，﹣1，0，1，<br>则所有整数解的和为$-2-1+0+1=-2$．<br>故选：C．"
+    "detail": "解：$\\begin{cases} 2x\\gt 3x-2① \\\\ \\frac{2x-1}{3}\\ge \\frac{1}{2}x-\\frac{2}{3}② \\end{cases}$，<br>由①得：$x\\lt 2$，<br>由②得：$x\\ge -2$，<br>∴不等式组的解集为$-2\\le x\\lt 2$，即整数解为$-2$，$-1$，$0$，$1$，<br>则所有整数解的和为$-2-1+0+1=-2$．<br>故选：C．"
   },
   {
     "id": "ch11_3_t_q6",
@@ -171144,7 +171144,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "4",
     "analysis": "本题主要考查了解一元一次不等式组，熟练掌握解求不等式组解集的口诀：同大取大，同小取小大小小大中间找，大大小小找不到（无解）是解题的关键．<br>分别求解每一个不等式，再取解集的公共部分，求出整数解即可．",
-    "detail": "解：解不等式$5x-3\\lt 9+x$得，$x\\lt 3$，<br>解不等式$x\\gt \\frac{x-2}{2}$得，$x\\gt -2$，<br>∴不等式组的解集为：$-2\\lt x\\lt 3$，<br>∴不等式组的整数解为：$-1,0,1,2$，即不等式组有$4$个整数解，<br>故答案：4．故答案为：4．"
+    "detail": "解：解不等式$5x-3\\lt 9+x$得，$x\\lt 3$，<br>解不等式$x\\gt \\frac{x-2}{2}$得，$x\\gt -2$，<br>∴不等式组的解集为：$-2\\lt x\\lt 3$，<br>∴不等式组的整数解为：$-1,0,1,2$，即不等式组有$4$个整数解，<br>故答案为：4．"
   },
   {
     "id": "ch11_3_t_q11",
@@ -171246,7 +171246,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$-5\\lt x\\le 2$，满足条件的x值有：1，2",
     "analysis": "根据解一元一次不等式组的方法即可得出不等式组的解集，后确定整数解计算即可．<br>本题考查的是解一元一次不等式组，不等式组的整数解，熟知以上知识是解题的关键．",
-    "detail": "解：∵$\\begin{cases} 5x-1\\le 3(x+1)① \\\\ \\frac{2x-1}{2}-\\frac{5x-1}{4}\\lt 1② \\end{cases}$<br>∴解不等式①，得$x\\le 2$，<br>解不等式，②，得$x\\gt -5$，<br>∴不等式组的解集为$-5\\lt x\\le 2$，<br>∴正整数解为$1,2$．"
+    "detail": "解：∵$\\begin{cases} 5x-1\\le 3(x+1)① \\\\ \\frac{2x-1}{2}-\\frac{5x-1}{4}\\lt 1② \\end{cases}$<br>∴解不等式①，得$x\\le 2$，<br>解不等式②，得$x\\gt -5$，<br>∴不等式组的解集为$-5\\lt x\\le 2$，<br>∴正整数解为$1,2$．"
   },
   {
     "id": "ch11_3_t_q17",
@@ -171298,7 +171298,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "一元一次不等式组的其他应用",
     "chapter": "11.3 一元一次不等式组",
-    "stem": "某数学社团计划将社团成员分成若干小组，开展深究活动．若每个小组8人，则还余3人；若每个小组9人，则有1个小组的人数不足7人，但多于4人．该数学社团的人数是 ______ ．",
+    "stem": "某数学社团计划将社团成员分成若干小组，开展探究活动．若每个小组8人，则还余3人；若每个小组9人，则有1个小组的人数不足7人，但多于4人．该数学社团的人数是 ______ ．",
     "options": [],
     "answer": "51或59",
     "analysis": "本题主要考查了一元一次不等式组的应用，设共分为x组，根据每个小组8人，则还余3人；若每个小组9人，则有1个小组的人数不足7人，但多于4人，表示出该班人数以及不等式组，进而可求出班级人数．",
@@ -171310,15 +171310,15 @@ window.QUESTION_BANK = [
     "origNumber": 20,
     "sectionNumber": 66,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "不等式组的分配问题",
     "chapter": "11.3 一元一次不等式组",
-    "stem": "春雨中学九年级（1）班和九年级（2）班的同学外出参观，将两班的所有学生分成8组，如果每组人数比预定每组人数多1人，那么学生总数将超过100人；如果每组人数比预定每组人数少1人，那么学生总数将不到90人．则预定每组学生有           人．",
+    "stem": "春雨中学九年级（1）班和九年级（2）班的同学外出参观，将两班的所有学生分成8组，如果每组人数比预定每组人数多1人，那么学生总数将超过100人；如果每组人数比预定每组人数少1人，那么学生总数将不到90人．则预定每组学生有 ______ 人．",
     "options": [],
     "answer": "$12$",
-    "analysis": "本题考查了一元一次不等式组的实际应用，根据题意列出不等式组是解题的关键．<br>设预定每组分配$x$人，根据两班的所有学生分成8组，如果每组人数比预定每组人数多1人，那么学生总数将超过100人；如果每组人数比预定每组人数少1人，那么学生总数将不到90人，列出不等式方程组求解即可．",
+    "analysis": "本题考查了一元一次不等式组的实际应用，根据题意列出不等式组是解题的关键．<br>设预定每组分配$x$人，根据两班的所有学生分成8组，如果每组人数比预定每组人数多1人，那么学生总数将超过100人；如果每组人数比预定每组人数少1人，那么学生总数将不到90人，列出不等式组求解即可．",
     "detail": "解：设预定每组分配$x$人，根据题意可得：<br>$\\begin{cases} 8(x+1)\\gt 100 \\\\ 8(x-1)\\lt 90 \\end{cases}$<br>解得：$11\\frac{1}{2}\\lt x\\lt 12\\frac{1}{4}$<br>∵$x$为整数，<br>∴$x=12$，<br>故答案为：$12$．"
   },
   {
@@ -171335,7 +171335,7 @@ window.QUESTION_BANK = [
     "stem": "为了响应“足球进校园”的号召，育才中学开设了“足球大课间活动”，为此学校准备购买A，B两种品牌的足球共40个，已知A品牌足球每个80元，B品牌足球每个60元，其中购买A品牌足球的数量不少于B品牌足球数量，且总费用不超过2900元．设购买A品牌足球的数量为x，列出关于x的不等式组并求出x的取值范围．",
     "options": [],
     "answer": "$\\begin{cases} x\\ge 40-x \\\\ 80x+60(40-x)\\le 2900 \\end{cases}$，$20\\le x\\le 25$．",
-    "analysis": "本题考查了一元一次不等式组的应用，设购买A品牌足球的数量为x，则购买$B$品牌足球的数量为$(40-x)$个，根据题意列出不等组，求解即可，掌握一元一次不等式组的应用是解题的关键．",
+    "analysis": "本题考查了一元一次不等式组的应用，设购买A品牌足球的数量为x，则购买$B$品牌足球的数量为$(40-x)$个，根据题意列出不等式组，求解即可，掌握一元一次不等式组的应用是解题的关键．",
     "detail": "解：设购买A品牌足球的数量为x，则购买$B$品牌足球的数量为$(40-x)$个，依题意得：<br>$\\begin{cases} x\\ge 40-x \\\\ 80x+60(40-x)\\le 2900 \\end{cases}$，<br>解得：$20\\le x\\le 25$，<br>∴$x$的取值范围为$20\\le x\\le 25$．"
   },
   {
@@ -171366,10 +171366,10 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "其他问题(一元一次方程的应用)、一元一次不等式组的其他应用",
     "chapter": "11.3 一元一次不等式组",
-    "stem": "某家具店经销$A,B$两种品牌的儿童床，每张进价分别为3500元、4200元，售价分别为4200元、5250元．<br>（1）该店销售记录显示，4月份$A,B$两种品牌的儿童床共售出20张，且销售$A,B$两种品牌的儿童床的利润相同．该店4月份$A,B$两种品牌的儿童床各售出多少张？<br>（2）根据市场调研，该店5月份计划购进这两种儿童床共30张，要求购进B品牌的儿童床张数不低于A品牌的儿童床张数的$70%$，且用于购买这两种儿童床的资金不超过115000元．请写出所有的进货方案．",
+    "stem": "某家具店经销$A,B$两种品牌的儿童床，每张进价分别为3500元、4200元，售价分别为4200元、5250元．<br>（1）该店销售记录显示，4月份$A,B$两种品牌的儿童床共售出20张，且销售$A,B$两种品牌的儿童床的利润相同．该店4月份$A,B$两种品牌的儿童床各售出多少张？<br>（2）根据市场调研，该店5月份计划购进这两种儿童床共30张，要求购进B品牌的儿童床张数不低于A品牌的儿童床张数的$70\\%$，且用于购买这两种儿童床的资金不超过115000元．请写出所有的进货方案．",
     "options": [],
     "answer": "（1）A种品牌的儿童床售出12张，B种品牌的儿童床售出8张<br>（2）有两种进货方案：①购进A品牌的儿童床16张，B品牌的儿童床14张；②购进A品牌的儿童床17张，B品牌的儿童床13张",
-    "analysis": "本题考查了一元一次方程的应用，一元一次不等式组的应用，解答本题的关键是仔细审题，将实际问题转化为数学方程或不等式组．<br>（1）设该店4月份A种品牌的儿童床售出x张，根据销售$A,B$两种品牌的儿童床的利润相同列方程求解即可；<br>（2）设该店5月份计划购进A品牌的儿童床a张，则购进B品牌的儿童床$(30-a)$张，根据购进B品牌的儿童床张数不低于A品牌的儿童床张数的$70%$，且用于购买这两种儿童床的资金不超过115000元，可列一元一次不等式组，解不等式组即可解答．",
+    "analysis": "本题考查了一元一次方程的应用，一元一次不等式组的应用，解答本题的关键是仔细审题，将实际问题转化为数学方程或不等式组．<br>（1）设该店4月份A种品牌的儿童床售出x张，根据销售$A,B$两种品牌的儿童床的利润相同列方程求解即可；<br>（2）设该店5月份计划购进A品牌的儿童床a张，则购进B品牌的儿童床$(30-a)$张，根据购进B品牌的儿童床张数不低于A品牌的儿童床张数的$70\\%$，且用于购买这两种儿童床的资金不超过115000元，可列一元一次不等式组，解不等式组即可解答．",
     "detail": "（1）解：设该店4月份A种品牌的儿童床售出x张．<br>由题意，得$(4200-3500)x=(5250-4200)(20-x)$，<br>解得$x=12$，$20-x=8$．<br>故该店4月份A种品牌的儿童床售出12张，B种品牌的儿童床售出8张；<br>（2）解：设该店5月份计划购进A品牌的儿童床a张，则购进B品牌的儿童床$(30-a)$张．<br>由题意，得$\\begin{cases} 30-a\\ge 0.7a \\\\ 3500a+4200(30-a)\\le 115000 \\end{cases}$，<br>解得$15\\frac{5}{7}\\le a\\le 17\\frac{11}{17}$，所以正整数解有$16,17$，<br>所以有两种进货方案：<br>①购进A品牌的儿童床16张，B品牌的儿童床14张；<br>②购进A品牌的儿童床17张，B品牌的儿童床13张．"
   },
   {

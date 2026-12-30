@@ -1607,7 +1607,17 @@
       cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M14%202.5%20V8.5%20M14%2019.5%20V25.5%20M2.5%2014%20H8.5%20M19.5%2014%20H25.5%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%202.5%20V8.5%20M14%2019.5%20V25.5%20M2.5%2014%20H8.5%20M19.5%2014%20H25.5%22%20fill%3D%22none%22%20stroke%3D%22%231D1D1F%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%221.8%22%20fill%3D%22%23E11D48%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.9%22%2F%3E%3C%2Fsvg%3E") 14 14, crosshair;
     }
     .spotlight-ink-active[data-tool="eraser"] {
-      cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M3.2%2019.2%20L15.8%206.6%20L21.4%2012.2%20L8.8%2024.8%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8.9%2013.5%20L15.8%206.6%20L18.6%209.4%20L11.7%2016.3%20Z%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Cpath%20d%3D%22M11.7%2016.3%20L18.6%209.4%20L21.4%2012.2%20L14.5%2019.1%20Z%22%20fill%3D%22%23E2E8F0%22%2F%3E%3Cpath%20d%3D%22M3.2%2019.2%20L8.9%2013.5%20L14.5%2019.1%20L8.8%2024.8%20Z%22%20fill%3D%22%23FB7185%22%2F%3E%3Cpath%20d%3D%22M8.9%2013.5%20L14.5%2019.1%22%20fill%3D%22none%22%20stroke%3D%22%231D1D1F%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M3.2%2019.2%20L15.8%206.6%20L21.4%2012.2%20L8.8%2024.8%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231D1D1F%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 5 23, pointer;
+      cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M3.2%2019.2%20L15.8%206.6%20L21.4%2012.2%20L8.8%2024.8%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8.9%2013.5%20L15.8%206.6%20L18.6%209.4%20L11.7%2016.3%20Z%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Cpath%20d%3D%22M11.7%2016.3%20L18.6%209.4%20L21.4%2012.2%20L14.5%2019.1%20Z%22%20fill%3D%22%23E2E8F0%22%2F%3E%3Cpath%20d%3D%22M3.2%2019.2%20L8.9%2013.5%20L14.5%2019.1%20L8.8%2024.8%20Z%22%20fill%3D%22%23FB7185%22%2F%3E%3Cpath%20d%3D%22M8.9%2013.5%20L14.5%2019.1%22%20fill%3D%22none%22%20stroke%3D%22%231D1D1F%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M3.2%2019.2%20L15.8%206.6%20L21.4%2012.2%20L8.8%2024.8%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231D1D1F%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2220%22%20r%3D%221.35%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%231D1D1F%22%20stroke-width%3D%220.9%22%2F%3E%3C%2Fsvg%3E") 8 20, pointer;
+    }
+    .spotlight-theme-dark input.sp-func-expr-input[type="text"] {
+      background-color: rgba(12, 15, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      color: #F4F4F5;
+    }
+    .spotlight-theme-dark input.sp-func-expr-input[type="text"]:focus {
+      background-color: rgba(18, 22, 30, 0.92);
+      border-color: #64D2FF !important;
+      box-shadow: 0 0 0 3px rgba(100, 210, 255, 0.18) !important;
     }
     .spotlight-ink-active[data-tool="laser"] {
       cursor: none;

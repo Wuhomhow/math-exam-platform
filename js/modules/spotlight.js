@@ -123,13 +123,16 @@
     enFocusSubIdx: -1,
     enPickedOptions: {},
     extraDraftPx: 0,
+    draftCollapsedWithInk: false,
     imageZoom: 1,
     scratchPattern: 'grid',
-    // Ink & OneNote tool state (default: cursor)
+    // Ink & OneNote tool state (pen & highlighter maintain independent color/width!)
     inkTool: 'cursor', // 'cursor'|'hand'|'pen'|'highlighter'|'lasso'|'space'|'text'|shapes|'laser'|'eraser'
     lastShapeTool: 'dashed',
     inkColorKey: 'red',
     inkWidthIdx: 1,
+    hlColorKey: 'primary',
+    hlWidthIdx: 1,
     pressureEnabled: true,
     holdToShape: true,
     snapToGrid: false,
@@ -716,13 +719,24 @@
     return isPhysicsMode() ? '算' : '解';
   }
 
+  function getActiveToolColorKey() {
+    return spState.inkTool === 'highlighter' ? spState.hlColorKey : spState.inkColorKey;
+  }
+
+  function getActiveToolWidthIdx() {
+    return spState.inkTool === 'highlighter' ? spState.hlWidthIdx : spState.inkWidthIdx;
+  }
+
   function getInkConfig() {
     const presets = window.SpotlightInk ? window.SpotlightInk.WIDTH_PRESETS : [{ width: 2.2 }, { width: 3.8 }, { width: 6.4 }];
-    const widthObj = presets[spState.inkWidthIdx] || presets[1];
+    const penWObj = presets[spState.inkWidthIdx] || presets[1];
+    const hlWObj = presets[spState.hlWidthIdx] || presets[1];
     return {
       tool: spState.inkTool,
       colorKey: spState.inkColorKey,
-      width: widthObj.width,
+      width: penWObj.width,
+      hlColorKey: spState.hlColorKey,
+      hlWidth: hlWObj.width,
       pressureEnabled: spState.pressureEnabled,
       holdToShape: spState.holdToShape,
       snapToGrid: spState.snapToGrid,
@@ -868,8 +882,11 @@
     spState.demoOverlayActive = false;
     spState.layoutOverride = null;
     spState.extraDraftPx = 0;
+    spState.draftCollapsedWithInk = false;
     spState.imageZoom = 1;
-    spState.inkTool = 'cursor';
+    // Default to pen right away on non-choice problems (解答题/填空题) so teachers can write immediately; keep cursor on choice problems for 1-click A/B/C/D!
+    const hasMcqOptions = (!isEnglishMode() && Array.isArray(q.options) && q.options.length > 0) || isEnglishMode();
+    spState.inkTool = hasMcqOptions ? 'cursor' : 'pen';
     spState.spacePanning = false;
     spState.navOpen = false;
     spState.topMoreOpen = false;
@@ -956,6 +973,12 @@
     spState.comparePickedOptionIdx = -1;
     spState.layoutOverride = null;
     spState.extraDraftPx = 0;
+    spState.draftCollapsedWithInk = false;
+    const nextQ = getQuestionById(spState.playlistIds[targetIdx]);
+    if (nextQ && (spState.inkTool === 'cursor' || spState.inkTool === 'pen')) {
+      const hasMcq = (!isEnglishMode() && Array.isArray(nextQ.options) && nextQ.options.length > 0) || isEnglishMode();
+      spState.inkTool = hasMcq ? 'cursor' : 'pen';
+    }
     spState.imageZoom = 1;
     spState.navOpen = false;
     spState.topMoreOpen = false;
@@ -1212,12 +1235,14 @@
   }
 
   function toggleTheme(targetTheme) {
+    closeAllFloatingMenus();
     spState.theme = targetTheme || (spState.theme === 'light' ? 'dark' : 'light');
     saveSpotlightPrefs();
     renderSpotlight();
   }
 
   function toggleLayout() {
+    closeAllFloatingMenus();
     const q = getQuestionById(spState.playlistIds[spState.currentIndex]);
     const current = getEffectiveLayout(q);
     spState.layoutOverride = current === 'split' ? 'single' : 'split';
@@ -1283,7 +1308,11 @@
   }
 
   function setInkColor(colorKey) {
-    spState.inkColorKey = colorKey;
+    if (spState.inkTool === 'highlighter') {
+      spState.hlColorKey = colorKey;
+    } else {
+      spState.inkColorKey = colorKey;
+    }
     if (isAnyReplayActive()) {
       syncInkToolbarUi();
       return;
@@ -1302,7 +1331,12 @@
   }
 
   function setInkWidthIdx(idx) {
-    spState.inkWidthIdx = Math.max(0, Math.min(2, idx));
+    const clamped = Math.max(0, Math.min(2, idx));
+    if (spState.inkTool === 'highlighter') {
+      spState.hlWidthIdx = clamped;
+    } else {
+      spState.inkWidthIdx = clamped;
+    }
     syncAllSurfacesInteraction();
     syncInkToolbarUi();
   }
@@ -1321,7 +1355,7 @@
     saveSpotlightPrefs();
     syncInkToolbarUi();
     if (typeof showToast === 'function') {
-      showToast(spState.holdToShape ? '已开启“一笔成型”：画完图形停顿 0.35s 自动规整' : '已关闭一笔成型', 'info');
+      showToast(spState.holdToShape ? '已开启“一笔成型”：画完图形停顿 0.55s 自动规整（支持撤回原笔迹）' : '已关闭一笔成型', 'info');
     }
   }
 
@@ -1777,10 +1811,12 @@
   }
 
   function getCurrentColorHex() {
+    const isHl = spState.inkTool === 'highlighter';
+    const key = isHl ? spState.hlColorKey : spState.inkColorKey;
     if (window.SpotlightInk && typeof window.SpotlightInk.resolveColor === 'function') {
-      return window.SpotlightInk.resolveColor(spState.inkColorKey, spState.theme, spState.inkTool === 'highlighter');
+      return window.SpotlightInk.resolveColor(key, spState.theme, isHl);
     }
-    return spState.inkTool === 'highlighter' ? '#FACC15' : '#E11D48';
+    return isHl ? '#FACC15' : '#E11D48';
   }
 
   function syncInkHistoryButtonsFast() {
@@ -1848,17 +1884,26 @@
       eraserMenu.querySelectorAll('[data-eraser-mode]').forEach(btn => {
         btn.classList.toggle('is-active', btn.getAttribute('data-eraser-mode') === spState.eraserMode);
       });
+      const sizeRow = eraserMenu.querySelector('#spEraserSizeRow');
+      if (sizeRow) {
+        const isPartial = spState.eraserMode === 'partial';
+        sizeRow.classList.toggle('opacity-40', !isPartial);
+        sizeRow.classList.toggle('pointer-events-none', !isPartial);
+      }
       eraserMenu.querySelectorAll('[data-eraser-size]').forEach(btn => {
-        btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-eraser-size'), 10) === spState.eraserSizeIdx);
+        const match = spState.eraserMode === 'partial' && parseInt(btn.getAttribute('data-eraser-size'), 10) === spState.eraserSizeIdx;
+        btn.classList.toggle('is-active', match);
       });
     }
 
     // Style swatch trigger dot (方式 A: color + size preview in one single button)
+    const activeWIdx = getActiveToolWidthIdx();
+    const activeCKey = getActiveToolColorKey();
     const styleTrigger = modal.querySelector('#spStyleTriggerBtn');
     const styleDot = modal.querySelector('#spStylePreviewDot');
     if (styleTrigger) styleTrigger.classList.toggle('is-open', spState.styleMenuOpen);
     if (styleDot) {
-      const dotPx = [8, 11, 14][spState.inkWidthIdx] || 11;
+      const dotPx = [8, 11, 14][activeWIdx] || 11;
       styleDot.style.width = `${dotPx}px`;
       styleDot.style.height = `${dotPx}px`;
       styleDot.style.backgroundColor = getCurrentColorHex();
@@ -1901,14 +1946,14 @@
     const isHlMode = spState.inkTool === 'highlighter';
     modal.querySelectorAll('[data-ink-color]').forEach(btn => {
       const cKey = btn.getAttribute('data-ink-color');
-      btn.classList.toggle('is-active', cKey === spState.inkColorKey);
+      btn.classList.toggle('is-active', cKey === activeCKey);
       if (window.SpotlightInk && typeof window.SpotlightInk.resolveColor === 'function') {
         btn.style.backgroundColor = window.SpotlightInk.resolveColor(cKey, spState.theme, isHlMode);
       }
     });
 
     modal.querySelectorAll('[data-ink-width]').forEach(btn => {
-      btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-ink-width'), 10) === spState.inkWidthIdx);
+      btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-ink-width'), 10) === activeWIdx);
     });
 
     modal.querySelector('#spTogglePressure')?.classList.toggle('is-on', spState.pressureEnabled);
@@ -1916,20 +1961,24 @@
     modal.querySelector('#spToggleGridSnap')?.classList.toggle('is-on', spState.snapToGrid);
     const pDiagEl = modal.querySelector('#spPressureDiagHint');
     if (pDiagEl && window.SpotlightInk && typeof window.SpotlightInk.getPressureDiagnostics === 'function') {
+      const isDarkUi = spState.theme === 'dark';
       if (!spState.pressureEnabled) {
         pDiagEl.textContent = '已切换为匀速等宽签字笔';
-        pDiagEl.className = 'text-[11px] leading-snug opacity-55';
+        pDiagEl.className = 'text-[11px] leading-snug opacity-60';
       } else {
         const dg = window.SpotlightInk.getPressureDiagnostics();
         if (dg.detectedHwPressure) {
-          pDiagEl.textContent = '● 已连接硬件压感（轻重按压实时调节粗细）';
-          pDiagEl.className = 'text-[11px] leading-snug text-emerald-500 font-medium';
-        } else if (dg.strokeCount > 0) {
-          pDiagEl.textContent = '未收到驱动压感信号（当前为顺滑微压感；如需轻重压感请检查数位板驱动权限或使用 Chrome/Edge）';
-          pDiagEl.className = 'text-[11px] leading-snug text-amber-500';
+          pDiagEl.textContent = '● 已连接数位板硬件压感（轻重按压实时调节粗细）';
+          pDiagEl.className = `text-[11px] leading-snug font-medium ${isDarkUi ? 'text-emerald-400' : 'text-emerald-600'}`;
+        } else if (dg.penTypedStrokeCount > 0) {
+          pDiagEl.textContent = '检测到数位笔落笔但压感恒为 0.5（当前为顺滑微压感；如需轻重压感请检查数位板驱动压感开关）';
+          pDiagEl.className = `text-[11px] leading-snug ${isDarkUi ? 'text-amber-300' : 'text-amber-700'}`;
+        } else if (dg.mouseTypedStrokeCount > 0) {
+          pDiagEl.textContent = '当前为鼠标/触控板顺滑微压感（接入数位板落笔即可自动激活硬件轻重压感）';
+          pDiagEl.className = 'text-[11px] leading-snug opacity-65';
         } else {
-          pDiagEl.textContent = '支持数位板硬件轻重压感；无压感时自动启用顺滑微压感';
-          pDiagEl.className = 'text-[11px] leading-snug opacity-55';
+          pDiagEl.textContent = '支持数位板硬件轻重压感；无压感设备自动启用顺滑微压感';
+          pDiagEl.className = 'text-[11px] leading-snug opacity-60';
         }
       }
     }
@@ -2728,7 +2777,7 @@
     const box = document.createElement('div');
     box.id = 'spFuncPlotPopover';
     box.setAttribute('data-html2canvas-ignore', 'true');
-    box.className = `absolute top-3 right-3 z-40 w-[min(92%,310px)] rounded-2xl border shadow-2xl p-3.5 space-y-2.5 text-xs ${isDark ? 'bg-[#1F232B]/96 border-white/15 text-zinc-100' : 'bg-white/96 border-black/10 text-[#1D1D1F]'} backdrop-blur-md`;
+    box.className = `absolute top-3 right-3 z-30 w-[min(92%,306px)] rounded-2xl border shadow-2xl p-3.5 space-y-2.5 text-xs ${isDark ? 'bg-[#1F232B]/96 border-white/15 text-zinc-100' : 'bg-white/96 border-black/10 text-[#1D1D1F]'} backdrop-blur-md`;
 
     const slidersHtml = extractedParams.length > 0 ? `
       <div class="space-y-1.5 pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
@@ -2741,7 +2790,7 @@
           return `
             <div class="flex items-center gap-2">
               <span class="font-mono font-bold w-5 text-center ${isDark ? 'text-[#64D2FF]' : 'text-[#0071E3]'}">${escapeHtml(p)}</span>
-              <input type="range" class="sp-func-param-slider flex-1 min-w-0 accent-[#0071E3] cursor-pointer h-1.5" data-param="${escapeHtml(p)}" min="-5" max="5" step="0.1" value="${val}">
+              <input type="range" name="spFuncParam_${escapeHtml(p)}" class="sp-func-param-slider flex-1 min-w-0 accent-[#0071E3] cursor-pointer h-1.5" data-param="${escapeHtml(p)}" min="-5" max="5" step="0.1" value="${val}">
               <span class="sp-func-param-val font-mono tabular-nums w-9 text-right opacity-85" data-param-val="${escapeHtml(p)}">${Number(val).toFixed(1)}</span>
             </div>
           `;
@@ -2773,7 +2822,7 @@
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colorHexes[i]};"></span>
             <span class="font-mono text-[11px] opacity-60 shrink-0">y=</span>
-            <input type="text" class="sp-func-expr-input flex-1 min-w-0 px-2 py-1 text-xs font-mono rounded-lg border ${isDark ? 'bg-black/25 border-white/15 text-white placeholder-zinc-500' : 'bg-[#F8F8FA] border-black/10 text-[#1D1D1F] placeholder-slate-400'}" data-curve-idx="${i}" value="${escapeHtml(draft.curves[i] || '')}" placeholder="${i === 0 ? '如 k*x + b' : (i === 1 ? '第二条函数（可选，如 k/x）' : '第三条函数（可选）')}">
+            <input type="text" name="spFuncCurveExpr_${i}" aria-label="函数表达式 ${i + 1}" class="sp-func-expr-input flex-1 min-w-0 px-2 py-1 text-xs font-mono rounded-lg border ${isDark ? 'bg-black/35 border-white/15 text-white placeholder-zinc-500' : 'bg-[#F8F8FA] border-black/10 text-[#1D1D1F] placeholder-slate-400'}" data-curve-idx="${i}" value="${escapeHtml(draft.curves[i] || '')}" placeholder="${i === 0 ? '如 k*x + b' : (i === 1 ? '第二条函数（可选，如 k/x）' : '第三条函数（可选）')}">
           </div>
         `).join('')}
       </div>
@@ -4169,6 +4218,8 @@
 
   function startBoardReplay(target = 'auto') {
     if (!window.SpotlightInk || typeof window.SpotlightInk.buildBoardReplayPlan !== 'function') return;
+    closeAllFloatingMenus();
+    syncInkToolbarUi();
     const qid = spState.playlistIds[spState.currentIndex];
     const q = getQuestionById(qid);
     if (!q) return;
@@ -4598,7 +4649,9 @@
     const isShapeActive = window.SpotlightInk && window.SpotlightInk.SHAPE_TOOLS.includes(spState.inkTool);
     const curShapeId = isShapeActive ? spState.inkTool : spState.lastShapeTool;
     const curColorHex = getCurrentColorHex();
-    const dotPx = [8, 11, 14][spState.inkWidthIdx] || 11;
+    const activeWIdx = getActiveToolWidthIdx();
+    const activeCKey = getActiveToolColorKey();
+    const dotPx = [8, 11, 14][activeWIdx] || 11;
     const popoverCls = isDark
       ? 'bg-[#222630] border-white/15 text-zinc-100'
       : 'bg-white border-black/10 text-[#1D1D1F]';
@@ -4646,7 +4699,7 @@
 
         <!-- 双模橡皮擦 -->
         <div class="relative">
-          <button type="button" class="sp-ink-icon-btn has-caret ${spState.inkTool === 'eraser' ? 'is-active' : ''}" data-ink-tool="eraser" id="spEraserTriggerBtn" title="双模橡皮擦 (E)：再次点击切换整笔擦 / 局部擦">
+          <button type="button" class="sp-ink-icon-btn has-caret ${spState.inkTool === 'eraser' ? 'is-active' : ''}" data-ink-tool="eraser" id="spEraserTriggerBtn" title="双模橡皮擦 (E)：再次点击选择整笔擦除 / 局部擦除">
             ${SVG_ICONS.eraser}
             ${SVG_ICONS.chevron}
           </button>
@@ -4655,11 +4708,11 @@
               <button type="button" class="sp-shape-opt px-2 py-1.5 rounded-xl text-xs font-semibold ${spState.eraserMode === 'stroke' ? 'is-active' : ''}" data-eraser-mode="stroke">整笔擦除</button>
               <button type="button" class="sp-shape-opt px-2 py-1.5 rounded-xl text-xs font-semibold ${spState.eraserMode === 'partial' ? 'is-active' : ''}" data-eraser-mode="partial">局部擦除</button>
             </div>
-            <div class="flex items-center justify-between text-[11px] pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
+            <div id="spEraserSizeRow" class="flex items-center justify-between text-[11px] pt-2 border-t transition-opacity ${spState.eraserMode === 'partial' ? '' : 'opacity-40 pointer-events-none'} ${isDark ? 'border-white/10' : 'border-black/5'}">
               <span class="opacity-70">局部大小</span>
               <div class="flex items-center gap-1">
                 ${erSizes.map((sz, i) => `
-                  <button type="button" class="sp-shape-opt px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${spState.eraserSizeIdx === i ? 'is-active' : ''}" data-eraser-size="${i}">${sz.label}</button>
+                  <button type="button" class="sp-shape-opt px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${spState.eraserMode === 'partial' && spState.eraserSizeIdx === i ? 'is-active' : ''}" data-eraser-size="${i}">${sz.label}</button>
                 `).join('')}
               </div>
             </div>
@@ -4682,7 +4735,7 @@
                   const hex = (window.SpotlightInk && typeof window.SpotlightInk.resolveColor === 'function')
                     ? window.SpotlightInk.resolveColor(c.key, spState.theme, spState.inkTool === 'highlighter')
                     : (isDark ? c.darkHex : c.lightHex);
-                  return `<button type="button" class="sp-color-dot ${spState.inkColorKey === c.key ? 'is-active' : ''}" data-ink-color="${c.key}" title="${escapeHtml(c.label)}" style="background-color:${hex};"></button>`;
+                  return `<button type="button" class="sp-color-dot ${activeCKey === c.key ? 'is-active' : ''}" data-ink-color="${c.key}" title="${escapeHtml(c.label)}" style="background-color:${hex};"></button>`;
                 }).join('')}
               </div>
             </div>
@@ -4692,7 +4745,7 @@
               <div class="text-[11px] opacity-60 font-medium">笔触粗细</div>
               <div class="grid grid-cols-3 gap-1.5">
                 ${widths.map((w, idx) => `
-                  <button type="button" class="sp-width-pill ${spState.inkWidthIdx === idx ? 'is-active' : ''}" data-ink-width="${idx}">
+                  <button type="button" class="sp-width-pill ${activeWIdx === idx ? 'is-active' : ''}" data-ink-width="${idx}">
                     <span class="rounded-full bg-current block" style="width:${4 + idx * 3}px;height:${4 + idx * 3}px;"></span>
                     <span>${w.label}</span>
                   </button>
@@ -4758,6 +4811,12 @@
       : (typeof getChapterDisplayLabel === 'function' ? getChapterDisplayLabel(q.chapter) : (q.chapter || ''));
 
     const inkRec = window.SpotlightInk ? window.SpotlightInk.ensureQuestionInkRecord(q.id, spState.scopeKey) : null;
+    // Auto-restore single-column '+ 草稿区' height from persisted anchorMeta so handwritten draft work is never clipped on revisit!
+    const savedDraftPx = Math.max(0, Number(inkRec?.stem?.anchorMeta?.extraDraftPx) || 0);
+    if (!isSplit && spState.extraDraftPx === 0 && savedDraftPx > 0 && !spState.draftCollapsedWithInk) {
+      spState.extraDraftPx = savedDraftPx;
+    }
+    const hasCollapsedDraftInk = !isSplit && spState.extraDraftPx === 0 && savedDraftPx > 0 && (inkRec?.stem?.strokes?.length || 0) > 0;
     const scratchPages = inkRec ? inkRec.scratchPages : [];
     const activeScratchIdx = inkRec ? Math.min(inkRec.activeScratchPage, Math.max(0, scratchPages.length - 1)) : 0;
     const activeScratchZoom = scratchPages[activeScratchIdx]?.camera?.zoom || 1;
@@ -5221,9 +5280,10 @@
             ${stemCardContentHtml}
           </div>
           <div class="sp-stage-subbar mt-2.5 flex items-center flex-wrap justify-center gap-1.5" data-html2canvas-ignore="true">
-            <button type="button" id="spExpandDraftBtn" class="sp-subbar-ghost-btn" title="在题目下方追加手写草稿留白空间">
+            <button type="button" id="spExpandDraftBtn" class="sp-subbar-ghost-btn ${hasCollapsedDraftInk ? 'has-ink' : ''}" title="${hasCollapsedDraftInk ? '展开查看下方已保存的草稿板书' : '在题目下方追加手写草稿留白空间'}">
               ${SVG_ICONS.draftPlus}
-              <span>+ 草稿区</span>
+              <span>${hasCollapsedDraftInk ? '展开草稿板书' : '+ 草稿区'}</span>
+              ${hasCollapsedDraftInk ? '<span class="sp-subbar-ink-dot" title="草稿区含手写板书"></span>' : ''}
             </button>
             ${spState.extraDraftPx > 0 ? `
               <button type="button" id="spResetDraftBtn" class="sp-subbar-ghost-btn is-subtle" title="收起下方扩充的草稿留白">
@@ -5270,7 +5330,7 @@
 
     modal.innerHTML = `
       <!-- Top Floating Control Bar (3-Column Balanced Header: Left Meta | Center Knowledge Point | Right Consolidated Menu + Exit) -->
-      <header class="spotlight-topbar sp-topbar-grid relative border-b px-3 sm:px-6 py-2 gap-2 sm:gap-4 shrink-0 z-30">
+      <header class="spotlight-topbar sp-topbar-grid relative border-b px-3 sm:px-6 py-2 gap-2 sm:gap-4 shrink-0 z-[45]">
         <!-- Left: Question Navigator & Type/Difficulty -->
         <div class="flex items-center gap-2 min-w-0">
           <button type="button" id="spOpenNavBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1 shrink-0 ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="点击展开题号速跳矩阵">
@@ -5434,6 +5494,13 @@
         if (typeof showToast === 'function') showToast(`✦ 一笔成型：已规整为${label}`, 'info');
       };
 
+      const closeMenusOnDrawStart = () => {
+        if (spState.topMoreOpen || spState.fontMenuOpen || spState.exportMenuOpen || spState.shapeMenuOpen || spState.eraserMenuOpen || spState.styleMenuOpen || spState.paperMenuOpen) {
+          closeAllFloatingMenus();
+          syncInkToolbarUi();
+        }
+      };
+
       const captureAnchorMetaForCard = (cardEl, surf, targetQ, hasCmpHdr, isCmpCard, enSplitKindOverride) => {
         if (!cardEl || !surf || !window.SpotlightInk || typeof window.SpotlightInk.sanitizeAnchorMeta !== 'function') return null;
         let padX = isSplit ? 28 : 40;
@@ -5447,12 +5514,19 @@
             if (Number.isFinite(pt)) padY = Math.round(pt);
           }
         } catch (_) {}
-        const anchors = typeof window.SpotlightInk.collectCardLayoutAnchors === 'function'
-          ? window.SpotlightInk.collectCardLayoutAnchors(cardEl)
-          : [];
+        const refW = Math.round(surf.cssWidth || cardEl.clientWidth || (isSplit ? 560 : 1000));
+        const refH = Math.round(surf.cssHeight || cardEl.clientHeight || 0);
+        const cacheSig = `${refW}x${refH}:${scale.stemPx}:${scale.optPx}:${spState.imageZoom}:${spState.revealLevel}:${spState.detailRevealCount}:${spState.extraDraftPx}:${isSplit ? 1 : 0}`;
+        let anchors = [];
+        if (cardEl._spAnchorCache && cardEl._spAnchorCache.sig === cacheSig) {
+          anchors = cardEl._spAnchorCache.anchors;
+        } else if (typeof window.SpotlightInk.collectCardLayoutAnchors === 'function') {
+          anchors = window.SpotlightInk.collectCardLayoutAnchors(cardEl);
+          cardEl._spAnchorCache = { sig: cacheSig, anchors };
+        }
         return window.SpotlightInk.sanitizeAnchorMeta({
-          refWidth: Math.round(surf.cssWidth || cardEl.clientWidth || (isSplit ? 560 : 1000)),
-          refHeight: Math.round(surf.cssHeight || cardEl.clientHeight || 0),
+          refWidth: refW,
+          refHeight: refH,
           isSplit: Boolean(isSplit || isCmpCard),
           enSplitKind: enSplitKindOverride || (isEn ? (isEnDualSplit ? 'passage' : 'unified') : undefined),
           stemPx: isCmpCard ? Math.max(15, scale.stemPx - 2) : scale.stemPx,
@@ -5462,6 +5536,7 @@
           hasImgToolbar: Boolean(targetQ && targetQ.image),
           padX,
           padY,
+          extraDraftPx: !isSplit && !isCmpCard ? spState.extraDraftPx : (Number(surf.boardData?.anchorMeta?.extraDraftPx) || 0),
           anchors
         });
       };
@@ -5477,7 +5552,9 @@
           mode: 'anchored',
           boardData: inkRec.stem,
           getConfig: getInkConfig,
-          autoPenOnStylus: false,
+          autoPenOnStylus: 'pen-only',
+          onAutoActivatePen: () => setInkTool('pen'),
+          onInteractStart: closeMenusOnDrawStart,
           onMutated: () => {
             spState.lastActiveSurface = 'stem';
             const meta = captureAnchorMetaForCard(stemCardEl, spState.stemSurface, q, Boolean(compareQ), false);
@@ -5500,7 +5577,9 @@
           mode: 'anchored',
           boardData: inkRec.subQuestions,
           getConfig: getInkConfig,
-          autoPenOnStylus: false,
+          autoPenOnStylus: 'pen-only',
+          onAutoActivatePen: () => setInkTool('pen'),
+          onInteractStart: closeMenusOnDrawStart,
           onMutated: () => {
             spState.lastActiveSurface = 'subQuestions';
             const meta = captureAnchorMetaForCard(enSubQCardEl, spState.subQuestionsSurface, q, false, false, 'subq');
@@ -5523,7 +5602,9 @@
           mode: 'anchored',
           boardData: compareInkRec.stem,
           getConfig: getInkConfig,
-          autoPenOnStylus: false,
+          autoPenOnStylus: 'pen-only',
+          onAutoActivatePen: () => setInkTool('pen'),
+          onInteractStart: closeMenusOnDrawStart,
           onMutated: () => {
             spState.lastActiveSurface = 'compareStem';
             const meta = captureAnchorMetaForCard(compareCardEl, spState.compareStemSurface, compareQ, true, true);
@@ -5550,6 +5631,7 @@
             getConfig: getInkConfig,
             autoPenOnStylus: true,
             onAutoActivatePen: () => setInkTool('pen'),
+            onInteractStart: closeMenusOnDrawStart,
             onMutated: () => {
               spState.lastActiveSurface = 'scratch';
               if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
@@ -6021,13 +6103,32 @@
       });
     });
 
-    // Expand or collapse draft space in single mode
+    // Expand or collapse draft space in single mode (persisted in stem.anchorMeta so draft ink is never lost!)
     modal.querySelector('#spExpandDraftBtn')?.addEventListener('click', () => {
-      spState.extraDraftPx += 260;
+      const savedPx = Math.max(0, Number(inkRec?.stem?.anchorMeta?.extraDraftPx) || 0);
+      if (spState.draftCollapsedWithInk && spState.extraDraftPx === 0 && savedPx > 0) {
+        spState.extraDraftPx = savedPx;
+      } else {
+        spState.extraDraftPx += 260;
+      }
+      spState.draftCollapsedWithInk = false;
+      if (inkRec && inkRec.stem) {
+        if (!inkRec.stem.anchorMeta) inkRec.stem.anchorMeta = { refWidth: 820 };
+        inkRec.stem.anchorMeta.extraDraftPx = spState.extraDraftPx;
+        if (window.SpotlightInk && typeof window.SpotlightInk.scheduleSave === 'function') {
+          window.SpotlightInk.scheduleSave(getBoardKey(q.id), { onlyIfNonEmpty: true, silent: true });
+        }
+      }
       renderSpotlight();
     });
     modal.querySelector('#spResetDraftBtn')?.addEventListener('click', () => {
+      const hasStemInk = (inkRec?.stem?.strokes?.length || 0) > 0;
       spState.extraDraftPx = 0;
+      if (hasStemInk) {
+        spState.draftCollapsedWithInk = true;
+      } else if (inkRec?.stem?.anchorMeta) {
+        inkRec.stem.anchorMeta.extraDraftPx = 0;
+      }
       renderSpotlight();
     });
 
@@ -6587,7 +6688,8 @@
           syncInkToolbarUi();
           if (typeof showToast === 'function') showToast(`局部橡皮大小：${erSizes[spState.eraserSizeIdx].label}`, 'info');
         } else {
-          const nextIdx = Math.max(0, Math.min(2, spState.inkWidthIdx + delta));
+          const curWIdx = getActiveToolWidthIdx();
+          const nextIdx = Math.max(0, Math.min(2, curWIdx + delta));
           setInkWidthIdx(nextIdx);
           const wPresets = (window.SpotlightInk && window.SpotlightInk.WIDTH_PRESETS) || [{ label: '细' }, { label: '中' }, { label: '粗' }];
           if (typeof showToast === 'function') showToast(`笔触粗细：${(wPresets[nextIdx] && wPresets[nextIdx].label) || ''}`, 'info');

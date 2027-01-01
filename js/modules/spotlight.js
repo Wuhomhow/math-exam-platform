@@ -1682,7 +1682,7 @@
     box.style.top = `${top}px`;
 
     box.innerHTML = `
-      <textarea id="spTextInputArea" rows="2" placeholder="输入文字或公式，如：$\\\\triangle ABC \\\\cong \\\\triangle DEF$（Enter 确认，Shift+Enter 换行）" class="w-full text-xs rounded-lg p-2 border outline-none resize-none ${isDark ? 'bg-black/25 border-white/15 text-white placeholder-zinc-400' : 'bg-[#F8F8FA] border-black/10 text-[#1D1D1F] placeholder-slate-400'}"></textarea>
+      <textarea id="spTextInputArea" name="spTextInputArea" rows="2" placeholder="输入文字或公式，如：$\\\\triangle ABC \\\\cong \\\\triangle DEF$（Enter 确认，Shift+Enter 换行）" class="w-full text-xs rounded-lg p-2 border outline-none resize-none ${isDark ? 'bg-black/35 border-white/15 text-white placeholder-zinc-400' : 'bg-[#F8F8FA] border-black/10 text-[#1D1D1F] placeholder-slate-400'}" style="${isDark ? 'background-color:rgba(12,15,20,0.78);color:#F4F4F5;border-color:rgba(255,255,255,0.16);' : ''}"></textarea>
       <div class="flex items-center justify-between text-[11px]">
         <span class="opacity-60">支持 $...$ 数学符号</span>
         <div class="flex items-center gap-1">
@@ -2822,7 +2822,7 @@
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colorHexes[i]};"></span>
             <span class="font-mono text-[11px] opacity-60 shrink-0">y=</span>
-            <input type="text" name="spFuncCurveExpr_${i}" aria-label="函数表达式 ${i + 1}" class="sp-func-expr-input flex-1 min-w-0 px-2 py-1 text-xs font-mono rounded-lg border ${isDark ? 'bg-black/35 border-white/15 text-white placeholder-zinc-500' : 'bg-[#F8F8FA] border-black/10 text-[#1D1D1F] placeholder-slate-400'}" data-curve-idx="${i}" value="${escapeHtml(draft.curves[i] || '')}" placeholder="${i === 0 ? '如 k*x + b' : (i === 1 ? '第二条函数（可选，如 k/x）' : '第三条函数（可选）')}">
+            <input type="text" name="spFuncCurveExpr_${i}" aria-label="函数表达式 ${i + 1}" class="sp-func-expr-input flex-1 min-w-0 px-2 py-1 text-xs font-mono rounded-lg border ${isDark ? 'bg-black/35 border-white/15 text-white placeholder-zinc-500' : 'bg-[#F8F8FA] border-black/10 text-[#1D1D1F] placeholder-slate-400'}" style="${isDark ? 'background-color:rgba(12,15,20,0.78);color:#F4F4F5;border-color:rgba(255,255,255,0.16);' : ''}" data-curve-idx="${i}" value="${escapeHtml(draft.curves[i] || '')}" placeholder="${i === 0 ? '如 k*x + b' : (i === 1 ? '第二条函数（可选，如 k/x）' : '第三条函数（可选）')}">
           </div>
         `).join('')}
       </div>
@@ -5330,7 +5330,7 @@
 
     modal.innerHTML = `
       <!-- Top Floating Control Bar (3-Column Balanced Header: Left Meta | Center Knowledge Point | Right Consolidated Menu + Exit) -->
-      <header class="spotlight-topbar sp-topbar-grid relative border-b px-3 sm:px-6 py-2 gap-2 sm:gap-4 shrink-0 z-[45]">
+      <header class="spotlight-topbar sp-topbar-grid relative border-b px-3 sm:px-6 py-2 gap-2 sm:gap-4 shrink-0 z-40" style="z-index:45;">
         <!-- Left: Question Navigator & Type/Difficulty -->
         <div class="flex items-center gap-2 min-w-0">
           <button type="button" id="spOpenNavBtn" class="px-3 py-1 rounded-full text-xs font-semibold transition flex items-center gap-1 shrink-0 ${isDark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-[#E8F2FF] hover:bg-[#D5E8FF] text-[#0071E3]'}" title="点击展开题号速跳矩阵">

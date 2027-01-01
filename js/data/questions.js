@@ -16296,9 +16296,9 @@ window.QUESTION_BANK = [
     "chapter": "13.1三角形单元测试卷",
     "stem": "已知$a,b,c$分别为$\\triangle ABC$的三边，且满足$a+b=3c-2$，$a-b=2c-6$，求$c$的取值范围。",
     "options": [],
-    "answer": "$1 \\lt c \\lt 6$",
-    "analysis": "本题考查了三角形三边关系的应用、一元一次不等式组。由两边之和大于第三边、两边之差小于第三边得$\\begin{cases}3c-2 \\gt c\\\\ 2c-6 \\lt c\\end{cases}$，求解即可。",
-    "detail": "解：$\\because a,b,c$分别为$\\triangle ABC$的三边，且满足$a+b=3c-2$，$a-b=2c-6$，<br>$\\therefore \\begin{cases}3c-2 \\gt c\\\\ 2c-6 \\lt c\\end{cases}$，<br>解得$1 \\lt c \\lt 6$，<br>$\\therefore c$的取值范围为$1 \\lt c \\lt 6$。"
+    "answer": "$2 \\lt c \\lt 6$",
+    "analysis": "本题考查了三角形三边关系的应用、一元一次不等式组。由两边之和大于第三边、两边之差小于第三边（注意未限定$a,b$大小，故$-c \\lt a-b \\lt c$）得$\\begin{cases}3c-2 \\gt c\\\\ -c \\lt 2c-6 \\lt c\\end{cases}$，求解即可。",
+    "detail": "解：$\\because a,b,c$分别为$\\triangle ABC$的三边，且满足$a+b=3c-2$，$a-b=2c-6$，<br>由三角形三边关系得$a+b \\gt c$且$|a-b| \\lt c$，即$-c \\lt a-b \\lt c$，<br>$\\therefore \\begin{cases}3c-2 \\gt c\\\\ 2c-6 \\lt c\\\\ 2c-6 \\gt -c\\end{cases}$，<br>解得$\\begin{cases}c \\gt 1\\\\ c \\lt 6\\\\ c \\gt 2\\end{cases}$，即$2 \\lt c \\lt 6$，<br>$\\therefore c$的取值范围为$2 \\lt c \\lt 6$。"
   },
   {
     "id": "tri13_18",
@@ -31343,7 +31343,7 @@ window.QUESTION_BANK = [
       "D. $75^{\\circ}$"
     ],
     "answer": "D",
-    "analysis": "根据三角板各角读数与三角形外角性质计算即可．",
+    "analysis": "根据三角板各角度数与三角形外角性质计算即可．",
     "detail": "解：如图所示：<br><img src=\"assets/images/g8_wy_mid_q9_sol.png\" data-cx=\"1381125\" data-cy=\"971550\" style=\"width:145px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\"><br>由题意得：$\\angle 1=90^{\\circ}-60^{\\circ}=30^{\\circ}$，<br>根据三角形外角性质得：$\\angle \\alpha=45^{\\circ}+\\angle 1=45^{\\circ}+30^{\\circ}=75^{\\circ}$．<br>故选：D．",
     "proceduralKnowledge": "【初二几何期中综合分析程序】第一步：明确图形基本要素与特殊线段（三角形高线、中线、角平分线、垂直平分线）；第二步：检索全等判定定理（SSS、SAS、ASA、AAS、HL），结合“倍长中线”、“截长补短”或“一线三垂直/K字型全等”辅助线模型构建全等条件；第三步：利用对应边角相等与等腰三角形“等边对等角/三线合一”性质转化线段关系与角度最值．",
     "conditionalKnowledge": "当处理八年级上学期期中几何综合题（涵盖三角形边角关系、全等三角形证明、倍长中线模型、角平分线动角探究及平面直角坐标系等腰直角三角形动点问题）时，调用几何全等与转化程序．"
@@ -31417,11 +31417,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据三角形中线求面积",
     "chapter": "初二上册 广东珠海市文园中学2026-2027学年上学期 八年级数学期中试卷",
-    "stem": "如图，$D,E,F$ 分别是 $\\triangle ABC$，$\\triangle ABD$，$\\triangle ADE$ 的中线，若 $S_{\\text{阴影}}=2$，则 $S_{\\triangle ABC}=$ ______．<br><img src=\"assets/images/g8_wy_mid_q13.jpg\" data-cx=\"1162050\" data-cy=\"971550\" style=\"width:135px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+    "stem": "如图，$D,E,F$ 分别是 $BC$，$AB$，$AD$ 的中点，若 $S_{\\text{阴影}}=2$，则 $S_{\\triangle ABC}=$ ______．<br><img src=\"assets/images/g8_wy_mid_q13.jpg\" data-cx=\"1162050\" data-cy=\"971550\" style=\"width:135px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
     "options": [],
     "answer": "$16$",
     "analysis": "三角形的中线把三角形分成面积相等的两部分，层层逆推面积即可．",
-    "detail": "解：$\\because$ 点 $F$ 是 $AD$ 的中点，$S_{\\text{阴影}}=S_{\\triangle AEF}=2$，<br>$\\therefore S_{\\triangle ADE}=2S_{\\text{阴影}}=4$，<br>$\\because$ 点 $E$ 是 $AB$ 的中点，$\\therefore S_{\\triangle ABD}=2S_{\\triangle ADE}=8$，<br>$\\because$ 点 $D$ 是 $BC$ 的中点，$\\therefore S_{\\triangle ABC}=2S_{\\triangle ABD}=16$．<br>故答案为：$16$．",
+    "detail": "解：$\\because$ 点 $F$ 是 $AD$ 的中点，$S_{\\text{阴影}}=S_{\\triangle DEF}=2$，<br>$\\therefore S_{\\triangle ADE}=2S_{\\text{阴影}}=4$，<br>$\\because$ 点 $E$ 是 $AB$ 的中点，$\\therefore S_{\\triangle ABD}=2S_{\\triangle ADE}=8$，<br>$\\because$ 点 $D$ 是 $BC$ 的中点，$\\therefore S_{\\triangle ABC}=2S_{\\triangle ABD}=16$．<br>故答案为：$16$．",
     "proceduralKnowledge": "【初二几何期中综合分析程序】第一步：明确图形基本要素与特殊线段（三角形高线、中线、角平分线、垂直平分线）；第二步：检索全等判定定理（SSS、SAS、ASA、AAS、HL），结合“倍长中线”、“截长补短”或“一线三垂直/K字型全等”辅助线模型构建全等条件；第三步：利用对应边角相等与等腰三角形“等边对等角/三线合一”性质转化线段关系与角度最值．",
     "conditionalKnowledge": "当处理八年级上学期期中几何综合题（涵盖三角形边角关系、全等三角形证明、倍长中线模型、角平分线动角探究及平面直角坐标系等腰直角三角形动点问题）时，调用几何全等与转化程序．"
   },
@@ -31491,7 +31491,7 @@ window.QUESTION_BANK = [
     "chapter": "初二上册 广东珠海市文园中学2026-2027学年上学期 八年级数学期中试卷",
     "stem": "如图，在 $\\triangle ABC$ 中，$\\angle BCD=30^{\\circ}$，$\\angle ACB=80^{\\circ}$，$CD$ 是边 $AB$ 上的高，$AE$ 是 $\\angle CAB$ 的平分线．<br><img src=\"assets/images/g8_wy_mid_q17.png\" data-cx=\"1609725\" data-cy=\"1057275\" style=\"width:160px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\"><br>(1) 求 $\\angle CAB$ 的大小；<br>(2) 求 $\\angle AEB$ 的大小．",
     "options": [],
-    "answer": "(1) $40^{\\circ}$；<br>(2) $100^{\\circ}$．",
+    "answer": "(1) $40^{\\circ}$；<br>(2) $100^{\\circ}$",
     "analysis": "（1）由高垂直求出 $\\angle B$ 与 $\\angle ACD$，进而求得 $\\angle CAB$；<br>（2）利用角平分线求得 $\\angle EAB$，再由三角形内角和定理计算 $\\angle AEB$．",
     "detail": "（1）解：$\\because CD$ 是边 $AB$ 上的高，$\\therefore \\angle CDB=\\angle CDA=90^{\\circ}$，<br>$\\because \\angle BCD=30^{\\circ}$，$\\angle ACB=80^{\\circ}$，<br>$\\therefore \\angle ACD=\\angle ACB-\\angle BCD=80^{\\circ}-30^{\\circ}=50^{\\circ}$，<br>$\\therefore \\angle CAB=90^{\\circ}-\\angle ACD=90^{\\circ}-50^{\\circ}=40^{\\circ}$；<br>（2）解：$\\because \\angle BCD=30^{\\circ},\\angle CDB=90^{\\circ}$，$\\therefore \\angle B=90^{\\circ}-30^{\\circ}=60^{\\circ}$，<br>$\\because AE$ 是 $\\angle CAB$ 的平分线，<br>$\\therefore \\angle EAB=\\frac{1}{2}\\angle CAB=\\frac{1}{2}\\times 40^{\\circ}=20^{\\circ}$，<br>$\\therefore \\angle AEB=180^{\\circ}-\\angle EAB-\\angle B=180^{\\circ}-20^{\\circ}-60^{\\circ}=100^{\\circ}$．",
     "proceduralKnowledge": "【初二几何期中综合分析程序】第一步：明确图形基本要素与特殊线段（三角形高线、中线、角平分线、垂直平分线）；第二步：检索全等判定定理（SSS、SAS、ASA、AAS、HL），结合“倍长中线”、“截长补短”或“一线三垂直/K字型全等”辅助线模型构建全等条件；第三步：利用对应边角相等与等腰三角形“等边对等角/三线合一”性质转化线段关系与角度最值．",
@@ -51476,7 +51476,7 @@ window.QUESTION_BANK = [
       "D. $15m$"
     ],
     "answer": "D",
-    "analysis": "D",
+    "analysis": "本题考查三角形的三边关系。根据三角形任意两边之和大于第三边、任意两边之差小于第三边求出第三边的取值范围，再对照各选项判断即可。",
     "detail": "解：设第三边长为$x m$，<br>∵三角形两边长分别为$6 m$和$8 m$，<br>∴$8-6 \\lt x \\lt 8+6$，<br>即$2 \\lt x \\lt 14$，<br>∵ $15 \\gt 14$，<br>∴ 第三边的长不可能是$15 m$．"
   },
   {
@@ -51537,7 +51537,7 @@ window.QUESTION_BANK = [
     "stem": "已知等腰三角形两边长分别为2和5，则这个等腰三角形的周长为______．",
     "options": [],
     "answer": "12",
-    "analysis": "12",
+    "analysis": "本题考查等腰三角形的性质与三角形三边关系。分别讨论腰长为$5$和底边长为$5$两种情况，利用三边关系检验能否构成三角形后再求周长即可。",
     "detail": "解：等腰三角形两边长分别为2和5，<br>①当5是腰长时，三边分别为5、5、2，<br>此时该三角形的周长为：$5+5+2=12$，<br>②当5是底边长时，三边分别为2、2、5，<br>$\\because 2+2 \\lt 5$，<br>$\\therefore$不能构成三角形，不符合题意；<br>综上所述，这个等腰三角形的周长为12．"
   },
   {
@@ -51616,7 +51616,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "在$\\triangle ABC$中，根据三角形内角和定理求出$\\angle B$，根据$CD\\perp AB$，得出$\\angle CDB=90^{\\circ}$，最后根据三角形内角和定理求解即可；",
-    "detail": "解：在$\\triangle ABC$中，$\\angle ACB=90^{\\circ}$，$\\angle A=30^{\\circ}$，<br>∴$\\angle B=180^{\\circ}- 90^{\\circ}-\\angle A=60^{\\circ}$，<br>∵$CD\\perp AB$，<br>∴$\\angle CDB=90^{\\circ}$，<br>∴$\\angle BCD=90^{\\circ}-\\angle B=180^{\\circ}- 90^{\\circ}-60^{\\circ}=30^{\\circ}$．"
+    "detail": "解：在$\\triangle ABC$中，$\\angle ACB=90^{\\circ}$，$\\angle A=30^{\\circ}$，<br>∴$\\angle B=180^{\\circ}- 90^{\\circ}-\\angle A=60^{\\circ}$，<br>∵$CD\\perp AB$，<br>∴$\\angle CDB=90^{\\circ}$，<br>∴$\\angle BCD=90^{\\circ}-\\angle B=180^{\\circ}- 90^{\\circ}-60^{\\circ}=30^{\\circ}$．<br>故选：A．"
   },
   {
     "id": "g8_lh_mid_q14",
@@ -51689,7 +51689,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查三角形中线的性质，三角形的中线将三角形分为两个面积相等的小三角形．根据三角形中线的性质求解即可．",
-    "detail": "解：∵$AM$是$\\triangle ABC$的中线，<br>∴$S_{\\triangle ABC}=2S_{\\triangle ABM}=2\\times 2=4$．<br>故选：B．"
+    "detail": "解：∵$AM$是$\\triangle ABC$的中线，<br>∴$S_{\\triangle ABM}=S_{\\triangle AMC}=2$，<br>∴$S_{\\triangle ABC}=2S_{\\triangle AMC}=2\\times 2=4$．<br>故选：B．"
   },
   {
     "id": "g8_lh_mid_q6",
@@ -95719,9 +95719,9 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "如图，∠A的对边是 ______ ；∠B的对边是 ______ ；边AC的对角是 ______ ；边BD的对角是 ______ .<br><img src=\"assets/images/ch13_1_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "OC；；OD；；∠AOC；；∠BOD.",
+    "answer": "OC；OD；∠AOC；∠BOD",
     "analysis": "根据组成三角形的线段叫做三角形的边可得∠A、∠B的对边；根据相邻两边组成的角叫做三角形的内角可得边AC、BD所对的角．",
-    "detail": "∵∠A、∠B分别在△AOC和△BOD中，<br>∴∠A、∠B所对的边分别是OC，OD<br>∵边AC、边BD分别在△AOC和△BOD中，<br>∴边AC的对角是∠AOC；边BD的对角是∠BOD.<br>故答案是：OC，OD，∠AOC， ∠BOD.故答案为：OC； ______ OD； ______ ∠AOC； ______ ∠BOD.．"
+    "detail": "解：∵∠A、∠B分别在△AOC和△BOD中，<br>∴∠A、∠B所对的边分别是OC，OD；<br>∵边AC、边BD分别在△AOC和△BOD中，<br>∴边AC的对角是∠AOC；边BD的对角是∠BOD．<br>故答案为：OC；OD；∠AOC；∠BOD．"
   },
   {
     "id": "ch13_1_b_q7",
@@ -95736,7 +95736,7 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "如图，图中以BC为边的三角形的个数为 ______ ．<br><img src=\"assets/images/ch13_1_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "4．",
+    "answer": "4",
     "analysis": "根据三角形的定义即可得到结论．",
     "detail": "解：∵以BC为公共边的三角形有△BCD，△BCE，△BCF，△ABC，<br>∴以BC为公共边的三角形的个数是4个．<br>故答案为：4．"
   },
@@ -95746,8 +95746,8 @@ window.QUESTION_BANK = [
     "origNumber": 8,
     "sectionNumber": 8,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "三角形的识别与有关概念、三角形的个数问题",
     "chapter": "13.1 三角形的概念",
@@ -95763,16 +95763,16 @@ window.QUESTION_BANK = [
     "origNumber": 9,
     "sectionNumber": 9,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "三角形的识别与有关概念、三角形的个数问题、三角形的外角的定义及性质",
     "chapter": "13.1 三角形的概念",
     "stem": "看图填空．<br>（1）图中共有 ______ 个三角形，分别是 ______ ；<br>（2）$\\triangle BGE$的三个顶点分别是 ______ ，三条边分别是 ______ ，三个角分别是 ______ ；<br>（3）$\\triangle AEF$中，顶点A所对的边是 ______ ，边$AF$所对的顶点是 ______ ；<br>（4）$\\angle ACB$是$\\triangle$ ______ 的内角，$\\angle BEF$是$\\triangle$ ______ 的外角，$\\angle ACB$的对边是 ______ ．<br><img src=\"assets/images/ch13_1_b_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "4；$\\triangle ABC,\\triangle EBG,\\triangle AEF,\\triangle CGF$；B、G，E；$BE,EG,BG$；$\\angle B,\\angle BEG,\\angle BGE$；$EF$/$FE$；E；$ACB$；$AEF$；$AB$/$BA$",
+    "answer": "4；$\\triangle ABC,\\triangle EBG,\\triangle AEF,\\triangle CGF$；B、G、E；$BE,EG,BG$；$\\angle B,\\angle BEG,\\angle BGE$；$EF$/$FE$；E；$ACB$；$AEF$；$AB$/$BA$",
     "analysis": "本题考查三角形相关概念：<br>（1）写出图中的三角形即可；<br>（2）根据顶点，边，角的定义，作答即可；<br>（3）根据对边，对角的定义，作答即可；<br>（4）根据内角，外角，对边的定义，作答即可．",
-    "detail": "解：（1）图中共有4个三角形，分别是：$\\triangle ABC,\\triangle EBG,\\triangle AEF,\\triangle CGF$，<br>故答案为：4，$\\triangle ABC,\\triangle EBG,\\triangle AEF,\\triangle CGF$；<br>（2）$\\triangle BGE$的三个顶点分别是B、G，E，三条边分别是$BE,EG,BG$，三个角分别是$\\angle B,\\angle BEG,\\angle BGE$；<br>故答案为：B、G，E；$BE,EG,BG$；$\\angle B,\\angle BEG,\\angle BGE$；<br>（3）$\\triangle AEF$中，顶点A所对的边是$EF$，边$AF$所对的顶点是$E$；<br>故答案为：$EF$，$E$；<br>（4）$\\angle ACB$是$\\triangle ACB$的内角，$\\angle BEF$是$\\triangle AEF$的外角，$\\angle ACB$的对边是$AB$；<br>故答案为：$ACB$，$AEF$，$AB$．"
+    "detail": "解：（1）图中共有4个三角形，分别是：$\\triangle ABC,\\triangle EBG,\\triangle AEF,\\triangle CGF$，<br>故答案为：4，$\\triangle ABC,\\triangle EBG,\\triangle AEF,\\triangle CGF$；<br>（2）$\\triangle BGE$的三个顶点分别是B、G、E，三条边分别是$BE,EG,BG$，三个角分别是$\\angle B,\\angle BEG,\\angle BGE$；<br>故答案为：B、G、E；$BE,EG,BG$；$\\angle B,\\angle BEG,\\angle BGE$；<br>（3）$\\triangle AEF$中，顶点A所对的边是$EF$，边$AF$所对的顶点是$E$；<br>故答案为：$EF$，$E$；<br>（4）$\\angle ACB$是$\\triangle ACB$的内角，$\\angle BEF$是$\\triangle AEF$的外角，$\\angle ACB$的对边是$AB$；<br>故答案为：$ACB$，$AEF$，$AB$．"
   },
   {
     "id": "ch13_1_b_q10",
@@ -95787,7 +95787,7 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "观察图形．<br><img src=\"assets/images/ch13_1_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）图中有几个三角形？把它们一一写出来；<br>（2）写出$\\triangle ABD$的边、顶点及三个内角；<br>（3）以$\\angle C$为内角的三角形有哪些？<br>（4）以AB为边的三角形有哪些？",
     "options": [],
-    "answer": "（1）$7$ 个，见解析；（2）边：$AB,BD,AD$，顶点：$A,B,D$，内角：$\\angle B,\\angle BDA,\\angle BAD$；（3）$\\triangle AEC,\\triangle ADC,\\triangle ABC$；（4）$\\triangle ABD,\\triangle ABE,\\triangle ABC$",
+    "answer": "（1）$7$ 个：$\\triangle ABD$，$\\triangle ABE$，$\\triangle ABC$，$\\triangle ADE$，$\\triangle ADC$，$\\triangle AEC$，$\\triangle AFG$；（2）边：$AB,BD,AD$，顶点：$A,B,D$，内角：$\\angle B,\\angle BDA,\\angle BAD$；（3）$\\triangle AEC,\\triangle ADC,\\triangle ABC$；（4）$\\triangle ABD,\\triangle ABE,\\triangle ABC$",
     "analysis": "查找三角形时可按逆时针方向，先固定一条边，再通过查第三个顶点的方法确定三角形．",
     "detail": "（1）解：图中有7个三角形，分别是$\\triangle ABD$，$\\triangle ABE$，$\\triangle ABC$，$\\triangle ADE$，$\\triangle ADC$，$\\triangle AEC$，$\\triangle AFG$．<br>（2）$\\triangle ABD$的边是AB，BD，AD；顶点是点A，B，D；三个内角是$\\angle B$，$\\angle BDA$，$\\angle BAD$<br>（3）$\\triangle AEC$，$\\triangle ADC$，$\\triangle ABC$<br>（4）$\\triangle ABD$，$\\triangle ABE$，$\\triangle ABC$"
   },
@@ -95804,7 +95804,7 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "已知平面内有四个点 $A,B,C,D$，其中点 $B,C,D$ 在同一条直线上（点 $C$ 在线段 $BD$ 上），点 $A$ 不在直线 $BD$ 上，顺次连接 $AB,AC,AD$．<br>（1）图中共有多少个三角形？请用符号一一表示出来；<br>（2）写出 $\\triangle ABC$ 的三个顶点、三条边和三个内角；<br>（3）写出以线段 $AC$ 为边的三角形；<br>（4）写出以 $\\angle B$ 为内角的三角形．",
     "options": [],
-    "answer": "（1）$3$ 个：$\\triangle ABC$，$\\triangle ACD$，$\\triangle ABD$；<br>（2）顶点：点 $A,B,C$；边：$AB,BC,AC$；内角：$\\angle A,\\angle B,\\angle ACB$；<br>（3）$\\triangle ABC$，$\\triangle ACD$；<br>（4）$\\triangle ABC$，$\\triangle ABD$",
+    "answer": "（1）$3$ 个：$\\triangle ABC$，$\\triangle ACD$，$\\triangle ABD$；<br>（2）顶点：点 $A,B,C$；边：$AB,BC,AC$；内角：$\\angle BAC,\\angle B,\\angle ACB$；<br>（3）$\\triangle ABC$，$\\triangle ACD$；<br>（4）$\\triangle ABC$，$\\triangle ABD$",
     "analysis": "本题考查三角形的识别与有关概念，结合点 $B,C,D$ 共线且点 $A$ 在直线外的位置关系逐问分析即可．",
     "detail": "（1）解：由于点 $B,C,D$ 共线、点 $A$ 在直线外，以点 $A$ 为顶点、在线段 $BD$ 上任取两点作为另外两个顶点即可组成三角形，共有 $3$ 个，分别是 $\\triangle ABC$，$\\triangle ACD$，$\\triangle ABD$．<br>（2）$\\triangle ABC$ 的三个顶点是点 $A,B,C$，三条边是线段 $AB,BC,AC$，三个内角是 $\\angle BAC,\\angle B,\\angle ACB$．<br>（3）以线段 $AC$ 为边的三角形有 $\\triangle ABC$，$\\triangle ACD$．<br>（4）以 $\\angle B$ 为内角的三角形有 $\\triangle ABC$，$\\triangle ABD$．"
   },
@@ -95871,8 +95871,8 @@ window.QUESTION_BANK = [
       "D. 无法判断"
     ],
     "answer": "A",
-    "analysis": "分类解答，当一个角是直角时，则第三个角为$180^{\\circ}-90^{\\circ}-50^{\\circ}=40^{\\circ}$，这与三角形中最小的角是$50^{\\circ}$，故不可能有大于等于直角的角，判定解答即可．<br>本题考查了三角形内角和定理的应用，三角形的分类，熟练掌握分类是解题的关键．",
-    "detail": "解：当一个角是直角时，则第三个角为$180^{\\circ}-90^{\\circ}-50^{\\circ}=40^{\\circ}$，<br>这与三角形中最小的角是$50^{\\circ}$，<br>故不可能有大于等于直角的角，<br>只能是锐角三角形．<br>故选：A．"
+    "analysis": "分类解答，当一个角是直角时，则第三个角为$180^{\\circ}-90^{\\circ}-50^{\\circ}=40^{\\circ}$，这与三角形中最小的角是$50^{\\circ}$矛盾，故不可能有大于等于直角的角，判定解答即可．<br>本题考查了三角形内角和定理的应用，三角形的分类，熟练掌握分类是解题的关键．",
+    "detail": "解：当一个角是直角时，则第三个角为$180^{\\circ}-90^{\\circ}-50^{\\circ}=40^{\\circ}$，<br>这与三角形中最小的角是$50^{\\circ}$矛盾，<br>故不可能有大于等于直角的角，<br>只能是锐角三角形．<br>故选：A．"
   },
   {
     "id": "ch13_1_b_q15",
@@ -95977,9 +95977,9 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "一个三角形的三条边长度和为$42cm$，三条边长度之比是$2:3:2$，这个三角形最长边是 ______ $cm$．按边分类，它是 ______ 三角形．",
     "options": [],
-    "answer": "$18$<br>等腰",
+    "answer": "$18$；等腰",
     "analysis": "已知三角形三边总长为$42 cm$，三边长度比为$2:3:2$，根据比例求出最长边长度，再根据边的相等关系判断三角形类型．",
-    "detail": "解：三边长度比为$2:3:2$，总份数为$2+3+2=7$，最长边占总长的比例为$\\frac{3}{7}$，因此最长边长度为$42\\times \\frac{3}{7}=18 cm$，观察边长比可知，该三角形有两条边长度相等，因此按边分类，它是等腰三角形．故答案为：$18$ ______ ．"
+    "detail": "解：三边长度比为$2:3:2$，总份数为$2+3+2=7$，最长边占总长的比例为$\\frac{3}{7}$，因此最长边长度为$42\\times \\frac{3}{7}=18 cm$，观察边长比可知，该三角形有两条边长度相等，因此按边分类，它是等腰三角形．故答案为：$18$；等腰．"
   },
   {
     "id": "ch13_1_b_q21",
@@ -96013,7 +96013,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "本题考查了格点图中画等腰三角形，找到$1\\times 3$的矩形的对角线即可完成作图．",
-    "detail": "解：如图所示，$\\triangle ABC$ 即为所求锐角三角形；$\\triangle ABD$ 即为所求直角三角形；$\\triangle ABE$ 即为所求钝角三角形．\n<img src=\"assets/images/ch13_1_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   故答案为：作图见解析．"
+    "detail": "解：如图所示，$\\triangle ABC$ 即为所求锐角三角形；$\\triangle ABD$ 即为所求直角三角形；$\\triangle ABE$ 即为所求钝角三角形．\n<img src=\"assets/images/ch13_1_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch13_1_b_q23",
@@ -96052,7 +96052,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据三角形的定义，即可求解．",
-    "detail": "解：图中三角形有：$∆ABC, ∆ABD, ∆BCD$，<br>答：图中有3个三角形．<br>故选：C．"
+    "detail": "解：图中三角形有：$\\triangle ABC, \\triangle ABD, \\triangle BCD$，<br>答：图中有3个三角形．<br>故选：C．"
   },
   {
     "id": "ch13_1_g_q2",
@@ -96065,7 +96065,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "三角形的个数问题",
     "chapter": "13.1 三角形的概念",
-    "stem": "若有一条公共边的两个三角形称为一对“共边三角形”，则图中以BC为公共边的“共边三角形\"有（　　）对。<br><img src=\"assets/images/ch13_1_g_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "若有一条公共边的两个三角形称为一对“共边三角形”，则图中以BC为公共边的“共边三角形”有（　　）对。<br><img src=\"assets/images/ch13_1_g_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $2$",
       "B. $3$",
@@ -96074,7 +96074,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "以BC为边的三角形有：△BDC、△BEC、△BAC，它们两两形成“共边三角形”.",
-    "detail": "解：观察可知：△BDC与△BEC、△BDC与△BAC、△BEC与△BAC为以BC为公共边的“共边三角形”.故有3对，选B.故选：B．"
+    "detail": "解：观察可知：△BDC与△BEC、△BDC与△BAC、△BEC与△BAC为以BC为公共边的“共边三角形”.故有3对，故选：B．"
   },
   {
     "id": "ch13_1_g_q3",
@@ -96104,8 +96104,8 @@ window.QUESTION_BANK = [
     "origNumber": 4,
     "sectionNumber": 27,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "三角形的识别与有关概念、三角形的个数问题",
     "chapter": "13.1 三角形的概念",
@@ -96128,9 +96128,9 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "如图，图中有 ______ 个三角形，以$AD$为边的三角形有 ______ ；在$\\triangle ABC$中，$\\angle B$的对边是 ______ ；在$\\triangle ABD$中，$\\angle B$的对边是 ______ ；在$\\triangle ACD$中，边$AC$的对角是 ______ ．<br><img src=\"assets/images/ch13_1_g_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "3；$\\triangle ABD$ $\\triangle ACD$；$AC$；$AD$；$\\angle ADC$",
+    "answer": "3；$\\triangle ABD$，$\\triangle ACD$；$AC$；$AD$；$\\angle ADC$",
     "analysis": "利用三角形的定义以及三角形有关的角和边分别得出即可．",
-    "detail": "解：图中有3个三角形，以$AD$为边的三角形有$\\triangle ABD,\\triangle ACD$；在$\\triangle ABC$中，$\\angle B$的对边是$AC$；在$\\triangle ABD$中，$\\angle B$的对边是$AD$；在$\\triangle ACD$中，边$AC$的对角是$\\angle ADC$．故答案为：3 ______ $\\triangle ABD$ $\\triangle ACD$ ______ $AC$ ______ $AD$ ______ $\\angle ADC$．"
+    "detail": "解：图中有3个三角形，以$AD$为边的三角形有$\\triangle ABD,\\triangle ACD$；在$\\triangle ABC$中，$\\angle B$的对边是$AC$；在$\\triangle ABD$中，$\\angle B$的对边是$AD$；在$\\triangle ACD$中，边$AC$的对角是$\\angle ADC$．故答案为：3；$\\triangle ABD$，$\\triangle ACD$；$AC$；$AD$；$\\angle ADC$．"
   },
   {
     "id": "ch13_1_g_q6",
@@ -96145,7 +96145,7 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "一根长为12m的绳子，折成三边为三个连续自然数的三角形，则三边长分别为 ______ ．",
     "options": [],
-    "answer": "3m，4m，5m．",
+    "answer": "3m，4m，5m",
     "analysis": "设三角形三边长为x，x+1，x+2，然后根据三角形周长为12列方程求解即可．",
     "detail": "解：由题意：设三角形三边长为x，x+1，x+2，<br>x+（x+1）+（x+2）=12<br>解得x=3<br>∴三角形的三边长为3，4，5<br>故答案为：3m，4m，5m．"
   },
@@ -96331,8 +96331,8 @@ window.QUESTION_BANK = [
     "stem": "已知$\\triangle ABC$的一个角的度数为另外两个角度数的和，这个三角形为 ______ 三角形．",
     "options": [],
     "answer": "直角",
-    "analysis": "本题主要考查了三角形内角和定理，解题的关键是根据三角形内角和等于$180^{∘}$列出等量关系．根据三角形内角和定理，设一个角等于另外两个角的和，代入内角和公式，得出该角为$90^{∘}$，从而确定三角形类型．",
-    "detail": "解：设$\\triangle ABC$的三个内角分别为$\\angle A$，$\\angle B$，$\\angle C$，且$\\angle A=\\angle B+\\angle C$，<br>由三角形内角和定理，得$\\angle A+\\angle B+\\angle C=180^{∘}$，<br>将$\\angle A=\\angle B+\\angle C$代入，得$(\\angle B+\\angle C)+\\angle B+\\angle C=180^{∘}$，<br>即$2(\\angle B+\\angle C)=180^{∘}$，<br>所以$\\angle B+\\angle C=90^{∘}$，<br>因此$\\angle A=90^{∘}$，<br>故$\\triangle ABC$为直角三角形，<br>故答案为：直角．"
+    "analysis": "本题主要考查了三角形内角和定理，解题的关键是根据三角形内角和等于$180^{\\circ}$列出等量关系．根据三角形内角和定理，设一个角等于另外两个角的和，代入内角和公式，得出该角为$90^{\\circ}$，从而确定三角形类型．",
+    "detail": "解：设$\\triangle ABC$的三个内角分别为$\\angle A$，$\\angle B$，$\\angle C$，且$\\angle A=\\angle B+\\angle C$，<br>由三角形内角和定理，得$\\angle A+\\angle B+\\angle C=180^{\\circ}$，<br>将$\\angle A=\\angle B+\\angle C$代入，得$(\\angle B+\\angle C)+\\angle B+\\angle C=180^{\\circ}$，<br>即$2(\\angle B+\\angle C)=180^{\\circ}$，<br>所以$\\angle B+\\angle C=90^{\\circ}$，<br>因此$\\angle A=90^{\\circ}$，<br>故$\\triangle ABC$为直角三角形，<br>故答案为：直角．"
   },
   {
     "id": "ch13_1_g_q17",
@@ -96552,7 +96552,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "三角形的分类",
     "chapter": "13.1 三角形的概念",
-    "stem": "如图中包含的直角三角形的个数是$($　　$)$<br><img src=\"assets/images/ch13_1_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图中包含的直角三角形的个数是（　　）<br><img src=\"assets/images/ch13_1_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 3个",
       "B. 4个",
@@ -96561,7 +96561,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "利用直角三角形定义结合图形可得答案．",
-    "detail": "解：图中三角形有：$\\triangle CDB$，$\\triangle BDE$，$\\triangle DEA$，$\\triangle ABD$，$\\triangle ACB$共5个，<br>故选：$C$．"
+    "detail": "解：图中直角三角形有：$\\triangle CDB$，$\\triangle BDE$，$\\triangle DEA$，$\\triangle ABD$，$\\triangle ACB$共5个，<br>故选：$C$．"
   },
   {
     "id": "ch13_1_t_q6",
@@ -96615,7 +96615,7 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "如果一个三角形的三边长度之比是2：3：4，周长为36cm，则最大的边长为 ______ ．",
     "options": [],
-    "answer": "16cm．",
+    "answer": "16cm",
     "analysis": "根据比例设三角形的三边分别为2k、3k、4k，然后根据周长为36列出方程求解即可．",
     "detail": "设三角形的三边分别为2k、3k、4k，<br>根据题意得，2k+3k+4k=36，<br>解得k=4，<br>所以，最大的边长为4×4=16cm．<br>故答案为：16cm．"
   },
@@ -96642,8 +96642,8 @@ window.QUESTION_BANK = [
     "origNumber": 10,
     "sectionNumber": 56,
     "grade": "初二",
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "calc",
+    "typeName": "作图题",
     "difficulty": "中等",
     "knowledge": "三角形的个数问题",
     "chapter": "13.1 三角形的概念",
@@ -96651,7 +96651,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$7$或$9$",
     "analysis": "本题考查了画三角形，根据题意画出图形即可求解，理解题意是解题的关键．",
-    "detail": "解：如图所示，共有两种情况：<br><img src=\"assets/images/ch13_1_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由图可知，图③中共有$7$或$9$个三角形，<br>故答案为：$7$或$9$．"
+    "detail": "解：如图所示，共有两种情况：<br><img src=\"assets/images/ch13_1_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①当新取的点与原内部点及三角形任意两顶点均不共线时，每增加一个内部点，原小三角形被分为$3$个更小的三角形，共新增$3$个三角形，此时共有$4+3=7$个三角形；<br>②当新取的点、原内部点与大三角形的一个顶点三点共线时，除上述$7$个三角形外，共线线段还会额外组合出$2$个新的三角形，此时共有$7+2=9$个三角形．<br>由图可知，图③中共有$7$或$9$个三角形，<br>故答案为：$7$或$9$．"
   },
   {
     "id": "ch13_1_t_q11",
@@ -96668,7 +96668,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）3，6，10，15，21，28；（2）8；（3）$\\frac{1}{2}(n+1)(n+2)$",
     "analysis": "（1）根据图形，可以分析：数三角形的个数，其实就是数AC上线段的个数．所以当上面有3个分点时，有6+4=10；4个分点时，有10+5=15；5个分点时，有15+6=21；6个分点时，有21+7=28；7个分点时，有28+8=36；<br>（2）若出现45个三角形，根据上述规律，则有8个分点；<br>（3）若有n个分点，则有$(n+1)+n+(n-1)+\\dots +1$=$\\frac{1}{2}$($n+1$)($n+2$)．",
-    "detail": "（1）<br><table class=\"my-2 border-collapse border border-slate-300 text-sm text-center\"><tr><td class=\"border border-slate-300 px-2 py-1\">连接点的个数</td><td class=\"border border-slate-300 px-2 py-1\">1</td><td class=\"border border-slate-300 px-2 py-1\">2</td><td class=\"border border-slate-300 px-2 py-1\">3</td><td class=\"border border-slate-300 px-2 py-1\">4</td><td class=\"border border-slate-300 px-2 py-1\">5</td><td class=\"border border-slate-300 px-2 py-1\">6</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">出现三角形个数</td><td class=\"border border-slate-300 px-2 py-1\">3</td><td class=\"border border-slate-300 px-2 py-1\">6</td><td class=\"border border-slate-300 px-2 py-1\">10</td><td class=\"border border-slate-300 px-2 py-1\">15</td><td class=\"border border-slate-300 px-2 py-1\">21</td><td class=\"border border-slate-300 px-2 py-1\">28</td></tr></table><br>（2）由（1）中表格：7个分点时，有28+8=36；8个分点时，有36+9=45；<br>∴出现了45个三角形，则共连接了8个点；<br>（3）设连接到AA$_{n}$时，图中有$a_{n}$个三角形(n为正整数)．<br>观察图形和(1)中表格，可知：$a_{1}$=2+1=3，$a_{2}$=3+2+1=3，$a_{3}$=4+3+2+1=10，$\\cdots$，<br>∴$a_{n}=(n+1)+n+(n-1)+\\dots +1$<br>=$\\frac{1}{2}[(n+1)+n+(n-1)+\\dots +1+1+2+3+\\dots +(n+1)]$<br>=$\\frac{1}{2}$($n+1$)($n+2$)，<br>∴若一直连接到$A_{n}$，则图中共有$\\frac{1}{2}$($n+1$)($n+2$)个三角形．"
+    "detail": "（1）<br><table class=\"my-2 border-collapse border border-slate-300 text-sm text-center\"><tr><td class=\"border border-slate-300 px-2 py-1\">连接点的个数</td><td class=\"border border-slate-300 px-2 py-1\">1</td><td class=\"border border-slate-300 px-2 py-1\">2</td><td class=\"border border-slate-300 px-2 py-1\">3</td><td class=\"border border-slate-300 px-2 py-1\">4</td><td class=\"border border-slate-300 px-2 py-1\">5</td><td class=\"border border-slate-300 px-2 py-1\">6</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">出现三角形个数</td><td class=\"border border-slate-300 px-2 py-1\">3</td><td class=\"border border-slate-300 px-2 py-1\">6</td><td class=\"border border-slate-300 px-2 py-1\">10</td><td class=\"border border-slate-300 px-2 py-1\">15</td><td class=\"border border-slate-300 px-2 py-1\">21</td><td class=\"border border-slate-300 px-2 py-1\">28</td></tr></table><br>（2）由（1）中表格：7个分点时，有28+8=36；8个分点时，有36+9=45；<br>∴出现了45个三角形，则共连接了8个点；<br>（3）设连接到$BA_{n}$时，图中有$a_{n}$个三角形(n为正整数)．<br>观察图形和(1)中表格，可知：$a_{1}$=2+1=3，$a_{2}$=3+2+1=6，$a_{3}$=4+3+2+1=10，$\\cdots$，<br>∴$a_{n}=(n+1)+n+(n-1)+\\dots +1$<br>=$\\frac{1}{2}[(n+1)+n+(n-1)+\\dots +1+1+2+3+\\dots +(n+1)]$<br>=$\\frac{1}{2}$($n+1$)($n+2$)，<br>∴若一直连接到$A_{n}$，则图中共有$\\frac{1}{2}$($n+1$)($n+2$)个三角形．"
   },
   {
     "id": "ch13_1_t_q12",
@@ -96685,7 +96685,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$5$，$7$；$t=2m+1$<br>（2）$t=2m+2$<br>（3）这个多边形“内点”的个数为$7$",
     "analysis": "本题考查了多边形的三角剖分规律探究，解题的关键是通过特殊情形归纳出一般数量关系，再结合多边形边数与内点个数推导“网眼”数的公式．<br>（1） 当$n=3$时，观察内点个数$m$与网眼数$t$的对应关系：$m=1$时$t=3$，$m=2$时$t=5$，$m=3$时$t=7$，归纳得$t=2m+1$；<br>（2） 当$n=4$时，同理归纳得$t=2m+2$；<br>（3） 由一般规律$t=2m+(n-2)$，结合$t-n=12$，代入化简得$m=7$．",
-    "detail": "（1）解：观察图形，网眼个数如下：<br>当$m=2$时，$t=2\\times 2+1=5$，即$x=5$；<br>当$m=3$时，$t=2\\times 3+1=7$，即$y=7$；<br>……<br>可见，网眼点数每增加1个，则三角形内点个数就增加2，<br>归纳得$t=2m+1$．<br>故答案为：$5$，$7$；$t=2m+1$．<br>（2）解：如图，当$n=4$时，<br><img src=\"assets/images/ch13_1_t_q12_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>取$m=1$，得$t=4=2\\times 1+2$；<br>取$m=2$，得$t=6=2\\times 2+2$；<br>取$m=3$，得$t=8=2\\times 3+2$；<br>……<br>可见，网眼点数每增加1个，则三角形内点个数就增加2，<br>归纳得$t=2m+2$．<br>故答案为：$t=2m+2$．<br>（3）解：由多边形三角剖分的一般规律，得$t=2m+(n-2)$．<br>已知$t-n=12$，代入得$2m+(n-2)-n=12$，<br>化简得$2m-2=12$，<br>解得$m=7$．<br>答：这个多边形“内点”的个数为$7$．"
+    "detail": "（1）解：观察图形，网眼个数如下：<br>当$m=2$时，$t=2\\times 2+1=5$，即$x=5$；<br>当$m=3$时，$t=2\\times 3+1=7$，即$y=7$；<br>……<br>可见，三角形内点个数每增加1个，则网眼个数就增加2，<br>归纳得$t=2m+1$．<br>故答案为：$5$，$7$；$t=2m+1$．<br>（2）解：如图，当$n=4$时，<br><img src=\"assets/images/ch13_1_t_q12_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>取$m=1$，得$t=4=2\\times 1+2$；<br>取$m=2$，得$t=6=2\\times 2+2$；<br>取$m=3$，得$t=8=2\\times 3+2$；<br>……<br>可见，四边形内点个数每增加1个，则网眼个数就增加2，<br>归纳得$t=2m+2$．<br>故答案为：$t=2m+2$．<br>（3）解：由多边形三角剖分的一般规律，得$t=2m+(n-2)$．<br>已知$t-n=12$，代入得$2m+(n-2)-n=12$，<br>化简得$2m-2=12$，<br>解得$m=7$．<br>答：这个多边形“内点”的个数为$7$．"
   },
   {
     "id": "ch13_1_t_q13",
@@ -96839,7 +96839,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据题意并结合图形，分$AB$为等腰$\\triangle ABC$底边和$AB$为等腰△ABC的腰两种情况分别解答即可．",
-    "detail": "解：如图：分情况讨论：<br><img src=\"assets/images/ch13_1_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①$AB$为等腰直角$\\triangle ABC$底边时，符合条件的C点有0个；<br>②$AB$为等腰直角$\\triangle ABC$的腰时，符合条件的C点有8个；<br>故共有8个点．<br>故选：C．"
+    "detail": "解：如图：分情况讨论：<br><img src=\"assets/images/ch13_1_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①$AB$为等腰$\\triangle ABC$底边时，符合条件的C点有0个；<br>②$AB$为等腰$\\triangle ABC$的腰时，符合条件的C点有8个；<br>故共有8个点．<br>故选：C．"
   },
   {
     "id": "ch13_1_t_q20",
@@ -96873,7 +96873,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "8；2",
     "analysis": "根据三角形的定义即可求解．",
-    "detail": "解：（1）①$\\triangle BDO$，$\\triangle ABO$，$\\triangle AOE$，共3个；<br>②$\\triangle ABD$，$\\triangle ADC$，2个；<br>③$\\triangle ABE$，$\\triangle BCE$，2个；<br>④$\\triangle ABC$，1个；<br>综上，图中共有共8个三角形；<br>（2）以$AE$为边的三角形有：$\\triangle AOE$，$\\triangle ABE$，2个；<br>故答案为：8，2．"
+    "detail": "解：（1）①$\\triangle BDO$，$\\triangle ABO$，$\\triangle AOE$，共3个；<br>②$\\triangle ABD$，$\\triangle ADC$，2个；<br>③$\\triangle ABE$，$\\triangle BCE$，2个；<br>④$\\triangle ABC$，1个；<br>综上，图中共有8个三角形；<br>（2）以$AE$为边的三角形有：$\\triangle AOE$，$\\triangle ABE$，2个；<br>故答案为：8，2．"
   },
   {
     "id": "ch13_1_t_q22",
@@ -96881,8 +96881,8 @@ window.QUESTION_BANK = [
     "origNumber": 22,
     "sectionNumber": 68,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "三角形的分类、三角形内角和定理的应用、求不等式组的解集",
     "chapter": "13.1 三角形的概念",
@@ -96905,7 +96905,7 @@ window.QUESTION_BANK = [
     "chapter": "13.1 三角形的概念",
     "stem": "$\\triangle ABC$中，$\\angle A$是$\\angle B$的$2$倍，且$\\angle C$比$\\angle A+\\angle B$大$12^{\\circ}$，试判断$\\triangle ABC$的形状并说明理由．",
     "options": [],
-    "answer": "$\\triangle ABC$为钝角三角形．",
+    "answer": "$\\triangle ABC$为钝角三角形",
     "analysis": "本题考查了三角形内角和定理，三角形的分类．先根据题意表示出$\\angle A=2\\angle B$，$\\angle C=3\\angle B+12^{\\circ}$，根据三角形内角和是$180^{\\circ}$，列出方程，求出$\\angle B$的度数，即可得出$\\angle A$和$\\angle C$的度数，根据有一个角是钝角的三角形是钝角三角形即可求解．",
     "detail": "解：∵$\\angle A$是$\\angle B$的$2$倍，$\\angle C$比$\\angle A+\\angle B$大$12^{\\circ}$，<br>故$\\angle A=2\\angle B$，$\\angle C=\\angle A+\\angle B+12^{\\circ}$，<br>即$\\angle C=3\\angle B+12^{\\circ}$，<br>∵$\\angle A+\\angle B+\\angle C=180^{\\circ}$，<br>即$6\\angle B+12^{\\circ}=180^{\\circ}$，<br>解得：$\\angle B=28^{\\circ}$，<br>故$\\angle A=2\\angle B=56^{\\circ}$，<br>$\\angle C=3\\angle B+12^{\\circ}=96^{\\circ}$，<br>所以$\\triangle ABC$为钝角三角形．"
   },
@@ -97017,7 +97017,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "先根据三角形三边关系求出第三边的取值范围，再结合选项选出符合要求的答案．",
-    "detail": "解：设第三边长为$x cm$，<br>根据三角形三边关系：任意两边之差小于第三边，任意两边之和大于第三边，可得$8-5 \\lt x \\lt 8+5$<br>$\\therefore 3 \\lt x \\lt 13$<br>观察选项，只有$4 cm$符合取值范围．故选：B．"
+    "detail": "解：设第三边长为$xcm$，<br>根据三角形三边关系：任意两边之差小于第三边，任意两边之和大于第三边，可得$8-5 \\lt x \\lt 8+5$<br>$\\therefore 3 \\lt x \\lt 13$<br>观察选项，只有$4cm$符合取值范围．故选：B．"
   },
   {
     "id": "ch13_2_1_b_q6",
@@ -97122,7 +97122,7 @@ window.QUESTION_BANK = [
     "chapter": "13.2.1 三角形的边",
     "stem": "（开放题）能与长度分别为3，8的两根木棒组成一个三角形的木棒的长可以是 ______ ．（填一个即可）",
     "options": [],
-    "answer": "6",
+    "answer": "6（答案不唯一）",
     "analysis": "本题主要考查了三角形三边关系，熟练掌握“三角形任意两边之和大于第三边，任意两边之差小于第三边”是解题的关键．<br>利用三角形三边关系，先确定第三边的取值范围，再在范围内任取一个符合条件的数值即可．",
     "detail": "解：设第三根木棒的长为$x$，<br>∵ 三角形两边长为$3$和$8$，<br>∴ $8-3 \\lt x \\lt 8+3$，<br>∴ $5 \\lt x \\lt 11$，<br>∴ 可取$x=6$，<br>故答案为：$6$．"
   },
@@ -97226,7 +97226,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$2 \\lt x \\lt 8$",
     "analysis": "本题考查了三角形的三边关系，解题的关键是熟练掌握三角形的三边关系：任意两边之和大于第三边，任意两边之差小于第三边．根据三角形的三边关系即可得．",
-    "detail": "解：根据三角形三边关系，两边之和大于第三边，两边之差小于第三边，得$5-3=2,5+3=8$，<br>∴第三边$x$的取值范围是$2 \\lt x \\lt 8$．<br>故答案为：$2 \\lt x \\lt 8$．"
+    "detail": "解：根据三角形三边关系，两边之和大于第三边，两边之差小于第三边，得$5-3=2,5+3=8$，<br>∴第三边$x$的取值范围是$2 \\lt x \\lt 8$．"
   },
   {
     "id": "ch13_2_1_b_q18",
@@ -97448,7 +97448,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据三角形三边关系：任意两边之差小于第三边，任意两边之和大于第三边求解即可．",
-    "detail": "解：∵已知三角形的两边长分别为$2 cm$和$3 cm$，第三边长为$a cm$<br>∴$3-2 \\lt a \\lt 3+2$即$1 \\lt a \\lt 5$<br>对比选项，只有$a=4$满足该范围 ．故选：B．"
+    "detail": "解：∵已知三角形的两边长分别为$2cm$和$3cm$，第三边长为$acm$<br>∴$3-2 \\lt a \\lt 3+2$即$1 \\lt a \\lt 5$<br>对比选项，只有$a=4$满足该范围 ．故选：B．"
   },
   {
     "id": "ch13_2_1_g_q6",
@@ -97554,7 +97554,7 @@ window.QUESTION_BANK = [
     "stem": "已知三角形的三边分别为2，x，13，若x为奇数，则这个三角形的形状是 ______ ．",
     "options": [],
     "answer": "等腰三角形",
-    "analysis": "此题主要考查了三角形的三边关系，三角形的分类，关键是掌握第三边的范围是：大于已知的两边之差，而小于两边之和．<br>根据三角形三边关系定理：三角形两边之和大于第三边，三角形的两边差小于第三边可得答案，最后等腰三角形的定义判断三角形的形状．",
+    "analysis": "此题主要考查了三角形的三边关系，三角形的分类，关键是掌握第三边的范围是：大于已知的两边之差，而小于两边之和．<br>根据三角形三边关系定理：三角形两边之和大于第三边，三角形的两边差小于第三边可得答案，最后根据等腰三角形的定义判断三角形的形状．",
     "detail": "解：根据三角形的三边关系可得：$13-2 \\lt x \\lt 13+2$，<br>即$11 \\lt x \\lt 15$，<br>∵x为奇数，<br>∴$x=13$，<br>∴三角形的三边长为$2$，$13$，$13$，即这个三角形的形状是等腰三角形．<br>故答案为：等腰三角形．"
   },
   {
@@ -97638,7 +97638,7 @@ window.QUESTION_BANK = [
     "chapter": "13.2.1 三角形的边",
     "stem": "一个等腰三角形的三边长分别为7，$2x+3$，$3x-2$．那么这样的三角形有几个？它们的边长分别是多少？",
     "options": [],
-    "answer": "有三个，边长分别为4、7、7；7、7、9；7、13、13．",
+    "answer": "有三个，边长分别为4、7、7；7、7、9；7、13、13",
     "analysis": "此题考查了列一元一次方程解应用题，和等腰三角形的性质，需分情况讨论：情况①$7=2x+3$、情况②$7=3x-2$、情况③$2x+3=3x-2$，据此，分别求出三种情况下的三边长；",
     "detail": "解：根据等腰三角形的两腰相等，分情况讨论如下：<br>情况①：$7=2x+3$，解得$x=2$，则三边分别为7，7，4；<br>情况②：$7=3x-2$，解得$x=3$，则三边分别是7，7，9；<br>情况③：$2x+3=3x-2$，解得$x=5$，则三边分别是13，13，7．<br>上述情况下所得的三组数据均满足三角形的三边关系，即都能构成三角形．<br>故满足题意的三角形有3个，它们的边长分别为4、7、7；7、7、9；7、13、13．"
   },
@@ -97960,8 +97960,8 @@ window.QUESTION_BANK = [
     "origNumber": 10,
     "sectionNumber": 56,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "确定第三边的取值范围、三角形三边关系的应用",
     "chapter": "13.2.1 三角形的边",
@@ -97969,7 +97969,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$19$；$3$；$3 \\lt x \\lt 19$；$7$",
     "analysis": "（1）最大值应该是所有其他三条线段的和，最小值是用最大的线段的长减去其他两条相对较短的线段的长；<br>（2）当$x$大于最小值，小于最大值时，可构造四边形，根据（1）中的最大值和最小值即可确定$x$的取值范围；<br>（3）先根据三角形的三边关系求出$AC$的范围，再结合$AC$的长为整数的条件即可求解．",
-    "detail": "解：（1）要求$AD$的最大值，即将$AB$绕$B$点逆时针方向旋转，使其与$BC$在一条直线上；将$CD$绕$C$点顺时针方向旋转，使其与$BC$在一条直线上，即四点共线，从左到右依次为$A$、$B$、$C$、$D$．<br>$\\because AB=5$，$CD=3$，$BC=11$，<br>$\\therefore AD=AB+BC+CD=5+11+3=19$；<br>要求$AD$的最小值，即将$AB$绕$B$点顺时针方向旋转，使其与$BC$共线；将$CD$绕$C$点逆时针方向旋转，使其与$BC$共线，即四点共线，从左到右依次为$B$、$A$、$D$、$C$．<br>$\\because AB=5$，$CD=3$，$BC=11$，<br>$\\therefore AD=BC-AB-CD=11-5-3=3$；<br>综上，$x$的最大值是$19$，最小值是$3$．<br>（2）由（1）可知，要围成四边形，则$x$的取值范围为：$3 \\lt x \\lt 19$．<br>（3）在$\\triangle ABC$中，$\\because AB=5$，$BC=11$，<br>$\\therefore 11-5 \\lt AC \\lt 11+5$，即$6 \\lt AC \\lt 16$，<br>$\\because AD=4$，$CD=3$，<br>$\\therefore 4-3\\le AC\\le 4+3$，即$1\\le AC\\le 7$，<br>$\\therefore 6 \\lt AC\\le 7$，<br>$\\because AC$的长为整数，<br>$\\therefore AC=7$．"
+    "detail": "解：（1）要求$AD$的最大值，即将$AB$绕$B$点逆时针方向旋转，使其与$BC$在一条直线上；将$CD$绕$C$点顺时针方向旋转，使其与$BC$在一条直线上，即四点共线，从左到右依次为$A$、$B$、$C$、$D$．<br>$\\because AB=5$，$CD=3$，$BC=11$，<br>$\\therefore AD=AB+BC+CD=5+11+3=19$；<br>要求$AD$的最小值，即将$AB$绕$B$点顺时针方向旋转，使其与$BC$共线；将$CD$绕$C$点逆时针方向旋转，使其与$BC$共线，即四点共线，从左到右依次为$B$、$A$、$D$、$C$．<br>$\\because AB=5$，$CD=3$，$BC=11$，<br>$\\therefore AD=BC-AB-CD=11-5-3=3$；<br>综上，$x$的最大值是$19$，最小值是$3$．<br>（2）由（1）可知，要围成四边形，则$x$的取值范围为：$3 \\lt x \\lt 19$．<br>（3）在$\\triangle ABC$中，$\\because AB=5$，$BC=11$，<br>$\\therefore 11-5 \\lt AC \\lt 11+5$，即$6 \\lt AC \\lt 16$，<br>$\\because AD=4$，$CD=3$，<br>（允许$A$、$D$、$C$三点共线退化情形）$\\therefore 4-3\\le AC\\le 4+3$，即$1\\le AC\\le 7$（当$AC=7$时$A$、$D$、$C$共线），<br>$\\therefore 6 \\lt AC\\le 7$，<br>$\\because AC$的长为整数，<br>$\\therefore AC=7$．"
   },
   {
     "id": "ch13_2_1_t_q11",
@@ -98070,7 +98070,7 @@ window.QUESTION_BANK = [
     "stem": "已知在$\\triangle ABC$中，$AB=5$，$BC=2$，且$AC$为奇数．<br>（1）求$\\triangle ABC$的周长；<br>（2）判断$\\triangle ABC$的形状．<br>（3）已知$a$、$b$、$c$为三角形三边，化简：$|a+b-c|-|a-b-c|-|a-b+c|$．",
     "options": [],
     "answer": "（1）12<br>（2）等腰三角形<br>（3）$a+b-3c$",
-    "analysis": "本题考查三角形的三边关系，化简绝对值，熟练掌握三角形的三边关系，是解题的关键．<br>（1）根据三角形的三边关系结合第三边c为奇数，求出$AC$的值进行周长计算即可；<br>（2）$AB=AC=5$，即可判断三角形形状；<br>（3）根据三角形的三边关系结合绝对值的意义，化简即可．",
+    "analysis": "本题考查三角形的三边关系，化简绝对值，熟练掌握三角形的三边关系，是解题的关键．<br>（1）根据三角形的三边关系结合第三边$AC$为奇数，求出$AC$的值进行周长计算即可；<br>（2）$AB=AC=5$，即可判断三角形形状；<br>（3）根据三角形的三边关系结合绝对值的意义，化简即可．",
     "detail": "（1）解：由题意得：$5-2 \\lt AC \\lt 5+2$．<br>即：$3 \\lt AC \\lt 7$．<br>$\\because AC$为奇数，<br>$\\therefore AC=5$．<br>$\\therefore \\triangle ABC$的周长为$5+5+2=12$．<br>（2）解：$\\because AB=AC$，<br>$\\therefore \\triangle ABC$是等腰三角形．<br>（3）解：根据三角形的三边关系得：<br>$|a+b-c|-|a-b-c|-|a-b+c|$<br>=$(a+b-c)-(-a+b+c)-(a+c-b)$<br>=$a+b-c+a-b-c-a-c+b$<br>=$a+b-3c$．"
   },
   {
@@ -98127,7 +98127,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了三角形的稳定性，掌握三角形具有稳定性，四边形不具有稳定性，判断图形是否由三角形构成即可确定其稳定性是解题的关键．<br>根据三角形具有稳定性，四边形不具有稳定性，判断每个图形是否由三角形构成，从而确定其稳定性．",
-    "detail": "解：观察题目中的四个图形：<br>①：是一个被一条对边上两点连线分割的四边形，整体结构仍由四边形构成，不具有整体稳定性；<br>②：是一个被两条对角线分割的四边形，形成了四个三角形，由于完全由三角形构成，具有稳定性；<br>③：是一个被分割成多个三角形的多边形，所有基本单元都是三角形，因此具有稳定性；<br>④：是一个梯形，未被分割，属于四边形，不具备稳定性；<br>因此，具有稳定性的图形是 ②和③．<br>故选：B．"
+    "detail": "解：观察题目中的四个图形：<br>①：是一个被一条对边上两点连线分割的四边形，整体结构仍由四边形构成，不具有整体稳定性；<br>②：是一个被两条对角线分割的四边形，形成了四个三角形，由于完全由三角形构成，具有稳定性；<br>③：是一个被分割成多个三角形的多边形，所有基本单元都是三角形，因此具有稳定性；<br>④：是一个被一条斜线段分割为一个三角形和一个四边形的梯形，其中的四边形部分不具备稳定性；<br>因此，具有稳定性的图形是 ②和③．<br>故选：B．"
   },
   {
     "id": "ch13_2_1_t_q20",
@@ -98149,7 +98149,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "利用三角形的稳定性和四边形的不稳定性进行解答即可．",
-    "detail": "解；A、B、D这三个选项中的图形应用的是三角形的稳定性，C选项中的图形应用的是四边形的不稳定性．故选：C．"
+    "detail": "解：A、B、D这三个选项中的图形应用的是三角形的稳定性，C选项中的图形应用的是四边形的不稳定性．故选：C．"
   },
   {
     "id": "ch13_2_1_t_q21",
@@ -98183,7 +98183,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "三角形具有稳定性",
     "analysis": "本题考查的是三角形的性质，熟记三角形具有稳定性是解题的关键；根据三角形具有稳定性解答即可．",
-    "detail": "射击队员在瞄准目标时，手、肘、肩构成托枪三角形，这种方法应用的几何原理是三角形具有稳定性，<br>故答案为：三角形具有稳定性．"
+    "detail": "解：射击队员在瞄准目标时，手、肘、肩构成托枪三角形，这种方法应用的几何原理是三角形具有稳定性，<br>故答案为：三角形具有稳定性．"
   },
   {
     "id": "ch13_2_1_t_q23",
@@ -98200,7 +98200,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）两点确定一条直线<br>（2）三角形的稳定性<br>（3）四边形的不稳定性",
     "analysis": "本题考查了两点确定一条直线，三角形的稳定性，四边形的不稳定性等知识点，熟练运用这些知识点是解题的关键",
-    "detail": "（1）两个钉子把木条固定在墙上，利用的是两点确定一条直线；<br>（2）有一个不稳当的凳子，一名同学找来两根木条钉成如图$①$所示的样子，利用的是三角形具有稳定性；<br>（3）三个边长相同的四边形做成的挂衣架是运用四边形的不稳定性的性质"
+    "detail": "解：（1）两个钉子把木条固定在墙上，利用的是两点确定一条直线；<br>（2）有一个不稳当的凳子，一名同学找来两根木条钉成如图①所示的样子，利用的是三角形具有稳定性；<br>（3）三个边长相同的四边形做成的挂衣架是运用四边形的不稳定性的性质"
   },
   {
     "id": "ch13_2_2_b_q1",
@@ -98332,7 +98332,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "设底边长为x，腰长为AB=AC=2a，分a+x=12，2a+a=15和a+x=15，2a+a=12求解即可．",
-    "detail": "如图，设底边长为x，腰长为AB=AC=2a，<br><img src=\"assets/images/ch13_2_2_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>当a+x=12，2a+a=15时，a=5，x=7，三边为10，10，7，三角形存在，<br>故BC=7；<br>当a+x=15，2a+a=12时，a=4，x=11，三边为8，8，11，三角形存在，<br>故BC=11；<br>故选：C．"
+    "detail": "解：如图，设底边长为x，腰长为AB=AC=2a，<br><img src=\"assets/images/ch13_2_2_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>当a+x=12，2a+a=15时，a=5，x=7，三边为10，10，7，三角形存在，<br>故BC=7；<br>当a+x=15，2a+a=12时，a=4，x=11，三边为8，8，11，三角形存在，<br>故BC=11；<br>故选：C．"
   },
   {
     "id": "ch13_2_2_b_q7",
@@ -98354,7 +98354,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "利用三角形中线将三角形分成面积相等的两部分，$S_{\\triangle ABD}=S_{\\triangle ACD}=\\frac{1}{2}S_{\\triangle ABC}, S_{\\triangle BDE}=\\frac{1}{2}S_{\\triangle ABD}, S_{\\triangle ADF}=\\frac{1}{2}S_{\\triangle ADC}$，再得到$S_{\\triangle BDE}=\\frac{1}{4}S_{\\triangle ABC}, S_{\\triangle DEF}=\\frac{1}{8}S_{\\triangle ABC}$，所以$S_{\\triangle ABC}=\\frac{8}{3}S_{阴影部分}$即可得出.",
-    "detail": "∵D为BC的中点<br>∴$S_{\\triangle BDE}=\\frac{1}{2}S_{\\triangle ABD}, S_{\\triangle ADF}=\\frac{1}{2}S_{\\triangle ADC}$，$S_{\\triangle DEF}=\\frac{1}{2}S_{\\triangle ADF}$<br>∴$S_{\\triangle BDE}=\\frac{1}{4}S_{\\triangle ABC}, S_{\\triangle DEF}=\\frac{1}{8}S_{\\triangle ABC}$<br>∴$S_{\\triangle BDE}$+$S_{\\triangle DEF}$=$\\frac{1}{4}S_{\\triangle ABC}$+$\\frac{1}{8}S_{\\triangle ABC}$=$\\frac{3}{8}S_{\\triangle ABC}$<br>∴$S_{\\triangle ABC}$=$\\frac{8}{3}S_{阴影部分}$=$\\frac{8}{3}$×3=8<br>故选：D．"
+    "detail": "解：∵D，E，F分别是边BC，AD，AC上的中点，<br>∴$S_{\\triangle BDE}=\\frac{1}{2}S_{\\triangle ABD}, S_{\\triangle ADF}=\\frac{1}{2}S_{\\triangle ADC}$，$S_{\\triangle DEF}=\\frac{1}{2}S_{\\triangle ADF}$<br>∴$S_{\\triangle BDE}=\\frac{1}{4}S_{\\triangle ABC}, S_{\\triangle DEF}=\\frac{1}{8}S_{\\triangle ABC}$<br>∴$S_{\\triangle BDE}$+$S_{\\triangle DEF}$=$\\frac{1}{4}S_{\\triangle ABC}$+$\\frac{1}{8}S_{\\triangle ABC}$=$\\frac{3}{8}S_{\\triangle ABC}$<br>∴$S_{\\triangle ABC}$=$\\frac{8}{3}S_{阴影部分}$=$\\frac{8}{3}$×3=8<br>故选：D．"
   },
   {
     "id": "ch13_2_2_b_q8",
@@ -98404,7 +98404,7 @@ window.QUESTION_BANK = [
     "stem": "如图，点$D$是$\\triangle ABC$的边$BC$上任意一点，点$E$是线段$AD$的中点，若$S_{\\triangle ABC}=12$，则阴影部分的面积为 ______ ．<br><img src=\"assets/images/ch13_2_2_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "6",
-    "analysis": "本题考查了三角形的面积，解题的关键是掌握三角形的面积等于底边长与高线乘积的一半，三角形的中线将三角形分成面积相等的两部分．利用角形的中线将三角形分成面积相等的两部分得到$S_{\\triangle EBD}=\\frac{1}{2}S_{\\triangle ABD}$，$S_{\\triangle ECA}=\\frac{1}{2}S_{\\triangle ACD}$，推出$S_{\\triangle EBD}+S_{\\triangle ECA}=\\frac{1}{2}S_{\\triangle ABC}$，即可求解．",
+    "analysis": "本题考查了三角形的面积，解题的关键是掌握三角形的面积等于底边长与高线乘积的一半，三角形的中线将三角形分成面积相等的两部分．利用三角形的中线将三角形分成面积相等的两部分得到$S_{\\triangle EBD}=\\frac{1}{2}S_{\\triangle ABD}$，$S_{\\triangle ECA}=\\frac{1}{2}S_{\\triangle ACD}$，推出$S_{\\triangle EBD}+S_{\\triangle ECA}=\\frac{1}{2}S_{\\triangle ABC}$，即可求解．",
     "detail": "解：$\\because$点$D$是$\\triangle ABC$的边$BC$上任意一点，点$E$是线段$AD$的中点，<br>$\\therefore S_{\\triangle EBD}=\\frac{1}{2}S_{\\triangle ABD}$，$S_{\\triangle ECA}=\\frac{1}{2}S_{\\triangle ACD}$，<br>$\\therefore S_{\\triangle EBD}+S_{\\triangle ECA}=\\frac{1}{2}S_{\\triangle ABD}+\\frac{1}{2}S_{\\triangle ACD}=\\frac{1}{2}S_{\\triangle ABC}=6$，<br>$\\therefore$阴影部分的面积为6，<br>故答案为：6．"
   },
   {
@@ -98413,8 +98413,8 @@ window.QUESTION_BANK = [
     "origNumber": 11,
     "sectionNumber": 11,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "根据三角形中线求长度、根据三角形中线求面积、垂线段最短、几何问题(二元一次方程组的应用)",
     "chapter": "13.2.2 三角形的中线、角平分线、高",
@@ -98494,7 +98494,7 @@ window.QUESTION_BANK = [
       "D. ②④"
     ],
     "answer": "B",
-    "analysis": "本题三角形的角平分线、中线的概念和性质，掌握三角形的角平分线、中线的概念是解题的关键．<br>根据三角形的角平分线、中线的概念判断即可．",
+    "analysis": "本题考查三角形的角平分线、中线的概念和性质，掌握三角形的角平分线、中线的概念是解题的关键．<br>根据三角形的角平分线、中线的概念判断即可．",
     "detail": "解：∵$\\triangle ABC$的角平分线$AD$与中线$BE$交于点$O$，<br>∴$AO$是$\\triangle ABE$的角平分线，$AE=EC$，$BO$不是$\\triangle ABD$的中线，<br>故①③正确，符合题意；②错误，不符合题意；<br>∵$AO$不是$\\triangle ABE$的中线，<br>∴$BO\\neq EO$，<br>故④错误，不符合题意；<br>故选：B．"
   },
   {
@@ -98539,7 +98539,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了三角形的角平分线，中线和高，熟练掌握三角形的角平分线，中线和高的意义是解题的关键．<br>根据三角形的角平分线，中线和高的定义逐一判断即可解答．",
-    "detail": "$\\because CF$是$\\triangle ABC$的中线，<br>$\\therefore AB=2BF=2AF$<br>$\\because CD$是$\\triangle ABC$的高，<br>$\\therefore CD\\perp AB$，<br>$\\because CE$是$\\triangle ABC$的角平分线，<br>$\\therefore \\angle ACB=2\\angle ACE$，<br>故$A$、$B$、$D$都正确，$C$不正确，<br>故选：$C$．"
+    "detail": "解：$\\because CF$是$\\triangle ABC$的中线，<br>$\\therefore AB=2BF=2AF$<br>$\\because CD$是$\\triangle ABC$的高，<br>$\\therefore CD\\perp AB$，<br>$\\because CE$是$\\triangle ABC$的角平分线，<br>$\\therefore \\angle ACB=2\\angle ACE$，<br>故$A$、$B$、$D$都正确，$C$不正确，<br>故选：$C$．"
   },
   {
     "id": "ch13_2_2_b_q18",
@@ -98583,7 +98583,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题主要考查了轴对称的性质及三角形的角平分线、中线和高，熟知折叠的性质及中线的定义是解题的关键．<br>根据折叠的性质结合高线的定义对所给选项依次进行判断即可．",
-    "detail": "解：由所给折叠方式可知，<br>A选项中折痕与$BC$垂直且平分，<br>所以折出的$AD$是$\\triangle ABC$中$BC$边上的中线．<br>故A选项不符合题意；<br>B选项中的$\\angle CAD=\\angle C'AD$，<br>所以折出的$AD$是$\\triangle ABC$中$\\angle BAC$的平分线．<br>故B选项不符合题意；<br>C选项中折痕与$AC$垂直且平分，<br>所以折出的折痕是$AC$边的垂直平分线，<br>所以$AD=CD$，<br>不能得出$BD=CD$，<br>故C选项不符合题意；<br>D选项中的$AD$与$BC$垂直，<br>所以折出的$AD$是$\\triangle ABC$中$BC$边上的高线．<br>故D选项符合题意；<br>故选：D．"
+    "detail": "解：由所给折叠方式可知，<br>A选项中折痕与$BC$垂直且平分，<br>所以折出的$AD$是$\\triangle ABC$中$BC$边上的中线．<br>故A选项不符合题意；<br>B选项中的$\\angle CAD=\\angle C'AD$，<br>所以折出的$AD$是$\\triangle ABC$中$\\angle BAC$的平分线．<br>故B选项不符合题意；<br>C选项中折痕与$AC$垂直且平分，<br>所以折出的折痕是$AC$边的垂直平分线，<br>所以$AD=CD$，<br>不能得出$AD\\perp BC$，<br>故C选项不符合题意；<br>D选项中的$AD$与$BC$垂直，<br>所以折出的$AD$是$\\triangle ABC$中$BC$边上的高线．<br>故D选项符合题意；<br>故选：D．"
   },
   {
     "id": "ch13_2_2_b_q20",
@@ -98622,7 +98622,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$84cm^{2}$或$36cm^{2}$",
     "analysis": "本题考查了三角形的高，利用分类讨论的思想解决问题是关键．分两种情况讨论：①$AD$在$\\triangle ABC$内部；②$AD$在$\\triangle ABC$外部，分别求出$BC$的长，即可求出$\\triangle ABC$的面积．",
-    "detail": "解：①如图，当$AD$在$\\triangle ABC$内部时，$BC=BD+CD=21cm$，<br>$S_{\\triangle ABC}=\\frac{1}{2}BC\\cdot AD=\\frac{1}{2}\\times 21\\times 8=84(cm^{2})$；<br><img src=\"assets/images/ch13_2_2_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②如图，当$AD$在$\\triangle ABC$外部时，$BC=BD-CD=9cm$，<br><img src=\"assets/images/ch13_2_2_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$S_{\\triangle ABC}=\\frac{1}{2}BC\\cdot AD=\\frac{1}{2}\\times 9\\times 8=36(cm^{2})$；<br>综上可知，$\\triangle ABC$的面积为$84cm^{2}$或$36cm^{2}$，<br>答案：$84cm^{2}$或$36cm^{2}$．故答案为：$84cm^{2}$或$36cm^{2}$．"
+    "detail": "解：①如图，当$AD$在$\\triangle ABC$内部时，$BC=BD+CD=21cm$，<br>$S_{\\triangle ABC}=\\frac{1}{2}BC\\cdot AD=\\frac{1}{2}\\times 21\\times 8=84(cm^{2})$；<br><img src=\"assets/images/ch13_2_2_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②如图，当$AD$在$\\triangle ABC$外部时，$BC=BD-CD=9cm$，<br><img src=\"assets/images/ch13_2_2_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$S_{\\triangle ABC}=\\frac{1}{2}BC\\cdot AD=\\frac{1}{2}\\times 9\\times 8=36(cm^{2})$；<br>综上可知，$\\triangle ABC$的面积为$84cm^{2}$或$36cm^{2}$，<br>故答案为：$84cm^{2}$或$36cm^{2}$．"
   },
   {
     "id": "ch13_2_2_b_q22",
@@ -98630,8 +98630,8 @@ window.QUESTION_BANK = [
     "origNumber": 22,
     "sectionNumber": 22,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "垂线段最短、点到直线的距离",
     "chapter": "13.2.2 三角形的中线、角平分线、高",
@@ -98912,7 +98912,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$AD=9.6cm$<br>（2）$\\triangle ABE$的面积是$48cm^{2}$<br>（3）$\\triangle ACE$和$\\triangle ABE$的周长的差是$4cm$",
     "analysis": "本题考查了三角形中线和高、三角形周长与面积的计算．<br>（1）根据$\\triangle ABC$的面积两种求法计算$AD$即可；<br>（2）直接用面积公式$S_{\\triangle ABE}=\\frac{1}{2}BE\\cdot AD$计算即可；<br>（3）由于$AE$是中线，那么$BE=CE$，于是可得$\\triangle ACE$的周长与$\\triangle ABE$的周长差=$AC-AB$，代入计算即可．",
-    "detail": "（1）解：$\\because \\angle BAC=90^{\\circ},AD$是边$BC$上的高，<br>$\\therefore S_{\\triangle ABC}=\\frac{1}{2}AB\\cdot AC=\\frac{1}{2}BC\\cdot AD$，<br>$\\therefore AD=\\frac{AB\\cdot AC}{BC}=\\frac{12\\times 16}{20}=9.6(cm)$，<br>即$AD=9.6cm$．<br>（2）$\\because AE$是边$BC$的中线，$BC=20cm$，<br>$\\therefore BE=EC=\\frac{1}{2}BC=\\frac{1}{2}\\times 20=10(cm)$．<br>由(1)可知$AD=9.6cm$，<br>$\\therefore S_{\\triangle ABE}=\\frac{1}{2}BE\\cdot AD=\\frac{1}{2}\\times 10\\times 9.6=48(cm^{2})$，<br>$\\therefore \\triangle ABE$的面积是$48cm^{2}$<br>（3）$\\because AE$为$BC$边上的中线，<br>$\\therefore BE=CE$，<br>$\\therefore \\triangle ACE$的周长$-\\triangle ABE$的周=$AC+AE+CE-(AB+BE+AE)=AC-AB=16-12=4(cm)$，<br>即$\\triangle ACE$和$\\triangle ABE$的周长的差是$4cm$．"
+    "detail": "（1）解：$\\because \\angle BAC=90^{\\circ},AD$是边$BC$上的高，<br>$\\therefore S_{\\triangle ABC}=\\frac{1}{2}AB\\cdot AC=\\frac{1}{2}BC\\cdot AD$，<br>$\\therefore AD=\\frac{AB\\cdot AC}{BC}=\\frac{12\\times 16}{20}=9.6(cm)$，<br>即$AD=9.6cm$．<br>（2）$\\because AE$是边$BC$的中线，$BC=20cm$，<br>$\\therefore BE=EC=\\frac{1}{2}BC=\\frac{1}{2}\\times 20=10(cm)$．<br>由(1)可知$AD=9.6cm$，<br>$\\therefore S_{\\triangle ABE}=\\frac{1}{2}BE\\cdot AD=\\frac{1}{2}\\times 10\\times 9.6=48(cm^{2})$，<br>$\\therefore \\triangle ABE$的面积是$48cm^{2}$<br>（3）$\\because AE$为$BC$边上的中线，<br>$\\therefore BE=CE$，<br>$\\therefore \\triangle ACE$的周长$-\\triangle ABE$的周长=$AC+AE+CE-(AB+BE+AE)=AC-AB=16-12=4(cm)$，<br>即$\\triangle ACE$和$\\triangle ABE$的周长的差是$4cm$．"
   },
   {
     "id": "ch13_2_2_g_q14",
@@ -98947,7 +98947,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "三角形角平分线的定义、三角形的识别与有关概念",
     "chapter": "13.2.2 三角形的中线、角平分线、高",
-    "stem": "下列语句：<br>①三条线段组成的图形叫三角形；<br>②三角形的角平分线是射线；<br>③三角形的高所在的直线交于一点，这一点不在三角形内就在三角形外；<br>④三角形的三条角平分线交于一点，且这点在三角形内．<br>其中正确的有________个．（　　）",
+    "stem": "下列语句：<br>①三条线段组成的图形叫三角形；<br>②三角形的角平分线是射线；<br>③三角形的高所在的直线交于一点，这一点不在三角形内就在三角形外；<br>④三角形的三条角平分线交于一点，且这点在三角形内．<br>其中正确的有（　　）个．",
     "options": [
       "A. 3",
       "B. 2",
@@ -99078,7 +99078,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析；（2）作图见解析；（3）$\\frac{16}{5}$",
     "analysis": "本题考查网格作图，三角形中线的定义，三角形高的定义，三角形面积计算；<br>（1）根据三角形中线的定义画出中线即可；<br>（2）根据三角形高线的定义画出高线即可；<br>（3）利用三角形面积的计算求出$BE$即可.",
-    "detail": "（1）解：取$BC$中点E，连接$AE$，即为$BC$边上的中线，<br><img src=\"assets/images/ch13_2_2_g_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>取点F，连接$BF$与$AC$交于点E，$BE$即为所求，<br><img src=\"assets/images/ch13_2_2_g_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）由图可知：$\\angle FBC=\\angle GAC$，<br>∵$\\angle GAC+\\angle ACG=90^{\\circ}$，<br>∴$\\angle FBC+\\angle ACG=90^{\\circ}$，<br>∴$\\angle BEC=90^{\\circ}$，<br>∴$BE\\perp AC$，<br>∴$BE$是$AC$边上的高线.<br>（3）解：∵$S_{\\triangle ABC}=\\frac{1}{2}AG\\times BC=\\frac{1}{2}AC\\times BE$，<br>又∵$AC=5$，<br>∴$5BE=4\\times 4$，<br>∴$BE=\\frac{16}{5}$.<br>故答案为：$\\frac{16}{5}$."
+    "detail": "（1）解：取$BC$中点$E$，连接$AE$，即为$BC$边上的中线，如图①所示：<br><img src=\"assets/images/ch13_2_2_g_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：在图②中取格点$F$，连接$BF$与$AC$交于点$E$，$BE$即为所求，如图所示：<br><img src=\"assets/images/ch13_2_2_g_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>过点$A$作$AG\\perp BC$的延长线于点$G$，由网格可知$\\angle FBC=\\angle GAC$，<br>∵$\\angle GAC+\\angle ACG=90^{\\circ}$，<br>∴$\\angle FBC+\\angle ACG=90^{\\circ}$，<br>∴$\\angle BEC=90^{\\circ}$，<br>∴$BE\\perp AC$，<br>∴$BE$是$AC$边上的高线．<br>（3）解：∵$S_{\\triangle ABC}=\\frac{1}{2}AG\\times BC=\\frac{1}{2}AC\\times BE$，<br>又∵$AC=5$，$AG=4$，$BC=4$，<br>∴$5BE=4\\times 4$，<br>∴$BE=\\frac{16}{5}$．<br>故答案为：$\\frac{16}{5}$．"
   },
   {
     "id": "ch13_2_2_g_q22",
@@ -99134,7 +99134,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "可设S$_{\\triangle BDF}=$x，由DC=2BD得S$_{\\triangle CDF}$=2x. 由E是AC的中点，得S$_{\\triangle ABE}$=S$_{\\triangle CBE}$，S$_{\\triangle AFE}$=S$_{\\triangle CFE}$，进一步可得S$_{\\triangle ABF}$=S$_{\\triangle CBF}$=S$_{\\triangle BDF}$+S$_{\\triangle CDF}$=3x，于是S$_{\\triangle ABD}$ =4x，所以S$_{\\triangle ACD}$=8x，所以S$_{\\triangle ABC}$=S$_{\\triangle ABD}$+S$_{\\triangle ACD}$=12x. 由S$_{\\triangle ABC}=$24可得方程12x=24，解出x=2，进一步即可求出结果.",
-    "detail": "解：设S$_{\\triangle BDF}=$x，∵DC=2BD，∴S$_{\\triangle CDF}$=2S$_{\\triangle BDF}$=2x.<br>∵E是AC的中点，∴S$_{\\triangle ABE}$=S$_{\\triangle CBE}$，S$_{\\triangle AFE}$=S$_{\\triangle CFE}$，<br>∴S$_{\\triangle ABE}$－S$_{\\triangle AFE}$=S$_{\\triangle CBE}$－S$_{\\triangle CFE}$，<br>即S$_{\\triangle ABF}$=S$_{\\triangle CBF}$=S$_{\\triangle BDF}$+S$_{\\triangle CDF}$=3x，<br>∴S$_{\\triangle ABD}$=S$_{\\triangle ABF}$+S$_{\\triangle BDF}$=4x，<br>∴S$_{\\triangle ACD}$=2S$_{\\triangle ABD}$=8x，<br>∴S$_{\\triangle ABC}$=S$_{\\triangle ABD}$+S$_{\\triangle ACD}$=12x.<br>∵S$_{\\triangle ABC}=$24，∴12x=24，解得x=2，∴S$_{\\triangle ABF}$=6.<br>∵S$_{\\triangle ABE}$=$\\frac{1}{2}$S$_{\\triangle ABC}$=12，<br>∴S$_{\\triangle AEF}$=S$_{\\triangle ABE}$－S$_{\\triangle ABF}$=12－6=6.<br>故选C.<br><img src=\"assets/images/ch13_2_2_t_q1_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：C．"
+    "detail": "解：设S$_{\\triangle BDF}=$x，∵DC=2BD，∴S$_{\\triangle CDF}$=2S$_{\\triangle BDF}$=2x.<br>∵E是AC的中点，∴S$_{\\triangle ABE}$=S$_{\\triangle CBE}$，S$_{\\triangle AFE}$=S$_{\\triangle CFE}$，<br>∴S$_{\\triangle ABE}$－S$_{\\triangle AFE}$=S$_{\\triangle CBE}$－S$_{\\triangle CFE}$，<br>即S$_{\\triangle ABF}$=S$_{\\triangle CBF}$=S$_{\\triangle BDF}$+S$_{\\triangle CDF}$=3x，<br>∴S$_{\\triangle ABD}$=S$_{\\triangle ABF}$+S$_{\\triangle BDF}$=4x，<br>∴S$_{\\triangle ACD}$=2S$_{\\triangle ABD}$=8x，<br>∴S$_{\\triangle ABC}$=S$_{\\triangle ABD}$+S$_{\\triangle ACD}$=12x.<br>∵S$_{\\triangle ABC}=$24，∴12x=24，解得x=2，∴S$_{\\triangle ABF}$=6.<br>∵S$_{\\triangle ABE}$=$\\frac{1}{2}$S$_{\\triangle ABC}$=12，<br>∴S$_{\\triangle AEF}$=S$_{\\triangle ABE}$－S$_{\\triangle ABF}$=12－6=6.<br>故选：C．"
   },
   {
     "id": "ch13_2_2_t_q2",
@@ -99155,8 +99155,8 @@ window.QUESTION_BANK = [
       "D. 4"
     ],
     "answer": "B",
-    "analysis": "由$\\triangle ABC$的面积为18，根据三角形的面积公式和等积代换即可求得．",
-    "detail": "解：∵$S_{\\triangle ABC}=\\frac{1}{2}BC\\cdot h_{BC}=\\frac{1}{2}AC\\cdot h_{AC}=12$ ，<br>∴$S_{\\triangle ABC}=\\frac{1}{2}(BD+CD)\\cdot h_{BC}=\\frac{1}{2}(AE+CE)\\cdot h_{AC}=12$ ，<br>∵$AE=CE=\\frac{1}{2}AC$，$S_{\\triangle AEB}=\\frac{1}{2}AE\\cdot h_{AC}$，$S_{\\triangle BCE}=\\frac{1}{2}EC\\cdot h_{AC}$，<br>∴$S_{\\triangle AEB}=S_{\\triangle CEB}=\\frac{1}{2}S_{\\triangle ABC}=\\frac{1}{2}\\times 12=6$，<br>即$S_{\\triangle AEF}+S_{\\triangle ABF}=6$①，<br>同理：∵$BD=2CD, BD+CD=BC$，<br>∴$BD=\\frac{2}{3}BC$，<br>∴$S_{\\triangle ABD}=\\frac{2}{3}S_{\\triangle ABC}=\\frac{2}{3}\\times 12=8$，<br>即$S_{\\triangle BDF}+S_{\\triangle ABF}=8$②，<br>①-②得：$S_{\\triangle BDF}-S_{AEF}=(S_{\\triangle BDF}+S_{\\triangle ABF})-(S_{\\triangle AEF}+S_{\\triangle ABF})=8-6=2$，<br>故选：B．"
+    "analysis": "由$\\triangle ABC$的面积为12，根据三角形的面积公式和等积代换即可求得．",
+    "detail": "解：∵$S_{\\triangle ABC}=\\frac{1}{2}BC\\cdot h_{BC}=\\frac{1}{2}AC\\cdot h_{AC}=12$ ，<br>∴$S_{\\triangle ABC}=\\frac{1}{2}(BD+CD)\\cdot h_{BC}=\\frac{1}{2}(AE+CE)\\cdot h_{AC}=12$ ，<br>∵$AE=CE=\\frac{1}{2}AC$，$S_{\\triangle AEB}=\\frac{1}{2}AE\\cdot h_{AC}$，$S_{\\triangle BCE}=\\frac{1}{2}EC\\cdot h_{AC}$，<br>∴$S_{\\triangle AEB}=S_{\\triangle CEB}=\\frac{1}{2}S_{\\triangle ABC}=\\frac{1}{2}\\times 12=6$，<br>即$S_{\\triangle AEF}+S_{\\triangle ABF}=6$①，<br>同理：∵$BD=2CD, BD+CD=BC$，<br>∴$BD=\\frac{2}{3}BC$，<br>∴$S_{\\triangle ABD}=\\frac{2}{3}S_{\\triangle ABC}=\\frac{2}{3}\\times 12=8$，<br>即$S_{\\triangle BDF}+S_{\\triangle ABF}=8$②，<br>②-①得：$S_{\\triangle BDF}-S_{\\triangle AEF}=(S_{\\triangle BDF}+S_{\\triangle ABF})-(S_{\\triangle AEF}+S_{\\triangle ABF})=8-6=2$，<br>故选：B．"
   },
   {
     "id": "ch13_2_2_t_q3",
@@ -99283,7 +99283,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$16$",
     "analysis": "本题考查了三角形的中线，根据三角形的中线的概念得到$BD=CD$，再根据三角形的周长公式计算即可，正确理解三角形的中线的概念是解题的关键．",
-    "detail": "解：∵$AD$是$\\triangle ABC$的中线，<br>∴$BD=CD$，<br>∵$\\triangle ABD$的周长是$18$，<br>∴$AB+AD+BD=18$，<br>∴$AD+BD=11$，<br>∴$AD+CD=11$，<br>∴$\\triangle ABD$的周长是$AD+CD+AC=11+5=16$，<br>故答案为：$16$．"
+    "detail": "解：∵$AD$是$\\triangle ABC$的中线，<br>∴$BD=CD$，<br>∵$\\triangle ABD$的周长是$18$，<br>∴$AB+AD+BD=18$，<br>∴$AD+BD=11$，<br>∴$AD+CD=11$，<br>∴$\\triangle ACD$的周长是$AD+CD+AC=11+5=16$，<br>故答案为：$16$．"
   },
   {
     "id": "ch13_2_2_t_q9",
@@ -99349,9 +99349,9 @@ window.QUESTION_BANK = [
     "chapter": "13.2.2 三角形的中线、角平分线、高",
     "stem": "如图，△ABC中（AB＞BC），AB＝2AC，AC边上中线BD把△ABC的周长分成30和20两部分，求AB和BC的长．<br><img src=\"assets/images/ch13_2_2_t_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "AB＝24，BC＝14．",
+    "answer": "AB＝24，BC＝14",
     "analysis": "设AC＝x，则AB＝2x，由BD是中线，得AD＝DC=$\\frac{1}{2}$x，再根据三角形周长公式计算即可．",
-    "detail": "设AC＝x，则AB＝2x，<br>∵BD是中线，<br>∴AD＝DC=$\\frac{1}{2}$x，<br>由题意得，2x$+\\frac{1}{2}$x＝30，<br>解得，x＝12，<br>则AC＝12，AB＝24，<br>BC＝20$-\\frac{1}{2}\\times$12＝14．<br>答：AB＝24，BC＝14．"
+    "detail": "解：设AC＝x，则AB＝2x，<br>∵BD是中线，<br>∴AD＝DC=$\\frac{1}{2}$x，<br>由题意得，2x$+\\frac{1}{2}$x＝30，<br>解得，x＝12，<br>则AC＝12，AB＝24，<br>BC＝20$-\\frac{1}{2}\\times$12＝14．<br>答：AB＝24，BC＝14．"
   },
   {
     "id": "ch13_2_2_t_q13",
@@ -99373,7 +99373,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "根据三角形的角平分线、中线和高的定义判断即可．本题考查的是三角形的角平分线、中线和高，熟记它们的定义是解题的关键．",
-    "detail": "解：A、$\\because \\angle 1=\\angle 2$，<br>$\\therefore AD$是$\\triangle ABC$的角平分线，本选项说法正确，不符合题意；<br>B、$\\because CH\\perp AD$，<br>$\\therefore CH$是$\\triangle ACD$的边$AD$上的高线，本选项说法正确，不符合题意；<br>C、$\\because \\angle 1=\\angle 2$，$CH\\perp AD$，<br>$\\therefore AH$是$\\triangle ACD$的角平分线和高线，本选项说法正确，不符合题意；<br>D、$\\because G$为$AD$的中点，<br>$\\therefore BG$是$\\triangle ABD$的边$AD$上的中线，故本选项说法错误，符合题意；<br>故选：D．"
+    "detail": "解：A、$\\because \\angle 1=\\angle 2$，<br>$\\therefore AD$是$\\triangle ABC$的角平分线，本选项说法正确，不符合题意；<br>B、$\\because CH\\perp AD$，<br>$\\therefore CH$是$\\triangle ACD$的边$AD$上的高线，本选项说法正确，不符合题意；<br>C、$\\because \\angle 1=\\angle 2$，$CH\\perp AD$，<br>$\\therefore AH$是$\\triangle ACF$的角平分线和高线，本选项说法正确，不符合题意；<br>D、$\\because G$为$AD$的中点，<br>$\\therefore BG$是$\\triangle ABD$的边$AD$上的中线，故本选项说法错误，符合题意；<br>故选：D．"
   },
   {
     "id": "ch13_2_2_t_q14",
@@ -99411,7 +99411,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$AD$为边$BC$上的高，点E为$BC$上一点，连结$AE$．<br><img src=\"assets/images/ch13_2_2_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）当$AE$为边$BC$的中线时，若$AD=8$，$\\triangle ABC$的面积为40，求$CE$的长；<br>（2）当$AE$为$\\angle BAC$的平分线时，若$\\angle C=66^{\\circ},\\angle B=38^{\\circ}$，求$\\angle DAE$的度数．",
     "options": [],
     "answer": "（1）5<br>（2）$14^{\\circ}$",
-    "analysis": "（1）先根据三角形面积公式计算出$BC=8$，然后根据$AE$为边$BC$上的中线得到$CE$的长；<br>（2）先根据三角形内角和求出$\\angle BAC=76^{\\circ}$，再利用角平分线的定义得到$\\angle CAE=38^{\\circ}$，再求出$\\angle CAD$，然后根据$\\angle DAE=\\angle CAE-\\angle CAD$计算即可．",
+    "analysis": "（1）先根据三角形面积公式计算出$BC=10$，然后根据$AE$为边$BC$上的中线得到$CE$的长；<br>（2）先根据三角形内角和求出$\\angle BAC=76^{\\circ}$，再利用角平分线的定义得到$\\angle CAE=38^{\\circ}$，再求出$\\angle CAD$，然后根据$\\angle DAE=\\angle CAE-\\angle CAD$计算即可．",
     "detail": "（1）解：∵$AD$为边$BC$上的高，$\\triangle ABC$的面积为40，<br>∴$\\frac{1}{2}BC\\cdot AD=40$，<br>∴$BC=\\frac{40\\times 2}{8}=10$，<br>∵$AE$为边$BC$上的中线，<br>∴$CE=\\frac{1}{2}BC=5$；<br>（2）解：∵$\\angle C=66^{\\circ},\\angle B=38^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle C-\\angle B=180^{\\circ}-66^{\\circ}-38^{\\circ}=76^{\\circ}$，<br>∴$AE$为$\\angle BAC$的平分线，<br>∴$\\angle CAE=\\frac{1}{2}\\angle BAC=38^{\\circ}$，<br>∵$\\angle ADC=90^{\\circ},\\angle C=66^{\\circ}$，<br>∴$\\angle CAD=90^{\\circ}-66^{\\circ}=24^{\\circ}$，<br>∴$\\angle DAE=\\angle CAE-\\angle CAD=38^{\\circ}-24^{\\circ}=14^{\\circ}$．"
   },
   {
@@ -99556,7 +99556,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "22",
     "analysis": "根据平移的性质分别求出$BE、DE$，根据题意求出$PE$，根据全等三角形的性质、梯形的面积公式计算，得到答案．",
-    "detail": "解：由平移的性质知，$BE=4, DE=AB=7$，<br>∴$PE=DE-DP=7-3=4$，<br>根据题意得：$\\triangle ABC\\cong \\triangle DEF$，<br>∴$S_{\\triangle ABC}=S_{\\triangle DEF}$，<br>∴$S_{阴影}=S_{梯形ABEP}$<br>=$\\frac{1}{2}(AB+PE)\\cdot BE=\\frac{1}{2}\\times (7+4)\\times 4=22$，<br>故答案为：22．"
+    "detail": "解：由平移的性质知，$BE=4, DE=AB=7$，<br>∴$PE=DE-DP=7-3=4$，<br>由平移的性质知，平移前后两个三角形形状、大小完全相同，面积相等，<br>∴$S_{\\triangle ABC}=S_{\\triangle DEF}$，<br>∴$S_{阴影}=S_{梯形ABEP}$<br>=$\\frac{1}{2}(AB+PE)\\cdot BE=\\frac{1}{2}\\times (7+4)\\times 4=22$，<br>故答案为：22．"
   },
   {
     "id": "ch13_2_2_t_q23",
@@ -99639,7 +99639,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "先根据垂线定义得到$\\angle CBD=90^{\\circ}$，再根据三角形内角和定理求出$\\angle BCD$的度数，根据平行线的性质求出结果即可．",
-    "detail": "$\\because DB\\perp BC$，<br>$\\therefore \\angle CBD=90^{\\circ}$，<br>$\\because \\angle 2=35^{\\circ}$，<br>$\\therefore \\angle BCD=180^{\\circ}-90^{\\circ}-35^{\\circ}=55^{\\circ}$，<br>$\\because AB\\parallel CD$，<br>$\\therefore \\angle 1=\\angle BCD=55^{\\circ}$．故选：A．"
+    "detail": "解：$\\because DB\\perp BC$，<br>$\\therefore \\angle CBD=90^{\\circ}$，<br>$\\because \\angle 2=35^{\\circ}$，<br>$\\therefore \\angle BCD=180^{\\circ}-90^{\\circ}-35^{\\circ}=55^{\\circ}$，<br>$\\because AB\\parallel CD$，<br>$\\therefore \\angle 1=\\angle BCD=55^{\\circ}$．故选：A．"
   },
   {
     "id": "ch13_3_1_l1_b_q4",
@@ -99798,9 +99798,9 @@ window.QUESTION_BANK = [
     "chapter": "13.3.1 三角形的内角",
     "stem": "拼装智能生产线时，所需一个零件的形状如图所示，按规定$\\angle 1=20^{\\circ}$，$\\angle 2$比$\\angle 3$大$10^{\\circ}$，则$\\angle 4$的度数应该为 ______ ．<br><img src=\"assets/images/ch13_3_1_l1_b_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$30$",
+    "answer": "$30^{\\circ}$",
     "analysis": "本题考查三角形内角和定理，熟练掌握三角形内角和为$180^{\\circ}$是解题关键．根据三角形内角和定理及对顶角相等得出$\\angle 1+\\angle 2=\\angle 3+\\angle 4$，根据$\\angle 1=20^{\\circ}$，$\\angle 2$比$\\angle 3$大$10^{\\circ}$即可得出$20^{\\circ}+\\angle 3+10^{\\circ}=\\angle 3+\\angle 4$，进而求出$\\angle 4$的度数即可．",
-    "detail": "解：如图所示：<br><img src=\"assets/images/ch13_3_1_l1_b_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle 1+\\angle 2+\\angle 6=180^{\\circ}$，$\\angle 3+\\angle 4+\\angle 5=180^{\\circ}$，$\\angle 5=\\angle 6$，<br>∴$\\angle 1+\\angle 2=\\angle 3+\\angle 4$，<br>∵$\\angle 1=20^{\\circ}$，$\\angle 2$比$\\angle 3$大$10^{\\circ}$，<br>∴$20^{\\circ}+\\angle 3+10^{\\circ}=\\angle 3+\\angle 4$，<br>∴$\\angle 4=30^{\\circ}$．<br>故答案为：$30$"
+    "detail": "解：如图所示：<br><img src=\"assets/images/ch13_3_1_l1_b_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle 1+\\angle 2+\\angle 6=180^{\\circ}$，$\\angle 3+\\angle 4+\\angle 5=180^{\\circ}$，$\\angle 5=\\angle 6$，<br>∴$\\angle 1+\\angle 2=\\angle 3+\\angle 4$，<br>∵$\\angle 1=20^{\\circ}$，$\\angle 2$比$\\angle 3$大$10^{\\circ}$，<br>∴$20^{\\circ}+\\angle 3+10^{\\circ}=\\angle 3+\\angle 4$，<br>∴$\\angle 4=30^{\\circ}$．<br>故答案为：$30^{\\circ}$．"
   },
   {
     "id": "ch13_3_1_l1_b_q12",
@@ -99817,7 +99817,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$40^{\\circ}$",
     "analysis": "根据垂线的定义和三角形内角和定理求出$\\angle EDF$的度数，再根据平行线的性质即可得到答案．",
-    "detail": "解：∵$FE\\perp DB$，<br>∴$\\angle DEF=90^{\\circ}$，<br>又∵$\\angle DEF+\\angle EDF+\\angle 1=180^{\\circ}$，$\\angle 1=50^{\\circ}$，<br>∴$\\angle EDF=40^{\\circ}$<br>∵$AB\\parallel CD$，<br>∴$\\angle 2=EDF=\\angle 40^{\\circ}$．故答案为：$40^{\\circ}$．"
+    "detail": "解：∵$FE\\perp DB$，<br>∴$\\angle DEF=90^{\\circ}$，<br>又∵$\\angle DEF+\\angle EDF+\\angle 1=180^{\\circ}$，$\\angle 1=50^{\\circ}$，<br>∴$\\angle EDF=40^{\\circ}$<br>∵$AB\\parallel CD$，<br>∴$\\angle 2=\\angle EDF=40^{\\circ}$．故答案为：$40^{\\circ}$．"
   },
   {
     "id": "ch13_3_1_l1_b_q13",
@@ -99834,7 +99834,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "105",
     "analysis": "本题考查轴对称的性质，三角形的内角和定理，掌握轴对称的性质和三角形的内角和定理是解题的关键．<br>设$\\angle BAC=x^{\\circ}$，根据三角形的内角和定理得到$\\angle B+\\angle C=180^{\\circ}-\\angle BAC=180^{\\circ}-x^{\\circ}$，再由折叠可得$\\angle BAD+\\angle EAC=\\angle B+\\angle C=180^{\\circ}-x^{\\circ}$，根据$\\angle BAD+\\angle DAE+\\angle EAC=\\angle BAC$即可列出方程，求解即可．",
-    "detail": "解：设$\\angle BAC=x^{\\circ}$，<br>∴$\\angle B+\\angle C=180^{\\circ}-\\angle BAC=180^{\\circ}-x^{\\circ}$，<br>由折叠可得$\\angle DAB=\\angle B$，$\\angle EAC=\\angle C$，<br>∴$\\angle BAD+\\angle EAC=\\angle B+\\angle C=180^{\\circ}-x^{\\circ}$，<br>∵$\\angle BAD+\\angle DAE+\\angle EAC=\\angle BAC$，<br>∴$180^{\\circ}-x^{\\circ}+30^{\\circ}=x^{\\circ}$，解得$x=105^{\\circ}$，<br>∴$\\angle BAC=105^{\\circ}$．<br>故答案为：105．"
+    "detail": "解：设$\\angle BAC=x^{\\circ}$，<br>∴$\\angle B+\\angle C=180^{\\circ}-\\angle BAC=180^{\\circ}-x^{\\circ}$，<br>由折叠可得$\\angle DAB=\\angle B$，$\\angle EAC=\\angle C$，<br>∴$\\angle BAD+\\angle EAC=\\angle B+\\angle C=180^{\\circ}-x^{\\circ}$，<br>∵$\\angle BAD+\\angle DAE+\\angle EAC=\\angle BAC$，<br>∴$180^{\\circ}-x^{\\circ}+30^{\\circ}=x^{\\circ}$，解得$x=105$，<br>∴$\\angle BAC=105^{\\circ}$．<br>故答案为：105．"
   },
   {
     "id": "ch13_3_1_l1_b_q14",
@@ -99934,7 +99934,7 @@ window.QUESTION_BANK = [
     "chapter": "13.3.1 三角形的内角",
     "stem": "在$\\triangle ABC$中，已知$\\angle A+\\angle B=100^{\\circ}$，$\\angle C=2\\angle B$，求$\\angle A$的度数．",
     "options": [],
-    "answer": "$\\angle A$的度数为$60^{\\circ}$．",
+    "answer": "$\\angle A$的度数为$60^{\\circ}$",
     "analysis": "由三角形内角和定理可得$\\angle C=180^{\\circ}-(\\angle A+\\angle B)=80^{\\circ}$，然后代入$\\angle C=2\\angle B$得$\\angle B=40^{\\circ}$，从而求得$\\angle A=60^{\\circ}$．",
     "detail": "解：∵$\\angle A+\\angle B=100^{\\circ}$，<br>∴$\\angle C=180^{\\circ}-(\\angle A+\\angle B)=80^{\\circ}$，<br>∵$\\angle C=2\\angle B$，<br>∴$\\angle B=40^{\\circ}$，<br>∴$\\angle A=100^{\\circ}-\\angle B=60^{\\circ}$，<br>∴$\\angle A$的度数为$60^{\\circ}$．"
   },
@@ -99953,7 +99953,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\angle ADC=63^{\\circ}$",
     "analysis": "由三角形的内角和可求得$\\angle BAC$的度数，再由角平分线的定义可求得$\\angle BAD$的度数，利用三角形的外角性质即可求$\\angle ADC$的度数．",
-    "detail": "解：∵$\\angle C=90^{\\circ}, \\angle B=36^{\\circ}$，<br>∴$\\angle CAB=180^{\\circ}-\\angle C-\\angle B=54^{\\circ}$，<br>∵$AD$平分$\\angle CAB$，<br>∴$\\angle BAD=\\frac{1}{2}\\angle CAB=27^{\\circ}$，<br>∵$\\angle ADC$是$\\triangle ABD$的外角，<br>∴$\\angle ADC=\\angle B+\\angle BAD=63^{\\circ}$．"
+    "detail": "解：∵$\\angle C=90^{\\circ},\\angle B=36^{\\circ}$，<br>∴$\\angle CAB=180^{\\circ}-\\angle C-\\angle B=54^{\\circ}$，<br>∵$AD$平分$\\angle CAB$，<br>∴$\\angle BAD=\\frac{1}{2}\\angle CAB=27^{\\circ}$，<br>∵$\\angle ADC$是$\\triangle ABD$的外角，<br>∴$\\angle ADC=\\angle B+\\angle BAD=63^{\\circ}$．"
   },
   {
     "id": "ch13_3_1_l1_b_q21",
@@ -100282,7 +100282,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$40^{\\circ}$；$120^{\\circ}$",
     "analysis": "根据已知条件，用$\\angle B$表示出$\\angle C$，再利用三角形内角和定理列方程求解即可．",
-    "detail": "解：∵$\\angle A+\\angle B+\\angle C=180^{\\circ}$，且$\\angle A=\\frac{1}{2}\\angle B$，$\\angle B=\\frac{1}{3}\\angle C$，即$\\angle C=3\\angle B$<br>∴$\\frac{1}{2}\\angle B+\\angle B+3\\angle B=180^{\\circ}$，<br>∴$\\angle B=40^{\\circ}$，<br>∴$\\angle C=120^{\\circ}$．故答案为：$40^{\\circ}$ ______ $120^{\\circ}$．"
+    "detail": "解：∵$\\angle A+\\angle B+\\angle C=180^{\\circ}$，且$\\angle A=\\frac{1}{2}\\angle B$，$\\angle B=\\frac{1}{3}\\angle C$，即$\\angle C=3\\angle B$<br>∴$\\frac{1}{2}\\angle B+\\angle B+3\\angle B=180^{\\circ}$，<br>∴$\\angle B=40^{\\circ}$，<br>∴$\\angle C=120^{\\circ}$．故答案为：$40^{\\circ}$；$120^{\\circ}$．"
   },
   {
     "id": "ch13_3_1_l1_g_q15",
@@ -100299,7 +100299,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "270",
     "analysis": "根据三角形内角和定理求出 $\\angle CAB+\\angle CBA$ 的度数，再根据邻补角的定义即可求解．",
-    "detail": "∵在 $\\triangle ABC$ 中，$\\angle C=90^{\\circ}$，<br>$\\therefore \\angle CAB+\\angle CBA=180^{∘}-\\angle C=90^{∘}$，<br>由图可知，$\\angle 1$ 与 $\\angle CAB$ 互为邻补角，$\\angle 2$ 与 $\\angle CBA$ 互为邻补角，<br>$\\therefore \\angle 1=180^{∘}-\\angle CAB$，$\\angle 2=180^{∘}-\\angle CBA$，<br>$\\therefore \\angle 1+\\angle 2=(180^{∘}-\\angle CAB)+(180^{∘}-\\angle CBA)$<br>=$360^{∘}-(\\angle CAB+\\angle CBA)$<br>=$360^{∘}-90^{∘}$<br>=$270^{∘}$．故答案为：270．"
+    "detail": "解：∵在 $\\triangle ABC$ 中，$\\angle C=90^{\\circ}$，<br>$\\therefore \\angle CAB+\\angle CBA=180^{\\circ}-\\angle C=90^{\\circ}$，<br>由图可知，$\\angle 1$ 与 $\\angle CAB$ 互为邻补角，$\\angle 2$ 与 $\\angle CBA$ 互为邻补角，<br>$\\therefore \\angle 1=180^{\\circ}-\\angle CAB$，$\\angle 2=180^{\\circ}-\\angle CBA$，<br>$\\therefore \\angle 1+\\angle 2=(180^{\\circ}-\\angle CAB)+(180^{\\circ}-\\angle CBA)$<br>=$360^{\\circ}-(\\angle CAB+\\angle CBA)$<br>=$360^{\\circ}-90^{\\circ}$<br>=$270^{\\circ}$．故答案为：270．"
   },
   {
     "id": "ch13_3_1_l1_g_q16",
@@ -100333,7 +100333,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$110$",
     "analysis": "本题主要考查三角形的内角和定理及角平分线的定义，在$\\triangle ABC$中由内角和定理得出$\\angle ACB$度数，根据角平分线定义知$\\angle ACD$，最后在$\\triangle ADC$中，由内角和定理可得答案．",
-    "detail": "解：∵$\\angle A=40^{\\circ}$，$\\angle B=80^{\\circ}$，<br>∴$\\angle ACB=180^{\\circ}-\\angle A-\\angle B=180^{\\circ}-80^{\\circ}-40^{\\circ}=60^{\\circ}$，<br>∵$CD$平分$\\angle ACB$，<br>∴$\\angle ACD=\\frac{1}{2}\\angle ACB=30^{\\circ}$，<br>∴$\\angle ADC=180^{\\circ}-\\angle A-\\angle ACD=180^{\\circ}-40^{\\circ}-30^{\\circ}=110^{\\circ}$．<br>故答案为：$110^{\\circ}$．"
+    "detail": "解：∵$\\angle A=40^{\\circ}$，$\\angle B=80^{\\circ}$，<br>∴$\\angle ACB=180^{\\circ}-\\angle A-\\angle B=180^{\\circ}-80^{\\circ}-40^{\\circ}=60^{\\circ}$，<br>∵$CD$平分$\\angle ACB$，<br>∴$\\angle ACD=\\frac{1}{2}\\angle ACB=30^{\\circ}$，<br>∴$\\angle ADC=180^{\\circ}-\\angle A-\\angle ACD=180^{\\circ}-40^{\\circ}-30^{\\circ}=110^{\\circ}$．<br>故答案为：$110$．"
   },
   {
     "id": "ch13_3_1_l1_g_q18",
@@ -100350,7 +100350,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$15^{\\circ}$",
     "analysis": "本题主要考查三角形内角和以及角平分线，分别求得$\\angle DAC$和$\\angle EAC$的度数，即可求得答案．",
-    "detail": "∵$AD$是$BC$边上的高，<br>∴$\\angle ADC=90^{\\circ}$．<br>在$Rt\\triangle ACD$中，$\\angle C=80^{\\circ}$，<br>∴$\\angle DAC=90^{\\circ}-\\angle C=90^{\\circ}-80^{\\circ}=10^{\\circ}$．<br>在$\\triangle ABC$中，<br>∵$\\angle B=50^{\\circ}$，$\\angle C=80^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle B-\\angle C=180^{\\circ}-80^{\\circ}-50^{\\circ}=50^{\\circ}$．<br>∵$AE$是$\\angle BAC$的角平分线，<br>∴$\\angle EAC=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 50^{\\circ}=25^{\\circ}$．<br>∴$\\angle EAD=\\angle EAC-\\angle DAC=25^{\\circ}-10^{\\circ}=15^{\\circ}$．"
+    "detail": "解：∵$AD$是$BC$边上的高，<br>∴$\\angle ADC=90^{\\circ}$．<br>在$Rt\\triangle ACD$中，$\\angle C=80^{\\circ}$，<br>∴$\\angle DAC=90^{\\circ}-\\angle C=90^{\\circ}-80^{\\circ}=10^{\\circ}$．<br>在$\\triangle ABC$中，<br>∵$\\angle B=50^{\\circ}$，$\\angle C=80^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle B-\\angle C=180^{\\circ}-80^{\\circ}-50^{\\circ}=50^{\\circ}$．<br>∵$AE$是$\\angle BAC$的角平分线，<br>∴$\\angle EAC=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 50^{\\circ}=25^{\\circ}$．<br>∴$\\angle EAD=\\angle EAC-\\angle DAC=25^{\\circ}-10^{\\circ}=15^{\\circ}$．"
   },
   {
     "id": "ch13_3_1_l1_g_q19",
@@ -100644,8 +100644,8 @@ window.QUESTION_BANK = [
     "stem": "如图，已知$AD$是$\\triangle ABC$的角平分线，$CE$是$\\triangle ABC$的高，$\\angle ACE=20^{\\circ}$，$\\angle B=50^{\\circ}$，$\\angle ADC$= ______ ．<br><img src=\"assets/images/ch13_3_1_l1_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$85^{\\circ}$",
-    "analysis": "由直角三角形两个锐角互余得出$\\angle CAE=90-\\angle ACE=70^{\\circ}$，$\\angle BCE=90^{\\circ}-\\angle B=40^{\\circ}$，得到$\\angle ACD=\\angle ACE+\\angle BCE=60^{\\circ}$，由角平分线的定义得出$\\angle CAD=\\frac{1}{2}\\angle BAC=35^{\\circ}$，最后由三角形内角和定理即可得出$\\angle ADC=180^{\\circ}-\\angle CAD-\\angle ACD=85^{\\circ}$．",
-    "detail": "解：∵$CE$是$\\triangle ABC$的高，$\\angle ACE=20^{\\circ}$，$\\angle B=50^{\\circ}$，<br>∴$\\angle CAE=90-\\angle ACE=70^{\\circ}$，$\\angle BCE=90^{\\circ}-\\angle B=40^{\\circ}$，<br>∴$\\angle ACD=\\angle ACE+\\angle BCE=60^{\\circ}$，<br>∵$AD$是$\\triangle ABC$的角平分线，<br>∴$\\angle CAD=\\frac{1}{2}\\angle BAC=35^{\\circ}$，<br>∴$\\angle ADC=180^{\\circ}-\\angle CAD-\\angle ACD=85^{\\circ}$．故答案为：$85^{\\circ}$．"
+    "analysis": "由直角三角形两个锐角互余得出$\\angle CAE=90^{\\circ}-\\angle ACE=70^{\\circ}$，$\\angle BCE=90^{\\circ}-\\angle B=40^{\\circ}$，得到$\\angle ACD=\\angle ACE+\\angle BCE=60^{\\circ}$，由角平分线的定义得出$\\angle CAD=\\frac{1}{2}\\angle BAC=35^{\\circ}$，最后由三角形内角和定理即可得出$\\angle ADC=180^{\\circ}-\\angle CAD-\\angle ACD=85^{\\circ}$．",
+    "detail": "解：∵$CE$是$\\triangle ABC$的高，$\\angle ACE=20^{\\circ}$，$\\angle B=50^{\\circ}$，<br>∴$\\angle CAE=90^{\\circ}-\\angle ACE=70^{\\circ}$，$\\angle BCE=90^{\\circ}-\\angle B=40^{\\circ}$，<br>∴$\\angle ACD=\\angle ACE+\\angle BCE=60^{\\circ}$，<br>∵$AD$是$\\triangle ABC$的角平分线，<br>∴$\\angle CAD=\\frac{1}{2}\\angle BAC=35^{\\circ}$，<br>∴$\\angle ADC=180^{\\circ}-\\angle CAD-\\angle ACD=85^{\\circ}$．故答案为：$85^{\\circ}$．"
   },
   {
     "id": "ch13_3_1_l1_t_q11",
@@ -100747,7 +100747,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "3；2或$\\frac{1}{2}$",
     "analysis": "①当$\\angle ACE=45^{\\circ}$时， 分$CE$在$AC$左侧和$CE$在$AC$右侧两种情况，分别计算出$\\angle BCD$和$\\angle ACE$的度数，代入$\\angle BCD=k\\angle ACE$计算k值；<br>②当$CD\\parallel AB$，分$CE$在$BC$上方和$CE$在$BC$下方两种情况，利用平行线的性质求出$\\angle ACD$的度数，即可求出$\\angle BCD$与$\\angle ACE$的度数，代入$\\angle BCD=k\\angle ACE$计算k值．",
-    "detail": "解：由题可知$\\angle ACB=\\angle DCE=90^{\\circ}$．<br>①当$\\angle ACE=45^{\\circ}$时，<br>$CE$在$AC$左侧时，如图所示<br><img src=\"assets/images/ch13_3_1_l1_t_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\therefore \\angle ACD=\\angle DCE-\\angle ACE=45^{\\circ}$．<br>$\\therefore \\angle BCD=\\angle ACB+\\angle ACD=135^{\\circ}$．<br>$\\because \\angle BCD=k\\angle ACE$，<br>$\\therefore 135^{\\circ}=k45^{\\circ}$，解得$k=3$．<br>$CE$在$AC$右侧时，如图所示<br><img src=\"assets/images/ch13_3_1_l1_t_q16_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ACB+\\angle ACE+\\angle DCE+\\angle BCD=360^{\\circ}$，<br>$\\therefore \\angle BCD=360^{\\circ}-\\angle ACB-\\angle ACE-\\angle DCE=360^{\\circ}-90^{\\circ}-45^{\\circ}-90^{\\circ}=135^{\\circ}$．<br>$\\because \\angle BCD=k\\angle ACE$，<br>$\\therefore 135^{\\circ}=k45^{\\circ}$，解得$k=3$．<br>②当$CD\\parallel AB$时，<br>$CE$在$BC$上方时，如图<br><img src=\"assets/images/ch13_3_1_l1_t_q16_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\therefore \\angle A=\\angle ACD=30^{\\circ}$．<br>$\\therefore \\angle BCD=\\angle ACB+\\angle ACD=120^{\\circ}$，$\\angle ACE=\\angle DCE-\\angle ACD=60^{\\circ}$．<br>$\\because \\angle BCD=k\\angle ACE$，<br>$\\therefore 120^{\\circ}=k60^{\\circ}$，解得$k=2$．<br>$CE$在$BC$下方时，如图<br><img src=\"assets/images/ch13_3_1_l1_t_q16_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ACB=90^{\\circ}$，$\\angle A=30^{\\circ}$，<br>$\\therefore \\angle B=180^{\\circ}-\\angle ACB-\\angle A=60^{\\circ}$．<br>$\\because CD\\parallel AB$，<br>$\\therefore \\angle B=\\angle BCD=60^{\\circ}$．<br>$\\because \\angle ACB+\\angle ACE+\\angle DCE+\\angle BCD=360^{\\circ}$，<br>$\\therefore \\angle ACE=360^{\\circ}-\\angle ACB-\\angle DCE-\\angle BCD=360^{\\circ}-90^{\\circ}-90^{\\circ}-60^{\\circ}=120^{\\circ}$．<br>$\\because \\angle BCD=k\\angle ACE$，<br>$\\therefore 60^{\\circ}=k120^{\\circ}$，解得$k=\\frac{1}{2}$．故答案为：3 ______ 2或$\\frac{1}{2}$．"
+    "detail": "解：由题可知$\\angle ACB=\\angle DCE=90^{\\circ}$．<br>①当$\\angle ACE=45^{\\circ}$时，<br>$CE$在$AC$左侧时，如图所示<br><img src=\"assets/images/ch13_3_1_l1_t_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\therefore \\angle ACD=\\angle DCE-\\angle ACE=45^{\\circ}$．<br>$\\therefore \\angle BCD=\\angle ACB+\\angle ACD=135^{\\circ}$．<br>$\\because \\angle BCD=k\\angle ACE$，<br>$\\therefore 135^{\\circ}=45^{\\circ}k$，解得$k=3$．<br>$CE$在$AC$右侧时，如图所示<br><img src=\"assets/images/ch13_3_1_l1_t_q16_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ACB+\\angle ACE+\\angle DCE+\\angle BCD=360^{\\circ}$，<br>$\\therefore \\angle BCD=360^{\\circ}-\\angle ACB-\\angle ACE-\\angle DCE=360^{\\circ}-90^{\\circ}-45^{\\circ}-90^{\\circ}=135^{\\circ}$．<br>$\\because \\angle BCD=k\\angle ACE$，<br>$\\therefore 135^{\\circ}=45^{\\circ}k$，解得$k=3$．<br>②当$CD\\parallel AB$时，<br>$CE$在$BC$上方时，如图<br><img src=\"assets/images/ch13_3_1_l1_t_q16_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\therefore \\angle A=\\angle ACD=30^{\\circ}$．<br>$\\therefore \\angle BCD=\\angle ACB+\\angle ACD=120^{\\circ}$，$\\angle ACE=\\angle DCE-\\angle ACD=60^{\\circ}$．<br>$\\because \\angle BCD=k\\angle ACE$，<br>$\\therefore 120^{\\circ}=60^{\\circ}k$，解得$k=2$．<br>$CE$在$BC$下方时，如图<br><img src=\"assets/images/ch13_3_1_l1_t_q16_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ACB=90^{\\circ}$，$\\angle A=30^{\\circ}$，<br>$\\therefore \\angle B=180^{\\circ}-\\angle ACB-\\angle A=60^{\\circ}$．<br>$\\because CD\\parallel AB$，<br>$\\therefore \\angle B=\\angle BCD=60^{\\circ}$．<br>$\\because \\angle ACB+\\angle ACE+\\angle DCE+\\angle BCD=360^{\\circ}$，<br>$\\therefore \\angle ACE=360^{\\circ}-\\angle ACB-\\angle DCE-\\angle BCD=360^{\\circ}-90^{\\circ}-90^{\\circ}-60^{\\circ}=120^{\\circ}$．<br>$\\because \\angle BCD=k\\angle ACE$，<br>$\\therefore 60^{\\circ}=120^{\\circ}k$，解得$k=\\frac{1}{2}$．故答案为：3；2或$\\frac{1}{2}$．"
   },
   {
     "id": "ch13_3_1_l1_t_q17",
@@ -100815,7 +100815,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$\\angle ABE=30^{\\circ}$<br>（2）$\\angle EFD=120^{\\circ}$",
     "analysis": "（1）根据三角形内角和可得$\\angle BAC=180^{\\circ}-\\angle ABC-\\angle C=60^{\\circ}$，然后可得$\\angle AEB=90^{\\circ}$，进而根据三角形内角和可进行求解；<br>（2）由题意易得$\\angle BAD=\\frac{1}{2}\\angle BAC=30^{\\circ}$，然后根据三角形内角和及对顶角相等可进行求解．",
-    "detail": "（1）解：∵$\\angle ABC=48^{\\circ},C=72^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle ABC-\\angle C=60^{\\circ}$，<br>∵$BE\\perp AC$，<br>∴$\\angle AEB=90^{\\circ}$，<br>∴$\\angle ABE=180^{\\circ}-\\angle AEB-\\angle BAC=30^{\\circ}$；<br>（2）解：∵$\\angle BAC=60^{\\circ}$，$AD$是$\\angle BAC$的角平分线，<br>∴$\\angle BAD=\\frac{1}{2}\\angle BAC=30^{\\circ}$，<br>∴$\\angle AFB=180^{\\circ}-\\angle BAD-\\angle ABE=120^{\\circ}=\\angle EFD$．"
+    "detail": "（1）解：∵$\\angle ABC=48^{\\circ},\\angle C=72^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle ABC-\\angle C=60^{\\circ}$，<br>∵$BE\\perp AC$，<br>∴$\\angle AEB=90^{\\circ}$，<br>∴$\\angle ABE=180^{\\circ}-\\angle AEB-\\angle BAC=30^{\\circ}$；<br>（2）解：∵$\\angle BAC=60^{\\circ}$，$AD$是$\\angle BAC$的角平分线，<br>∴$\\angle BAD=\\frac{1}{2}\\angle BAC=30^{\\circ}$，<br>∴$\\angle AFB=180^{\\circ}-\\angle BAD-\\angle ABE=120^{\\circ}=\\angle EFD$．"
   },
   {
     "id": "ch13_3_1_l1_t_q21",
@@ -100989,7 +100989,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据平行线的性质求角的度数、直角三角形的两个锐角互余",
     "chapter": "13.3.1 三角形的内角（第2课时）",
-    "stem": "如图，$AB\\parallel CD$，过点B作$BE\\perp DF$于B，$\\angle \\alpha =38^{\\circ}$，则$\\angle \\beta $的度数为（　　）<br><img src=\"assets/images/ch13_3_1_l2_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$AB\\parallel DE$，过点B作$BE\\perp DF$于B，$\\angle \\alpha =38^{\\circ}$，则$\\angle \\beta $的度数为（　　）<br><img src=\"assets/images/ch13_3_1_l2_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $62^{\\circ}$",
       "B. $52^{\\circ}$",
@@ -100998,7 +100998,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据互余得出$\\angle BDE$的度数，进而利用两直线平行，同位角相等解答即可；<br>此题考查平行线的性质，直角三角形的两个锐角互余，关键是利用两直线平行，同位角相等解答．",
-    "detail": "解：$\\because BE\\perp DF$于B，$\\angle \\alpha =38^{\\circ}$，<br>$\\therefore \\angle EBD=90^{\\circ},\\angle BDE=90^{\\circ}-38^{\\circ}=52^{\\circ}$，<br>$\\because AB\\parallel CD$，<br>$\\therefore \\angle \\beta =\\angle BDE=52^{\\circ}$，<br>故选：B．"
+    "detail": "解：$\\because BE\\perp DF$于B，$\\angle \\alpha =38^{\\circ}$，<br>$\\therefore \\angle EBD=90^{\\circ},\\angle BDE=90^{\\circ}-38^{\\circ}=52^{\\circ}$，<br>$\\because AB\\parallel DE$，<br>$\\therefore \\angle \\beta =\\angle BDE=52^{\\circ}$，<br>故选：B．"
   },
   {
     "id": "ch13_3_1_l2_b_q7",
@@ -101086,7 +101086,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了三角形的高，直角三角形两锐角互余，三角形内角和定理，分$\\triangle ABC$为锐角三角形和钝角三角形两种情况解答即可求解，运用分类讨论思想解答是解题的关键．",
-    "detail": "解：如图$1$，当$\\triangle ABC$为锐角三角形时，<br>∵$AD$为边$BC$上的高，<br>∴$\\angle ADC=90^{\\circ}$，<br>∴$\\angle C=90^{\\circ}-\\angle CAD=90^{\\circ}-30^{\\circ}=60^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle ABC-\\angle C=180^{\\circ}-40^{\\circ}-60^{\\circ}=80^{\\circ}$；<br>如图$2$，当$\\triangle ABC$为钝角三角形时，<br>∵$AD$为边$BC$上的高，<br>∴$\\angle ADB=90^{\\circ}$，<br>∴$\\angle BAD=90^{\\circ}-\\angle ABC=90^{\\circ}-40^{\\circ}=50^{\\circ}$，<br>∴$\\angle BAC=\\angle BAD-\\angle CAD=50^{\\circ}-30^{\\circ}=20^{\\circ}$；<br>综上，$\\angle BAC$的度数是$20^{\\circ}$或$80^{\\circ}$，<br>故选：$C$．<br><img src=\"assets/images/ch13_3_1_l2_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：C．"
+    "detail": "解：如图$1$，当$\\triangle ABC$为锐角三角形时，<br>∵$AD$为边$BC$上的高，<br>∴$\\angle ADC=90^{\\circ}$，<br>∴$\\angle C=90^{\\circ}-\\angle CAD=90^{\\circ}-30^{\\circ}=60^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle ABC-\\angle C=180^{\\circ}-40^{\\circ}-60^{\\circ}=80^{\\circ}$；<br>如图$2$，当$\\triangle ABC$为钝角三角形时，<br>∵$AD$为边$BC$上的高，<br>∴$\\angle ADB=90^{\\circ}$，<br>∴$\\angle BAD=90^{\\circ}-\\angle ABC=90^{\\circ}-40^{\\circ}=50^{\\circ}$，<br>∴$\\angle BAC=\\angle BAD-\\angle CAD=50^{\\circ}-30^{\\circ}=20^{\\circ}$；<br>综上，$\\angle BAC$的度数是$20^{\\circ}$或$80^{\\circ}$，<br><img src=\"assets/images/ch13_3_1_l2_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：C．"
   },
   {
     "id": "ch13_3_1_l2_b_q11",
@@ -101103,7 +101103,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "54",
     "analysis": "本题主要考查了三角形的内角和定理及直角三角形的两锐角互余，熟练掌握三角形的内角和定理是解题的关键．由三角形的内角和定理及$\\angle C=\\angle ABC=2\\angle A,$得$\\angle A=36^{\\circ}$．进而利用直角三角形的性质即可得解．",
-    "detail": "解∶$\\because \\angle C=\\angle ABC=2\\angle A,$<br>$\\therefore \\angle C+\\angle ABC+\\angle A=5\\angle A=180^{\\circ},$<br>$\\therefore \\angle A=36^{\\circ}$．<br>又$\\because BD$是$AC$边上的高，<br>$\\therefore \\angle ADB=90^{\\circ}$，<br>∴$\\angle ABD=90^{\\circ}-\\angle A=90^{\\circ}-36^{\\circ}=54^{\\circ}$，<br>故答案为：54．"
+    "detail": "解：$\\because \\angle C=\\angle ABC=2\\angle A,$<br>$\\therefore \\angle C+\\angle ABC+\\angle A=5\\angle A=180^{\\circ},$<br>$\\therefore \\angle A=36^{\\circ}$．<br>又$\\because BD$是$AC$边上的高，<br>$\\therefore \\angle ADB=90^{\\circ}$，<br>∴$\\angle ABD=90^{\\circ}-\\angle A=90^{\\circ}-36^{\\circ}=54^{\\circ}$，<br>故答案为：54．"
   },
   {
     "id": "ch13_3_1_l2_b_q12",
@@ -101153,7 +101153,7 @@ window.QUESTION_BANK = [
     "stem": "如图，D是$\\triangle ABC$边$BC$的延长线上一点，过点D作$DE\\perp AB$于点E，交$AC$于点F，已知$\\angle D=38^{\\circ}$，$\\angle FCD=72^{\\circ}$，则$\\angle A$的度数为 ______ ．<br><img src=\"assets/images/ch13_3_1_l2_b_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$20^{\\circ}$",
-    "analysis": "本题主要考查了三角形内角和、直角三角形的性质、对顶角相等等知识点，灵活运用三角形内角和定理成为解题的关键．<br>在$\\triangle CFD$中运用勾股定理可得$\\angle CFD=70^{\\circ}$，再根据对顶角相等可得$\\angle AFE=\\angle CFD=70^{\\circ}$，最后根据直角三角形两锐角互余求解即可．",
+    "analysis": "本题主要考查了三角形内角和、直角三角形的性质、对顶角相等等知识点，灵活运用三角形内角和定理成为解题的关键．<br>在$\\triangle CFD$中运用三角形内角和定理可得$\\angle CFD=70^{\\circ}$，再根据对顶角相等可得$\\angle AFE=\\angle CFD=70^{\\circ}$，最后根据直角三角形两锐角互余求解即可．",
     "detail": "解：∵$\\angle D=38^{\\circ}$，$\\angle FCD=72^{\\circ}$，<br>∴$\\angle CFD=180^{\\circ}-\\angle D-\\angle FCD=70^{\\circ}$，<br>∴$\\angle AFE=\\angle CFD=70^{\\circ}$，<br>∵$DE\\perp AB$，<br>∴$\\angle AEF=90^{\\circ}$，<br>∴$\\angle A=90^{\\circ}-\\angle AFE=20^{\\circ}$．<br>故答案为：$20^{\\circ}$．"
   },
   {
@@ -101221,7 +101221,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$AD\\perp BC$于点$D$，$AE$平分$\\angle BAC$交$BC$于点$E$．<br><img src=\"assets/images/ch13_3_1_l2_b_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$\\angle B=70^{\\circ}$，$\\angle C=30^{\\circ}$，求$\\angle DAE$的度数；<br>（2）若$\\angle B-\\angle C=40^{\\circ}$，求$\\angle DAE$的度数．",
     "options": [],
     "answer": "（1）$20^{\\circ}$<br>（2）$20^{\\circ}$",
-    "analysis": "本题主要考查了三角形内角和定理，角平分线的定义．<br>（1）先由三角形内角和定理求出$\\angle BAC=80^{\\circ}$，再由角平分线的定义得到$\\angle CAE=40^{\\circ}$，由垂线的定义得到$\\angle BAD=90^{\\circ}$，则$\\angle DAB=90^{\\circ}-\\angle B=20^{\\circ}$，根据$\\angle DAE=\\angle BAE-\\angle DAB$即可解题；<br>（2）仿照（1）的步骤求解即可．",
+    "analysis": "本题主要考查了三角形内角和定理，角平分线的定义．<br>（1）先由三角形内角和定理求出$\\angle BAC=80^{\\circ}$，再由角平分线的定义得到$\\angle CAE=40^{\\circ}$，由垂线的定义得到$\\angle BDA=90^{\\circ}$，则$\\angle DAB=90^{\\circ}-\\angle B=20^{\\circ}$，根据$\\angle DAE=\\angle BAE-\\angle DAB$即可解题；<br>（2）仿照（1）的步骤求解即可．",
     "detail": "（1）解：∵$\\angle B=70^{\\circ}$，$\\angle C=30^{\\circ},$<br>∴$\\angle BAC=180^{\\circ}-\\angle B-\\angle C=180^{\\circ}-70^{\\circ}-30^{\\circ}=80^{\\circ}$，<br>∵$AE$平分$\\angle BAC$，<br>∴$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 80^{\\circ}=40^{\\circ}$；<br>∵$AD\\perp BC$，<br>∴$\\angle BDA=90^{\\circ}$，<br>∴$\\angle DAB=90^{\\circ}-\\angle B=90^{\\circ}-70^{\\circ}=20^{\\circ}$，<br>∴$\\angle DAE=\\angle BAE-\\angle DAB=40^{\\circ}-20^{\\circ}=20^{\\circ}$；<br>（2）解：∵$AE$平分$\\angle BAC$，<br>∴$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}(180^{\\circ}-\\angle B-\\angle C)$，<br>∵$\\angle BAD=90^{\\circ}-\\angle B$，<br>∴$\\angle DAE=\\angle BAE-\\angle BAD=\\frac{1}{2}(180^{\\circ}-\\angle B-\\angle C)-(90^{\\circ}-\\angle B)=\\frac{1}{2}(\\angle B-\\angle C)$，<br>∵$\\angle B-\\angle C=40^{\\circ}$，<br>∴$\\angle DAE=\\frac{1}{2}\\times 40^{\\circ}=20^{\\circ}$．"
   },
   {
@@ -101282,8 +101282,8 @@ window.QUESTION_BANK = [
       "D. $\\angle A=2\\angle B=3\\angle C$"
     ],
     "answer": "D",
-    "analysis": "本题考据三角形的内角和定理和直角三角形的两锐角互余，解题的关键是掌握三角形内角和为$180^{\\circ}$．根据三角形内角和等于$180^{\\circ}$，即可得到$\\angle C$或$\\angle A+\\angle B$的度数，进而得出结论．",
-    "detail": "若$\\angle A=90^{\\circ}-\\angle B$，则$\\angle A+\\angle B=90^{\\circ}$，<br>能确定$\\triangle ABC$是直角三角形，故A不符合题意；<br>若$\\angle A-\\angle B=\\angle C$，则$2\\angle A=180^{\\circ}$，<br>∴$\\angle A=90^{\\circ}$，能确定$\\triangle ABC$是直角三角形，故B不符合题意；<br>若$\\angle A:\\angle B:\\angle C=1:2:3$，则$\\angle C=180^{\\circ}\\times \\frac{3}{6}=90^{\\circ}$，<br>能确定$\\triangle ABC$是直角三角形，故C不符合题意；<br>若$\\angle A=2\\angle B=3\\angle C$，<br>∴$\\angle B=\\frac{1}{2}\\angle A, \\angle C=\\frac{1}{3}\\angle A$，<br>由三角形内角和定理$\\angle A+\\angle B+\\angle C=180^{\\circ}$，<br>可得$\\angle A+\\frac{1}{2}\\angle A+\\frac{1}{3}\\angle A=180^{\\circ}$，解得$\\angle A=\\frac{1080^{\\circ}}{11}\\neq 90^{\\circ}$，<br>∴$\\triangle ABC$不是直角三角形，故D不符合题意．<br>故选：D．"
+    "analysis": "本题考查三角形的内角和定理和直角三角形的两锐角互余，解题的关键是掌握三角形内角和为$180^{\\circ}$．根据三角形内角和等于$180^{\\circ}$，即可得到$\\angle C$或$\\angle A+\\angle B$的度数，进而得出结论．",
+    "detail": "解：若$\\angle A=90^{\\circ}-\\angle B$，则$\\angle A+\\angle B=90^{\\circ}$，<br>能确定$\\triangle ABC$是直角三角形，故A不符合题意；<br>若$\\angle A-\\angle B=\\angle C$，则$2\\angle A=180^{\\circ}$，<br>∴$\\angle A=90^{\\circ}$，能确定$\\triangle ABC$是直角三角形，故B不符合题意；<br>若$\\angle A:\\angle B:\\angle C=1:2:3$，则$\\angle C=180^{\\circ}\\times \\frac{3}{6}=90^{\\circ}$，<br>能确定$\\triangle ABC$是直角三角形，故C不符合题意；<br>若$\\angle A=2\\angle B=3\\angle C$，<br>∴$\\angle B=\\frac{1}{2}\\angle A, \\angle C=\\frac{1}{3}\\angle A$，<br>由三角形内角和定理$\\angle A+\\angle B+\\angle C=180^{\\circ}$，<br>可得$\\angle A+\\frac{1}{2}\\angle A+\\frac{1}{3}\\angle A=180^{\\circ}$，解得$\\angle A=\\frac{1080^{\\circ}}{11}\\neq 90^{\\circ}$，<br>∴$\\triangle ABC$不是直角三角形，故D符合题意．<br>故选：D．"
   },
   {
     "id": "ch13_3_1_l2_b_q22",
@@ -101305,7 +101305,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题主要考查了三角形的内角和定理，直角三角形的性质等知识点，根据直角三角形的判定方法对各个选项进行分析判定即可得解，熟练掌握三角形的内角和定理，直角三角形的性质是解决此题的关键．",
-    "detail": "解：①∵$\\angle A=\\angle C-\\angle B$，则$2\\angle C=180^{\\circ}$，$\\angle C=90^{\\circ}$，∴$\\triangle ABC$是直角三角形，符合题意；<br>②∵$\\angle A=\\frac{1}{2}\\angle B=\\frac{1}{3}\\angle C$，设$\\angle A=x$，则$x+2x+3x=180$，$x=30^{\\circ}$，$\\angle C=30^{\\circ}\\times 3=90^{\\circ}$，∴$\\triangle ABC$是直角三角形，符合题意；<br>③∵$\\angle A=90^{\\circ}-\\angle B$，∴$\\angle A+\\angle B=90^{\\circ}$，则$\\angle C=180^{\\circ}-90^{\\circ}=90^{\\circ}$，∴$\\triangle ABC$是直角三角形，符合题意；<br>④∵$\\angle B-\\angle C=90^{\\circ}$，则$\\angle B=90^{\\circ}+\\angle C$，∴$\\triangle ABC$为钝角三角形，不符合题意；<br>∴能确定$\\triangle ABC$为是直角三角形的有①②③，<br>故选：C．"
+    "detail": "解：①∵$\\angle A=\\angle C-\\angle B$，则$2\\angle C=180^{\\circ}$，$\\angle C=90^{\\circ}$，∴$\\triangle ABC$是直角三角形，符合题意；<br>②∵$\\angle A=\\frac{1}{2}\\angle B=\\frac{1}{3}\\angle C$，设$\\angle A=x$，则$x+2x+3x=180^{\\circ}$，$x=30^{\\circ}$，$\\angle C=30^{\\circ}\\times 3=90^{\\circ}$，∴$\\triangle ABC$是直角三角形，符合题意；<br>③∵$\\angle A=90^{\\circ}-\\angle B$，∴$\\angle A+\\angle B=90^{\\circ}$，则$\\angle C=180^{\\circ}-90^{\\circ}=90^{\\circ}$，∴$\\triangle ABC$是直角三角形，符合题意；<br>④∵$\\angle B-\\angle C=90^{\\circ}$，则$\\angle B=90^{\\circ}+\\angle C$，∴$\\triangle ABC$为钝角三角形，不符合题意；<br>∴能确定$\\triangle ABC$是直角三角形的有①②③，<br>故选：C．"
   },
   {
     "id": "ch13_3_1_l2_b_q23",
@@ -101453,8 +101453,8 @@ window.QUESTION_BANK = [
       "D. $58^{\\circ}15'$"
     ],
     "answer": "B",
-    "analysis": "本题考查了平行线的性质、直角三角形的性质；熟练掌握“两直线平行，同为角相等；直角三角形两锐角互余”是解题的关键．根据平行线的性质可得$\\angle 2=\\angle 3$；根据直角三角形的性质即可求解．",
-    "detail": "如图，$\\because l_{1}\\parallel l_{2}$<br>$\\therefore \\angle 2=\\angle 3$，<br>$\\because AB\\perp CD$<br>$\\therefore \\angle 1+\\angle 3=90^{\\circ}$<br>$\\therefore \\angle 2=\\angle 3=90^{\\circ}-\\angle 1=90^{\\circ}-58^{\\circ}15'=31^{\\circ}45'$．<br>故选B．<br><img src=\"assets/images/ch13_3_1_l2_g_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：B．"
+    "analysis": "本题考查了平行线的性质、直角三角形的性质；熟练掌握“两直线平行，同位角相等；直角三角形两锐角互余”是解题的关键．根据平行线的性质可得$\\angle 2=\\angle 3$；根据直角三角形的性质即可求解．",
+    "detail": "解：如图，$\\because l_{1}\\parallel l_{2}$<br>$\\therefore \\angle 2=\\angle 3$，<br>$\\because AB\\perp CD$<br>$\\therefore \\angle 1+\\angle 3=90^{\\circ}$<br>$\\therefore \\angle 2=\\angle 3=90^{\\circ}-\\angle 1=90^{\\circ}-58^{\\circ}15'=31^{\\circ}45'$．<br><br><img src=\"assets/images/ch13_3_1_l2_g_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：B．"
   },
   {
     "id": "ch13_3_1_l2_g_q7",
@@ -101542,7 +101542,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查角平分线的定义、直角三角形的性质、三角形内角和定理及外角性质等知识，解题的关键是灵活运用所学知识解决问题，学会用分类讨论的思想思考问题．先根据角平分线和平角的定义可得：$\\angle MEN=90^{\\circ}$，分4种情况讨论，①当$\\angle MEN=4\\angle M$时，②当$\\angle MEN=4\\angle N$时，③当$\\angle N=4\\angle M$时，④当$\\angle M=4\\angle N$时，根据三角形内角和及外角的性质可得结论．",
-    "detail": "解：$\\because EM$平分$\\angle FEB, EN$平分$\\angle BEG$，<br>$\\therefore \\angle MEB=\\angle FEM, \\angle NEB=\\angle NEG$，<br>$\\therefore \\angle MEB+\\angle NEB=\\frac{1}{2}(\\angle FEB+\\angle BEG)=90^{\\circ}$，<br>$\\therefore \\angle MEN=90^{\\circ}$；<br>①当$\\angle MEN=4\\angle M$时<br>$\\therefore \\angle M=\\frac{1}{4}\\angle MEN=22.5^{\\circ}$，<br>$\\because OM$平分$\\angle BOC$，<br>$\\therefore \\angle MOB=45^{\\circ}$，<br>$\\therefore \\angle MEO=45^{\\circ}-22.5^{\\circ}=22.5^{\\circ}$，<br>$\\therefore \\angle FEO=45^{\\circ}$，<br>$\\therefore \\angle EFO=90^{\\circ}-45^{\\circ}=45^{\\circ}$；<br>②当$\\angle MEN=4\\angle N$时，<br>$\\therefore \\angle N=\\frac{1}{4}\\angle MEN=22.5^{\\circ}$，<br>$\\therefore \\angle M=90^{\\circ}-22.5^{\\circ}=67.5^{\\circ} \\gt 45^{\\circ}$，<br>此种情况不成立；<br>③当$\\angle N=4\\angle M$时，<br>设$\\angle M=x^{\\circ}$，<br>$\\therefore x+4x=90$，<br>$\\therefore x=18^{\\circ}$，<br>$\\therefore \\angle MEO=45^{\\circ}-18^{\\circ}=27^{\\circ}$，<br>$\\therefore \\angle FEO=54^{\\circ}$，<br>$\\therefore \\angle EFO=90^{\\circ}-54^{\\circ}=36^{\\circ}$；<br>④当$\\angle M=4\\angle N$时，<br>设$\\angle N=y^{\\circ}$，<br>$\\therefore y+4y=90$，<br>$\\therefore y=18^{\\circ}$，<br>$\\therefore \\angle M=72^{\\circ} \\gt 45^{\\circ}$<br>此种情况不成立；<br>综上所述，$\\angle EFO$的度数为$36^{\\circ}$或$45^{\\circ}$；<br>故选：A．"
+    "detail": "解：$\\because EM$平分$\\angle FEB, EN$平分$\\angle BEG$，<br>$\\therefore \\angle MEB=\\angle FEM, \\angle NEB=\\angle NEG$，<br>$\\therefore \\angle MEB+\\angle NEB=\\frac{1}{2}(\\angle FEB+\\angle BEG)=90^{\\circ}$，<br>$\\therefore \\angle MEN=90^{\\circ}$；<br>①当$\\angle MEN=4\\angle M$时<br>$\\therefore \\angle M=\\frac{1}{4}\\angle MEN=22.5^{\\circ}$，<br>$\\because OM$平分$\\angle BOC$，<br>$\\therefore \\angle MOB=45^{\\circ}$，<br>$\\therefore \\angle MEO=45^{\\circ}-22.5^{\\circ}=22.5^{\\circ}$，<br>$\\therefore \\angle FEO=45^{\\circ}$，<br>$\\therefore \\angle EFO=90^{\\circ}-45^{\\circ}=45^{\\circ}$；<br>②当$\\angle MEN=4\\angle N$时，<br>$\\therefore \\angle N=\\frac{1}{4}\\angle MEN=22.5^{\\circ}$，<br>$\\therefore \\angle M=90^{\\circ}-22.5^{\\circ}=67.5^{\\circ} \\gt 45^{\\circ}$，<br>此种情况不成立；<br>③当$\\angle N=4\\angle M$时，<br>设$\\angle M=x^{\\circ}$，<br>$\\therefore x+4x=90$，<br>$\\therefore x=18$，<br>$\\therefore \\angle MEO=45^{\\circ}-18^{\\circ}=27^{\\circ}$，<br>$\\therefore \\angle FEO=54^{\\circ}$，<br>$\\therefore \\angle EFO=90^{\\circ}-54^{\\circ}=36^{\\circ}$；<br>④当$\\angle M=4\\angle N$时，<br>设$\\angle N=y^{\\circ}$，<br>$\\therefore y+4y=90$，<br>$\\therefore y=18$，<br>$\\therefore \\angle M=72^{\\circ} \\gt 45^{\\circ}$<br>此种情况不成立；<br>综上所述，$\\angle EFO$的度数为$36^{\\circ}$或$45^{\\circ}$；<br>故选：A．"
   },
   {
     "id": "ch13_3_1_l2_g_q11",
@@ -101635,8 +101635,8 @@ window.QUESTION_BANK = [
     "origNumber": 16,
     "sectionNumber": 39,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "三角板中角度计算问题、直角三角形的两个锐角互余、三角形内角和定理的应用",
     "chapter": "13.3.1 三角形的内角（第2课时）",
@@ -101695,7 +101695,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$\\frac{1}{2}(\\beta -\\alpha )$",
     "analysis": "本题主要考查了三角形内角和定理．根据三角形内角和定理可得$\\angle BAC=180^{\\circ}-\\alpha -\\beta $，再由角平分线的定义可得$\\angle BAD=\\angle CAD=90^{\\circ}-\\frac{1}{2}(\\alpha +\\beta )$，然后根据三角形内角和定理可得$\\angle ADE=90^{\\circ}+\\frac{1}{2}(\\alpha -\\beta )$，再根据$\\angle FEB=90^{\\circ}$，即可求解．",
-    "detail": "解：因为$\\angle B=\\alpha $，$\\angle C=\\beta $，<br>所以$\\angle BAC=180^{\\circ}-\\alpha -\\beta $．<br>因为$AD$平分$\\angle BAC$，<br>所以$\\angle BAD=\\angle CAD=90^{\\circ}-\\frac{1}{2}(\\alpha +\\beta )$，<br>所以$\\angle ADE=180^{\\circ}-\\angle ADB$<br>=$180^{\\circ}-(180^{\\circ}-\\angle B+\\angle BAD)$<br>=$\\angle B+\\angle BAD$<br>=$\\alpha +90^{\\circ}-\\frac{1}{2}(\\alpha +\\beta )$<br>=$90^{\\circ}+\\frac{1}{2}(\\alpha -\\beta )$．<br>因为$FE\\perp BC$，<br>所以$\\angle FEB=90^{\\circ}$，<br>所以$\\angle DFE=90^{\\circ}-\\angle ADE=\\frac{1}{2}(\\beta -\\alpha )$．故答案为：$\\frac{1}{2}(\\beta -\\alpha )$．"
+    "detail": "解：因为$\\angle B=\\alpha $，$\\angle C=\\beta $，<br>所以$\\angle BAC=180^{\\circ}-\\alpha -\\beta $．<br>因为$AD$平分$\\angle BAC$，<br>所以$\\angle BAD=\\angle CAD=90^{\\circ}-\\frac{1}{2}(\\alpha +\\beta )$，<br>所以$\\angle ADE=180^{\\circ}-\\angle ADB$<br>=$180^{\\circ}-(180^{\\circ}-\\angle B-\\angle BAD)$<br>=$\\angle B+\\angle BAD$<br>=$\\alpha +90^{\\circ}-\\frac{1}{2}(\\alpha +\\beta )$<br>=$90^{\\circ}+\\frac{1}{2}(\\alpha -\\beta )$．<br>因为$FE\\perp BC$，<br>所以$\\angle FEB=90^{\\circ}$，<br>所以$\\angle DFE=90^{\\circ}-\\angle ADE=\\frac{1}{2}(\\beta -\\alpha )$．"
   },
   {
     "id": "ch13_3_1_l2_g_q20",
@@ -101761,7 +101761,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题主要考查三角形的内角和定理、直角三角形的定义等知识点，掌握三角形的内角和为$180^{\\circ}$是解题的关键．<br>根据直角三角形的判定方法以及三角形内角和定理逐个判定即可．",
-    "detail": "解：①因为$\\angle A+\\angle C=\\angle B$，则$2\\angle B=180^{\\circ}$，即$\\angle B=90^{\\circ}$，所以$\\triangle ABC$是直角三角形；<br>②因为$\\angle A:\\angle B:\\angle C=2:3:5$，设$\\angle A=2x$，则$2x+3x+5x=180$，解得：$x=18^{\\circ}$，则$\\angle C=18^{\\circ}\\times 5=90^{\\circ}$，所以$\\triangle ABC$是直角三角形；<br>③因为$\\angle A=90^{\\circ}-\\angle B$，即$\\angle A+\\angle B=90^{\\circ}$，则$\\angle C=180^{\\circ}-90^{\\circ}=90^{\\circ}$，所以$\\triangle ABC$是直角三角形；<br>④因为$\\angle A=\\angle B=\\frac{1}{2}\\angle C$，则$\\frac{1}{2}\\angle C+\\frac{1}{2}\\angle C+\\angle C=180^{\\circ}$，解得：$\\angle C=90^{\\circ}$，所以$\\triangle ABC$是直角三角形．<br>所以能确定△ABC是直角三角形的有①②③④，共4个．<br>故选：D．"
+    "detail": "解：①因为$\\angle A+\\angle C=\\angle B$，则$2\\angle B=180^{\\circ}$，即$\\angle B=90^{\\circ}$，所以$\\triangle ABC$是直角三角形；<br>②因为$\\angle A:\\angle B:\\angle C=2:3:5$，设$\\angle A=2x$，则$2x+3x+5x=180^{\\circ}$，解得：$x=18^{\\circ}$，则$\\angle C=18^{\\circ}\\times 5=90^{\\circ}$，所以$\\triangle ABC$是直角三角形；<br>③因为$\\angle A=90^{\\circ}-\\angle B$，即$\\angle A+\\angle B=90^{\\circ}$，则$\\angle C=180^{\\circ}-90^{\\circ}=90^{\\circ}$，所以$\\triangle ABC$是直角三角形；<br>④因为$\\angle A=\\angle B=\\frac{1}{2}\\angle C$，则$\\frac{1}{2}\\angle C+\\frac{1}{2}\\angle C+\\angle C=180^{\\circ}$，解得：$\\angle C=90^{\\circ}$，所以$\\triangle ABC$是直角三角形．<br>所以能确定△ABC是直角三角形的有①②③④，共4个．<br>故选：D．"
   },
   {
     "id": "ch13_3_1_l2_g_q23",
@@ -101776,7 +101776,7 @@ window.QUESTION_BANK = [
     "chapter": "13.3.1 三角形的内角（第2课时）",
     "stem": "（$1$）如图①，在$Rt\\triangle ABC$中，$\\angle ACB=90^{\\circ}$，$CD\\perp AB$，垂足为$D$，$\\angle ACD$___________$\\angle B$．（填“$\\gt$”“=”或“$\\lt$”）<br>（$2$）如图②，在$Rt\\triangle ABC$中，$\\angle C=90^{\\circ}$，点$D、E$分别在$AC、AB$上，且$\\angle ADE=\\angle B$，$\\triangle ADE$的形状是___________．<br>（$3$）如图③，在$Rt\\triangle ABC$和$Rt\\triangle DBE$中，$\\angle C=90^{\\circ}$，$\\angle E=90^{\\circ}$，$AB\\perp BD$，点$C、B、E$在同一直线上，$\\angle A$与$\\angle D$的关系是___________．<br><img src=\"assets/images/ch13_3_1_l2_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "（$1$）=；（$2$）直角三角形；（$2$）$\\angle A+\\angle D=90^{\\circ}$",
+    "answer": "（$1$）=；（$2$）直角三角形；（$3$）$\\angle A+\\angle D=90^{\\circ}$",
     "analysis": "（$1$）利用余角性质即可求解；<br>（$2$）由直角三角形两锐角互余可得$\\angle A+\\angle B=90^{\\circ}$，即得$\\angle A+\\angle ADE=90^{\\circ}$，据此即可求解；<br>（$3$）利用余角性质可得$\\angle A=\\angle DBE$，再根据直角三角形两锐角互余即可求解；<br>本题考查了余角性质，直角三角形的性质，掌握以上知识点是解题的关键．",
     "detail": "解：（$1$）∵在$Rt\\triangle ABC$中，$\\angle ACB=90^{\\circ}$，$CD\\perp AB$，<br>∴$\\angle ACD+\\angle A=\\angle B+\\angle A=90^{\\circ}$，<br>∴$\\angle ACD=\\angle B$，<br>故答案为：=；<br>（$2$）∵在$Rt\\triangle ABC$中，$\\angle C=90^{\\circ}$，<br>∴$\\angle A+\\angle B=90^{\\circ}$，<br>∵$\\angle ADE=\\angle B$，<br>∴$\\angle A+\\angle ADE=90^{\\circ}$，<br>∴$\\angle AED=90^{\\circ}$，<br>∴$\\triangle ADE$是直角三角形，<br>故答案为：直角三角形；<br>（$3$）在$Rt\\triangle ABC$和$Rt\\triangle DBE$中，∵$\\angle C=90^{\\circ}$，$\\angle E=90^{\\circ}$，<br>∴$\\angle ABC+\\angle A=90^{\\circ}$，$\\angle DBE+\\angle D=90^{\\circ}$，<br>∵$AB\\perp BD$，<br>∴$\\angle ABD=90^{\\circ}$，<br>∴$\\angle ABC+\\angle DBE=90^{\\circ}$，<br>∴$\\angle A=\\angle DBE$，<br>∴$\\angle A+\\angle D=90^{\\circ}$，<br>故答案为：$\\angle A+\\angle D=90^{\\circ}$．"
   },
@@ -101821,8 +101821,8 @@ window.QUESTION_BANK = [
       "D. $75^{\\circ}$"
     ],
     "answer": "D",
-    "analysis": "本题主要考查了三角形内角和定理，由已知条件可得出$\\angle ABC=30^{\\circ}\\angle 1=105^{\\circ}$，由直角三角形两锐角互余以及平角的定义可得出$\\angle BAC=60^{\\circ}$，$\\angle 3=45^{\\circ}$，再由三角形三角和定理可得出$\\angle 4=45^{\\circ}$，最后根据平角的定义可求出$\\angle 2$．",
-    "detail": "解：∵$\\angle ABC=30^{\\circ}\\angle 1=105^{\\circ}$，<br>∴$\\angle BAC=90^{\\circ}-30^{\\circ}=60^{\\circ}$，$\\angle 3=180^{\\circ}-\\angle ABC-\\angle 1=180^{\\circ}-30^{\\circ}-105^{\\circ}=45^{\\circ}$，<br>∴$\\angle 4=180^{\\circ}-90^{\\circ}-45^{\\circ}=45^{\\circ}$，<br>∴$\\angle 2=180^{\\circ}-45^{\\circ}-60^{\\circ}=75^{\\circ}$，<br>故选 D．<br><img src=\"assets/images/ch13_3_1_l2_t_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   故选：D．"
+    "analysis": "本题主要考查了三角形内角和定理，由已知条件可得出$\\angle ABC=30^{\\circ}$，$\\angle 1=105^{\\circ}$，由直角三角形两锐角互余以及平角的定义可得出$\\angle BAC=60^{\\circ}$，$\\angle 3=45^{\\circ}$，再由三角形内角和定理可得出$\\angle 4=45^{\\circ}$，最后根据平角的定义可求出$\\angle 2$．",
+    "detail": "解：∵$\\angle ABC=30^{\\circ}$，$\\angle 1=105^{\\circ}$，<br>∴$\\angle BAC=90^{\\circ}-30^{\\circ}=60^{\\circ}$，$\\angle 3=180^{\\circ}-\\angle ABC-\\angle 1=180^{\\circ}-30^{\\circ}-105^{\\circ}=45^{\\circ}$，<br>∴$\\angle 4=180^{\\circ}-90^{\\circ}-45^{\\circ}=45^{\\circ}$，<br>∴$\\angle 2=180^{\\circ}-45^{\\circ}-60^{\\circ}=75^{\\circ}$，<br><img src=\"assets/images/ch13_3_1_l2_t_q2_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：D．"
   },
   {
     "id": "ch13_3_1_l2_t_q3",
@@ -101844,7 +101844,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了直角三角形两个锐角互余，先得出$\\angle 1=\\angle 2=35^{\\circ}$，结合$\\angle 3+\\angle 2=90^{\\circ}$，得出$\\angle 3=\\angle 4=55^{\\circ}$，即可作答．",
-    "detail": "解：∵$\\angle 1=35^{\\circ}$，<br>∴$\\angle 1=\\angle 2=35^{\\circ}$，<br>∵$\\angle C=90^{\\circ}$，<br>∴$\\angle 3+\\angle 2=90^{\\circ}$，<br>∴$\\angle 3=90^{\\circ}-\\angle 2=55^{\\circ}$，<br>∴$\\angle 3=\\angle 4=55^{\\circ}$，<br>故选：B．"
+    "detail": "解：∵$\\angle 1=35^{\\circ}$，$\\angle 1=\\angle 2$，<br>∴$\\angle 2=35^{\\circ}$，<br>设入射光线$MN$与$AC$交于点$D$，反射光线$PQ$与$BC$交于点$E$，<br>∵$PQ\\parallel MN$，<br>∴$\\angle MDE+\\angle PED=180^{\\circ}$，<br>又∵$\\angle 1+\\angle 2+\\angle MDE=180^{\\circ}$，$\\angle 3+\\angle 4+\\angle PED=180^{\\circ}$，<br>∴$(\\angle 1+\\angle 2)+(\\angle 3+\\angle 4)=180^{\\circ}$，<br>∵$\\angle 1=\\angle 2$，$\\angle 3=\\angle 4$，<br>∴$2(\\angle 2+\\angle 3)=180^{\\circ}$，即$\\angle 2+\\angle 3=90^{\\circ}$（从而$\\angle C=90^{\\circ}$），<br>∴$\\angle 3=90^{\\circ}-\\angle 2=55^{\\circ}$，<br>∴$\\angle 4=\\angle 3=55^{\\circ}$，<br>故选：B．"
   },
   {
     "id": "ch13_3_1_l2_t_q4",
@@ -101866,7 +101866,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了直角三角形的性质，平行线的性质，由图可得$\\angle 2=30^{\\circ}$，$\\angle 3=45^{\\circ}$，进而得$\\angle 4=105^{\\circ}$，再根据平行线的性质即可求解，掌握平行线的性质是解题的关键．",
-    "detail": "解：由图可得，$\\angle 2=30^{\\circ}$，$\\angle 3=45^{\\circ}$，<br>∴$\\angle 4=180^{\\circ}-30^{\\circ}-45^{\\circ}=105^{\\circ}$，<br>∵$a\\parallel b$，<br>∴$\\angle 1=\\angle 4=105^{\\circ}$，<br>故选：$C$．<br><img src=\"assets/images/ch13_3_1_l2_t_q4_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：C．"
+    "detail": "解：由图可得，$\\angle 2=30^{\\circ}$，$\\angle 3=45^{\\circ}$，<br>∴$\\angle 4=180^{\\circ}-30^{\\circ}-45^{\\circ}=105^{\\circ}$，<br>∵$a\\parallel b$，<br>∴$\\angle 1=\\angle 4=105^{\\circ}$，<br><img src=\"assets/images/ch13_3_1_l2_t_q4_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：C．"
   },
   {
     "id": "ch13_3_1_l2_t_q5",
@@ -101910,7 +101910,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查的是平行线的判定与性质，熟知垂直的定义及平行线的判定定理是解答此题的关键．<br>根据$\\angle 1=\\angle 2$得出$AC\\parallel DE$，故③正确；再由$AC\\perp BC$可得出$DE\\perp BC$，故$\\angle 3+\\angle 2=90^{\\circ}$，$\\angle 2+\\angle EDB=90^{\\circ}$，故①正确；由$AC\\parallel DE$可知$\\angle A=\\angle EDB$，$\\angle EDB=\\angle 3$，故可得出②正确；由$DE\\perp BC$可知$\\angle 2$与$\\angle 3$互余，故④错误；根据$\\angle 1=\\angle 2$，而$\\angle 1\\neq \\angle A$，故⑤错误．",
-    "detail": "∵$\\angle 1=\\angle 2$，<br>∴$AC\\parallel DE$，故③正确；<br>∵$AC\\perp BC$，<br>∴$DE\\perp BC$，<br>∴$\\angle 3+\\angle 2=90^{\\circ}$，$\\angle 2+\\angle EDB=90^{\\circ}$，<br>∴$\\angle 3=\\angle EDB$，故①正确；<br>∵$AC\\parallel DE$，<br>∴$\\angle A=\\angle EDB$，<br>∵$\\angle EDB=\\angle 3$，<br>∴$\\angle A=\\angle 3$，故②正确；<br>∵$DE\\perp BC$，<br>∴$\\angle 2$与$\\angle 3$互余，故④错误；<br>∵$\\angle 1=\\angle 2$，而$\\angle 1\\neq \\angle A$，<br>∴$\\angle 2\\neq \\angle A$，故⑤错误．<br>故选：B．"
+    "detail": "解：∵$\\angle 1=\\angle 2$，<br>∴$AC\\parallel DE$，故③正确；<br>∵$AC\\perp BC$，<br>∴$DE\\perp BC$，<br>∴$\\angle 3+\\angle 2=90^{\\circ}$，$\\angle 2+\\angle EDB=90^{\\circ}$，<br>∴$\\angle 3=\\angle EDB$，故①正确；<br>∵$AC\\parallel DE$，<br>∴$\\angle A=\\angle EDB$，<br>∵$\\angle EDB=\\angle 3$，<br>∴$\\angle A=\\angle 3$，故②正确；<br>∵$DE\\perp BC$，<br>∴$\\angle 2$与$\\angle 3$互余，故④错误；<br>∵$\\angle 1=\\angle 2$，而$\\angle 1\\neq \\angle A$，<br>∴$\\angle 2\\neq \\angle A$，故⑤错误．<br>故选：B．"
   },
   {
     "id": "ch13_3_1_l2_t_q7",
@@ -101948,8 +101948,8 @@ window.QUESTION_BANK = [
     "stem": "如图，其中图1是瑞瑞在跑步机上健身，其示意图如图2所示．折线$B-D-E$是固定支架，且$DE\\perp AB$，显示屏$EF\\parallel BD$，$\\angle ABC=65^{\\circ}$，则$\\angle DEF$= ______ 度．<br><img src=\"assets/images/ch13_3_1_l2_t_q8_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "155",
-    "analysis": "本题主要查了直角三角形两锐角互余，平行线的性质，熟练掌握直角三角形两锐角互余，平行线的性质是解题的关键．<br>延长$ED$交$AB$于点N，根据直角三角形两锐角互余可得$\\angle BDN=90^{\\circ}-\\angle ABC=25^{\\circ}$，从而得到$\\angle BDE=180^{\\circ}-\\angle BDN=155^{\\circ}$，再根据平行线的性质，即可求解．",
-    "detail": "解∶如图，延长$ED$交$AB$于点N，<br><img src=\"assets/images/ch13_3_1_l2_t_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$DE\\perp AB$，<br>∴$\\angle BND=90^{\\circ}$，<br>∵$\\angle ABC=65^{\\circ}$，<br>∴$\\angle BDN=90^{\\circ}-\\angle ABC=25^{\\circ}$，<br>∴$\\angle BDE=180^{\\circ}-\\angle BDN=155^{\\circ}$，<br>∵$EF\\parallel BD$，<br>∴$\\angle DEF=\\angle BDE=155^{\\circ}$．<br>故答案为：155"
+    "analysis": "本题主要考查了直角三角形两锐角互余，平行线的性质，熟练掌握直角三角形两锐角互余，平行线的性质是解题的关键．<br>延长$ED$交$AB$于点N，根据直角三角形两锐角互余可得$\\angle BDN=90^{\\circ}-\\angle ABC=25^{\\circ}$，从而得到$\\angle BDE=180^{\\circ}-\\angle BDN=155^{\\circ}$，再根据平行线的性质，即可求解．",
+    "detail": "解：如图，延长$ED$交$AB$于点N，<br><img src=\"assets/images/ch13_3_1_l2_t_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$DE\\perp AB$，<br>∴$\\angle BND=90^{\\circ}$，<br>∵$\\angle ABC=65^{\\circ}$，<br>∴$\\angle BDN=90^{\\circ}-\\angle ABC=25^{\\circ}$，<br>∴$\\angle BDE=180^{\\circ}-\\angle BDN=155^{\\circ}$，<br>∵$EF\\parallel BD$，<br>∴$\\angle DEF=\\angle BDE=155^{\\circ}$．<br>故答案为：155"
   },
   {
     "id": "ch13_3_1_l2_t_q9",
@@ -101965,7 +101965,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$AD$平分$\\angle BAC$，$BE$平分$\\angle ABC$，$AD$、$BE$交于点O，$OF\\perp BC$，若$\\angle C=70^{\\circ}$，$\\angle BAC=60^{\\circ}$，则$\\angle DOF$= ______ ．<br><img src=\"assets/images/ch13_3_1_l2_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$10^{\\circ}$",
-    "analysis": "本题主要查了三角形内角和定理，三角形外角的性质．根据三角形内角和定理，可得$\\angle ABC=50^{\\circ}$，从而得到$\\angle BAD=\\frac{1}{2}\\angle BAC=30^{\\circ}$，再由三角形外角的性质求得$\\angle ADC$的度数，再利用直角三角形的性质即可求解．",
+    "analysis": "本题主要考查了三角形内角和定理，三角形外角的性质．根据三角形内角和定理，可得$\\angle ABC=50^{\\circ}$，从而得到$\\angle BAD=\\frac{1}{2}\\angle BAC=30^{\\circ}$，再由三角形外角的性质求得$\\angle ADC$的度数，再利用直角三角形的性质即可求解．",
     "detail": "解：∵$\\angle C=70^{\\circ}$，$\\angle BAC=60^{\\circ}$，<br>∴$\\angle ABC=180^{\\circ}-\\angle C-\\angle BAC=50^{\\circ}$，<br>∵$AD$平分$\\angle BAC$，<br>∴$\\angle BAD=\\frac{1}{2}\\angle BAC=30^{\\circ}$，<br>∴$\\angle ADC=\\angle ABC+\\angle BAD=80^{\\circ}$，<br>∵$OF\\perp BC$，<br>∴$\\angle OFD=90^{\\circ}$，<br>∴$\\angle DOF=90^{\\circ}-\\angle ADC=10^{\\circ}$．<br>故答案为：$10^{\\circ}$．"
   },
   {
@@ -102016,8 +102016,8 @@ window.QUESTION_BANK = [
     "stem": "如图，$\\triangle ABC$中，$BD、BE$分别是高和角平分线，点$F$在$CA$的延长线上，$FH\\perp BE$，交$BD$于点$G$，交$BC$于点$H$．下列结论：①$\\angle DBE=\\angle F$；②$2\\angle BEF=\\angle BAF+\\angle C$；③$\\angle F=\\angle BAC-\\angle C$；其中正确的是 ______ ．<br><img src=\"assets/images/ch13_3_1_l2_t_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "①②",
-    "analysis": "由$FH\\perp BE$，$BD$为$\\triangle ABC$的高线，根据同角的余角相等可得①正确；根据三角形外角的性质和角平分线的性质变形得到$2\\angle BEF=2\\angle C+\\angle ABC$，进而可得②正确；根据$\\angle BHF=\\angle C+\\angle F$且$\\angle BAC \\lt \\angle BHF$，变形可得$\\angle F \\gt \\angle BAC-\\angle C$，故③错误．",
-    "detail": "解：①∵$FH\\perp BE$，<br>∴$\\angle BED+\\angle F=90^{\\circ}$，<br>∵$BD$为$\\triangle ABC$的高，<br>∴$BD\\perp AC$，即$\\angle BDC=90^{\\circ}$，<br>∴$\\angle DBE+\\angle BED=90^{\\circ}$，<br>∴$\\angle DBE=\\angle F$，故①正确；<br>②∵$\\angle BEF=\\angle C+\\angle EBC$，<br>∴$2\\angle BEF=2\\angle C+2\\angle EBC$，<br>∵$BE$为$\\angle ABC$的平分线，<br>∴$2\\angle EBC=\\angle ABC$，<br>∴$2\\angle BEF=2\\angle C+\\angle ABC$=$\\angle C+(180^{\\circ}-\\angle BAD)$=$\\angle C+\\angle BAF$，故②正确；<br>③∵$\\angle BHF=\\angle C+\\angle F$，$\\angle EBC=90^{\\circ}-\\angle BHF$，<br>∴$\\angle ABE=\\angle EBC=90^{\\circ}-\\angle BHF$，即$\\angle BHF=\\angle EBC=90^{\\circ}-\\angle ABE$，<br>∵$\\angle BAC=90^{\\circ}-\\angle ABD$，$\\angle ABD \\lt \\angle ABE$，<br>∴$\\angle BAC \\lt 90^{\\circ}-\\angle ABE$，<br>即$\\angle BAC \\lt \\angle BHF$，<br>∴$\\angle BAC \\lt \\angle C+\\angle F$，<br>∴$\\angle F \\gt \\angle BAC-\\angle C$，故③错误，<br>∴正确的结论有①②，<br>故答案为：①②．"
+    "analysis": "由$FH\\perp BE$，$BD$为$\\triangle ABC$的高线，根据同角的余角相等可得①正确；根据三角形外角的性质和角平分线的性质变形得到$2\\angle BEF=2\\angle C+\\angle ABC$，进而可得②正确；根据$\\angle BHF=\\angle C+\\angle F$且$\\angle BAC \\gt \\angle BHF$，变形可得$\\angle F \\lt \\angle BAC-\\angle C$，故③错误．",
+    "detail": "解：①∵$FH\\perp BE$，<br>∴$\\angle BED+\\angle F=90^{\\circ}$，<br>∵$BD$为$\\triangle ABC$的高，<br>∴$BD\\perp AC$，即$\\angle BDC=90^{\\circ}$，<br>∴$\\angle DBE+\\angle BED=90^{\\circ}$，<br>∴$\\angle DBE=\\angle F$，故①正确；<br>②∵$\\angle BEF=\\angle C+\\angle EBC$，<br>∴$2\\angle BEF=2\\angle C+2\\angle EBC$，<br>∵$BE$为$\\angle ABC$的平分线，<br>∴$2\\angle EBC=\\angle ABC$，<br>∴$2\\angle BEF=2\\angle C+\\angle ABC$=$\\angle C+(180^{\\circ}-\\angle BAD)$=$\\angle C+\\angle BAF$，故②正确；<br>③∵$FH\\perp BE$，∴$\\angle BHF=90^{\\circ}-\\angle EBC=90^{\\circ}-\\angle ABE$，<br>又∵$BD\\perp AC$，∴$\\angle BAC=90^{\\circ}-\\angle ABD$，<br>∵$\\angle ABD \\lt \\angle ABE$，<br>∴$\\angle BAC=90^{\\circ}-\\angle ABD \\gt 90^{\\circ}-\\angle ABE=\\angle BHF$，<br>又∵$\\angle BHF=\\angle C+\\angle F$，<br>∴$\\angle BAC \\gt \\angle C+\\angle F$，<br>∴$\\angle F \\lt \\angle BAC-\\angle C$，故③错误，<br>∴正确的结论有①②，<br>故答案为：①②．"
   },
   {
     "id": "ch13_3_1_l2_t_q13",
@@ -102032,9 +102032,9 @@ window.QUESTION_BANK = [
     "chapter": "13.3.1 三角形的内角（第2课时）",
     "stem": "将一副直角三角尺按如图1方式叠放，点D，B，A在同一直线上（$\\angle E=\\angle BAC=90^{\\circ}$，$\\angle D=\\angle DAE=45^{\\circ}$，$\\angle C=30^{\\circ}$，$\\angle ABC=60^{\\circ}$），若将含$30^{\\circ}$的三角尺$ABC$绕顶点A顺时针旋转一周，使两块三角尺至少有一组边互相平行，直接写出符合条件的$\\angle BAD$的度数为 ______ ．<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$15^{\\circ}$或$45^{\\circ}$或$60^{\\circ}$或$105^{\\circ}$或$135^{\\circ}$或$120^{\\circ}$．",
+    "answer": "$15^{\\circ}$或$45^{\\circ}$或$60^{\\circ}$或$75^{\\circ}$或$105^{\\circ}$或$120^{\\circ}$或$135^{\\circ}$或$165^{\\circ}$",
     "analysis": "此题考查了直角三角形两锐角互余，平行线的性质，<br>根据题意分情况讨论，然后利用直角三角形两锐角互余和平行线的性质求解即可．",
-    "detail": "如图所示，当$BC\\parallel DE$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BFA=\\angle E=90^{\\circ}$<br>∴$\\angle BAF=90^{\\circ}-\\angle B=30^{\\circ}$<br>∴$\\angle BAD=\\angle EAD-\\angle BAF=15^{\\circ}$；<br>如图所示，当$AC\\parallel DE$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BAD=45^{\\circ}$；<br>如图所示，当$BC\\parallel AD$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BAD=\\angle B=60^{\\circ}$；<br>如图所示，当$AE\\parallel BC$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BAE=\\angle B=60^{\\circ}$<br>∴$\\angle BAD=\\angle BAE+\\angle EAD=105^{\\circ}$；<br>如图所示，当$AB\\parallel DE$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img6.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BAE=\\angle E=90^{\\circ}$<br>∴$\\angle BAD=\\angle BAE+\\angle EAD=135^{\\circ}$；<br>如图所示，当$AD\\parallel BC$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img7.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle CAD=\\angle C=30^{\\circ}$<br>∴$\\angle BAD=\\angle BAC+\\angle CAD=120^{\\circ}$；<br>综上所述，$\\angle BAD$的度数为$15^{\\circ}$或$45^{\\circ}$或$60^{\\circ}$或$105^{\\circ}$或$135^{\\circ}$或$120^{\\circ}$．<br>故答案为：$15^{\\circ}$或$45^{\\circ}$或$60^{\\circ}$或$105^{\\circ}$或$135^{\\circ}$或$120^{\\circ}$．"
+    "detail": "解：如图所示，当$BC\\parallel DE$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BFA=\\angle E=90^{\\circ}$<br>∴$\\angle BAF=90^{\\circ}-\\angle B=30^{\\circ}$<br>∴$\\angle BAD=\\angle EAD-\\angle BAF=15^{\\circ}$；<br>如图所示，当$AC\\parallel DE$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BAD=45^{\\circ}$；<br>如图所示，当$BC\\parallel AD$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BAD=\\angle B=60^{\\circ}$；<br>如图所示，当$AE\\parallel BC$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BAE=\\angle B=60^{\\circ}$<br>∴$\\angle BAD=\\angle BAE+\\angle EAD=105^{\\circ}$；<br>如图所示，当$AB\\parallel DE$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img6.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle BAE=\\angle E=90^{\\circ}$<br>∴$\\angle BAD=\\angle BAE+\\angle EAD=135^{\\circ}$；<br>如图所示，当$AD\\parallel BC$时，<br><img src=\"assets/images/ch13_3_1_l2_t_q13_img7.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle CAD=\\angle C=30^{\\circ}$<br>∴$\\angle BAD=\\angle BAC+\\angle CAD=120^{\\circ}$；<br>当继续顺时针旋转至$BC\\parallel DE$的反向位置（旋转$195^{\\circ}$）时，$\\angle BAD=180^{\\circ}-15^{\\circ}=165^{\\circ}$；<br>当继续顺时针旋转至$BC\\parallel AE$的反向位置（旋转$285^{\\circ}$）时，$\\angle BAD=180^{\\circ}-105^{\\circ}=75^{\\circ}$；<br>综上所述，$\\angle BAD$的度数为$15^{\\circ}$或$45^{\\circ}$或$60^{\\circ}$或$75^{\\circ}$或$105^{\\circ}$或$120^{\\circ}$或$135^{\\circ}$或$165^{\\circ}$．<br>故答案为：$15^{\\circ}$或$45^{\\circ}$或$60^{\\circ}$或$75^{\\circ}$或$105^{\\circ}$或$120^{\\circ}$或$135^{\\circ}$或$165^{\\circ}$．"
   },
   {
     "id": "ch13_3_1_l2_t_q14",
@@ -102042,8 +102042,8 @@ window.QUESTION_BANK = [
     "origNumber": 14,
     "sectionNumber": 60,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "直角三角形的两个锐角互余、三角形内角和定理的应用",
     "chapter": "13.3.1 三角形的内角（第2课时）",
@@ -102084,7 +102084,7 @@ window.QUESTION_BANK = [
     "stem": "在一个三角形中，如果一个角是另一个角的2倍，这样的三角形我们称之为“智慧三角形”．比如：三个内角分别为$100^{\\circ}$，$50^{\\circ}$，$30^{\\circ}$的三角形是“智慧三角形”．如图，$\\angle MON=40^{\\circ}$，在射线$OM$上找一点$A$，过点$A$作$AB\\perp OM$交$ON$于点$B$，以$A$为端点作射线$AD$，交线段$OB$于点$C$．<br><img src=\"assets/images/ch13_3_1_l2_t_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）$\\angle ABO$= ______ $^{\\circ}$；<br>（2）若$\\angle ACB=60^{\\circ}$．求证：$\\triangle AOC$为“智慧三角形”；<br>（3）当$\\triangle ABC$为“智慧三角形”时，请求出$\\angle OAC$的度数．",
     "options": [],
     "answer": "（1）50<br>（2）$\\triangle AOC$为“智慧三角形”<br>（3）$\\angle OAC$的度数为$60^{\\circ}$或$65^{\\circ}$或$\\left(\\frac{140}{3}\\right)^{\\circ}$或$\\left(\\frac{10}{3}\\right)^{\\circ}$",
-    "analysis": "本题考查了三角形内角和定理和外角性质，角的和差，直角三角形两锐角互余，理解题意并运用分类讨论思想解答是解题的关键．<br>（1）根据直角三角形两锐角互余即可求解；<br>（2）求出$\\angle CAO$的度数，得到$\\angle AOC=2\\angle OAC$，据此即可证明；<br>（3）由$\\angle ABO=50^{\\circ}$可得$\\angle BAC+\\angle BCA=130^{\\circ}$，再分$\\angle ACB=2\\angle BAC$，$\\angle ABC=2\\angle ACB$，$\\angle BAC=2\\angle ABC$，$\\angle BCA=2\\angle BAC$，$\\angle BCA=2\\angle ABC$和$\\angle BAC=2\\angle ACB$六种情况解答即可求解．",
+    "analysis": "本题考查了三角形内角和定理和外角性质，角的和差，直角三角形两锐角互余，理解题意并运用分类讨论思想解答是解题的关键．<br>（1）根据直角三角形两锐角互余即可求解；<br>（2）求出$\\angle CAO$的度数，得到$\\angle AOC=2\\angle OAC$，据此即可证明；<br>（3）由$\\angle ABO=50^{\\circ}$可得$\\angle BAC+\\angle BCA=130^{\\circ}$，再分$\\angle ACB=2\\angle ABC$，$\\angle ABC=2\\angle ACB$，$\\angle BAC=2\\angle ABC$，$\\angle ABC=2\\angle BAC$，$\\angle ACB=2\\angle BAC$和$\\angle BAC=2\\angle ACB$六种情况解答即可求解．",
     "detail": "（1）解：∵$AB\\perp OM$，<br>∴$\\angle OAB=90^{\\circ}$，<br>∵$\\angle MON=40^{\\circ}$，<br>∴$\\angle ABO=90^{\\circ}-\\angle MON=90^{\\circ}-40^{\\circ}=50^{\\circ}$；<br>故答案为：50；<br>（2）证明：∵$\\angle ACB=60^{\\circ}$，$\\angle MON=40^{\\circ}$，<br>∴$\\angle CAO=\\angle ACB-\\angle MON=60^{\\circ}-40^{\\circ}=20^{\\circ}$<br>∴$\\angle AOC=2\\angle CAO$<br>∴$\\triangle AOC$为“智慧三角形”<br>（3）解：分情况讨论：①当$\\angle ACB=2\\angle ABC$时，$\\angle ACB=100^{\\circ}$，$\\angle BAC=30^{\\circ}$，<br>∴$\\angle OAC=90^{\\circ}-30^{\\circ}=60^{\\circ}$；<br>②当$\\angle ABC=2\\angle ACB$时，$\\angle ACB=25^{\\circ}$，$\\angle BAC=105^{\\circ} \\gt 90^{\\circ}$，故舍去；<br>③当$\\angle BAC=2\\angle ABC$时，$\\angle BAC=100^{\\circ} \\gt 90^{\\circ}$，故舍去；<br>④当$\\angle ABC=2\\angle BAC$时，$\\angle BAC=25^{\\circ}$，<br>∴$\\angle OAC=90^{\\circ}-25^{\\circ}=65^{\\circ}$；<br>⑤当$\\angle ACB=2\\angle BAC$时，$\\angle BAC=\\left(\\frac{180-50}{3}\\right)^{\\circ}=\\left(\\frac{130}{3}\\right)^{\\circ}$，$\\angle OAC=\\left(\\frac{140}{3}\\right)^{\\circ}$；<br>⑥当$\\angle BAC=2\\angle ACB$时，$\\angle BAC=\\left(\\frac{260}{3}\\right)^{\\circ}$，<br>∴$\\angle OAC=\\left(\\frac{10}{3}\\right)^{\\circ}$；<br>综上所述，$\\angle OAC$的度数为$60^{\\circ}$或$65^{\\circ}$或$\\left(\\frac{140}{3}\\right)^{\\circ}$或$\\left(\\frac{10}{3}\\right)^{\\circ}$"
   },
   {
@@ -102119,7 +102119,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$15^{\\circ}$；（2）$15^{\\circ}$；（3）$\\frac{1}{2}(x-y)$",
     "analysis": "本题主要考查三角形内角和定理，角平分线的性质，直角三角形两锐角互余，掌握三角形内角和定理，图形结合分析方法是解题的关键．<br>（1）根据三角形的内角和得$\\angle BAC$的度数，再利用角平分线的定义得$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 70^{\\circ}=35^{\\circ}$，从而得出答案；<br>（2）根据三角形内角和定理、角平分线定义用含$\\angle B、\\angle C$代数式表示$\\angle BAC$和$\\angle AEB$，根据三角形内角和定理求出$\\angle DFE=\\frac{1}{2}(\\angle B-\\angle C)=15^{\\circ}$；<br>（3）同理（2），用含$x、y$代数式表示$\\angle BAC$和$\\angle AEB$即可．",
-    "detail": "解：（1）∵$\\angle B=70^{\\circ}, \\angle C=40^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-70^{\\circ}-40^{\\circ}=70^{\\circ}$，<br>∵$AE$平分$\\angle BAC$，<br>∴$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 70^{\\circ}=35^{\\circ}$，<br>在$Rt\\triangle BAD$中，$\\angle BAD=90^{\\circ}-70^{\\circ}=20^{\\circ}$，<br>∴$\\angle DAE=\\angle BAE-\\angle BAD=35^{\\circ}-20^{\\circ}=15^{\\circ}$；<br>（2）∵$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}(180^{\\circ}-\\angle B-\\angle C)$，<br>∴$\\angle AEB=180^{\\circ}-\\angle B-\\angle BAE$<br>=$180^{\\circ}-\\angle B-\\frac{1}{2}(180^{\\circ}-\\angle B-\\angle C)$<br>=$90^{\\circ}-\\frac{1}{2}\\angle B+\\frac{1}{2}\\angle C$，<br>∴$\\angle DEF=\\angle AEB=90^{\\circ}-\\frac{1}{2}\\angle B+\\frac{1}{2}\\angle C$，<br>∴在$Rt\\triangle DEF$中，<br>$\\angle DFE=90^{\\circ}-\\angle DEF$<br>=$90^{\\circ}-90^{\\circ}+\\frac{1}{2}\\angle B-\\frac{1}{2}\\angle C$<br>=$\\frac{1}{2}(\\angle B-\\angle C)$，<br>∵$\\angle B=70^{\\circ}, \\angle C=40^{\\circ}$，<br>∴$\\angle DFE=\\frac{1}{2}\\times (70^{\\circ}-40^{\\circ})=15^{\\circ}$；<br>（3）∵$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}(180^{\\circ}-x-y)$，<br>∴$\\angle AEB=180^{\\circ}-\\angle B-\\angle BAE$<br>=$180^{\\circ}-x-\\frac{1}{2}(180^{\\circ}-x-y)$<br>=$90^{\\circ}-\\frac{1}{2}x+\\frac{1}{2}y$，<br>∴$\\angle DEF=\\angle AEB=90^{\\circ}-\\frac{1}{2}x+\\frac{1}{2}y$，<br>∴$\\angle DFE=90^{\\circ}-\\angle DEF=90^{\\circ}-90^{\\circ}+\\frac{1}{2}x+\\frac{1}{2}y=\\frac{1}{2}(x-y)$，<br>故答案为：$\\frac{1}{2}(x-y)$．"
+    "detail": "解：（1）∵$\\angle B=70^{\\circ}, \\angle C=40^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-70^{\\circ}-40^{\\circ}=70^{\\circ}$，<br>∵$AE$平分$\\angle BAC$，<br>∴$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 70^{\\circ}=35^{\\circ}$，<br>在$Rt\\triangle BAD$中，$\\angle BAD=90^{\\circ}-70^{\\circ}=20^{\\circ}$，<br>∴$\\angle DAE=\\angle BAE-\\angle BAD=35^{\\circ}-20^{\\circ}=15^{\\circ}$；<br>（2）∵$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}(180^{\\circ}-\\angle B-\\angle C)$，<br>∴$\\angle AEB=180^{\\circ}-\\angle B-\\angle BAE$<br>=$180^{\\circ}-\\angle B-\\frac{1}{2}(180^{\\circ}-\\angle B-\\angle C)$<br>=$90^{\\circ}-\\frac{1}{2}\\angle B+\\frac{1}{2}\\angle C$，<br>∴$\\angle DEF=\\angle AEB=90^{\\circ}-\\frac{1}{2}\\angle B+\\frac{1}{2}\\angle C$，<br>∴在$Rt\\triangle DEF$中，<br>$\\angle DFE=90^{\\circ}-\\angle DEF$<br>=$90^{\\circ}-90^{\\circ}+\\frac{1}{2}\\angle B-\\frac{1}{2}\\angle C$<br>=$\\frac{1}{2}(\\angle B-\\angle C)$，<br>∵$\\angle B=70^{\\circ}, \\angle C=40^{\\circ}$，<br>∴$\\angle DFE=\\frac{1}{2}\\times (70^{\\circ}-40^{\\circ})=15^{\\circ}$；<br>（3）∵$\\angle BAE=\\frac{1}{2}\\angle BAC=\\frac{1}{2}(180^{\\circ}-x-y)$，<br>∴$\\angle AEB=180^{\\circ}-\\angle B-\\angle BAE$<br>=$180^{\\circ}-x-\\frac{1}{2}(180^{\\circ}-x-y)$<br>=$90^{\\circ}-\\frac{1}{2}x+\\frac{1}{2}y$，<br>∴$\\angle DEF=\\angle AEB=90^{\\circ}-\\frac{1}{2}x+\\frac{1}{2}y$，<br>∴$\\angle DFE=90^{\\circ}-\\angle DEF=90^{\\circ}-90^{\\circ}+\\frac{1}{2}x-\\frac{1}{2}y=\\frac{1}{2}(x-y)$，<br>故答案为：$\\frac{1}{2}(x-y)$．"
   },
   {
     "id": "ch13_3_1_l2_t_q19",
@@ -102134,9 +102134,9 @@ window.QUESTION_BANK = [
     "chapter": "13.3.1 三角形的内角（第2课时）",
     "stem": "已知长方形$ABCD$中，$AB=CD=8cm$，$AD=BC=4cm$，连结$AC$，点P从点A出发，以$3cm/s$的速度沿$A→B→C→D$的方向运动，设P点运动的时间为t（秒）（$t \\gt 0$）．<br><img src=\"assets/images/ch13_3_1_l2_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）当$t=2$时，$AP$=______$cm$；当$t=3$时，$CP$=_______$cm$．<br>（2）若点P在$AB$上，用含t的代数式表示$\\triangle APC$的面积．<br>（3）在整个运动过程中，当$\\triangle APC$的面积为长方形$ABCD$面积的$\\frac{1}{4}$时，求t的值．<br>（4）若动点Q与点P同时从点A出发，以$1cm/s$的速度沿$A→D→C$的方向运动，当P、Q相遇时，他们同时停止运动．当$\\triangle APQ$为直角三角形时，直接写出t的值或取值范围．",
     "options": [],
-    "answer": "（1）6；3；<br>（2）$6t$；<br>（3）当$\\triangle APC$的面积为长方形$ABCD$面积的$\\frac{1}{4}$时，t的值为$\\frac{4}{3}$或$\\frac{10}{3}$或$\\frac{16}{3}$或$\\frac{22}{3}$；<br>（4）当$\\triangle APQ$为直角三角形时，$0 \\lt t\\le \\frac{8}{3}$或$t=4$．",
+    "answer": "（1）6；3；<br>（2）$6t$；<br>（3）当$\\triangle APC$的面积为长方形$ABCD$面积的$\\frac{1}{4}$时，t的值为$\\frac{4}{3}$或$\\frac{10}{3}$或$\\frac{16}{3}$；<br>（4）当$\\triangle APQ$为直角三角形时，$0 \\lt t\\le \\frac{8}{3}$或$t=4$．",
     "analysis": "本题考查了矩形的性质，直角三角形的性质，三角形的面积，熟练掌握以上知识是解题的关键．<br>（$1$）直接把时间代入即可求解；<br>（$2$）点$P$在$AB$上，先表示出$AP$，即可表示$\\triangle APC$的面积；<br>（$3$）先求出四边形$ABCD$的面积，再让$\\triangle APC$的面积为长方形$ABCD$面积的$\\frac{1}{4}$，求出点$P$的运动路程，即可求出$t$；<br>（$4$）当$\\triangle APQ$为直角三角形时，分情况讨论即可．",
-    "detail": "（1）当$t=2$时，点$P$在$AB$上，<br>∴$AP=2\\times 3=6(cm)$，<br>当$t=3$时，点$P$在$BC$上，<br>∴$P$的运动路程为$9(cm)$，<br>∴$BP=9-AB=9-8=1(cm)$，<br>∴$CP=BC-BP=3(cm)$，<br>故答案为：$6$；$3$；<br>（2）∵点$P$在$AB$上，<br>∴$AP=3t$，<br>∴$S_{\\triangle APC}=\\frac{1}{2}\\times 3t\\times 4=6t$；<br>（3）四边形$ABCD$的面积为$4\\times 8=32(cm^{2})$，<br>∴$\\triangle APC$的面积为长方形$ABCD$面积的$\\frac{1}{4}$时，$S_{\\triangle APC}=8$，<br>当点$P$在$AB$上时，$6t=8$，<br>解得$t=\\frac{4}{3}$；<br>当$P$在$BC$上时，$CP=12-3t$，<br>∴$S_{\\triangle APC}=8=\\frac{1}{2}\\times (12-3t)\\times 8$，<br>解得$t=\\frac{10}{3}$；<br>当$P$在$CD$上时，$CP=3t-12$，<br>∴$S_{\\triangle APC}=8=\\frac{1}{2}\\times (3t-12)\\times 4$，<br>解得$t=\\frac{16}{3}$；<br>当$P$在$AD$上时，$AP=24-3t$，<br>∴$S_{\\triangle APC}=8=\\frac{1}{2}\\times (24-3t)\\times 8$，<br>解得$t=\\frac{22}{3}$；<br>综上，当$\\triangle APC$的面积为长方形$ABCD$面积的$\\frac{1}{4}$时，$t$的值为$\\frac{4}{3}$或$\\frac{10}{3}$或$\\frac{16}{3}$或$\\frac{22}{3}$；<br>（4）有三种情况：<br>$①$当点$P$在$AB$上时，$\\triangle APQ$是直角三角形，<br>此时$t\\le \\frac{8}{3}$，<br>$②$当点$Q$在$AD$上，点$P$在$BC$上时，$\\triangle APQ$是直角三角形，<br>即$PQ\\parallel AB$，<br>∴$t=3t-8$，<br>解得$t=4$，<br>则$4s$后，$Q、P$都在$CD$上，$\\triangle APQ$不是直角三角形，<br>③当点Q在$AD$上，点P刚好运动到点D时，$\\triangle APQ$是直角三角形，<br>此时$3t=20$，<br>∴$t=\\frac{20}{3}$(舍去)，<br>综上，当$\\triangle APQ$为直角三角形时，$0 \\lt t\\le \\frac{8}{3}$或$t=4$．"
+    "detail": "（1）当$t=2$时，点$P$在$AB$上，<br>∴$AP=2\\times 3=6(cm)$，<br>当$t=3$时，点$P$在$BC$上，<br>∴$P$的运动路程为$9(cm)$，<br>∴$BP=9-AB=9-8=1(cm)$，<br>∴$CP=BC-BP=3(cm)$，<br>故答案为：$6$；$3$；<br>（2）∵点$P$在$AB$上，<br>∴$AP=3t$，<br>∴$S_{\\triangle APC}=\\frac{1}{2}\\times 3t\\times 4=6t$；<br>（3）四边形$ABCD$的面积为$4\\times 8=32(cm^{2})$，<br>∴$\\triangle APC$的面积为长方形$ABCD$面积的$\\frac{1}{4}$时，$S_{\\triangle APC}=8$，<br>当点$P$在$AB$上时，$6t=8$，<br>解得$t=\\frac{4}{3}$；<br>当$P$在$BC$上时，$CP=12-3t$，<br>∴$S_{\\triangle APC}=8=\\frac{1}{2}\\times (12-3t)\\times 8$，<br>解得$t=\\frac{10}{3}$；<br>当$P$在$CD$上时，$CP=3t-12$，<br>∴$S_{\\triangle APC}=8=\\frac{1}{2}\\times (3t-12)\\times 4$，<br>解得$t=\\frac{16}{3}$；<br>综上，当$\\triangle APC$的面积为长方形$ABCD$面积的$\\frac{1}{4}$时，$t$的值为$\\frac{4}{3}$或$\\frac{10}{3}$或$\\frac{16}{3}$；<br>（4）有三种情况：<br>$①$当点$P$在$AB$上时，$\\triangle APQ$是直角三角形，<br>此时$t\\le \\frac{8}{3}$，<br>$②$当点$Q$在$AD$上，点$P$在$BC$上时，$\\triangle APQ$是直角三角形，<br>即$PQ\\parallel AB$，<br>∴$t=3t-8$，<br>解得$t=4$，<br>则$4s$后，$Q、P$都在$CD$上，$\\triangle APQ$不是直角三角形，<br>③当点Q在$AD$上，点P刚好运动到点D时，$\\triangle APQ$是直角三角形，<br>此时$3t=20$，<br>∴$t=\\frac{20}{3}$(舍去)，<br>综上，当$\\triangle APQ$为直角三角形时，$0 \\lt t\\le \\frac{8}{3}$或$t=4$．"
   },
   {
     "id": "ch13_3_1_l2_t_q20",
@@ -102158,7 +102158,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查的是直角三角形的性质，三角形内角和定理，熟知三角形的内角和等于$180^{\\circ}$是解答此题的关键．根据直角三角形的判定对各个条件进行分析，从而得到答案．",
-    "detail": "解：①当$\\angle A+\\angle B+\\angle C=180^{\\circ}$时，不能判定$\\triangle ABC$是直角三角形，<br>故本小题不符合题意；<br>②$\\because \\angle A:\\angle B:\\angle C=1:2:3$，<br>$\\therefore \\angle A=30^{\\circ}$，$\\angle B=60^{\\circ}$，$\\angle C=90^{\\circ}$，<br>$\\therefore \\triangle ABC$是直角三角形，故本小题符合题意；<br>③$\\because$设$\\angle C=x$，则$\\angle A=\\angle B=2x$，<br>$\\because \\angle A=\\angle B=2\\angle C$<br>$\\therefore 2x+2x+x=180^{\\circ}$，解得$x=36^{\\circ}$，<br>$\\therefore 2x=72^{\\circ}$，故本小题不符合题意；<br>④设$\\angle A=x$，$\\angle B=2x$，$\\angle C=3x$，<br>则$x+2x+3x=180^{\\circ}$，<br>解得$x=30^{\\circ}$，故$3x=90^{\\circ}$，<br>$\\therefore \\triangle ABC$是直角三角形，故本小题符合题意；<br>综上所述，是直角三角形的是②④共2个．<br>故选：C．"
+    "detail": "解：①当$\\angle A+\\angle B+\\angle C=180^{\\circ}$时，不能判定$\\triangle ABC$是直角三角形，<br>故本小题符合题意；<br>②$\\because \\angle A:\\angle B:\\angle C=1:2:3$，<br>$\\therefore \\angle A=30^{\\circ}$，$\\angle B=60^{\\circ}$，$\\angle C=90^{\\circ}$，<br>$\\therefore \\triangle ABC$是直角三角形，故本小题不符合题意；<br>③设$\\angle C=x$，则$\\angle A=\\angle B=2x$，<br>$\\because \\angle A=\\angle B=2\\angle C$，<br>$\\therefore 2x+2x+x=180^{\\circ}$，解得$x=36^{\\circ}$，<br>$\\therefore \\angle A=\\angle B=72^{\\circ}$，不能判定$\\triangle ABC$是直角三角形，故本小题符合题意；<br>④设$\\angle A=x$，$\\angle B=2x$，$\\angle C=3x$，<br>则$x+2x+3x=180^{\\circ}$，<br>解得$x=30^{\\circ}$，故$3x=90^{\\circ}$，<br>$\\therefore \\triangle ABC$是直角三角形，故本小题不符合题意；<br>综上所述，不能确定$\\triangle ABC$为直角三角形的是①③，共2个．<br>故选：C．"
   },
   {
     "id": "ch13_3_1_l2_t_q21",
@@ -102180,7 +102180,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "根据三角形内角和等于$180^{\\circ}$，$\\angle A=\\angle B=3\\angle C$，得到$\\angle A=\\angle B=\\frac{540^{\\circ}}{7}$，$\\angle C=\\frac{180^{\\circ}}{7}$，得到具备条件A的$\\triangle ABC$不是直角三角形；根据$\\angle A-\\angle B=\\angle C$，得到$\\angle A=90^{\\circ}$，得到具备条件B的$\\triangle ABC$是直角三角形；根据$\\angle A=2\\angle B=2\\angle C$得到$\\angle A=90^{\\circ}$，得到具备条件C的$\\triangle ABC$是直角三角形；根据$\\angle A:\\angle B:\\angle C=1:2:3$得到$\\angle C=90^{\\circ}$，得到具备条件D的$\\triangle ABC$是直角三角形．",
-    "detail": "A、由$\\angle A=\\angle B=3\\angle C$及$\\angle A+\\angle B+\\angle C=180^{\\circ}$可得$\\angle A=\\angle B=\\frac{540^{\\circ}}{7}$，$\\angle C=\\frac{180^{\\circ}}{7}$，$\\triangle ABC$不是直角三角形，故符合题意；<br>B、由$\\angle A-\\angle B=\\angle C$及$\\angle A+\\angle B+\\angle C=180^{\\circ}$可得$\\angle A=90^{\\circ}$，$\\triangle ABC$是直角三角形，故不符合题意；<br>C、由$\\angle A=2\\angle B=2\\angle C$及$\\angle A+\\angle B+\\angle C=180^{\\circ}$可得$\\angle A=90^{\\circ}$，$\\angle B=\\angle C=45^{\\circ}$，$\\triangle ABC$是直角三角形，故不符合题意；<br>D、由$\\angle A:\\angle B:\\angle C=1:2:3$及$\\angle A+\\angle B+\\angle C=180^{\\circ}$可得$\\angle C=90^{\\circ}$，$\\angle A=30^{\\circ}$，$\\angle B=60^{\\circ}$，$\\triangle ABC$是直角三角形，故不符合题意．<br>故选：A．"
+    "detail": "解：A、由$\\angle A=\\angle B=3\\angle C$及$\\angle A+\\angle B+\\angle C=180^{\\circ}$可得$\\angle A=\\angle B=\\frac{540^{\\circ}}{7}$，$\\angle C=\\frac{180^{\\circ}}{7}$，$\\triangle ABC$不是直角三角形，故符合题意；<br>B、由$\\angle A-\\angle B=\\angle C$及$\\angle A+\\angle B+\\angle C=180^{\\circ}$可得$\\angle A=90^{\\circ}$，$\\triangle ABC$是直角三角形，故不符合题意；<br>C、由$\\angle A=2\\angle B=2\\angle C$及$\\angle A+\\angle B+\\angle C=180^{\\circ}$可得$\\angle A=90^{\\circ}$，$\\angle B=\\angle C=45^{\\circ}$，$\\triangle ABC$是直角三角形，故不符合题意；<br>D、由$\\angle A:\\angle B:\\angle C=1:2:3$及$\\angle A+\\angle B+\\angle C=180^{\\circ}$可得$\\angle C=90^{\\circ}$，$\\angle A=30^{\\circ}$，$\\angle B=60^{\\circ}$，$\\triangle ABC$是直角三角形，故不符合题意．<br>故选：A．"
   },
   {
     "id": "ch13_3_1_l2_t_q22",
@@ -102197,7 +102197,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$110^{\\circ}$或$40^{\\circ}$或$10^{\\circ}$",
     "analysis": "本题主要考查了“准直角三角形”的定义、直角三角形的性质等知识，理解新定义“准直角三角形”是解题关键．根据“准直角三角形”的定义，分类讨论即可解决问题．",
-    "detail": "解：∵在$\\triangle ABC$中，$\\angle C=90^{\\circ}$，$\\angle ABC=50^{\\circ}$，<br>∴$\\angle BAC=90^{\\circ}-\\angle ABC=40^{\\circ}$，<br>分三种情况讨论，<br>如图，当点P在$CB$延长线上，$\\angle APB=\\alpha $，则$\\angle BAP=\\beta $，<br><img src=\"assets/images/ch13_3_1_l2_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>此时$\\angle APB+\\angle BAP+\\angle BAC=90^{\\circ}$，<br>即$\\alpha +\\beta +40^{\\circ}=90^{\\circ}$，<br>∴$\\alpha +\\beta =50^{\\circ}$①，<br>∵$2\\alpha +\\beta =90^{\\circ}$②，<br>由$②-①$，可得$\\alpha =40^{\\circ}$，<br>∴$\\angle APB=\\alpha =40^{\\circ}$；<br>如图，当点P在$CB$延长线上，$\\angle APB=\\beta $时，则$\\angle BAP=\\alpha $，<br><img src=\"assets/images/ch13_3_1_l2_t_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>此时$\\angle APB+\\angle BAP+\\angle BAC=90^{\\circ}$，即$\\alpha +\\beta +40^{\\circ}=90^{\\circ}$，<br>∴$\\alpha +\\beta =50^{\\circ}$③，<br>∵$2\\alpha +\\beta =90^{\\circ}$④，<br>由$③\\times 2-④$，可得$\\alpha =10^{\\circ}$，<br>∴$\\angle APB=\\alpha =10^{\\circ}$；<br>如图，当点P在线段$CB$上时，$\\angle BAP=\\alpha $，$\\angle ABP=\\beta =50^{\\circ}$，<br><img src=\"assets/images/ch13_3_1_l2_t_q22_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\alpha =\\frac{1}{2}(90^{\\circ}-50^{\\circ})=20^{\\circ}$，<br>∴此时$\\angle APB=180^{\\circ}-50^{\\circ}-20^{\\circ}=110^{\\circ}$；<br>综上所述，$\\angle APB$的所有可能的度数为$110^{\\circ}$或$40^{\\circ}$或$10^{\\circ}$．<br>故答案为：$110^{\\circ}$或$40^{\\circ}$或$10^{\\circ}$．"
+    "detail": "解：∵在$\\triangle ABC$中，$\\angle C=90^{\\circ}$，$\\angle ABC=50^{\\circ}$，<br>∴$\\angle BAC=90^{\\circ}-\\angle ABC=40^{\\circ}$，<br>分三种情况讨论，<br>如图，当点P在$CB$延长线上，$\\angle APB=\\alpha $，则$\\angle BAP=\\beta $，<br><img src=\"assets/images/ch13_3_1_l2_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>此时$\\angle APB+\\angle BAP+\\angle BAC=90^{\\circ}$，<br>即$\\alpha +\\beta +40^{\\circ}=90^{\\circ}$，<br>∴$\\alpha +\\beta =50^{\\circ}$①，<br>∵$2\\alpha +\\beta =90^{\\circ}$②，<br>由$②-①$，可得$\\alpha =40^{\\circ}$，<br>∴$\\angle APB=\\alpha =40^{\\circ}$；<br>如图，当点P在$CB$延长线上，$\\angle APB=\\beta $时，则$\\angle BAP=\\alpha $，<br><img src=\"assets/images/ch13_3_1_l2_t_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>此时$\\angle APB+\\angle BAP+\\angle BAC=90^{\\circ}$，即$\\alpha +\\beta +40^{\\circ}=90^{\\circ}$，<br>∴$\\alpha +\\beta =50^{\\circ}$③，<br>∵$2\\alpha +\\beta =90^{\\circ}$④，<br>由$③\\times 2-④$，可得$\\beta =10^{\\circ}$，<br>∴$\\angle APB=\\beta =10^{\\circ}$；<br>如图，当点P在线段$CB$上时，$\\angle BAP=\\alpha $，$\\angle ABP=\\beta =50^{\\circ}$，<br><img src=\"assets/images/ch13_3_1_l2_t_q22_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\alpha =\\frac{1}{2}(90^{\\circ}-50^{\\circ})=20^{\\circ}$，<br>∴此时$\\angle APB=180^{\\circ}-50^{\\circ}-20^{\\circ}=110^{\\circ}$；<br>综上所述，$\\angle APB$的所有可能的度数为$110^{\\circ}$或$40^{\\circ}$或$10^{\\circ}$．<br>故答案为：$110^{\\circ}$或$40^{\\circ}$或$10^{\\circ}$．"
   },
   {
     "id": "ch13_3_1_l2_t_q23",
@@ -102213,7 +102213,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$Rt\\triangle ABC$中，$\\angle ACB=90^{\\circ}$，D是$AB$上一点，且$\\angle ACD=\\angle B$．<br><img src=\"assets/images/ch13_3_1_l2_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$CD\\perp AB$<br>（2）如图②，若$\\angle BAC$的平分线分别交$BC$，$CD$于点E，F，求证：$\\angle AEC=\\angle CFE$；<br>（3）如图③，若E为$BC$上一点，$AE$交$CD$于点F，$BC=3CE$，$AB=4AD$，$S_{\\triangle ABC}=36$．<br>①求$S_{\\triangle CEF}-S_{\\triangle ADF}$的值；<br>②四边形$BDFE$的面积是______．",
     "options": [],
     "answer": "（1）证明见解析；（2）证明见解析；（3）①$3$；②$21$",
-    "analysis": "本题属于四边形的综合题，考查的是直角三角形的性质、角平分线的定义、三角形的面积计算、三角形的外角性质，得到$S_{\\triangle CEF}+S_{\\triangle BEF}+S_{\\triangle BDF}=\\frac{3}{4}S_{\\triangle ABC}$是解题的关键．<br>（1）根据直角三角形的性质、三角形内角和定理即可解决问题；<br>（2）根据角平分线的定义得到$\\angle CAE=\\angle BAE$，根据三角形的外角性质计算，即可解决问题；<br>（3）①根据$BC=3CE$，$AB=4AD$，$S_{\\triangle ABC}=36$，可以求出$S_{\\triangle ACD}$、$S_{\\triangle ACE}$，结合图形计算即可；<br>②连接$BF$，设$S_{\\triangle ADF}=x$，根据三角形的面积公式列出方程，求出$x$，把$x$代入计算得到答案．",
+    "analysis": "本题属于三角形的综合题，考查的是直角三角形的性质、角平分线的定义、三角形的面积计算、三角形的外角性质，得到$S_{\\triangle CEF}+S_{\\triangle BEF}+S_{\\triangle BDF}=\\frac{3}{4}S_{\\triangle ABC}$是解题的关键．<br>（1）根据直角三角形的性质、三角形内角和定理即可解决问题；<br>（2）根据角平分线的定义得到$\\angle CAE=\\angle BAE$，根据三角形的外角性质计算，即可解决问题；<br>（3）①根据$BC=3CE$，$AB=4AD$，$S_{\\triangle ABC}=36$，可以求出$S_{\\triangle ACD}$、$S_{\\triangle ACE}$，结合图形计算即可；<br>②连接$BF$，设$S_{\\triangle ADF}=x$，根据三角形的面积公式列出方程，求出$x$，把$x$代入计算得到答案．",
     "detail": "（1）证明：$\\because \\angle ACB=90^{\\circ}$，<br>$\\therefore \\angle A+\\angle B=90^{\\circ}$，<br>$\\because \\angle ACD=\\angle B$，<br>$\\therefore \\angle A+\\angle ACD=90^{\\circ}$，<br>$\\therefore \\angle ADC=90^{\\circ}$，<br>$\\therefore CD\\perp AB$，<br>（2）<br>证明：$\\because AE$平分$\\angle BAC$，<br>$\\therefore \\angle CAE=\\angle BAE$，<br>$\\because \\angle AEC=\\angle BAE+\\angle B$，$\\angle CFE=\\angle ACD+\\angle CAE$，<br>而$\\angle ACD=\\angle B$，<br>$\\therefore \\angle AEC=\\angle CFE$；<br>（3）①$\\because BC=3CE$，$AB=4AD$，$S_{\\triangle ABC}=36$，<br>$\\therefore S_{\\triangle ACD}=\\frac{1}{4}S_{\\triangle ABC}=9$，$S_{\\triangle ACE}=\\frac{1}{3}S_{\\triangle ABC}=12$，<br>$\\therefore S_{\\triangle CEF}-S_{\\triangle ADF}=S_{\\triangle ACE}-S_{\\triangle ACD}=12-9=3$；<br>②如图，连接$BF$，<br><img src=\"assets/images/ch13_3_1_l2_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>设$S_{\\triangle ADF}=x$，<br>则$S_{\\triangle CFE}=3+x$，<br>$\\because AB=4AD$，<br>$\\therefore S_{\\triangle BDF}=3x$，<br>$\\because BC=3CE$，<br>$\\therefore S_{\\triangle BEF}=2(x+3)=2x+6$，<br>$\\because S_{\\triangle CEF}+S_{\\triangle BEF}+S_{\\triangle BDF}=\\frac{3}{4}S_{\\triangle ABC}$，<br>$\\therefore x+3+2x+6+3x=\\frac{3}{4}\\times 36$，<br>解得$x=3$，<br>$\\therefore$四边形$BDFE$的面积=$3x+2x+6=21$，<br>故答案为：21．"
   },
   {
@@ -102525,7 +102525,7 @@ window.QUESTION_BANK = [
     "stem": "如图是一副三角尺拼成的图案，则$\\angle CED$的度数是 ______ ．<br><img src=\"assets/images/ch13_3_2_b_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$105^{\\circ}$",
-    "analysis": "利用三角形角的和差以及三角形外角和定理求解．",
+    "analysis": "利用三角形角的和差以及三角形外角的性质求解．",
     "detail": "解：∵$\\angle CAB=90^{\\circ}, \\angle DAB=45^{\\circ}$，<br>∴$\\angle CAE=\\angle CAB-\\angle DAB=45^{\\circ}$，<br>∴$\\angle CED=\\angle C+\\angle CAE=60^{\\circ}+45^{\\circ}=105^{\\circ}$．故答案为：$105^{\\circ}$．"
   },
   {
@@ -102610,7 +102610,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$\\angle B=30^{\\circ}$，$\\angle C=110^{\\circ}$，$AD$平分$\\angle BAC$，求$\\angle ADC$的度数．<br><img src=\"assets/images/ch13_3_2_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$50^{\\circ}$",
-    "analysis": "本题考查三角形内角和定理，角平分线的定义以及三角形外角的性质，由三角形内角和定理得$\\angle BAC=40^{\\circ}$，由$AD$平分$\\angle BAC$得$\\angle BAC=20^{\\circ}$，再由三角形外角的性质可得$\\angle ADC$的度数．",
+    "analysis": "本题考查三角形内角和定理，角平分线的定义以及三角形外角的性质，由三角形内角和定理得$\\angle BAC=40^{\\circ}$，由$AD$平分$\\angle BAC$得$\\angle BAD=20^{\\circ}$，再由三角形外角的性质可得$\\angle ADC$的度数．",
     "detail": "解：∵$\\angle BAC+\\angle C+\\angle B=180^{\\circ}$，且$\\angle B=30^{\\circ}$，$\\angle C=110^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle C-\\angle B=180^{\\circ}-110^{\\circ}-30^{\\circ}=40^{\\circ}$，<br>又$AD$平分$\\angle BAC$，<br>∴$\\angle BAD=\\frac{1}{2}\\angle BAC=20^{\\circ}$，<br>∴$\\angle ADC=\\angle BAD+\\angle B=20^{\\circ}+30^{\\circ}=50^{\\circ}$．"
   },
   {
@@ -102939,7 +102939,7 @@ window.QUESTION_BANK = [
     "stem": "如图所示，在$\\triangle ABC$中，$\\angle BAC=60^{\\circ},\\angle B=42^{\\circ},AD$是$\\triangle ABC$的一条角平分线，则$\\angle ADB$= ______ ．<br><img src=\"assets/images/ch13_3_2_g_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$108^{\\circ}$",
-    "analysis": "本题考查了角平分线的定义、三角形的内角和定理及三角形的外角的性质，先根据三角形的内角和定理计算$\\angle C$的度数，再利用角平分线的定义求出$\\angle CAD$的度数，最后根据三角形的外角等于不相邻的两个内角之和计算$\\angle ADB$的度数即可．注意：在三角形中求角的度数时常常要用到“三角形的内角和是$180^{\\circ}$这一隐含的条件．",
+    "analysis": "本题考查了角平分线的定义、三角形的内角和定理及三角形的外角的性质，先根据三角形的内角和定理计算$\\angle C$的度数，再利用角平分线的定义求出$\\angle CAD$的度数，最后根据三角形的外角等于不相邻的两个内角之和计算$\\angle ADB$的度数即可．注意：在三角形中求角的度数时常常要用到“三角形的内角和是$180^{\\circ}$”这一隐含的条件．",
     "detail": "解：∵在$\\triangle ABC$中，$\\angle BAC=60^{\\circ},\\angle B=42^{\\circ}$，<br>∴$\\angle C=180^{\\circ}-\\angle B-\\angle BAC=180^{\\circ}-42^{\\circ}-60^{\\circ}=78^{\\circ}$，<br>又∵$AD$是$\\triangle ABC$的一条角平分线，<br>∴$\\angle CAD=\\frac{1}{2}\\angle BAC=\\frac{1}{2}\\times 60^{\\circ}=30^{\\circ}$，<br>∵$\\angle ADB$是$\\triangle ADC$的外角，<br>∴$\\angle ADB=\\angle CAD+\\angle C=30^{\\circ}+78^{\\circ}=108^{\\circ}$．故答案为：$108^{\\circ}$．"
   },
   {
@@ -102974,7 +102974,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "证明见解析",
     "analysis": "设$AC$和$BE$交于点F，$AD$和$BE$交于点G，根据三角形外角的性质可得$\\angle AGF=\\angle B+\\angle D$，$\\angle AFG=\\angle C+\\angle E$，再根据三角形内角和等于$180^{\\circ}$即可得解．<br>本题主要考查了三角形内角和定理和三角形外角的性质，熟练掌握以上知识是解题的关键．",
-    "detail": "证明：设 $AC$ 和 $BE$ 交于点 $F$，$AD$ 和 $BE$ 交于点 $G$，<br><img src=\"assets/images/ch13_3_2_g_q17_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle AGF$ 是 $\\triangle BDG$ 的一个外角，$\\angle AFG$ 是 $\\triangle EFC$ 的一个外角，<br>∴$\\angle AGF=\\angle B+\\angle D$，$\\angle AFG=\\angle C+\\angle E$，<br>∵在 $\\triangle AFG$ 中，$\\angle A+\\angle AGF+\\angle AFG=180^{\\circ}$，<br>∴$\\angle A+\\angle B+\\angle C+\\angle D+\\angle E=180^{\\circ}$．"
+    "detail": "证明：设 $AC$ 和 $BE$ 交于点 $F$，$AD$ 和 $BE$ 交于点 $G$，<br><img src=\"assets/images/ch13_3_2_g_q17_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle AGF$ 是 $\\triangle BDG$ 的一个外角，$\\angle AFG$ 是 $\\triangle EFC$ 的一个外角，<br>∴$\\angle AGF=\\angle B+\\angle D$，$\\angle AFG=\\angle C+\\angle E$，<br>∵在 $\\triangle AFG$ 中，$\\angle A+\\angle AGF+\\angle AFG=180^{\\circ}$，<br>∴$\\angle A+\\angle B+\\angle C+\\angle D+\\angle E=180^{\\circ}$．"
   },
   {
     "id": "ch13_3_2_g_q18",
@@ -102990,7 +102990,7 @@ window.QUESTION_BANK = [
     "stem": "如图，$CE$是$\\triangle ABC$的外角$\\angle ACD$的平分线，且$CE$交$BA$的延长线于点E．若$\\angle B=42^{\\circ}$，$\\angle E=26^{\\circ}$，求$\\angle BAC$的度数．<br><img src=\"assets/images/ch13_3_2_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$94^{\\circ}$",
-    "analysis": "本题主要考查角的平分线以及三角形外角的性质．<br>首先，由三角形外角的性质可得$\\therefore \\angle ECD=\\angle B+\\angle E=68^{\\circ}$，再根据角平分线的定义可知$\\angle ACD=136^{\\circ}$，再利用三角形外角的性质$\\angle BAC=\\angle ACD-\\angle B$，即可求得结果．",
+    "analysis": "本题主要考查角的平分线以及三角形外角的性质．<br>首先，由三角形外角的性质可得$\\angle ECD=\\angle B+\\angle E=68^{\\circ}$，再根据角平分线的定义可知$\\angle ACD=136^{\\circ}$，再利用三角形外角的性质$\\angle BAC=\\angle ACD-\\angle B$，即可求得结果．",
     "detail": "解：∵$\\angle B=42^{\\circ}$，$\\angle E=26^{\\circ}$，<br>$\\therefore \\angle ECD=\\angle B+\\angle E=68^{\\circ}$．<br>$\\because CE$平分$\\angle ACD$，<br>$\\therefore \\angle ACD=2\\angle ECD=2\\times 68^{\\circ}=136^{\\circ}$．<br>$\\therefore \\angle BAC=\\angle ACD-\\angle B=94^{\\circ}$．"
   },
   {
@@ -103058,7 +103058,7 @@ window.QUESTION_BANK = [
     "stem": "如图，D是$AC$延长线上一点，E是$AB$上一点，$ED$与$BC$相交于点$F,\\angle BCD=92^{\\circ},\\angle A=27^{\\circ},\\angle BED=44^{\\circ}$．<br><img src=\"assets/images/ch13_3_2_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求$\\angle B$的度数：<br>（2）求$\\angle BFD$的度数．",
     "options": [],
     "answer": "（1）$65^{\\circ}$<br>（2）$109^{\\circ}$",
-    "analysis": "本题主要考查了三角形外角的性质，熟知三角形一个外角的度数等于与其不相邻的两个内角的度数之和是解题的关键．<br>（1）根据三角形外角的性质可得$\\angle BCD=\\angle A+\\angle B$，据此代值计算即可得到答案；<br>（2）根据三角形外角的性质可得$\\angle BFD=\\angle BED+\\angle B\\angle BCD=\\angle A+\\angle B$，据此代值计算即可得到答案．",
+    "analysis": "本题主要考查了三角形外角的性质，熟知三角形一个外角的度数等于与其不相邻的两个内角的度数之和是解题的关键．<br>（1）根据三角形外角的性质可得$\\angle BCD=\\angle A+\\angle B$，据此代值计算即可得到答案；<br>（2）根据三角形外角的性质可得$\\angle BFD=\\angle BED+\\angle B$，据此代值计算即可得到答案．",
     "detail": "（1）解：∵$\\angle BCD=\\angle A+\\angle B, \\angle BCD=92^{\\circ}, \\angle A=27^{\\circ}$，<br>∴$\\angle B=\\angle BCD-\\angle A=65^{\\circ}$；<br>（2）解：∵$\\angle BED=44^{\\circ}, \\angle B=65^{\\circ}$，<br>∴$\\angle BFD=\\angle BED+\\angle B=109^{\\circ}$．"
   },
   {
@@ -103163,7 +103163,7 @@ window.QUESTION_BANK = [
       "D. $144^{\\circ}-\\frac{4}{5}\\alpha $"
     ],
     "answer": "B",
-    "analysis": "延长$DE$交$PQ$于点$F$，$AC$交$MN$于点$G$，根据$\\angle ABD:\\angle DBN=4:1$，$\\angle ACE:\\angle ECP=4:1$可设设$\\angle ABD=4x$，$\\angle DBN=x$，$\\angle ACE=4y$，$\\angle ECP=y$，利用平行线的性质及三角形外角的性质可得出$x+y=\\frac{180^{\\circ}+\\alpha }{5}$，再由$MN\\parallel PQ$即可得出结论．",
+    "analysis": "延长$DE$交$PQ$于点$F$，$AC$交$MN$于点$G$，根据$\\angle ABD:\\angle DBN=4:1$，$\\angle ACE:\\angle ECP=4:1$可设$\\angle ABD=4x$，$\\angle DBN=x$，$\\angle ACE=4y$，$\\angle ECP=y$，利用平行线的性质及三角形外角的性质可得出$x+y=\\frac{180^{\\circ}+\\alpha }{5}$，再由$MN\\parallel PQ$即可得出结论．",
     "detail": "解：如图，延长$DE$交$PQ$于点$F$，$AC$交$MN$于点$G$，<br><img src=\"assets/images/ch13_3_2_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle ABD:\\angle DBN=4:1$，$\\angle ACE:\\angle ECP=4:1$，<br>$\\therefore$设$\\angle ABD=4x$，$\\angle DBN=x$，$\\angle ACE=4y$，$\\angle ECP=y$，<br>$\\therefore \\angle ABN=\\angle ABD+\\angle DBN=5x$，$\\angle ACP=\\angle ACE+\\angle ECP=5y$，<br>$\\because \\angle ABN$是$\\triangle ABG$的一个外角，<br>$\\therefore \\angle AGB=\\angle ABN-\\angle A=5x-\\alpha $，<br>$\\because MN\\parallel PQ$，<br>$\\therefore \\angle ACQ=\\angle AGB=5x-\\alpha $，<br>$\\because \\angle ACP=180^{\\circ}-\\angle ACQ$，<br>$\\therefore 5y=180^{\\circ}-(5x-\\alpha )$，<br>即$x+y=\\frac{180^{\\circ}+\\alpha }{5}$，<br>$\\because MN\\parallel PQ$，<br>$\\therefore \\angle EFC=\\angle DBN=x$，<br>$\\therefore \\angle BEC=\\angle EFC+\\angle ECP=x+y=\\frac{180^{\\circ}+\\alpha }{5}=36^{\\circ}+\\frac{1}{5}\\alpha $，<br>即$\\angle E=36^{\\circ}+\\frac{1}{5}\\alpha $．故选：B．"
   },
   {
@@ -103285,7 +103285,7 @@ window.QUESTION_BANK = [
     "stem": "如图，若$\\angle 1=27^{\\circ}$，$\\angle 2=95^{\\circ}$，$\\angle 3=38^{\\circ}$，则$\\angle 4$= ______ ．<br><img src=\"assets/images/ch13_3_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$20^{\\circ}$",
-    "analysis": "利用三角形的外角性质先求解$\\angle 4$的度数， 再利用三角形内角和定理求解$\\angle 4$ 即可.",
+    "analysis": "利用三角形的外角性质先求解$\\angle 5$的度数， 再利用三角形内角和定理求解$\\angle 4$ 即可.",
     "detail": "解：$\\because$ $\\angle 1=27^{\\circ}$，$\\angle 2=95^{\\circ}$，$\\angle 3=38^{\\circ}$，<br>$\\therefore \\angle 5=\\angle 2+\\angle 3=133^{\\circ}$，<br>$\\therefore \\angle 4=180^{\\circ}-133^{\\circ}-27^{\\circ}=20^{\\circ}.$<br><img src=\"assets/images/ch13_3_2_t_q10_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故答案为：$20^{\\circ}$．"
   },
   {
@@ -103337,7 +103337,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$70^{\\circ}$",
     "analysis": "由$\\angle ADE=\\angle DEC-\\angle A=55^{\\circ}$，$\\angle A'DE=\\angle ADE=55^{\\circ}$，即可得答案．",
-    "detail": "解：由翻折得到$\\angle A=\\angle A'=45^{\\circ}$，$\\angle ADE=\\angle A'DE$．<br>∵$\\angle DEC=100^{\\circ}$，<br>∴$\\angle ADE=\\angle DEC-\\angle A=55^{\\circ}$，<br>∴$\\angle A'DE=\\angle ADE=55^{\\circ}$．<br>$\\angle BDA'=180^{\\circ}-\\angle ADE-\\angle A'DE=70^{\\circ}$﻿﻿．故答案为：$70^{\\circ}$．"
+    "detail": "解：由翻折得到$\\angle A=\\angle A'=45^{\\circ}$，$\\angle ADE=\\angle A'DE$．<br>∵$\\angle DEC=100^{\\circ}$，<br>∴$\\angle ADE=\\angle DEC-\\angle A=55^{\\circ}$，<br>∴$\\angle A'DE=\\angle ADE=55^{\\circ}$．<br>$\\angle BDA'=180^{\\circ}-\\angle ADE-\\angle A'DE=70^{\\circ}$．故答案为：$70^{\\circ}$．"
   },
   {
     "id": "ch13_3_2_t_q14",
@@ -103370,7 +103370,7 @@ window.QUESTION_BANK = [
     "stem": "如图，一张直角三角形纸片$ABC$，$\\angle ACB=90^{\\circ}$，$\\angle A=23^{\\circ}$，$MN\\parallel BC$，将纸片沿$MN$折叠，使点A落在点D处，则$\\angle DNB$的度数为 ______ ．<br><img src=\"assets/images/ch13_3_2_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "46°",
-    "analysis": "由$MN\\parallel BC$，得$\\angle AMN=\\angle ACB=90^{\\circ}$，由折叠得$\\angle DMN=\\angle AMN=90^{\\circ}$，$\\angle D=\\angle A=23^{\\circ}$，可证明A、M、D三点在同一条直线上，则 ______ $\\angle DNB=\\angle A+\\angle D=46^{\\circ}$，即可求解．",
+    "analysis": "由$MN\\parallel BC$，得$\\angle AMN=\\angle ACB=90^{\\circ}$，由折叠得$\\angle DMN=\\angle AMN=90^{\\circ}$，$\\angle D=\\angle A=23^{\\circ}$，可证明A、M、D三点在同一条直线上，则$\\angle DNB=\\angle A+\\angle D=46^{\\circ}$，即可求解．",
     "detail": "解：∵$\\angle ACB=90^{\\circ}$，$MN\\parallel BC$，<br>∴$\\angle AMN=\\angle ACB=90^{\\circ}$，<br>∵将$\\triangle ABC$沿$MN$折叠，点A落在点D处，<br>∴$\\angle DMN=\\angle AMN=90^{\\circ}$，$\\angle D=\\angle A=23^{\\circ}$，<br>∴$\\angle DMN+\\angle AMN=180^{\\circ}$，<br>∴A、M、D三点在同一条直线上，<br>∴$\\angle DNB=\\angle A+\\angle D=2\\angle A=46^{\\circ}$，<br>故答案为：46°．"
   },
   {
@@ -103379,8 +103379,8 @@ window.QUESTION_BANK = [
     "origNumber": 16,
     "sectionNumber": 62,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "与三角形的高有关的计算问题、三角形的外角的定义及性质、三角形内角和定理的应用",
     "chapter": "13.3.2 三角形的外角",
@@ -103405,7 +103405,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$20^{\\circ}$",
     "analysis": "本题主要考查三角形的内角和定理，三角形的外角性质；根据题意得到$\\angle 2+\\angle 3=120^{\\circ}$，推出$\\angle 3=2\\angle 2,$计算出$\\angle 3=\\angle 4=2\\angle 2=80^{\\circ},$再根据三角形的内角和定理计算即可．",
-    "detail": "解：∵$\\angle BAC=60^{\\circ}$，<br>∴$\\angle 2+\\angle 3=180^{\\circ}-\\angle BAC=120^{\\circ}$，<br>∵$\\angle 4=\\angle 1+\\angle 2,\\angle 1=\\angle 2$，<br>∴$\\angle 4=2\\angle 2,$，<br>∵$\\angle 3=\\angle 4$，<br>∴$\\angle 3=2\\angle 2,$，<br>∴$\\angle 2+\\angle 3=3\\angle 2=120^{\\circ}$，<br>∴$\\angle 2=40^{\\circ}$，<br>∴$\\angle 3=\\angle 4=2\\angle 2=80^{\\circ},$<br>∴$\\angle DAC=180^{\\circ}-\\angle 3-\\angle 4=20^{\\circ}$．"
+    "detail": "解：∵$\\angle BAC=60^{\\circ}$，<br>∴$\\angle 2+\\angle 3=180^{\\circ}-\\angle BAC=120^{\\circ}$，<br>∵$\\angle 4=\\angle 1+\\angle 2,\\angle 1=\\angle 2$，<br>∴$\\angle 4=2\\angle 2$，<br>∵$\\angle 3=\\angle 4$，<br>∴$\\angle 3=2\\angle 2$，<br>∴$\\angle 2+\\angle 3=3\\angle 2=120^{\\circ}$，<br>∴$\\angle 2=40^{\\circ}$，<br>∴$\\angle 3=\\angle 4=2\\angle 2=80^{\\circ},$<br>∴$\\angle DAC=180^{\\circ}-\\angle 3-\\angle 4=20^{\\circ}$．"
   },
   {
     "id": "ch13_3_2_t_q18",
@@ -103422,7 +103422,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$20^{\\circ}$，$40^{\\circ}$",
     "analysis": "本题主要考查了角平分线的定义以及三角形内角和定理，三角形外角的性质，掌握角平分线的定义是解答本题的关键．由$\\angle BAC=70^{\\circ}$，$\\angle BEC=105^{\\circ}$结合$CE$平分$\\angle ACB$，可求$\\angle DAC$；再结合三角形内角和可求$\\angle B$．",
-    "detail": "解：∵$\\angle BAC=70^{\\circ}$，$\\angle BEC=105^{\\circ}$，$\\angle BEC$是$\\triangle ABC$的外角，<br>∴$\\angle ACE=\\angle BEC-\\angle BAC=35^{\\circ}$，<br>∵$CE$平分$\\angle ACB$，<br>∴$\\angle ACB=2\\angle ACE=2\\times 35^{\\circ}=70^{\\circ}$，<br>∵$AD$为$BC$边上的高，<br>∴$\\angle DAC=90^{\\circ}-\\angle ACB=90^{\\circ}-70^{\\circ}=20^{\\circ}$，<br>∴$\\angle B=180^{\\circ}-\\angle BAC-\\angle ACB=180^{\\circ}-70^{\\circ}-70^{\\circ}=40^{\\circ}$．"
+    "detail": "解：∵$\\angle BAC=70^{\\circ}$，$\\angle BEC=105^{\\circ}$，$\\angle BEC$是$\\triangle AEC$的外角，<br>∴$\\angle ACE=\\angle BEC-\\angle BAC=35^{\\circ}$，<br>∵$CE$平分$\\angle ACB$，<br>∴$\\angle ACB=2\\angle ACE=2\\times 35^{\\circ}=70^{\\circ}$，<br>∵$AD$为$BC$边上的高，<br>∴$\\angle DAC=90^{\\circ}-\\angle ACB=90^{\\circ}-70^{\\circ}=20^{\\circ}$，<br>∴$\\angle B=180^{\\circ}-\\angle BAC-\\angle ACB=180^{\\circ}-70^{\\circ}-70^{\\circ}=40^{\\circ}$．"
   },
   {
     "id": "ch13_3_2_t_q19",
@@ -171436,7 +171436,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题主要考查数据整理与收集，熟练掌握数据的整理是解题的关键；根据题意可直接进行排除选项．",
-    "detail": "解：A、九年级同学晚上睡眠的时间可采取问卷调查的方式来进行，故不符合题意；<br>B、七年级同学家中电脑的数量可采取问卷调查的方式来进行，故不符合题意；<br>C、各自手机在使用时所产生的辐射不能采取问卷调查的方式来进行，故符合题意；<br>D、学校足球队员的年龄和身高可采取问卷调查的方式来进行，故不符合题意；<br>故选：C．"
+    "detail": "解：A、九年级同学晚上睡眠的时间可采取问卷调查的方式来进行，故不符合题意；<br>B、七年级同学家中电脑的数量可采取问卷调查的方式来进行，故不符合题意；<br>C、各种手机在使用时所产生的辐射不能采取问卷调查的方式来进行，故符合题意；<br>D、学校足球队员的年龄和身高可采取问卷调查的方式来进行，故不符合题意；<br>故选：C．"
   },
   {
     "id": "ch12_1_1_b_q4",
@@ -171559,9 +171559,9 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "调查收集数据的过程与方法",
     "chapter": "12.1.1 全面调查",
-    "stem": "数据处理的一般过程包括： ______ → ______ → ______ →分析数据→得出结论，则下列选项处依次填入划线处，正确的顺序是 ______ .（填上序号）<br>①描述数据 ______ ②收集数据 ______ ③整理数据",
+    "stem": "数据处理的一般过程包括： ______ → ______ → ______ →分析数据→得出结论，则下列选项处依次填入划线处，正确的顺序是 ______ .（填上序号）<br>①描述数据　②收集数据　③整理数据",
     "options": [],
-    "answer": "②     ③     ①     ②③①",
+    "answer": "②；③；①；②③①",
     "analysis": "根据数据收集整理的过程解答．",
     "detail": "解：数据处理的一般过程包括：收集数据→整理数据→描述数据→分析数据→得出结论，<br>故答案为：②，③，①，②③①．"
   },
@@ -171612,7 +171612,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "①了解全国中小学生每天的零花钱；②了解一批灯泡的平均使用寿命；③单位招聘员工，对应聘人员面试；④对新冠病毒感染者同一车厢的乘客进行医学检查．上述调查适合做全面调查的是： ______ （填序号）",
     "options": [],
-    "answer": "③④．",
+    "answer": "③④",
     "analysis": "根据全面调查得到的调查结果比较准确，但所费人力、物力和时间较多，而抽样调查得到的调查结果比较近似，据此解答即可．",
     "detail": "解：①了解全国中小学生每天的零花钱，适合抽样调查；<br>②了解一批灯泡的平均使用寿命，适合抽样调查；<br>③单位招聘员工，对应聘人员面试，适合全面调查；<br>④对新冠病毒感染者同一车厢的乘客进行医学检查，适合全面调查．<br>故答案为：③④．"
   },
@@ -171697,7 +171697,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "调查全班同学在家做家务活的现状．注意明确你的调查内容和目的，用适当的图表表示你的调查结果，并说明你获得数据信息的方式．",
     "options": [],
-    "answer": "见解析",
+    "answer": "调查内容为全班同学在家做家务活的现状，获取数据的方式为问卷调查，统计表见解析（示例数据，答案不唯一）",
     "analysis": "1、阅读题目信息，确定调查的方法；<br>2、采用问卷调查的方法调查班级里每位同学做家务活的状况；<br>3、根据调查对象和目的的确定，结合调查的结果即可制作出适当的图表．",
     "detail": "调查内容为学生做家务的现状；获取数据的方式为问卷调查；<br>制作的图表如下：<br><table><tr><td>做家务活的状况</td><td>经常</td><td>偶尔</td><td>不做</td></tr><tr><td>人数</td><td>26</td><td>10</td><td>9</td></tr></table>"
   },
@@ -171715,7 +171715,7 @@ window.QUESTION_BANK = [
     "stem": "如表是NBA太阳队与火箭队在某场比赛中的各项技术比较：<br><table><tr><td>队名<br>技术</td><td>太阳队</td><td>火箭队</td></tr><tr><td>投篮</td><td>87投36中</td><td>91投45中</td></tr><tr><td>三分球</td><td>32投15中</td><td>20投8中</td></tr><tr><td>罚球</td><td>28罚20中</td><td>35罚29中</td></tr><tr><td>篮板球</td><td>38次</td><td>59次</td></tr><tr><td>总得分</td><td>107</td><td>127</td></tr></table><br>（1）表中的数据是通过什么方法得到的？<br>（2）你从这些数据中获得关于这场比赛的哪些信息和结论？",
     "options": [],
     "answer": "（1）观察、记录<br>（2）①火箭队以$20$分的优势取胜；②火箭队的篮板球明显高于太阳队；③太阳队的三分球数量与命中率高于火箭队等",
-    "analysis": "（1）统计员通过网上调查方法获得表中的数据．<br>（2）利用表格中的信息即可解决问题．",
+    "analysis": "（1）统计员通过现场观察、记录的方法获得表中的数据．<br>（2）利用表格中的信息即可解决问题．",
     "detail": "（1）解：表中的数据是通过观察、记录得到的．<br>（2）解：由题意可知：<br>①火箭队以20分的优势取胜；<br>②火箭队的篮板球明显高于太阳队；<br>③太阳队的三分球数量与命中率高于火箭队等．"
   },
   {
@@ -171748,9 +171748,9 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "有关部门规定：初中学生每天的睡眠时间不得少于$9$小时，请对你班的同学做一次调查，了解有多大比例的学生每天睡眠不足$9$小时．<br>（1）调查的问题是什么？<br>（2）调查的范围有多大？怎样进行调查？<br>（3）共调查多少人？每天睡眠时间不足$9$小时的有多少人，占多大百分比？",
     "options": [],
-    "answer": "（1）了解初中有多大比例的学生每天睡眠不足$9$小时<br>（2）本班所有学生；对全班学生进行全面调查<br>（3）共调查$45$人，每天睡眠时间不足$9$小时的有$42$人，百分比为$93.33%$",
+    "answer": "（1）了解初中有多大比例的学生每天睡眠不足$9$小时<br>（2）本班所有学生；对全班学生进行全面调查<br>（3）示例（答案不唯一）：共调查$45$人，每天睡眠时间不足$9$小时的有$42$人，百分比为$93.33\\%$",
     "analysis": "根据收集数据的过程与方法分别求解可得．",
-    "detail": "（1）调查的问题是：了解初中有多大比例的学生每天睡眠不足$9$小时；<br>（2）调查的范围是：本班所有学生；对全班学生进行全面调查；<br>（3）共调查$45$人，每天睡眠时间不足$9$小时的有$42$人，所占百分比为$\\frac{42}{45}\\times 100%\\approx 93.33%$．"
+    "detail": "（1）调查的问题是：了解初中有多大比例的学生每天睡眠不足$9$小时；<br>（2）调查的范围是：本班所有学生；对全班学生进行全面调查；<br>（3）示例（答案不唯一）：共调查$45$人，每天睡眠时间不足$9$小时的有$42$人，所占百分比为$\\frac{42}{45}\\times 100\\%\\approx 93.33\\%$．"
   },
   {
     "id": "ch12_1_1_b_q21",
@@ -171763,11 +171763,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "调查收集数据的过程与方法",
     "chapter": "12.1.1 全面调查",
-    "stem": "小明调查全班$45$名同学对数学的喜欢程度，其结果如下：<br>$ABBBDBBABBBDABBBABBBCABDCBBCBCBCBACBCDBCCACCA$，<br>其中$A$代表特别喜欢，$B$代表比较喜欢，$C$代表无所谓，$D$代表不喜欢．<br>请填写表格（百分比四舍五入精确到个位）．<br>全班同学对数学喜欢程度的人数分布表<br><table><tr><td>选项代号</td><td>选项内容</td><td>划记</td><td>人数</td><td>百分比</td></tr><tr><td>$A$</td><td>特别喜欢</td><td></td><td></td><td></td></tr><tr><td>$B$</td><td>比较喜欢</td><td></td><td></td><td></td></tr><tr><td>$C$</td><td>无所谓</td><td></td><td></td><td></td></tr><tr><td>$D$</td><td>不喜欢</td><td></td><td></td><td></td></tr><tr><td>合计</td><td></td><td></td><td>$45$</td><td>$100%$</td></tr></table>",
+    "stem": "小明调查全班$45$名同学对数学的喜欢程度，其结果如下：<br>$ABBBDBBABBBDABBBABBBCABDCBBCBCBCBACBCDBCCACCA$，<br>其中$A$代表特别喜欢，$B$代表比较喜欢，$C$代表无所谓，$D$代表不喜欢．<br>请填写表格（百分比四舍五入精确到个位）．<br>全班同学对数学喜欢程度的人数分布表<br><table><tr><td>选项代号</td><td>选项内容</td><td>划记</td><td>人数</td><td>百分比</td></tr><tr><td>$A$</td><td>特别喜欢</td><td></td><td></td><td></td></tr><tr><td>$B$</td><td>比较喜欢</td><td></td><td></td><td></td></tr><tr><td>$C$</td><td>无所谓</td><td></td><td></td><td></td></tr><tr><td>$D$</td><td>不喜欢</td><td></td><td></td><td></td></tr><tr><td>合计</td><td></td><td></td><td>$45$</td><td>$100\\%$</td></tr></table>",
     "options": [],
     "answer": "<img src=\"assets/images/ch12_1_1_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
-    "analysis": "根据“喜欢程度”分别用画“正”字的形式统计各组的频数，再各组所占的百分比即可．",
-    "detail": "解：全班同学对数学喜欢程度的人数分布表<br><table><tr><td>选项代号</td><td>选项内容</td><td>划记</td><td>人数</td><td>百分比</td></tr><tr><td>$A$</td><td>特别喜欢</td><td><img src=\"assets/images/ch12_1_1_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$8$</td><td>$18%$</td></tr><tr><td>$B$</td><td>比较喜欢</td><td><img src=\"assets/images/ch12_1_1_b_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$22$</td><td>$49%$</td></tr><tr><td>$C$</td><td>无所谓</td><td><img src=\"assets/images/ch12_1_1_b_q21_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$11$</td><td>$24%$</td></tr><tr><td>$D$</td><td>不喜欢</td><td><img src=\"assets/images/ch12_1_1_b_q21_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$4$</td><td>$9%$</td></tr><tr><td>合计</td><td>喜欢程度</td><td>正正正正正正正正正</td><td>$45$</td><td>$100%$</td></tr></table><br>$8\\div 45\\approx 18%,22\\div 45\\approx 49%,11\\div 45\\approx 24%,4\\div 45\\approx 9%,$"
+    "analysis": "根据“喜欢程度”分别用画“正”字的形式统计各组的频数，再求各组所占的百分比即可．",
+    "detail": "解：全班同学对数学喜欢程度的人数分布表<br><table><tr><td>选项代号</td><td>选项内容</td><td>划记</td><td>人数</td><td>百分比</td></tr><tr><td>$A$</td><td>特别喜欢</td><td><img src=\"assets/images/ch12_1_1_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$8$</td><td>$18\\%$</td></tr><tr><td>$B$</td><td>比较喜欢</td><td><img src=\"assets/images/ch12_1_1_b_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$22$</td><td>$49\\%$</td></tr><tr><td>$C$</td><td>无所谓</td><td><img src=\"assets/images/ch12_1_1_b_q21_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$11$</td><td>$24\\%$</td></tr><tr><td>$D$</td><td>不喜欢</td><td><img src=\"assets/images/ch12_1_1_b_q21_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$4$</td><td>$9\\%$</td></tr><tr><td>合计</td><td>喜欢程度</td><td>正正正正正正正正正</td><td>$45$</td><td>$100\\%$</td></tr></table><br>$8\\div 45\\approx 18\\%,22\\div 45\\approx 49\\%,11\\div 45\\approx 24\\%,4\\div 45\\approx 9\\%,$"
   },
   {
     "id": "ch12_1_1_b_q22",
@@ -171784,7 +171784,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）<br>填表如下：<br><table><tr><td>环数/环</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td>甲击中次数/次</td><td>0</td><td>0</td><td>2</td><td>2</td><td>2</td></tr><tr><td>乙击中次数/次</td><td>0</td><td>1</td><td>0</td><td>3</td><td>2</td></tr></table><br>（2）甲乙两人的总分一样高",
     "analysis": "本题考查了数据的统计与整理，<br>（1）根据射击靶的情况统计数据填表即可；<br>（2）按照计分规则分别计算出甲乙的成绩即可作答．",
-    "detail": "解：（1）观察射击靶图，逐环统计甲、乙两人各环数击中的次数，填入统计表如答案所示；<br>（2）甲的成绩：$6\\times 2+8\\times 2+10\\times 2=48$（环），<br>乙的成绩：$4+8\\times 3+10\\times 2=48$（环），<br>即：甲乙两人的总分一样高．"
+    "detail": "解：（1）观察射击靶图，逐环统计甲、乙两人各环数击中的次数，填入统计表如答案所示；<br>（2）甲的成绩：$6\\times 2+8\\times 2+10\\times 2=48$（分），<br>乙的成绩：$4+8\\times 3+10\\times 2=48$（分），<br>即：甲乙两人的总分一样高．"
   },
   {
     "id": "ch12_1_1_b_q23",
@@ -171823,7 +171823,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题主要考查调查收集数据的过程与方法，在统计调查中，我们利用调查问卷收集数据，利用表格整理数据，利用统计图描述数据，通过分析表和图来了解情况．<br>根据常见收集数据的方法求解可得．",
-    "detail": "解：获取数据的主要方法有：问卷调查、访问调查、查阅文献资料、试验、互联网查询等．小梦想知道往年亚运会中国获得的奖牌数，获取数据的主要方法有访问调查；查阅文献资料；互联网查询，<br>故答案为：D．故选：D．"
+    "detail": "解：获取数据的主要方法有：问卷调查、访问调查、查阅文献资料、试验、互联网查询等．小梦想知道往年亚运会中国获得的奖牌数，获取数据的主要方法有访问调查；查阅文献资料；互联网查询，<br>故选：D．"
   },
   {
     "id": "ch12_1_1_g_q2",
@@ -171933,7 +171933,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题主要考查了普查和抽样调查．一般来说，对于具有破坏性的调查、无法进行全面调查、全面调查的意义或价值不大，应选择抽样调查；对于精确度要求高的调查，事关重大的调查往往选用全面调查，全面调查得到的调查结果比较准确，但所费人力、物力和时间较多．据此选择即可．",
-    "detail": "解：A、调查全市中学生每天体育锻炼时间，适合采用抽样调查的方式，本选项不符合题意；<br>B、调查某款新能源汽车的抗撞击能力，适合采用抽样调查的方式，本选项不符合题意；<br>C、调查神舟十九号飞船各零件是否合格，最适合采用全面调查$($普查$)$，本选项符合题意；<br>D、调查全市中学生视力情况，适合采用抽样调查的方式，本选项不符合题意；<br>故选：C．"
+    "detail": "解：A、调查全市中学生每天体育锻炼时间，适合采用抽样调查的方式，本选项不符合题意；<br>B、调查某款新能源汽车的抗撞击能力，适合采用抽样调查的方式，本选项不符合题意；<br>C、调查神舟十九号飞船各零件是否合格，最适合采用全面调查（普查），本选项符合题意；<br>D、调查全市中学生视力情况，适合采用抽样调查的方式，本选项不符合题意；<br>故选：C．"
   },
   {
     "id": "ch12_1_1_g_q7",
@@ -171977,7 +171977,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据总体是指考查的对象的全体，可得答案．",
-    "detail": "解：∵为了了解某校九年级700名学生的体重情况，<br>∴总体是：700名学生的体重；<br>故选择：C.故选：C．"
+    "detail": "解：∵为了了解某校九年级700名学生的体重情况，<br>∴总体是：700名学生的体重；<br>故选：C．"
   },
   {
     "id": "ch12_1_1_g_q9",
@@ -172016,7 +172016,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "①④②③",
     "analysis": "本题主要考查对某一事件进行得出分析的步骤和方法，掌握调查统计的基本步骤“确定样本，收集数据、表示数据、分析数据、得出结论”成为解题的关键．<br>根据题目提供的问题情境，采取抽样调查的方式进行，于是先确定抽查样本，紧接着统计收集来的数据，对数据进行分析，最后得出结论，提出建议，据此即可解答．",
-    "detail": "解：根据提供的问题情境，采用抽查的方式进行，因此首先确定样本收集收集，然后对收集的数据进行整理表示数据，再对数据进行分析，最后得出结论，提出建议，因此合理的排序为：①④②③．<br>故答案为：①④②③．"
+    "detail": "解：根据提供的问题情境，采用抽查的方式进行，因此首先确定样本收集数据，然后对收集的数据进行整理表示数据，再对数据进行分析，最后得出结论，提出建议，因此合理的排序为：①④②③．<br>故答案为：①④②③．"
   },
   {
     "id": "ch12_1_1_g_q11",
@@ -172033,7 +172033,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "不合理",
     "analysis": "由于面对面调查，让很多学生不能真实的回答，影响调查结果的准确性．",
-    "detail": "解：张老师张老师对本班同学进行了一次面对面调查，他向同学们提出问题“你在考试中会作弊吗?”， 影响调查结果的真实性．<br>故填不合理．故答案为：不合理．"
+    "detail": "解：张老师对本班同学进行了一次面对面调查，他向同学们提出问题“你在考试中会作弊吗?”， 影响调查结果的真实性．<br>故答案为：不合理．"
   },
   {
     "id": "ch12_1_1_g_q12",
@@ -172067,7 +172067,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "①④",
     "analysis": "根据全面调查和抽样调查的概念，进行判断即可.",
-    "detail": "①机场对上机前乘客行李检查的合格率达到100%,是通过全面调查得到的；②某电视节目的收视率为9%,是通过抽样调查得到的；；③某地人均生活用水36 m$^{3}$,<br>是通过抽样调查得到的；④在预防H$_{7}$N$_{9}$甲型流感过程中，七(1)班某天晨检发烧人数为0,是通过全面调查得到的.<br>故答案为：①④"
+    "detail": "①机场对上机前乘客行李检查的合格率达到100%,是通过全面调查得到的；②某电视节目的收视率为9%,是通过抽样调查得到的；③某地人均生活用水36 m$^{3}$,<br>是通过抽样调查得到的；④在预防H$_{7}$N$_{9}$甲型流感过程中，七(1)班某天晨检发烧人数为0,是通过全面调查得到的.<br>故答案为：①④"
   },
   {
     "id": "ch12_1_1_g_q14",
@@ -172097,7 +172097,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "判断全面调查与抽样调查",
     "chapter": "12.1.1 全面调查",
-    "stem": "下面调查中，最适合采用普查的是 ______ ．（填序号）<br>①对全国中学生心理健康现状的调查 ______ ②对菏泽市中学生视力情况的调查<br>③对《新闻联播》节目收视率的调查 ______ ④对某校七年（1）班同学身高情况的调查",
+    "stem": "下面调查中，最适合采用普查的是 ______ ．（填序号）<br>①对全国中学生心理健康现状的调查　②对菏泽市中学生视力情况的调查<br>③对《新闻联播》节目收视率的调查　④对某校七年（1）班同学身高情况的调查",
     "options": [],
     "answer": "④",
     "analysis": "本题考查了抽样调查和全面调查的区别，选择普查还是抽样调查要根据所要考查的对象的特征灵活选用，一般来说，对于具有破坏性的调查、无法进行普查、普查的意义或价值不大，应选择抽样调查，对于精确度要求高的调查，事关重大的调查往往选用普查．由普查得到的调查结果比较准确，但所费人力、物力和时间较多，而抽样调查得到的调查结果比较近似．",
@@ -172133,7 +172133,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "为了解某市参加中考的25000名学生的身高情况，抽查了其中1200名学生的身高进行统计分析．则总体是 ______ ．",
     "options": [],
-    "answer": "某市参加中考的25000名学生的身高情况．",
+    "answer": "某市参加中考的25000名学生的身高情况",
     "analysis": "总体是指考查的对象的全体，个体是总体中的每一个考查的对象，样本是总体中所抽取的一部分个体，而样本容量则是指样本中个体的数目．",
     "detail": "解：为了解某市参加中考的25000名学生的身高情况，抽查了其中1200名学生的身高进行统计分析．<br>则总体是：某市参加中考的25000名学生的身高情况；<br>故答案为：某市参加中考的25000名学生的身高情况．"
   },
@@ -172165,11 +172165,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "调查收集数据的过程与方法",
     "chapter": "12.1.1 全面调查",
-    "stem": "小明调查了全班45名同学对数学的喜欢程度，其结果如下：<br>$A$ $B$ $B$ $B$ $D$ $B$ $B$ $A$ $B$ $B$ $B$ $D$<br>$A$ $B$ $B$ $B$ $A$ $B$ $B$ $B$ $C$ $A$ $B$ $D$<br>$C$ $B$ $B$ $C$ $B$ $C$ $B$ $C$ $B$ $A$ $C$ $B$<br>$C$ $D$ $B$ $C$ $C$ $A$ $C$ $C$ $A$<br>其中$A$代表特别喜欢，$B$代表比较喜欢，$C$代表无所谓，$D$代表不喜欢．请按照调查结果填表（百分比精确到个位）．<br>全班同学对数学喜欢程度的人数统计表<br><table><tr><td>选项代号</td><td>画记</td><td>人数</td><td>百分比</td></tr><tr><td>$A$</td><td>正<img src=\"assets/images/ch12_1_1_g_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td><br></td><td><br></td></tr><tr><td>$B$</td><td><br></td><td><br></td><td><br></td></tr><tr><td>$C$</td><td><br></td><td><br></td><td><br></td></tr><tr><td>$D$</td><td><br></td><td><br></td><td><br></td></tr><tr><td>合计</td><td>—</td><td>$45$</td><td>$100%$</td></tr></table>",
+    "stem": "小明调查了全班45名同学对数学的喜欢程度，其结果如下：<br>$A$ $B$ $B$ $B$ $D$ $B$ $B$ $A$ $B$ $B$ $B$ $D$<br>$A$ $B$ $B$ $B$ $A$ $B$ $B$ $B$ $C$ $A$ $B$ $D$<br>$C$ $B$ $B$ $C$ $B$ $C$ $B$ $C$ $B$ $A$ $C$ $B$<br>$C$ $D$ $B$ $C$ $C$ $A$ $C$ $C$ $A$<br>其中$A$代表特别喜欢，$B$代表比较喜欢，$C$代表无所谓，$D$代表不喜欢．请按照调查结果填表（百分比精确到个位）．<br>全班同学对数学喜欢程度的人数统计表<br><table><tr><td>选项代号</td><td>画记</td><td>人数</td><td>百分比</td></tr><tr><td>$A$</td><td>正<img src=\"assets/images/ch12_1_1_g_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td><br></td><td><br></td></tr><tr><td>$B$</td><td><br></td><td><br></td><td><br></td></tr><tr><td>$C$</td><td><br></td><td><br></td><td><br></td></tr><tr><td>$D$</td><td><br></td><td><br></td><td><br></td></tr><tr><td>合计</td><td>—</td><td>$45$</td><td>$100\\%$</td></tr></table>",
     "options": [],
-    "answer": "填表如下，<br><table><tr><td>选项代号</td><td>画记</td><td>人数</td><td>百分比</td></tr><tr><td>$A$</td><td>正<img src=\"assets/images/ch12_1_1_g_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$8$</td><td>$18%$</td></tr><tr><td>$B$</td><td>正正正正<img src=\"assets/images/ch12_1_1_g_q19_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$22$</td><td>$49%$</td></tr><tr><td>$C$</td><td>正正<img src=\"assets/images/ch12_1_1_g_q19_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$11$</td><td>$24%$</td></tr><tr><td>$D$</td><td><img src=\"assets/images/ch12_1_1_g_q19_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$4$</td><td>$9%$</td></tr><tr><td>合计</td><td>—</td><td>$45$</td><td>$100%$</td></tr></table>",
-    "analysis": "本题考查数据收集与整理，掌握四舍五入取近似值的方法是得出正确答案的关键．根据“喜欢程度”分别用画“正”字的形式统计各组的频数，再各组所占的百分比即可．",
-    "detail": "解：$8\\div 45\\approx 18%,22\\div 45\\approx 49%,11\\div 45\\approx 24%,4\\div 45\\approx 9%$．"
+    "answer": "填表如下，<br><table><tr><td>选项代号</td><td>画记</td><td>人数</td><td>百分比</td></tr><tr><td>$A$</td><td>正<img src=\"assets/images/ch12_1_1_g_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$8$</td><td>$18\\%$</td></tr><tr><td>$B$</td><td>正正正正<img src=\"assets/images/ch12_1_1_g_q19_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$22$</td><td>$49\\%$</td></tr><tr><td>$C$</td><td>正正<img src=\"assets/images/ch12_1_1_g_q19_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$11$</td><td>$24\\%$</td></tr><tr><td>$D$</td><td><img src=\"assets/images/ch12_1_1_g_q19_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>$4$</td><td>$9\\%$</td></tr><tr><td>合计</td><td>—</td><td>$45$</td><td>$100\\%$</td></tr></table>",
+    "analysis": "本题考查数据收集与整理，掌握四舍五入取近似值的方法是得出正确答案的关键．根据“喜欢程度”分别用画“正”字的形式统计各组的频数，再求各组所占的百分比即可．",
+    "detail": "解：$8\\div 45\\approx 18\\%,22\\div 45\\approx 49\\%,11\\div 45\\approx 24\\%,4\\div 45\\approx 9\\%$．"
   },
   {
     "id": "ch12_1_1_g_q20",
@@ -172184,7 +172184,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "设计调查问卷时，下列提问是否合适？如果不合适的话应该怎样改进？<br>（1）你上学时使用的交通工具是<br>$A$．汽车    $B$．摩托车   $C$．步行   $D$．其他<br>（2）你对老师的教学满意吗？<br>$A$．比较满意  $B$．满意   $C$．非常满意．",
     "options": [],
-    "answer": "见解析",
+    "answer": "（1）不合适，应增加选项“自行车”；（2）不合适，应增加选项“不满意”，并将问题改为“你对××科老师教学是否满意？”使调查目的更明确",
     "analysis": "（1）设计调查问卷时，提供选择的答案要全面，调查目的要明确，由此即可解答；（2）设计调查问卷时，提供选择的答案要全面，调查目的要明确，由此即可解答.",
     "detail": "解：$(1)$不合适．提供选择的答案不够全面，应增加选项“自行车”，因为自行车是初中生上学使用的主要交通工具．<br>$(2)$不合适．提供选择的答案不够全面，应增加选项“不满意”，因为所有选项中都是满意，不便于学生表达真实想法．另外问题改为“你对$\\times \\times$科老师教学是否满意？”可使调查目的更明确．故答案为：见解析．"
   },
@@ -172201,9 +172201,9 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "某班随机记录了$20$名同学某周的课外阅读时间（单位：小时）：$4,5,3,6,5,4,7,5,6,4,3,5,6,7,4,5,6,5,4,6$．请统计各阅读时间对应的人数，并求出课外阅读时间不少于$5$小时的同学占总人数的百分比．",
     "options": [],
-    "answer": "$3$小时：$2$人；$4$小时：$5$人；$5$小时：$6$人；$6$小时：$5$人；$7$小时：$2$人；占比为$65%$．",
+    "answer": "$3$小时：$2$人；$4$小时：$5$人；$5$小时：$6$人；$6$小时：$5$人；$7$小时：$2$人；占比为$65\\%$．",
     "analysis": "本题考查了数据的收集与整理，先逐一统计各阅读时间出现的人数，再将不少于$5$小时的人数相加除以总人数即可求得百分比．",
-    "detail": "解：统计各阅读时间对应的人数如下：$3$小时有$2$人，$4$小时有$5$人，$5$小时有$6$人，$6$小时有$5$人，$7$小时有$2$人．<br>课外阅读时间不少于$5$小时的人数为$6+5+2=13$（人），<br>占总人数的百分比为$\\frac{13}{20}\\times 100%=65%$．"
+    "detail": "解：统计各阅读时间对应的人数如下：$3$小时有$2$人，$4$小时有$5$人，$5$小时有$6$人，$6$小时有$5$人，$7$小时有$2$人．<br>课外阅读时间不少于$5$小时的人数为$6+5+2=13$（人），<br>占总人数的百分比为$\\frac{13}{20}\\times 100\\%=65\\%$．"
   },
   {
     "id": "ch12_1_1_g_q22",
@@ -172211,8 +172211,8 @@ window.QUESTION_BANK = [
     "origNumber": 22,
     "sectionNumber": 45,
     "grade": "初一",
-    "type": "blank",
-    "typeName": "填空题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "调查收集数据的过程与方法",
     "chapter": "12.1.1 全面调查",
@@ -172220,7 +172220,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "这一问卷设计不合理，应把学生姓名这个栏目去掉．",
     "analysis": "设计的调查问卷中应包括：调查的问题和调查的对象、调查的目的和调查的内容、调查的方法，进而判断得出．",
-    "detail": "这一问卷设计不合理，<br>∵一般问卷不能涉及姓名，特别是里面有涉及到完成的方式，属于学生隐私，<br>∴应把学生姓名这个栏目去掉．故答案为：这一问卷设计不合理，应把学生姓名这个栏目去掉．．"
+    "detail": "这一问卷设计不合理，<br>∵一般问卷不能涉及姓名，特别是里面有涉及到完成的方式，属于学生隐私，<br>∴应把学生姓名这个栏目去掉．故答案为：这一问卷设计不合理，应把学生姓名这个栏目去掉．"
   },
   {
     "id": "ch12_1_1_g_q23",
@@ -172259,7 +172259,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题主要考查了数据的收集、整理及描述，解题的关键是建立数学模型．<br>利用数据收集、整理及描述的顺序进行排序即可．",
-    "detail": "解：①求解最佳路线：这是基础步骤，需要先测量实际路程，记录数据；<br>②制作游览攻略：这是最终步骤，需要在确定最佳路线后制作；<br>③实际问题数学化：这是中间步骤，需要在求解最佳路线后，将问题转化为数学模型；<br>④分析影响因素：这是前期步骤，需要在求解最佳路线前，分析影响因素．<br>所以，正确排序为④③①②，<br>故选：C．"
+    "detail": "解：④分析影响因素：这是前期步骤，先思考并梳理影响游览效率的各项因素；<br>③实际问题数学化：在分析影响因素后，将游览路线长度作为主要研究对象，画图建立数学模型；<br>①求解最佳路线：在建立模型后，借助电子地图测量实际路程，并以表格形式记录数据以求解最佳路线；<br>②制作游览攻略：这是最终步骤，在确定最佳路线后制作游览攻略．<br>所以，正确排序为④③①②，<br>故选：C．"
   },
   {
     "id": "ch12_1_1_t_q2",
@@ -172303,7 +172303,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题主要考查采用全面调查的条件（当总体数量较少或容易调查全体或调查每个个体都非常有必要时，宜采用全面调查），牢记采用全面调查的条件是解题的关键．<br>当总体数量较少且容易实现时，宜采用全面调查，据此可求得答案．",
-    "detail": "解：A、宜采用抽样调查，该选项不符合题意；<br>B、宜采用全面调查，该选项不符合题意；<br>C、宜采用抽样调查，该选项符合题意；<br>D、宜采用抽样调查，该选项不符合题意．<br>故选：B．"
+    "detail": "解：A、宜采用抽样调查，该选项不符合题意；<br>B、宜采用全面调查，该选项符合题意；<br>C、宜采用抽样调查，该选项不符合题意；<br>D、宜采用抽样调查，该选项不符合题意．<br>故选：B．"
   },
   {
     "id": "ch12_1_1_t_q4",
@@ -172407,7 +172407,7 @@ window.QUESTION_BANK = [
     "stem": "七年级一班的小明根据本学期“从数据谈节水”的课题学习，知道了统计调查活动要经历5个重要步骤：①收集数据；②设计调查问卷；③用样本估计总体；④整理数据；⑤分析数据．但他对这5个步骤的排序不对，请你帮他正确排序为 ______ ．（填序号）",
     "options": [],
     "answer": "②①④⑤③",
-    "analysis": "此题考查了调查收集数据的过程与方法，根据已知统计调查的一般过程：①问卷调查法$---$收集数据；②列统计表$---$整理数据；③画统计图$---$描述数据进而得出答案，据此解答即可求解，正确进行数据的调查步骤是解题的关键．",
+    "analysis": "此题考查了调查收集数据的过程与方法，根据已知统计调查的一般过程：①问卷调查法——收集数据；②列统计表——整理数据；③画统计图——描述数据进而得出答案，据此解答即可求解，正确进行数据的调查步骤是解题的关键．",
     "detail": "解：解决上述问题要经历的几个重要步骤进行排序为：<br>②设计调查问卷，①收集数据，④整理数据，⑤分析数据，③用样本估计总体，<br>故答案为：②①④⑤③．"
   },
   {
@@ -172438,7 +172438,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "判断全面调查与抽样调查",
     "chapter": "12.1.1 全面调查",
-    "stem": "要调查下面的问题：①调查某种灯泡的使用寿命；②调查你们班学生早餐是否有喝牛奶的习惯；③调查全国中学生的节水意识；④调查某学校七年级学生的视力情况，其中适合采用普查的是 ______ $($填写相应的序号$)$",
+    "stem": "要调查下面的问题：①调查某种灯泡的使用寿命；②调查你们班学生早餐是否有喝牛奶的习惯；③调查全国中学生的节水意识；④调查某学校七年级学生的视力情况，其中适合采用普查的是 ______ （填写相应的序号）",
     "options": [],
     "answer": "②④",
     "analysis": "根据“抽样调查和全面调查（即普查）的特点”进行分析判断即可．",
@@ -172542,7 +172542,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "下面是六种国家一级保护动物及编号：1．大熊猫   2．金丝猴   3．藏羚羊     4．丹顶鹤   5．东北虎   6．亚洲象<br>（1）你知道自己班同学最喜爱这些动物的情况吗？男生中最喜爱哪种动物的最多？女生呢？请你设计一份调查问卷，对全班同学进行问卷调查．<br>（2）某班按学号顺序排出同学们最喜爱的动物编号，得出如下42个数据：<br>1   1   2   2   4   6   3   4   5   1   2   4   1   4<br>6   2   1   2   3   5   5   6   1   3   1   4   2   1<br>1   3   2   1   5   4   5   4   1   4   5   3   2   5<br>请用表格对以上数据进行整理．",
     "options": [],
-    "answer": "（1）设计的调查问卷如下.（答案不唯一）<br>调查问卷                           年     月       日<br><table><tr><td>学号</td><td>性别</td><td>你最喜爱的动物的编号（只写一种）</td></tr><tr><td><br></td><td><br></td><td><br></td></tr></table><br>（2）该班同学最喜爱的动物的人数分布如下（答案不唯一）：<br><table><tr><td>动物编号</td><td>动物名称</td><td>划记</td><td>人数/人</td><td>百分比</td></tr><tr><td>1</td><td>大熊猫</td><td>正正一</td><td>11</td><td>26%</td></tr><tr><td>2</td><td>金丝猴</td><td>正三</td><td>8</td><td>19%</td></tr><tr><td>3</td><td>藏羚羊</td><td>正</td><td>5</td><td>12%</td></tr><tr><td>4</td><td>丹顶鹤</td><td>正三</td><td>8</td><td>19%</td></tr><tr><td>5</td><td>东北虎</td><td>正二</td><td>7</td><td>17%</td></tr><tr><td>6</td><td>亚洲象</td><td>三</td><td>3</td><td>7%</td></tr><tr><td>合计</td><td><br></td><td>42</td><td>100%</td></tr></table>",
+    "answer": "（1）设计的调查问卷如下.（答案不唯一）<br>调查问卷                           年     月       日<br><table><tr><td>学号</td><td>性别</td><td>你最喜爱的动物的编号（只写一种）</td></tr><tr><td><br></td><td><br></td><td><br></td></tr></table><br>（2）该班同学最喜爱的动物的人数分布如下（答案不唯一）：<br><table><tr><td>动物编号</td><td>动物名称</td><td>划记</td><td>人数/人</td><td>百分比</td></tr><tr><td>1</td><td>大熊猫</td><td>正正一</td><td>11</td><td>26%</td></tr><tr><td>2</td><td>金丝猴</td><td>正三</td><td>8</td><td>19%</td></tr><tr><td>3</td><td>藏羚羊</td><td>正</td><td>5</td><td>12%</td></tr><tr><td>4</td><td>丹顶鹤</td><td>正三</td><td>8</td><td>19%</td></tr><tr><td>5</td><td>东北虎</td><td>正二</td><td>7</td><td>17%</td></tr><tr><td>6</td><td>亚洲象</td><td>三</td><td>3</td><td>7%</td></tr><tr><td>合计</td><td></td><td></td><td>42</td><td>100%</td></tr></table>",
     "analysis": "（1）设计调查问卷分以下三步:<br>①确定调查目的：<br>②选择调查对象：<br>③设计调查问题．<br>（2）在统计调查中，我们通常利用观察、调查问卷等收集数据，利用表格整理数据，利用统计图描述数据，通过分析表和图来了解情况．",
     "detail": "解：（1）明确调查目的、调查对象和调查问题，设计包含学号、性别及最喜爱动物编号的调查问卷，如答案表所示；<br>（2）利用划记法逐一统计$42$个数据中各编号出现的次数并计算百分比，填入人数分布表如答案所示．"
   },
@@ -172576,7 +172576,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "你想了解本班同学是否上网，如果上网，那么上网又做什么（比如：玩游戏、聊天、查资料等）.如果就这个问题展开调查，那么<br>①你调查的问题是_________________________________；<br>②你调查的对象是_________________________________；<br>③你选择的调查方法是_________________________________；<br>④你记录的数据是_________________________________.",
     "options": [],
-    "answer": "（1）你调查的问题是否上网，如果上网，那么上网又做什么；<br>（2）你调查的对象是全班每位同学；<br>（3）你选择的调查方法是问卷调查；<br>（4）你记录的数据是上网的人数、不上网的人数、上网做什么的具体人数.",
+    "answer": "①你调查的问题是本班同学是否上网，如果上网，那么上网又做什么；<br>②你调查的对象是全班每位同学；<br>③你选择的调查方法是问卷调查；<br>④你记录的数据是上网的人数、不上网的人数、上网做什么的具体人数．",
     "analysis": "根据全面调查的一般步骤进行回答即可．",
     "detail": "①你调查的问题是否上网，如果上网，那么上网又做什么；<br>②你调查的对象是全班每位同学；<br>③你选择的调查方法是问卷调查；<br>④你记录的数据是上网的人数、不上网的人数、上网做什么的具体人数."
   },
@@ -172591,11 +172591,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "调查收集数据的过程与方法",
     "chapter": "12.1.1 全面调查",
-    "stem": "光明学校七年级10个班共有680名学生，全是走读生.为了了解七年级学生双休日的活动情况，调查员准备采用问卷调查的方式收集数据，请你帮助他设计一张问卷调查表.<br>A. 0小时 B. 0~1小时 C. 1~2小时 D. 2小时以上 2.阅读课外书所用的时间为（       ）<br>A.0小时          B.0~1小时          C.1~2小时          D.2小时以上 3.参加体育、文艺等有益活动的时间为（       ）<br>A.0小时          B.0~1小时          C.1~2小时          D.2小时以上 4.帮助家长料理家务或生活自理的时间为（       ）<br>A.0小时          B.0~1小时          C.1~2小时          D.2小时以上 5.上网的时间为（       ）<br>A.0小时          B.0~1小时          C.1~2小时          D.2小时以上 说明:$a~b$表示不包括$a$，包括$b$. 祝您假日愉快，谢谢合作!",
+    "stem": "光明学校七年级10个班共有680名学生，全是走读生．为了了解七年级学生双休日的活动情况，调查员准备采用问卷调查的方式收集数据，请你帮助他设计一张问卷调查表．",
     "options": [],
-    "answer": "见解析",
+    "answer": "答案不唯一，设计的调查问卷应包含调查标题、围绕双休日学习/阅读/文体/家务/上网等活动的封闭式选择题及选项说明与感谢语，详见解析。",
     "analysis": "根据调查目的和实际情况，可采取全面调查方式进行收集数据，根据需要设计好问卷题目.",
-    "detail": "答案不唯一.如:<br>光明学校七年级学生双休日活动情况调查表"
+    "detail": "答案不唯一，如：<br>光明学校七年级学生双休日活动情况调查表<br>1. 完成家庭作业所用的时间为（　　）<br>A. 0小时　B. 0～1小时　C. 1～2小时　D. 2小时以上<br>2. 阅读课外书所用的时间为（　　）<br>A. 0小时　B. 0～1小时　C. 1～2小时　D. 2小时以上<br>3. 参加体育、文艺等有益活动的时间为（　　）<br>A. 0小时　B. 0～1小时　C. 1～2小时　D. 2小时以上<br>4. 帮助家长料理家务或生活自理的时间为（　　）<br>A. 0小时　B. 0～1小时　C. 1～2小时　D. 2小时以上<br>5. 上网的时间为（　　）<br>A. 0小时　B. 0～1小时　C. 1～2小时　D. 2小时以上<br>说明：$a\\sim b$表示不包括$a$，包括$b$。祝您假日愉快，谢谢合作！"
   },
   {
     "id": "ch12_1_1_t_q20",
@@ -172608,11 +172608,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "调查收集数据的过程与方法",
     "chapter": "12.1.1 全面调查",
-    "stem": "为了考察4名篮球运动员投篮的命中率，让每名运动员投篮10次．<br>（1）你认为需要获取哪些数据？如何去获取这些数据？<br>（2）记录员记下这4名运动员投篮命中次数如下：<br><img src=\"assets/images/ch12_1_1_t_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>请将数据整理后填写表．<br><table><tr><td><br></td><td>甲</td><td>乙</td><td>丙</td><td>丁</td></tr><tr><td>命中次数</td><td></td><td></td><td></td><td></td></tr><tr><td>命中率$(%)$</td><td></td><td></td><td></td><td></td></tr></table>",
+    "stem": "为了考察4名篮球运动员投篮的命中率，让每名运动员投篮10次．<br>（1）你认为需要获取哪些数据？如何去获取这些数据？<br>（2）记录员记下这4名运动员投篮命中次数如下：<br><img src=\"assets/images/ch12_1_1_t_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>请将数据整理后填写表．<br><table><tr><td><br></td><td>甲</td><td>乙</td><td>丙</td><td>丁</td></tr><tr><td>命中次数</td><td></td><td></td><td></td><td></td></tr><tr><td>命中率$(\\%)$</td><td></td><td></td><td></td><td></td></tr></table>",
     "options": [],
-    "answer": "（1）需要获取每位运动员投篮10次命中的次数，可以让4名篮球运动员在相同的条件下进行投篮，记录每位运动员投篮10次命中的次数；<br>（2）将数据整理后填写表．<br><table><tr><td><br></td><td>甲</td><td>乙</td><td>丙</td><td>丁</td></tr><tr><td>命中次数</td><td>9</td><td>6</td><td>8</td><td>10</td></tr><tr><td>命中率$(%)$</td><td>$90%$</td><td>$60%$</td><td>$80%$</td><td>$100%$</td></tr></table>",
+    "answer": "（1）需要获取每位运动员投篮10次命中的次数，可以让4名篮球运动员在相同的条件下进行投篮，记录每位运动员投篮10次命中的次数；<br>（2）将数据整理后填写表．<br><table><tr><td><br></td><td>甲</td><td>乙</td><td>丙</td><td>丁</td></tr><tr><td>命中次数</td><td>9</td><td>6</td><td>8</td><td>10</td></tr><tr><td>命中率$(\\%)$</td><td>$90\\%$</td><td>$60\\%$</td><td>$80\\%$</td><td>$100\\%$</td></tr></table>",
     "analysis": "（1）根据调查的要求：事件发生的次数相同，发生的条件相同，并对次数进行记录，从这几方面解答；<br>（2）根据已知的数据计算并填写．",
-    "detail": "（1）需要获取每位运动员投篮10次命中的次数，<br>可以让4名篮球运动员在相同的条件下进行投篮，<br>记录每位运动员投篮10次命中的次数；<br>（2）根据记录数据统计得甲、乙、丙、丁命中次数分别为$9$、$6$、$8$、$10$，各自除以$10$得命中率分别为$90%$、$60%$、$80%$、$100%$，填入统计表如答案所示．"
+    "detail": "（1）需要获取每位运动员投篮10次命中的次数，<br>可以让4名篮球运动员在相同的条件下进行投篮，<br>记录每位运动员投篮10次命中的次数；<br>（2）根据记录数据统计得甲、乙、丙、丁命中次数分别为$9$、$6$、$8$、$10$，各自除以$10$得命中率分别为$90\\%$、$60\\%$、$80\\%$、$100\\%$，填入统计表如答案所示．"
   },
   {
     "id": "ch12_1_1_t_q21",
@@ -172644,9 +172644,9 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "下面是六（1）班同学们的口算竞赛成绩．（单位：分）<br><table><tr><td>100</td><td>89</td><td>94</td><td>56</td><td>75</td><td>69</td><td>83</td><td>75</td><td>98</td><td>99</td><td>76</td><td>85</td><td>64</td><td>95</td></tr><tr><td>60</td><td>81</td><td>96</td><td>74</td><td>78</td><td>65</td><td>85</td><td>93</td><td>100</td><td>77</td><td>73</td><td>60</td><td>67</td><td>74</td></tr><tr><td>80</td><td>84</td><td>88</td><td>95</td><td>63</td><td>65</td><td>76</td><td>88</td><td>95</td><td>82</td><td>89</td><td>95</td><td>88</td><td>75</td></tr></table><br>（1）按分数段填写下表．<br><table><tr><td>分数段/分</td><td>90～100</td><td>80～89</td><td>70～79</td><td>60～69</td><td>60以下</td><td>合计</td></tr><tr><td>人数</td><td></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td></tr></table><br>（2）如果把90～100分定为一等奖，80～89分定为二等奖，70～79分定为三等奖，那么，此次竞赛的获奖率是多少？",
     "options": [],
-    "answer": "（1）<br>填表如下：<br><table><tr><td>分数段/分</td><td>90～100</td><td>80～89</td><td>70～79</td><td>60～69</td><td>60以下</td><td>合计</td></tr><tr><td>人数</td><td>11</td><td>12</td><td>10</td><td>8</td><td>1</td><td>42</td></tr></table><br>（2）$78.6%$",
-    "analysis": "本题主要考查分段整理数据、求一个数是另一个数的百分之几（百分率问题），灵活掌握运用相关知识是解答本题的关键．<br>（1）根据统计表中数据，按分数段数出人数，再填表即可．<br>（2）先把一等奖、二等奖、三等奖的人数相加，求出获奖的人数，再根据“获奖的人数$\\div$总人数$\\times 100%$”求出此次竞赛的获奖率．",
-    "detail": "解：（1）根据成绩表按分数段逐一统计人数：$90～100$分有$11$人，$80～89$分有$12$人，$70～79$分有$10$人，$60～69$分有$8$人，$60$分以下有$1$人，合计$42$人，填入统计表如答案所示；<br>（2）解：$(11+12+10)\\div 42\\times 100%$<br>=$33\\div 42\\times 100%$<br>$\\approx 0.786\\times 100%$<br>=$78.6%$<br>答：此次竞赛的获奖率是$78.6%$．"
+    "answer": "（1）<br>填表如下：<br><table><tr><td>分数段/分</td><td>90～100</td><td>80～89</td><td>70～79</td><td>60～69</td><td>60以下</td><td>合计</td></tr><tr><td>人数</td><td>11</td><td>12</td><td>10</td><td>8</td><td>1</td><td>42</td></tr></table><br>（2）$78.6\\%$",
+    "analysis": "本题主要考查分段整理数据、求一个数是另一个数的百分之几（百分率问题），灵活掌握运用相关知识是解答本题的关键．<br>（1）根据统计表中数据，按分数段数出人数，再填表即可．<br>（2）先把一等奖、二等奖、三等奖的人数相加，求出获奖的人数，再根据“获奖的人数$\\div$总人数$\\times 100\\%$”求出此次竞赛的获奖率．",
+    "detail": "解：（1）根据成绩表按分数段逐一统计人数：$90～100$分有$11$人，$80～89$分有$12$人，$70～79$分有$10$人，$60～69$分有$8$人，$60$分以下有$1$人，合计$42$人，填入统计表如答案所示；<br>（2）解：$(11+12+10)\\div 42\\times 100\\%$<br>=$33\\div 42\\times 100\\%$<br>$\\approx 0.786\\times 100\\%$<br>=$78.6\\%$<br>答：此次竞赛的获奖率是$78.6\\%$．"
   },
   {
     "id": "ch12_1_1_t_q23",
@@ -172661,7 +172661,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.1 全面调查",
     "stem": "请举出现实生活中采用全面调查的三个例子．<br>（1）<br>（2）<br>（3）",
     "options": [],
-    "answer": "见解析",
+    "answer": "示例（答案不唯一）：（1）学校做校服前调查学生尺寸；（2）了解某班同学是否给爸妈洗过脚；（3）调查某篮球队队员身高",
     "analysis": "由全面调查的特点可知，全面调查收集到的数据全面、准确，范围大时花费多、耗时长，而范围小时可以用全面调查．",
     "detail": "（1）学校在给学生做校服前进行的尺寸大小的调查，可以采用全面调查；<br>（2）为了了解某校某班同学是否给爸妈洗过脚，采用全面调查；<br>（3）调查某篮球队的队员身高，采用全面调查．"
   },
@@ -172725,7 +172725,7 @@ window.QUESTION_BANK = [
       "A. 这种调查方式是普查",
       "B. 这种调查方式是抽样",
       "C. 样本容量是100名学生的成绩",
-      "D. 总体10000"
+      "D. 总体是10000"
     ],
     "answer": "B",
     "analysis": "本题考查了全面调查、抽样调查以及总体、样本、样本容量的概念，结合题意逐项判断即可．",
@@ -172751,7 +172751,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据总体、个体、样本、样本容量、抽样调查的概念逐项判断即可解答．",
-    "detail": "解：A、$6700$名学生的身高情况是总体，错误，故A选项不符合题意；<br>B、从中抽取的$300$名学生的身高是总体的一个样本，正确，故B选项符合题意；<br>C、每名学生的身高是总体的一个个体，正确，故C选项不符合题意；<br>D、以上调查是抽样调查，正确，故D选项不符合题意；<br>故选：B．"
+    "detail": "解：A、总体是$6700$名学生的身高情况，而非$6700$名学生，原说法错误，故A选项不符合题意；<br>B、从中抽取的$300$名学生的身高是总体的一个样本，原说法正确，故B选项符合题意；<br>C、个体是每名学生的身高，而非每名学生，原说法错误，故C选项不符合题意；<br>D、以上调查是抽样调查，而非全面调查，原说法错误，故D选项不符合题意；<br>故选：B．"
   },
   {
     "id": "ch12_1_2_b_q5",
@@ -172794,7 +172794,7 @@ window.QUESTION_BANK = [
       "D. 各个学校七年级每班各抽取10男10女，了解吃零食的情况"
     ],
     "answer": "D",
-    "analysis": "本题考查调查方式法选择，根据全面调查和抽样调查的区别，以及抽样调查应具有广泛性和代表性，进行判断即可．",
+    "analysis": "本题考查调查方式的选择，根据全面调查和抽样调查的区别，以及抽样调查应具有广泛性和代表性，进行判断即可．",
     "detail": "A、了解我区七年级每一名学生吃零食情况，没有必要，也不容易操作，故不符合题意；<br>B、了解我区七年级每一名女生吃零食情况，样本不具代表性，故不符合题意；<br>C、了解我区七年级每一名男生吃零食情况，样本不具代表性，故不符合题意；<br>D、各个学校七年级每班各抽取10男10女，了解吃零食的情况，样本具有广泛性、代表性，故符合题意；<br>故选：D．"
   },
   {
@@ -172817,7 +172817,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查利用样本估计总体，利用样本估计总体的思想进行求解即可．掌握利用样本估计总体的思想进行是解题的关键．",
-    "detail": "解：由题意，得：$4000\\times \\frac{2}{100}=80$（件$)$；<br>故选：B．"
+    "detail": "解：由题意，得：$4000\\times \\frac{2}{100}=80$（件）；<br>故选：B．"
   },
   {
     "id": "ch12_1_2_b_q8",
@@ -172830,7 +172830,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "由样本所占百分比估计总体的数量",
     "chapter": "12.1.2 抽样调查",
-    "stem": "为了调查某市初中学生近视人数，小刚同学对自己所在城区的初中生近视人数做了调查，发现每4000名初中生中，大约有800人近视．若该市初中生人数约为20万，据此小明推断出该市初中生的近视人数是（     ）",
+    "stem": "为了调查某市初中学生近视人数，小刚同学对自己所在城区的初中生近视人数做了调查，发现每4000名初中生中，大约有800人近视．若该市初中生人数约为20万，据此小刚推断出该市初中生的近视人数是（     ）",
     "options": [
       "A. 4万",
       "B. 0.4万",
@@ -172838,8 +172838,8 @@ window.QUESTION_BANK = [
       "D. 0.2万"
     ],
     "answer": "A",
-    "analysis": "本题考查用样本估计总体，理解题意，根据总体的频率就是样本的频率$20%$，进而求解即可．",
-    "detail": "解：$\\because$在调查中，每4000初中生中，大约有800人近视．<br>$\\therefore$样本的频率为$\\frac{800}{4000}=\\frac{1}{5}=20%$，<br>∴总体的频率为$20%$，<br>∴该市初中生人数约为20万中，估计近视人数是$20\\times 20%=4$万．<br>故选：A．"
+    "analysis": "本题考查用样本估计总体，理解题意，根据总体的频率就是样本的频率$20\\%$，进而求解即可．",
+    "detail": "解：$\\because$在调查中，每4000名初中生中，大约有800人近视．<br>$\\therefore$样本的频率为$\\frac{800}{4000}=\\frac{1}{5}=20\\%$，<br>∴总体的频率为$20\\%$，<br>∴该市初中生人数约为20万中，估计近视人数是$20\\times 20\\%=4$万．<br>故选：A．"
   },
   {
     "id": "ch12_1_2_b_q9",
@@ -172847,14 +172847,14 @@ window.QUESTION_BANK = [
     "origNumber": 9,
     "sectionNumber": 9,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "判断全面调查与抽样调查",
     "chapter": "12.1.2 抽样调查",
-    "stem": "指出下列调查是适合普查，还是适合抽样调查．<br>（1）调查全国中学生的环保意识：                   ；<br>（2）调查某市开发区合资企业的数量：                   ．",
+    "stem": "指出下列调查是适合普查，还是适合抽样调查．<br>（1）调查全国中学生的环保意识： ______ ；<br>（2）调查某市开发区合资企业的数量： ______ ．",
     "options": [],
-    "answer": "抽样调查     普查",
+    "answer": "抽样调查；普查",
     "analysis": "本题考查了抽样调查和全面调查的区别，选择普查还是抽样调查要根据所要考查的对象的特征灵活选用，一般来说，对于具有破坏性的调查､无法进行全面调查､全面调查的意义或价值不大，应选择抽样调查，对于精确度要求高的调查，事关重大的调查往往选用全面调查．",
     "detail": "解：（1）调查全国中学生的环保意识适合抽样调查，<br>故答案为：抽样调查；<br>（2）调查某市开发区合资企业的数量适合普查，<br>故答案为：普查．"
   },
@@ -172941,7 +172941,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "①③",
     "analysis": "本题考查了简单随机抽样．根据简单随机抽样的概念即可解答．",
-    "detail": "解：①当总体中个体数不多时，可以采用简单随机抽样；说法正确；<br>②采用简单随机抽样会产生任何代表性；原说法错误；<br>③抽签法抽取样本对每个个体来说都是公平的．说法正确；<br>故答案为：①③．"
+    "detail": "解：①当总体中个体数不多时，可以采用简单随机抽样；说法正确；<br>②采用简单随机抽样抽取的样本具有较好的代表性，故原说法错误；<br>③抽签法抽取样本对每个个体来说都是公平的．说法正确；<br>故答案为：①③．"
   },
   {
     "id": "ch12_1_2_b_q15",
@@ -172954,7 +172954,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "由样本所占百分比估计总体的数量",
     "chapter": "12.1.2 抽样调查",
-    "stem": "为了了解某所中学生对6月5日“世界环境日”是否知道，从该校全体20000名学生中，随机抽查了100名学生，结果显示有10名学生“不知道”，由此，估计该校全体学生中对“世界环境日”约有 ______ 名学生“不知道”．",
+    "stem": "为了了解某所中学学生对6月5日“世界环境日”是否知道，从该校全体20000名学生中，随机抽查了100名学生，结果显示有10名学生“不知道”，由此，估计该校全体学生中对“世界环境日”约有 ______ 名学生“不知道”．",
     "options": [],
     "answer": "2000",
     "analysis": "考查了用样本估计总体的知识，首先计算样本中不知道的学生所占的百分比，再进一步估算总体中不知道的学生人数．根据样本中不知道的学生所占的百分比估算总体百分比计算即可得解．",
@@ -173039,7 +173039,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "总体、个体、样本、样本容量",
     "chapter": "12.1.2 抽样调查",
-    "stem": "为了考查某校学生的体重，对某班$45$名学生的体重记录如下：$($单位：千克$)$<br>$48$，$48$，$42$，$50$，$61$，$44$，$43$，$51$，$46$，$46$，$46$，$51$，$50$，$45$，$52$，$54$，$51$，$57$，$55$，$48$，$49$，$48$，$53$，$48$，$56$，$55$，$57$，$42$，$54$，$49$，$47$，$60$，$51$，$51$，$44$，$41$，$49$，$53$，$52$，$49$，$61$，$58$，$52$，$54$，$50$．<br>这个问题中的总体、个体、样本分别是什么？样本容量是多少？",
+    "stem": "为了考查某校学生的体重，对某班$45$名学生的体重记录如下：（单位：千克）<br>$48$，$48$，$42$，$50$，$61$，$44$，$43$，$51$，$46$，$46$，$46$，$51$，$50$，$45$，$52$，$54$，$51$，$57$，$55$，$48$，$49$，$48$，$53$，$48$，$56$，$55$，$57$，$42$，$54$，$49$，$47$，$60$，$51$，$51$，$44$，$41$，$49$，$53$，$52$，$49$，$61$，$58$，$52$，$54$，$50$．<br>这个问题中的总体、个体、样本分别是什么？样本容量是多少？",
     "options": [],
     "answer": "总体是某校学生的体重；个体是每个学生的体重；样本是抽取的45名学生的体重；样本容量是45．",
     "analysis": "根据总体是指考查的对象的全体，个体是总体中的每一个考查的对象，样本是总体中所抽取的一部分个体，而样本容量则是指样本中个体的数目求解即可．",
@@ -173075,7 +173075,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.2 抽样调查",
     "stem": "为调查学校附近某路口一个月的交通流量情况，小红选择了一个月中的每个星期一对该路口的交通流量进行统计．你认为小红调查得到的数据有代表性吗？",
     "options": [],
-    "answer": "见解析",
+    "answer": "不具有代表性（理由见解析）",
     "analysis": "本题主要考查抽样调查的可行性，理解并掌握抽样调查的操作方法是解题的关键．<br>根据抽样调查的具体方法进行判定即可，抽样调查的所有结果均为等可能情况出现．",
     "detail": "由于星期一是周末休假后第一天上班，因此交通情况与一周内其他几天有明显的差异，因而小红所统计的数据以及由此所推断出来的结论，只能代表星期一的交通流量，不能代表其他几天，因此小红调查得到的数据不具有代表性．"
   },
@@ -173116,7 +173116,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据全面调查的定义（为了一定目的而对调查对象进行的全面调查，称为全面调查）与抽样调查的定义（抽样调查是指从总体中抽取样本进行调查，根据样本来估计总体的一种调查）逐项判断即可得．",
-    "detail": "解：A、对某校5000名学生进行兴趣爱好调查，人数较多，适合的方法是抽样调查法，故此选项符合不题意；<br>B、调查本班同学父母工作情况，人数较少，适合采取全面调查法，故此选项符合题意；<br>C、我国的人口普查要求精准，适合采用的是全面调查法，故此选项不符合题意；<br>D、调查洞庭湖水质情况采用抽样调查法，故此选项不符合题意，<br>故选：B．"
+    "detail": "解：A、对某校5000名学生进行兴趣爱好调查，人数较多，适合的方法是抽样调查法，故此选项不符合题意；<br>B、调查本班同学父母工作情况，人数较少，适合采取全面调查法，故此选项符合题意；<br>C、我国的人口普查要求精准，适合采用的是全面调查法，故此选项不符合题意；<br>D、调查洞庭湖水质情况采用抽样调查法，故此选项不符合题意，<br>故选：B．"
   },
   {
     "id": "ch12_1_2_g_q2",
@@ -173133,12 +173133,12 @@ window.QUESTION_BANK = [
     "options": [
       "A. 检测部门采取的调查方法是抽样调查",
       "B. 样本的容量是10",
-      "C. 样本质量的达标率为$90%$",
+      "C. 样本质量的达标率为$90\\%$",
       "D. 若该超市每天上架$200$盒这款水果，则一定有$20$盒的质量不达标"
     ],
     "answer": "D",
-    "analysis": "本题考查了抽样调查，样品容量的知识，熟练掌握以上知识是解题的关键．<br>根据题意可得调查方法方式是抽样调查，样品容量为10，$10$个样本中，只有一个不达标，即可求得判断A，B，C；根据每天上架$200$盒这款水果，可能有$20$盒的质量不达标，可判断D．",
-    "detail": "解：A、∵检测部门随机抽取了10盒水果，∴采取的调查方法是抽样调查，故选项正确；<br>B、∵检测部门随机抽取了10盒水果，∴样本的容量是10，故选项正确；<br>C、由表格可得$10$个样本中，只有$7$号的重量$494g$不在$500\\pm 5$（$g$）范围内，可得样本质量的达标率为$\\frac{1}{10}\\times 100%=90%$，故选项正确；<br>D、∵样本质量的达标率为$90%$，∴每天上架$200$盒这款水果，可能有$20$盒的质量不达标，故选项错误；<br>故选：D．"
+    "analysis": "本题考查了抽样调查，样本容量的知识，熟练掌握以上知识是解题的关键．<br>根据题意可得调查方法方式是抽样调查，样本容量为10，$10$个样本中，只有一个不达标，即可求得判断A，B，C；根据每天上架$200$盒这款水果，可能有$20$盒的质量不达标，可判断D．",
+    "detail": "解：A、∵检测部门随机抽取了10盒水果，∴采取的调查方法是抽样调查，故选项正确；<br>B、∵检测部门随机抽取了10盒水果，∴样本的容量是10，故选项正确；<br>C、由表格可得$10$个样本中，只有$7$号的重量$494g$不在$500\\pm 5$（$g$）范围内，可得样本质量的达标率为$\\frac{10-1}{10}\\times 100\\%=\\frac{9}{10}\\times 100\\%=90\\%$，故选项正确；<br>D、∵样本质量的达标率为$90\\%$，∴每天上架$200$盒这款水果，可能有$20$盒的质量不达标，故选项错误；<br>故选：D．"
   },
   {
     "id": "ch12_1_2_g_q3",
@@ -173212,14 +173212,14 @@ window.QUESTION_BANK = [
     "origNumber": 6,
     "sectionNumber": 29,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "判断全面调查与抽样调查",
     "chapter": "12.1.2 抽样调查",
-    "stem": "以下调查中，适合抽样调查的是       ，适合普查的是       ．（只填序号）<br>（1）了解全国食用盐加碘的情况；<br>（2）对八年级（2）班学生睡眠时间的调查；<br>（3）对人造卫星零部件的检查；<br>（4）对某品牌奶粉质量的检查．",
+    "stem": "以下调查中，适合抽样调查的是 ______ ，适合普查的是 ______ ．（只填序号）<br>（1）了解全国食用盐加碘的情况；<br>（2）对八年级（2）班学生睡眠时间的调查；<br>（3）对人造卫星零部件的检查；<br>（4）对某品牌奶粉质量的检查．",
     "options": [],
-    "answer": "（1）（4）     （2）（3）",
+    "answer": "（1）（4）；（2）（3）",
     "analysis": "本题考查的是抽样调查和全面调查的区别，选择普查还是抽样调查要根据所要考查的对象的特征灵活选用，一般来说，对于具有破坏性的调查、无法进行普查、普查的意义或价值不大，应选择抽样调查，对于精确度要求高的调查，事关重大的调查往往选用普查．根据全面调查和抽样调查的特征进行分析．",
     "detail": "解：（1）了解全国食用盐加碘的情况，由于数量比较大，所以采用抽样调查；<br>（2）对八年级（2）班学生睡眠时间的调查，由于数量比较小，所以采用普查；<br>（3）对人造卫星零部件的检查，需要对所有部件进行精准检查，所以采用普查；<br>（4）对某品牌奶粉质量的检查，由于数量比较大，所以采用抽样调查；<br>故答案为：（1）（4）；（2）（3）．"
   },
@@ -173229,16 +173229,16 @@ window.QUESTION_BANK = [
     "origNumber": 7,
     "sectionNumber": 30,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "判断全面调查与抽样调查",
     "chapter": "12.1.2 抽样调查",
-    "stem": "下列调查方式中，分别采用了何种调查方式？（填“普查”或“抽样调查”）<br>（1）为了解各个少数民族在江苏省的分布，逐一调查全省每个居民的民族情况：       ；<br>（2）检验兵工厂一批新造炮弹的命中率和杀伤力：       ；<br>（3）工商部门检查某厂生产的袋装面粉的质量：       ；<br>（4）工程总监检查一幢大楼的室内墙面油漆情况：       ；<br>（5）某新房装修时，业主检查客厅地砖铺得是否平整：       ；<br>（6）厂家了解某种节能灯的使用寿命：       ．",
+    "stem": "下列调查方式中，分别采用了何种调查方式？（填“普查”或“抽样调查”）<br>（1）为了解各个少数民族在江苏省的分布，逐一调查全省每个居民的民族情况： ______ ；<br>（2）检验兵工厂一批新造炮弹的命中率和杀伤力： ______ ；<br>（3）工商部门检查某厂生产的袋装面粉的质量： ______ ；<br>（4）工程总监检查一幢大楼的室内墙面油漆情况： ______ ；<br>（5）某新房装修时，业主检查客厅地砖铺得是否平整： ______ ；<br>（6）厂家了解某种节能灯的使用寿命： ______ ．",
     "options": [],
-    "answer": "普查     抽样调查     抽样调查     抽样调查     普查     抽样调查",
+    "answer": "普查；抽样调查；抽样调查；抽样调查；普查；抽样调查",
     "analysis": "本题考查的知识点是调查方式的选择，解题关键是掌握普查和抽样调查的概念及优缺点．<br>根据普查和抽样调查的概念及优缺点进行逐一分析并求解即可．",
-    "detail": "解：（1）逐一调查全省每个居民的民族情况，抽样调查无法得知全貌，需要用普查；<br>（2）检验兵工厂一批新造炮弹的命中率和杀伤力，无法进行普查，需要用抽样调查；<br>（3）工商部门检查某厂生产的袋装面粉的质量，普查会影响销售，需要用抽样调查；<br>（4）工程总监检查一幢大楼的室内墙面油漆情况，工作量过大，普查难度大，需要用抽样调查；<br>（5）某新房装修时，业主检查客厅地砖铺得是否平整，抽样调查无法得知全貌，需要用普查；<br>（6）厂家了解某种节能灯的使用寿命，普查会影响销售，需要用抽样调查．<br>故答案为：①普查；②抽样调查；③抽样调查；④抽样调查；⑤普查；⑥抽样调查．"
+    "detail": "解：（1）逐一调查全省每个居民的民族情况，抽样调查无法得知全貌，需要用普查；<br>（2）检验兵工厂一批新造炮弹的命中率和杀伤力，无法进行普查，需要用抽样调查；<br>（3）工商部门检查某厂生产的袋装面粉的质量，普查会影响销售，需要用抽样调查；<br>（4）工程总监检查一幢大楼的室内墙面油漆情况，工作量过大，普查难度大，需要用抽样调查；<br>（5）某新房装修时，业主检查客厅地砖铺得是否平整，抽样调查无法得知全貌，需要用普查；<br>（6）厂家了解某种节能灯的使用寿命，普查会影响销售，需要用抽样调查．<br>故答案为：（1）普查；（2）抽样调查；（3）抽样调查；（4）抽样调查；（5）普查；（6）抽样调查．"
   },
   {
     "id": "ch12_1_2_g_q8",
@@ -173251,11 +173251,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "总体、个体、样本、样本容量",
     "chapter": "12.1.2 抽样调查",
-    "stem": "为了检查某鞋厂生产的一批皮鞋的质量，质检机构从中抽取了50双进行质量检测在此问题中，总体指的是 ______ ；个体指的是 ______ ；样本指的是 ______ ．",
+    "stem": "为了检查某鞋厂生产的一批皮鞋的质量，质检机构从中抽取了50双进行质量检测，在此问题中，总体指的是 ______ ；个体指的是 ______ ；样本指的是 ______ ．",
     "options": [],
-    "answer": "这批皮鞋的质量     每一双皮鞋的质量     50双皮鞋的质量",
+    "answer": "这批皮鞋的质量；每一双皮鞋的质量；50双皮鞋的质量",
     "analysis": "本题考查总体、个体与样本；解题要分清具体问题中的总体、个体与样本，关键是明确考查的对象．总体、个体与样本的考查对象是相同的，所不同的是范围的大小．样本容量是样本中包含的个体的数目，不能带单位．根据总体，个体和样本定义进行求解即可．",
-    "detail": "解：为了检查某鞋厂生产的一批皮鞋的质量，质检机构从中抽取了50双进行质量检测在此问题中，总体指的是这批皮鞋的质量；个体指的是每一双皮鞋的质量；样本指的是50双皮鞋的质量．<br>故答案为：这批皮鞋的质量；每一双皮鞋的质量；50双皮鞋的质量．"
+    "detail": "解：为了检查某鞋厂生产的一批皮鞋的质量，质检机构从中抽取了50双进行质量检测，在此问题中，总体指的是这批皮鞋的质量；个体指的是每一双皮鞋的质量；样本指的是50双皮鞋的质量．<br>故答案为：这批皮鞋的质量；每一双皮鞋的质量；50双皮鞋的质量．"
   },
   {
     "id": "ch12_1_2_g_q9",
@@ -173285,7 +173285,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "抽样调查的可靠性",
     "chapter": "12.1.2 抽样调查",
-    "stem": "某课外兴趣小组为了解所在地区老年人的健康状况，分别做了下列四种不同的抽样调查：①在公园调查了1000名老年人的健康状况；②在医院调查了1000名老年人的健康状况；③在小组成员所在社区中调查了10名老年人的健康状况；④利用公安局的户籍网随机调查了该地区$10%$的老年人的健康状况．你认为抽样比较合理的是 ______ （填序号）．",
+    "stem": "某课外兴趣小组为了解所在地区老年人的健康状况，分别做了下列四种不同的抽样调查：①在公园调查了1000名老年人的健康状况；②在医院调查了1000名老年人的健康状况；③在小组成员所在社区中调查了10名老年人的健康状况；④利用公安局的户籍网随机调查了该地区$10\\%$的老年人的健康状况．你认为抽样比较合理的是 ______ （填序号）．",
     "options": [],
     "answer": "④",
     "analysis": "本题考查了抽样调查，在抽样调查时，应根据总体的特点，恰当地选取样本，使所选取的样本能客观地反映总体，即抽样要具有代表性、广泛性、随机性． 根据调查对象的选取逐一进行分析，即可得到答案．",
@@ -173336,11 +173336,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "由样本所占百分比估计总体的数量",
     "chapter": "12.1.2 抽样调查",
-    "stem": "“手机阅读”已逐渐成了眼科病的主要病因，据调查表明在“中年人”中有“手机阅读”习惯的占比约达$60%$，若随机选择150名“中年人”进行调查，则估计有 ______ 人有此习惯．",
+    "stem": "“手机阅读”已逐渐成了眼科病的主要病因，据调查表明在“中年人”中有“手机阅读”习惯的占比约达$60\\%$，若随机选择150名“中年人”进行调查，则估计有 ______ 人有此习惯．",
     "options": [],
     "answer": "90",
     "analysis": "本题主要考查用样本估计总体，解题关键是掌握用样本估计总体的方法．根据总人数$\\times$有“手机阅读”习惯的百分比，据此可估计总体中有此习惯的人数．",
-    "detail": "解：根据题意知有此习惯的人数估计为$150\\times 60%=90$（人$)$，<br>故答案为：90．"
+    "detail": "解：根据题意知有此习惯的人数估计为$150\\times 60\\%=90$（人），<br>故答案为：90．"
   },
   {
     "id": "ch12_1_2_g_q14",
@@ -173421,11 +173421,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "总体、个体、样本、样本容量",
     "chapter": "12.1.2 抽样调查",
-    "stem": "请指出下列抽样调查中的总体、个体、样本和样本容量<br>（1）为了解某所学校的学生参加课外体育活动的时间，调查了其中20名学生每天参加课外体育活动的时间；<br>（2）为了解某公园一年中平均每天进园的人数，对其中30天进园的人数进行了统计；<br>（3）为了解八年级学生的视力情况，学校从八年级随机抽取44名学生进行视力检查．",
+    "stem": "请指出下列抽样调查中的总体、个体、样本和样本容量．<br>（1）为了解某所学校的学生参加课外体育活动的时间，调查了其中20名学生每天参加课外体育活动的时间；<br>（2）为了解某公园一年中平均每天进园的人数，对其中30天进园的人数进行了统计；<br>（3）为了解八年级学生的视力情况，学校从八年级随机抽取44名学生进行视力检查．",
     "options": [],
     "answer": "（1）<br>总体：该校学生参加课外体育活动的时间；<br>个体：每位学生参加课外体育活动的时间；<br>样本：20名学生每天参加课外体育活动的时间；<br>样本容量：20；<br>（2）<br>总体：该公园一年中平均每天进园的人数；<br>个体：每天进园的人数；<br>样本：其中30天进园的人数；<br>样本容量：30；<br>（3）<br>总体：八年级学生的视力情况；<br>个体：每个学生的视力情况；<br>样本：44名学生的视力情况；<br>样本容量：44．",
     "analysis": "本题考查了总体、个体、样本、样本容量的知识，解题要分清具体问题中的总体、个体与样本，关键是明确考查的对象．总体、个体与样本的考查对象是相同的，所不同的是范围的大小．样本容量是样本中包含的个体的数目，不能带单位．<br>（1）根据总体、个体、样本、样本容量的定义，进行判断即可；<br>（2）根据总体、个体、样本、样本容量的定义，进行判断即可；<br>（3）根据总体、个体、样本、样本容量的定义，进行判断即可．",
-    "detail": "解：（1）明确考查对象为该市七年级学生的数学成绩，总体为该市七年级全体学生的数学成绩，个体为每名七年级学生的数学成绩，样本为所抽取学生的数学成绩，样本容量为抽取的学生人数（不带单位），具体结论如答案所示；<br>（2）明确考查对象为进园人数，总体为全年进园人数，个体为每天进园人数，样本为其中$30$天进园的人数，样本容量为$30$；<br>（3）明确考查对象为八年级学生的视力情况，总体为八年级学生的视力情况，个体为每个学生的视力情况，样本为$44$名学生的视力情况，样本容量为$44$．"
+    "detail": "解：（1）明确考查对象为该校学生参加课外体育活动的时间，总体为该校学生参加课外体育活动的时间，个体为每位学生参加课外体育活动的时间，样本为抽取的$20$名学生每天参加课外体育活动的时间，样本容量为$20$；<br>（2）明确考查对象为进园人数，总体为全年进园人数，个体为每天进园人数，样本为其中$30$天进园的人数，样本容量为$30$；<br>（3）明确考查对象为八年级学生的视力情况，总体为八年级学生的视力情况，个体为每个学生的视力情况，样本为$44$名学生的视力情况，样本容量为$44$．"
   },
   {
     "id": "ch12_1_2_g_q19",
@@ -173440,9 +173440,9 @@ window.QUESTION_BANK = [
     "chapter": "12.1.2 抽样调查",
     "stem": "某校生物兴趣小组的同学们想探究$A$、$B$、$AB$、$O$型四种血型的人在人群中占的比例，于是他们就在中心医院采血室门前调查了从上午$8:00$到$9:00$这一个小时内参加献血的人员．<br>（1）本问题中的总体、样本分别是什么？他们的抽样是简单的随机抽样吗？<br>（2）你还能想出其他调查方案吗？请写出来．",
     "options": [],
-    "answer": "（1）总体是人的四种血型，样本是一小时内参加献血人员的血型，他们的抽样不是简单的随机抽样<br>（2）在大街上随机询问经过此地的人员的血型（答案不唯一）",
+    "answer": "（1）总体是人群中所有人的血型情况，样本是一小时内参加献血人员的血型，他们的抽样不是简单的随机抽样<br>（2）在大街上随机询问经过此地的人员的血型（答案不唯一）",
     "analysis": "本题考查了总体、样本的概念以及简单随机抽样的判断和抽样调查方案的设计，解题的关键是理解相关概念，并能根据实际情况判断抽样方式和设计合理方案．<br>（1）根据总体和样本的定义，确定本题中的总体与样本，再依据简单随机抽样的特征判断该抽样方式是否属于简单随机抽样．<br>（2）根据抽样调查的原则，设计出能更广泛涵盖不同人群的方案，从而使调查结果更接近真实比例．",
-    "detail": "（1）解：总体是人的四种血型，样本是一小时内参加献血人员的血型，简单随机抽样要求总体中的每个个体被抽取的机会均等，而在中心医院采血室门前调查的只是愿意献血的人群，这部分人群不能代表整个社会人群（比如存在害怕献血等原因而不会出现在该样本中的人群），即总体中的个体被抽取的机会不均等，所以他们的抽样不是简单的随机抽样．<br>故答案为：总体是人的四种血型，样本是一小时内参加献血人员的血型，他们的抽样不是简单的随机抽样；<br>（2）解：我还能想出其他调查方案：在大街上随机询问经过此地的人员的血型（答案不唯一）．"
+    "detail": "（1）解：总体是人群中所有人的血型情况，样本是一小时内参加献血人员的血型，简单随机抽样要求总体中的每个个体被抽取的机会均等，而在中心医院采血室门前调查的只是愿意献血的人群，这部分人群不能代表整个社会人群（比如存在害怕献血等原因而不会出现在该样本中的人群），即总体中的个体被抽取的机会不均等，所以他们的抽样不是简单的随机抽样．<br>故答案为：总体是人群中所有人的血型情况，样本是一小时内参加献血人员的血型，他们的抽样不是简单的随机抽样；<br>（2）解：我还能想出其他调查方案：在大街上随机询问经过此地的人员的血型（答案不唯一）．"
   },
   {
     "id": "ch12_1_2_g_q20",
@@ -173475,7 +173475,7 @@ window.QUESTION_BANK = [
     "stem": "老师布置每位学生估计本班的数学平均成绩，小玲是数学兴趣小组的成员，就向数学兴趣小组的全体成员做了调查，用他们的数学平均成绩估计本班的数学平均成绩．<br>（1）小玲的调查是抽样调查吗？<br>（2）这个调查结果能较好地反映总体的情况吗？如果不能，请说明理由．",
     "options": [],
     "answer": "（1）是<br>（2）不能．",
-    "analysis": "（1）根据调查的人数与调查的总体进行比较即可得到答案；<br>（2）从调查的人数上进行说明即可．",
+    "analysis": "（1）根据调查的人数与调查的总体进行比较即可得到答案；<br>（2）从样本是否具有代表性的角度进行说明即可．",
     "detail": "（1）解：小玲只调查了本班部分同学（数学兴趣小组全体成员），因此是抽样调查；<br>（2）不能．因为数学兴趣小组的成员在班内具有特殊性，其数学成绩通常高于一般同学，用他们的平均成绩估计全班平均成绩会偏高，不能较好地反映总体的实际情况．"
   },
   {
@@ -173508,7 +173508,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.2 抽样调查",
     "stem": "一天，爸爸叫儿子去买一盒火柴，临出门前，爸爸嘱咐儿子要买能划燃的火柴．儿子拿着钱出门了，过了好一会儿，儿子才回到家．“火柴能划燃吗？”爸爸问．“都能划燃”“你这么肯定？”儿子递过一盒划过的火柴，兴奋地说：“我每根都试过啦．”请问故事中的儿子在调查总体的性质时，犯了什么样的错误？你认为他应该怎么做？",
     "options": [],
-    "answer": "见解析",
+    "answer": "错用了具有破坏性的全面调查；应改用抽样调查，从中抽取几根火柴试划即可（详见解析）",
     "analysis": "根据抽样调查和全面调查，进行解答．调查方式的选择需要将普查的局限性和抽样调查的必要性结合起来，具体问题具体分析，普查结果准确，所以在要求精确、难度相对不大，实验无破坏性的情况下应选择普查方式，当考查的对象很多或考查会给被调查对象带来损伤破坏，以及考查经费和时间都非常有限时，普查就受到限制，这时就应选择抽样调查．",
     "detail": "故事中的儿子在调查总体的性质时，儿子选择的调查方式错误；他应该采用抽样的方法，从火柴盒中抽取几根火柴，试试这盒火柴的质量（即能不能划燃），用部分测试总体的方法简单，方便．"
   },
@@ -173528,11 +173528,11 @@ window.QUESTION_BANK = [
       "A. 日光灯管厂要检测一批灯管的使用寿命，采用普查方式",
       "B. 旅客上飞机前的安检，采用抽样调查方式",
       "C. 了解上海市居民日平均用水量，采用普查方式",
-      "D. 对$2019$年央视春节联欢晚会收视率的，适合用抽样方式"
+      "D. 对$2019$年央视春节联欢晚会收视率的调查，适合用抽样调查方式"
     ],
     "answer": "D",
     "analysis": "由普查得到的调查结果比较准确，但所费人力、物力和时间较多，而抽样调查得到的调查结果比较近似．",
-    "detail": "解：A、日光灯管厂要检测一批灯管的使用寿命，采用抽样调查方式；故A错误；<br>B、旅客上飞机前的安检，采用全面调查方式；故B错误；<br>C、了解娄底市居民日平均用水量，采用抽样调查方式 ；故C错误；<br>D、对2019年央视春节联欢晚会收视率的调查，适合用抽样调查方式；故D正确；<br>故选：D．"
+    "detail": "解：A、日光灯管厂要检测一批灯管的使用寿命，采用抽样调查方式；故A错误；<br>B、旅客上飞机前的安检，采用全面调查方式；故B错误；<br>C、了解上海市居民日平均用水量，采用抽样调查方式 ；故C错误；<br>D、对2019年央视春节联欢晚会收视率的调查，适合用抽样调查方式；故D正确；<br>故选：D．"
   },
   {
     "id": "ch12_1_2_t_q2",
@@ -173554,7 +173554,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查统计知识的总体，样本，个体，普查与抽查等相关知识点．总体是指考查的对象的全体，个体是总体中的每一个考查的对象，样本是总体中所抽取的一部分个体，而样本容量则是指样本中个体的数目．",
-    "detail": "解：①七年级620名学生参加课外劳动的时间是总体，①正确；<br>②七年级620名学生中的每个学生参加课外劳动的时间是个体，故②错误；<br>③被抽取的100名学生参加课外劳动的时间是样本，③正确；<br>④样本容量是100名，故④错误．<br>故正确的有：①③，<br>故选：B．"
+    "detail": "解：①七年级620名学生参加课外劳动的时间是总体，①正确；<br>②七年级620名学生中的每个学生参加课外劳动的时间是个体，故②错误；<br>③被抽取的100名学生参加课外劳动的时间是样本，③正确；<br>④样本容量是100（样本容量不带单位），故④错误．<br>故正确的有：①③，<br>故选：B．"
   },
   {
     "id": "ch12_1_2_t_q3",
@@ -173611,7 +173611,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "分式方程的其它实际问题、由样本所占百分比估计总体的数量",
     "chapter": "12.1.2 抽样调查",
-    "stem": "承包池塘的农民伯伯想知道自家池塘里有多少条鱼，决定通过捕鱼和标记来估计．第一次捕获了100条鱼，并对它们进行标记，然后，将这100条鱼放回了池塘．过了几天，等这些标记的鱼在池塘中均匀分布后，又捕获了200条鱼，发现其中有10条鱼是之前标记过的．请估计池塘里大概有（     ）条鱼",
+    "stem": "承包池塘的农民伯伯想知道自家池塘里有多少条鱼，决定通过捕鱼和标记来估计．第一次捕获了100条鱼，并对它们进行标记，然后，将这100条鱼放回了池塘．过了几天，等这些标记的鱼在池塘中均匀分布后，又捕获了200条鱼，发现其中有10条鱼是之前标记过的．请估计池塘里大概有（     ）条鱼．",
     "options": [
       "A. 500",
       "B. 1000",
@@ -173619,8 +173619,8 @@ window.QUESTION_BANK = [
       "D. 3000"
     ],
     "answer": "C",
-    "analysis": "本题考查了利用样本估计总体，分式方程的应用，理解样本的百分比等于总体的百分比是解题关键．设池塘里大概有$x$条鱼，根据题意列分式方程求解即可．",
-    "detail": "解：设池塘里大概有$x$条鱼，<br>由题意得，$\\frac{100}{x}=\\frac{10}{200}$，<br>解得：$x=2000$，<br>经检验，$x=2000$是原方程的解，<br>即池塘里大概有$2000$条鱼，<br>故选：C．"
+    "analysis": "本题考查了用样本估计总体，理解样本中带标记的鱼所占比例约等于池塘中带标记的鱼占总鱼数的比例是解题关键。先算出第二次捕捞中带标记的鱼所占比例，再用第一次标记的鱼数除以该比例即可估计总鱼数。",
+    "detail": "解：第二次捕获的$200$条鱼中有$10$条带标记，则样本中带标记的鱼所占比例为$\\frac{10}{200}=\\frac{1}{20}$，<br>用样本估计总体，池塘里带标记的$100$条鱼约占池塘总鱼数的$\\frac{1}{20}$，<br>因此估计池塘里大概有鱼：$100\\div \\frac{1}{20}=2000$（条），<br>故选：C．"
   },
   {
     "id": "ch12_1_2_t_q6",
@@ -173628,16 +173628,16 @@ window.QUESTION_BANK = [
     "origNumber": 6,
     "sectionNumber": 52,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "判断全面调查与抽样调查",
     "chapter": "12.1.2 抽样调查",
-    "stem": "下列调查中分别采用了哪种调查方式？<br>（1）为了解全校学生对任课老师的意见，学校向全体学生进行问卷调查：       ；<br>（2）为了解初中生参加家庭劳动的情况，某市团委对10所初中的部分学生进行调查，结果显示$65%$的学生每天至少做一件家务：       ；<br>（3）某班拟组织一次春游活动，为了确定春游的地点，向全班同学进行调查：       ；<br>（4）为了解全校学生周末活动情况，对学号为5的倍数的学生进行调查：       ．",
+    "stem": "下列调查中分别采用了哪种调查方式？<br>（1）为了解全校学生对任课老师的意见，学校向全体学生进行问卷调查： ______ ；<br>（2）为了解初中生参加家庭劳动的情况，某市团委对10所初中的部分学生进行调查，结果显示$65\\%$的学生每天至少做一件家务： ______ ；<br>（3）某班拟组织一次春游活动，为了确定春游的地点，向全班同学进行调查： ______ ；<br>（4）为了解全校学生周末活动情况，对学号为5的倍数的学生进行调查： ______ ．",
     "options": [],
-    "answer": "普查     抽样调查     普查     抽样调查",
+    "answer": "普查；抽样调查；普查；抽样调查",
     "analysis": "本题主要考查了普查和抽样调查的选择．调查方式的选择需要将普查的局限性和抽样调查的必要性结合起来，具体问题具体分析，普查结果准确，所以在要求精确、难度相对不大，实验无破坏性的情况下应选择普查方式，当考查的对象很多或考查会给被调查对象带来损伤破坏，以及考查经费和时间都非常有限时，普查就受到限制，这时就应选择抽样调查．由普查和抽样调查的性质进行判断即可得解．",
-    "detail": "解：（1）为了解全校学生对任课老师的意见，学校向全体学生进行问卷调查，是普查；<br>（2）为了解初中生参加家庭劳动的情况，某市团委对10所初中的部分学生进行调查，结果显示$65%$的学生每天至少做一件家务，是抽样调查；<br>（3）某班学生拟组织一次春游活动，为了确定春游的地点，向全班同学进行调查，是普查；<br>（4）为了了解全校学生周末活动情况，对学号为5的倍数的学生进行调查，是抽样调查；<br>故答案为：普查，抽样调查，普查，抽样调查．"
+    "detail": "解：（1）为了解全校学生对任课老师的意见，学校向全体学生进行问卷调查，是普查；<br>（2）为了解初中生参加家庭劳动的情况，某市团委对10所初中的部分学生进行调查，结果显示$65\\%$的学生每天至少做一件家务，是抽样调查；<br>（3）某班学生拟组织一次春游活动，为了确定春游的地点，向全班同学进行调查，是普查；<br>（4）为了了解全校学生周末活动情况，对学号为5的倍数的学生进行调查，是抽样调查；<br>故答案为：普查，抽样调查，普查，抽样调查．"
   },
   {
     "id": "ch12_1_2_t_q7",
@@ -173652,9 +173652,9 @@ window.QUESTION_BANK = [
     "chapter": "12.1.2 抽样调查",
     "stem": "某果园有$100$株苹果树，为了估计这些苹果树的单株产量，从中抽取了$10$株苹果树，测得单株产量如下（单位：kg）：$50$，$49$，$49$，$51$，$51$，$48$，$51$，$50$，$48$，$51$．这次调查中，采用了 ______ 的调查方式，总体是 ______ ，个体是 ______ ，样本是 ______ ，样本容量是 ______ ．",
     "options": [],
-    "answer": "抽查     $100$株苹果树中单株产量     每株苹果树中单株的产量     抽取的$10$株苹果树的单株产量     $10$",
+    "answer": "抽样调查；$100$株苹果树的单株产量；每株苹果树的单株产量；抽取的$10$株苹果树的单株产量；$10$",
     "analysis": "本题考查了普查和抽查的概念，样本、总体、个体、样本容量等知识，掌握样本、总体、个体、样本容量的概念是解题的关键．<br>根据调查方式，样本，总体，个体，样本容量等概念逐一求解即可．",
-    "detail": "解：这次调查中，采用了抽样的调查方式，总体是$100$株苹果树的单株产量，个体是每株苹果树的单株产量，样本是抽取$10$株苹果树的单株产量，样本容量是$10$，<br>故答案为：抽查，$100$株苹果树中单株产量，每株苹果树中单株的产量，抽取的$10$株苹果树的单株产量，$10$．"
+    "detail": "解：这次调查中，采用了抽样调查的调查方式，总体是$100$株苹果树的单株产量，个体是每株苹果树的单株产量，样本是抽取$10$株苹果树的单株产量，样本容量是$10$，<br>故答案为：抽样调查；$100$株苹果树的单株产量；每株苹果树的单株产量；抽取的$10$株苹果树的单株产量；$10$．"
   },
   {
     "id": "ch12_1_2_t_q8",
@@ -173701,11 +173701,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "抽样调查的可靠性",
     "chapter": "12.1.2 抽样调查",
-    "stem": "一家电脑生产厂在某市三个经销本厂产品的大商场进行调查，发现本厂产品的销售量占这三个大商场同类产品销售量的$40%$．由此在广告中宣传，他们产品的销售量占国内同类产品销售量的$40%$．请你根据所学的统计知识，判断该宣传中的数据是否可靠： ______ ．理由是 ______ ．",
+    "stem": "一家电脑生产厂在某市三个经销本厂产品的大商场进行调查，发现本厂产品的销售量占这三个大商场同类产品销售量的$40\\%$．由此在广告中宣传，他们产品的销售量占国内同类产品销售量的$40\\%$．请你根据所学的统计知识，判断该宣传中的数据是否可靠： ______ ．理由是 ______ ．",
     "options": [],
-    "answer": "不可靠     样本的选取不具有代表性",
+    "answer": "不可靠；样本的选取不具有广泛性和代表性",
     "analysis": "本题主要考查了调查的对象的可靠性，确保所选取的对象要具有代表性成为解题的关键．<br>根据样本的代表性和广泛性两方面考虑即可解答．",
-    "detail": "解：该广告宣传中的数据不可靠，理由是：抽样时要注意样本的代表性和广泛性，所以由于选择的样本在一个市，太片面，所以不具有广泛性．数据不可靠．理由是调查不具有代表性．<br>故答案为：不可靠；调查不具有代表性．"
+    "detail": "解：该广告宣传中的数据不可靠．理由是：抽样时样本必须具有广泛性和代表性，而该厂仅在一个市的三个大商场进行调查，范围过于片面，样本的选取不具有广泛性和代表性．<br>故答案为：不可靠；样本的选取不具有广泛性和代表性．"
   },
   {
     "id": "ch12_1_2_t_q11",
@@ -173721,8 +173721,8 @@ window.QUESTION_BANK = [
     "stem": "为了鼓励学生培养创新思维，某校为1000名学生各准备了一件创新作品盲盒，小星为了估计汽车模型盲盒的个数，对30位同学的盲盒统计，发现有9位同学抽中小汽车模型，由此可估计小汽车模型的总数为 ______ 件．",
     "options": [],
     "answer": "300",
-    "analysis": "本题考查了用频率估计概率，用样本估计总体，熟练掌握知识点是解题的关键．<br>先计算出抽到小汽车模型概率为$\\frac{9}{30}=0.3$，则这1000件盲盒里小汽车模型的数量为$1000\\times 0.3=300$（件）．",
-    "detail": "抽到小汽车模型概率为$\\frac{9}{30}=0.3$，<br>∴这1000件盲盒里小汽车模型的数量为$1000\\times 0.3=300$（件），<br>故答案为：300．"
+    "analysis": "本题考查了用样本估计总体，熟练掌握样本比例估计总体数量的方法是解题的关键。<br>先计算出样本中抽到小汽车模型所占的比例为$\\frac{9}{30}=0.3$，再乘以盲盒总数$1000$即可估计小汽车模型的总数。",
+    "detail": "解：样本中抽到小汽车模型所占的比例为$\\frac{9}{30}=0.3$，<br>用样本估计总体，这$1000$件盲盒里小汽车模型的数量约为$1000\\times 0.3=300$（件），<br>故答案为：300．"
   },
   {
     "id": "ch12_1_2_t_q12",
@@ -173755,7 +173755,7 @@ window.QUESTION_BANK = [
     "stem": "对于下面的调查问题，你觉得用什么调查方式比较合理？<br>（1）调查在菜市场买的鸡蛋是否有破损；<br>（2）电视台想知道某电视连续剧的收视率；<br>（3）调查中国“蛟龙号”深水探测器在深潜之前，工作人员正在做最后一道工序的检查．",
     "options": [],
     "answer": "（1）调查在菜市场买的鸡蛋是否有破损用普查<br>（2）电视台想知道某电视连续剧的收视率用抽样调查<br>（3）调查中国“蛟龙号”深水探测器在深潜之前，工作人员正在做最后一道工序的检查用普查",
-    "analysis": "本题考查了抽样调查和普查的区别，选择普查还是抽样调查要根据所要考查的对象的特征灵活选用，一般来说，对于具有破坏性的调查、无法进行普查、普查的意义或价值不大时，应选择抽样调查，对于精确度要求高的调查，事关重大的调查往往选用普查．适合普查的方式一般有一下几种：①范围较小；②容易掌控；③不具有破坏性；④可操作性较强；结合本题所给的事例，运用上述普查适用的范围即可求解，不适合普查的可选择抽样调查．",
+    "analysis": "本题考查了抽样调查和普查的区别，选择普查还是抽样调查要根据所要考查的对象的特征灵活选用，一般来说，对于具有破坏性的调查、无法进行普查、普查的意义或价值不大时，应选择抽样调查，对于精确度要求高的调查，事关重大的调查往往选用普查．适合普查的方式一般有以下几种：①范围较小；②容易掌控；③不具有破坏性；④可操作性较强；结合本题所给的事例，运用上述普查适用的范围即可求解，不适合普查的可选择抽样调查．",
     "detail": "（1）解：去菜市场买的鸡蛋想知道是否有破损，由于购买的鸡蛋不多，应该用普查；<br>（2）解：电视台想知道某电视连续剧的收视率，应该用抽样调查；<br>（3）解：中国“蛟龙号”深水探测器在深潜之前，工作人员正在做最后一道工序的检查，应该用普查．"
   },
   {
@@ -173772,7 +173772,7 @@ window.QUESTION_BANK = [
     "stem": "试指出以下问题适合用全面调查还是用抽样调查．<br>（1）去菜市场买的鸡蛋想知道是否有破损；<br>（2）电视台想知道某电视连续剧的收视率；<br>（3）临近考试，英语老师想在课堂上花10分钟的时间了解每个同学记忆单词和短语的情况；<br>（4）中国“蛟龙号”深水探测器在深潜之前，工作人员正在做最后一道工序的检查．",
     "options": [],
     "answer": "（1）全面调查；<br>（2）抽样调查；<br>（3）抽样调查；<br>（4）全面调查",
-    "analysis": "适合普查的方式一般有一下几种：①范围较小；②容易掌控；③不具有破坏性；④可操作性较强；结合本题所给的事例，运用上述普查适用的范围即可求解，不适合普查的可选择抽样调查．",
+    "analysis": "适合普查的方式一般有以下几种：①范围较小；②容易掌控；③不具有破坏性；④可操作性较强；结合本题所给的事例，运用上述普查适用的范围即可求解，不适合普查的可选择抽样调查．",
     "detail": "（1）去菜市场买的鸡蛋想知道是否有破损，由于购买的鸡蛋不多，应该用全面调查；<br>（2）电视台想知道某电视连续剧的收视率，应该用抽样调查；<br>（3）临近考试，英语老师想在课堂上花10分钟的时间了解每个同学记忆单词和短语的情况，应该用抽样调查；<br>（4）中国“蛟龙号”深水探测器在深潜之前，工作人员正在做最后一道工序的检查，应该用全面调查；"
   },
   {
@@ -173790,7 +173790,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）抽样调查<br>（2）近一个月内全校1000名学生的图书馆借书情况是总体，每名学生的图书馆借书情况是个体，所抽取的100名学生的借书情况是总体的一个样本，样本容量是100．",
     "analysis": "此题考查了抽样调查和调查相关概念，熟练掌握总体、个体、样本和样本容量等知识是解题的关键．<br>（1）根据题意即可得到答案；<br>（2）根据实际问题和相关概念的意义进行解答．",
-    "detail": "（1）解：由题意可得，该同学采用的调查方式是抽样调查；<br>故答案为：抽样调查<br>（2）$45+33+15+5+2=100$（人），<br>∴近一个月内全校1000名学生的图书馆借书情况是总体，<br>每名学生的图书馆借书情况是个体，<br>所抽取的100名学生的借书情况是总体的一个样本，<br>样本容量是100．"
+    "detail": "（1）解：由题意可得，该同学采用的调查方式是抽样调查；<br>（2）$45+33+15+5+2=100$（人），<br>∴近一个月内全校1000名学生的图书馆借书情况是总体，<br>每名学生的图书馆借书情况是个体，<br>所抽取的100名学生的借书情况是总体的一个样本，<br>样本容量是100．"
   },
   {
     "id": "ch12_1_2_t_q16",
@@ -173820,11 +173820,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "抽样调查的可靠性、判断是否是简单随机抽样",
     "chapter": "12.1.2 抽样调查",
-    "stem": "在学校体育节前夕，学校体育组想了解全校同学喜欢球类运动的情况，安排体育部长小明负责调查，小明就向本班同学做了调查，由此他得到一批数据<br>（1）小明的抽样合适吗？他采取的抽样是简单抽样吗？<br>（2）请你设计一个简单的随机抽样调查的方案．",
+    "stem": "在学校体育节前夕，学校体育组想了解全校同学喜欢球类运动的情况，安排体育部长小明负责调查，小明就向本班同学做了调查，由此他得到一批数据．<br>（1）小明的抽样合适吗？他采取的抽样是简单抽样吗？<br>（2）请你设计一个简单的随机抽样调查的方案．",
     "options": [],
-    "answer": "（1）不合适，不是简单随机抽样；（2）从各年级随机抽取两个班级进行调查（答案不唯一）．",
+    "answer": "（1）不合适，不是简单随机抽样；（2）将全校所有学生统一编号，利用抽签法（或随机数表）从中随机抽取100名同学进行调查（答案不唯一）．",
     "analysis": "本题考查了随机抽样调查，掌握该知识点是解题的关键．<br>（1）根据抽样的调查的相关知识点即可判断，抽样调查中的抽样必须具有代表性．为了使抽样调查能较好地反映总体的情况，在选取样本时应注意：选取的样本应具有代表性，不偏向总体中的某些个体；选取的样本容量要足够大；选取样本时，要避免遗漏总体中的某一群体；<br>（2）根据抽样调查的特点设计即可．",
-    "detail": "（1）解：小明的抽样不合适，他采取的抽样方式不是简单随机抽样，因为一个班的情况很难代表全校不同年级各个班的情况；<br>（2）方案一：从各个年级随机抽取两个班级进行抽查；方案二：将全校班级编号，从中随机抽取$10$个班进行调查（答案不唯一）．"
+    "detail": "（1）解：小明的抽样不合适，他采取的抽样方式不是简单随机抽样，因为一个班的情况很难代表全校不同年级各个班的情况；<br>（2）将全校所有学生统一编号，利用抽签法（或随机数表）从中随机抽取$100$名同学进行调查，使每名同学被抽到的机会均等（答案不唯一）．"
   },
   {
     "id": "ch12_1_2_t_q18",
@@ -173837,11 +173837,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "抽样调查的可靠性",
     "chapter": "12.1.2 抽样调查",
-    "stem": "已知某校共有七、八、九三个年级，每个年级有4个班，每个班的人数在20～30之间．为了解该校学生家庭的教育消费情况，现设计了如下的调查方案．<br>方案一：给全校每个班都发一份问卷，由班长填写完成；<br>方案二：把问卷发送到随机抽取的七年级某个班的家长微信群里，通过网络提交完成；<br>方案三：给每个班学号分别为1，5，10，15，20的同学各发一份问卷，填写完成．<br>以上哪种调查方案能较好的获得该校学生家庭的教育消费情况，并说明其他两个调查方案的不足之处．",
+    "stem": "已知某校共有七、八、九三个年级，每个年级有4个班，每个班的人数在20～30之间．为了解该校学生家庭的教育消费情况，现设计了如下的调查方案．<br>方案一：给全校每个班都发一份问卷，由班长填写完成；<br>方案二：把问卷发送到随机抽取的七年级某个班的家长微信群里，通过网络提交完成；<br>方案三：给每个班学号分别为1，5，10，15，20的同学各发一份问卷，填写完成．<br>以上哪种调查方案能较好地获得该校学生家庭的教育消费情况，并说明其他两个调查方案的不足之处．",
     "options": [],
-    "answer": "见解析",
+    "answer": "方案三能较好地获得该校学生家庭的教育消费情况；方案一样本容量太小，方案二样本缺乏代表性（详见解析）",
     "analysis": "根据题意分析解答即可．",
-    "detail": "方案三的调查方案能较好的获得该校学生家庭的教育消费情况；<br>方案二的调查方案的不足之处：抽样调查所抽取的样本的代表性不够好；<br>方案一的调查方案的不足之处：抽样调查所抽取的学生数量太少．"
+    "detail": "方案三的调查方案能较好地获得该校学生家庭的教育消费情况；<br>方案二的调查方案的不足之处：抽样调查所抽取的样本的代表性不够好；<br>方案一的调查方案的不足之处：抽样调查所抽取的学生数量太少．"
   },
   {
     "id": "ch12_1_2_t_q19",
@@ -173874,7 +173874,7 @@ window.QUESTION_BANK = [
     "stem": "电视台调查某一节目的收视率，于是找了一些该节目的热心观众来作为调查的对象，用这样的方式得到的收视率准确吗？与实际收视率相比结果会怎样？",
     "options": [],
     "answer": "总体包含热心观众、普通观众，其他人群等，若用热心观众来作为样本，不具备广泛性和代表性以及兼顾不同类型人群，往往会使得调查的结果比实际收视率高．",
-    "analysis": "根据总体包含的人群类型，用热心观众来作为样本，缺乏广泛性和代表性，兼顾不同类型人群即可得出结论．",
+    "analysis": "根据总体包含的人群类型，用热心观众来作为样本，缺乏广泛性和代表性，未能兼顾不同类型人群，即可得出结论．",
     "detail": "解：总体包含热心观众、普通观众，和其他人群，<br>若用热心观众来作为样本，不具备广泛性和代表性，不能兼顾不同类型人群，<br>用热心观众来作为调查的对象，用这样的方式得到的收视率不准确，<br>往往会使得调查的结果比实际收视率高．"
   },
   {
@@ -173890,7 +173890,7 @@ window.QUESTION_BANK = [
     "chapter": "12.1.2 抽样调查",
     "stem": "学校需要了解有多少学生已经患上近视，下面哪些抽样方式是合适的？说明你的理由．<br>（1）在学校门口通过观察统计有多少学生佩戴眼镜；<br>（2）在低年级学生中随机抽取一个班进行调查；<br>（3）从每个年级的每个班级都随机抽取几个学生进行调查．",
     "options": [],
-    "answer": "见解析",
+    "answer": "（1）不恰当；（2）不恰当；（3）比较恰当（理由见解析）",
     "analysis": "（1）近视的同学不一定随时都会戴上眼镜，因此这种方式进行调查局限性太大；<br>（2）只抽取低年级，但是高年级由于学习强度更大，近视程度会更严重，不具有代表性；<br>（3）符合抽样调查的特点，因此是合适的．",
     "detail": "（1）不恰当．因为并不是所有近视的学生都戴眼镜，有人只在上课或看书等情况下才戴眼镜；另外，也有学生可能会戴隐形眼镜，这样就会使得一部分近视的学生没有被统计进去．<br>（2）不恰当．因为一般情况下，高年级的近视情况会比低年级严重，只选低年级不具有代表性．<br>（3）比较恰当．这样的样本比较具有代表性．"
   },
@@ -173922,11 +173922,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "总体、个体、样本、样本容量、抽样调查的可靠性",
     "chapter": "12.1.2 抽样调查",
-    "stem": "某学校初、高中六个年级共有3000名学生，现采用抽样调查的方式了解这些学生的视力情况，各年级人数如下表所示：<br><table><tr><td>年级</td><td>七年级</td><td>八年级</td><td>九年级</td><td>高一</td><td>高二</td><td>高三</td><td>合计</td></tr><tr><td>人数</td><td>560</td><td>520</td><td>500</td><td>500</td><td>480</td><td>440</td><td>3000</td></tr><tr><td>抽查数</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br>（1）如果按$10%$的比例抽样，样本是什么？样本容量是多少？<br>（2）在（1）的条件下，考虑到不同年级学生的视力差异，为了保证样本有较好的代表性，各年级应分别抽查多少人？将结果填写在上面的表中；<br>（3）如果要从你所在班级的50名学生中抽取5名进行调查，请设计一个抽样方案，保证每人有相同的机会被抽到．",
+    "stem": "某学校初、高中六个年级共有3000名学生，现采用抽样调查的方式了解这些学生的视力情况，各年级人数如下表所示：<br><table><tr><td>年级</td><td>七年级</td><td>八年级</td><td>九年级</td><td>高一</td><td>高二</td><td>高三</td><td>合计</td></tr><tr><td>人数</td><td>560</td><td>520</td><td>500</td><td>500</td><td>480</td><td>440</td><td>3000</td></tr><tr><td>抽查数</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br>（1）如果按$10\\%$的比例抽样，样本是什么？样本容量是多少？<br>（2）在（1）的条件下，考虑到不同年级学生的视力差异，为了保证样本有较好的代表性，各年级应分别抽查多少人？将结果填写在上面的表中；<br>（3）如果要从你所在班级的50名学生中抽取5名进行调查，请设计一个抽样方案，保证每人有相同的机会被抽到．",
     "options": [],
     "answer": "（1）样本是300名学生的视力情况，样本容量是300<br>（2）如下表所示：<br><table><tr><td>年级</td><td>七年级</td><td>八年级</td><td>九年级</td><td>高一</td><td>高二</td><td>高三</td><td>合计</td></tr><tr><td>人数</td><td>560</td><td>520</td><td>500</td><td>500</td><td>480</td><td>440</td><td>3000</td></tr><tr><td>抽查数</td><td>56</td><td>52</td><td>50</td><td>50</td><td>48</td><td>44</td><td>300</td></tr></table><br>（3）将$50$名学生按$1$～$50$编号并抽签随机抽取$5$名（答案不唯一）．",
-    "analysis": "本题考查了总体、个体、样本、样本容量，要分清具体问题中的总体、个体与样本，明确考查的对象是解题的关键．<br>（1）根据初、高中六个年级共有3000名学生，按$10%$的比例抽样，即可得到结论；<br>（2）根据按$10%$的比例抽样，进行计算即可得到各年级分别应调查的人数；<br>（3）涉及的方案保证每人有相同的机会被抽到即可（答案不唯一）．",
-    "detail": "（1）解：因为$3000\\times 10%=300$（名），<br>所以样本是300名学生的视力情况，样本容量是300．<br>（2）解：按$10%$的比例抽样，各年级抽查人数分别为：七年级$560\\times 10%=56$，八年级$520\\times 10%=52$，九年级$500\\times 10%=50$，高一$500\\times 10%=50$，高二$480\\times 10%=48$，高三$440\\times 10%=44$，合计$300$人，填表如答案所示；<br>（3）解：将$50$名学生按$1$～$50$分别编号，把号码写在$50$张同样的卡片上，装入盒子搅匀后随机抽取$5$张卡片，选出对应号码的学生（答案不唯一）．"
+    "analysis": "本题考查了总体、个体、样本、样本容量，要分清具体问题中的总体、个体与样本，明确考查的对象是解题的关键．<br>（1）根据初、高中六个年级共有3000名学生，按$10\\%$的比例抽样，即可得到结论；<br>（2）根据按$10\\%$的比例抽样，进行计算即可得到各年级分别应调查的人数；<br>（3）涉及的方案保证每人有相同的机会被抽到即可（答案不唯一）．",
+    "detail": "（1）解：因为$3000\\times 10\\%=300$（名），<br>所以样本是300名学生的视力情况，样本容量是300．<br>（2）解：按$10\\%$的比例抽样，各年级抽查人数分别为：七年级$560\\times 10\\%=56$，八年级$520\\times 10\\%=52$，九年级$500\\times 10\\%=50$，高一$500\\times 10\\%=50$，高二$480\\times 10\\%=48$，高三$440\\times 10\\%=44$，合计$300$人，填表如答案所示；<br>（3）解：将$50$名学生按$1$～$50$分别编号，把号码写在$50$张同样的卡片上，装入盒子搅匀后随机抽取$5$张卡片，选出对应号码的学生（答案不唯一）．"
   },
   {
     "id": "ch12_2_1_b_q1",
@@ -173970,7 +173970,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查了扇形统计图，从统计图获取信息是解题的关键．根据选择上海博物馆的人数和占比求出总人数，再乘以选择上海双子山公园的占比，即可求解．",
-    "detail": "解：$\\because$选择上海博物馆的有$120$人，占比为$20%$，<br>$\\therefore$总人数为$120\\div 20%=600$人，<br>$\\because$选择上海双子山公园的占比为$1-50%-20%-20%=10%$，<br>$\\therefore$选择上海双子山公园的有$600\\times 10%=60$人，<br>故选：A．"
+    "detail": "解：$\\because$选择上海博物馆的有$120$人，占比为$20\\%$，<br>$\\therefore$总人数为$120\\div 20\\%=600$人，<br>$\\because$选择上海双子山公园的占比为$1-50\\%-20\\%-20\\%=10\\%$，<br>$\\therefore$选择上海双子山公园的有$600\\times 10\\%=60$人，<br>故选：A．"
   },
   {
     "id": "ch12_2_1_b_q3",
@@ -173986,13 +173986,13 @@ window.QUESTION_BANK = [
     "stem": "某校开展“阅读助成长，课程蕴书香”活动，对全校学生每天的课外阅读时间进行了全面调查，根据收集的相关数据绘制成如图所示的扇形统计图．下列说法错误的是（     ）<br><img src=\"assets/images/ch12_2_1_b_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 每天阅读不足30分钟的学生人数最多",
-      "B. 每天阅读30分钟以上的学生人数超过$50%$",
-      "C. 每天阅读1小时以上的学生人数占$20%$",
-      "D. 每天阅读30分钟至2小时的学生人数占$50%$"
+      "B. 每天阅读30分钟以上的学生人数超过$50\\%$",
+      "C. 每天阅读1小时以上的学生人数占$20\\%$",
+      "D. 每天阅读30分钟至2小时的学生人数占$50\\%$"
     ],
     "answer": "C",
     "analysis": "本题考查了扇形统计图，解题的关键是正确从扇形图中获取信息．<br>从扇形图中获取信息逐一分析判断即可．",
-    "detail": "解：A、每天阅读不足30分钟的学生人数占$40%$，30分钟至1小时占$1-40%-10%-20%=30%$，每天阅读不足30分钟的学生人数最多，因此原说法正确，不符合题意；<br>B、每天阅读30分钟以上的学生人数占$1-40%=60%$，原说法正确，不符合题意；<br>C、每天阅读1小时以上的学生人数占$10%+20%=30%$，原说法错误，故选项符合题意；<br>D、每天阅读30分钟至2小时的学生人数占$1-40%-10%=50%$，原说法正确，故选项不符合题意．<br>故选：C．"
+    "detail": "解：A、每天阅读不足30分钟的学生人数占$40\\%$，30分钟至1小时占$1-40\\%-10\\%-20\\%=30\\%$，每天阅读不足30分钟的学生人数最多，因此原说法正确，不符合题意；<br>B、每天阅读30分钟以上的学生人数占$1-40\\%=60\\%$，原说法正确，不符合题意；<br>C、每天阅读1小时以上的学生人数占$10\\%+20\\%=30\\%$，原说法错误，故选项符合题意；<br>D、每天阅读30分钟至2小时的学生人数占$1-40\\%-10\\%=50\\%$，原说法正确，故选项不符合题意．<br>故选：C．"
   },
   {
     "id": "ch12_2_1_b_q4",
@@ -174014,7 +174014,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了扇形统计图的应用，熟练掌握以上知识点是解答本题的关键．<br>设建设前经济收入为$a$，建设后经济收入为$2a$，通过选项逐一分析新农村建设前后经济收入情况，利用数据推出结果即可．",
-    "detail": "解：设建设前经济收入为$a$，建设后经济收入为$2a$，<br>A、建设后，养殖收入为$30%\\times 2a=60%a$，建设前，养殖收入为$30%a$，因为$60%a\\div 30%a=2$，故A选项正确；<br>B、建设后，种植收入为$37%\\times 2a=74%a$，建设前，种植收入为$60%a$，因为$74%a-60%a=14%a\\gt 0$，所以新农村建设后，种植收入增加，故B选项错误；<br>C、建设后，养殖收入与第三产业收入的总和为$(30%+28%)\\times 2a=58%\\times 2a$，经济收入为$2a$，因为$58%\\times 2a\\div 2a=58%\\gt 50%$，故C选项正确；<br>D、建设后，其他收入为$5%\\times 2a=10%a$，建设前，其他收入为$4%a$，因为$10%a\\div 4%a=2.5\\gt 2$，故D选项正确；<br>故选：B．"
+    "detail": "解：设建设前经济收入为$a$，建设后经济收入为$2a$，<br>A、建设后，养殖收入为$30\\%\\times 2a=60\\%a$，建设前，养殖收入为$30\\%a$，因为$60\\%a\\div 30\\%a=2$，故A选项正确；<br>B、建设后，种植收入为$37\\%\\times 2a=74\\%a$，建设前，种植收入为$60\\%a$，因为$74\\%a-60\\%a=14\\%a\\gt 0$，所以新农村建设后，种植收入增加，故B选项错误；<br>C、建设后，养殖收入与第三产业收入的总和为$(30\\%+28\\%)\\times 2a=58\\%\\times 2a$，经济收入为$2a$，因为$58\\%\\times 2a\\div 2a=58\\%\\gt 50\\%$，故C选项正确；<br>D、建设后，其他收入为$5\\%\\times 2a=10\\%a$，建设前，其他收入为$4\\%a$，因为$10\\%a\\div 4\\%a=2.5\\gt 2$，故D选项正确；<br>故选：B．"
   },
   {
     "id": "ch12_2_1_b_q5",
@@ -174027,11 +174027,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "由扇形统计图求总量、求扇形统计图的某项数目",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "如图是奇思家6月份生活费用支出情况统计图．已知奇思家这个月服装类支出500元，赡养老人类支出（　　）元，水电气支出比赡养老人类支出少（　　）元．<br><img src=\"assets/images/ch12_2_1_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图是奇思家6月份生活费用支出情况统计图．已知奇思家这个月服装类支出500元，赡养老人类支出 ______ 元，水电气支出比赡养老人类支出少 ______ 元．<br><img src=\"assets/images/ch12_2_1_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "800     550",
-    "analysis": "本题主要考查了扇形统计图的特点及绘制、求一个数的百分之几是多少、已知一个数的百分之几是多少，求这个数，已知服装支出500元，服装支出占总支出的$10%$，也就是总支出的$10%$是500元，要求总支出，用除法计算，即总支出=服装支出金额：服装支出所占百分比；因为赡养老人支出占总支出的$16%$，求赡养老人支出，就是求5000元的$16%$是多少用乘法计算，水电气支出占总支出的$5%$，求水电气支出，就是求5000元的$5%$是多少，用乘法计算，再用赡养老人支出金额减去水电气支出金额即可解答．",
-    "detail": "解：$500\\div 10%\\times 16%$<br>=$5000\\times 16%$<br>=$800$（元）<br>$5000\\times 16%-5000\\times 5%$<br>=$(16%-5%)\\times 5000$<br>=$11%\\times 5000$<br>=$550$（元）<br>所以赡养老人类支出800元，水电气支出比赡养老人类支出少550元．故答案为：800     550．"
+    "answer": "800；550",
+    "analysis": "本题主要考查了扇形统计图的特点及绘制、求一个数的百分之几是多少、已知一个数的百分之几是多少，求这个数，已知服装支出500元，服装支出占总支出的$10\\%$，也就是总支出的$10\\%$是500元，要求总支出，用除法计算，即总支出=服装支出金额÷服装支出所占百分比；因为赡养老人支出占总支出的$16\\%$，求赡养老人支出，就是求5000元的$16\\%$是多少用乘法计算，水电气支出占总支出的$5\\%$，求水电气支出，就是求5000元的$5\\%$是多少，用乘法计算，再用赡养老人支出金额减去水电气支出金额即可解答．",
+    "detail": "解：$500\\div 10\\%\\times 16\\%$<br>=$5000\\times 16\\%$<br>=$800$（元）<br>$5000\\times 16\\%-5000\\times 5\\%$<br>=$(16\\%-5\\%)\\times 5000$<br>=$11\\%\\times 5000$<br>=$550$（元）<br>所以赡养老人类支出800元，水电气支出比赡养老人类支出少550元．故答案为：800；550．"
   },
   {
     "id": "ch12_2_1_b_q6",
@@ -174039,16 +174039,16 @@ window.QUESTION_BANK = [
     "origNumber": 6,
     "sectionNumber": 6,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "求扇形统计图的某项数目",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "（1）如果图中整个圆代表某厂3个工种的工人总数为2000人，那么扇形A代表的工种人数有       人．<br><img src=\"assets/images/ch12_2_1_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如果图中整个圆代表3种树共有1000棵，那么扇形C代表的树有       棵．",
+    "stem": "（1）如果图中整个圆代表某厂3个工种的工人总数为2000人，那么扇形A代表的工种人数有 ______ 人．<br><img src=\"assets/images/ch12_2_1_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如果图中整个圆代表3种树共有1000棵，那么扇形C代表的树有 ______ 棵．",
     "options": [],
-    "answer": "500     250",
+    "answer": "500；250",
     "analysis": "本题考查了扇形统计图：从扇形图上可以清楚地看出各部分数量和总数量之间的关系．<br>（1）用2000乘以扇形$A$所占的百分比即可；<br>（2）用1000乘以扇形$C$所占的百分比即可．",
-    "detail": "解：（1）$2000\\times 25%=500$（人$)$，<br>所以扇形$A$代表500人；<br>故答案为：500；<br>（2）$1000\\times (1-25%-50%)=250$（棵$)$．<br>故答案为：250．"
+    "detail": "解：（1）$2000\\times 25\\%=500$（人），<br>所以扇形$A$代表500人；<br>故答案为：500；<br>（2）$1000\\times (1-25\\%-50\\%)=250$（棵）．<br>故答案为：250．"
   },
   {
     "id": "ch12_2_1_b_q7",
@@ -174061,11 +174061,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "由扇形统计图推断结论",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "为了了解居民对我市“五城联创”的知晓情况，某街道办从辖区居民中随机选取了部分居民进行调查，并将调查结果绘制成如图所示的扇形图．若该辖区约有居民$9000$人，则可以估计其中对“五城联创”“非常清楚”的居民约有 ______ 人<br><img src=\"assets/images/ch12_2_1_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "为了了解居民对我市“五城联创”的知晓情况，某街道办从辖区居民中随机选取了部分居民进行调查，并将调查结果绘制成如图所示的扇形图．若该辖区约有居民$9000$人，则可以估计其中对“五城联创”“非常清楚”的居民约有 ______ 人．<br><img src=\"assets/images/ch12_2_1_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "2700",
     "analysis": "先求“清楚”的所占的百分比，再求“非常清楚”所占的百分比，然后直接计算可得答案．",
-    "detail": "解：由扇形图知：“清楚”的占$\\frac{90^\\circ}{360^\\circ}=25%$ ，<br>所以：“非常清楚”的占：$1-25%-30%-15%=30%$ ，<br>所以：估计其中对“五城联创”“非常清楚”的居民约有$9000\\times 30%=2700$人，<br>故答案为：2700．"
+    "detail": "解：由扇形图知：“清楚”的占$\\frac{90^\\circ}{360^\\circ}=25\\%$ ，<br>所以：“非常清楚”的占：$1-25\\%-30\\%-15\\%=30\\%$ ，<br>所以：估计其中对“五城联创”“非常清楚”的居民约有$9000\\times 30\\%=2700$人，<br>故答案为：2700．"
   },
   {
     "id": "ch12_2_1_b_q8",
@@ -174116,7 +174116,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$80,30$<br>（2）$67.5^\\circ$<br>（3）375人",
     "analysis": "本题考查了样本估计总体、求扇形统计图的圆心角，扇形统计图，正确掌握相关性质内容是解题的关键．<br>（1）运用$B$文学类的人数除以占比，得出本次被调查的学生人数，再与$C$科技类的占比相乘，得出$b$的值，即可作答．<br>（2）先求出$D$的占比，再与$360^\\circ$相乘，即可得出扇形统计图中$D$所对应的扇形的圆心角度数，<br>（3）运用样本估计总体的性质进行列式计算，即可作答．",
-    "detail": "（1）解：依题意，$20\\div \\frac{90^\\circ}{360^\\circ}=80$（名），<br>$b=37.5%\\times 80=30$（名），<br>故答案为：$80,30$；<br>（2）解： $360^\\circ\\times \\frac{15}{80}=67.5^\\circ$．<br>答： 扇形统计图中$D$所对应的扇形的圆心角度数为$67.5^\\circ$ ；<br>（3）解：$3000\\times \\frac{80-20-30-15-5}{80}=375$（人）<br>答：估计全校喜欢看政史类书籍的学生人数约为375人．"
+    "detail": "（1）解：依题意，$20\\div \\frac{90^\\circ}{360^\\circ}=80$（名），<br>$b=37.5\\%\\times 80=30$（名），<br>故答案为：$80,30$；<br>（2）解： $360^\\circ\\times \\frac{15}{80}=67.5^\\circ$．<br>答： 扇形统计图中$D$所对应的扇形的圆心角度数为$67.5^\\circ$ ；<br>（3）解：$3000\\times \\frac{80-20-30-15-5}{80}=375$（人）<br>答：估计全校喜欢看政史类书籍的学生人数约为375人．"
   },
   {
     "id": "ch12_2_1_b_q11",
@@ -174133,7 +174133,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$5:2$<br>（2）$234^\\circ$",
     "analysis": "本题主要考查对扇形统计图的理解．扇形统计图既可以看到各部分的百分比，也能得出各部分扇形圆心角的大小，这些是掌握扇形统计图知识的关键．<br>（1）步行人数与乘公共汽车人数之比化为求扇形统计图中各自占比的比值即可；<br>（2）$360^\\circ$乘以占比即可．",
-    "detail": "（1）解：步行和乘公共汽车的人数之比=$25%:10%=5:2$．<br>（2）解：骑自行车的人数所占扇形的圆心角度数=$360^\\circ\\times 65%=234^\\circ$．"
+    "detail": "（1）解：步行和乘公共汽车的人数之比=$25\\%:10\\%=5:2$．<br>（2）解：骑自行车的人数所占扇形的圆心角度数=$360^\\circ\\times 65\\%=234^\\circ$．"
   },
   {
     "id": "ch12_2_1_b_q12",
@@ -174176,8 +174176,8 @@ window.QUESTION_BANK = [
       "D. 5"
     ],
     "answer": "C",
-    "analysis": "根据统计图中，选择D的人数为10人，占总人数的$20%$，求出总人数，最后用总人数乘以选择B的百分比即可．",
-    "detail": "解：调查总人数为：$10\\div 20%=50$（人），<br>选择B的人数为：$50\\times 8%=4$（人），<br>故选：C．"
+    "analysis": "根据统计图中，选择D的人数为10人，占总人数的$20\\%$，求出总人数，最后用总人数乘以选择B的百分比即可．",
+    "detail": "解：调查总人数为：$10\\div 20\\%=50$（人），<br>选择B的人数为：$50\\times 8\\%=4$（人），<br>故选：C．"
   },
   {
     "id": "ch12_2_1_b_q14",
@@ -174199,7 +174199,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "利用统计图提供的信息逐项进行判断即可．",
-    "detail": "解：A．由题意不能判断小云家的总支出比小南家的总支出多，故选项错误，不符合题意；<br>B．由题意不能判断小云家的“教育支出”比小南家“教育支出”多，故选项错误，不符合题意；<br>C．由题意得小云家“其他支出”占总支出的百分比为$\\frac{1500}{1300+2000+1200+1500}\\times 100%=25%$，则小云家和小南家的“其他支出”占总支出的百分比相同，都是$25%$，故选项正确，符合题意；<br>D．由题意得小云家“食品支出”占总支出的百分比为$\\frac{2000}{1300+2000+1200+1500}\\times 100%\\approx 33.3%$，小南家“食品支出”占总支出的百分比为$35%$，小云家和小南家的“食品支出”占总支出的百分比不相同，故选项错误，不符合题意．<br>故选：C．"
+    "detail": "解：A．由题意不能判断小云家的总支出比小南家的总支出多，故选项错误，不符合题意；<br>B．由题意不能判断小云家的“教育支出”比小南家“教育支出”多，故选项错误，不符合题意；<br>C．由题意得小云家“其他支出”占总支出的百分比为$\\frac{1500}{1300+2000+1200+1500}\\times 100\\%=25\\%$，则小云家和小南家的“其他支出”占总支出的百分比相同，都是$25\\%$，故选项正确，符合题意；<br>D．由题意得小云家“食品支出”占总支出的百分比为$\\frac{2000}{1300+2000+1200+1500}\\times 100\\%\\approx 33.3\\%$，小南家“食品支出”占总支出的百分比为$35\\%$，小云家和小南家的“食品支出”占总支出的百分比不相同，故选项错误，不符合题意．<br>故选：C．"
   },
   {
     "id": "ch12_2_1_b_q15",
@@ -174212,11 +174212,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "由扇形统计图推断结论、求条形统计图的相关数据",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "某中学七年级甲、乙两个班参加了一次数学考试．两个班人数都为40，且考试成绩分为A，B，C，D，E五个等级．根据统计结果绘制成如图所示的统计图．根据以上统计图提供的信息，C等级人数较多的是 ______ 班．<br><img src=\"assets/images/ch12_2_1_b_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">181pxAI",
+    "stem": "某中学七年级甲、乙两个班参加了一次数学考试．两个班人数都为40，且考试成绩分为A，B，C，D，E五个等级．根据统计结果绘制成如图所示的统计图．根据以上统计图提供的信息，C等级人数较多的是 ______ 班．<br><img src=\"assets/images/ch12_2_1_b_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "乙",
-    "analysis": "本题考查扇形统计图、频数（率）分布直方图．由频数分布直方图得出甲班C等级的人数12人，再由扇形统计图信息，乙班C等级占$35%$，由总人数40人解得C等级的人数，再与甲班作比较即可解题．",
-    "detail": "解：由扇形统计图得：乙班C等级人数为：$40\\times 35%=40\\times 0.35=14$（人）<br>由频数分布直方图得：甲班C等级人数为：12人，<br>$\\because 14\\gt 12$，<br>$\\therefore$C等级这一组人数较多的班是乙班，<br>故答案为：乙．"
+    "analysis": "本题考查扇形统计图、频数（率）分布直方图．由频数分布直方图得出甲班C等级的人数12人，再由扇形统计图信息，乙班C等级占$35\\%$，由总人数40人解得C等级的人数，再与甲班作比较即可解题．",
+    "detail": "解：由扇形统计图得：乙班C等级人数为：$40\\times 35\\%=40\\times 0.35=14$（人）<br>由频数分布直方图得：甲班C等级人数为：12人，<br>$\\because 14\\gt 12$，<br>$\\therefore$C等级这一组人数较多的班是乙班，<br>故答案为：乙．"
   },
   {
     "id": "ch12_2_1_b_q16",
@@ -174229,11 +174229,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "总体、个体、样本、样本容量、求条形统计图的相关数据",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "刘老师从全校$2000$名学生每天体育锻炼时长的问卷中随机抽取了部分学生的答卷，并将结果整理后绘制成如图所示的条形统计图，其中一部分被墨迹遮盖．已知抽取的答卷中每天锻炼时长为1小时的学生人数占抽取总人数的$36%$，则下列结论：<br><img src=\"assets/images/ch12_2_1_b_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①抽取的学生答卷总数是$200$；<br>②抽取的学生中每天锻炼时间为$1.5$小时的学生最多；<br>③所抽取的学生每天体育锻炼时长是总体；<br>④所抽取的学生中每天锻炼时长不少于$1.5$小时的学生占抽取总人数的$55%$．<br>其中正确的是 ______ ．（填所有正确结论的序号）",
+    "stem": "刘老师从全校$2000$名学生每天体育锻炼时长的问卷中随机抽取了部分学生的答卷，并将结果整理后绘制成如图所示的条形统计图，其中一部分被墨迹遮盖．已知抽取的答卷中每天锻炼时长为1小时的学生人数占抽取总人数的$36\\%$，则下列结论：<br><img src=\"assets/images/ch12_2_1_b_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①抽取的学生答卷总数是$200$；<br>②抽取的学生中每天锻炼时间为$1.5$小时的学生最多；<br>③所抽取的学生每天体育锻炼时长是总体；<br>④所抽取的学生中每天锻炼时长不少于$1.5$小时的学生占抽取总人数的$55\\%$．<br>其中正确的是 ______ ．（填所有正确结论的序号）",
     "options": [],
     "answer": "①②④",
     "analysis": "本题主要考查调查与统计的运用，理解并掌握条形统计图的含义，总体，由样本百分数计算总体数量的方法是解题的关键．<br>根据条形图的性质可得抽取学生答卷总数，每天锻炼时间为$1.5$小时的学生人数，总体，由样本百分比估算总体数量的方法即可求解．",
-    "detail": "解：每天锻炼时长为1小时的学生人数有$72$人，占抽取总人数的$36%$，<br>∴抽取的总人数为$72\\div 36%=200$（人），<br>∴抽取的学生答卷总数是$200$，故①正确；<br>∴每天锻炼时间为$1.5$小时的学生人数为$200-18-25-72=85$（人），<br>∴抽取的学生中每天锻炼时间为$1.5$小时的学生最多，故②正确；<br>全校$2000$名学生每天体育锻炼时长是总体，故③错误；<br>每天锻炼时长不少于$1.5$小时的学生人数为$85+25=110$（人），<br>∴$\\frac{110}{200}\\times 100%=55%$，<br>∴所抽取的学生中每天锻炼时长不少于$1.5$小时的学生占抽取总人数的$55%$，故④正确；<br>综上所述，正确的有①②④，<br>故答案为：①②④．"
+    "detail": "解：每天锻炼时长为1小时的学生人数有$72$人，占抽取总人数的$36\\%$，<br>∴抽取的总人数为$72\\div 36\\%=200$（人），<br>∴抽取的学生答卷总数是$200$，故①正确；<br>∴每天锻炼时间为$1.5$小时的学生人数为$200-18-25-72=85$（人），<br>∴抽取的学生中每天锻炼时间为$1.5$小时的学生最多，故②正确；<br>全校$2000$名学生每天体育锻炼时长是总体，故③错误；<br>每天锻炼时长不少于$1.5$小时的学生人数为$85+25=110$（人），<br>∴$\\frac{110}{200}\\times 100\\%=55\\%$，<br>∴所抽取的学生中每天锻炼时长不少于$1.5$小时的学生占抽取总人数的$55\\%$，故④正确；<br>综上所述，正确的有①②④，<br>故答案为：①②④．"
   },
   {
     "id": "ch12_2_1_b_q17",
@@ -174249,8 +174249,8 @@ window.QUESTION_BANK = [
     "stem": "如图是某晚报“百姓热线”一周内接到的热线电话的问题归类条形统计图，其中有关环境保护的问题最多，共有$70$个，那么有关道路交通问题的电话有 ______ 个．<br><img src=\"assets/images/ch12_2_1_b_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$40$",
-    "analysis": "本题考查了条形统计图，根据条形统计图可以看出：环境保护$70$个占总体的$35%$，即可求得热线电话的总的个数，再根据交通问题所占的比例即可求解．",
-    "detail": "解：一周内接到的热线电话有：$70\\div 35%=200$个，<br>有关道路交通问题的电话有：$20%\\times 200=40$．<br>故答案为：$40$．"
+    "analysis": "本题考查了条形统计图，根据条形统计图可以看出：环境保护$70$个占总体的$35\\%$，即可求得热线电话的总的个数，再根据交通问题所占的比例即可求解．",
+    "detail": "解：一周内接到的热线电话有：$70\\div 35\\%=200$个，<br>有关道路交通问题的电话有：$20\\%\\times 200=40$．<br>故答案为：$40$．"
   },
   {
     "id": "ch12_2_1_b_q18",
@@ -174266,8 +174266,8 @@ window.QUESTION_BANK = [
     "stem": "2023年4月23日是第28个世界读书日．学校为营造“爱读书、多读书、读好书”浓厚氛围，开展了“书香校园，阅读有我”的读书活动．在5月份，为了解九年级学生的读书情况，随机调查了九年级40名学生读书数量（单位：本），并进行了以下数据的整理与分析：<br>数据收集<br>2   5   3   5   4   6   1   5   3   4   2   2   3   3   4   4     4   4   3   4 <br>4   5   6   7   3   6   7   5   8   3   4   7   3   4   6   5   5   5   7     8 <br>数据整理<br><table><tr><td>本数</td><td>$0\\lt x\\le 2$</td><td>$2\\lt x\\le 4$</td><td>$4\\lt x\\le 6$</td><td>$6\\lt x\\le 8$</td></tr><tr><td>组别</td><td>$A$</td><td>$B$</td><td>$C$</td><td>$D$</td></tr><tr><td>频数</td><td>4</td><td>$m$</td><td>12</td><td>n</td></tr></table><br>数据分析 绘制成不完整的扇形统计图和条形统计图：<br><img src=\"assets/images/ch12_2_1_b_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>依据统计信息回答问题：<br>（1）在统计表中，$m$=______；在条形统计图中，补全组别B的条形图示．<br>（2）在扇形统计图中，C部分对应的圆心角的度数为______度；<br>（3）若该校九年级学生人数为240人，请根据上述调查结果，估计该校九年级学生读书在4本以上的人数．",
     "options": [],
     "answer": "（1）18，<br>补全组别B的条形图示如下：<br><img src=\"assets/images/ch12_2_1_b_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）108；<br>（3）读书在4本以上的人数大约有108人．",
-    "analysis": "本题考查扇形统计图，样本估计总体的思想，频数分布等知识，解题的关键是熟练掌握基本知识，理解样本和总体的关系．<br>（1）由随机调查的九年级40名学生读书数量的数据直接得出m的值；<br>（2）根据读书数量在C组对应人数求出百分比再乘以360︒即可得到对应的圆心角；<br>（3）利用样本估计总体的思想解决问题即可．",
-    "detail": "（1）由条形统计图可得：$m=40-4-12-6=18$，<br>（2）解：$\\frac{12}{40}\\times 100%=30%$，$360^\\circ\\times 30%=108^\\circ$，<br>故答案为：$108^\\circ$．<br>（3）解：∵40人中共有$6+12=18$名学生读书在4本以上，<br>∴$240\\times \\frac{18}{40}\\times 100%=108$（人）<br>答：该校八年级学生读书在4本以上的人数为108人．"
+    "analysis": "本题考查扇形统计图，样本估计总体的思想，频数分布等知识，解题的关键是熟练掌握基本知识，理解样本和总体的关系．<br>（1）由随机调查的九年级40名学生读书数量的数据直接得出m的值；<br>（2）根据读书数量在C组对应人数求出百分比再乘以$360^\\circ$即可得到对应的圆心角；<br>（3）利用样本估计总体的思想解决问题即可．",
+    "detail": "（1）由条形统计图可得：$m=40-4-12-6=18$，<br>（2）解：$\\frac{12}{40}\\times 100\\%=30\\%$，$360^\\circ\\times 30\\%=108^\\circ$，<br>故答案为：$108$．<br>（3）解：∵40人中共有$6+12=18$名学生读书在4本以上，<br>∴$240\\times \\frac{18}{40}\\times 100\\%=108$（人）<br>答：该校九年级学生读书在4本以上的人数为108人．"
   },
   {
     "id": "ch12_2_1_b_q19",
@@ -174284,7 +174284,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$200$名<br>（2）<img src=\"assets/images/ch12_2_1_b_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）$600$名",
     "analysis": "本题考查了条形统计图和扇形统计图的信息关联，旨在考查学生的数据处理能力．<br>（1）综合利用球类运动的扇形统计图数据和条形统计图数据即可求解；<br>（2）根据总人数求出跳绳类运动的学生人数，即可补全条形统计图；<br>（3）求出样本中跳绳类运动的学生占比，即可求解．",
-    "detail": "（1）解：$80\\div 40%=200$（名）<br>答：在这次问卷调查中，一共抽查了$200$名学生<br>（2）解：跳绳类运动的学生人数为：$200-80-30-40=50$（名）<br>（3）解：$2400\\times (50\\div 200\\times 100%)=600$（名）<br>答：该校最喜欢“跳绳”活动的学生约有$600$人"
+    "detail": "（1）解：$80\\div 40\\%=200$（名）<br>答：在这次问卷调查中，一共抽查了$200$名学生<br>（2）解：跳绳类运动的学生人数为：$200-80-30-40=50$（名）<br>（3）解：$2400\\times (50\\div 200\\times 100\\%)=600$（名）<br>答：该校最喜欢“跳绳”活动的学生约有$600$人"
   },
   {
     "id": "ch12_2_1_b_q20",
@@ -174297,11 +174297,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "条形统计图和扇形统计图信息关联、求条形统计图的相关数据",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "某校六年级为了解学生“课程选修”的情况，对报名参加“艺术欣赏”、“科技制作”、“数学思维”、“阅读写作”这四个选修项目的学生（每人必须报且只能报一项）进行调查．下面是根据调查数据绘制的两幅不完整的统计图请根据图中提供的信息，解答下面的问题：<br><img src=\"assets/images/ch12_2_1_b_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）此次共调查了多少名学生；<br>（2）选“科技制作”的人数比“数学思维”的人数少百分之几？",
+    "stem": "某校六年级为了解学生“课程选修”的情况，对报名参加“艺术欣赏”、“科技制作”、“数学思维”、“阅读写作”这四个选修项目的学生（每人必须报且只能报一项）进行调查．下面是根据调查数据绘制的两幅不完整的统计图，请根据图中提供的信息，解答下面的问题：<br><img src=\"assets/images/ch12_2_1_b_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）此次共调查了多少名学生；<br>（2）选“科技制作”的人数比“数学思维”的人数少百分之几？",
     "options": [],
-    "answer": "（1）$200$名<br>（2）$25%$",
-    "analysis": "（1）根据阅读的人数有$50$人，比重$25%$，即可求解；<br>（2）科技制作的人数是$30$人，根据总人数可求出数学思维的人数，用数学思维的人数减去科技制作的人数，除以数学思维的人数乘以百分之百即可．",
-    "detail": "（1）解：根据题意，阅读写作的人数有$50$人，比重$25%$，<br>∴此次共调查的学生人数是$50\\div 25%=200$（人）．<br>（2）解：艺术欣赏的有$80$人，科技制作的有$30$人，阅读写作的有$50$人，<br>∴数学思维的人数是$200-80-30-50=40$人，<br>“科技制作”的人数比“数学思维”的人数少的百分比为$\\frac{40-30}{40}\\times 100%=25%$．"
+    "answer": "（1）$200$名<br>（2）$25\\%$",
+    "analysis": "（1）根据阅读的人数有$50$人，比重$25\\%$，即可求解；<br>（2）科技制作的人数是$30$人，根据总人数可求出数学思维的人数，用数学思维的人数减去科技制作的人数，除以数学思维的人数乘以百分之百即可．",
+    "detail": "（1）解：根据题意，阅读写作的人数有$50$人，比重$25\\%$，<br>∴此次共调查的学生人数是$50\\div 25\\%=200$（人）．<br>（2）解：艺术欣赏的有$80$人，科技制作的有$30$人，阅读写作的有$50$人，<br>∴数学思维的人数是$200-80-30-50=40$人，<br>“科技制作”的人数比“数学思维”的人数少的百分比为$\\frac{40-30}{40}\\times 100\\%=25\\%$．"
   },
   {
     "id": "ch12_2_1_b_q21",
@@ -174379,7 +174379,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题主要考查的是扇形统计图，读懂统计图、从统计图中得到必要的信息是解题的关键．<br>先用A种粽子的个数除以A所占的百分比求得总人数，然后用总个数乘以喜欢C种粽子的人数所占的百分比即可解答．",
-    "detail": "解：发放粽子总数为：$32\\div 8%=400$，<br>则C种粽子发放了$400\\times (1-8%-40%-20%)=128$（个）．<br>故选：B．"
+    "detail": "解：发放粽子总数为：$32\\div 8\\%=400$，<br>则C种粽子发放了$400\\times (1-8\\%-40\\%-20\\%)=128$（个）．<br>故选：B．"
   },
   {
     "id": "ch12_2_1_g_q2",
@@ -174423,7 +174423,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查扇形统计图，根据喜欢足球的人数占比和喜欢羽毛球的学生占比，即可判断A选项；用单位“1”减篮球、羽毛球、乒乓球和足球的学生占比，可得到排球的人数占比，再比较喜欢排球和喜欢篮球的学生占比，即可判断B选项；根据羽毛球的占比和给定的喜欢羽毛球人数，求出该班学生数量，再和给定的班级总数比较，即可判断C选项；根据喜欢乒乓球和喜欢排球人数的占比，求出二者的倍数关系，即可判断D选项．",
-    "detail": "解：A.通过扇形图可知喜欢足球的学生占比为$25%$，而羽毛球的占比为$30%,30%\\gt 25%$，所以A选项错误<br>B.通过扇形图可知，喜欢排球的学生占比为：$1-15%-30%-20%-25%=10%$，而喜欢篮球的学生占比为$15%,10%\\lt 15%$，所以B选项错误；<br>C.根据给定条件可求出该班学生数量为：$12\\div 30%=40$人，$40\\neq 36$，所以C选项错误；<br>D.根据喜欢乒乓球和喜欢排球人数的占比可知$20%\\div 10%=2$，所以最喜欢乒乓球的学生数是最喜欢排球的学生数的2倍，故D选项正确．<br>故选：D．"
+    "detail": "解：A.通过扇形图可知喜欢足球的学生占比为$25\\%$，而羽毛球的占比为$30\\%,30\\%\\gt 25\\%$，所以A选项错误<br>B.通过扇形图可知，喜欢排球的学生占比为：$1-15\\%-30\\%-20\\%-25\\%=10\\%$，而喜欢篮球的学生占比为$15\\%,10\\%\\lt 15\\%$，所以B选项错误；<br>C.根据给定条件可求出该班学生数量为：$12\\div 30\\%=40$人，$40\\neq 36$，所以C选项错误；<br>D.根据喜欢乒乓球和喜欢排球人数的占比可知$20\\%\\div 10\\%=2$，所以最喜欢乒乓球的学生数是最喜欢排球的学生数的2倍，故D选项正确．<br>故选：D．"
   },
   {
     "id": "ch12_2_1_g_q4",
@@ -174439,8 +174439,8 @@ window.QUESTION_BANK = [
     "stem": "张大伯去年种的$2000$棵水果白菜喜获丰收．如图是随机抽测其收获的水果白菜的重量$x(kg)$的统计图，则张大伯收获的重量低于$4.5kg$的水果白菜约有 ______ 棵．<br><img src=\"assets/images/ch12_2_1_g_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$660$",
-    "analysis": "本题考查样本估计总体，扇形统计图，熟练掌握样本估计总体的方法是解题的关键．由扇形统计图可得低于$4.5kg$的水果白菜占总体的百分比为$9%+24%=33%$，再利用样本估计总计即可得．",
-    "detail": "解：由题意得低于$4.5kg$的水果白菜占总体的百分比为$9%+24%=33%$，<br>则估计重量低于$4.5kg$的水果白菜约有$2000\\times 33%=660$（棵），<br>故答案为：$660$．"
+    "analysis": "本题考查样本估计总体，扇形统计图，熟练掌握样本估计总体的方法是解题的关键．由扇形统计图可得低于$4.5kg$的水果白菜占总体的百分比为$9\\%+24\\%=33\\%$，再利用样本估计总体即可得．",
+    "detail": "解：由题意得低于$4.5kg$的水果白菜占总体的百分比为$9\\%+24\\%=33\\%$，<br>则估计重量低于$4.5kg$的水果白菜约有$2000\\times 33\\%=660$（棵），<br>故答案为：$660$．"
   },
   {
     "id": "ch12_2_1_g_q5",
@@ -174457,7 +174457,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$180$",
     "analysis": "本题考查的是扇形统计图．读懂统计图，从统计图中得到必要的信息是解决问题的关键；扇形统计图直接反映部分占总体的百分比大小．<br>先根据选择雁荡山的人数及其所占百分比求出被调查的总人数，再用总人数乘以选择楠溪江的人数所占百分比即可．",
-    "detail": "解：调查总人数为：$270\\div 30%=900$（人），<br>选择楠溪江的人数为：$900\\times 20%=180$（人），<br>故答案为：$180$．"
+    "detail": "解：调查总人数为：$270\\div 30\\%=900$（人），<br>选择楠溪江的人数为：$900\\times 20\\%=180$（人），<br>故答案为：$180$．"
   },
   {
     "id": "ch12_2_1_g_q6",
@@ -174472,7 +174472,7 @@ window.QUESTION_BANK = [
     "chapter": "12.2.1 扇形图、条形图和折线图",
     "stem": "如图是光明中学七年级（6）班同学参加课外研究性学习小组的情况统计图，从这个图中可知参加 ______ 小组的人数最多；若这个班共有50人，则参加“科技”小组的同学有 ______ 人；从图中可知，同学们对 ______ 学科的知识兴趣有待加强.<br><img src=\"assets/images/ch12_2_1_g_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "音乐鉴赏     10     史地",
+    "answer": "音乐鉴赏；10；史地",
     "analysis": "本题考查了扇形统计图的识图与计算，从图中读取各小组所占百分比，用总人数乘以相应百分比即可求解．",
     "detail": "解：观察统计图可知，参加音乐鉴赏小组的人数占到54%，所以从这个图中可知参加音乐鉴赏小组的人数最多；“科技”小组人数为50×20%=10（人）；<br>从图中可知，参加史地小组的人数只占总数的2%，同学们对史地学科的知识兴趣有待加强．<br>故答案为：音乐鉴赏；10；史地"
   },
@@ -174487,11 +174487,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "由扇形统计图求总量、求条形统计图的相关数据、画条形统计图、求扇形统计图的某项数目",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "图表信息题<br>六（1）班参加课外活动的情况统计如下：<br><img src=\"assets/images/ch12_2_1_g_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><table><tr><td><br></td><td>人数</td><td>占总人数的百分比</td></tr><tr><td>体育小组</td><td><br></td><td>$64%$</td></tr><tr><td>音乐小组</td><td>8</td><td><br></td></tr><tr><td>美术小组</td><td>10</td><td><br></td></tr></table><br>先算出六（1）班学生的总人数，再将统计图和统计表填写完整．",
+    "stem": "图表信息题<br>六（1）班参加课外活动的情况统计如下：<br><img src=\"assets/images/ch12_2_1_g_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><table><tr><td><br></td><td>人数</td><td>占总人数的百分比</td></tr><tr><td>体育小组</td><td><br></td><td>$64\\%$</td></tr><tr><td>音乐小组</td><td>8</td><td><br></td></tr><tr><td>美术小组</td><td>10</td><td><br></td></tr></table><br>先算出六（1）班学生的总人数，再将统计图和统计表填写完整．",
     "options": [],
-    "answer": "50人，<br>填统计图如下：<br><img src=\"assets/images/ch12_2_1_g_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>填表如下：<br><table><tr><td><br></td><td>人数</td><td>占总人数的百分比</td></tr><tr><td>体育小组</td><td>32</td><td>$64%$</td></tr><tr><td>音乐小组</td><td>8</td><td>$16%$</td></tr><tr><td>美术小组</td><td>10</td><td>$20%$</td></tr></table>",
-    "analysis": "本题主要考查了扇形统计图，频数分布表，根据题意可知音乐小组和美术小组的人数占比和为$(1-64%)$，据此可求出总人数，进而可求出体育小组的人数，音乐小组和美术小组的人数占比，再补全统计图和统计表即可．",
-    "detail": "解：$(8+10)\\div (1-64%)=50$人，<br>$50\\times 64%=32$人，<br>$8\\div 50\\times 100%=16%$，<br>$10\\div 50\\times 100%=20%$，<br>所以六（1）班学生的总人数为50人．"
+    "answer": "50人，<br>填统计图如下：<br><img src=\"assets/images/ch12_2_1_g_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>填表如下：<br><table><tr><td><br></td><td>人数</td><td>占总人数的百分比</td></tr><tr><td>体育小组</td><td>32</td><td>$64\\%$</td></tr><tr><td>音乐小组</td><td>8</td><td>$16\\%$</td></tr><tr><td>美术小组</td><td>10</td><td>$20\\%$</td></tr></table>",
+    "analysis": "本题主要考查了扇形统计图，频数分布表，根据题意可知音乐小组和美术小组的人数占比和为$(1-64\\%)$，据此可求出总人数，进而可求出体育小组的人数，音乐小组和美术小组的人数占比，再补全统计图和统计表即可．",
+    "detail": "解：$(8+10)\\div (1-64\\%)=50$人，<br>$50\\times 64\\%=32$人，<br>$8\\div 50\\times 100\\%=16\\%$，<br>$10\\div 50\\times 100\\%=20\\%$，<br>所以六（1）班学生的总人数为50人．"
   },
   {
     "id": "ch12_2_1_g_q8",
@@ -174506,9 +174506,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.1 扇形图、条形图和折线图",
     "stem": "下图是某学校教师最喜欢看的电视节目统计图．<br><img src=\"assets/images/ch12_2_1_g_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）最喜欢《新闻联播》的教师占百分之几？<br>（2）最喜欢《今日说法》的教师比最喜欢《星光大道》的多20人，这个学校一共有教师多少人？<br>（3）最喜欢《新闻联播》和《焦点访谈》的教师一共有多少人？",
     "options": [],
-    "answer": "（1）$32%$；<br>（2）$200$人；<br>（3）$120$人",
-    "analysis": "本题考查了扇形统计图的应用，样本估计总体，从扇形统计图中读取正确数据是解题的关键．<br>（1）把总人数看作单位“1”，用1分别减去最喜欢《焦点访谈》、《星光大道》、《今日说法》的人数占总人数的百分率即可得到最喜欢《新闻联播》的教师占百分之多少；<br>（2）根据扇形统计图可知，最喜欢《今日说法》的教师比最喜欢《星光大道》的教师多总人数的$(25%-15%)$，再根据已知一个数的百分之几是多少求这个数用除法，用20除以$(25%-15%)$即可得到教师的总人数；<br>（3）根据扇形统计图可知，最喜欢《新闻联播》和《焦点访谈》的教师占总人数的$(32%+28%)$，再用总人数乘即可解答．",
-    "detail": "（1）解：$1-28%-15%-25%=32%$<br>答：最喜欢《新闻联播》的教师占$32%$．<br>（2）解：$20\\div (25%-15%)=200$（人）<br>答：这个学校一共有教师$200$人．<br>（3）解：$200\\times (32%+28%)=200\\times 60%=120$（人）<br>答：最喜欢《新闻联播》和《焦点访谈》的教师一共有$120$人．"
+    "answer": "（1）$32\\%$；<br>（2）$200$人；<br>（3）$120$人",
+    "analysis": "本题考查了扇形统计图的应用，样本估计总体，从扇形统计图中读取正确数据是解题的关键．<br>（1）把总人数看作单位“1”，用1分别减去最喜欢《焦点访谈》、《星光大道》、《今日说法》的人数占总人数的百分率即可得到最喜欢《新闻联播》的教师占百分之多少；<br>（2）根据扇形统计图可知，最喜欢《今日说法》的教师比最喜欢《星光大道》的教师多总人数的$(25\\%-15\\%)$，再根据已知一个数的百分之几是多少求这个数用除法，用20除以$(25\\%-15\\%)$即可得到教师的总人数；<br>（3）根据扇形统计图可知，最喜欢《新闻联播》和《焦点访谈》的教师占总人数的$(32\\%+28\\%)$，再用总人数乘即可解答．",
+    "detail": "（1）解：$1-28\\%-15\\%-25\\%=32\\%$<br>答：最喜欢《新闻联播》的教师占$32\\%$．<br>（2）解：$20\\div (25\\%-15\\%)=200$（人）<br>答：这个学校一共有教师$200$人．<br>（3）解：$200\\times (32\\%+28\\%)=200\\times 60\\%=120$（人）<br>答：最喜欢《新闻联播》和《焦点访谈》的教师一共有$120$人．"
   },
   {
     "id": "ch12_2_1_g_q9",
@@ -174521,11 +174521,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "条形统计图和扇形统计图信息关联、求条形统计图的相关数据",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "江苏省第十九届运动会将于2018年9月在扬州举行开幕式，某校为了了解学生“最喜爱的省运会项目”的情况，随机抽取了部分学生进行问卷调查，规定每人从“篮球”、“羽毛球”、“自行车”、“游泳”和“其他”五个选项中必须选择且只能选择一个，并将调查结果绘制成如下两幅不完整的统计图表.<br>最喜爱的省运会项目的人数调查统计表<br><img src=\"assets/images/ch12_2_1_g_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据以上信息，请回答下列问题：<br>（1）这次调查的样本容量是          ，$a+b$=          ；<br>（2）扇形统计图中“自行车”对应的扇形的圆心角为          度；<br>（3）若该校有1200名学生，估计该校最喜爱的省运会项目是篮球的学生人数.",
+    "stem": "江苏省第十九届运动会将于2018年9月在扬州举行开幕式，某校为了了解学生“最喜爱的省运会项目”的情况，随机抽取了部分学生进行问卷调查，规定每人从“篮球”、“羽毛球”、“自行车”、“游泳”和“其他”五个选项中必须选择且只能选择一个，并将调查结果绘制成如下两幅不完整的统计图表.<br>最喜爱的省运会项目的人数调查统计表<br><img src=\"assets/images/ch12_2_1_g_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据以上信息，请回答下列问题：<br>（1）这次调查的样本容量是 ______ ，$a+b$= ______ ；<br>（2）扇形统计图中“自行车”对应的扇形的圆心角为 ______ 度；<br>（3）若该校有1200名学生，估计该校最喜爱的省运会项目是篮球的学生人数.",
     "options": [],
     "answer": "（1）$50$，$11$；（2）$72$；（3）该校最喜爱的省运会项目是篮球的学生人数为$480$人．",
-    "analysis": "（1）依据$9\\div 18%$即可得到样本容量，进而得到$a+b$的值；<br>（2）利用圆心角计算公式，即可得到“自行车”对应的扇形的圆心角；<br>（3）依据最喜爱的省运会项目是篮球的学生所占的比例，即可估计该校最喜爱的省运会项目是篮球的学生人数．",
-    "detail": "解：（1）样本容量是$9\\div 18%=50$，<br>a+b=50-20-9-10=11，<br>故答案为50，11；<br>（2）“自行车”对应的扇形的圆心角=$\\frac{10}{50}$×360°=72°，<br>故答案为72°；<br>（3）该校最喜爱的省运会项目是篮球的学生人数为：1200×$\\frac{20}{50}$=480（人）．"
+    "analysis": "（1）依据$9\\div 18\\%$即可得到样本容量，进而得到$a+b$的值；<br>（2）利用圆心角计算公式，即可得到“自行车”对应的扇形的圆心角；<br>（3）依据最喜爱的省运会项目是篮球的学生所占的比例，即可估计该校最喜爱的省运会项目是篮球的学生人数．",
+    "detail": "解：（1）样本容量是$9\\div 18\\%=50$，<br>a+b=50-20-9-10=11，<br>故答案为50，11；<br>（2）“自行车”对应的扇形的圆心角=$\\frac{10}{50}$×360°=72°，<br>故答案为72；<br>（3）该校最喜爱的省运会项目是篮球的学生人数为：1200×$\\frac{20}{50}$=480（人）．"
   },
   {
     "id": "ch12_2_1_g_q10",
@@ -174546,8 +174546,8 @@ window.QUESTION_BANK = [
       "D. 若“十一”期间到西递、宏村观光的游客有$5$万人，则选择自驾出行的约有$3$万人"
     ],
     "answer": "D",
-    "analysis": "本题主要考查了条形统计图和扇形统计图，对图表的分析是解题关键．<br>根据自驾人数及其对应的百分比可得样本容量；用样本总人数乘以对应的百分比可得选择公共交通出行的人数；根据各部分百分比之和等于$1$可得“其他”的百分比，在乘以$360^\\circ$即可；利用样本估计总体可得选择自驾出行的人数．",
-    "detail": "解：A、本次抽样调查的样本容量是$300\\div 40%=750$人，此选项正确；<br>B、样本中选择公共交通出行的有$750\\times 50%=375$人，此选项正确；<br>C、扇形统计图中，“其他”所对应的圆心角是$360^\\circ\\times (1-50%-40%)=360^\\circ\\times 10%=36^\\circ$，此选项正确；<br>D、若“十一”期间到西递、宏村观光的游客有$5$万人，则选择自驾出行的约有$5\\times 40%=2$万人，此选项错误．<br>故选：D．"
+    "analysis": "本题主要考查了条形统计图和扇形统计图，对图表的分析是解题关键．<br>根据自驾人数及其对应的百分比可得样本容量；用样本总人数乘以对应的百分比可得选择公共交通出行的人数；根据各部分百分比之和等于$1$可得“其他”的百分比，再乘以$360^\\circ$即可；利用样本估计总体可得选择自驾出行的人数．",
+    "detail": "解：A、本次抽样调查的样本容量是$300\\div 40\\%=750$人，此选项正确；<br>B、样本中选择公共交通出行的有$750\\times 50\\%=375$人，此选项正确；<br>C、扇形统计图中，“其他”所对应的圆心角是$360^\\circ\\times (1-50\\%-40\\%)=360^\\circ\\times 10\\%=36^\\circ$，此选项正确；<br>D、若“十一”期间到西递、宏村观光的游客有$5$万人，则选择自驾出行的约有$5\\times 40\\%=2$万人，此选项错误．<br>故选：D．"
   },
   {
     "id": "ch12_2_1_g_q11",
@@ -174560,7 +174560,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "由扇形统计图求某项的百分比、条形统计图和扇形统计图信息关联、求条形统计图的相关数据",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "某校学生自发组织了“保护水资源从我做起”的活动，同学们采取问卷调查的方式，随机调查了本校150名同学家庭月人均用水量和节水措施情况，如图是根据调查结果制作的统计图的一部分，根据统计图分析下列结论：<br>①家庭月人均用水量为$3t$的有50人；<br>②其中用淘米水浇花占$15%$；<br>③选用“洗衣用水冲马桶”这种节水措施的家庭最多．<br>其中正确的是（　　）<br><img src=\"assets/images/ch12_2_1_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "某校学生自发组织了“保护水资源从我做起”的活动，同学们采取问卷调查的方式，随机调查了本校150名同学家庭月人均用水量和节水措施情况，如图是根据调查结果制作的统计图的一部分，根据统计图分析下列结论：<br>①家庭月人均用水量为$3t$的有50人；<br>②其中用淘米水浇花占$15\\%$；<br>③选用“洗衣用水冲马桶”这种节水措施的家庭最多．<br>其中正确的是（　　）<br><img src=\"assets/images/ch12_2_1_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. ①②",
       "B. ②③",
@@ -174568,8 +174568,8 @@ window.QUESTION_BANK = [
       "D. ①②③"
     ],
     "answer": "C",
-    "analysis": "本题考查了条形统计图和扇形统计图的综合运用．读懂统计图，从不同的统计图中得到必要的信息是解决问题的关键．条形统计图能清楚地表示出每个项目的数据；扇形统计图直接反映部分占总体的百分比大小．<br>用总人数减去其他分组的人数即可求出家庭月人均用水量为$3t$的人数，即可判断①；用1减去其他分组的人数所占的百分比即可求出淘米水浇花占的百分百，即可判断②；根据条形统计图中的百分比即可判断③．",
-    "detail": "解：家庭月人均用水量为$3t$的学生人数为：$150-10-42-32-16=50$（人），①正确；<br>淘米水浇花占的比例为$1-30%-40%-11%=19%$，②错误；<br>$40%\\gt 30%\\gt 19%\\gt 11%$，③正确．<br>故选：C．"
+    "analysis": "本题考查了条形统计图和扇形统计图的综合运用．读懂统计图，从不同的统计图中得到必要的信息是解决问题的关键．条形统计图能清楚地表示出每个项目的数据；扇形统计图直接反映部分占总体的百分比大小．<br>用总人数减去其他分组的人数即可求出家庭月人均用水量为$3t$的人数，即可判断①；用1减去其他分组的人数所占的百分比即可求出淘米水浇花占的百分比，即可判断②；根据扇形统计图中的百分比即可判断③．",
+    "detail": "解：家庭月人均用水量为$3t$的学生人数为：$150-10-42-32-16=50$（人），①正确；<br>淘米水浇花占的比例为$1-30\\%-40\\%-11\\%=19\\%$，②错误；<br>$40\\%\\gt 30\\%\\gt 19\\%\\gt 11\\%$，③正确．<br>故选：C．"
   },
   {
     "id": "ch12_2_1_g_q12",
@@ -174582,7 +174582,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求条形统计图的相关数据",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "$2024$年$5$月$30$日是第$8$个全国科技工作者日，某中学举行了科普知识手抄报评比活动，共有$100$件作品获得一、二、三等奖和优胜奖，根据获奖结果绘制如图所示的条形统计图，则$a$的值为<br><img src=\"assets/images/ch12_2_1_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "$2024$年$5$月$30$日是第$8$个全国科技工作者日，某中学举行了科普知识手抄报评比活动，共有$100$件作品获得一、二、三等奖和优胜奖，根据获奖结果绘制如图所示的条形统计图，则$a$的值为 ______ ．<br><img src=\"assets/images/ch12_2_1_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$30$",
     "analysis": "本题考查了条形统计图，计算条形统计图中某项的数量，正确分析条形统计图是解答本题的关键．<br>用$100$减去一、三等奖和优胜奖的件数即可解答．",
@@ -174599,11 +174599,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求扇形统计图的某项数目",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "某校随机调查了部分学生最喜爱的球类运动项目，其中喜爱乒乓球的有$18$人，占被调查总人数的$30%$；喜爱羽毛球的人数占被调查总人数的$20%$，则被调查学生中喜爱羽毛球的人数是　　　　人．",
+    "stem": "某校随机调查了部分学生最喜爱的球类运动项目，其中喜爱乒乓球的有$18$人，占被调查总人数的$30\\%$；喜爱羽毛球的人数占被调查总人数的$20\\%$，则被调查学生中喜爱羽毛球的人数是 ______ 人．",
     "options": [],
     "answer": "$12$",
     "analysis": "本题考查了统计图表中部分量与总量的关系，先用喜爱乒乓球的人数除以所占百分比求出被调查总人数，再乘以喜爱羽毛球所占百分比即可．",
-    "detail": "解：被调查的总人数为$18\\div 30%=60$（人），<br>喜爱羽毛球的人数为$60\\times 20%=12$（人），<br>故答案为：$12$．"
+    "detail": "解：被调查的总人数为$18\\div 30\\%=60$（人），<br>喜爱羽毛球的人数为$60\\times 20\\%=12$（人），<br>故答案为：$12$．"
   },
   {
     "id": "ch12_2_1_g_q14",
@@ -174616,11 +174616,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "条形统计图和扇形统计图信息关联、由样本所占百分比估计总体的数量、画条形统计图",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "“低碳生活，绿色出行”是我们倡导的一种生活方式，有关部门随机调查了某单位员工上下班的交通方式，绘制了如下统计图，根据统计图完成下列问题：<br><img src=\"assets/images/ch12_2_1_g_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）调查的总人数为是 人；<br>（2）补全条形统计图；<br>（3）该单位共有$1000$人，为了积极践行“低碳生活，绿色出行”这种生活方式，调查后开私家车的人上下班全部改为骑自行车，则现在骑自行车的人数约为多少人？",
+    "stem": "“低碳生活，绿色出行”是我们倡导的一种生活方式，有关部门随机调查了某单位员工上下班的交通方式，绘制了如下统计图，根据统计图完成下列问题：<br><img src=\"assets/images/ch12_2_1_g_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）调查的总人数为 ______ 人；<br>（2）补全条形统计图；<br>（3）该单位共有$1000$人，为了积极践行“低碳生活，绿色出行”这种生活方式，调查后开私家车的人上下班全部改为骑自行车，则现在骑自行车的人数约为多少人？",
     "options": [],
     "answer": "（1）$80$<br>（2）<br>补全条形统计图如图所示：<br><img src=\"assets/images/ch12_2_1_g_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）$450$",
     "analysis": "（1）根据步行人数以及百分比求出总人数即可；<br>（2）求出骑自行车的人数，画出条形图即可；<br>（3）利用调查后骑自行车的人数的百分比$\\times 1000$即可解决问题．",
-    "detail": "（1）解：调查总人数：$8\\div 10%=80$（人），<br>∴调查的总人数为是$80$人，<br>故答案为：$80$；<br>（2）由图可知：<br>骑自行车的人数：$80\\times (1-25%-10%-45%)=16$（人），<br>∴骑自行车的人数为$16$人．<br>（3）原骑自行车的人数所占百分比为：$(1-25%-10%-45%)=20%$，<br>调查后开私家车的人上下班全部改为骑自行车，则现在骑自行车的人数约为：<br>$1000\\times (25%+20%)=450$（人），<br>答：现在骑自行车的人数约为$450$人．"
+    "detail": "（1）解：调查总人数：$8\\div 10\\%=80$（人），<br>∴调查的总人数为$80$人，<br>故答案为：$80$；<br>（2）由图可知：<br>骑自行车的人数：$80\\times (1-25\\%-10\\%-45\\%)=16$（人），<br>∴骑自行车的人数为$16$人．<br>（3）原骑自行车的人数所占百分比为：$(1-25\\%-10\\%-45\\%)=20\\%$，<br>调查后开私家车的人上下班全部改为骑自行车，则现在骑自行车的人数约为：<br>$1000\\times (25\\%+20\\%)=450$（人），<br>答：现在骑自行车的人数约为$450$人．"
   },
   {
     "id": "ch12_2_1_g_q15",
@@ -174635,9 +174635,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.1 扇形图、条形图和折线图",
     "stem": "为积极落实国家“双减”政策，某学校举办读书节，购买了一批课外读物，为使购买的课外读物满足同学们的需求，学校就“我最喜爱的课外读物”从文学、艺术、科普和其他四个类别进行了抽样调查（每位同学只选一类），如图是根据调查结果绘制的两幅不完整的统计图．<br><img src=\"assets/images/ch12_2_1_g_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>请你根据统计图提供的信息，解答下列问题：<br>（1）本次调查中，一共调查了______名同学？（直接填答案）<br>（2）$m$=______，$n$=______（直接填答案）；<br>（3）根据调查的结果，请你给学校购买课外读物提供两条合理化建议．",
     "options": [],
-    "answer": "（1）200<br>（2）40；60<br>（3）①学校购买课外读物时，文学类的书多采购一些，科普类的书多采购一些；②艺术类和其他少类采购一些（答案不唯一）",
+    "answer": "（1）200<br>（2）40；60<br>（3）①学校购买课外读物时，文学类的书多采购一些，科普类的书多采购一些；②艺术类和其他类少采购一些（答案不唯一）",
     "analysis": "（1）根据统计图中的数据可以求得本次调查的学生数；<br>（2）根据（1）的结论，可以求得m、n的值；<br>（3）根据统计图中的数据判断即可．",
-    "detail": "（1）解：由题意可得，本次调查的学生有：$70\\div 35%=70$（名），<br>故答案为：200；<br>（2）解：$n=200\\times 30%=60$，<br>$m=200-70-60-30=40$，<br>故答案为：40；60；<br>（3）解：建议如下：①学校购买课外读物时，文学类的书多采购一些，科普类的书多采购一些；②艺术类和其他少类采购一些（答案不唯一）．"
+    "detail": "（1）解：由题意可得，本次调查的学生有：$70\\div 35\\%=200$（名），<br>故答案为：200；<br>（2）解：$n=200\\times 30\\%=60$，<br>$m=200-70-60-30=40$，<br>故答案为：40；60；<br>（3）解：建议如下：①学校购买课外读物时，文学类的书多采购一些，科普类的书多采购一些；②艺术类和其他类少采购一些（答案不唯一）．"
   },
   {
     "id": "ch12_2_1_g_q16",
@@ -174645,21 +174645,16 @@ window.QUESTION_BANK = [
     "origNumber": 16,
     "sectionNumber": 39,
     "grade": "初一",
-    "type": "choice",
-    "typeName": "单选题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "中等",
     "knowledge": "总体、个体、样本、样本容量、统计表、由样本所占百分比估计总体的数量、由样本所在的频率区间估计总体的数量、求条形统计图的相关数据",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "安全使用电瓶车可以大幅度减少因交通事故引发的人身伤害，为此交警部门在全市范围开展了安全使用电瓶车专项宣传活动．在活动前和活动后分别随机抽取了部分使用电瓶车的市民，就骑电瓶车戴安全帽情况进行问卷调查：<br><img src=\"assets/images/ch12_2_1_g_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>活动前骑电瓶车戴安全帽情况统计表<br>（1）宣传活动前，在抽取的市民中______的人数最多，占抽取人数的______$%$；<br>A．每次戴 B．经常戴 C．偶尔戴 D．都不戴<br>（2）该市约有$30$万人使用电瓶车，请估计活动前全市骑电瓶车“经常戴”安全帽的总人数；<br>（3）小明认为，宣传活动后骑电瓶车“都不戴”安全帽的人数为178，仅比活动前增加了1人，因此交警部门开展的宣传活动没有效果，小明分析数据的方法是否合理？请结合统计图表，对小明分析数据的方法及交警部门宣传活动的效果谈谈你的看法．",
-    "options": [
-      "A. 每次戴<br>",
-      "B. 经常戴<br>",
-      "C. 偶尔戴<br>",
-      "D. 都不戴 A $68$ B $245$ C $510$ D $17$ 合计 $1000$"
-    ],
-    "answer": "B",
+    "stem": "安全使用电瓶车可以大幅度减少因交通事故引发的人身伤害，为此交警部门在全市范围开展了安全使用电瓶车专项宣传活动．在活动前和活动后分别随机抽取了部分使用电瓶车的市民，就骑电瓶车戴安全帽情况进行问卷调查：<br>调查问卷：你骑电瓶车时戴安全帽的情况是（　　）<br>A．每次戴　B．经常戴　C．偶尔戴　D．都不戴<br>活动前骑电瓶车戴安全帽情况统计表<br><table><tr><td>类别</td><td>A</td><td>B</td><td>C</td><td>D</td><td>合计</td></tr><tr><td>人数</td><td>$68$</td><td>$245$</td><td>$510$</td><td>$177$</td><td>$1000$</td></tr></table><br><img src=\"assets/images/ch12_2_1_g_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）宣传活动前，在抽取的市民中 ______ 的人数最多，占抽取人数的 ______ $\\%$；<br>（2）该市约有$30$万人使用电瓶车，请估计活动前全市骑电瓶车“经常戴”安全帽的总人数；<br>（3）小明认为，宣传活动后骑电瓶车“都不戴”安全帽的人数为178，仅比活动前增加了1人，因此交警部门开展的宣传活动没有效果，小明分析数据的方法是否合理？请结合统计图表，对小明分析数据的方法及交警部门宣传活动的效果谈谈你的看法．",
+    "options": [],
+    "answer": "（1）偶尔戴；$51$<br>（2）估计活动前全市骑电瓶车“经常戴”安全帽的总人数为$7.35$万人<br>（3）小明分析数据的方法不合理，未考虑前后样本总量的差异；活动后“都不戴”安全帽的比例明显下降，宣传活动有效果",
     "analysis": "本题考查了条形统计图，统计表以及用样本估计总体，掌握用样本估计总体是解答本题的关键．<br>（1）宣传活动前，属于类别C的人数最多，用类别C的人数除以总人数即可求解；<br>（2）活动前全市骑电瓶车“经常戴”安全帽的总人数=在抽取的市民中“经常戴”的人数占抽取人数的百分比$\\times 30$万；<br>（3）先求出宣传活动后骑电瓶车“都不戴”安全帽的百分比，活动前全市骑电瓶车“都不戴”安全帽的百分比，比较大小可得交警部门开展的宣传活动有效果．",
-    "detail": "（1）解：宣传活动前，在抽取的市民中“偶尔戴”的人数最多；<br>占抽取人数的：$\\frac{510}{1000}\\times 100%=51%$；<br>故答案为：偶尔戴，$51$；<br>（2）解：估计活动前全市骑电瓶车“经常戴”安全帽的总人数约为：<br>$30\\times \\frac{245}{1000}=7.35$（万人），<br>答：估计活动前全市骑电瓶车“经常戴”安全帽的总人数为$7.35$万人．<br>（3）解：小明分析数据的方法不合理，因为未考虑前后样本总量的差异；比较宣传活动前后骑电瓶车“都不戴”安全帽的比例，活动后比例明显下降，故交警部门开展的宣传活动有效果．"
+    "detail": "（1）解：宣传活动前，在抽取的市民中“偶尔戴”的人数最多；<br>占抽取人数的：$\\frac{510}{1000}\\times 100\\%=51\\%$；<br>故答案为：偶尔戴，$51$；<br>（2）解：估计活动前全市骑电瓶车“经常戴”安全帽的总人数约为：<br>$30\\times \\frac{245}{1000}=7.35$（万人），<br>答：估计活动前全市骑电瓶车“经常戴”安全帽的总人数为$7.35$万人．<br>（3）解：小明分析数据的方法不合理，因为未考虑前后样本总量的差异；比较宣传活动前后骑电瓶车“都不戴”安全帽的比例，活动后比例明显下降，故交警部门开展的宣传活动有效果．"
   },
   {
     "id": "ch12_2_1_g_q17",
@@ -174694,7 +174689,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "折线统计图",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "小明把武汉市2003-2007年5年的财政收入精确到“百亿元”后，画出如图所示的折线图，根据图中信息，下列判断∶①与上一年相比，武汉市财政收入每年增长的数额相同；②与上一年相比，2004-2007年，武汉市财政收入每年增长的百分率相同；③与上一年相比，全市财政收入增长的百分率最高的年份是2004年，其中正确的是（     ）<br><img src=\"assets/images/ch12_2_1_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "小明把武汉市2003-2007年5年的财政收入精确到“百亿元”后，画出如图所示的折线图，根据图中信息，下列判断：①与上一年相比，武汉市财政收入每年增长的数额相同；②与上一年相比，2004-2007年，武汉市财政收入每年增长的百分率相同；③与上一年相比，全市财政收入增长的百分率最高的年份是2004年，其中正确的是（     ）<br><img src=\"assets/images/ch12_2_1_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. ①②③",
       "B. 只有①②",
@@ -174703,7 +174698,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据图表，获取信息，依次判断，即可求解，<br>本题考查了，折线统计图，解题的关键是：从图表获取信息．",
-    "detail": "解由折线图可知：与上一年相比，收入每年增长的数额都为1百亿元，故①正确，2004年较上一年的增长百分率为：$\\frac{3-2}{2}\\times 100%=50%$，2005年较上一年的增长百分率为：$\\frac{4-3}{3}\\times 100%=33%$，故②错误，与上一年相比全市财政收入增长的百分率=$\\frac{本年的财政收入-去年的财政收入}{去年的财政收入}\\times 100%$，由于分母都为1，则分母越小得到的比值越大，则最高的年份是2004年，故③正确，<br>综上所述，①③正确，<br>故选：C．"
+    "detail": "解：由折线图可知：与上一年相比，收入每年增长的数额都为1百亿元，故①正确，2004年较上一年的增长百分率为：$\\frac{3-2}{2}\\times 100\\%=50\\%$，2005年较上一年的增长百分率为：$\\frac{4-3}{3}\\times 100\\%=33\\%$，故②错误，与上一年相比全市财政收入增长的百分率=$\\frac{本年的财政收入-去年的财政收入}{去年的财政收入}\\times 100\\%$，由于分母都为1，则分母越小得到的比值越大，则最高的年份是2004年，故③正确，<br>综上所述，①③正确，<br>故选：C．"
   },
   {
     "id": "ch12_2_1_g_q19",
@@ -174737,7 +174732,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$125$",
     "analysis": "本题考查的是条形统计图和折线统计图的综合运用．条形统计图能清楚地表示出每个项目的数据．先根据条形统计图和折线统计图得出商场2014年1−4月份的利润与利润率，根据利润率=利润$\\div$投资金额，求出第一季度每月的投资金额，再根据投资总额计算出4月份投资金额，最后利用利润率=利润$\\div$投资金额计算出4月份的利润．读懂统计图，从统计图中得到必要的信息是解决问题的关键．",
-    "detail": "解：$\\because$商场2014年$1-4$月份的投资总额一共是2025万元，其中利润：1月是125万元、2月是120万元、3月是130万元，<br>$\\therefore$1月投资总额是$125\\div 20.0%=625$（万元）、2月投资总额是$120\\div 30.0%=400$（万元）、3月投资总额是$130\\div 26.0%=500$（万元），<br>$\\therefore$4月的投资总额为$2025-625-400-500=500$（万元），<br>$\\therefore$商场2014年4月份利润是$25.0%\\times 500=125$（万元），<br>故答案为：$125$．"
+    "detail": "解：$\\because$商场2014年$1-4$月份的投资总额一共是2025万元，其中利润：1月是125万元、2月是120万元、3月是130万元，<br>$\\therefore$1月投资总额是$125\\div 20.0\\%=625$（万元）、2月投资总额是$120\\div 30.0\\%=400$（万元）、3月投资总额是$130\\div 26.0\\%=500$（万元），<br>$\\therefore$4月的投资总额为$2025-625-400-500=500$（万元），<br>$\\therefore$商场2014年4月份利润是$25.0\\%\\times 500=125$（万元），<br>故答案为：$125$．"
   },
   {
     "id": "ch12_2_1_g_q21",
@@ -174753,8 +174748,8 @@ window.QUESTION_BANK = [
     "stem": "根据统计图，回答问题：该超市10月份的水果类销售额 ______ （填“>”“=”或“<”）11月份的水果类销售额．<br><img src=\"assets/images/ch12_2_1_g_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": ">",
-    "analysis": "本题主要考查从统计图种提取信息．根据统计图，分别求出该超市10月份的水果类销售额与11月份的水果类销售额，比较大小即可．",
-    "detail": "解：10月份的水果类销售额为：$60\\times 20%=12$（万元），<br>11月份的水果类销售额为：$70\\times 15%=10.5$（万元），<br>∵$12\\gt 10.5$，<br>∴该超市10月份的水果类销售额>11月份的水果类销售额．<br>故答案为：>．"
+    "analysis": "本题主要考查从统计图中提取信息．根据统计图，分别求出该超市10月份的水果类销售额与11月份的水果类销售额，比较大小即可．",
+    "detail": "解：10月份的水果类销售额为：$60\\times 20\\%=12$（万元），<br>11月份的水果类销售额为：$70\\times 15\\%=10.5$（万元），<br>∵$12\\gt 10.5$，<br>∴该超市10月份的水果类销售额>11月份的水果类销售额．<br>故答案为：>．"
   },
   {
     "id": "ch12_2_1_g_q22",
@@ -174767,11 +174762,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "折线统计图",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "目标达成度也叫完成率，一般是指个体的实际完成量与目标完成量的比值，树立明确具体的目标，能够帮助人们更好的自我认知，迅速成长．某销售部门有9位员工（编号分别为$A-I$），下图是根据他们月初制定的目标销售任务和月末实际完成情况绘制的统计图，有下列结论：<br><img src=\"assets/images/ch12_2_1_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①E超额完成了目标任务；<br>②目标与实际完成相差最多的是G；<br>③H的目标达成度为$100%$；<br>④月度达成率超过$75%$且实际销售额大于4万元的有四个人．<br>其中正确的结论是： ______ ．",
+    "stem": "目标达成度也叫完成率，一般是指个体的实际完成量与目标完成量的比值，树立明确具体的目标，能够帮助人们更好地自我认知，迅速成长．某销售部门有9位员工（编号分别为$A-I$），下图是根据他们月初制定的目标销售任务和月末实际完成情况绘制的统计图，有下列结论：<br><img src=\"assets/images/ch12_2_1_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>①E超额完成了目标任务；<br>②目标与实际完成相差最多的是G；<br>③H的目标达成度为$100\\%$；<br>④月度达成率超过$75\\%$且实际销售额大于4万元的有四个人．<br>其中正确的结论是： ______ ．",
     "options": [],
     "answer": "①②③",
     "analysis": "本题是散点统计图，要通过坐标轴以及横坐标等读懂本图，根据图中所示的数量解决问题是解题的关键．根据统计图中的数据分别计算即可得出结论．",
-    "detail": "解：由统计图得：<br>①E月初制定的目标是4万元，月末实际完成5万元，超额完成了目标任务，正确；<br>②G月初制定的目标是8万元，月末实际完成2万元，目标与实际完成相差最多，正确；<br>③H月初制定的目标是3万元，月末实际完成3万元，目标达成度为$100%$，正确；<br>④实际销售额大于4万元的有4个人，分别是E、B、I、C，<br>E月度达成率为：$5\\div 4=125%$，<br>B月度达成率为：$4.5\\div 5=90%$，<br>I月度达成率为：$5\\div 6\\approx 83%$，<br>C月度达成率为：$5\\div 7\\approx 71.4%$，<br>∴月度达成率超过$75%$且实际销售额大于4万元的有E、B、I三个人，正确；<br>故答案为：①②③．"
+    "detail": "解：由统计图得：<br>①E月初制定的目标是4万元，月末实际完成5万元，超额完成了目标任务，正确；<br>②G月初制定的目标是8万元，月末实际完成2万元，目标与实际完成相差最多，正确；<br>③H月初制定的目标是3万元，月末实际完成3万元，目标达成度为$100\\%$，正确；<br>④实际销售额大于4万元的有4个人，分别是E、B、I、C，<br>E月度达成率为：$5\\div 4=125\\%$，<br>B月度达成率为：$4.5\\div 5=90\\%$，<br>I月度达成率为：$5\\div 6\\approx 83\\%$，<br>C月度达成率为：$5\\div 7\\approx 71.4\\%$，<br>∴月度达成率超过$75\\%$且实际销售额大于4万元的有E、B、I三个人，不是四个人，错误；<br>故答案为：①②③．"
   },
   {
     "id": "ch12_2_1_g_q23",
@@ -174786,9 +174781,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.1 扇形图、条形图和折线图",
     "stem": "小聪家准备购买一台电视机，小聪将收集到的某地区A，B，C三种品牌电视机销售情况的有关数据统计如下：<br><img src=\"assets/images/ch12_2_1_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据上述三个统计图，请解答：<br>（1）$2016\\sim 2021$年三种品牌电视机销售总量最多的是______品牌，2021年比2020年A品牌月平均销售量的增长率为______．<br>（2）$2021$年其他品牌的电视机年销售总量是多少万台？<br>（3）货比三家后，你建议小聪家购买哪种品牌的电视机？说说你的理由．",
     "options": [],
-    "answer": "（1）B，$16%$<br>（2）2021年其他品牌的电视机年销售总量是$115.2$万台<br>（3）<br>建议购买A品牌，<br>理由：因为B品牌2021年的市场占有率最高，且5年的月销售量最稳定；建议购买B品牌，<br>因为A品牌近五年的月平均销售总量逐年稳步上升，建议购买A品牌，$($答案不唯一$)．$",
+    "answer": "（1）B；$16\\%$<br>（2）2021年其他品牌的电视机年销售总量是$115.2$万台<br>（3）建议购买B品牌（2021年市场占有率最高且5年总销量领先）或建议购买A品牌（近五年A品牌月平均销售量逐年稳步上升）（答案不唯一）",
     "analysis": "（1）从条形统计图、折线统计图可以得出答案；<br>（2）求出总销售量及“其它”的所占的百分比，即可得出答案；<br>（3）从市场占有率、平均销售量、增长率等方面提出建议．",
-    "detail": "（1）解：由条形统计图可得，$2016~2021$年三种品牌电视机销售总量最多的是B品牌；<br>由折线统计图可得，2021年比2020年A品牌月平均销售量的增长率为：$\\frac{23.2-20}{20}\\times 100%=16%$；<br>故答案为：B，$16%$；<br>（2）解：$\\because 20\\div 25%=80$（万台），<br>$1-25%-29%-34%=12%$，<br>$\\therefore 80\\times 12%\\times 12=115.2$（万台），<br>答：2020年2021年其他品牌的电视机年销售总量是$115.2$万台；<br>（3）解：从市场占有率和增长率来看，A品牌月平均销售量稳步增长，B品牌总销量领先，建议商场适当增加A、B两个品牌电视机的进货量（合理即可）．"
+    "detail": "（1）解：由条形统计图可得，$2016\\sim 2021$年三种品牌电视机销售总量最多的是B品牌；<br>由折线统计图可得，2021年比2020年A品牌月平均销售量的增长率为：$\\frac{23.2-20}{20}\\times 100\\%=16\\%$；<br>故答案为：B，$16\\%$；<br>（2）解：$\\because 20\\div 25\\%=80$（万台），<br>$1-25\\%-29\\%-34\\%=12\\%$，<br>$\\therefore 80\\times 12\\%\\times 12=115.2$（万台），<br>答：2021年其他品牌的电视机年销售总量是$115.2$万台；<br>（3）解：从市场占有率和增长率来看，A品牌月平均销售量稳步增长，B品牌总销量领先，建议小聪家购买A品牌或B品牌电视机（如购买B品牌，因其2021年市场占有率最高且5年总销量领先；或购买A品牌，因其月平均销售量逐年稳步上升，答案不唯一，合理即可）．"
   },
   {
     "id": "ch12_2_1_t_q1",
@@ -174804,13 +174799,13 @@ window.QUESTION_BANK = [
     "stem": "某班学生最喜欢的一项球类运动的统计表和扇形统计图如图所示，其中统计表不小心被撕掉一部分，下列推断不正确的是（     ）<br><img src=\"assets/images/ch12_2_1_t_q1_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 足球所在扇形的圆心角度数为$72^\\circ$",
-      "B. 该班喜欢乒乓球的人数占总人数的$28%$",
+      "B. 该班喜欢乒乓球的人数占总人数的$28\\%$",
       "C. m与n的和为52",
       "D. 该班喜欢羽毛球的人数不超过13人"
     ],
     "answer": "D",
     "analysis": "本题考查了扇形统计图与统计表信息关联，从扇形统计图与统计表中获取信息是解题的关键．根据乒乓球的人数与扇形统计图圆心角的度数求得总人数，根据足球的人数比上总人数，即可判断B选项，判断出足球所在扇形的圆心角度数，即可判断出A选项， 足球与乒乓球的人数的占比即可判断C选项，根据扇形统计图可知$m\\lt n$，进而即可判断D选项．",
-    "detail": "解：乒乓球的人数有14人，扇形统计图中圆心角的度数为$100.8^\\circ$，则总人数为：$14\\div \\frac{100.8}{360}=50$人，<br>$\\frac{100.8}{360}\\times 100%=28%$，故B选项正确<br>足球有10人，则足球所在扇形的圆心角度数为$\\frac{10}{50}\\times 360^\\circ=72^\\circ$，故A选项正确，<br>∴$m+n=100-28-20=52$，故C选项正确，<br>根据扇形统计图可知$m\\lt n$，<br>所以该班喜欢羽毛球的人数超过$\\frac{1}{2}\\times 52%\\times 50=13$人，故D选项不正确，<br>故选：D．"
+    "detail": "解：乒乓球的人数有14人，扇形统计图中圆心角的度数为$100.8^\\circ$，则总人数为：$14\\div \\frac{100.8}{360}=50$人，<br>$\\frac{100.8}{360}\\times 100\\%=28\\%$，故B选项正确<br>足球有10人，则足球所在扇形的圆心角度数为$\\frac{10}{50}\\times 360^\\circ=72^\\circ$，故A选项正确，<br>∴$m+n=100-28-20=52$，故C选项正确，<br>根据扇形统计图可知$m\\lt n$，<br>所以该班喜欢羽毛球的人数超过$\\frac{1}{2}\\times 52\\%\\times 50=13$人，故D选项不正确，<br>故选：D．"
   },
   {
     "id": "ch12_2_1_t_q2",
@@ -174825,14 +174820,14 @@ window.QUESTION_BANK = [
     "chapter": "12.2.1 扇形图、条形图和折线图",
     "stem": "在碳达峰和碳中和目标指引下，甘肃省稳步推进能源绿色低碳转型，规划建设新型能源体系，其中全省电力生产平稳，可再生能源发电量（水电、风电和太阳能发电等）进入跃升发展新阶段．根据以下统计图表，结论正确的是（       ）<br><img src=\"assets/images/ch12_2_1_t_q2_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><table><tr><td>2023年甘肃省发电量数据统计表</td></tr><tr><td>类别</td><td>发电量（亿千瓦时）</td></tr><tr><td>火力发电</td><td>1056</td></tr><tr><td>水力发电</td><td>$380.16$</td></tr><tr><td>风力发电</td><td>$m$</td></tr><tr><td>太阳能发电</td><td>$253.44$</td></tr><tr><td>总发电量</td><td>—</td></tr></table>",
     "options": [
-      "A. 2023年甘肃省太阳能发电量占总发电量的$22%$",
+      "A. 2023年甘肃省太阳能发电量占总发电量的$22\\%$",
       "B. 2023年甘肃省风力发电是最主要的发电方式",
       "C. 2023年甘肃省总发电量为2110亿千瓦时",
       "D. $m$的值为422.40"
     ],
     "answer": "D",
-    "analysis": "本题主要考查扇形统计图、统计表等知识点，明确题意、利用数形结合是解答本题的关键．用“1”分别减去其它部分所占百分比即可判断选项A；由扇形统计图即可判断选项B；用火力发电的发电量$50%$可判断选项C；用总发电量乘$20%$可得判断选项D．",
-    "detail": "解：A.$1-50%-20%-18%=12%$，即2023年甘肃省太阳能发电量占总发电量的$12%$，故选项A说法错误，不符合题意；<br>B.由扇形统计图可得2023年甘肃省火力发电是最主要的发电方式，故选项B说法错误，不符合题意；<br>C.2023年甘肃省总发电量为：$1056\\div 50%=2112$（亿千瓦时），故选项C说法错误，不符合题意；<br>D.m的值为$2112\\times 20%=422.40$，故选项D说法正确，符合题意．<br>故选：D．"
+    "analysis": "本题主要考查扇形统计图、统计表等知识点，明确题意、利用数形结合是解答本题的关键．用“1”分别减去其它部分所占百分比即可判断选项A；由扇形统计图即可判断选项B；用火力发电的发电量$50\\%$可判断选项C；用总发电量乘$20\\%$可得判断选项D．",
+    "detail": "解：A.$1-50\\%-20\\%-18\\%=12\\%$，即2023年甘肃省太阳能发电量占总发电量的$12\\%$，故选项A说法错误，不符合题意；<br>B.由扇形统计图可得2023年甘肃省火力发电是最主要的发电方式，故选项B说法错误，不符合题意；<br>C.2023年甘肃省总发电量为：$1056\\div 50\\%=2112$（亿千瓦时），故选项C说法错误，不符合题意；<br>D.m的值为$2112\\times 20\\%=422.40$，故选项D说法正确，符合题意．<br>故选：D．"
   },
   {
     "id": "ch12_2_1_t_q3",
@@ -174845,7 +174840,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求扇形统计图的圆心角、由扇形统计图推断结论、求扇形统计图的某项数目",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "对某校701班和702班的学生“最喜爱的球类体育项目”进行统计，分别绘制了如的扇形统计图，下列说法正确的是（　　）<br><img src=\"assets/images/ch12_2_1_t_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "对某校701班和702班的学生“最喜爱的球类体育项目”进行统计，分别绘制了如图的扇形统计图，下列说法正确的是（　　）<br><img src=\"assets/images/ch12_2_1_t_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 701班中最喜欢足球的人数比702班中最喜欢足球的人数少",
       "B. 701班中最喜欢足球的人数比最喜欢篮球的人数多",
@@ -174854,7 +174849,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题主要考查扇形统计图，根据扇形统计图的概念逐一判断即可得出答案．",
-    "detail": "解：A．由于不明确701和702班总人数分别是多少，所以不能比较701班中最喜欢足球的人数与702班中最喜欢足球的人数的多少，此选项错误，不符合题意；<br>B．701班中最喜欢足球的人数占$25%$，最喜欢篮球的人数占$30%$，所以701班中最喜欢足球的人数比最喜欢篮球的人数少，此选项错误，不符合题意；<br>C．702班中表示最喜欢篮球人数的扇形的圆心角度数为$360^\\circ\\times 30%=108^\\circ$，此选项错误，不符合题意；<br>D．702班中最喜欢排球的人数和最喜欢羽毛球的人数都是占总人数的$20%$，人数一样多，此选项正确，符合题意；<br>故选：D．"
+    "detail": "解：A．由于不明确701和702班总人数分别是多少，所以不能比较701班中最喜欢足球的人数与702班中最喜欢足球的人数的多少，此选项错误，不符合题意；<br>B．701班中最喜欢足球的人数占$25\\%$，最喜欢篮球的人数占$30\\%$，所以701班中最喜欢足球的人数比最喜欢篮球的人数少，此选项错误，不符合题意；<br>C．702班中表示最喜欢篮球人数的扇形的圆心角度数为$360^\\circ\\times 30\\%=108^\\circ$，此选项错误，不符合题意；<br>D．702班中最喜欢排球的人数和最喜欢羽毛球的人数都是占总人数的$20\\%$，人数一样多，此选项正确，符合题意；<br>故选：D．"
   },
   {
     "id": "ch12_2_1_t_q4",
@@ -174871,7 +174866,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "27",
     "analysis": "本题主要考查扇形统计图，先求出喜欢阅读漫画类书籍的占比，得出喜欢阅读科技类书籍的学生的占比，再根据喜欢阅读小说类书籍的学生人数求出问卷调查的总人数，再求出喜欢阅读科技类书籍的学生数即可．",
-    "detail": "解：喜欢阅读漫画类书籍的百分比为：$\\frac{72^\\circ}{360^\\circ}\\times 100%=20%$，<br>喜欢阅读科技类书籍的学生的百分比为：$1-40%-20%-15%-10%=15%$，<br>被调查的总人数为：$72\\div 40%=180$（人），<br>所以，喜欢阅读科技类书籍的学生数为：$180\\times 15%=27$（人），<br>故答案为：27"
+    "detail": "解：喜欢阅读漫画类书籍的百分比为：$\\frac{72^\\circ}{360^\\circ}\\times 100\\%=20\\%$，<br>喜欢阅读科技类书籍的学生的百分比为：$1-40\\%-20\\%-15\\%-10\\%=15\\%$，<br>被调查的总人数为：$72\\div 40\\%=180$（人），<br>所以，喜欢阅读科技类书籍的学生数为：$180\\times 15\\%=27$（人），<br>故答案为：27"
   },
   {
     "id": "ch12_2_1_t_q5",
@@ -174886,7 +174881,7 @@ window.QUESTION_BANK = [
     "chapter": "12.2.1 扇形图、条形图和折线图",
     "stem": "小明对本校部分学生进行最喜爱的运动项目问卷调查后，绘制成如图所示的扇形统计图$.$已知最喜爱足球运动的人数比最喜爱游泳的人数多$20$人，则参加这次问卷调查的总人数是 ______ 人；参加问卷调查的学生中，其中最喜爱篮球运动的人数 ______ ．<br><img src=\"assets/images/ch12_2_1_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "240     80",
+    "answer": "240；80",
     "analysis": "用最喜爱足球运动的人数比最喜爱游泳的人数多$20$人，除以“足球”比“游泳”所多占的百分比可得调查总人数，再用调查总人数乘“最喜爱篮球运动”的占比可得最喜爱篮球运动的人数．",
     "detail": "解：参加这次问卷调查的总人数是：$20\\div (\\frac{90}{360}-\\frac{60}{360})=240$（人），<br>最喜爱篮球运动的人数为：$240\\times \\frac{120}{360}=80$（人）．<br>故答案为：$240$；$80$．"
   },
@@ -174922,7 +174917,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）300；156<br>（2）36<br>（3）200",
     "analysis": "本题考查的是统计表和扇形统计图的综合运用，扇形统计图中每部分占总部分的百分比等于该部分所对应的扇形圆心角的度数与$360^\\circ$的比．也考查了利用样本估计总体．<br>（1）根据“征文”的人数除以占的百分比，得到调查的总学生人数；用调查的总学生人数乘以“其他”所占百分比得到b的值，根据各组人数之和等于数据总数求出a的值；<br>（2）用$360^\\circ$乘以“讲故事”所占百分比即可求出扇形统计图中“讲故事”部分的圆心角度数；<br>（3）利用样本估计总体，求出最喜爱“征文”活动的学生人数所占的百分比，乘以1000即可得到结果．",
-    "detail": "（1）解：调查的总人数为$60\\div 20%=300$（名），<br>“其他”的人数为$b=300\\times 5%=15$（名），<br>∴$a=300-60-30-39-15=156$（名）；<br>（2）解：扇形统计图中“讲故事”部分的圆心角是$360\\times \\frac{30}{300}=36^\\circ$ ；<br>（3）解：根据题意得：$1000\\times 20%=200$名，<br>所以估计最喜爱“征文”活动的学生人数为200名．"
+    "detail": "（1）解：调查的总人数为$60\\div 20\\%=300$（名），<br>“其他”的人数为$b=300\\times 5\\%=15$（名），<br>∴$a=300-60-30-39-15=156$（名）；<br>（2）解：扇形统计图中“讲故事”部分的圆心角是$360\\times \\frac{30}{300}=36^\\circ$ ；<br>（3）解：根据题意得：$1000\\times 20\\%=200$名，<br>所以估计最喜爱“征文”活动的学生人数为200名．"
   },
   {
     "id": "ch12_2_1_t_q8",
@@ -174939,7 +174934,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）<br>填表如下：<br><table><tr><td>意见</td><td>非常喜欢</td><td>喜欢</td><td>有一点喜欢</td><td>不喜欢</td></tr><tr><td>人数</td><td>200</td><td>160</td><td>32</td><td>8</td></tr></table><br>（2）<br>综合实践课被大多数学生喜欢．<br>（答案合理即可）",
     "analysis": "本题考查扇形统计图，利用统计图表作推断：<br>（1）用总数乘以各自的百分比，进行求解，填表即可；<br>（2）根据统计图表，作推断即可．",
-    "detail": "解：（1）非常喜欢：$400\\times 50%=200$（名）；喜欢：$400\\times 40%=160$（名）；有一点喜欢：$400\\times 8%=32$（名）；不喜欢：$400\\times 2%=8$（名），填入统计表如答案所示；<br>（2）综合实践课被大多数学生喜欢．理由：被调查的$400$名学生中只有$2%$的学生不喜欢开设的综合实践课，绝大多数学生持喜欢态度．"
+    "detail": "解：（1）非常喜欢：$400\\times 50\\%=200$（名）；喜欢：$400\\times 40\\%=160$（名）；有一点喜欢：$400\\times 8\\%=32$（名）；不喜欢：$400\\times 2\\%=8$（名），填入统计表如答案所示；<br>（2）综合实践课被大多数学生喜欢．理由：被调查的$400$名学生中只有$2\\%$的学生不喜欢开设的综合实践课，绝大多数学生持喜欢态度．"
   },
   {
     "id": "ch12_2_1_t_q9",
@@ -174947,21 +174942,16 @@ window.QUESTION_BANK = [
     "origNumber": 9,
     "sectionNumber": 55,
     "grade": "初一",
-    "type": "choice",
-    "typeName": "单选题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "较难",
     "knowledge": "求扇形统计图的圆心角、由扇形统计图求某项的百分比、由扇形统计图推断结论、由样本所占百分比估计总体的数量、求扇形统计图的某项数目",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "在校园艺术节来临之际，为了更好地了解全校3500名学生最喜爱的艺术节目类型，学校节目策划组设计了如下的调查问卷，随机抽取了部分学生进行了问卷调查，并将调查结果绘制成如下统计图和统计表（均不完整）．<br><img src=\"assets/images/ch12_2_1_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><table><tr><td>节目类型</td><td>歌曲</td><td>舞蹈</td><td>乐器</td><td>课本剧</td></tr><tr><td>人数</td><td>28</td><td>$m$</td><td>20</td><td>32</td></tr></table><br>请根据图表提供的信息，解答下列问题：<br>（1）统计表中$m$=           ，扇形统计图中课本剧所对应的扇形圆心角的度数为           ；<br>（2）请补全统计图；<br>（3）请估计该校3500名学生中对舞蹈类节目最喜爱的学生有多少人；<br>（4）学校节目策划组要根据以上调查报告合理编排节目，假如你是该策划组的成员，请结合以上调查数据写出一条合理化建议．",
-    "options": [
-      "A. 歌曲类节目（     ）",
-      "B. 舞蹈类节目（     ）<br>",
-      "C. 乐器类节目（     ）",
-      "D. 课本剧节目（     ）"
-    ],
-    "answer": "C",
-    "analysis": "本题考查了统计图表的综合应用，包括根据部分数据求总体、计算占比和圆心角度数、补全图表以及利用样本估计总体等知识，解题关键在于熟练掌握统计量之间的关系，通过已知数据准确计算未知数据．<br>（1）根据喜爱歌曲类节目人数除以占比即可得出总人数，用总人数减去其余三项即可得出m的值，用$360^\\circ$乘以课本剧B社团的占比即可求出对应的圆心角度数．<br>（2）分别求出课本剧和舞蹈的占比，然后补全条形分布即可．<br>（3）用样本估计总体即可得出结论．<br>（4）根据各类节目的占比提出建议即可．",
-    "detail": "（1）解：$28\\div 28%=100$，<br>$m=100-28-20-32=20$，<br>课本剧所对应的扇形圆心角的度数：$360^\\circ\\times \\frac{32}{100}=115.2^\\circ$．<br>故答案为：20，$115.2^\\circ$；<br>（2）舞蹈：$20\\div 100\\times 100%=20%$；<br>课本剧：$32\\div 100\\times 100%=32%$；<br>（3）$3500\\times \\frac{20}{100}=700$（人）．<br>答：估计该校3500名学生中对舞蹈类节目最喜爱的学生有700人．<br>（4）从调查报告中可知，因为喜欢课本剧和歌曲类节目的学生相对较多，可以适当增加课本剧和歌曲类节目的数量和表演形式；同时，也不能忽视舞蹈和乐器类节目，可以通过创新表演方式来吸引更多学生的关注，使艺术节节目更加丰富多样，满足不同学生的兴趣需求．（答案不唯一）"
+    "stem": "在校园艺术节来临之际，为了更好地了解全校3500名学生最喜爱的艺术节目类型，学校节目策划组设计了如下的调查问卷，随机抽取了部分学生进行了问卷调查，并将调查结果绘制成如下统计图和统计表（均不完整）．<br>调查问卷：你最喜爱的艺术节目类型是（单选）：<br>A．歌曲类节目　B．舞蹈类节目　C．乐器类节目　D．课本剧节目<br><img src=\"assets/images/ch12_2_1_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><table><tr><td>节目类型</td><td>歌曲</td><td>舞蹈</td><td>乐器</td><td>课本剧</td></tr><tr><td>人数</td><td>28</td><td>$m$</td><td>20</td><td>32</td></tr></table><br>请根据图表提供的信息，解答下列问题：<br>（1）统计表中$m$= ______ ，扇形统计图中课本剧所对应的扇形圆心角的度数为 ______ ；<br>（2）请补全统计图；<br>（3）请估计该校3500名学生中对舞蹈类节目最喜爱的学生有多少人；<br>（4）学校节目策划组要根据以上调查报告合理编排节目，假如你是该策划组的成员，请结合以上调查数据写出一条合理化建议．",
+    "options": [],
+    "answer": "（1）$20$；$115.2^\\circ$<br>（2）舞蹈占$20\\%$，课本剧占$32\\%$（补图见解析）<br>（3）$700$人<br>（4）适当增加课本剧和歌曲类节目的数量与表演形式，同时兼顾舞蹈和乐器类节目（答案不唯一）",
+    "analysis": "本题考查了统计图表的综合应用，包括根据部分数据求总体、计算占比和圆心角度数、补全图表以及利用样本估计总体等知识，解题关键在于熟练掌握统计量之间的关系，通过已知数据准确计算未知数据．<br>（1）根据喜爱歌曲类节目人数除以占比即可得出总人数，用总人数减去其余三项即可得出m的值，用$360^\\circ$乘以课本剧的占比即可求出对应的圆心角度数．<br>（2）分别求出课本剧和舞蹈的占比，然后补全扇形统计图即可．<br>（3）用样本估计总体即可得出结论．<br>（4）根据各类节目的占比提出建议即可．",
+    "detail": "（1）解：$28\\div 28\\%=100$，<br>$m=100-28-20-32=20$，<br>课本剧所对应的扇形圆心角的度数：$360^\\circ\\times \\frac{32}{100}=115.2^\\circ$．<br>故答案为：20，$115.2^\\circ$；<br>（2）舞蹈：$20\\div 100\\times 100\\%=20\\%$；<br>课本剧：$32\\div 100\\times 100\\%=32\\%$；<br>（3）$3500\\times \\frac{20}{100}=700$（人）．<br>答：估计该校3500名学生中对舞蹈类节目最喜爱的学生有700人．<br>（4）从调查报告中可知，因为喜欢课本剧和歌曲类节目的学生相对较多，可以适当增加课本剧和歌曲类节目的数量和表演形式；同时，也不能忽视舞蹈和乐器类节目，可以通过创新表演方式来吸引更多学生的关注，使艺术节节目更加丰富多样，满足不同学生的兴趣需求．（答案不唯一）"
   },
   {
     "id": "ch12_2_1_t_q10",
@@ -174983,7 +174973,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题主要考查了扇形统计图、条形统计图、用样本估计总体等知识点，灵活运用相关知识成为解题的关键．根据调查方式以及统计图数据计算对选项逐一判断即可．",
-    "detail": "解：A．由题可知：学校随机抽取了部分学生进行调查，本次调查采用的是抽样调查，故选项A说法错误，不符合题意；<br>B．该校一共调查了$60\\div 30%=200$（人），故选项B说法错误，不符合题意；<br>C．“跑步”项目所对应的扇形圆心角的度数是$360^\\circ\\times \\frac{40}{200}=72^\\circ$，故选项C说法错误，不符合题意；<br>D．在这次调查中，选择足球项目的学生有=$200-30-60-20-40=50$（人），故选项D说法错误，不符合题意．<br>故选：D．"
+    "detail": "解：A．由题可知：学校随机抽取了部分学生进行调查，本次调查采用的是抽样调查，故选项A说法错误，不符合题意；<br>B．该校一共调查了$60\\div 30\\%=200$（人），故选项B说法错误，不符合题意；<br>C．“跑步”项目所对应的扇形圆心角的度数是$360^\\circ\\times \\frac{40}{200}=72^\\circ$，故选项C说法错误，不符合题意；<br>D．在这次调查中，选择足球项目的学生有$200-30-60-20-40=50$（人），故选项D说法正确，符合题意．<br>故选：D．"
   },
   {
     "id": "ch12_2_1_t_q11",
@@ -175005,7 +174995,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了，条形统计图和扇形统计图的信息关联，由样本估计总体，解题的关键是：从统计图中获得信息．<br>先利用A类的人数和所占百分比求出被调查总人数，再用总人数减去其他四类的人数即可得到C类书籍的频数，再利用样本估计总体即可求解．",
-    "detail": "解：调查的全体人数$\\frac{26}{26%}=100$（人），<br>C类书籍的人数为：$100-26-15-16-19=24$人，<br>则该校喜欢C类书籍的学生大约有$1000\\times \\frac{24}{100}=240$人，<br>故选：C．"
+    "detail": "解：调查的全体人数$\\frac{26}{26\\%}=100$（人），<br>C类书籍的人数为：$100-26-15-16-19=24$人，<br>则该校喜欢C类书籍的学生大约有$1000\\times \\frac{24}{100}=240$人，<br>故选：C．"
   },
   {
     "id": "ch12_2_1_t_q12",
@@ -175022,7 +175012,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$20$",
     "analysis": "本题考查了条形统计图和扇形统计图，先根据统计图求出调查的学生人数，进而根据条形统计图即可求解，看懂统计图是解题的关键．",
-    "detail": "解：由统计图可得，调查的学生人数为$15\\div 30%=50$人，<br>∴最喜欢“布艺”的人数为$50-15-10-5=20$人，<br>故答案为：$20$．"
+    "detail": "解：由统计图可得，调查的学生人数为$15\\div 30\\%=50$人，<br>∴最喜欢“布艺”的人数为$50-15-10-5=20$人，<br>故答案为：$20$．"
   },
   {
     "id": "ch12_2_1_t_q13",
@@ -175030,16 +175020,16 @@ window.QUESTION_BANK = [
     "origNumber": 13,
     "sectionNumber": 59,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "求扇形统计图的圆心角、条形统计图和扇形统计图信息关联、求条形统计图的相关数据",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "如图反映的是某中学七（3）班学生外出方式（乘车、步行、骑车）人数的条形统计图（部分）和扇形分布图.<br><img src=\"assets/images/ch12_2_1_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）七（3）班的学生人数是               ；<br>（2）扇形图中“步行”所在扇形圆心角是           .",
+    "stem": "如图反映的是某中学七（3）班学生外出方式（乘车、步行、骑车）人数的条形统计图（部分）和扇形分布图.<br><img src=\"assets/images/ch12_2_1_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）七（3）班的学生人数是 ______ ；<br>（2）扇形图中“步行”所在扇形圆心角是 ______ ．",
     "options": [],
     "answer": "$40$；$72^\\circ$",
-    "analysis": "（1）根据乘车人数和所占百分百计算出总人数；<br>（2）求出步行的学生人数所占百分比，即可求解．",
-    "detail": "解：（1）根据频数直方图可知，乘车的学生人数为20人，根据扇形统计图可知，乘车人数所占百分比为50%，<br>∴总人数为：$20\\div 50%=40$（人），<br>故答案为：$40$；<br>（2）步行的学生人数所占百分比为：$\\frac{40-20-12}{40}\\times 100%=20%$，<br>扇形图中骑车的学生人数所占的圆心角为：$360^\\circ\\times 20%=72^\\circ$．<br>故答案为：$72^\\circ$．"
+    "analysis": "（1）根据乘车人数和所占百分比计算出总人数；<br>（2）求出步行的学生人数所占百分比，即可求解．",
+    "detail": "解：（1）根据条形统计图可知，乘车的学生人数为20人，根据扇形统计图可知，乘车人数所占百分比为50%，<br>∴总人数为：$20\\div 50\\%=40$（人），<br>故答案为：$40$；<br>（2）步行的学生人数所占百分比为：$\\frac{40-20-12}{40}\\times 100\\%=20\\%$，<br>扇形图中步行的学生人数所占的圆心角为：$360^\\circ\\times 20\\%=72^\\circ$．<br>故答案为：$72^\\circ$．"
   },
   {
     "id": "ch12_2_1_t_q14",
@@ -175052,11 +175042,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "求扇形统计图的圆心角、条形统计图和扇形统计图信息关联、由样本所占百分比估计总体的数量、用样本的某种“率”估计总体相应的“率”、画条形统计图",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "为提升学生的核心素养，长沙县某教育教学联合体开展了城乡读书交流活动．该教育教学联合体的某成员校号召全体师生积极捐书．为了解所捐书的种类，校团委对部分书籍进行了随机抽样调查，所捐书籍分为四类：文学类（记作A类），艺术类（记作B类），科普类（记作C类），其他类（记作D类）．学生张华根据收集的数据绘制了如图1，图2所示的不完整的统计图，请根据统计图提供的信息，解答下面的问题：<br><img src=\"assets/images/ch12_2_1_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）木次随机抽样调查的书籍的本数是________本；a=________；D类扇形圆心角的度数等于________°；<br>（2）通过计算，补全图①中的条形统计图．<br>（3）本次活动，该校一共捐书1000本，请你估计文学类的书籍约有多少本？",
+    "stem": "为提升学生的核心素养，长沙县某教育教学联合体开展了城乡读书交流活动．该教育教学联合体的某成员校号召全体师生积极捐书．为了解所捐书的种类，校团委对部分书籍进行了随机抽样调查，所捐书籍分为四类：文学类（记作A类），艺术类（记作B类），科普类（记作C类），其他类（记作D类）．学生张华根据收集的数据绘制了如图1，图2所示的不完整的统计图，请根据统计图提供的信息，解答下面的问题：<br><img src=\"assets/images/ch12_2_1_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）本次随机抽样调查的书籍的本数是________本；a=________；D类扇形圆心角的度数等于________°；<br>（2）通过计算，补全图①中的条形统计图．<br>（3）本次活动，该校一共捐书1000本，请你估计文学类的书籍约有多少本？",
     "options": [],
     "answer": "（1）100，25，54；<br>（2）<br>补全统计图如下：<br><img src=\"assets/images/ch12_2_1_t_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）250",
     "analysis": "（1）由科普类（记作C类）书籍的数量及其所占百分比可得抽取的总数量，再求出A、D类各自所占百分比即可解题；<br>（2）用样本容量减去其他类别的数量即可求出B类书的具体数量，从而补全图形；<br>（3）用总数量乘以样本中文学类书籍数量所占比例可得．",
-    "detail": "（1）解：本次抽样调查的书有$40\\div 40%=100$（本）；<br>A类所占百分比为$\\frac{25}{100}\\times 100%=25%$，<br>D类所占百分比为$\\frac{15}{100}\\times 100%=15%$，<br>D类扇形圆心角的度数为$360^\\circ\\times 15%=54^\\circ$，<br>故答案为：100，25，54；<br>（2）随机抽样调查B类书的数量为$100-25-40-15=20$（本）；<br>（3）估计文学类（D类）书籍的本数为$1000\\times 25%=250$（本）．"
+    "detail": "（1）解：本次抽样调查的书有$40\\div 40\\%=100$（本）；<br>A类所占百分比为$\\frac{25}{100}\\times 100\\%=25\\%$，<br>D类所占百分比为$\\frac{15}{100}\\times 100\\%=15\\%$，<br>D类扇形圆心角的度数为$360^\\circ\\times 15\\%=54^\\circ$，<br>故答案为：100，25，54；<br>（2）随机抽样调查B类书的数量为$100-25-40-15=20$（本）；<br>（3）估计文学类（A类）书籍的本数为$1000\\times 25\\%=250$（本）．"
   },
   {
     "id": "ch12_2_1_t_q15",
@@ -175073,7 +175063,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）$80$，$16$；<br>（2）$90^\\circ$<br>（3）$40$",
     "analysis": "本题考查条形统计图，扇形统计图，用样本估计总体，能从统计图中获取有用信息是解题的关键．<br>（1）用“基本了解”的人数除以其所占的百分比即可求出接受随机抽样调查的学生人数；将总人数减去其他三组人数即可求出m的值；<br>（2）将“非常了解”部分所占比乘以$360^\\circ$即可求出扇形统计图中“非常了解”部分所对应扇形的圆心角的度数；<br>（3）将“不了解”所占比乘以800，即可估计该校对心理健康知识“不了解”的学生人数．",
-    "detail": "（1）解：接受随机抽样调查的学生共有$40\\div 50%=80$(人)，<br>$m=80-40-20-4=16$（人）；<br>故答案为：80；16<br>（2）解：“非常了解”的学生所在扇形的圆心角为：$\\frac{20}{80}\\times 360^\\circ=90^\\circ$；<br>故答案为：$90^\\circ$<br>（3）解：$\\frac{4}{80}\\times 800=40$（人），<br>答：估计该校对心理健康知识“不了解”的学生人数有$40$人．"
+    "detail": "（1）解：接受随机抽样调查的学生共有$40\\div 50\\%=80$(人)，<br>$m=80-40-20-4=16$（人）；<br>故答案为：80；16<br>（2）解：“非常了解”的学生所在扇形的圆心角为：$\\frac{20}{80}\\times 360^\\circ=90^\\circ$；<br>故答案为：$90^\\circ$<br>（3）解：$\\frac{4}{80}\\times 800=40$（人），<br>答：估计该校对心理健康知识“不了解”的学生人数有$40$人．"
   },
   {
     "id": "ch12_2_1_t_q16",
@@ -175081,21 +175071,16 @@ window.QUESTION_BANK = [
     "origNumber": 16,
     "sectionNumber": 62,
     "grade": "初一",
-    "type": "choice",
-    "typeName": "单选题",
+    "type": "calc",
+    "typeName": "解答题",
     "difficulty": "较难",
     "knowledge": "求扇形统计图的圆心角、由样本所占百分比估计总体的数量、求条形统计图的相关数据、求扇形统计图的某项数目",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "某校开展科学活动．为了解学生对活动项目的喜爱情况，随机抽取部分学生进行问卷调查．调查问卷和统计结果描述如下：问题1答题情况条形统计图<br><img src=\"assets/images/ch12_2_1_t_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><img src=\"assets/images/ch12_2_1_t_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据以上信息．解答下列问题：<br>（1）本次调查中最喜爱“$AI$应用”的学生中更关注“智能生活”有多少人？<br>（2）若该学校共有1500名学生，根据统计信息，估计该校最喜爱“科幻电影”的学生人数．",
-    "options": [
-      "A. 科普讲座",
-      "B. 科幻电影<br>",
-      "C. $AI$应用",
-      "D. 科学魔术<br>如果问题1选择C．请继续回答问题2．<br>问题2：你更关注的$AI$应用是___________<br>（E）辅助学习<br>（F）虚拟体验<br>（G）智能生活<br>（H）其他"
-    ],
-    "answer": "A",
+    "stem": "某校开展科学活动．为了解学生对活动项目的喜爱情况，随机抽取部分学生进行问卷调查．调查问卷和统计结果描述如下：<br>问题1：你最喜爱的科学活动项目是 ______ （单选）<br>（A）科普讲座　（B）科幻电影　（C）$AI$应用　（D）科学魔术<br>如果问题1选择C，请继续回答问题2．<br>问题2：你更关注的$AI$应用是 ______ （单选）<br>（E）辅助学习　（F）虚拟体验　（G）智能生活　（H）其他<br>问题1答题情况条形统计图<br><img src=\"assets/images/ch12_2_1_t_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><img src=\"assets/images/ch12_2_1_t_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据以上信息，解答下列问题：<br>（1）本次调查中最喜爱“$AI$应用”的学生中更关注“智能生活”有多少人？<br>（2）若该学校共有1500名学生，根据统计信息，估计该校最喜爱“科幻电影”的学生人数．",
+    "options": [],
+    "answer": "（1）$20$人<br>（2）估计该校最喜爱“科幻电影”的学生人数大约有$225$人",
     "analysis": "本题考查的是从条形图与扇形图中获取信息，利用样本估计总体，从图中获取相关联的信息是解本题的关键．<br>（1）用本次调查中最喜爱“AI应用”的学生人数乘以更关注“智能生活”的人数所占的百分比即可求解；<br>（2）用1500乘以样本中该校最喜爱“科幻电影”的学生人数所占的百分比即可求解．",
-    "detail": "（1）解：$80\\times 25%=20$（人），<br>∴本次调查中最喜爱“AI应用”的学生中更关注“智能生活”有32人；<br>（2）解：$1500\\times \\frac{30}{54+30+80+36}=225$（人）<br>∴估计该校最喜爱“科幻电影”的学生人数大约有225人．"
+    "detail": "（1）解：$80\\times 25\\%=20$（人），<br>∴本次调查中最喜爱“AI应用”的学生中更关注“智能生活”有20人；<br>（2）解：$1500\\times \\frac{30}{54+30+80+36}=225$（人）<br>∴估计该校最喜爱“科幻电影”的学生人数大约有225人．"
   },
   {
     "id": "ch12_2_1_t_q17",
@@ -175117,7 +175102,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题主要考查了折线统计图，根据折线统计图的数据逐一选项进行分析即可得到答案．",
-    "detail": "解：A、2024年$5G$直接经济产出比$5G$间接经济产出少$6-3=3$万亿元，原推断合理，不符合题意；<br>B、2020年到2030年，$5G$直接经济产出和$5G$间接经济产出都是逐年增长，原推断合理，不符合题意；<br>C、2030年$5G$间接经济产出大约为2020年$5G$间接经济产出的$10.6\\div 1.2\\approx 9$倍，原推断合理，不符合题意；<br>D、2024年到2025年，$5G$间接经济产出的增长率为$\\frac{6.3-6}{6}\\times 100%=5%$，$5G$直接经济产出的增长率为$\\frac{3.3-3}{3}\\times 100%=10%$，二者不相同，原推断不合理，符合题意；<br>故选：D．"
+    "detail": "解：A、2024年$5G$直接经济产出比$5G$间接经济产出少$6-3=3$万亿元，原推断合理，不符合题意；<br>B、2020年到2030年，$5G$直接经济产出和$5G$间接经济产出都是逐年增长，原推断合理，不符合题意；<br>C、2030年$5G$间接经济产出大约为2020年$5G$间接经济产出的$10.6\\div 1.2\\approx 9$倍，原推断合理，不符合题意；<br>D、2024年到2025年，$5G$间接经济产出的增长率为$\\frac{6.3-6}{6}\\times 100\\%=5\\%$，$5G$直接经济产出的增长率为$\\frac{3.3-3}{3}\\times 100\\%=10\\%$，二者不相同，原推断不合理，符合题意；<br>故选：D．"
   },
   {
     "id": "ch12_2_1_t_q18",
@@ -175139,7 +175124,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题主要考查了条形统计图以及折线统计图的相关信息，根据统计图的信息一一计算分析判断即可．",
-    "detail": "解：A．2021至2026年中国低空经济市场规模逐年上升，说法正确，故该选项不符合题意；<br>B．2022年到2025年增量分别为：868.9，1278.8，1643，1889.2，2026年增量为：$8591.7\\times 23.9%\\approx 2053.4$，故增量最多的年份是2026年，原说法错误，故该选项符合题意；<br>C．从2024年开始中国低空经济市场规模增长率变小，说法正确，故该选项不符合题意；<br>D．2026年中国低空经济市场规模为$8591.7\\times (1+23.9%)\\approx 10645.1$，原说法正确，故该选项不符合题意；<br>故选：B．"
+    "detail": "解：A．2021至2026年中国低空经济市场规模逐年上升，说法正确，故该选项不符合题意；<br>B．2022年到2025年增量分别为：868.9，1278.8，1643，1889.2，2026年增量为：$8591.7\\times 23.9\\%\\approx 2053.4$，故增量最多的年份是2026年，原说法错误，故该选项符合题意；<br>C．从2024年开始中国低空经济市场规模增长率变小，说法正确，故该选项不符合题意；<br>D．2026年中国低空经济市场规模为$8591.7\\times (1+23.9\\%)\\approx 10645.1$，原说法正确，故该选项不符合题意；<br>故选：B．"
   },
   {
     "id": "ch12_2_1_t_q19",
@@ -175155,8 +175140,8 @@ window.QUESTION_BANK = [
     "stem": "如图呈现了$2024$年$9$月$-12$月某家电经销商的冰箱销售量及增长率，根据图中信息，该家电经销商在$11$月的冰箱销售量是 ______ 台．<br><img src=\"assets/images/ch12_2_1_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$700$",
-    "analysis": "本题考查的是条形统计图，折线统计图，一元一次方程，根据题意列方程是解决问题的关键；<br>由条形统计图可得$12$月的增长率为$35%$，$12$月的冰箱销售量为$945$台，列方程，即可求解；",
-    "detail": "解：由条形统计图可得$12$月的增长率为$35%$，$12$月的冰箱销售量为$945$台，<br>设该家电经销商在$11$月的冰箱销售量是$x$台，<br>$\\therefore (1+35%)x=945$，<br>解得$x=700$，<br>该家电经销商在$11$月的冰箱销售量是$700$台，<br>故答案为：$700$"
+    "analysis": "本题考查的是条形统计图，折线统计图，一元一次方程，根据题意列方程是解决问题的关键；<br>由折线统计图可得$12$月的增长率为$35\\%$，由条形统计图可得$12$月的冰箱销售量为$945$台，列方程，即可求解；",
+    "detail": "解：由折线统计图可得$12$月的增长率为$35\\%$，由条形统计图可得$12$月的冰箱销售量为$945$台，<br>设该家电经销商在$11$月的冰箱销售量是$x$台，<br>$\\therefore (1+35\\%)x=945$，<br>解得$x=700$，<br>该家电经销商在$11$月的冰箱销售量是$700$台，<br>故答案为：$700$"
   },
   {
     "id": "ch12_2_1_t_q20",
@@ -175181,16 +175166,16 @@ window.QUESTION_BANK = [
     "origNumber": 21,
     "sectionNumber": 67,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "条形统计图和扇形统计图信息关联、其他问题(一元一次方程的应用)、折线统计图",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "我国是世界上验证缺水的国家之一，全国总用水量逐年上升，全国总用水量可分为农业用水量、工业用水量和生活用水量三部分，为了合理利用水资源，我国连续多年对水资源的利用情况进行跟踪调查，将所得数据进行处理，绘制了2014年全国总用水量分布情况扇形统计图和2010~2014年全国生活用水量折线统计图的一部分如下：<br><img src=\"assets/images/ch12_2_1_t_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）2013年全国生活用水量比2010年增加了$16%$，则2010年全国生活用水量为       亿$m^{3}$，2014年全国生活用水量比2010年增加了$20%$，则2014年全国生活用水量为       亿$m^{3}$；<br>（2）根据以上信息，2014年全国总用水量为       亿$m^{3}$．",
+    "stem": "我国是世界上严重缺水的国家之一，全国总用水量逐年上升，全国总用水量可分为农业用水量、工业用水量和生活用水量三部分，为了合理利用水资源，我国连续多年对水资源的利用情况进行跟踪调查，将所得数据进行处理，绘制了2014年全国总用水量分布情况扇形统计图和2010~2014年全国生活用水量折线统计图的一部分如下：<br><img src=\"assets/images/ch12_2_1_t_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）2013年全国生活用水量比2010年增加了$16\\%$，则2010年全国生活用水量为 ______ 亿$m^{3}$，2014年全国生活用水量比2010年增加了$20\\%$，则2014年全国生活用水量为 ______ 亿$m^{3}$；<br>（2）根据以上信息，2014年全国总用水量为 ______ 亿$m^{3}$．",
     "options": [],
-    "answer": "625     750     5000",
-    "analysis": "本题考查一元一次方程实际应用，折线统计图和扇形统计图数据问题．<br>（1）设2010年全国生活用水量为x亿$m^{3}$，利用增长率公式得到$x(1+16%)=725$，解得$x=625$，然后用$(1+20%)$乘以2010的全国生活用水量得到2014年全国生活用水量；<br>（2）用2014年全国生活用水量除以2014年全国生活用水量所占的百分比即可得到2014年全国总水量．",
-    "detail": "解：（1）设2010年全国生活用水量为x亿$m^{3}$，<br>根据题意得：$x(1+16%)=725$，解得∶$x=625$，<br>∴2014年全国生活用水量为：$625\\times (1+20%)=750$亿$m^{3}$；<br>（2）2014年全国总水量为：$750\\div 15%=5000$（亿$m^{3}$）；"
+    "answer": "625；750；5000",
+    "analysis": "本题考查一元一次方程实际应用，折线统计图和扇形统计图数据问题．<br>（1）设2010年全国生活用水量为x亿$m^{3}$，利用增长率公式得到$x(1+16\\%)=725$，解得$x=625$，然后用$(1+20\\%)$乘以2010的全国生活用水量得到2014年全国生活用水量；<br>（2）用2014年全国生活用水量除以2014年全国生活用水量所占的百分比即可得到2014年全国总水量．",
+    "detail": "解：（1）设2010年全国生活用水量为x亿$m^{3}$，<br>根据题意得：$x(1+16\\%)=725$，解得：$x=625$，<br>∴2014年全国生活用水量为：$625\\times (1+20\\%)=750$亿$m^{3}$；<br>（2）2014年全国总水量为：$750\\div 15\\%=5000$（亿$m^{3}$）；"
   },
   {
     "id": "ch12_2_1_t_q22",
@@ -175220,11 +175205,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "抽样调查的可靠性、折线统计图、由样本所占百分比估计总体的数量",
     "chapter": "12.2.1 扇形图、条形图和折线图",
-    "stem": "在“一盔一带”安全守护行动持续推进的背景下，某校小交警社团积极开展交通安全宣传及调研活动．从2025年2月5日起，连续6天，在每天同一时段，对某地区一个重要路口的摩托车和电动自行车骑乘人员佩戴头盔情况展开了调查，并将获取的数据绘制成了如下图表．图1是2月5日—2月10日该路口骑乘人员头盔佩戴率折线统计图，图2是2025年2月9日该路口骑乘人员头盔佩戴情况的统计表：<br>2025年2月5日-10日骑乘人员头盔佩戴率折线统计图<br><img src=\"assets/images/ch12_2_1_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>2025年2月9日骑乘人员头盔佩戴情况统计表<br><table><tr><td><br></td><td>骑乘摩托车</td><td>骑乘电动自行车</td></tr><tr><td>戴头盔人数</td><td>27</td><td>72</td></tr><tr><td>不戴头盔人数</td><td>$m$</td><td>88</td></tr></table><br>（1）$m$=______________；<br>（2）小明依据此次调查数据，认为2月10日该地区全天电动自行车骑乘人员头盔佩戴率约为$47%$．你是否认同他的观点？请说明理由．<br>（3）统计发现每天同一时段，该路口电动自行车骑乘人员平均约为$180$人，小交警社团于2月11日在该路口同一时段给未佩戴头盔的电动自行车骑乘人员每人发放1份交通安全知识宣传单，根据以上统计信息，判断发放宣传单的份数可能是（     ）<br>A.180       B.126       C.92",
+    "stem": "在“一盔一带”安全守护行动持续推进的背景下，某校小交警社团积极开展交通安全宣传及调研活动．从2025年2月5日起，连续6天，在每天同一时段，对某地区一个重要路口的摩托车和电动自行车骑乘人员佩戴头盔情况展开了调查，并将获取的数据绘制成了如下图表．图1是2月5日—2月10日该路口骑乘人员头盔佩戴率折线统计图，图2是2025年2月9日该路口骑乘人员头盔佩戴情况的统计表：<br>2025年2月5日-10日骑乘人员头盔佩戴率折线统计图<br><img src=\"assets/images/ch12_2_1_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>2025年2月9日骑乘人员头盔佩戴情况统计表<br><table><tr><td><br></td><td>骑乘摩托车</td><td>骑乘电动自行车</td></tr><tr><td>戴头盔人数</td><td>27</td><td>72</td></tr><tr><td>不戴头盔人数</td><td>$m$</td><td>88</td></tr></table><br>（1）$m$=______________；<br>（2）小明依据此次调查数据，认为2月10日该地区全天电动自行车骑乘人员头盔佩戴率约为$47\\%$．你是否认同他的观点？请说明理由．<br>（3）统计发现每天同一时段，该路口电动自行车骑乘人员平均约为$180$人，小交警社团于2月11日在该路口同一时段给未佩戴头盔的电动自行车骑乘人员每人发放1份交通安全知识宣传单，根据以上统计信息，判断发放宣传单的份数可能是（     ）<br>A.180       B.126       C.92",
     "options": [],
     "answer": "（1）3<br>（2）不认同；<br>（3）C",
-    "analysis": "本题主要考查了折线统计图和统计表，样品所占百分比求样品总量，熟练掌握以上知识是解题的关键．<br>（1）先根据题意求解2025年2月9日骑乘摩托车人员总人数，再减去戴头盔人数$27$人即可求解．<br>（2）不认同，一个路口不能代表全区，数据比较少，不具有代表性．通过折线统计图中，摩托车和电动自行车骑乘人员佩戴头盔的百分比的变化情况，可以得出：电动自行车骑乘人员佩戴头盔情况进行宣传，毕竟这5天，其佩戴的百分比增长速度较慢．<br>（3）由题意得2025年2月10日骑乘电动自行车头盔未佩戴率为$53%=1-47%$，结合在2025年2月5日$-10$日骑乘电动自行车头盔未佩戴率逐步下降，骑乘电动自行车头盔未佩戴人数应小于：$180\\times 53%=95.4$，即发放宣传单的份数小于$95.4$，结合选项即可选出答案．",
-    "detail": "（1）解：由题意可得：2025年2月9日骑乘摩托车人员戴头盔人数$27$人，头盔佩戴率为$90%$，<br>∴2025年2月9日骑乘摩托车人员总人数为：$\\frac{27}{90%}=30$（人），<br>∴2025年2月9日骑乘摩托车人员中不戴头盔人数为：$30-27=3$（人），<br>∴$m=3$，<br>故答案为：$3$．<br>（2）解：不认同．理由：该调查仅是对某地区一个重要路口同一时段骑乘人员佩戴头盔情况进行的调查，样本范围有限且数据较少，不能代表全地区全天的情况，不具有代表性；<br>（3）解：由题意可得2025年2月10日骑乘电动自行车头盔佩戴率为$47%$，且在2025年2月5日$-10$日骑乘电动自行车头盔佩戴率逐步上升，<br>∴$2025$年$2$月$10$日骑乘电动自行车头盔未佩戴率为$1-47%=53%$，在$2025$年$2$月$5$日—$10$日骑乘电动自行车头盔未佩戴率逐步下降．<br>∴2月11日，当该路口电动自行车骑乘人员平均约为$180$人时，骑乘电动自行车头盔未佩戴人数应小于：$180\\times 53%=95.4$，<br>∴发放宣传单的份数小于$95.4$，<br>∴C选项符合要求，<br>故选：C．"
+    "analysis": "本题主要考查了折线统计图和统计表，样本所占百分比求样本总量，熟练掌握以上知识是解题的关键．<br>（1）先根据题意求解2025年2月9日骑乘摩托车人员总人数，再减去戴头盔人数$27$人即可求解．<br>（2）不认同，一个路口不能代表全区，数据比较少，不具有代表性．通过折线统计图中，摩托车和电动自行车骑乘人员佩戴头盔的百分比的变化情况，可以得出：电动自行车骑乘人员佩戴头盔情况进行宣传，毕竟这5天，其佩戴的百分比增长速度较慢．<br>（3）由题意得2025年2月10日骑乘电动自行车头盔未佩戴率为$53\\%=1-47\\%$，结合在2025年2月5日$-10$日骑乘电动自行车头盔未佩戴率逐步下降，骑乘电动自行车头盔未佩戴人数应小于：$180\\times 53\\%=95.4$，即发放宣传单的份数小于$95.4$，结合选项即可选出答案．",
+    "detail": "（1）解：由题意可得：2025年2月9日骑乘摩托车人员戴头盔人数$27$人，头盔佩戴率为$90\\%$，<br>∴2025年2月9日骑乘摩托车人员总人数为：$\\frac{27}{90\\%}=30$（人），<br>∴2025年2月9日骑乘摩托车人员中不戴头盔人数为：$30-27=3$（人），<br>∴$m=3$，<br>故答案为：$3$．<br>（2）解：不认同．理由：该调查仅是对某地区一个重要路口同一时段骑乘人员佩戴头盔情况进行的调查，样本范围有限且数据较少，不能代表全地区全天的情况，不具有代表性；<br>（3）解：由题意可得2025年2月10日骑乘电动自行车头盔佩戴率为$47\\%$，且在2025年2月5日$-10$日骑乘电动自行车头盔佩戴率逐步上升，<br>∴$2025$年$2$月$10$日骑乘电动自行车头盔未佩戴率为$1-47\\%=53\\%$，在$2025$年$2$月$5$日—$10$日骑乘电动自行车头盔未佩戴率逐步下降．<br>∴2月11日，当该路口电动自行车骑乘人员平均约为$180$人时，骑乘电动自行车头盔未佩戴人数应小于：$180\\times 53\\%=95.4$，<br>∴发放宣传单的份数小于$95.4$，<br>∴C选项符合要求，<br>故选：C．"
   },
   {
     "id": "ch12_2_2_b_q1",
@@ -175295,9 +175280,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "七年级（1）班40个学生某次数学测验成绩如下（单位：分）：<br>63   84   91   53   69   81   61   69   91   78<br>75   81   80   67   76   81   79   94   61   69<br>89   70   70   87   81   86   90   88   85   67<br>71   82   87   75   87   95   53   65   74   77<br>（1）请你将数学成绩以10分为组距分段，并用频数直方图表示；<br>（2）请你帮老师计算一下这次数学考试的及格率（60分以上含60分为及格）及优秀率（90分以上含90分为优秀）；<br>（3）请说明哪个分数段的学生最多？哪个分数段的学生最少？",
     "options": [],
-    "answer": "（1）<br>画出直方图如图：<br><img src=\"assets/images/ch12_2_2_b_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）及格率：$95%$；优秀率：$12.5%$<br>（3）$79.5~89.5$分数段的人数最多，$49.5~59.5$分数段的人数最少",
+    "answer": "（1）<br>画出直方图如图：<br><img src=\"assets/images/ch12_2_2_b_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）及格率：$95\\%$；优秀率：$12.5\\%$<br>（3）$79.5\\sim 89.5$分数段的人数最多，$49.5\\sim 59.5$分数段的人数最少",
     "analysis": "本题考查直方图，正确的画出直方图，是解题的关键：<br>（1）利用最大值减去最小值，再除以组距，求出组数，画出直方图即可；<br>（2）利用频数除以总数，求出及格率和优秀率即可；<br>（3）直接根据直方图进行判断即可．",
-    "detail": "（1）解：由题意，组数=$\\frac{95-53}{10}=4.2$，<br>∴应分为$5$组，列表如下：<br><table><tr><td>分数段</td><td>49.5-59.5</td><td>59.5-69.5</td><td>69.5-79.5</td><td>79.5-89.5</td><td>89.5-99.5</td></tr><tr><td>划记</td><td><img src=\"assets/images/ch12_2_2_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td><img src=\"assets/images/ch12_2_2_b_q4_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>正正</td><td><img src=\"assets/images/ch12_2_2_b_q4_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>正</td></tr><tr><td>频数</td><td>2</td><td>9</td><td>10</td><td>14</td><td>5</td></tr></table><br>（2）由图可知：及格率为：$\\frac{40-2}{40}\\times 100%=95%$；优秀率为：$\\frac{5}{40}\\times 100%=12.5%$；<br>答：及格率为：$95%$，优秀率为：$12.5%$；<br>（3）由图可知：$79.5~89.5$分数段的人数最多，$49.5~59.5$分数段的人数最少．"
+    "detail": "（1）解：由题意，组数=$\\frac{95-53}{10}=4.2$，<br>∴应分为$5$组，列表如下：<br><table><tr><td>分数段</td><td>49.5-59.5</td><td>59.5-69.5</td><td>69.5-79.5</td><td>79.5-89.5</td><td>89.5-99.5</td></tr><tr><td>划记</td><td><img src=\"assets/images/ch12_2_2_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td><img src=\"assets/images/ch12_2_2_b_q4_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>正正</td><td><img src=\"assets/images/ch12_2_2_b_q4_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>正</td></tr><tr><td>频数</td><td>2</td><td>9</td><td>10</td><td>14</td><td>5</td></tr></table><br>（2）由图可知：及格率为：$\\frac{40-2}{40}\\times 100\\%=95\\%$；优秀率为：$\\frac{5}{40}\\times 100\\%=12.5\\%$；<br>答：及格率为：$95\\%$，优秀率为：$12.5\\%$；<br>（3）由图可知：$79.5\\sim 89.5$分数段的人数最多，$49.5\\sim 59.5$分数段的人数最少．"
   },
   {
     "id": "ch12_2_2_b_q5",
@@ -175332,7 +175317,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "频数分布表、根据数据描述求频数",
     "chapter": "12.2.2 直方图",
-    "stem": "将50个数据分成五组，编成组号为①~⑤的五个组，频数分布如下表：<br><table><tr><td>组号</td><td>①</td><td>②</td><td>③</td><td>④</td><td>⑤</td></tr><tr><td>频数</td><td>$^{6}$</td><td></td><td>10</td><td>12</td><td>11</td></tr></table><br>那么第②组的频数为（ ）",
+    "stem": "将50个数据分成五组，编成组号为①~⑤的五个组，频数分布如下表：<br><table><tr><td>组号</td><td>①</td><td>②</td><td>③</td><td>④</td><td>⑤</td></tr><tr><td>频数</td><td>6</td><td></td><td>10</td><td>12</td><td>11</td></tr></table><br>那么第②组的频数为（ ）",
     "options": [
       "A. 11",
       "B. 22",
@@ -175356,14 +175341,14 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "A班学生参加“垃圾分类知识”竞赛，已知竞赛得分都是整数，竞赛成绩的频数分布直方图如图所示，那么成绩高于60分的学生占A班参赛人数的百分比为（     ）<br><img src=\"assets/images/ch12_2_2_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $77.5%$",
-      "B. $85%$",
-      "C. $90%$",
-      "D. $95%$"
+      "A. $77.5\\%$",
+      "B. $85\\%$",
+      "C. $90\\%$",
+      "D. $95\\%$"
     ],
     "answer": "A",
     "analysis": "本题考查频数（率）直方图，解答本题的关键是明确题意，利用数形结合的思想解答．<br>根据频数直方图中的数据可以求得成绩高于60分的学生占A班参赛人数的百分率，本题得以解决．",
-    "detail": "解：$\\frac{8+8+9+6}{3+6+8+8+9+6}\\times 100%=77.5%$，<br>即成绩高于60分的学生占A班参赛人数的百分比为$77.5%$．<br>故选：A．"
+    "detail": "解：$\\frac{8+8+9+6}{3+6+8+8+9+6}\\times 100\\%=77.5\\%$，<br>即成绩高于60分的学生占A班参赛人数的百分比为$77.5\\%$．<br>故选：A．"
   },
   {
     "id": "ch12_2_2_b_q8",
@@ -175376,11 +175361,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "根据数据描述求频数",
     "chapter": "12.2.2 直方图",
-    "stem": "某次数学测试后，$70\\sim 80$分这组人数占全班总人数的$20%$，若全班有50人，则该组的频数为 ______ ．",
+    "stem": "某次数学测试后，$70\\sim 80$分这组人数占全班总人数的$20\\%$，若全班有50人，则该组的频数为 ______ ．",
     "options": [],
     "answer": "10",
     "analysis": "本题考查的是求解频数，根据总数乘以小组的频率可得小组的频数即可解答．",
-    "detail": "解：由题意可得：$50\\times 20%=10$（人）．<br>故答案为：10．"
+    "detail": "解：由题意可得：$50\\times 20\\%=10$（人）．<br>故答案为：10．"
   },
   {
     "id": "ch12_2_2_b_q9",
@@ -175397,7 +175382,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "48",
     "analysis": "本题中考查了数据的频率，先根据表格可得视力正常的人数，再运用视力正常的人数÷全班人数即可求解．",
-    "detail": "解：根据表格可得视力正常的人数为$8+10+6=24$，<br>∴视力正常的人数占全班人数比例为$24\\div 50\\times 100%=48%$．<br>故答案为：48．"
+    "detail": "解：根据表格可得视力正常的人数为$8+10+6=24$，<br>∴视力正常的人数占全班人数比例为$24\\div 50\\times 100\\%=48\\%$．<br>故答案为：48．"
   },
   {
     "id": "ch12_2_2_b_q10",
@@ -175446,9 +175431,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "劳动教育是推进学校教育高质量发展的重要举措，也是培养全面发展的人的重要途径之一．它的实施需要学校、家庭与社会协同推进，阳光中学为了解学生每周做家务劳动的时间，从全体学生中随机抽取了20名同学，统计了他们每周做家务的时间（单位：h），整理如下：<br>0.8，1.2，1.3，1.5，1.5，1.9，2，2.5，2.6，3.2，3.4，3.6，3.6，3.8，4，4，4.2，5.2，6.2，6.5<br>频数分布表<br><table><tr><td>劳动时间分组</td><td>频数</td></tr><tr><td>$0\\le x\\lt 2$</td><td>6</td></tr><tr><td>$2\\le x\\lt 4$</td><td>a</td></tr><tr><td>$4\\le x\\lt 6$</td><td>4</td></tr><tr><td>$6\\le x\\lt 8$</td><td>b</td></tr></table><br><img src=\"assets/images/ch12_2_2_b_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据提供的信息，完成下面各题．<br>（1）频数分布表中，$a$=______，$b$=______．补全频数分布直方图．<br>（2）该频数分布表中的组距是多少？<br>（3）调查的学生中，每周劳动时间在哪个范围的学生最多？这个范围的学生占抽取总人数的百分之几？",
     "options": [],
-    "answer": "（1）8；2；<br>补全频数分布直方图，如图所示：<br><img src=\"assets/images/ch12_2_2_b_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）2<br>（3）$2\\le x\\lt 4$；$40%$",
+    "answer": "（1）8；2；<br>补全频数分布直方图，如图所示：<br><img src=\"assets/images/ch12_2_2_b_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）2<br>（3）$2\\le x\\lt 4$；$40\\%$",
     "analysis": "本题主要考查频数分布表、频数分布直方图和利用统计图获取信息的能力．熟练掌握频数分布直方图和频数分布表的特点是解题的关键．<br>（1）根据给出的数据先得出a、b的值，然后补全频数分布直方图即可；<br>（2）根据以上表格数据即可得出频数分布表中的组距；<br>（3）根据频数分布表中的数据可得每周劳动时间在哪个范围的学生最多，然后求出百分比即可．",
-    "detail": "（1）解：$2\\le x\\lt 4$的学生人数为8人，即$a=8$；<br>$6\\le x\\lt 8$的学生人数为2人，即$b=2$；<br>（2）解：根据频数分布表可知：该频数分布表中的组距是2；<br>（3）解：根据频数分布表可知：调查的学生中，每周劳动时间在$2\\le x\\lt 4$的范围内的学生最多，这个范围的学生占抽取总人数的百分为：<br>$\\frac{8}{20}\\times 100%=40%$．"
+    "detail": "（1）解：$2\\le x\\lt 4$的学生人数为8人，即$a=8$；<br>$6\\le x\\lt 8$的学生人数为2人，即$b=2$；<br>（2）解：根据频数分布表可知：该频数分布表中的组距是2；<br>（3）解：根据频数分布表可知：调查的学生中，每周劳动时间在$2\\le x\\lt 4$的范围内的学生最多，这个范围的学生占抽取总人数的百分比为：<br>$\\frac{8}{20}\\times 100\\%=40\\%$．"
   },
   {
     "id": "ch12_2_2_b_q13",
@@ -175461,7 +175446,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "频数分布表、根据数据描述求频数、根据数据描述求频率",
     "chapter": "12.2.2 直方图",
-    "stem": "小华统计了他家1月份打电话的次数及通话时间，并列出频数分数布表：<br><table><tr><td>通话时间$x/min$</td><td>频数（通话次数）</td></tr><tr><td>$0\\lt x\\le 5$</td><td>24</td></tr><tr><td>$5\\lt x\\le 10$</td><td>16</td></tr><tr><td>$10\\lt x\\le 15$</td><td>8</td></tr><tr><td>$15\\lt x\\le 20$</td><td>10</td></tr><tr><td>$20\\lt x\\le 25$</td><td>16</td></tr></table><br>（1）小华家1月份一共打了多少次电话？<br>（2）求通话时间不超过15$min$的频率．",
+    "stem": "小华统计了他家1月份打电话的次数及通话时间，并列出频数分布表：<br><table><tr><td>通话时间$x/min$</td><td>频数（通话次数）</td></tr><tr><td>$0\\lt x\\le 5$</td><td>24</td></tr><tr><td>$5\\lt x\\le 10$</td><td>16</td></tr><tr><td>$10\\lt x\\le 15$</td><td>8</td></tr><tr><td>$15\\lt x\\le 20$</td><td>10</td></tr><tr><td>$20\\lt x\\le 25$</td><td>16</td></tr></table><br>（1）小华家1月份一共打了多少次电话？<br>（2）求通话时间不超过15$min$的频率．",
     "options": [],
     "answer": "（1）74次<br>（2）$\\frac{24}{37}$",
     "analysis": "（1）根据表格将通话次数相加即可；<br>（2）利用频率的计算公式$P=\\frac{m}{n}$进行计算即可．",
@@ -175482,7 +175467,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）50人；（2）0.08，4人；（3）90%",
     "analysis": "（1）根据频率=频数$\\div$数据总和计算；<br>（2）根据各组的频率的和是1，即可求解；<br>（3）根据各组的频率的和是1，求得第四组的频率，第三组与第四组频率的和即为所求．",
-    "detail": "解：（1）由题意可知：本次测试中抽取的学生有$3\\div 0.06=50$人；<br>（2）分数在$89.5~100.5$这一组的频率是$1-0.04-0.06-0.82=0.08$，则频数为$50\\times 0.08=4$人；<br>（3）成绩在80分以上（含80分）的频率为$0.82+0.08=0.9$，则优秀率为$90%$．"
+    "detail": "解：（1）由题意可知：本次测试中抽取的学生有$3\\div 0.06=50$人；<br>（2）分数在$89.5\\sim 100.5$这一组的频率是$1-0.04-0.06-0.82=0.08$，则频数为$50\\times 0.08=4$人；<br>（3）成绩在80分以上（含80分）的频率为$0.82+0.08=0.9$，则优秀率为$90\\%$．"
   },
   {
     "id": "ch12_2_2_b_q15",
@@ -175526,7 +175511,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题主要考查了频数分布直方图，折线统计图，用第1个月的优秀人数除以对应的优秀率可求出参加模拟测试的学生人数，据此可判断A；分别求出第2个月，第3个月，第4个月优秀率的增长情况即可判断B；根据折线统计图即可判断C；用500乘以第4个月的优秀率即可求出第4个月测试成绩“优秀”的学生人数，据此可判断D．",
-    "detail": "解：$10\\div 2%=500$名，<br>∴共有500名学生参加模拟测试，故A结论正确，不符合题意；<br>∵$10%-2%=8%\\gt 17%-13%=4%\\gt 13%-10%=3%$，<br>∴第2个月增长的“优秀”人数最多，故B结论正确，不符合题意；<br>由折线统计图可知从第1个月到第4个月，测试成绩“优秀”的学生人数在总人数中的占比逐渐增长，故C结论正确，不符合题意；<br>$500\\times 17%=85$人，<br>∴第4个月测试成绩“优秀”的学生人数达到85人，故D结论错误，符合题意；<br>故选：D．"
+    "detail": "解：$10\\div 2\\%=500$名，<br>∴共有500名学生参加模拟测试，故A结论正确，不符合题意；<br>∵$10\\%-2\\%=8\\%\\gt 17\\%-13\\%=4\\%\\gt 13\\%-10\\%=3\\%$，<br>∴第2个月增长的“优秀”人数最多，故B结论正确，不符合题意；<br>由折线统计图可知从第1个月到第4个月，测试成绩“优秀”的学生人数在总人数中的占比逐渐增长，故C结论正确，不符合题意；<br>$500\\times 17\\%=85$人，<br>∴第4个月测试成绩“优秀”的学生人数达到85人，故D结论错误，符合题意；<br>故选：D．"
   },
   {
     "id": "ch12_2_2_b_q17",
@@ -175539,7 +175524,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "频数分布直方图",
     "chapter": "12.2.2 直方图",
-    "stem": "为保护人类赖以生存的生态环境，我国将每年的3月12日定为中国植树节．在植树节当天，某校组织各班级进行植树活动，活动结束后统计了所有班级每班种植树木的数量$x$（棵），按照$20\\le x$<$25,25\\le x\\lt 30,30\\le x\\lt 35,35\\le x\\lt 40,40\\le x\\lt 45$的分组绘制了如图所示的频数分布直方图，根据统计结果，下列说法错误的是（　　）<br><img src=\"assets/images/ch12_2_2_b_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "为保护人类赖以生存的生态环境，我国将每年的3月12日定为中国植树节．在植树节当天，某校组织各班级进行植树活动，活动结束后统计了所有班级每班种植树木的数量$x$（棵），按照$20\\le x\\lt 25,25\\le x\\lt 30,30\\le x\\lt 35,35\\le x\\lt 40,40\\le x\\lt 45$的分组绘制了如图所示的频数分布直方图，根据统计结果，下列说法错误的是（　　）<br><img src=\"assets/images/ch12_2_2_b_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 共有24个班级参加此次植树活动",
       "B. 种植树木的数量在$30\\le x\\lt 35$这一组的班级个数最多",
@@ -175561,11 +175546,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "频数分布表、根据数据填写频数、频率统计表",
     "chapter": "12.2.2 直方图",
-    "stem": "下表是某学校七年级$100$名学生体育成绩统计表：（满分：$100$分）<br><table><tr><td>分数段（分）</td><td>频数（人）</td><td>百分比</td></tr><tr><td>$51\\le x\\lt 61$</td><td>$a$</td><td>$10%$</td></tr><tr><td>$61\\le x\\lt 71$</td><td>$18$</td><td>$18%$</td></tr><tr><td>$71\\le x\\lt 81$</td><td>$b$</td><td>$c$</td></tr><tr><td>$81\\le x\\lt 91$</td><td>$35$</td><td>$35%$</td></tr><tr><td>$91\\le x\\lt 100$</td><td>$12$</td><td>$12%$</td></tr></table><br>则表中$a$= ______ ，$b$= ______ ，$c$= ______ ．",
+    "stem": "下表是某学校七年级$100$名学生体育成绩统计表：（满分：$100$分）<br><table><tr><td>分数段（分）</td><td>频数（人）</td><td>百分比</td></tr><tr><td>$51\\le x\\lt 61$</td><td>$a$</td><td>$10\\%$</td></tr><tr><td>$61\\le x\\lt 71$</td><td>$18$</td><td>$18\\%$</td></tr><tr><td>$71\\le x\\lt 81$</td><td>$b$</td><td>$c$</td></tr><tr><td>$81\\le x\\lt 91$</td><td>$35$</td><td>$35\\%$</td></tr><tr><td>$91\\le x\\lt 100$</td><td>$12$</td><td>$12\\%$</td></tr></table><br>则表中$a$= ______ ，$b$= ______ ，$c$= ______ ．",
     "options": [],
-    "answer": "$10$ $25$ $25%$",
-    "analysis": "①根据分数段$51\\le x\\lt 61$的百分数为$10%$，再用七年级学生总人数$100$人乘以该分数段的人数即可；②根据频数分布表可知分数段$51\\le x\\lt 61$人数为$10$人，分数段$61\\le x\\lt 71$的人数为$18$人，分数段$81\\le x\\lt 91$的人数为$35$人，分数段$91\\le x\\lt 100$的人数为$12$人，再用七年级总人数减去各分数段的人数即可；③根据分数段$71\\le x\\lt 81$的人数为$25$人，再用七年级总人数除以该分数段的人数即可．",
-    "detail": "解：∵分数段$51\\le x\\lt 61$的百分数为$10%$，七年级学生总人数为$100$人，<br>∴$a=100\\times 10%=10$（人），<br>∵分数段$51\\le x\\lt 61$人数为$10$人，分数段$61\\le x\\lt 71$的人数为$18$人，分数段$81\\le x\\lt 91$的人数为$35$人，分数段$91\\le x\\lt 100$的人数为$12$人，<br>∴分数段$71\\le x\\lt 81$的人数$b=100-10-18-35-12=25$（人），<br>∴$c=\\frac{25}{100}\\times 100%=25%$，<br>故答案为：$10$，$25$，$25%$．"
+    "answer": "$10$；$25$；$25\\%$",
+    "analysis": "①根据分数段$51\\le x\\lt 61$的百分数为$10\\%$，再用七年级学生总人数$100$人乘以该分数段所占的百分比即可；②根据频数分布表可知分数段$51\\le x\\lt 61$人数为$10$人，分数段$61\\le x\\lt 71$的人数为$18$人，分数段$81\\le x\\lt 91$的人数为$35$人，分数段$91\\le x\\lt 100$的人数为$12$人，再用七年级总人数减去各分数段的人数即可；③根据分数段$71\\le x\\lt 81$的人数为$25$人，再用该分数段的人数除以七年级总人数并乘以$100\\%$即可．",
+    "detail": "解：∵分数段$51\\le x\\lt 61$的百分数为$10\\%$，七年级学生总人数为$100$人，<br>∴$a=100\\times 10\\%=10$（人），<br>∵分数段$51\\le x\\lt 61$人数为$10$人，分数段$61\\le x\\lt 71$的人数为$18$人，分数段$81\\le x\\lt 91$的人数为$35$人，分数段$91\\le x\\lt 100$的人数为$12$人，<br>∴分数段$71\\le x\\lt 81$的人数$b=100-10-18-35-12=25$（人），<br>∴$c=\\frac{25}{100}\\times 100\\%=25\\%$，<br>故答案为：$10$，$25$，$25\\%$．"
   },
   {
     "id": "ch12_2_2_b_q19",
@@ -175578,11 +175563,11 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "频数分布直方图",
     "chapter": "12.2.2 直方图",
-    "stem": "某校学生“亚运知识”竞赛成绩的频数分布直方图（每一组含前一个边界值）如图所示，期中成绩在$80$分以上的学生有 ______ 人．<br>某校学生“亚运知识”竞赛成绩的频数直方图<br><img src=\"assets/images/ch12_2_2_b_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "某校学生“亚运知识”竞赛成绩的频数分布直方图（每一组含前一个边界值）如图所示，其中成绩在$80$分以上的学生有 ______ 人．<br>某校学生“亚运知识”竞赛成绩的频数直方图<br><img src=\"assets/images/ch12_2_2_b_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$140$",
     "analysis": "本题考查了频数分布直方图，根据频数分布直方图即可求解，能从统计图获取信息是解题的关键．",
-    "detail": "解：由频数分布直方图可得，期中成绩在$80$分以上的学生有$80+60=140$人，<br>故答案为：$140$．"
+    "detail": "解：由频数分布直方图可得，其中成绩在$80$分以上的学生有$80+60=140$人，<br>故答案为：$140$．"
   },
   {
     "id": "ch12_2_2_b_q20",
@@ -175597,9 +175582,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "某校从参加计算机测试的学生中抽取了60名学生的成绩(40～100分)进行分析，并将其分成了六段后绘制成如图所示的频数分布直方图(其中70～80分数段因故看不清)．若60分以上(含60分)为及格，试根据图中信息来估计这次测试的及格率为 ______ ．<br><img src=\"assets/images/ch12_2_2_b_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$75%$",
+    "answer": "$75\\%$",
     "analysis": "本题考查直方图，利用频率等于频数除以总数，求出不及格率，再用1减去不及格率，进行求解即可．",
-    "detail": "解：由题意，得：$1-\\frac{6+9}{60}=\\frac{3}{4}=75%$；<br>故答案为：$75%$．"
+    "detail": "解：由题意，得：$1-\\frac{6+9}{60}=\\frac{3}{4}=75\\%$；<br>故答案为：$75\\%$．"
   },
   {
     "id": "ch12_2_2_b_q21",
@@ -175614,7 +175599,7 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "某校九年级学生参加了中考体育考试．为了了解该校九年级（1）班同学的中考体育成绩情况，对全班学生的中考体育成绩进行了统计，并绘制出以下不完整的频数分布表（如表）和扇形统计图（如图），根据图表中的信息解答下列问题：<br><table><tr><td>分组</td><td>分数段（分）</td><td>频数</td></tr><tr><td>A</td><td>36≤x＜41</td><td>2</td></tr><tr><td>B</td><td>41≤x＜46</td><td>5</td></tr><tr><td>C</td><td>46≤x＜51</td><td>15</td></tr><tr><td>D</td><td>51≤x＜56</td><td>m</td></tr><tr><td>E</td><td>56≤x＜61</td><td>10</td></tr></table><br><img src=\"assets/images/ch12_2_2_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）m的值为 ______ ；<br>（2）该班学生中考体育成绩的中位数落在 ______ 组；（在A、B、C、D、E中选出正确答案填在横线上）<br>（3）该班中考体育成绩满分共有3人，其中男生2人，女生1人，现需从这3人中随机选取2人到八年级进行经验交流，请用“列表法”或“画树状图法”求出恰好选到一男一女的概率．",
     "options": [],
-    "answer": "（1）18；<br>（2）D组；<br>（3）作图见解析",
+    "answer": "（1）18；<br>（2）D组；<br>（3）$\\frac{2}{3}$（作图见解析）",
     "analysis": "（1）利用C分数段所占比例以及其频数求出总数即可，进而得出m的值；<br>（2）利用中位数的定义得出中位数的位置；<br>（3）利用列表或画树状图列举出所有的可能，再根据概率公式计算即可得解．",
     "detail": "解：（1）由题意可得：全班学生人数：15÷30%＝50（人）；<br>m＝50﹣2﹣5﹣15﹣10＝18（人）；<br>故答案为：18；<br>（2）∵全班学生人数有50人，<br>∴第25和第26个数据的平均数是中位数，<br>∴中位数落在51﹣56分数段，<br>∴落在D段<br>故答案为：D；<br>（3）如图所示：将男生分别标记为A$_{1}$，A$_{2}$，女生标记为B$_{1}$，<br><table><tr><td><br></td><td>A$_{1}$</td><td>A$_{2}$</td><td>B$_{1}$</td></tr><tr><td>A$_{1}$</td><td><br></td><td>（A$_{1}$，A$_{2}$）</td><td>（A$_{1}$，B$_{1}$）</td></tr><tr><td>A$_{2}$</td><td>（A$_{2}$，A$_{1}$）</td><td><br></td><td>（A$_{2}$，B$_{1}$）</td></tr><tr><td>B$_{1}$</td><td>（B$_{1}$，A$_{1}$）</td><td>（B$_{1}$，A$_{2}$）</td><td><br></td></tr></table><br>∵共有6种等情况数，<br>∴恰好选到一男一女的概率是＝$\\frac{4}{6}$＝$\\frac{2}{3}$．"
   },
@@ -175631,9 +175616,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "某商场设立了一个可以自由转动的转盘（如图），并规定：顾客购物30元以上就能获得1次转动转盘的机会，当转盘停止时，指针落在哪个区域就可以获得相应的奖品，下表是活动进行中的一组统计数据：<br><table><tr><td>转动转盘的次数n</td><td>100</td><td>150</td><td>200</td><td>500</td><td>800</td><td>1000</td></tr><tr><td>落在“铅笔”区域的次数m</td><td>68</td><td>111</td><td>136</td><td>345</td><td>564</td><td>701</td></tr><tr><td>落在“铅笔”区域的频率$\\frac{m}{n}$</td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td></tr></table><br><img src=\"assets/images/ch12_2_2_b_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）计算并完成表格（精确到0.01）；<br>（2）请估计：当n很大时，指针落在“铅笔”区域的频率将会接近多少？<br>（3）转动该转盘1次，获得铅笔的概率约是多少？<br>（4）在该转盘中，标有“铅笔”区域的扇形的圆心角大约是多少度？",
     "options": [],
-    "answer": "（1）0.68，0.74，0.68，0.69，0.68，0.70<br>（2）0.70<br>（3）0.7<br>（4）$252^\\circ$",
-    "analysis": "本题主要考查的是利用频率估计概率的知识．大量反复试验下频率趋于某个稳定值，则这个稳定值即为概率．此外，在解答问题（3）时，还用到了有关扇形统计图的知识．<br>（1）根据频率的算法：频率=频数总数可得各个频率，据此填空即可；<br>（2）根据频率最大的求解即可；<br>（3）利用频率估计概率求解看；<br>（4）根据扇形图中，每部分占总体的百分比等于该部分所对应的扇形圆心角的度数与360°的比计算即可．",
-    "detail": "（1）<br><table><tr><td>转动转盘的次数n</td><td>100</td><td>150</td><td>200</td><td>500</td><td>800</td><td>1000</td></tr><tr><td>落在“铅笔”区域的次数m</td><td>68</td><td>111</td><td>136</td><td>345</td><td>546</td><td>701</td></tr><tr><td>落在“铅笔”区域的频率$\\frac{m}{n}$</td><td>0.68</td><td>0.74</td><td>0.68</td><td>0.69</td><td>0.705</td><td>0.701</td></tr></table><br>（2）当n很大时，落在“铅笔”区域的频率将会接近0.70；<br>（3）转动该转盘1次，获得铅笔的概率约是0.7；<br>（4）扇形的圆心角约是$0.7\\times 360^\\circ=252^\\circ$．"
+    "answer": "（1）0.68，0.74，0.68，0.69，0.71，0.70<br>（2）0.70<br>（3）0.7<br>（4）$252^\\circ$",
+    "analysis": "本题主要考查的是利用频率估计概率的知识．大量反复试验下频率趋于某个稳定值，则这个稳定值即为概率．此外，在解答问题（3）时，还用到了有关扇形统计图的知识．<br>（1）根据频率的算法：频率=频数÷总数可得各个频率，据此填空即可；<br>（2）根据大量重复试验下频率趋于稳定的数值求解即可；<br>（3）利用频率估计概率求解即可；<br>（4）根据扇形图中，每部分占总体的百分比等于该部分所对应的扇形圆心角的度数与360°的比计算即可．",
+    "detail": "（1）<br><table><tr><td>转动转盘的次数n</td><td>100</td><td>150</td><td>200</td><td>500</td><td>800</td><td>1000</td></tr><tr><td>落在“铅笔”区域的次数m</td><td>68</td><td>111</td><td>136</td><td>345</td><td>564</td><td>701</td></tr><tr><td>落在“铅笔”区域的频率$\\frac{m}{n}$</td><td>0.68</td><td>0.74</td><td>0.68</td><td>0.69</td><td>0.71</td><td>0.70</td></tr></table><br>（2）当n很大时，落在“铅笔”区域的频率将会接近0.70；<br>（3）转动该转盘1次，获得铅笔的概率约是0.7；<br>（4）扇形的圆心角约是$0.7\\times 360^\\circ=252^\\circ$．"
   },
   {
     "id": "ch12_2_2_b_q23",
@@ -175646,11 +175631,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "求扇形统计图的圆心角、频数分布表、频数分布直方图",
     "chapter": "12.2.2 直方图",
-    "stem": "某校举行了水资源保护知识竞赛，为了了解本次知识竞赛成绩情况，从参赛学生中组机抽取了若干名学生的初赛成绩进行统计，得到如下两幅不完整的统计图表．<br><table><tr><td>成绩x/分</td><td>频数</td><td>百分数</td></tr><tr><td>$60\\le x\\lt 70$</td><td>15</td><td>$10%$</td></tr><tr><td>$70\\le x\\lt 80$</td><td>a</td><td>$20%$</td></tr><tr><td>$80\\le x\\lt 90$</td><td>60</td><td>$40%$</td></tr><tr><td>$90\\le x\\lt 100$</td><td>45</td><td>b</td></tr></table><br><img src=\"assets/images/ch12_2_2_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求抽取的学生总人数和表中a，b的值；<br>（2）请补全频数分布直方图；<br>（3）将抽取的学生的竞赛成绩绘制成扇形统计图，若将成绩为$70\\le x\\lt 90$的学生评为“良好”，求被评为“良好”的学生所在扇形圆心角的度数．",
+    "stem": "某校举行了水资源保护知识竞赛，为了了解本次知识竞赛成绩情况，从参赛学生中随机抽取了若干名学生的初赛成绩进行统计，得到如下两幅不完整的统计图表．<br><table><tr><td>成绩x/分</td><td>频数</td><td>百分数</td></tr><tr><td>$60\\le x\\lt 70$</td><td>15</td><td>$10\\%$</td></tr><tr><td>$70\\le x\\lt 80$</td><td>a</td><td>$20\\%$</td></tr><tr><td>$80\\le x\\lt 90$</td><td>60</td><td>$40\\%$</td></tr><tr><td>$90\\le x\\lt 100$</td><td>45</td><td>b</td></tr></table><br><img src=\"assets/images/ch12_2_2_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求抽取的学生总人数和表中a，b的值；<br>（2）请补全频数分布直方图；<br>（3）将抽取的学生的竞赛成绩绘制成扇形统计图，若将成绩为$70\\le x\\lt 90$的学生评为“良好”，求被评为“良好”的学生所在扇形圆心角的度数．",
     "options": [],
-    "answer": "（1）150 人，30，$30%$<br>（2）作图见解析<br>（3）$216^\\circ$",
+    "answer": "（1）150 人，30，$30\\%$<br>（2）作图见解析<br>（3）$216^\\circ$",
     "analysis": "此题考查了频数分布直方图、频数、扇形统计图的圆心角等知识，准确计算是关键．<br>（1）用第一组的频数除以所占百分数得出抽取的总人数，再根据抽取的总人数与各组频数及百分数的关系求出a、b即可解答；<br>（2）由（1）中a的值，补全频数分布直方图即可；<br>（3）用$360^\\circ$乘以被评为“良好”的学生数所占的百分比即可解答．",
-    "detail": "（1）解：抽取的学生总人数为$15\\div 10%=150$（人）．<br>$a=150\\times 20%=30$，<br>$b=45\\div 150\\times 100%=30%$，<br>（2）<br>补全频数分布直方图如下．<br><img src=\"assets/images/ch12_2_2_b_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：被评为“良好”的学生所在扇形圆心角的度数为$360^\\circ\\times \\frac{30+60}{150}=216^\\circ$．"
+    "detail": "（1）解：抽取的学生总人数为$15\\div 10\\%=150$（人）．<br>$a=150\\times 20\\%=30$，<br>$b=45\\div 150\\times 100\\%=30\\%$，<br>（2）<br>补全频数分布直方图如下．<br><img src=\"assets/images/ch12_2_2_b_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：被评为“良好”的学生所在扇形圆心角的度数为$360^\\circ\\times \\frac{30+60}{150}=216^\\circ$．"
   },
   {
     "id": "ch12_2_2_g_q1",
@@ -175721,9 +175706,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "某农科所为了考察某种水稻穗长的分布情况，在一块试验田里随机抽取了50个谷穗作为样本，量得它们的长度（单位：cm）．对样本数据适当分组后，列出了如下频数分布表：<br><table><tr><td>穗长</td><td>$4.5\\le x\\lt 5$</td><td>$5\\le x\\lt 5.5$</td><td>$5.5\\le x\\lt 6$</td><td>$6\\le x\\lt 6.5$</td><td>$6.5\\le x\\lt 7$</td><td>$7\\le x\\lt 7.5$</td></tr><tr><td>频数</td><td>4</td><td>8</td><td>12</td><td>13</td><td>10</td><td>3</td></tr></table><br>（1）分组的组距是________，组数是________；<br>（2）估计这块试验田里穗长在$5.5\\le x\\lt 7$范围内的谷穗所占的百分比．",
     "options": [],
-    "answer": "（1）0.5，6<br>（2）$70%$",
+    "answer": "（1）0.5，6<br>（2）$70\\%$",
     "analysis": "此题主要考查了利用频数分布表获取正确信息，结合图表正确得出各组数据是解决问题的关键．<br>（1）根据组距和组数的概念求解即可；<br>（2）根据试验田里穗长在$5.5\\le x\\lt 7$范围内的谷穗频数，即可得出所占的百分比．",
-    "detail": "（1）∵$5-4.5=0.5$<br>∴分组的组距是0.5，组数是6；<br>（2）$\\frac{12+13+10}{50}\\times 100%=0.7=70%$<br>∴这块试验田里穗长在$5.5\\le x\\lt 7$范围内的谷穗所占的百分比为$70%$．"
+    "detail": "（1）∵$5-4.5=0.5$<br>∴分组的组距是0.5，组数是6；<br>（2）$\\frac{12+13+10}{50}\\times 100\\%=0.7=70\\%$<br>∴这块试验田里穗长在$5.5\\le x\\lt 7$范围内的谷穗所占的百分比为$70\\%$．"
   },
   {
     "id": "ch12_2_2_g_q5",
@@ -175739,7 +175724,7 @@ window.QUESTION_BANK = [
     "stem": "为了参加全校各年级之间的广播操比赛，七年级准备从63名同学中挑选身高差不多的40名同学参加比赛．为此收集到这63名同学的身高（单位：cm），并绘制了频数分布表和频数分布直方图．<br><table><tr><td>身高分组</td><td>频数</td></tr><tr><td>$149\\le x\\lt 153$<br></td><td>2</td></tr><tr><td>$153\\le x\\lt 157$<br></td><td>a</td></tr><tr><td>$157\\le x\\lt 161$<br></td><td>23</td></tr><tr><td>$161\\le x\\lt 165$<br></td><td>13</td></tr><tr><td>$165\\le x\\lt 169$<br></td><td>9</td></tr><tr><td>$169\\le x\\lt 173$<br></td><td>3</td></tr></table><br><img src=\"assets/images/ch12_2_2_g_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">      <br>根据以上信息，解答下列问题：<br>（1）请根据题中已有信息写出a的值，并补全频数分布直方图；<br>（2）此绘制选择的组距为______；<br>（3）体育委员认为依据此频数分布直方图不能很好地解决这个问题，请你分析他的理由，并写出如何调整可能会更好．",
     "options": [],
     "answer": "（1）13，<br>作图如下；<br><img src=\"assets/images/ch12_2_2_g_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）4<br>（3）见解析",
-    "analysis": "（1）直接把总人数减去其余身高段的人数即可求出a，根据该身高段的人数即可补全图形；<br>（2）根据组距的定义，将最大值减去最小值的整数部分加1即可求解；<br>（3）根据频数分布直方图的信息进行判断和按照画图要求重新设计即可．",
+    "analysis": "（1）直接把总人数减去其余身高段的人数即可求出a，根据该身高段的人数即可补全图形；<br>（2）根据组距的定义，用相邻两组边界值之差（如$153-149=4$）即可求解；<br>（3）根据频数分布直方图的信息进行判断和按照画图要求重新设计即可．",
     "detail": "（1）解：$a=63-2-23-13-9-3=13$（人）<br>（2）$153-149=4$；<br>故答案为4．<br>（3）<br>∵身高为$157-161$的人数最多，为23人，<br>而身高为$153-157$和$161-165$的人数一样多，都为13人，<br>∴该图不能清晰的得出身高差不多的40名同学的身高分布，<br>∴此频数分布直方图不能很好地解决这个问题，<br>调整方案：应重新分5组，组距为5或6，这样可以保证中间数据尽可能的集中，更容易确定身高差不多的40名同学的身高分布．"
   },
   {
@@ -175775,7 +175760,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据数据描述求频数、根据数据描述求频率",
     "chapter": "12.2.2 直方图",
-    "stem": "某校八年级$(1)$班为了了解同学们一天零花钱的消费情况，对本班同学开展了调查，将同学一周的零花钱以$2$元为组距，绘制如图的频率分布直方图，已知从左到右各组的频数之比为$2:3:4:2:1$，若该班有$48$人，则零花钱在$8$元以上人数有（     ）<br><img src=\"assets/images/ch12_2_2_g_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "某校八年级$(1)$班为了了解同学们一周零花钱的消费情况，对本班同学开展了调查，将同学一周的零花钱以$2$元为组距，绘制如图的频率分布直方图，已知从左到右各组的频数之比为$2:3:4:2:1$，若该班有$48$人，则零花钱在$8$元以上人数有（     ）<br><img src=\"assets/images/ch12_2_2_g_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $12$人",
       "B. $15$人",
@@ -175797,16 +175782,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据数据描述求频数、根据数据描述求频率",
     "chapter": "12.2.2 直方图",
-    "stem": "（跨学科）O型血是常见血型的一种，是指血液中既不含A抗原又不含B抗原的血型，被称为“万能输血者”．小齐调查统计了本班同学的血型，并列出了如下频数分布表，根据表格可计算出本班血型为O型的同学所占的百分比是（     ）<br><table><tr><td>组别</td><td>A型</td><td>B型</td><td>$AB$型</td><td>O型</td></tr><tr><td>频数</td><td>15</td><td>$a$</td><td>9</td><td>$b$</td></tr><tr><td>百分比</td><td>$25%$</td><td>$35%$</td><td>$m$</td><td>$n$</td></tr></table>",
+    "stem": "（跨学科）O型血是常见血型的一种，是指血液中既不含A抗原又不含B抗原的血型，被称为“万能输血者”．小齐调查统计了本班同学的血型，并列出了如下频数分布表，根据表格可计算出本班血型为O型的同学所占的百分比是（     ）<br><table><tr><td>组别</td><td>A型</td><td>B型</td><td>$AB$型</td><td>O型</td></tr><tr><td>频数</td><td>15</td><td>$a$</td><td>9</td><td>$b$</td></tr><tr><td>百分比</td><td>$25\\%$</td><td>$35\\%$</td><td>$m$</td><td>$n$</td></tr></table>",
     "options": [
-      "A. $5%$",
-      "B. $15%$",
-      "C. $25%$",
-      "D. $35%$"
+      "A. $5\\%$",
+      "B. $15\\%$",
+      "C. $25\\%$",
+      "D. $35\\%$"
     ],
     "answer": "C",
     "analysis": "本题考查了频数和频率，解题的关键是掌握相关知识点的灵活运用．<br>先求出总人数，再求出B型血人数，再求出O型血人数，再根据频率=频数$\\div$总数计算．",
-    "detail": "解：由表格数据可知本次调查总人数为$15\\div 25%=60$（人），<br>∴$a=60\\times 35%=21$，<br>∴$b=60-15-21-9=15$，<br>∴$n=15\\div 60\\times 100%=25%$，<br>故选：C．"
+    "detail": "解：由表格数据可知本次调查总人数为$15\\div 25\\%=60$（人），<br>∴$a=60\\times 35\\%=21$，<br>∴$b=60-15-21-9=15$，<br>∴$n=15\\div 60\\times 100\\%=25\\%$，<br>故选：C．"
   },
   {
     "id": "ch12_2_2_g_q9",
@@ -175819,7 +175804,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据数据描述求频数",
     "chapter": "12.2.2 直方图",
-    "stem": "在英文“$Nevergiveup$”句中，字母“e”出现的频数为 ______ ．",
+    "stem": "在英文“Never give up”句中，字母“e”出现的频数为 ______ ．",
     "options": [],
     "answer": "3",
     "analysis": "本题主要考查了求频数．根据频数是指每个对象出现的次数可得答案．",
@@ -175853,11 +175838,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "频数分布表、频数分布直方图、根据数据描述求频数",
     "chapter": "12.2.2 直方图",
-    "stem": "某市在实施居民用水定额管理前，对居民生活用水情况进行了调查．通过简单随机抽样调查了500个家庭去年的月均用水量（单位：t），并把收集的数据进行整理，绘制成如图所示的频数表和未完成的频数分布直方图（每组不含前一个边界值，含后一个边界值）．<br>家庭月均用水量的频数表<br><table><tr><td>月均用水量（单位：t）</td><td>频数</td></tr><tr><td>2～3</td><td>40</td></tr><tr><td>3～4</td><td>120</td></tr><tr><td>4～5</td><td>a</td></tr><tr><td>5～6</td><td>90</td></tr><tr><td>6～7</td><td>60</td></tr><tr><td>7～8</td><td>30</td></tr><tr><td>8～9</td><td>20</td></tr></table><br><img src=\"assets/images/ch12_2_2_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求a的值．<br>（2）把频数分布直方图补充完整．<br>（3）为了鼓励节约用水，要确定一个用水量的标准，超出这个标准的部分按$1.5$倍价格收费若要使$60%$的家庭水费支出不受影响，你觉得家庭用水量应该定为多少？请说明理由．",
+    "stem": "某市在实施居民用水定额管理前，对居民生活用水情况进行了调查．通过简单随机抽样调查了500个家庭去年的月均用水量（单位：t），并把收集的数据进行整理，绘制成如图所示的频数表和未完成的频数分布直方图（每组不含前一个边界值，含后一个边界值）．<br>家庭月均用水量的频数表<br><table><tr><td>月均用水量（单位：t）</td><td>频数</td></tr><tr><td>2～3</td><td>40</td></tr><tr><td>3～4</td><td>120</td></tr><tr><td>4～5</td><td>a</td></tr><tr><td>5～6</td><td>90</td></tr><tr><td>6～7</td><td>60</td></tr><tr><td>7～8</td><td>30</td></tr><tr><td>8～9</td><td>20</td></tr></table><br><img src=\"assets/images/ch12_2_2_g_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求a的值．<br>（2）把频数分布直方图补充完整．<br>（3）为了鼓励节约用水，要确定一个用水量的标准，超出这个标准的部分按$1.5$倍价格收费若要使$60\\%$的家庭水费支出不受影响，你觉得家庭用水量应该定为多少？请说明理由．",
     "options": [],
-    "answer": "（1）140<br>（2）作图见解析<br>（3）见解析",
+    "answer": "（1）140<br>（2）作图见解析<br>（3）家庭月均用水量应该定为$5\\text{t}$（理由见解析）",
     "analysis": "本题考查频数直方图，分析直方图提取有用信息是解题的关键．<br>（1）利用总量减去其它各组的数量解题即可；<br>（2）根据a的值补图即可；<br>（3）根据百分比可以求出不受影响的数量，然后分析直方图即可得到结果．",
-    "detail": "（1）解：$a=500-(40+120+90+60+30+20)=140$；<br>（2）<br>补充频数分布直方图如下：<br><img src=\"assets/images/ch12_2_2_g_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：家庭月均用水量应该定为$5t$；理由如下：<br>$500\\times 60%=300$（个），<br>∵不超过$5t$的有$40+120+140=300$，<br>∴要使$60%$的家庭水费支出不受影响，家庭月均用水量应该定为$5t$．"
+    "detail": "（1）解：$a=500-(40+120+90+60+30+20)=140$；<br>（2）<br>补充频数分布直方图如下：<br><img src=\"assets/images/ch12_2_2_g_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：家庭月均用水量应该定为$5t$；理由如下：<br>$500\\times 60\\%=300$（个），<br>∵不超过$5t$的有$40+120+140=300$，<br>∴要使$60\\%$的家庭水费支出不受影响，家庭月均用水量应该定为$5t$．"
   },
   {
     "id": "ch12_2_2_g_q12",
@@ -175887,11 +175872,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "频数分布表、根据数据描述求频数、根据数据描述求频率",
     "chapter": "12.2.2 直方图",
-    "stem": "在一次实验操作测试中，某组同学的成绩如下（单位：分）：<br>71，80，60，82，89，90，91，71，84，86，93，71，86，85，63，66，74，78，86，84<br>（1）完成下列频数统计表：<br><table><tr><td>分数段</td><td>60～69.5</td><td>69.5～79.5</td><td>79.5～89.5</td><td>89.5～99.5</td></tr><tr><td>划记</td><td></td><td>正</td><td></td><td></td></tr><tr><td>频数</td><td></td><td></td><td></td><td>3</td></tr></table><br>（2）出现次数最多的分数的频率是多少？",
+    "stem": "在一次实验操作测试中，某组同学的成绩如下（单位：分）：<br>71，80，60，82，89，90，91，71，84，86，93，71，86，85，63，66，74，78，86，84<br>（1）完成下列频数统计表：<br><table><tr><td>分数段</td><td>60～69.5</td><td>69.5～79.5</td><td>79.5～89.5</td><td>89.5～99.5</td></tr><tr><td>划记</td><td></td><td>正</td><td></td><td></td></tr><tr><td>频数</td><td></td><td></td><td></td><td>3</td></tr></table><br>（2）出现次数最多的分数段的频率是多少？",
     "options": [],
     "answer": "（1）作图见解析<br>（2）$\\frac{9}{20}$",
     "analysis": "本题考查了根据数据描述求频率，频数统计表，正确掌握相关性质内容是解题的关键．<br>（1）读取每个成绩，再根据对应的分数段算出成绩的个数，即可作答．<br>（2）把数值代入频率=频数÷总数这个式子里，进行计算，即可作答．",
-    "detail": "（1）<br>如图所示：<br><table><tr><td>分数段</td><td>$60～69.5$</td><td>$69.5～79.5$</td><td>$79.5～89.5$</td><td>$\\begin{matrix} 89.5～99.5 \\end{matrix}$</td></tr><tr><td>划记</td><td><img src=\"assets/images/ch12_2_2_g_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>正</td><td>正<img src=\"assets/images/ch12_2_2_g_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td><img src=\"assets/images/ch12_2_2_g_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td></tr><tr><td>频数</td><td>3</td><td>5</td><td>9</td><td>3</td></tr></table><br>（2）解：由（2）得出现次数最多的分数段是$79.5～89.5$，且频数为9，<br>则出现次数最多的分数的频率是$\\frac{9}{20}$．"
+    "detail": "（1）<br>如图所示：<br><table><tr><td>分数段</td><td>$60～69.5$</td><td>$69.5～79.5$</td><td>$79.5～89.5$</td><td>$\\begin{matrix} 89.5～99.5 \\end{matrix}$</td></tr><tr><td>划记</td><td><img src=\"assets/images/ch12_2_2_g_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td>正</td><td>正<img src=\"assets/images/ch12_2_2_g_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td><img src=\"assets/images/ch12_2_2_g_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td></tr><tr><td>频数</td><td>3</td><td>5</td><td>9</td><td>3</td></tr></table><br>（2）解：由（1）得出现次数最多的分数段是$79.5～89.5$，且频数为9，<br>则出现次数最多的分数段的频率是$\\frac{9}{20}$．"
   },
   {
     "id": "ch12_2_2_g_q14",
@@ -175926,7 +175911,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "根据数据填写频数、频率统计表",
     "chapter": "12.2.2 直方图",
-    "stem": "为了解某校八年级学生的身高情况，随机抽取部分学生的身高进行调查．利用所得数据绘制成如下统计表：<br><table><tr><td>身高分组</td><td>频数</td><td>百分比</td></tr><tr><td>x＜155</td><td>5</td><td>10%</td></tr><tr><td>155≤x＜160</td><td>a</td><td>20%</td></tr><tr><td>160≤x＜165</td><td>15</td><td>30%</td></tr><tr><td>165≤x＜170</td><td>14</td><td>b%</td></tr><tr><td>x≥70</td><td>6</td><td>12%</td></tr><tr><td>总计</td><td></td><td>100%</td></tr></table><br>表中a，b的值是（　　）",
+    "stem": "为了解某校八年级学生的身高情况，随机抽取部分学生的身高进行调查．利用所得数据绘制成如下统计表：<br><table><tr><td>身高分组</td><td>频数</td><td>百分比</td></tr><tr><td>x＜155</td><td>5</td><td>10%</td></tr><tr><td>155≤x＜160</td><td>a</td><td>20%</td></tr><tr><td>160≤x＜165</td><td>15</td><td>30%</td></tr><tr><td>165≤x＜170</td><td>14</td><td>b%</td></tr><tr><td>x≥170</td><td>6</td><td>12%</td></tr><tr><td>总计</td><td></td><td>100%</td></tr></table><br>表中a，b的值是（　　）",
     "options": [
       "A. 10，28",
       "B. 28，10",
@@ -175965,16 +175950,16 @@ window.QUESTION_BANK = [
     "origNumber": 17,
     "sectionNumber": 40,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "根据数据填写频数、频率统计表",
     "chapter": "12.2.2 直方图",
-    "stem": "将某班级全体同学按课外阅读的不同兴趣分成三组，情况如下表所示，则表中a的值应该是           ．<br><table><tr><td></td><td>第一组</td><td>第二组</td><td>第三组</td></tr><tr><td>频数</td><td>12</td><td>16</td><td>a</td></tr><tr><td>频率</td><td>b</td><td>c</td><td>20％</td></tr></table>",
+    "stem": "将某班级全体同学按课外阅读的不同兴趣分成三组，情况如下表所示，则表中a的值应该是 ______ ．<br><table><tr><td></td><td>第一组</td><td>第二组</td><td>第三组</td></tr><tr><td>频数</td><td>12</td><td>16</td><td>a</td></tr><tr><td>频率</td><td>b</td><td>c</td><td>20％</td></tr></table>",
     "options": [],
     "answer": "7",
     "analysis": "首先根据各小组的频率之和等于1，得出第一组与第二组的频率和，然后求出数据总数，从而求出a的值．",
-    "detail": "解：∵第一组与第二组的频率和为$1-20%=80%$，<br>∴该班全体同学的总人数为：$(12+16)\\div 80%=35$（人），<br>∴第三组的人数为$35\\times 20%=7$（人）．<br>∴$a=7$．<br>故答案是：7．"
+    "detail": "解：∵第一组与第二组的频率和为$1-20\\%=80\\%$，<br>∴该班全体同学的总人数为：$(12+16)\\div 80\\%=35$（人），<br>∴第三组的人数为$35\\times 20\\%=7$（人）．<br>∴$a=7$．<br>故答案是：7．"
   },
   {
     "id": "ch12_2_2_g_q18",
@@ -176007,8 +175992,8 @@ window.QUESTION_BANK = [
     "stem": "某中学八年级甲、乙、丙三个班中，每班的学生人数都是40人．某次数学考试的成绩统计如下：<br>丙班数学成绩频数分布表<br><table><tr><td>分数段（分）</td><td>$50\\sim 60$</td><td>$60\\sim 70$</td><td>$70\\sim 80$</td><td>$80\\sim 90$</td><td>$90\\sim 100$</td></tr><tr><td>人数</td><td>1</td><td>4</td><td>15</td><td>11</td><td>9</td></tr></table><br><img src=\"assets/images/ch12_2_2_g_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据图表提供的信息（每组分数含最小值，不含最大值），则三个班中，$80\\sim 90$分这一组人数最多的班是 ______ 班（填“甲”“乙”或“丙”）．",
     "options": [],
     "answer": "甲",
-    "analysis": "本题主要考查了频数分布表，频数分布直方图，扇形统计图等知识点，熟练掌握各种统计图表并从中正确获取信息是解题的关键．<br>由“丙班数学成绩频数分布表”可得丙班中$80~90$分这一组的人数，由“甲班数学成绩频数直方图”可得甲班中$80~90$分这一组的人数，由“乙班数学成绩各分数段人数扇形统计图”可得乙班中$80~90$分这一组的人数，然后比较即可得出答案．",
-    "detail": "解：由“丙班数学成绩频数分布表”可得，丙班中$80~90$分这一组的人数为$11$人，<br>由“甲班数学成绩频数直方图”可得，甲班中$80~90$分这一组的人数为$40-2-5-12-5=16$人，<br>由“乙班数学成绩各分数段人数扇形统计图”可得，乙班中$80~90$分这一组的人数为$40\\times (1-5%-10%-35%-20%)=12$人，<br>$\\therefore$在三个班中，$80~90$分这一组人数最多的班是甲班，<br>故答案为：甲．"
+    "analysis": "本题主要考查了频数分布表，频数分布直方图，扇形统计图等知识点，熟练掌握各种统计图表并从中正确获取信息是解题的关键．<br>由“丙班数学成绩频数分布表”可得丙班中$80\\sim 90$分这一组的人数，由“甲班数学成绩频数直方图”可得甲班中$80\\sim 90$分这一组的人数，由“乙班数学成绩各分数段人数扇形统计图”可得乙班中$80\\sim 90$分这一组的人数，然后比较即可得出答案．",
+    "detail": "解：由“丙班数学成绩频数分布表”可得，丙班中$80\\sim 90$分这一组的人数为$11$人，<br>由“甲班数学成绩频数直方图”可得，甲班中$80\\sim 90$分这一组的人数为$40-2-5-12-5=16$人，<br>由“乙班数学成绩各分数段人数扇形统计图”可得，乙班中$80\\sim 90$分这一组的人数为$40\\times (1-5\\%-10\\%-35\\%-20\\%)=12$人，<br>$\\therefore$在三个班中，$80\\sim 90$分这一组人数最多的班是甲班，<br>故答案为：甲．"
   },
   {
     "id": "ch12_2_2_g_q20",
@@ -176038,11 +176023,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求扇形统计图的圆心角、由扇形统计图求总量、根据数据填写频数、频率统计表、由样本所占百分比估计总体的数量",
     "chapter": "12.2.2 直方图",
-    "stem": "2025年1月，中共中央、国务院印发《教育强国建设规划纲要（2024-2035年）》．《纲要》指出：促进学生健康成长、全面发展．深入实施素质教育，健全德智体美劳全面培养体系，加快补齐体育、美育、劳动教育短板．落实健康第一教育理念，实施学生体质强健计划．某校为落实文件精神，随即调整完善学生体育训练计划，保证学生每天在校综合体育活动时间不低于2小时．学校通过增加体育课程和各类比赛等不断丰富体育项目，让学生健康快乐成长．为了解同学们对比赛项目的喜爱情况，体育组老师对部分同学进行了项目喜好情况调查（每位同学只能选一种），特制定如下统计表和统计图．<br><table><tr><td>比赛项目</td><td>人数</td></tr><tr><td>$A$</td><td>篮球比赛</td><td>60</td></tr><tr><td>$B$</td><td>足球比赛</td><td>50</td></tr><tr><td>$C$</td><td>排球比赛</td><td>$x$</td></tr><tr><td>$D$</td><td>乒乓球比赛</td><td>$y$</td></tr><tr><td>$E$</td><td>羽毛球比赛</td><td>25</td></tr><tr><td>$F$</td><td>空竹比赛</td><td>$z$</td></tr></table><br><img src=\"assets/images/ch12_2_2_g_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据图表信息，解答下列问题：<br>（1）本次调查的学生共有______人，表中$x$=______，$y$=______；<br>（2）在扇形统计图中，求“$A$”“$E$”比赛项目对应的圆心角度数；<br>（3）若学校共有1600名学生，请你根据调查结果，估计选择“$F$”比赛项目的学生人数．",
+    "stem": "2025年1月，中共中央、国务院印发《教育强国建设规划纲要（2024-2035年）》．《纲要》指出：促进学生健康成长、全面发展．深入实施素质教育，健全德智体美劳全面培养体系，加快补齐体育、美育、劳动教育短板．落实健康第一教育理念，实施学生体质强健计划．某校为落实文件精神，随即调整完善学生体育训练计划，保证学生每天在校综合体育活动时间不低于2小时．学校通过增加体育课程和各类比赛等不断丰富体育项目，让学生健康快乐成长．为了解同学们对比赛项目的喜爱情况，体育组老师对部分同学进行了项目喜好情况调查（每位同学只能选一种），特制定如下统计表和统计图．<br><table><tr><td colspan=\"2\">比赛项目</td><td>人数</td></tr><tr><td>$A$</td><td>篮球比赛</td><td>60</td></tr><tr><td>$B$</td><td>足球比赛</td><td>50</td></tr><tr><td>$C$</td><td>排球比赛</td><td>$x$</td></tr><tr><td>$D$</td><td>乒乓球比赛</td><td>$y$</td></tr><tr><td>$E$</td><td>羽毛球比赛</td><td>25</td></tr><tr><td>$F$</td><td>空竹比赛</td><td>$z$</td></tr></table><br><img src=\"assets/images/ch12_2_2_g_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据图表信息，解答下列问题：<br>（1）本次调查的学生共有______人，表中$x$=______，$y$=______；<br>（2）在扇形统计图中，求“$A$”“$E$”比赛项目对应的圆心角度数；<br>（3）若学校共有1600名学生，请你根据调查结果，估计选择“$F$”比赛项目的学生人数．",
     "options": [],
     "answer": "（1）$200$，$30$，$20$<br>（2）“$A$”“$E$”比赛项目对应的圆心角度数分别为$108^\\circ$和$45^\\circ$；<br>（3）估计选择“$F$”比赛项目的学生人数为$120$",
-    "analysis": "本题考查了频数统计表，扇形统计图，样本估计总体的思想，熟练掌握统计图的意义是解题的关键．<br>（1）根据样本容量=频数$\\div$所占百分数，用喜欢足球的人数$\\div$所占百分比计算即可，用样本容量乘以排球、乒乓球人数所展百分比即可求解．<br>（2）根据扇形统计图的意义计算即可．<br>（3）运用样本估计总体的思想计算即可．",
-    "detail": "（1）解：$50\\div 25%=200$（人），<br>$x=200\\times 15%=30$（人），<br>$y=200\\times 10%=20$（人）；<br>（2）解：A：$\\frac{60}{200}\\times 360^\\circ=108^\\circ$，E：$\\frac{25}{200}\\times 360^\\circ=45^\\circ$；<br>（3）解：$200-60-50-30-20-25=15$（人），<br>$\\frac{15}{200}\\times 1600=120$（人）<br>答：估计选择“$F$”比赛项目的学生人数为$120$．"
+    "analysis": "本题考查了频数统计表，扇形统计图，样本估计总体的思想，熟练掌握统计图的意义是解题的关键．<br>（1）根据样本容量=频数$\\div$所占百分数，用喜欢足球的人数$\\div$所占百分比计算即可，用样本容量乘以排球、乒乓球人数所占百分比即可求解．<br>（2）根据扇形统计图的意义计算即可．<br>（3）运用样本估计总体的思想计算即可．",
+    "detail": "（1）解：$50\\div 25\\%=200$（人），<br>$x=200\\times 15\\%=30$（人），<br>$y=200\\times 10\\%=20$（人）；<br>（2）解：A：$\\frac{60}{200}\\times 360^\\circ=108^\\circ$，E：$\\frac{25}{200}\\times 360^\\circ=45^\\circ$；<br>（3）解：$200-60-50-30-20-25=15$（人），<br>$\\frac{15}{200}\\times 1600=120$（人）<br>答：估计选择“$F$”比赛项目的学生人数为$120$．"
   },
   {
     "id": "ch12_2_2_g_q22",
@@ -176055,11 +176040,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "频数分布表、频数分布直方图",
     "chapter": "12.2.2 直方图",
-    "stem": "“地球一小时”是世界自然基金会应对全球气候变化所提出的一项全球性节能活动，提倡于每年三月最后一个星期六的当地时间20:30，家庭及商业用户关上不必要的电灯及耗电产品一小时，以此来表示他们对于应对气候变化行动的支持，为了解小区居民的用电情况，某小区物业随机抽取了部分家庭72小时的用电情况，并整理成如下不完整的频数分布表和频数直方图．<br><table><tr><td>居民用电情况频数分布表</td><td>居民用电情况频数直方图</td></tr><tr><td>组别</td><td>用电量/度</td><td>频数（户数）</td><td>百分比</td><td><img src=\"assets/images/ch12_2_2_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td></tr><tr><td>A</td><td>$x\\le 12.0$</td><td>2</td><td>5%</td><td></td></tr><tr><td>B</td><td>$12.0\\lt x\\le 15.0$</td><td>m</td><td>10%</td><td></td></tr><tr><td>C</td><td>$15.0\\lt x\\le 18.0$</td><td>12</td><td>a</td><td></td></tr><tr><td>D</td><td>$18.0\\lt x\\le 21.0$</td><td>14</td><td>35%</td><td></td></tr><tr><td>E</td><td>$x\\gt 21.0$</td><td>n</td><td>20%</td><td></td></tr></table><br>请根据图表提供的信息，解答下列问题：<br>（1）频数分布表中，$a$=________；调查总户数为________；<br>（2）计算m，n的值，补全频数直方图；<br>（3）尝试总结该小区的居民用电情况，并给出两条节约用电的建议．",
+    "stem": "“地球一小时”是世界自然基金会应对全球气候变化所提出的一项全球性节能活动，提倡于每年三月最后一个星期六的当地时间20:30，家庭及商业用户关上不必要的电灯及耗电产品一小时，以此来表示他们对于应对气候变化行动的支持，为了解小区居民的用电情况，某小区物业随机抽取了部分家庭72小时的用电情况，并整理成如下不完整的频数分布表和频数直方图．<br><table><tr><td colspan=\"4\">居民用电情况频数分布表</td><td>居民用电情况频数直方图</td></tr><tr><td>组别</td><td>用电量/度</td><td>频数（户数）</td><td>百分比</td><td><img src=\"assets/images/ch12_2_2_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td></tr><tr><td>A</td><td>$x\\le 12.0$</td><td>2</td><td>5%</td><td></td></tr><tr><td>B</td><td>$12.0\\lt x\\le 15.0$</td><td>m</td><td>10%</td><td></td></tr><tr><td>C</td><td>$15.0\\lt x\\le 18.0$</td><td>12</td><td>a</td><td></td></tr><tr><td>D</td><td>$18.0\\lt x\\le 21.0$</td><td>14</td><td>35%</td><td></td></tr><tr><td>E</td><td>$x\\gt 21.0$</td><td>n</td><td>20%</td><td></td></tr></table><br>请根据图表提供的信息，解答下列问题：<br>（1）频数分布表中，$a$=________；调查总户数为________；<br>（2）计算m，n的值，补全频数直方图；<br>（3）尝试总结该小区的居民用电情况，并给出两条节约用电的建议．",
     "options": [],
-    "answer": "（1）$30%$；40<br>（2）$m=4,n=8$，<br>补全频数直方图如下：<br><img src=\"assets/images/ch12_2_2_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）见解析",
+    "answer": "（1）$30\\%$；40<br>（2）$m=4,n=8$，<br>补全频数直方图如下：<br><img src=\"assets/images/ch12_2_2_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）见解析",
     "analysis": "本题考查了频数分布表和频数直方图，读懂频数分布表是解题关键．<br>（1）利用A组的频数除以其百分比即可得调查总户数，再利用$C$的频数除以调查总户数可得$a$的值；<br>（2）根据频数等于调查总户数乘以百分比分别求出$m,n$的值，据此补全频数直方图即可；<br>（3）根据频数直方图总结该小区的居民用电情况，再给出两条节约用电的建议：①平时不使用的电器及时拔掉插销；②只在有人长待的房间开灯，其他房间随用随关．",
-    "detail": "（1）解：调查总户数为$2\\div 5%=40$（户），<br>则$a=\\frac{12}{40}\\times 100%=30%$，<br>故答案为：$30%$；40．<br>（2）解：$m=40\\times 10%=4$，<br>$n=40\\times 20%=8$，<br>（3）<br>由居民用电情况频数直方图可以得出，在72小时内，居民用电在15度以上的户数较多，<br>∴用电较多的人群占比较大，说明大家用电较为浪费．<br>建议：①平时不使用的电器及时拔掉插销，②只在有人长待的房间开灯，其他房间随用随关．（答案不唯一）"
+    "detail": "（1）解：调查总户数为$2\\div 5\\%=40$（户），<br>则$a=\\frac{12}{40}\\times 100\\%=30\\%$，<br>故答案为：$30\\%$；40．<br>（2）解：$m=40\\times 10\\%=4$，<br>$n=40\\times 20\\%=8$，<br>（3）<br>由居民用电情况频数直方图可以得出，在72小时内，居民用电在15度以上的户数较多，<br>∴用电较多的人群占比较大，说明大家用电较为浪费．<br>建议：①平时不使用的电器及时拔掉插销，②只在有人长待的房间开灯，其他房间随用随关．（答案不唯一）"
   },
   {
     "id": "ch12_2_2_g_q23",
@@ -176132,7 +176117,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）50名<br>（2）组距是20，组数是6<br>（3）80%<br>（4）作图见解析",
     "analysis": "（1）将各组频数相加进行计算即可；<br>（2）依据频数分布表的数据解答即可；<br>（3）用跳绳次数在$100\\le x\\lt 140$范围的学生数除以总人数即可；<br>（4）依据频数分布表的数据，画出频数分布直方图即可．",
-    "detail": "（1）解：$1+2+25+15+5+2=50$（名）．<br>答：全班有50名学生．<br>（2）解：组距是20，组数是6．<br>（3）解：$\\frac{25+15}{50}\\times 100%=80%$．<br>答：跳绳次数x在$100\\le x\\lt 140$范围内的学生占全班学生的80%．<br>（4）<br>统计图如图所示．<br><img src=\"assets/images/ch12_2_2_t_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">．"
+    "detail": "（1）解：$1+2+25+15+5+2=50$（名）．<br>答：全班有50名学生．<br>（2）解：组距是20，组数是6．<br>（3）解：$\\frac{25+15}{50}\\times 100\\%=80\\%$．<br>答：跳绳次数x在$100\\le x\\lt 140$范围内的学生占全班学生的80%．<br>（4）<br>统计图如图所示．<br><img src=\"assets/images/ch12_2_2_t_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">．"
   },
   {
     "id": "ch12_2_2_t_q4",
@@ -176148,8 +176133,8 @@ window.QUESTION_BANK = [
     "stem": "镇政府想了解李家庄的经济情况，用简单的随机抽样方法抽取了$30$户调查过去一年收入（单位：万元），结果如下：<br>$3$，$3.7$，$5.4$，$3.1$，$3.4$，$3.6$，$3.6$，$4.7$，$4.1$，$3.5$．<br>$9$，$5.2$，$3.3$，$4.2$，$4.5$，$4.2$，$3.0$，$3.8$，$4.2$，$3.9$．<br>$2$，$3.8$，$2.9$，$5.0$，$4.3$，$2.8$，$3.9$，$3.4$，$4.0$，$5.3$<br>（1）这组数据最大值与最小值差为________，选组距为$1$万元．则可分成________组；<br>（2）在（1）的条件下列频数分布表，并画出频数分布直方图．",
     "options": [],
     "answer": "（1）$7$，$8$<br>（2）<br>频数分布直方图如图所示：<br><img src=\"assets/images/ch12_2_2_t_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
-    "analysis": "（1）极差为最大值-最小值，故极差为9-2=7；极差为7，组距1分．需分8个小组．<br>（2）组中值分别为1.95～2.95，2.95～3.95，3.95～4.95，4.95～5.95，5.95～6.95，6.95～7.95，7.95～8.95，8.95～9.95；依此画出频数分布直方图．",
-    "detail": "（1）这组数据最大值与最小值差为9-2=7，选组距为1万元．则可分成8组；<br>故答案为：$7$，$8$．<br>（2）1.95～2.95有3户，2.95～3.95有14户，3.95～4.95有8户，4.95～5.95有4户，5.95～6.95有0户，6.95～7.95有0户，7.95～8.95有0户，8.95～9.95有1户，"
+    "analysis": "（1）极差为最大值-最小值，故极差为9-2=7；极差为7，组距1分．需分8个小组．<br>（2）分组区间分别为1.95～2.95，2.95～3.95，3.95～4.95，4.95～5.95，5.95～6.95，6.95～7.95，7.95～8.95，8.95～9.95；依此画出频数分布直方图．",
+    "detail": "（1）这组数据最大值与最小值差为$9-2=7$，选组距为$1$万元，则可分成$8$组；<br>故答案为：$7$，$8$．<br>（2）频数分布表如下：<br><table><tr><td>收入分组（万元）</td><td>1.95～2.95</td><td>2.95～3.95</td><td>3.95～4.95</td><td>4.95～5.95</td><td>5.95～6.95</td><td>6.95～7.95</td><td>7.95～8.95</td><td>8.95～9.95</td></tr><tr><td>频数（户）</td><td>3</td><td>14</td><td>8</td><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table><br>据此画出频数分布直方图如答案所示．"
   },
   {
     "id": "ch12_2_2_t_q5",
@@ -176184,16 +176169,16 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "频数分布表、根据数据描述求频数、根据数据描述求频率",
     "chapter": "12.2.2 直方图",
-    "stem": "某校举办了“低碳生活，绿建未来”的环保知识竞赛，有若干名学生参加，把得分超过70分的学生分为3组，整理数据，形成如下统计表，由表上的信息可得a，b的值分别为（     ）<br><table><tr><td>分数/分</td><td>70~80</td><td>80~90</td><td>90~100</td></tr><tr><td>人数</td><td>9</td><td>16</td><td>b</td></tr><tr><td>百分比</td><td>a</td><td>$40%$</td><td>$37.5%$</td></tr></table>",
+    "stem": "某校举办了“低碳生活，绿建未来”的环保知识竞赛，有若干名学生参加，把得分超过70分的学生分为3组，整理数据，形成如下统计表，由表上的信息可得a，b的值分别为（     ）<br><table><tr><td>分数/分</td><td>70~80</td><td>80~90</td><td>90~100</td></tr><tr><td>人数</td><td>9</td><td>16</td><td>b</td></tr><tr><td>百分比</td><td>a</td><td>$40\\%$</td><td>$37.5\\%$</td></tr></table>",
     "options": [
-      "A. $25%$，15",
-      "B. $25%$，5",
-      "C. $22.5%$，15",
-      "D. $22.5%$，5"
+      "A. $25\\%$，15",
+      "B. $25\\%$，5",
+      "C. $22.5\\%$，15",
+      "D. $22.5\\%$，5"
     ],
     "answer": "C",
-    "analysis": "本题考查的是从统计表中获取信息，先由$16\\div 40%$求解总人数，再进一步求解$a,b$即可．",
-    "detail": "解：由题意得，得分超过70的学生共有$16\\div 40%=40$（人），<br>∴$b=40-9-16=15$（人），$a=9\\div 40\\times 100%=22.5%$．<br>故选：C．"
+    "analysis": "本题考查的是从统计表中获取信息，先由$16\\div 40\\%$求解总人数，再进一步求解$a,b$即可．",
+    "detail": "解：由题意得，得分超过70的学生共有$16\\div 40\\%=40$（人），<br>∴$b=40-9-16=15$（人），$a=9\\div 40\\times 100\\%=22.5\\%$．<br>故选：C．"
   },
   {
     "id": "ch12_2_2_t_q7",
@@ -176244,7 +176229,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "0.56",
     "analysis": "根据题意和直方图中的数据，用阅读时间不少于4.7小时学生的人数除以50即可．",
-    "detail": "解：可以估计该年级阅读时间不少于4.7小时学生的频率为$\\frac{20+3}{50}=0.56$．<br>故答案为：0.56．"
+    "detail": "解：可以估计该年级阅读时间不少于4.7小时学生的频率为$\\frac{20+8}{50}=0.56$．<br>故答案为：0.56．"
   },
   {
     "id": "ch12_2_2_t_q10",
@@ -176259,9 +176244,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "6月5日是“世界环境日”，某校举行了“环保小卫士”演讲比赛，赛后整理参赛同学的成绩，制作成直方图（如图）．<br><img src=\"assets/images/ch12_2_2_t_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）组距是多少？组数是多少？<br>（2）分数段在哪个范围内的人数最多？请求出该分数段的频数和占参赛总人数的百分比（结果保留一位小数）．",
     "options": [],
-    "answer": "（1）组距为$5$，组数为4<br>（2）分数段在$85~90$的人数最多；频数为10；$41.7%$",
+    "answer": "（1）组距为$5$，组数为4<br>（2）分数段在$85\\sim 90$的人数最多；频数为10；$41.7\\%$",
     "analysis": "本题考查频数分布直方图，理解统计图中数量之间的关系是正确计算的前提．<br>（1）观察频数分布直方图即可解答；<br>（2）由直方图可得人数最多的组及其频数，再用频数除以总人数可得频率；",
-    "detail": "（1）解：组距为$85-80=5$，组数为4；<br>（2）解：分数段在$85~90$的人数最多，其频数为10，<br>占参赛总人数的百分比为$\\frac{10}{5+10+6+3}\\times 100%\\approx 41.7%$．"
+    "detail": "（1）解：组距为$85-80=5$，组数为4；<br>（2）解：分数段在$85\\sim 90$的人数最多，其频数为10，<br>占参赛总人数的百分比为$\\frac{10}{5+10+6+3}\\times 100\\%\\approx 41.7\\%$．"
   },
   {
     "id": "ch12_2_2_t_q11",
@@ -176274,10 +176259,10 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据数据描述求频数、由样本所占百分比估计总体的数量、画条形统计图",
     "chapter": "12.2.2 直方图",
-    "stem": "春晚小品《扶不扶》对当前现实生活中人们遇到的道德难题进行了艺术再现，某班在一次班会课上，就“遇见路人摔后如何处理”的主题进行了大讨论，并对全班50名学生的处理方式进行统计，得出了所示的统计表和统计图，请根据题中所提供的信息回答下列问题：<br><table><tr><td>组别</td><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><td>处理方式</td><td>迅速离开</td><td>马上救助</td><td>视情况制定</td><td>只看热闹</td></tr><tr><td>人数</td><td>m</td><td>30</td><td>n</td><td>5</td></tr></table><br>（1）统计表中的$m$=      ，$n$=      ；<br>（2）补全频数分布直方图；<br><img src=\"assets/images/ch12_2_2_t_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）若该校共有2000名学生，请据此估计该校学生采取“马上救助”方式的学生有多少人？",
+    "stem": "春晚小品《扶不扶》对当前现实生活中人们遇到的道德难题进行了艺术再现，某班在一次班会课上，就“遇见路人摔倒后如何处理”的主题进行了大讨论，并对全班50名学生的处理方式进行统计，得出了所示的统计表和统计图，请根据题中所提供的信息回答下列问题：<br><table><tr><td>组别</td><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><td>处理方式</td><td>迅速离开</td><td>马上救助</td><td>视情况而定</td><td>只看热闹</td></tr><tr><td>人数</td><td>m</td><td>30</td><td>n</td><td>5</td></tr></table><br>（1）统计表中的$m$=      ，$n$=      ；<br>（2）补全频数分布直方图；<br><img src=\"assets/images/ch12_2_2_t_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）若该校共有2000名学生，请据此估计该校学生采取“马上救助”方式的学生有多少人？",
     "options": [],
     "answer": "（1）5，10<br>（2）作图见解析<br>（3）可估计该校学生采取“马上救助”方式的学生有1200人",
-    "analysis": "本题考查读频数分布直方图的能力和利用统计图获取信息的能力．利用统计图获取信息时，必须认真观察、分析、研究统计图，才能做出正确的判断和解决问题．<br>（1）根据频数分布直方图得$m=5$，然后用总数50分别减去$A$组、$B$组、$D$组的人数即可得到$n$的值；<br>（2）补全频数分布直方图；<br>（3）利用样本估计总体，用$B$组的百分比$\\frac{30}{50}$来估计该校学生采取“马上救助”方式的百分比，然后用800乘以这个百分比即可．",
+    "analysis": "本题考查读频数分布直方图的能力和利用统计图获取信息的能力．利用统计图获取信息时，必须认真观察、分析、研究统计图，才能做出正确的判断和解决问题．<br>（1）根据频数分布直方图得$m=5$，然后用总数50分别减去$A$组、$B$组、$D$组的人数即可得到$n$的值；<br>（2）补全频数分布直方图；<br>（3）利用样本估计总体，用$B$组的百分比$\\frac{30}{50}$来估计该校学生采取“马上救助”方式的百分比，然后用2000乘以这个百分比即可．",
     "detail": "（1）$m=5$，$n=50-5-30-5=10$，<br>故答案为：5，10；<br>（2）<br>如图，<br><img src=\"assets/images/ch12_2_2_t_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）$2000\\times \\frac{30}{50}=1200$（人），<br>所以可估计该校学生采取“马上救助”方式的学生有1200人．"
   },
   {
@@ -176286,16 +176271,16 @@ window.QUESTION_BANK = [
     "origNumber": 12,
     "sectionNumber": 58,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "频数分布表、总体、个体、样本、样本容量、根据数据描述求频率、由样本所占百分比估计总体的数量",
     "chapter": "12.2.2 直方图",
     "stem": "为了解某中学八年级250名学生对消防安全知识的掌握情况，从中抽取了50名学生的消防安全知识测试成绩进行分析，得到下表：<br><table><tr><td>分数</td><td>60分以下</td><td>$60.5\\sim 70.5$分</td><td>$70.5\\sim 80.5$分</td><td>$80.5\\sim 90.5$分</td><td>$90.5\\sim 100.5$分</td><td>合计</td></tr><tr><td>频数</td><td>3</td><td>6</td><td>b</td><td>17</td><td>15</td><td>50</td></tr><tr><td>频率</td><td>a</td><td>0.12</td><td>0.18</td><td>0.34</td><td>0.3</td><td>1</td></tr></table><br>（1）在这次抽样调查分析的过程中，样本是____________________；<br>（2）表中的数据$a$=___________，$b$=___________；<br>（3）估计该校八年级学生中消防安全知识测试成绩在$90.5\\sim 100.5$分的人数为___________．",
     "options": [],
-    "answer": "（1）50名学生的数学成绩<br>（2）0.06，9<br>（3）75",
+    "answer": "（1）被抽取的50名学生的消防安全知识测试成绩<br>（2）0.06；9<br>（3）75",
     "analysis": "本题考查频率分布表的运用，样本估计总体，要求学生理解并运用分布表来分析、处理统计中的问题．<br>（1）根据题意，由样本的意义可得答案；<br>（2）根据频率分布表中，各组的频率之和为1，计算可得a的值，再由频数与频率的关系可得b的值，<br>（3）读频率分布表可得50名学生中，成绩在$90.5\\sim 100.5$范围内的频率为0.3，根据用样本估计总体的思路，该校八年级全体学生的成绩在$90.5\\sim 100.5$范围内的频率为0.3，根据频数与频率的关系，计算可得答案．",
-    "detail": "（1）根据题意，由样本的意义可得在这次抽样分析的过程中，样本是被抽取的50名学生的数学成绩；<br>（2）$a=1-0.12-0.18-0.34-0.3=0.06$；$b=50-3-6-17-15=9$；<br>（3）读频率分布表可得50名学生中，成绩在$90.5\\sim 100.5$范围内的频率为0.3，<br>则根据用样本估计总体的思路，<br>该校初三年级全体学生的成绩在$90.5\\sim 100.5$范围内的频率为0.3，<br>根据频数与频率得关系可得，<br>该校初三年级数学成绩在$90.5\\sim 100.5$范围内的人数约$250\\times 0.3=75$．"
+    "detail": "（1）根据题意，由样本的意义可得在这次抽样分析的过程中，样本是被抽取的50名学生的消防安全知识测试成绩；<br>（2）$a=1-0.12-0.18-0.34-0.3=0.06$；$b=50-3-6-17-15=9$；<br>（3）读频率分布表可得50名学生中，成绩在$90.5\\sim 100.5$范围内的频率为0.3，<br>则根据用样本估计总体的思路，<br>该校八年级全体学生的成绩在$90.5\\sim 100.5$范围内的频率为0.3，<br>根据频数与频率的关系可得，<br>该校八年级消防安全知识测试成绩在$90.5\\sim 100.5$范围内的人数约$250\\times 0.3=75$．"
   },
   {
     "id": "ch12_2_2_t_q13",
@@ -176311,8 +176296,8 @@ window.QUESTION_BANK = [
     "stem": "促进青少年健康成长是实施“健康中国”战略的重要内容．为了引导学生积极参与体育运动，某校举办了一分钟跳绳比赛，随机抽取了40名学生一分钟跳绳的次数进行调查统计，并根据调查统计结果绘制了如表格和统计图：<br><img src=\"assets/images/ch12_2_2_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><table><tr><td>等级</td><td>次数</td><td>频率</td></tr><tr><td>不合格</td><td>$100\\le x\\lt 120$</td><td>a</td></tr><tr><td>合格</td><td>$120\\le x\\lt 140$</td><td>b</td></tr><tr><td>良好</td><td>$140\\le x\\lt 160$</td><td><br></td></tr><tr><td>优秀</td><td>$160\\le x\\lt 180$</td><td><br></td></tr></table><br>请结合上述信息完成下列问题：<br>（1）$a$=      ，$b$=      ；<br>（2）请补全频数分布直方图；<br>（3）在扇形统计图中，“良好”等级对应的圆心角的度数是      ；<br>（4）若该校有2000名学生，根据抽样调查结果，请估计该校学生一分钟跳绳次数达到合格及以上的人数．",
     "options": [],
     "answer": "（1）0.1；0.35<br>（2）见解析<br>（3）$108^\\circ$<br>（4）1800人",
-    "analysis": "此题主要考查读频数分布直方图的能力和利用统计图获取信息的能力．<br>（1）根据频数分布直方图可得a值，用调查总人数减去其他小组的频数再除以值日生即可求得b值；<br>（2）结合（1）根据表格数据即可补全频数分布直方图；<br>（3）用$360^\\circ$乘以“良好”等级人数所占比例即可；<br>（4）用样本估计总体的方法即可估计该校学生一分钟跳绳次数达到合格及以上的人数．",
-    "detail": "（1）解：根据频数分布直方图可知：$a=4\\div 40=0.1$，<br>因为$40\\times 25%=10$，<br>所以$b=(40-4-12-10)\\div 40=14\\div 40=0.35$，<br>故答案为：0.1；0.35；<br>（2）解：如图，即为补全的频数分布直方图；<br><img src=\"assets/images/ch12_2_2_t_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：在扇形统计图中，“良好”等级对应的圆心角的度数是$360^\\circ\\times \\frac{12}{40}=108^\\circ$，<br>故答案为：$108^\\circ$；<br>（4）解：因为$2000\\times \\frac{40-4}{40}=1800$（人），<br>所以估计该校学生一分钟跳绳次数达到合格及以上的人数是1800人．"
+    "analysis": "此题主要考查读频数分布直方图的能力和利用统计图获取信息的能力．<br>（1）根据频数分布直方图可得a值，用调查总人数减去其他小组的频数再除以总人数即可求得b值；<br>（2）结合（1）根据表格数据即可补全频数分布直方图；<br>（3）用$360^\\circ$乘以“良好”等级人数所占比例即可；<br>（4）用样本估计总体的方法即可估计该校学生一分钟跳绳次数达到合格及以上的人数．",
+    "detail": "（1）解：根据频数分布直方图可知：$a=4\\div 40=0.1$，<br>因为$40\\times 25\\%=10$，<br>所以$b=(40-4-12-10)\\div 40=14\\div 40=0.35$，<br>故答案为：0.1；0.35；<br>（2）解：如图，即为补全的频数分布直方图；<br><img src=\"assets/images/ch12_2_2_t_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：在扇形统计图中，“良好”等级对应的圆心角的度数是$360^\\circ\\times \\frac{12}{40}=108^\\circ$，<br>故答案为：$108^\\circ$；<br>（4）解：因为$2000\\times \\frac{40-4}{40}=1800$（人），<br>所以估计该校学生一分钟跳绳次数达到合格及以上的人数是1800人．"
   },
   {
     "id": "ch12_2_2_t_q14",
@@ -176327,14 +176312,14 @@ window.QUESTION_BANK = [
     "chapter": "12.2.2 直方图",
     "stem": "2021年7月，中共中央办公厅、国务院办公厅印发《关于进一步减轻义务教育阶段学生作业负担和校外培训负担的意见》，明确要求初中生每天的书面作业时间不得超过90分钟．某校随机抽取部分学生进行问卷调查，并将调查结果制成如下不完整的统计图表．则下列说法不正确的是（       ）<br>作业时间频数分布<br><table><tr><td>组别</td><td>作业时间（单位：分钟）</td><td>频数</td></tr><tr><td>$A$</td><td>$60\\lt t\\le 70$</td><td>8</td></tr><tr><td>$B$</td><td>$70\\lt t\\le 80$</td><td>17</td></tr><tr><td>$C$</td><td>$80\\lt t\\le 90$</td><td>$m$</td></tr><tr><td>$D$</td><td>$t\\gt 90$</td><td>5</td></tr></table><br>作业时间扇形统计图<br><img src=\"assets/images/ch12_2_2_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. 调查的样本容量是为50",
+      "A. 调查的样本容量为50",
       "B. 频数分布表中$m$的值为20",
       "C. 若该校有1000名学生，作业完成的时间超过90分钟的约100人",
       "D. 在扇形统计图中$B$组所对的圆心角是144°"
     ],
     "answer": "D",
     "analysis": "根据扇形统计图中D组的占比和频数分布表中D组的频数即可求得样本容量，进而判断A选项，进而判断B选项，根据1000乘以D组的占比即可判断C，根据B组的频数除以总数再乘以360度即可判断D选项即可求解．",
-    "detail": "解：A. 调查的样本容量是为$\\frac{5}{10%}$=50，故该选项正确，不符合题意；<br>B. 频数分布表中$m$的值为$50-8-17-5$=20，故该选项正确，不符合题意；<br>C. 若该校有1000名学生，作业完成的时间超过90分钟的约$1000\\times 10%$=100人，故该选项正确，不符合题意；<br>D. 在扇形统计图中$B$组所对的圆心角是$\\frac{17}{50}\\times 360=122.4^\\circ$，故该选项不正确，符合题意；<br>故选：D．"
+    "detail": "解：A. 调查的样本容量为$\\frac{5}{10\\%}$=50，故该选项正确，不符合题意；<br>B. 频数分布表中$m$的值为$50-8-17-5$=20，故该选项正确，不符合题意；<br>C. 若该校有1000名学生，作业完成的时间超过90分钟的约$1000\\times 10\\%$=100人，故该选项正确，不符合题意；<br>D. 在扇形统计图中$B$组所对的圆心角是$\\frac{17}{50}\\times 360=122.4^\\circ$，故该选项不正确，符合题意；<br>故选：D．"
   },
   {
     "id": "ch12_2_2_t_q15",
@@ -176425,11 +176410,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "频数分布直方图",
     "chapter": "12.2.2 直方图",
-    "stem": "为了解某校七年级一班学生的身高情况，小亮统计了全班学生的身高数据，将其整理并绘制出如图所示的频数直方图（每组含前一个边界不含后一个边界，如145～150表示大于或等于145且小于150．试题中类似的记号均表示这一含义），对于下列说法：①七年级一班学生总人数是40人；②学生的身高是定量数据；③身高低于$155cm$的学生人数占总人数的$10%$；④一半以上的学生身高是$155\\sim 165cm$，正确的序号是 ______ ．<br><img src=\"assets/images/ch12_2_2_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "为了解某校七年级一班学生的身高情况，小亮统计了全班学生的身高数据，将其整理并绘制出如图所示的频数直方图（每组含前一个边界不含后一个边界，如145～150表示大于或等于145且小于150．试题中类似的记号均表示这一含义），对于下列说法：①七年级一班学生总人数是40人；②学生的身高是定量数据；③身高低于$155cm$的学生人数占总人数的$10\\%$；④一半以上的学生身高是$155\\sim 165cm$，正确的序号是 ______ ．<br><img src=\"assets/images/ch12_2_2_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "①②④",
     "analysis": "本题考查了频数分布直方图，定量数据，定量数据，也称为数值数据或统计数据，是指可以通过具体数值来度量和表示的数据等内容，先把各个组的人数相加，得出总人数，再结合表格数据进行逐项分析，即可作答．",
-    "detail": "解：依题意，$1+4+10+12+8+3+2=40$（人），<br>故①的说法是正确的；<br>则学生的身高是定量数据，<br>故②的说法是正确的；<br>$\\frac{1+4}{40}\\times 100%=12.5%$，<br>∴身高低于$155cm$的学生人数占总人数的$12.5%$，<br>故③的说法是错误的；<br>依题意，$\\frac{10+12}{40}=\\frac{11}{20}\\gt \\frac{1}{2}$，<br>∴一半以上的学生身高是$155～165cm$，<br>故④的说法是正确的；<br>故答案为：①②④．"
+    "detail": "解：依题意，$1+4+10+12+8+3+2=40$（人），<br>故①的说法是正确的；<br>则学生的身高是定量数据，<br>故②的说法是正确的；<br>$\\frac{1+4}{40}\\times 100\\%=12.5\\%$，<br>∴身高低于$155cm$的学生人数占总人数的$12.5\\%$，<br>故③的说法是错误的；<br>依题意，$\\frac{10+12}{40}=\\frac{11}{20}\\gt \\frac{1}{2}$，<br>∴一半以上的学生身高是$155～165cm$，<br>故④的说法是正确的；<br>故答案为：①②④．"
   },
   {
     "id": "ch12_2_2_t_q20",
@@ -176459,11 +176444,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "求扇形统计图的圆心角、由扇形统计图求某项的百分比、频数分布表、根据数据填写频数、频率统计表、由样本所占百分比估计总体的数量",
     "chapter": "12.2.2 直方图",
-    "stem": "“双减”政策实施后，某校为了解学生每天课后进行体育锻炼的时间情况，在12月份某天随机抽取了若干名学生进行调查，并将调查结果绘制成如图所示的两幅尚不完整的统计图表．请根据统计图表提供的信息，解答下列问题：<br><table><tr><td>组别</td><td>锻炼时间（分钟）</td><td>频数（人）</td><td>百分比</td></tr><tr><td>A</td><td>$0\\le x\\le 30$</td><td>50</td><td>$25%$</td></tr><tr><td>B</td><td>$30\\lt x\\le 60$</td><td>m</td><td>$40%$</td></tr><tr><td>C</td><td>$60\\lt x\\le 90$</td><td>40</td><td>p</td></tr><tr><td>D</td><td>$x\\gt 90$</td><td>n</td><td>$15%$</td></tr></table><br><img src=\"assets/images/ch12_2_2_t_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）这次调查共抽取了___名学生，表中$m$=_____，$n$=_____，$P$=_____；<br>（2）求扇形统计图中C组所对应的圆心角的度数；<br>（3）若该校共有1600名学生，请估计该校每天课后进行体育锻炼的时间超过60分钟的学生约有多少人？",
+    "stem": "“双减”政策实施后，某校为了解学生每天课后进行体育锻炼的时间情况，在12月份某天随机抽取了若干名学生进行调查，并将调查结果绘制成如图所示的两幅尚不完整的统计图表．请根据统计图表提供的信息，解答下列问题：<br><table><tr><td>组别</td><td>锻炼时间（分钟）</td><td>频数（人）</td><td>百分比</td></tr><tr><td>A</td><td>$0\\le x\\le 30$</td><td>50</td><td>$25\\%$</td></tr><tr><td>B</td><td>$30\\lt x\\le 60$</td><td>m</td><td>$40\\%$</td></tr><tr><td>C</td><td>$60\\lt x\\le 90$</td><td>40</td><td>$P$</td></tr><tr><td>D</td><td>$x\\gt 90$</td><td>n</td><td>$15\\%$</td></tr></table><br><img src=\"assets/images/ch12_2_2_t_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）这次调查共抽取了___名学生，表中$m$=_____，$n$=_____，$P$=_____；<br>（2）求扇形统计图中C组所对应的圆心角的度数；<br>（3）若该校共有1600名学生，请估计该校每天课后进行体育锻炼的时间超过60分钟的学生约有多少人？",
     "options": [],
-    "answer": "（1）$200$，$80$，$30$，$20%$；<br>（2）$72^\\circ$<br>（3）$560$人",
+    "answer": "（1）$200$，$80$，$30$，$20\\%$；<br>（2）$72^\\circ$<br>（3）$560$人",
     "analysis": "本题考查了统计表，扇形统计图圆心角的计算，样本估计总体等知识，熟练掌握以上知识点并灵活运用是解题的关键．<br>（1）、根据统计表用A组人数除以其所占的百分比计算出参与调查的总人数，进而求出m，n，p的值即可，；<br>（2）先求出C组所占的百分比，再用C组所占的百分比乘以$360^\\circ$即可求解；<br>（3）先算出样本中每天课后进行体育锻炼的时间超过60分钟的学生所占百分比，再乘以全校人数即可求得．",
-    "detail": "（1）解：这次调查共抽取了$50\\div 25%=200$（人），<br>∴$m=200\\times 40%=80$，<br>$n=200\\times 15%=30$，<br>$P=\\frac{40}{200}\\times 100%=20%$<br>故答案为：200，80<br>（2）解：C组所占的百分比为：$p=\\frac{40}{200}\\times 100%=20%$ ；<br>∴C组所对应的圆心角为：$20%\\times 360^\\circ=72^\\circ$ ，<br>故答案为：$72^\\circ$<br>（3）解：该校每天课后进行体育锻炼的时间超过60分钟的学生约有：$(20%+15%)\\times 1600=560$（人）．"
+    "detail": "（1）解：这次调查共抽取了$50\\div 25\\%=200$（人），<br>∴$m=200\\times 40\\%=80$，<br>$n=200\\times 15\\%=30$，<br>$P=\\frac{40}{200}\\times 100\\%=20\\%$<br>故答案为：200，80，30，$20\\%$<br>（2）解：C组所占的百分比为：$P=\\frac{40}{200}\\times 100\\%=20\\%$ ；<br>∴C组所对应的圆心角为：$20\\%\\times 360^\\circ=72^\\circ$ ，<br>故答案为：$72^\\circ$<br>（3）解：该校每天课后进行体育锻炼的时间超过60分钟的学生约有：$(20\\%+15\\%)\\times 1600=560$（人）．"
   },
   {
     "id": "ch12_2_2_t_q22",
@@ -176480,7 +176465,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "[收集数据]④（1）21；（2）$108$，（3）$720$人．",
     "analysis": "[收集数据]根据样本具代表性，避免偏差．即可得出答案，<br>（1）根据$B$组人数及其百分比求出抽取的学生人数，进而可求出$a$的值；<br>（2）用$360^\\circ$乘以$C$组人数的占比即可求解；<br>（3）用$1500$乘以$80$分以上(含$80$分)的人数占比即可求解；<br>本题考查了条形统计图和扇形统计图，统计表，样本估计总体，看懂统计图是解题的关键．",
-    "detail": "[收集数据]正确的抽样方法应该是能够代表整个学校的情况，避免偏差．选项①只抽一个班，可能这个班的成绩不能代表全校；选项②一个年级同理；选项③只抽女生，明显存在性别偏差；而选项④则分层抽样，每个年级每个班都抽，这样样本更具代表性．所以最合适的方法是： ④ （分别从各年级的每个班随机抽取$10%$学生，确保样本代表性），<br>（1）B组人数为57，占总体的百分比为$38%$，总样本数为$57\\div 38%=150$人，<br>因此，$a$= 总样本数$- (B+C+D$组人数$)$=$150- (57+45+27) = 21$．<br>故答案为21．<br>（2）C组圆心角度数为$360^\\circ\\times \\frac{45}{150} \\times 100% =108^\\circ$．<br>故答案为$108$．<br>（3）全校优秀人数估计为$1500 \\times \\frac{45+27}{150}\\times 100% = 720$人．<br>答：估计该参加竞赛的1500名学生中成绩为优秀的人数大约是$720$人．"
+    "detail": "[收集数据]正确的抽样方法应该是能够代表整个学校的情况，避免偏差．选项①只抽一个班，可能这个班的成绩不能代表全校；选项②一个年级同理；选项③只抽女生，明显存在性别偏差；而选项④则分层抽样，每个年级每个班都抽，这样样本更具代表性．所以最合适的方法是： ④ （分别从各年级的每个班随机抽取$10\\%$学生，确保样本代表性），<br>（1）B组人数为57，占总体的百分比为$38\\%$，总样本数为$57\\div 38\\%=150$人，<br>因此，$a$= 总样本数$- (B+C+D$组人数$)$=$150- (57+45+27) = 21$．<br>故答案为21．<br>（2）C组圆心角度数为$360^\\circ\\times \\frac{45}{150}=108^\\circ$．<br>故答案为$108$．<br>（3）全校优秀人数估计为$1500\\times \\frac{45+27}{150}=720$人．<br>答：估计该参加竞赛的1500名学生中成绩为优秀的人数大约是$720$人．"
   },
   {
     "id": "ch12_2_2_t_q23",
@@ -176496,8 +176481,8 @@ window.QUESTION_BANK = [
     "stem": "某校开展“弘扬中华传统文化”系列活动，为了解本次活动中竞赛项目“传统文化”笔试情况，随机抽查了部分学生的成绩，整理并制作下列图表（尚未完整）．请根据图表提供的信息，解答下列问题：<br><table><tr><td>分数段</td><td>频数</td><td>频率</td></tr><tr><td>$60\\le x\\lt 70$</td><td>15</td><td>0.1</td></tr><tr><td>$70\\le x\\lt 80$</td><td>60</td><td>0.4</td></tr><tr><td>$80\\le x\\lt 90$</td><td>$m$</td><td>0.3</td></tr><tr><td>$90\\le x\\le 100$</td><td>30</td><td>$n$</td></tr></table><br><img src=\"assets/images/ch12_2_2_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）本次调查的样本容量为_____；表中的$m$=_____，$n$=_____．<br>（2）补全频数分布直方图．<br>（3）如果比赛成绩80分以上（含80分）为优秀，该校总有800名学生参赛，那么估计该校取得优秀成绩的学生人数．",
     "options": [],
     "answer": "（1）150，45，0.2<br>（2）作图见解析<br>（3）估计该校取得优秀成绩的学生人数为400人",
-    "analysis": "本题考查了频数（率$)$分布直方图：能从频数分布直方图获取信息的能力；利用统计图获取信息时，必须认真观察、分析、研究统计图，才能作出正确的判断和解决问题．<br>（1）用第1组的频数除以它所占的频率得到样本容量，用第3组的频率乘以样本容量得到$m$的值，用第4组的频数除以样本容量得到$n$的值；<br>（2）利用$m$的值补全频数分布直方图；<br>（3）用800乘以样本中第3组和第4组的频率可估计该校取得优秀成绩的人数．",
-    "detail": "（1）解：本次调查的样本容量为$15\\div 0.1=150$；<br>$m=150\\times 0.3=45$，$n=30\\div 150=0.2$；<br>故答案为150，45，0.2；<br>（2）<br>补充的直方图为：<br><img src=\"assets/images/ch12_2_2_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：$800\\times (0.3+0.2)=400$（人$)$<br>估计该校取得优秀成绩的学生人数为400人．"
+    "analysis": "本题考查了频数（率）分布直方图：能从频数分布直方图获取信息的能力；利用统计图获取信息时，必须认真观察、分析、研究统计图，才能作出正确的判断和解决问题．<br>（1）用第1组的频数除以它所占的频率得到样本容量，用第3组的频率乘以样本容量得到$m$的值，用第4组的频数除以样本容量得到$n$的值；<br>（2）利用$m$的值补全频数分布直方图；<br>（3）用800乘以样本中第3组和第4组的频率可估计该校取得优秀成绩的人数．",
+    "detail": "（1）解：本次调查的样本容量为$15\\div 0.1=150$；<br>$m=150\\times 0.3=45$，$n=30\\div 150=0.2$；<br>故答案为150，45，0.2；<br>（2）<br>补充的直方图为：<br><img src=\"assets/images/ch12_2_2_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（3）解：$800\\times (0.3+0.2)=400$（人）<br>估计该校取得优秀成绩的学生人数为400人．"
   },
   {
     "id": "ch12_2_3_b_q1",
@@ -176558,12 +176543,12 @@ window.QUESTION_BANK = [
     "options": [
       "A. 2022年全国快递业务量是$1105.8$亿件",
       "B. 2022年的快递业务量比2018年增加了$598.7$亿件",
-      "C. 2022年的快递业务量比2021年增加了$2.1%$",
+      "C. 2022年的快递业务量比2021年增加了$2.1\\%$",
       "D. 2020-2022年增长速度的折线呈下降趋势，说明2020-2022年快递业务量逐年减少"
     ],
     "answer": "D",
-    "analysis": "①观察统计图直接可得答案；<br>②2022年的快递业务量减去2018年快递业务量即可判断；<br>③根据统计图可得2022年的快递业务量比2011年增加的百分数即可判断；<br>④2020—2022年增长速度的折线呈下降趋势，说明2020—2022年增长速度逐步减小可判断．",
-    "detail": "解：A. 2022年全国快递业务量是$1105.8$亿件，故该选项正确，不符合题意；<br>B. 2022年的快递业务量比2018年增加了$1105.8-507.1=598.7$亿件，故该选项正确，不符合题意；<br>C. 2022年的快递业务量比2021年增加了$2.1%$，故该选项正确，不符合题意；<br>D. 2020-2022年增长速度的折线呈下降趋势，说明2020-2022年快递业务量增长速度逐步减小，但快递业务量逐年增加，故该选项不正确，符合题意；<br>故选：D．"
+    "analysis": "①观察统计图直接可得答案；<br>②2022年的快递业务量减去2018年快递业务量即可判断；<br>③根据统计图可得2022年的快递业务量比2021年增加的百分数即可判断；<br>④2020—2022年增长速度的折线呈下降趋势，说明2020—2022年增长速度逐步减小可判断．",
+    "detail": "解：A. 2022年全国快递业务量是$1105.8$亿件，故该选项正确，不符合题意；<br>B. 2022年的快递业务量比2018年增加了$1105.8-507.1=598.7$亿件，故该选项正确，不符合题意；<br>C. 2022年的快递业务量比2021年增加了$2.1\\%$，故该选项正确，不符合题意；<br>D. 2020-2022年增长速度的折线呈下降趋势，说明2020-2022年快递业务量增长速度逐步减小，但快递业务量逐年增加，故该选项不正确，符合题意；<br>故选：D．"
   },
   {
     "id": "ch12_2_3_b_q4",
@@ -176620,7 +176605,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "折线统计图",
     "chapter": "12.2.3 趋势图",
-    "stem": "如图，是我国第24～30届奥运奖牌数的回眸和中国代表团奖牌总数统计图，根据表和统计图，以下描述正确的是（　　）<br><table><tr><td></td><td>金牌（块）</td><td>银牌（块）</td><td>铜牌（块）</td><td>总计奖牌数</td></tr><tr><td>24</td><td>5</td><td>11</td><td>12</td><td>28</td></tr><tr><td>25</td><td>16</td><td>22</td><td>12</td><td>54</td></tr><tr><td>26</td><td>16</td><td>22</td><td>12</td><td>50</td></tr><tr><td>27</td><td>28</td><td>16</td><td>15</td><td>59</td></tr><tr><td>28</td><td>32</td><td>17</td><td>14</td><td>63</td></tr><tr><td>29</td><td>51</td><td>21</td><td>28</td><td>100</td></tr><tr><td>30</td><td>38</td><td>27</td><td>23</td><td>88</td></tr></table><br><img src=\"assets/images/ch12_2_3_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，是我国第24～30届奥运奖牌数的回眸和中国代表团奖牌总数统计图，根据表和统计图，以下描述正确的是（　　）<br><table><tr><td></td><td>金牌（块）</td><td>银牌（块）</td><td>铜牌（块）</td><td>总计奖牌数</td></tr><tr><td>24</td><td>5</td><td>11</td><td>12</td><td>28</td></tr><tr><td>25</td><td>16</td><td>22</td><td>16</td><td>54</td></tr><tr><td>26</td><td>16</td><td>22</td><td>12</td><td>50</td></tr><tr><td>27</td><td>28</td><td>16</td><td>15</td><td>59</td></tr><tr><td>28</td><td>32</td><td>17</td><td>14</td><td>63</td></tr><tr><td>29</td><td>51</td><td>21</td><td>28</td><td>100</td></tr><tr><td>30</td><td>38</td><td>27</td><td>23</td><td>88</td></tr></table><br><img src=\"assets/images/ch12_2_3_b_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 中国代表团的奥运奖牌总数一直保持上升趋势",
       "B. 折线统计图中的六条线段只是为了便于观察图象所反映的变化，不表示某种意思",
@@ -176645,13 +176630,13 @@ window.QUESTION_BANK = [
     "stem": "全国人民每天都很关心新型冠状病毒感染肺炎的全国疫情和湖北疫情，下面是2020年2月7日小明在网上看到的2020年2月6日有关全国和武汉的疫情统计图表：<br><img src=\"assets/images/ch12_2_3_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>图1全国疫情趋势图<br><img src=\"assets/images/ch12_2_3_b_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>图2新增确诊病例趋势图<br><img src=\"assets/images/ch12_2_3_b_q7_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据统计图表提供的信息，下列推断不合理的是（     ）",
     "options": [
       "A. 从图1可得出在2月6日的全国确诊病例达到3万多，是“非典”确诊病例（共5327例）的若干倍，说明新型冠状病毒比“非典”病毒传染性强．",
-      "B. 从图2可得出在2月6日新增病例出现下降，说明此时全国的累计确诊病例开始下降，肺炎疫情得到控制，政府和人民的防疫工作有了显著成效",
+      "B. 从图2可得出在2月6日新增病例出现下降，说明此时全国每日新增确诊病例的增长势头有所放缓，肺炎疫情得到控制，政府和人民的防疫工作有了显著成效",
       "C. 从图2在2月6日新增病例出现下降，可以估计2月6日后全国新型冠状病毒肺炎累计确诊病例的单日增长率会低于10%．",
       "D. 从表1可看出确诊病例较多的省市大部分都是在湖北周围，很大原因是由于携带病毒的流动人口造成的，所以控制疫情的有效手段是在家隔离，同时也可以推断在新疆和甘肃等西北地区疫情相对缓和．"
     ],
     "answer": "C",
     "analysis": "根据图表信息对每个选项逐一判断即可；",
-    "detail": "A.从图1可得出在2月6日的全国确诊病例为31211，而“非典”确诊病例为5327例，很明显31211接近5327的6倍，所以本选项推断合理；<br>B.从图2可得出在2月6日全国的确诊病例呈下降趋势，说明疫情得到控制，防疫工作有了成效，所以本选项推断合理；<br>C.从图2在可得到2月6日新增病例出现下降，但是并不能确定2月6日后全国新型冠状病毒肺炎累计确诊病例的单日增长率会低于10%，所以本选项推断不合理；<br>D. 从表1可看出确诊病例较多的省市大部分都是在湖北周围，而新疆和甘肃等西北地区距离湖北较远，所以疫情相对比较缓和，所以本选项推断合理；<br>故选：C．"
+    "detail": "A.从图1可得出在2月6日的全国确诊病例为31211，而“非典”确诊病例为5327例，很明显31211接近5327的6倍，所以本选项推断合理；<br>B.从图2可得出在2月6日全国新增确诊病例数出现下降，说明每日新增确诊病例的增长势头有所放缓，防疫工作有了显著成效，所以本选项推断合理；<br>C.从图2在可得到2月6日新增病例出现下降，但是并不能确定2月6日后全国新型冠状病毒肺炎累计确诊病例的单日增长率会低于10%，所以本选项推断不合理；<br>D. 从表1可看出确诊病例较多的省市大部分都是在湖北周围，而新疆和甘肃等西北地区距离湖北较远，所以疫情相对比较缓和，所以本选项推断合理；<br>故选：C．"
   },
   {
     "id": "ch12_2_3_b_q8",
@@ -176683,7 +176668,7 @@ window.QUESTION_BANK = [
     "chapter": "12.2.3 趋势图",
     "stem": "生物学研究表明在8﹣17岁期间，男女生身高增长速度规律呈现如图所示，请你观察此图，回答下列问题：男生身高增长速度的巅峰期是 ______ 岁，在 ______ 岁时男生女生的身高增长速度是一样的．<br><img src=\"assets/images/ch12_2_3_b_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "13     11",
+    "answer": "13；11",
     "analysis": "本题考查了折线统计图的识图，直接观察男生曲线的最高点及男女生两条曲线的交点所对应的年龄即可．",
     "detail": "解：由图可知，男生身高增长速度的巅峰期是$13$岁，在$11$岁时男生女生的身高增长速度是一样的．<br>故答案为：13，11．"
   },
@@ -176753,7 +176738,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "①②③",
     "analysis": "根据折线统计图所反映的数据，再结合选项，即可得出答案.",
-    "detail": "由图可知，2030年5G间接经济产出为10.6，5G直接经济产出为6.4，则10.6-6.4=4.2，故①正确；<br>由图可知2020年到2030年，5G直接经济产出和5G间接经济产出都是逐年增长，故②正确；<br>由图可知，2030年5G直接经济产出为6.4，2020年5G直接经济产出为0.5，则2030年5G直接经济产出约为2020年5G直接经济产出的13倍，故③正确；<br>2022年到2023年间接经济产出的增长率为$\\frac{5-4}{4}=\\frac{1}{4}=25%$，<br>2023年到2024年5G间接经济产出的增长率为$\\frac{6-5}{5}=\\frac{1}{5}=20%$，故④不正确<br>故答案为：①②③"
+    "detail": "由图可知，2030年5G间接经济产出为10.6，5G直接经济产出为6.4，则10.6-6.4=4.2，故①正确；<br>由图可知2020年到2030年，5G直接经济产出和5G间接经济产出都是逐年增长，故②正确；<br>由图可知，2030年5G直接经济产出为6.4，2020年5G直接经济产出为0.5，则2030年5G直接经济产出约为2020年5G直接经济产出的13倍，故③正确；<br>2022年到2023年间接经济产出的增长率为$\\frac{5-4}{4}=\\frac{1}{4}=25\\%$，<br>2023年到2024年5G间接经济产出的增长率为$\\frac{6-5}{5}=\\frac{1}{5}=20\\%$，故④不正确<br>故答案为：①②③"
   },
   {
     "id": "ch12_2_3_b_q14",
@@ -176819,7 +176804,7 @@ window.QUESTION_BANK = [
     "chapter": "12.2.3 趋势图",
     "stem": "下表是郑州2024年12月份某一星期最高气温变化情况（正号表示当天最高气温比前一天增加，负号表示当天最高气温比前一天减少，上星期日最高气温为$8^\\circ C$）：<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>日</td></tr><tr><td>气温变化/$^\\circ C$</td><td>$+4$</td><td>$-6$</td><td>$+1$</td><td>$+2$</td><td>0</td><td>$-2$</td><td>$-1$</td></tr></table><br><img src=\"assets/images/ch12_2_3_b_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）表中的数据0表示的实际意义是                              ；<br>（2）与上星期日相比，本星期日的最高气温是升高了还是下降了？变化了多少？<br>（3）请在图中绘制折线统计图表示本星期的最高气温变化情况．",
     "options": [],
-    "answer": "（1）星期五的最高气温与星期四的最高气温相比没有变化<br>（2）下降了<br>（3）作图见解析",
+    "answer": "（1）星期五的最高气温与星期四的最高气温相比没有变化<br>（2）下降了，下降了$2^\\circ C$<br>（3）作图见解析",
     "analysis": "本题考查正负数的应用、有理数的加法运算的应用，折线统计图，理解题意，正确列式是解答的关键．<br>（1）根据0的意义求解即可；<br>（2）将表中的数据相加求出本星期日的最高气温，然后和上星期日最高气温比较求解即可；<br>（3）根据表中的数据绘制折线统计图即可．",
     "detail": "（1）表中的数据0表示的实际意义是星期五的最高气温与星期四的最高气温相比没有变化；<br>（2）$8+4-6+1+2+0-2-1=6$，<br>$6-8=-2$．<br>所以，与上星期日相比，本星期日的最高气温是下降了，下降了$2^\\circ C$．<br>（3）<br>如图所示：<br><img src=\"assets/images/ch12_2_3_b_q17_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -176851,7 +176836,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "有理数加减混合运算的应用、有理数乘法的实际应用、折线统计图、有理数减法的实际应用",
     "chapter": "12.2.3 趋势图",
-    "stem": "近年米，越来越多的上班族使用网上订餐服务．某外卖员上周星期日的送餐收入是200元，现以此收入为“基准”记为0，用图中的折线表示该外卖员本周每天送餐收入的变化情况．<br><img src=\"assets/images/ch12_2_3_b_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）本周该外卖员星期日与星期二相比送餐收入是增多了还是减少了？变化了多少？<br>（2）用正号表示收入比前一天增多，负号表示收入比前一天减少，完成表格：<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>日</td></tr><tr><td>收入变化（元）</td><td>$+10$</td><td><br></td><td><br></td><td>$-10$</td><td><br></td><td><br></td><td>$+5$</td></tr></table><br>（3）求该外卖员本周送餐总收入是多少元？",
+    "stem": "近年来，越来越多的上班族使用网上订餐服务．某外卖员上周星期日的送餐收入是200元，现以此收入为“基准”记为0，用图中的折线表示该外卖员本周每天送餐收入的变化情况．<br><img src=\"assets/images/ch12_2_3_b_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）本周该外卖员星期日与星期二相比送餐收入是增多了还是减少了？变化了多少？<br>（2）用正号表示收入比前一天增多，负号表示收入比前一天减少，完成表格：<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>日</td></tr><tr><td>收入变化（元）</td><td>$+10$</td><td><br></td><td><br></td><td>$-10$</td><td><br></td><td><br></td><td>$+5$</td></tr></table><br>（3）求该外卖员本周送餐总收入是多少元？",
     "options": [],
     "answer": "（1）增多了，增多了40元<br>（2）表格如下：<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>日</td></tr><tr><td>收入变化（元）</td><td>$+10$</td><td>$-20$</td><td>$+30$</td><td>$-10$</td><td>$-25$</td><td>$+40$</td><td>$+5$</td></tr></table><br>（3）该外卖员本周送餐收入是1470元",
     "analysis": "本题考查折线统计图，有理数运算的实际应用，解题的关键是理解题意．<br>（1）根据折线图中的信息进行解答即可；<br>（2）根据折线图分别算出比前一天的增加量即可；<br>（3）将折线图中数据相加，再加上7个200元即为所求．",
@@ -176885,9 +176870,9 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "有理数加减混合运算的应用、正负数的实际应用、折线统计图、有理数大小比较",
     "chapter": "12.2.3 趋势图",
-    "stem": "为防控新冠、肺炎支原体、流感以及普通感冒，学校建议每位学生科学佩戴口罩，并每天测量学生的体温（若在家，则由学生自己测量），下表是某位学生一周内体温的变化情况，该学生上个星期日的体温为$36.8^\\circ C$．<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>8</td></tr><tr><td>体温变化（与前一天比较）</td><td>$-0.5$</td><td>+0．8</td><td>+0．6</td><td>$-0.3$</td><td>+1．2</td><td>$-1.0$</td><td>$-0.5$</td></tr></table><br>问：<br>（1）若体温超过$38.5^\\circ C$，则需要使用退烧药，请通过计算说明这位同学哪天需要使用退烧药？<br>（2）与上周日相比，这位同学本周日的体温是上升了还是下降了？<br>（3）用折线统计图表示这位同学一周的体温情况．<br><img src=\"assets/images/ch12_2_3_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "为防控新冠、肺炎支原体、流感以及普通感冒，学校建议每位学生科学佩戴口罩，并每天测量学生的体温（若在家，则由学生自己测量），下表是某位学生一周内体温的变化情况，该学生上个星期日的体温为$36.8^\\circ C$．<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>日</td></tr><tr><td>体温变化（与前一天比较）</td><td>$-0.5$</td><td>+0.8</td><td>+0.6</td><td>$-0.3$</td><td>+1.2</td><td>$-1.0$</td><td>$-0.5$</td></tr></table><br>问：<br>（1）若体温超过$38.5^\\circ C$，则需要使用退烧药，请通过计算说明这位同学哪天需要使用退烧药？<br>（2）与上周日相比，这位同学本周日的体温是上升了还是下降了？<br>（3）用折线统计图表示这位同学一周的体温情况．<br><img src=\"assets/images/ch12_2_3_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "（1）见解析<br>（2）<br>上升了．<br>（3）作图见解析",
+    "answer": "（1）星期五需要使用退烧药（计算过程见解析）<br>（2）<br>上升了．<br>（3）作图见解析",
     "analysis": "本题考查的是正负数的应用，有理数的加减运算的应用，折线图的含义，掌握以上基础知识是解本题的关键；<br>（1）先分别计算每天的体温，再比较即可得到结论；<br>（2）把本周末的体温与上周末的体温比较大小即可得到答案；<br>（3）把每天的体温在图上标出来，再利用折线连接即可．",
     "detail": "（1）<br>解：星期一：$36.8-0.5=36.3(^\\circ C)$；<br>星期二：$36.3+0.8=37.1(^\\circ C)$；<br>星期三：$37.1+0.6=37.7(^\\circ C)$；<br>星期四：$37.7-0.3=37.4(^\\circ C)$；<br>星期五：$37.4+1.2=38.6(^\\circ C)$；<br>星期六：$38.6-1.0=37.6(^\\circ C)$；<br>星期日：$37.6-0.5=37.1(^\\circ C)$；<br>∴星期五要用药．<br>（2）∵$37.1\\gt 36.8$，<br>∴本周末体温上升了．<br>（3）<br>画折线图如下：<br><img src=\"assets/images/ch12_2_3_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
@@ -176902,11 +176887,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "折线统计图、有理数减法的实际应用",
     "chapter": "12.2.3 趋势图",
-    "stem": "某地3月1~8日的气温统计如下表．（单位：℃）<br><table><tr><td>日期</td><td>1日</td><td>2日</td><td>3日</td><td>4日</td><td>5日</td><td>6日</td><td>7日</td><td>8日</td></tr><tr><td>最高气温</td><td>18</td><td>18</td><td>16</td><td>19</td><td>25</td><td>23</td><td>25</td><td>24</td></tr><tr><td>最低气温</td><td>11</td><td>12</td><td>12</td><td>13</td><td>14</td><td>14</td><td>15</td><td>16</td></tr></table><br>（1）请在下图中，补全折线统计图；<br><img src=\"assets/images/ch12_2_3_b_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）3月1~8日的这几天中，<br>①       气温变化大，      气温变化不大（均填“最高”或“最低”）；<br>②      日温差最大，       日温差最小（填写具体日期）．",
+    "stem": "某地3月1~8日的气温统计如下表．（单位：℃）<br><table><tr><td>日期</td><td>1日</td><td>2日</td><td>3日</td><td>4日</td><td>5日</td><td>6日</td><td>7日</td><td>8日</td></tr><tr><td>最高气温</td><td>18</td><td>18</td><td>16</td><td>19</td><td>25</td><td>23</td><td>25</td><td>24</td></tr><tr><td>最低气温</td><td>11</td><td>12</td><td>12</td><td>13</td><td>14</td><td>14</td><td>15</td><td>16</td></tr></table><br>（1）请在下图中，补全折线统计图；<br><img src=\"assets/images/ch12_2_3_b_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）3月1~8日的这几天中，<br>① ______ 气温变化大， ______ 气温变化不大（均填“最高”或“最低”）；<br>② ______ 日温差最大， ______ 日温差最小（填写具体日期）．",
     "options": [],
     "answer": "（1）作图见解析<br>（2）①最高，最低，②5，3",
-    "analysis": "此题考查的目的是理解掌握折线统计图的绘制方法及应用，<br>（1）根据表中的数据把统计图画完整，注意要标上数据；<br>（2）①观察折线统计图可知，这10天中最高气温的变化是呈上升趋势，变化较大；最低气温的变化呈缓慢的上升趋势，变化较小；②在同一日，表示最高气温与最低气温的点相差最远，则此日温差最大，表示最高气温与最低气温的点相差最近，则此日温差最小．",
-    "detail": "（1）<br>由分析可知，如下图：<br><img src=\"assets/images/ch12_2_3_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）①观察折线统计图可知，这10天中最高气温的变化是呈上升趋势，波动较大；最低气温的变化呈缓慢的上升趋势，曲线较为平缓，<br>即：最高气温变化大，最低气温变化不大，<br>故答案为：最高，最低．<br>②这10天中，5日的温差最大为$25-14=11$，3日的温差最小为$16-12=4$；<br>故答案为：5，3．"
+    "analysis": "此题考查的目的是理解掌握折线统计图的绘制方法及应用，<br>（1）根据表中的数据把统计图画完整，注意要标上数据；<br>（2）①观察折线统计图可知，这8天中最高气温的变化是呈上升趋势，变化较大；最低气温的变化呈缓慢的上升趋势，变化较小；②在同一日，表示最高气温与最低气温的点相差最远，则此日温差最大，表示最高气温与最低气温的点相差最近，则此日温差最小．",
+    "detail": "（1）<br>由分析可知，如下图：<br><img src=\"assets/images/ch12_2_3_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）①观察折线统计图可知，这8天中最高气温的变化是呈上升趋势，波动较大；最低气温的变化呈缓慢的上升趋势，曲线较为平缓，<br>即：最高气温变化大，最低气温变化不大，<br>故答案为：最高，最低．<br>②这8天中，5日的温差最大为$25-14=11$，3日的温差最小为$16-12=4$；<br>故答案为：5，3．"
   },
   {
     "id": "ch12_2_3_b_q23",
@@ -176945,7 +176930,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据统计图所包含的信息分析求解",
-    "detail": "解：A. 2020年末，中国的国内生产总值1015980亿元，迈上百万亿元新的大台阶，说法正确，此选项不符合题意；<br>B. 由折线统计图可得，2016年至2020年，国内生产总值每年增长率均为正数，所以国内生产总值呈递增趋势，说法正确，故此选项不符合题意；<br>C. 2017年至2020年，由条形统计图可以看出，国内生产总值增加最多的是2020年，故此选项符合题意；<br>D. 2017年至2020年，相比较上一年，国内生产总值增长速度最快的是2017年，其增长率为6.9%，说法正确，故此选项不符合题意<br>故选：C．"
+    "detail": "解：A. 2020年末，中国的国内生产总值1015980亿元，迈上百万亿元新的大台阶，说法正确，此选项不符合题意；<br>B. 由折线统计图可得，2016年至2020年，国内生产总值每年增长率均为正数，所以国内生产总值呈递增趋势，说法正确，故此选项不符合题意；<br>C. 2017年至2020年，相比较上一年国内生产总值年增量依次为：2017年$832036-746395=85641$（亿元），2018年$919281-832036=87245$（亿元），2019年$986515-919281=67234$（亿元），2020年$1015980-986515=29465$（亿元），增加最多的是2018年而非2017年，说法错误，故此选项符合题意；<br>D. 2017年至2020年，相比较上一年，国内生产总值增长速度最快的是2017年，其增长率为6.9%，说法正确，故此选项不符合题意<br>故选：C．"
   },
   {
     "id": "ch12_2_3_g_q2",
@@ -176988,7 +176973,7 @@ window.QUESTION_BANK = [
       "D. 2018—2022年期间2019年快递业务量的增长率最低"
     ],
     "answer": "A",
-    "analysis": "本题考查折线统计图于条形统计图综合，从统计图中获取有用的信息，逐一进行判断，是解题的关键．",
+    "analysis": "本题考查折线统计图与条形统计图综合，从统计图中获取有用的信息，逐一进行判断，是解题的关键．",
     "detail": "解：A、2018—2022年期间快递业务量逐年增加，选项正确；<br>B、2018—2022年期间快递业务量一直在增加，选项错误；<br>C、2018—2022年期间快递业务量的增长速度先上升后下降，选项错误；<br>D、2018—2022年期间2022年快递业务量的增长率最低，选项错误；<br>故选：A．"
   },
   {
@@ -177033,7 +177018,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查的是从折线统计图中获取信息，理解折线统计图中的数据含义及变化趋势，再逐一分析判断即可．",
-    "detail": "解：由折线统计图的信息可得：<br>自1982年至2020年以来，中国老龄人口规模在不断增长，故A正确，不符合题意，<br>2000年至2010年年均老龄人口增加数量为$11893-8827=3066$（万人），<br>2010年至2020年年均老龄人口增加数量为$19064-11893=7171$（万人），<br>∴2000年至2010年年均老龄人口增加数量高于2010年至2020年表示错误，故B符合题意；<br>由统计图可得老龄化率逐年递增，而2010到2020增加了$13.52%-8.87%=4.65%$，<br>∴2030年我国老龄化率大于$13.52%+4.65%=18.17%$，故C正确，不符合题意；<br>随着老龄化率不断升高，政府需要加强建立健全社会养老保障体系，正确，故D不符合题意；<br>故选：B．"
+    "detail": "解：由折线统计图的信息可得：<br>自1982年至2020年以来，中国老龄人口规模在不断增长，故A正确，不符合题意，<br>2000年至2010年年均老龄人口增加数量为$(11893-8827)\\div 10=306.6$（万人），<br>2010年至2020年年均老龄人口增加数量为$(19064-11893)\\div 10=717.1$（万人），<br>∴2000年至2010年年均老龄人口增加数量高于2010年至2020年表示错误，故B符合题意；<br>由统计图可得老龄化率逐年递增，而2010到2020增加了$13.52\\%-8.87\\%=4.65\\%$，<br>∴2030年我国老龄化率大于$13.52\\%+4.65\\%=18.17\\%$，故C正确，不符合题意；<br>随着老龄化率不断升高，政府需要加强建立健全社会养老保障体系，正确，故D不符合题意；<br>故选：B．"
   },
   {
     "id": "ch12_2_3_g_q6",
@@ -177051,11 +177036,11 @@ window.QUESTION_BANK = [
       "A. 2011∼2016年社会物流总费用的波动比2017~2022年社会物流总费用的波动大",
       "B. 2011∼2022年社会物流总费用占GDP比重总体上呈现先下降后稳定的趋势",
       "C. 2011∼2022年社会物流总费用逐年增加",
-      "D. 2011~2022年社会物流总费较前一年增加幅度最大的是2021年"
+      "D. 2011~2022年社会物流总费用较前一年增加幅度最大的是2021年"
     ],
     "answer": "A",
     "analysis": "本题主要考查了折线统计图．根据折线统计图中的数据进行逐一判断即可．",
-    "detail": "解：2011∼2016年社会物流总费用的波动范围为2.7，2017~2022年社会物流总费用的波动范围为5.7，故2011∼2016年社会物流总费用的波动比2017~2022年社会物流总费用的波动小，故A的结论错误，符合题意；<br>由统计图可知，比重总体呈先下降后稳定的趋势，故B的结论正确，不符合题意；<br>由统计图可知，2011∼2022年社会物流总费用逐年增加，故C的结论正确，不符合题意；<br>2011~2022年社会物流总费较前一年增加幅度依次为：$1.0,0.8,0.4,0.2,0.3,1.0,1.2,1.3,0.3,1.8,1.1$，因此增加幅度最大的是2021年，故D的结论正确，不符合题意；<br>故选：A．"
+    "detail": "解：2011∼2016年社会物流总费用的波动范围为2.7，2017~2022年社会物流总费用的波动范围为5.7，故2011∼2016年社会物流总费用的波动比2017~2022年社会物流总费用的波动小，故A的结论错误，符合题意；<br>由统计图可知，比重总体呈先下降后稳定的趋势，故B的结论正确，不符合题意；<br>由统计图可知，2011∼2022年社会物流总费用逐年增加，故C的结论正确，不符合题意；<br>2011~2022年社会物流总费用较前一年增加幅度依次为：$1.0,0.8,0.4,0.2,0.3,1.0,1.2,1.3,0.3,1.8,1.1$，因此增加幅度最大的是2021年，故D的结论正确，不符合题意；<br>故选：A．"
   },
   {
     "id": "ch12_2_3_g_q7",
@@ -177072,7 +177057,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$5$",
     "analysis": "本题考查折线统计图，先找出各班交的征文篇数，根据题意列出算式即可求出．",
-    "detail": "二年级六个班上交征文的篇数分别为：$8$，$3$，$4$，$6$，$7$，$4$，<br>∴上交征文篇数最多的班级比最少的班级多$8-3=5$，<br>故答案为：$5$．"
+    "detail": "七年级六个班上交征文的篇数分别为：$8$，$3$，$4$，$6$，$7$，$4$，<br>∴上交征文篇数最多的班级比最少的班级多$8-3=5$，<br>故答案为：$5$．"
   },
   {
     "id": "ch12_2_3_g_q8",
@@ -177121,9 +177106,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.3 趋势图",
     "stem": "下图是某书店2022年7月至12月教育类图书销售额占当月全部图书销售额的百分比折线统计图．小华认为，8月份教育类图书销售额比7月份减少了．他的结论 ______ （填“正确”或“错误”），理由是 ______ ．<br><img src=\"assets/images/ch12_2_3_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "错误     没有提供7月和8月份教育类图书销售额的数据",
-    "analysis": "分别计算出7月和8月份教育类图书销售额，比较即可得出答案．",
-    "detail": "解：只知道7月和8月份教育类图书销售额的占比，不知道7月和8月份教育类图书销售额，无法比较8月份教育类图书销售额比7月份是增加还是减少了．<br>故答案为：错误；没有提供7月和8月份教育类图书销售额的数据．"
+    "answer": "错误；缺少7月和8月份全部图书总销售额的数据，仅凭占比无法比较教育类图书的实际销售额",
+    "analysis": "教育类图书销售额＝当月全部图书总销售额×教育类图书销售额所占百分比。由于统计图只给出了占比而未给出7月和8月全部图书总销售额（基数），因此无法比较两个月教育类图书的实际销售额。",
+    "detail": "解：折线统计图只给出了7月和8月份教育类图书销售额占当月全部图书总销售额的百分比，没有提供7月和8月份全部图书总销售额（基数），因此无法比较8月份与7月份教育类图书实际销售额的大小．<br>故答案为：错误；缺少7月和8月份全部图书总销售额的数据，仅凭占比无法比较教育类图书的实际销售额．"
   },
   {
     "id": "ch12_2_3_g_q11",
@@ -177157,7 +177142,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "④",
     "analysis": "此题考查了条形统计图和折线统计图，读懂统计图，从不同的统计图中得到必要的信息是解决问题的关键．根据条形统计图和折线统计图分别判断即可．",
-    "detail": "解：①测试的学生人数为：$10+250+150+90=500$（名$)$，故①正确；<br>②由折线统计图可知，从第1周到第4周，测试成绩“优秀”的学生人数在总人数中的占比逐渐增长，故②正确；<br>③第4月增长的“优秀”人数为$500\\times 17%-500\\times 13%=20$（人$)$，第3月增长的“优秀”人数$500\\times 13%-500\\times 10%=15$（人$)$，故③正确；<br>④第4月测试成绩“优秀”的学生人数为：$500\\times 17%=85$（人$)$，故④不正确．<br>故答案为：④．"
+    "detail": "解：①测试的学生人数为：$10+250+150+90=500$（名），故①正确；<br>②由折线统计图可知，从第1月到第4月，测试成绩“优秀”的学生人数在总人数中的占比逐渐增长，故②正确；<br>③第4月增长的“优秀”人数为$500\\times 17\\%-500\\times 13\\%=20$（人），第3月增长的“优秀”人数$500\\times 13\\%-500\\times 10\\%=15$（人），故③正确；<br>④第4月测试成绩“优秀”的学生人数为：$500\\times 17\\%=85$（人），故④不正确．<br>故答案为：④．"
   },
   {
     "id": "ch12_2_3_g_q13",
@@ -177174,7 +177159,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "8-9",
     "analysis": "根据折线统计图可以得到降雨量变化最大的时间范围．",
-    "detail": "由折线统计图可得，<br>在8−9月降雨量变化最大，<br>故填：8-9．故答案为：8-9．"
+    "detail": "由折线统计图可得，<br>在8−9月降雨量变化最大，<br>故答案为：8-9．"
   },
   {
     "id": "ch12_2_3_g_q14",
@@ -177207,8 +177192,8 @@ window.QUESTION_BANK = [
     "stem": "如图某店去年8到12月份某品牌手机销售额统计图，相邻 ______ 两月销售额变化最大．<br><img src=\"assets/images/ch12_2_3_g_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "10月至11月",
-    "analysis": "根据折线图的数据，分别求出相邻两个月的手某品牌机销售额的变化值，比较即可得解．",
-    "detail": "解：8月至9月，30-23=7万元，<br>9月至10月，30-25=5万元，<br>10月至11月，25-15=10万元，<br>11月至12月，19-15=4万元，<br>则相邻两个月中，音乐手机销售额变化最大的是10月至11月．<br>故答案为：10月至11月．"
+    "analysis": "根据折线图的数据，分别求出相邻两个月的某品牌手机销售额的变化值，比较即可得解．",
+    "detail": "解：8月至9月，30-23=7万元，<br>9月至10月，30-25=5万元，<br>10月至11月，25-15=10万元，<br>11月至12月，19-15=4万元，<br>则相邻两个月中，该品牌手机销售额变化最大的是10月至11月．<br>故答案为：10月至11月．"
   },
   {
     "id": "ch12_2_3_g_q16",
@@ -177223,9 +177208,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.3 趋势图",
     "stem": "1937年7月7日，日本帝国主义在“卢沟桥”发动了全面侵华战争，中国抗日军队在“卢沟桥”打响了全面抗战的第一枪，史称“卢沟桥事变”简称“七七事变”．新中国成立后，“卢沟桥”成为了永久的红色教育基地．因受疫情影响，“十·一”黄金周期间，“卢沟桥”游园人数有所减少，在7天假期中每天游园的人数较之前一天的变化情况如下表(正数表示比前一天多的人数，负数表示比前一天少的人数)：<br><table><tr><td>日期</td><td>$1$日</td><td>$2$日</td><td>$3$日</td><td>$4$日</td><td>$5$日</td><td>$6$日</td><td>$7$日</td></tr><tr><td>人数变化：(单位：万人)</td><td>$+3.5$</td><td>$+0.7$</td><td>$+0.6$</td><td>$+0.3$</td><td>$-1.4$</td><td>$+0.2$</td><td>$-2.6$</td></tr></table><br><img src=\"assets/images/ch12_2_3_g_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）据统计，9月30日“卢沟桥”的游园人数为$2.3$万人，请你计算这$7$天中每天的游园人数．<br>（2）卢沟桥门票是$20$元一张，请计算出“十·一”黄金周期间，“卢沟桥”的门票一天最多收入多少万元．最少收入多少万元？<br>（3）用折线统计图表示黄金周期间游园人数情况．",
     "options": [],
-    "answer": "（1）见解析<br>（2）$148$万元，$72$万元<br>（3）作图见解析",
+    "answer": "（1）1日至7日每天游园人数依次为：$5.8$万人、$6.5$万人、$7.1$万人、$7.4$万人、$6$万人、$6.2$万人、$3.6$万人<br>（2）$148$万元，$72$万元<br>（3）作图见解析",
     "analysis": "（1）根据题意，分别列出算式计算这$7$天中每天的游园人数<br>（2）根据正负数的意义可得“卢沟桥”游园人数最多是$4$日，根据人数乘以门票价，即可求解；<br>（3）根据（1）的结论，绘出折线统计图，即可求解．",
-    "detail": "（1）<br>“十·一”黄金周期间每天的游园人数：<br>$1$日的人数为：$2.3$+$3.5=5.8$（万人）<br>$2$日的人数为：$5.8$+$0.7=6.5$（万人）<br>$3$日的人数为：$6.5$+$0.6=7.1$（万人）<br>$4$日的人数为：$7.1$+$0.3=7.4$（万人）<br>$5$日的人数为：$7.4$-$1.4=6$（万人）<br>$6$日的人数为：$6$+$0.2=6.2$（万人）<br>$7$日的人数为：$6.2-2.6=3.6$（万人）<br>（2）“十·一”黄金周期间，“卢沟桥”游园人数最多是$4$日，游园人数为$7.4$万人，$7.4\\times 20=148($万元)<br>最少是$7$日，游园人数为$3.6$万人；$3.6\\times 20=72($万元)<br>（3）<br>如图所示，<br><img src=\"assets/images/ch12_2_3_g_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "（1）<br>“十·一”黄金周期间每天的游园人数：<br>$1$日的人数为：$2.3$+$3.5=5.8$（万人）<br>$2$日的人数为：$5.8$+$0.7=6.5$（万人）<br>$3$日的人数为：$6.5$+$0.6=7.1$（万人）<br>$4$日的人数为：$7.1$+$0.3=7.4$（万人）<br>$5$日的人数为：$7.4$-$1.4=6$（万人）<br>$6$日的人数为：$6$+$0.2=6.2$（万人）<br>$7$日的人数为：$6.2-2.6=3.6$（万人）<br>（2）“十·一”黄金周期间，“卢沟桥”游园人数最多是$4$日，游园人数为$7.4$万人，$7.4\\times 20=148$（万元）<br>最少是$7$日，游园人数为$3.6$万人；$3.6\\times 20=72$（万元）<br>（3）<br>如图所示，<br><img src=\"assets/images/ch12_2_3_g_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch12_2_3_g_q17",
@@ -177238,9 +177223,9 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "折线统计图、有理数加法在生活中的应用、有理数减法的实际应用",
     "chapter": "12.2.3 趋势图",
-    "stem": "嘉陵江为长江上游支流，因流经陕西风县东北嘉陵谷而得名，干流流经陕西省、甘肃省、四川省、重庆市，在重庆朝天门汇入长江，嘉陵江的警戒水位是$237.1$米，上周星期日的嘉陵江水位刚好达到警戒水位，如表记录的是本周内的水位变化情况．（正号表示水位比前一天上升，负号表示水位比前一天下降）<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>日</td></tr><tr><td>水位变化（米）</td><td>$+0.20$</td><td>$+0.80$</td><td>$-0.35$</td><td>$+0.30$</td><td>$+0.25$</td><td>$-0.30$</td><td>$-0.60$</td></tr></table><br><img src=\"assets/images/ch12_2_3_g_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）以警戒水位作为0点，用折线统计图表示本周的水位情况；<br>（2）本周河流的水位最高的一天是______，最高水位是______米；<br>（3）本周日与上周日相比，水位是增加了还是减少了？并求出增加或减少了多少米？",
+    "stem": "嘉陵江为长江上游支流，因流经陕西凤县东北嘉陵谷而得名，干流流经陕西省、甘肃省、四川省、重庆市，在重庆朝天门汇入长江，嘉陵江的警戒水位是$237.1$米，上周星期日的嘉陵江水位刚好达到警戒水位，如表记录的是本周内的水位变化情况．（正号表示水位比前一天上升，负号表示水位比前一天下降）<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>日</td></tr><tr><td>水位变化（米）</td><td>$+0.20$</td><td>$+0.80$</td><td>$-0.35$</td><td>$+0.30$</td><td>$+0.25$</td><td>$-0.30$</td><td>$-0.60$</td></tr></table><br><img src=\"assets/images/ch12_2_3_g_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）以警戒水位作为0点，用折线统计图表示本周的水位情况；<br>（2）本周河流的水位最高的一天是______，最高水位是______米；<br>（3）本周日与上周日相比，水位是增加了还是减少了？并求出增加或减少了多少米？",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）星期五；$238.30$米<br>（3）增加了$0.30$",
+    "answer": "（1）作图见解析<br>（2）星期五；$238.30$米<br>（3）增加了$0.30$米",
     "analysis": "（1）根据数据画出折线统计图，即可；<br>（2）由（1）中折线统计图得：星期五的水位最高，即可得出答案；<br>（3）由（1）中折线统计图可以直接得到答案．",
     "detail": "（1）<br>用折线统计图表示本周的水位情况，如图：<br><img src=\"assets/images/ch12_2_3_g_q17_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由（1）中折线统计图得：星期五的水位最高，最高水位为$237.1+1.2=238.3$米；<br>故答案为：星期五；$238.30$米<br>（3）解：由（1）中折线统计图得：本周日与上周日相比，水位增加了$0.30$米．"
   },
@@ -177255,11 +177240,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "折线统计图",
     "chapter": "12.2.3 趋势图",
-    "stem": "某地4月1—8日的气温统计如下表．（单位：℃）<br><table><tr><td>日期</td><td>1日</td><td>2日</td><td>3日</td><td>4日</td><td>5日</td><td>6日</td><td>7日</td><td>8日</td></tr><tr><td>最高气温</td><td>18</td><td>18</td><td>16</td><td>19</td><td>25</td><td>23</td><td>25</td><td>24</td></tr><tr><td>最低气温</td><td>11</td><td>12</td><td>12</td><td>13</td><td>14</td><td>14</td><td>15</td><td>16</td></tr></table><br>（1）请画出折线统计图，再回答下面的问题．<br><img src=\"assets/images/ch12_2_3_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）这几天中（       ）日温差最大，（       ）日温差最小．<br>（3）这几天中（       ）气温变化较大，（       ）气温变化不大．",
+    "stem": "某地4月1—8日的气温统计如下表．（单位：℃）<br><table><tr><td>日期</td><td>1日</td><td>2日</td><td>3日</td><td>4日</td><td>5日</td><td>6日</td><td>7日</td><td>8日</td></tr><tr><td>最高气温</td><td>18</td><td>18</td><td>16</td><td>19</td><td>25</td><td>23</td><td>25</td><td>24</td></tr><tr><td>最低气温</td><td>11</td><td>12</td><td>12</td><td>13</td><td>14</td><td>14</td><td>15</td><td>16</td></tr></table><br>（1）请画出折线统计图，再回答下面的问题．<br><img src=\"assets/images/ch12_2_3_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）这几天中 ______ 日温差最大， ______ 日温差最小．<br>（3）这几天中 ______ 气温变化较大， ______ 气温变化不大．",
     "options": [],
     "answer": "（1）作图见解析<br>（2）5，3<br>（3）最高，最低",
-    "analysis": "（1）根据表中的数据把统计图画完整，注意要标上数据；<br>（2）在同一日，表示最高气温与最低气温的点相差最远，则此日温差最大，表示最高气温与最低气温的点相差最近，则此日温差最小；<br>（3）观察折线统计图可知，这10天中最高气温的变化是呈上升趋势，变化较大；最低气温的变化呈缓慢的上升趋势，变化较小．",
-    "detail": "（1）<br>解：由分析可知，如下图：<br><img src=\"assets/images/ch12_2_3_g_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：这10天中，5日的温差最大为$25-14=11$，3日的温差最小为$16-12=4$；<br>故答案为：5，3；<br>（3）解：观察折线统计图可知，这10天中最高气温的变化是呈上升趋势，变化较大；最低气温的变化呈缓慢的上升趋势，变化较小．<br>故答案为：最高，最低．"
+    "analysis": "（1）根据表中的数据把统计图画完整，注意要标上数据；<br>（2）在同一日，表示最高气温与最低气温的点相差最远，则此日温差最大，表示最高气温与最低气温的点相差最近，则此日温差最小；<br>（3）观察折线统计图可知，这8天中最高气温的变化是呈上升趋势，变化较大；最低气温的变化呈缓慢的上升趋势，变化较小．",
+    "detail": "（1）<br>解：由分析可知，如下图：<br><img src=\"assets/images/ch12_2_3_g_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：这8天中，5日的温差最大为$25-14=11$，3日的温差最小为$16-12=4$；<br>故答案为：5，3；<br>（3）解：观察折线统计图可知，这8天中最高气温的变化是呈上升趋势，变化较大；最低气温的变化呈缓慢的上升趋势，变化较小．<br>故答案为：最高，最低．"
   },
   {
     "id": "ch12_2_3_g_q19",
@@ -177291,9 +177276,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.3 趋势图",
     "stem": "“十一”黄金周期间，北京故宫游园人数大幅度增加，在7天假期中每天旅游的人数较之前一天的变化情况如下表（正数表示比前一天多的人数，负数表示比前一天少的人数）：<br><table><tr><td>日期</td><td>1日</td><td>2日</td><td>3日</td><td>4日</td><td>5日</td><td>6日</td><td>7日</td></tr><tr><td>人数变化<br>单位：万人</td><td>$+3.2$</td><td>$+0.6$</td><td>$+0.3$</td><td>$+0.7$</td><td>$-1.3$</td><td>$+0.2$</td><td>$-2.4$</td></tr></table><br><img src=\"assets/images/ch12_2_3_g_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请判断七天内游客人数最多的是哪天？最少的是哪天？它们相差多少万人？<br>（2）以9月30日的游客人数为0点，请用折线统计图表示这7天的人数变化情况．",
     "options": [],
-    "answer": "（1）人数最多的是4日，最少的是7日，它们相差$3.5$万人<br>（2）<br>拆线统计图如下所示：<br><img src=\"assets/images/ch12_2_3_g_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
-    "analysis": "（1）设9月30日游客人数为a人，用含a的代数式表示七天内游客人数，再找出最大值和最小值，以及对应的日期即可．<br>（2）根据1至7日的游客人数较9月30日的变化情况描点、连线，即可画出折线图．",
-    "detail": "（1）解：设9月30日游客人数为a人，由表格所给数据可知：<br>1日人数为：$a+3.2$（万人），<br>2日人数为：$a+3.2+0.6=a+3.8$（万人），<br>3日人数为：$a+3.8+0.3=a+4.1$（万人），<br>4日人数为：$a+4.1+0.7=a+4.8$（万人），<br>5日人数为：$a+4.8-1.3=a+3.5$（万人），<br>6日人数为：$a+3.5+0.2=a+3.7$（万人），<br>7日人数为：$a+3.7-2.4=a+1.3$（万人），<br>由上可知，人数最多的是4日，$a+4.8$（万人），最少的是7日，$a+1.3$（万人），<br>$a+4.8-(a+1.3)=3.5$（万人），<br>故人数最多的是4日，最少的是7日，它们相差$3.5$万人．<br>（2）解：由（1）知，以9月30日的游客人数为0点，1至7日的游客人数较9月30日的变化情况分别为： $3.2$万，$3.8$万，$4.1$万，$4.8$万，$3.5$万，$3.7$万，$1.3$万．"
+    "answer": "（1）人数最多的是4日，最少的是7日，它们相差$3.5$万人<br>（2）<br>折线统计图如下所示：<br><img src=\"assets/images/ch12_2_3_g_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "analysis": "（1）设9月30日游客人数为$a$万人，用含a的代数式表示七天内游客人数，再找出最大值和最小值，以及对应的日期即可．<br>（2）根据1至7日的游客人数较9月30日的变化情况描点、连线，即可画出折线图．",
+    "detail": "（1）解：设9月30日游客人数为$a$万人，由表格所给数据可知：<br>1日人数为：$a+3.2$（万人），<br>2日人数为：$a+3.2+0.6=a+3.8$（万人），<br>3日人数为：$a+3.8+0.3=a+4.1$（万人），<br>4日人数为：$a+4.1+0.7=a+4.8$（万人），<br>5日人数为：$a+4.8-1.3=a+3.5$（万人），<br>6日人数为：$a+3.5+0.2=a+3.7$（万人），<br>7日人数为：$a+3.7-2.4=a+1.3$（万人），<br>由上可知，人数最多的是4日，$a+4.8$（万人），最少的是7日，$a+1.3$（万人），<br>$a+4.8-(a+1.3)=3.5$（万人），<br>故人数最多的是4日，最少的是7日，它们相差$3.5$万人．<br>（2）解：由（1）知，以9月30日的游客人数为0点，1至7日的游客人数较9月30日的变化情况分别为： $3.2$万，$3.8$万，$4.1$万，$4.8$万，$3.5$万，$3.7$万，$1.3$万．"
   },
   {
     "id": "ch12_2_3_g_q21",
@@ -177323,7 +177308,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "统计与预测",
     "chapter": "12.2.3 趋势图",
-    "stem": "有时候，一些东西吃起来口味越好，对我们的身体越有害，下表给出了不同类型的某种食品的数据．第二行表示此种食品所含热量的百分比，第三行数据表示由一些美食家以百分制给出的对此种食品口味的评价：<br><table><tr><td>品牌</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td></tr><tr><td>所含热量的百分比/$%$</td><td>25</td><td>34</td><td>20</td><td>19</td><td>26</td><td>20</td><td>19</td><td>24</td><td>19</td><td>13</td></tr><tr><td>口味评价分数</td><td>89</td><td>89</td><td>80</td><td>78</td><td>75</td><td>71</td><td>65</td><td>62</td><td>60</td><td>52</td></tr></table><br>（1）用趋势图描述食品中所含热量的百分比与口味评价分数之间的关系；<br>（2）对于食品，为什么人们更喜欢吃位于直线上方的食品而不是下方的？",
+    "stem": "有时候，一些东西吃起来口味越好，对我们的身体越有害，下表给出了不同类型的某种食品的数据．第二行表示此种食品所含热量的百分比，第三行数据表示由一些美食家以百分制给出的对此种食品口味的评价：<br><table><tr><td>品牌</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td></tr><tr><td>所含热量的百分比/$\\%$</td><td>25</td><td>34</td><td>20</td><td>19</td><td>26</td><td>20</td><td>19</td><td>24</td><td>19</td><td>13</td></tr><tr><td>口味评价分数</td><td>89</td><td>89</td><td>80</td><td>78</td><td>75</td><td>71</td><td>65</td><td>62</td><td>60</td><td>52</td></tr></table><br>（1）用趋势图描述食品中所含热量的百分比与口味评价分数之间的关系；<br>（2）对于食品，为什么人们更喜欢吃位于直线上方的食品而不是下方的？",
     "options": [],
     "answer": "（1）作图见解析<br>（2）见解析",
     "analysis": "本题主要考查利用变量间的散点图来判断变量间的关系，关键是准确画出散点图，并从中获取有用的信息．<br>（1）首先以两个变量分别为横轴和纵轴作平面直角坐标系，再在坐标系中描出各点坐标，即作出散点图，由散点图中点的分布规律可判断食品中所含热量的百分比与口味评价分数之间的关系；<br>（2）根据图中信息回答即可．",
@@ -177410,7 +177395,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "此题考查了折线统计图．根据相关概念和数据进行逐项分析即可．",
-    "detail": "解：设1月销量为x万辆$(x\\gt 0)$，<br>根据图象得：2月份的销售量为：$(x+0.4)$万辆，<br>3月份的销售量为：$(x+0.4+0.2)=(x+0.6)$万辆，<br>4月份的销售量为：$(x+0.6-0.2)=(x+0.4)$万辆，<br>5月份的销售量为：$(x+0.4+0.5)=(x+0.9)$万辆，<br>6月份的销售量为：$(x+0.9+0.4)=(x+1.3)$万辆，<br>A．∵月增量=当月的销售量$-$上月的销售量，不知道1月份的销售量，<br>∴无法得到2月份的销售量，故该选项错误，不符合题意；<br>B．根据折线统计图知2月份至3月份销售的月增量呈上升趋势，3月份至4月份销售的月增量呈下降趋势，故该选项错误，不符合题意；<br>C．由上面所设知，2月份与4月份的销售量最小，故该选项错误，不符合题意；<br>D．由上面所设知，6月份的销售量最大，故该选项正确，符合题意；<br>故选：D．"
+    "detail": "解：设1月销量为x万辆$(x\\gt 0)$，<br>根据图象得：2月份的销售量为：$(x+0.4)$万辆，<br>3月份的销售量为：$(x+0.4+0.2)=(x+0.6)$万辆，<br>4月份的销售量为：$(x+0.6-0.2)=(x+0.4)$万辆，<br>5月份的销售量为：$(x+0.4+0.5)=(x+0.9)$万辆，<br>6月份的销售量为：$(x+0.9+0.4)=(x+1.3)$万辆，<br>A．∵月增量=当月的销售量$-$上月的销售量，不知道1月份的销售量，<br>∴无法得到2月份的销售量，故该选项错误，不符合题意；<br>B．根据折线统计图知2月份至3月份月销售量上升（月增量为$+0.2$万辆），3月份至4月份月销售量下降（月增量为$-0.2$万辆），故2月份至4月份月销售量先上升后下降，故该选项错误，不符合题意；<br>C．由上面所设知，2月份与4月份的销售量最小，故该选项错误，不符合题意；<br>D．由上面所设知，6月份的销售量最大，故该选项正确，符合题意；<br>故选：D．"
   },
   {
     "id": "ch12_2_3_t_q4",
@@ -177423,7 +177408,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "折线统计图",
     "chapter": "12.2.3 趋势图",
-    "stem": "为了调查不同品牌的衬衣销售情况，某校数学兴趣小组统计了A，B两款衬衣一周的销量，下图是两款衬衣一周的销量变化趋势图，则下列说法正确的是（　　）<br><img src=\"assets/images/ch12_2_3_t_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "为了调查不同品牌的衬衣销售情况，某校数学兴趣小组统计了甲，乙两款衬衣一周的销量，下图是两款衬衣一周的销量变化趋势图，则下列说法正确的是（　　）<br><img src=\"assets/images/ch12_2_3_t_q4_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 甲款衬衣的销量比乙款衬衣销量稳定",
       "B. 乙款衬衣的销量平均数高于甲款衬衣",
@@ -177474,9 +177459,9 @@ window.QUESTION_BANK = [
       "C. ③④",
       "D. ①②"
     ],
-    "answer": "A",
+    "answer": "B",
     "analysis": "本题考查了统计表的读取与分析，根据表格中能源消费总量、生产总量及各能源占比的逐年变化逐项核对即可．",
-    "detail": "由表中数据可得：从1993到1998年，能源消费总量和能源生产总量的变化趋势都是先增后减，所以变化趋势是一致的，故①正确；从1993到1998年，能源消费总量和能源生产总量中，原煤所占比例呈先增后减趋势，故②错误；1998年和1997年相比，水电消费总量由6.2%增长为6.7%，所以其增长了0.5%，故③正确；从1993到1998年，能源生产中，天然气生产总量呈先减后增趋势，故④错误．所以正确的是①③．故选：A．"
+    "detail": "解：由表中数据可得：<br>①从1993到1998年，能源消费总量（$115993\\to 138948\\to 132214$）和能源生产总量（$111059\\to 132616\\to 124250$）均为1993—1996年逐年增加、1996—1998年逐年减少，变化趋势一致，故①正确；<br>②能源消费总量中1996年原煤占比（$74.7\\%$）高于1995年（$74.6\\%$），能源生产总量中1993—1995年原煤占比上升，并非越来越少，故②错误；<br>③1997年水电消费总量约为$138173\\times 6.2\\%\\approx 8566.7$（万吨标准煤），1998年约为$132214\\times 6.7\\%\\approx 8858.3$（万吨标准煤），增长率为$\\frac{8858.3-8566.7}{8566.7}\\times 100\\%\\approx 3.40\\%$（$0.5\\%$只是占比差$0.5$个百分点），故③错误；<br>④1993—1998年天然气生产总量依次约为：$111059\\times 2.0\\%\\approx 2221$，$118729\\times 1.9\\%\\approx 2256$，$129034\\times 1.9\\%\\approx 2452$，$132616\\times 2.0\\%\\approx 2652$，$132410\\times 2.1\\%\\approx 2781$，$124250\\times 2.5\\%\\approx 3106$（万吨标准煤），逐年严格递增，越来越多，故④正确．<br>综上所述，正确的是①④．<br>故选：B．"
   },
   {
     "id": "ch12_2_3_t_q7",
@@ -177484,16 +177469,16 @@ window.QUESTION_BANK = [
     "origNumber": 7,
     "sectionNumber": 53,
     "grade": "初一",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "折线统计图",
     "chapter": "12.2.3 趋势图",
-    "stem": "下面的折线图描述了某地的气温变化情况．<br><img src=\"assets/images/ch12_2_3_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）这一天的最高气温是         ℃，         时达到最高气温；<br>（2）这一天的最低气温是         ℃，         时达到最低气温；<br>（3）估计这一天7时、11时、15时和19时的气温分别为         ℃、         ℃、           ℃、         ℃．",
+    "stem": "下面的折线图描述了某地的气温变化情况．<br><img src=\"assets/images/ch12_2_3_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）这一天的最高气温是 ______ ℃， ______ 时达到最高气温；<br>（2）这一天的最低气温是 ______ ℃， ______ 时达到最低气温；<br>（3）估计这一天7时、11时、15时和19时的气温分别为 ______ ℃、 ______ ℃、 ______ ℃、 ______ ℃．",
     "options": [],
-    "answer": "31     $14:00$22$4:00$     24     28.5     30.5     28.5",
+    "answer": "31；14:00；22；4:00；24；28.5；30.5；28.5",
     "analysis": "（1）通过图象可以知道一天的最高温度以及具体时刻；<br>（2）通过图象可以知道一天的最低温度以及具体时刻；<br>（3）利用折线图估计出7时、11时、15时和19时的气温即可．",
-    "detail": "解：（1）这一天的最高气温是$31^\\circ C$，$14:00$时达到最高气温．<br>故答案为：31，$14:00$<br>（2）这一天的最低气温是$22^\\circ C$，$4:00$时达到最低气温．<br>故答案为：$22$，$4:00$<br>（3）结合图象估计这一天7时、11时、15时和19时的气温分别为$24^\\circ C$、$28.5^\\circ C$、$30.5^\\circ C$、$28.5^\\circ C$．<br>故答案为：24，28.5，30.5，28.5"
+    "detail": "解：（1）这一天的最高气温是$31^\\circ C$，$14:00$达到最高气温．<br>故答案为：31，$14:00$<br>（2）这一天的最低气温是$22^\\circ C$，$4:00$达到最低气温．<br>故答案为：$22$，$4:00$<br>（3）结合图象估计这一天7时、11时、15时和19时的气温分别为$24^\\circ C$、$28.5^\\circ C$、$30.5^\\circ C$、$28.5^\\circ C$．<br>故答案为：24，28.5，30.5，28.5"
   },
   {
     "id": "ch12_2_3_t_q8",
@@ -177525,7 +177510,7 @@ window.QUESTION_BANK = [
     "chapter": "12.2.3 趋势图",
     "stem": "某同学看了下面的统计图说：“这幅图显示，从2015年到2016年A市常住人口大幅增加．”你认为这位同学的说法是否合理？答： ______ （填“合理”或“不合理”），你的理由是 ______ ．<br><img src=\"assets/images/ch12_2_3_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "不合理     答案不唯一，如：所增加的2.4万与2170.5万相比，体现不了“大幅度”．",
+    "answer": "不合理；答案不唯一，如：所增加的2.4万与2170.5万相比，体现不了“大幅度”．",
     "analysis": "本题考查了折线统计图的误导与合理判断，计算实际增长量并结合原有基数大小判断“大幅增加”的说法是否合理即可．",
     "detail": "由折线图可知，2015年的常住人口数为2170.5万人，2016年的常住人口数为2172.9万人，可得2016年比2015年增加了2.4万人，所增加的2.4万与2170.5万相比，体现不了“大幅度”，所以不合理．<br>故答案为：不合理；答案不唯一，如：所增加的2.4万与2170.5万相比，体现不了“大幅度”"
   },
@@ -177561,7 +177546,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "4.8",
     "analysis": "根据月销售总量及新能源汽车销量占比求出每个月新能源型汽车销量，比较大小即可．",
-    "detail": "解：由图可知，2023年2—5月份新能源型汽车的月销量分别为：<br>2月份：$20\\times 15%=3$（万辆），<br>3月份：$16\\times 30%=4.8$（万辆），<br>4月份：$18\\times 15%=2.7$（万辆），<br>5月份：$24\\times 18%=4.32$（万辆），<br>$2.7\\lt 3\\lt 4.32\\lt 4.8$，<br>因此3月份新能源型汽车销量最多，销量为4.8万辆．<br>故答案为：4.8．"
+    "detail": "解：由图可知，2023年2—5月份新能源型汽车的月销量分别为：<br>2月份：$20\\times 15\\%=3$（万辆），<br>3月份：$16\\times 30\\%=4.8$（万辆），<br>4月份：$18\\times 15\\%=2.7$（万辆），<br>5月份：$24\\times 18\\%=4.32$（万辆），<br>$2.7\\lt 3\\lt 4.32\\lt 4.8$，<br>因此3月份新能源型汽车销量最多，销量为4.8万辆．<br>故答案为：4.8．"
   },
   {
     "id": "ch12_2_3_t_q12",
@@ -177576,9 +177561,9 @@ window.QUESTION_BANK = [
     "chapter": "12.2.3 趋势图",
     "stem": "$CPI$指居民消费价格指数，反映居民家庭购买消费商品及服务的价格水平的变动情况．$CPI$的涨跌率在一定程度受到季节性因素和天气因素的影响．根据北京市$2015$年与$2016$年$CPI$涨跌率的统计图中的信息，请判断$2015$年$1$～$8$月份与$2016$年$1$～$8$月份，同月份比较$CPI$涨跌率下降最多的月份是 ______ 月；请根据图中提供的信息，预估北京市$2016$年第四季度$CPI$涨跌率变化趋势是 ______ ，你的预估理由是 ______ ；<br><img src=\"assets/images/ch12_2_3_t_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "8     先减后增     $2015$年9～12月份$CPI$涨跌率先减后增，预估北京市$2016$年第四季度$CPI$涨跌率变化趋势是先减后增",
+    "answer": "8；先减后增；$2015$年9～12月份$CPI$涨跌率先减后增，预估北京市$2016$年第四季度$CPI$涨跌率变化趋势是先减后增",
     "analysis": "本题考查了折线统计图的识图与趋势预测，对比两年同月份数据找出差值最大的月份，再依据上一年度第四季度变化规律预测当年趋势即可．",
-    "detail": "解：由统计图可知，$2015$年$1$～$8$月份与$2016$年$1$～$8$月份，同月份$CPI$涨跌率$8$月份相差$2.6%-1%=1.6%$，<br>∴同月份比较CPI涨跌率下降最多的月份是8月；<br>根据图中提供的信息，预估北京市2016年第四季度CPI涨跌率变化趋势是先减后增，<br>预估理由是2015年1∼8月份与2016年1∼8月份，同月份CPI涨跌率基本保持一致，而2015年9∼12月份CPI涨跌率先减后增，<br>∴预估北京市2016年第四季度CPI涨跌率变化趋势是先减后增，<br>故答案为：8，先减后增，2015年9∼12月份CPI涨跌率先减后增，所以预估北京市2016年第四季度CPI涨跌率变化趋势是先减后增."
+    "detail": "解：由统计图可知，$2015$年$1$～$8$月份与$2016$年$1$～$8$月份，同月份$CPI$涨跌率$8$月份相差$2.6\\%-1\\%=1.6\\%$，<br>∴同月份比较CPI涨跌率下降最多的月份是8月；<br>根据图中提供的信息，预估北京市2016年第四季度CPI涨跌率变化趋势是先减后增，<br>预估理由是2015年1∼8月份与2016年1∼8月份，同月份CPI涨跌率基本保持一致，而2015年9∼12月份CPI涨跌率先减后增，<br>∴预估北京市2016年第四季度CPI涨跌率变化趋势是先减后增，<br>故答案为：8，先减后增，2015年9∼12月份CPI涨跌率先减后增，所以预估北京市2016年第四季度CPI涨跌率变化趋势是先减后增."
   },
   {
     "id": "ch12_2_3_t_q13",
@@ -177625,11 +177610,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "有理数加减混合运算的应用、正负数的实际应用、折线统计图",
     "chapter": "12.2.3 趋势图",
-    "stem": "一位病人每天早上需要量一次体温，下表是该病人一周内体温的变化情况．该病人上个星期日的体温为$36.4℃$．<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>七</td></tr><tr><td>体温变化（与前一天比较）</td><td>$+0.4$</td><td>$+1.1$</td><td>$-0.9$</td><td>$+1.0$</td><td>$-1.0$</td><td>$+0.3$</td><td>$-0.8$</td></tr><tr><td>取上周日的体温为0点</td><td>$0.4$</td><td>$1.5$</td><td>$0.6$</td><td>$1.6$</td><td>_____</td><td>_______</td><td>_______</td></tr></table><br><img src=\"assets/images/ch12_2_3_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>问：<br>（1）请根据题意填写上表空白部分．<br>（2）从星期一至星期日，病人在星期___________体温达到最高，最高体温为___________$℃$．<br>（3）若取上周日的体温为0点，用折线统计图表示病人一周的体温情况．",
+    "stem": "一位病人每天早上需要量一次体温，下表是该病人一周内体温的变化情况．该病人上个星期日的体温为$36.4℃$．<br><table><tr><td>星期</td><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>六</td><td>日</td></tr><tr><td>体温变化（与前一天比较）</td><td>$+0.4$</td><td>$+1.1$</td><td>$-0.9$</td><td>$+1.0$</td><td>$-1.0$</td><td>$+0.3$</td><td>$-0.8$</td></tr><tr><td>取上周日的体温为0点</td><td>$0.4$</td><td>$1.5$</td><td>$0.6$</td><td>$1.6$</td><td>_____</td><td>_______</td><td>_______</td></tr></table><br><img src=\"assets/images/ch12_2_3_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>问：<br>（1）请根据题意填写上表空白部分．<br>（2）从星期一至星期日，病人在星期___________体温达到最高，最高体温为___________$℃$．<br>（3）若取上周日的体温为0点，用折线统计图表示病人一周的体温情况．",
     "options": [],
     "answer": "（1）$0.6,0.9,0.1$<br>（2）四，$38$<br>（3）作图见解析",
-    "analysis": "（1）根据有理数的加减以及正负数的意义列式进行计算即可求解；<br>（2）根据表格数据可知星期四体温达到最高，最高体温为$38℃$；<br>（3）根据表格数据绘制条形统计图即可求解．",
-    "detail": "（1）根据题意星期五为$1.6-1.0=0.6$，星期六为$0.6+0.3=0.9$，星期七为$0.9-0.8=0.1$，<br>故答案为：$0.6,0.9,0.1$，<br>（2）根据表格中的数据，病人在星期四体温达到最高，最高体温为$36.4+1.6=38℃$．<br>故答案为：四，38．<br>（3）<br>如图所示：<br><img src=\"assets/images/ch12_2_3_t_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "analysis": "（1）根据有理数的加减以及正负数的意义列式进行计算即可求解；<br>（2）根据表格数据可知星期四体温达到最高，最高体温为$38℃$；<br>（3）根据表格数据绘制折线统计图即可求解．",
+    "detail": "（1）根据题意星期五为$1.6-1.0=0.6$，星期六为$0.6+0.3=0.9$，星期日为$0.9-0.8=0.1$，<br>故答案为：$0.6,0.9,0.1$，<br>（2）根据表格中的数据，病人在星期四体温达到最高，最高体温为$36.4+1.6=38℃$．<br>故答案为：四，38．<br>（3）<br>如图所示：<br><img src=\"assets/images/ch12_2_3_t_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch12_2_3_t_q16",
@@ -177642,7 +177627,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "正负数的定义、折线统计图",
     "chapter": "12.2.3 趋势图",
-    "stem": "“十·一”黄金周期间，武夷山风景区在7天假期中每天旅游的人数变化如表所示（正数表示比前一天多的人数，负数表示比前一天少的人数）：<br><table><tr><td>日期</td><td>1日</td><td>2日</td><td>3日</td><td>4日</td><td>5日</td><td>6日</td><td>7日</td></tr><tr><td>人数变化<br>单位：万人</td><td>+1.6</td><td>+0.8</td><td>+0.4</td><td>-0.4</td><td>-0.8</td><td>+0.2</td><td>-1.2</td></tr></table><br>（1）若9月30日的游客人数记为3万人，则10月2日的游客人数     万人．<br>（2）请判断七天内游客人数最多的是_____日，最少的是_____日．<br>（3）以9月30日的游客人数为0点，用折线统计图表示这7天的游客人数情况．<br><img src=\"assets/images/ch12_2_3_t_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "“十·一”黄金周期间，武夷山风景区在7天假期中每天旅游的人数变化如表所示（正数表示比前一天多的人数，负数表示比前一天少的人数）：<br><table><tr><td>日期</td><td>1日</td><td>2日</td><td>3日</td><td>4日</td><td>5日</td><td>6日</td><td>7日</td></tr><tr><td>人数变化<br>单位：万人</td><td>+1.6</td><td>+0.8</td><td>+0.4</td><td>-0.4</td><td>-0.8</td><td>+0.2</td><td>-1.2</td></tr></table><br>（1）若9月30日的游客人数记为3万人，则10月2日的游客人数 ______ 万人．<br>（2）请判断七天内游客人数最多的是_____日，最少的是_____日．<br>（3）以9月30日的游客人数为0点，用折线统计图表示这7天的游客人数情况．<br><img src=\"assets/images/ch12_2_3_t_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "（1）5.4<br>（2）3；7<br>（3）作图见解析",
     "analysis": "（1）根据正负数的意义列式计算即可解得．<br>（2）根据图表数据即可判断人数最多与最少的日期．<br>（3）根据七天的人数的变化找出相应的点的位置，然后顺次连接即可．",
@@ -177662,7 +177647,7 @@ window.QUESTION_BANK = [
     "stem": "小丽一天中的体温变化情况如图：<br><img src=\"assets/images/ch12_2_3_t_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）大约什么时候，小丽的体温最低？最低体温约是多少？<br>（2）什么时间内，小丽的体温在升高？<br>（3）什么时间内，小丽的体温在保持不变？",
     "options": [],
     "answer": "（1）2时，36.2°C<br>（2）2~7时，9 ~12时<br>（3）12 ~17时",
-    "analysis": "（1）根据图象确定出温度最高低的时间以及温度即可；<br>（2）找出温度随时间增大而升高的时间段即可；<br>（3）找出随时间增大而温度不变化的时间段即可．",
+    "analysis": "（1）根据图象确定出温度最低的时间以及温度即可；<br>（2）找出温度随时间增大而升高的时间段即可；<br>（3）找出随时间增大而温度不变化的时间段即可．",
     "detail": "解：（1）由折线统计图可知，大约2时，小丽的体温最低，最低体温约是36.2° C；<br>（2）由折线统计图可知，2~7时，9 ~12时，小丽的体温在升高；<br>（3）由折线统计图可知，12~ 17时，小丽的体温在保持不变．"
   },
   {
@@ -177731,7 +177716,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）游园人数最多的是$10$月$4$日，达到$6.9$万人，最少的是$10$月$7$日，$3.4$万人；<br>（2）北京故宫的门票总收入$2346$万元；<br>（3）作图见解析",
     "analysis": "（$1$）根据每一天的人数比前一天的变化情况，求出各天的游客人数；<br>（$2$）求出这$7$天的总游客人数，即可求出门票总收入；<br>（$3$）根据（$1$）的结果进行画图即可．",
-    "detail": "（1）$10$月$1$日$2.1+3.2=5.3$万人，<br>$10$月$2$日$5.3+0.6=5.9$万人，<br>$10$月$3$日$5.9+0.3=6.2$万人，<br>$10$月$4$日$6.2+0.7=6.9$万人，<br>$10$月$5$日$6.9-1.3=5.6$万人，<br>$10$月$6$日$5.6+0.2=5.8$万人，<br>$10$月$7$日$5.8-2.4=3.4$万人，<br>故游园人数最多的是$10$月$4$日，达到$6.9$万人，最少的是$10$月$7$日，$3.4$万人；<br>（2）$60\\times (5.3+5.9+6.2+6.9+5.6+5.8+3.4)=2346$万元，<br>答：北京故宫的门票总收入$2346$万元．<br>（3）<br>用折线统计图表示黄金周期间游园人数况如图所示：<br><img src=\"assets/images/ch12_2_3_t_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "（1）$10$月$1$日$2.1+3.2=5.3$万人，<br>$10$月$2$日$5.3+0.6=5.9$万人，<br>$10$月$3$日$5.9+0.3=6.2$万人，<br>$10$月$4$日$6.2+0.7=6.9$万人，<br>$10$月$5$日$6.9-1.3=5.6$万人，<br>$10$月$6$日$5.6+0.2=5.8$万人，<br>$10$月$7$日$5.8-2.4=3.4$万人，<br>故游园人数最多的是$10$月$4$日，达到$6.9$万人，最少的是$10$月$7$日，$3.4$万人；<br>（2）$60\\times (5.3+5.9+6.2+6.9+5.6+5.8+3.4)=2346$万元，<br>答：北京故宫的门票总收入$2346$万元．<br>（3）<br>用折线统计图表示黄金周期间游园人数情况如图所示：<br><img src=\"assets/images/ch12_2_3_t_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch12_2_3_t_q22",
@@ -177764,8 +177749,8 @@ window.QUESTION_BANK = [
     "stem": "我国每年的总用水主要包括四大方面：农业用水、工业用水、生活用水、其他用水．2017年，我国农业用水量约为3660亿$m^{3}$（占总用水量的60%），工业用水量约为1401亿$m^{3}$，生活用水量具体见下表．<br>2009-2017年全国生活用水量表             （单位：亿$m^{3}$）<br><table><tr><td>年份</td><td>2009</td><td>2010</td><td>2011</td><td>2012</td><td>2013</td><td>2014</td><td>2015</td><td>2016</td><td>2017</td></tr><tr><td>用水量</td><td>570</td><td>600</td><td>620</td><td>640</td><td>650</td><td>680</td><td>700</td><td>720</td><td>750</td></tr></table><br><img src=\"assets/images/ch12_2_3_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）2017年全国总用水量约为______亿$m^{3}$，其他用水约为______亿$m^{3}$；<br>（2）根据“2009-2017年全国生活用水量表”，在平面直角坐标系中描出表中各对数值所对应的点（其中横坐标表示年份，纵坐标表示用水量）．可发现，这些点近似的落在某条直线上．<br>①用靠近尽可能多点的直线来表示用水量的这种趋势，请在上图中画出这条直线；<br>②根据所画的直线，估计2018年的全国生活用水量，并说明理由．",
     "options": [],
     "answer": "（1）6100，289；<br>（2）①如图，画图：<br><img src=\"assets/images/ch12_2_3_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②770亿$m^{3}$",
-    "analysis": "（1）根据农业用水量约为3660亿$m^{3}$（占总用水量的$60%)$求出总用水量，再求其他用水量即可；<br>（2）①根据要求画图即可；②根据所画直线估计2018年的全国生活用水量．",
-    "detail": "解：（1）$\\because 2017$年，我国农业用水量约为3660亿$m^{3}$（占总用水量的$60%)$，<br>$\\therefore 2017$年全国总用水量约为：$3660\\div 60%=6100$（亿$m^{3})$，<br>则其他用水约为：$6100-3660-1401-750=289$（亿$m^{3})$，<br>故答案为：6100，289；<br>（2）①解：①根据要求画图；②根据所画直线估计2018年的全国生活用水量，具体结果如答案所示．<br>②根据图像的趋势，估计每年全国生活用水量增加20亿$m^{3}$，即为770亿$m^{3}$，<br>估计2018年的全国生活用水量约为770亿$m^{3}$．"
+    "analysis": "（1）根据农业用水量约为3660亿$m^{3}$（占总用水量的$60\\%$）求出总用水量，再求其他用水量即可；<br>（2）①根据要求画图即可；②根据所画直线估计2018年的全国生活用水量．",
+    "detail": "解：（1）$\\because 2017$年，我国农业用水量约为3660亿$m^{3}$（占总用水量的$60\\%$），<br>$\\therefore 2017$年全国总用水量约为：$3660\\div 60\\%=6100$（亿$m^{3}$），<br>则其他用水约为：$6100-3660-1401-750=289$（亿$m^{3}$），<br>故答案为：6100，289；<br>（2）①解：根据表中数据描点，用靠近尽可能多点的直线拟合趋势，如答案图所示．<br>②根据图像的趋势，估计每年全国生活用水量增加20亿$m^{3}$，即为770亿$m^{3}$，<br>估计2018年的全国生活用水量约为770亿$m^{3}$．"
   },
   {
     "id": "ch19_1_l1_b_q1",

@@ -18320,11 +18320,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "手拉手全等模型、全等三角形对应高相等、角平分线的判定",
     "chapter": "14.7 角平分线",
-    "stem": "如图所示，$\\triangle ABC$和$\\triangle DBE$中，$BA=BC$，$BD=BE$，并且$\\angle ABC=\\angle DBE$，连接$AD$，$CE$，相交于点$F$．求证：<br><img src=\"assets/images/img_179_1207ce7dd6c4.png\" data-cx=\"2080000\" data-cy=\"1261639\" alt=\"题目配图\" style=\"display:block;max-width:100%;width:218px;height:auto;margin:10px 0\"><br>(1)$AD=CE$；<br>(2)$CB$平分$\\angle ACE$．",
+    "stem": "如图所示，$\\triangle ABC$和$\\triangle DBE$中，$BA=BC$，$BD=BE$，并且$\\angle ABC=\\angle DBE$，连接$AD$，$CE$，相交于点$F$（点$A,C,D$在同一直线上）．求证：<br><img src=\"assets/images/img_179_1207ce7dd6c4.png\" data-cx=\"2080000\" data-cy=\"1261639\" alt=\"题目配图\" style=\"display:block;max-width:100%;width:218px;height:auto;margin:10px 0\"><br>(1)$AD=CE$；<br>(2)$CB$平分$\\angle ACE$．",
     "options": [],
     "answer": "(1)见解析；(2)见解析",
-    "analysis": "（1）由$\\angle ABC=\\angle DBE$得$\\angle ABD=\\angle CBE$，证明$\\triangle ABD\\cong\\triangle CBE(\\text{SAS})$，即可得证；<br>（2）过点$B$作$BG\\perp AC$于点$G$，作$BH\\perp CE$于点$H$，利用全等三角形对应边上的高相等得到$BG=BH$，再根据角平分线的判定即可得证．",
-    "detail": "（1）证明：$\\because \\angle ABC=\\angle DBE$，<br>$\\therefore \\angle ABC+\\angle CBD=\\angle DBE+\\angle CBD$，<br>即$\\angle ABD=\\angle CBE$，<br>在$\\triangle ABD$和$\\triangle CBE$中，<br>$\\begin{cases} AB=CB \\\\ \\angle ABD=\\angle CBE \\\\ BD=BE \\end{cases}$，<br>$\\therefore \\triangle ABD\\cong\\triangle CBE(\\text{SAS})$，<br>$\\therefore AD=CE$；<br>（2）证明：如图，过点$B$作$BG\\perp AC$于点$G$，作$BH\\perp CE$于点$H$，<br><img src=\"assets/images/img_180_0913c1bee212.png\" data-cx=\"2080000\" data-cy=\"1261639\" alt=\"第27题解析配图\" style=\"display:block;max-width:100%;width:218px;height:auto;margin:10px 0\">$\\because \\triangle ABD\\cong\\triangle CBE$，$AD=CE$，<br>$\\therefore S_{\\triangle ABD}=S_{\\triangle CBE}$，<br>$\\therefore BG=BH$，<br>又$\\because BG\\perp AD$，$BH\\perp CE$，<br>$\\therefore CB$平分$\\angle ACE$．"
+    "analysis": "（1）由$\\angle ABC=\\angle DBE$得$\\angle ABD=\\angle CBE$，证明$\\triangle ABD\\cong\\triangle CBE(\\text{SAS})$，即可得证；<br>（2）过点$B$作$BG\\perp AD$于点$G$，作$BH\\perp CE$于点$H$，利用全等三角形对应边上的高相等得到$BG=BH$，再根据角平分线的判定即可得证．",
+    "detail": "（1）证明：$\\because \\angle ABC=\\angle DBE$，<br>$\\therefore \\angle ABC+\\angle CBD=\\angle DBE+\\angle CBD$，<br>即$\\angle ABD=\\angle CBE$，<br>在$\\triangle ABD$和$\\triangle CBE$中，<br>$\\begin{cases} AB=CB \\\\ \\angle ABD=\\angle CBE \\\\ BD=BE \\end{cases}$，<br>$\\therefore \\triangle ABD\\cong\\triangle CBE(\\text{SAS})$，<br>$\\therefore AD=CE$；<br>（2）证明：如图，过点$B$作$BG\\perp AD$于点$G$，作$BH\\perp CE$于点$H$，<br><img src=\"assets/images/img_180_0913c1bee212.png\" data-cx=\"2080000\" data-cy=\"1261639\" alt=\"第27题解析配图\" style=\"display:block;max-width:100%;width:218px;height:auto;margin:10px 0\">$\\because \\triangle ABD\\cong\\triangle CBE$，$AD=CE$，<br>$\\therefore S_{\\triangle ABD}=S_{\\triangle CBE}$，<br>$\\therefore BG=BH$，<br>又$\\because BG\\perp AD$，$BH\\perp CE$，<br>$\\therefore CB$平分$\\angle ACE$．"
   },
   {
     "id": "bis_28",
@@ -31289,16 +31289,16 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "添加条件使三角形全等、全等三角形的判定综合",
     "chapter": "初二上册 广东珠海市文园中学2026-2027学年上学期 八年级数学期中试卷",
-    "stem": "如图，已知 $AE=AC$，$BC=DE$，下列条件中，无法判定 $\\triangle ABC\\cong \\triangle ADE$ 的是（　　）<br><img src=\"assets/images/g8_wy_mid_q7.png\" data-cx=\"1895475\" data-cy=\"1333500\" style=\"width:175px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
+    "stem": "如图，已知 $\\angle 1=\\angle 2$，$AC=AE$，下列条件中，无法判定 $\\triangle ABC\\cong \\triangle ADE$ 的是（　　）<br><img src=\"assets/images/g8_wy_mid_q7.png\" data-cx=\"1895475\" data-cy=\"1333500\" style=\"width:175px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\">",
     "options": [
       "A. $\\angle C=\\angle E$",
       "B. $\\angle B=\\angle D$",
-      "C. $\\angle 1=\\angle 2$",
-      "D. $AB=AD$"
+      "C. $AB=AD$",
+      "D. $BC=DE$"
     ],
     "answer": "D",
-    "analysis": "已知两边对应相等，结合各选项判断能否构成 SAS 或 SSS（注意“两边及非夹角”SSA 不能判定全等）．",
-    "detail": "解：已知 $AE=AC$，$BC=DE$：<br>A、若 $\\angle C=\\angle E$，则满足 SAS，可判定全等；<br>B、若 $\\angle B=\\angle D$，结合 $\\angle 1=\\angle 2$ 可推导 AAS 或结合外角判定全等；<br>C、若 $\\angle 1=\\angle 2$，则 $\\angle 1+\\angle BAD=\\angle 2+\\angle BAD$，即 $\\angle EAD=\\angle CAB$，满足 SAS，可判定全等；<br>D、若 $AB=AD$，则 $AB=AD,BC=DE,AC=AE$ 为 SSS，但题目中给出的选项若为非夹角则不能判定；原题中 D 选项为 $AB=AD$ 与角关系不构成确定夹角（或构成 SSA 形式），无法判定全等．<br>故选：D．",
+    "analysis": "先由 $\\angle 1=\\angle 2$ 推出 $\\angle BAC=\\angle DAE$，再结合已知 $AC=AE$ 逐项判断是否满足 ASA、AAS 或 SAS（注意 SSA 不能判定三角形全等）．",
+    "detail": "解：∵$\\angle 1=\\angle 2$，∴$\\angle 1+\\angle BAD=\\angle 2+\\angle BAD$，即$\\angle BAC=\\angle DAE$，又已知$AC=AE$：<br>A、若$\\angle C=\\angle E$，则满足$\\text{ASA}$，可判定$\\triangle ABC\\cong \\triangle ADE$，不符合题意；<br>B、若$\\angle B=\\angle D$，则满足$\\text{AAS}$，可判定$\\triangle ABC\\cong \\triangle ADE$，不符合题意；<br>C、若$AB=AD$，则满足$\\text{SAS}$，可判定$\\triangle ABC\\cong \\triangle ADE$，不符合题意；<br>D、若$BC=DE$，则构成两边及其中一边的对角（$\\text{SSA}$），无法判定$\\triangle ABC\\cong \\triangle ADE$，符合题意．<br>故选：D．",
     "proceduralKnowledge": "【初二几何期中综合分析程序】第一步：明确图形基本要素与特殊线段（三角形高线、中线、角平分线、垂直平分线）；第二步：检索全等判定定理（SSS、SAS、ASA、AAS、HL），结合“倍长中线”、“截长补短”或“一线三垂直/K字型全等”辅助线模型构建全等条件；第三步：利用对应边角相等与等腰三角形“等边对等角/三线合一”性质转化线段关系与角度最值．",
     "conditionalKnowledge": "当处理八年级上学期期中几何综合题（涵盖三角形边角关系、全等三角形证明、倍长中线模型、角平分线动角探究及平面直角坐标系等腰直角三角形动点问题）时，调用几何全等与转化程序．"
   },
@@ -31561,7 +31561,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用SAS证明三角形全等、倍长中线模型、确定第三边的取值范围、全等三角形的性质",
     "chapter": "初二上册 广东珠海市文园中学2026-2027学年上学期 八年级数学期中试卷",
-    "stem": "综合与实践：<br>【问题情境】课外数学社团开展活动时，老师提出了如下问题：如图，$\\triangle ABC$ 中，若 $AB=6$，$AC=4$，点 $D$ 为 $BC$ 边上的中点，试求中线 $AD$ 的取值范围．<br>【探究方法】小明同学在组内和同学们合作交流后，得到了如下的解决方法：延长 $AD$ 到 $E$，使 $DE=AD$，连接 $BE$，如图①，请根据小明同学的方法思考：<br><img src=\"assets/images/g8_wy_mid_q21_stem.png\" data-cx=\"4476750\" data-cy=\"1457325\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\"><br>(1) 由已知条件作辅助线，能得到 $\\triangle ADC\\cong \\triangle EDB$，理由是 ______；（从 SSS，SAS，ASA，AAS 中选一个填空）<br>(2) 由“三角形的三边关系定理”，通过求 $AE$ 的取值范围，可以得到中线 $AD$ 的取值范围为 ______；<br>【方法提炼】在解决三角形相关问题时，当题目中出现“中点”、“中线”等条件时，可考虑延长中线构造全等三角形，把分散的已知条件和所求证的结论集合到同一个三角形中．<br>【解决问题】(3) 如图②，$AD$ 是 $\\triangle ABC$ 的中线，点 $E$ 在 $AD$ 的延长线上，$AB=CE$，$\\angle BAC=\\angle BCA$，求证：$AE=2AD$．",
+    "stem": "综合与实践：<br>【问题情境】课外数学社团开展活动时，老师提出了如下问题：如图，$\\triangle ABC$ 中，若 $AB=6$，$AC=4$，点 $D$ 为 $BC$ 边上的中点，试求中线 $AD$ 的取值范围．<br>【探究方法】小明同学在组内和同学们合作交流后，得到了如下的解决方法：延长 $AD$ 到 $E$，使 $DE=AD$，连接 $BE$，如图①，请根据小明同学的方法思考：<br><img src=\"assets/images/g8_wy_mid_q21_stem.png\" data-cx=\"4476750\" data-cy=\"1457325\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\"><br>(1) 由已知条件作辅助线，能得到 $\\triangle ADC\\cong \\triangle EDB$，理由是 ______；（从 SSS，SAS，ASA，AAS 中选一个填空）<br>(2) 由“三角形的三边关系定理”，通过求 $AE$ 的取值范围，可以得到中线 $AD$ 的取值范围为 ______；<br>【方法提炼】在解决三角形相关问题时，当题目中出现“中点”、“中线”等条件时，可考虑延长中线构造全等三角形，把分散的已知条件和所求证的结论集合到同一个三角形中．<br>【解决问题】(3) 如图②，$AD$ 是 $\\triangle ABC$ 的中线，点 $E$ 在 $BC$ 的延长线上，$AB=CE$，$\\angle BAC=\\angle BCA$，求证：$AE=2AD$．",
     "options": [],
     "answer": "(1) SAS；<br>(2) $1 \\lt AD \\lt 5$；<br>(3) 证明见详解．",
     "analysis": "（1）根据中点条件与对顶角相等，由 SAS 判定全等；<br>（2）由全等得出 $BE=AC=4$，在 $\\triangle ABE$ 中利用三边关系得 $2 \\lt AE \\lt 10$，进而得到 $1 \\lt AD \\lt 5$；<br>（3）倍长中线 $AD$ 至 $M$ 使 $DM=AD$，证明两次全等得到 $AE=AM=2AD$．",
@@ -31597,7 +31597,7 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "写出直角坐标系中点的坐标、全等的性质和ASA（AAS）综合、等腰三角形的定义",
     "chapter": "初二上册 广东珠海市文园中学2026-2027学年上学期 八年级数学期中试卷",
-    "stem": "解决下列问题：<br><img src=\"assets/images/g8_wy_mid_q23_stem.png\" data-cx=\"4638675\" data-cy=\"1562100\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\"><br>(1) 如图①，$A(0,3)$，$B(-6,0)$，以 $A$ 为顶点，$AB$ 为腰在第三象限作等腰直角 $\\triangle ABC$，则点 $C$ 的坐标为 ______；<br>(2) 如图②，$P(0,y)$ 为 $y$ 轴负半轴上一个动点，当 $P$ 点向 $y$ 轴负半轴向下运动时，以 $P$ 为顶点，$AP$ 为腰作等腰直角 $\\triangle APD$，过 $D$ 作 $DE\\perp x$ 轴于 $E$ 点，求 $OP-DE$ 的值；<br>(3) 如图③，已知点 $F$ 坐标为 $(-3,-3)$，当 $P$ 在 $x$ 轴的负半轴上沿负方向运动时，作 $\\angle GFH=90^{\\circ}$，始终保持 $FG=FH$，$FH$ 与 $x$ 轴负半轴交于点 $H(n,0)$，$FG$ 与 $y$ 轴正半轴交于点 $G(0,m)$，当 $P$ 点在 $x$ 轴的负半轴上沿负方向运动时，请直接写出 $m$ 和 $n$ 的数量关系：______．",
+    "stem": "解决下列问题：<br><img src=\"assets/images/g8_wy_mid_q23_stem.png\" data-cx=\"4638675\" data-cy=\"1562100\" style=\"width:280px;max-width:100%;height:auto\" class=\"inline-block align-middle my-1 rounded\"><br>(1) 如图①，$A(-3,0)$，$B(0,-6)$，以 $A$ 为顶点，$AB$ 为腰在第三象限作等腰直角 $\\triangle ABC$，则点 $C$ 的坐标为 ______；<br>(2) 如图②，$P(0,y)$ 为 $y$ 轴负半轴上一个动点，当 $P$ 点向 $y$ 轴负半轴向下运动时，以 $P$ 为顶点，$AP$ 为腰作等腰直角 $\\triangle APD$，过 $D$ 作 $DE\\perp x$ 轴于 $E$ 点，求 $OP-DE$ 的值；<br>(3) 如图③，已知点 $F$ 坐标为 $(-3,-3)$，作 $\\angle GFH=90^{\\circ}$，始终保持 $FG=FH$，$FH$ 与 $x$ 轴负半轴交于点 $H(n,0)$，$FG$ 与 $y$ 轴正半轴交于点 $G(0,m)$，请直接写出 $m$ 和 $n$ 的数量关系：______．",
     "options": [],
     "answer": "(1) $(-9,-3)$；<br>(2) $3$；<br>(3) $m+n=-6$．",
     "analysis": "（1）过点 $C$ 作 $CD\\perp x$ 轴于点 $D$，由一线三垂直证明 $\\triangle DAC\\cong \\triangle OBA$，得出 $C$ 点坐标；<br>（2）过点 $D$ 作 $DH\\perp y$ 轴于点 $H$，证明 $\\triangle AOP\\cong \\triangle PHD$，得到 $PH=OA=3$；<br>（3）过点 $F$ 作坐标轴垂线构造全等三角形 $\\triangle HSF\\cong \\triangle GTF$，列式推导出 $m+n=-6$．",
@@ -51308,7 +51308,7 @@ window.QUESTION_BANK = [
       "D. 已知一边及一个角"
     ],
     "answer": "C",
-    "analysis": "C",
+    "analysis": "本题考查全等三角形的判定条件，能唯一确定三角形形状和大小的条件须满足 $SSS$、$SAS$、$ASA$ 或 $AAS$，逐项判断即可．",
     "detail": "解：A、已知三个角，可得到多个形状相同、大小不同的三角形，不能唯一确定$\\triangle ABC$<br>B、已知两边及其中一边的对角，可画出两个不同的三角形，不能唯一确定$\\triangle ABC$；<br>C、已知两角及其夹边，根据$ASA$可画出的三角形形状和大小均唯一，能确定$\\triangle ABC$；<br>D、 已知一边及一个角，可画出无数个满足条件的三角形，不能唯一确定$\\triangle ABC$．"
   },
   {
@@ -51330,7 +51330,7 @@ window.QUESTION_BANK = [
       "D. 对顶角相等"
     ],
     "answer": "C",
-    "analysis": "C",
+    "analysis": "本题考查命题与逆命题真假的判断，先交换各命题的条件与结论写出逆命题，再逐项判断真假即可．",
     "detail": "解：A选项逆命题为对应角相等的三角形是全等三角形，是假命题<br>B选项逆命题为若$a^{2}=b^{2}$，则$a=b$，是假命题<br>C选项逆命题为内错角相等，两直线平行，是真命题<br>D选项逆命题为相等的角是对顶角，是假命题"
   },
   {
@@ -51403,7 +51403,7 @@ window.QUESTION_BANK = [
     "stem": "如图，点$B$，$F$，$C$，$E$在同一条直线上，$BF=CE$，$AC=DF$．如果要使$\\triangle ABC\\cong \\triangle DEF$，需要添加的一个条件是______．<br><img src=\"assets/images/g8_lh_mid_q12_img16.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$AB=DE$（答案不唯一）",
-    "analysis": "$AB=DE$（答案不唯一）",
+    "analysis": "本题考查全等三角形的判定，先由 $BF=CE$ 推出 $BC=EF$，结合已知 $AC=DF$，按 $SSS$ 或 $SAS$ 补充一个条件即可．",
     "detail": "解：∵$BF=CE$，<br>∴$BF+CF=CE+CF$，即$BC=EF$，<br>∵$AC=DF$，<br>若添加$AB=DE$，<br>∴$\\triangle ABC\\cong \\triangle DEF(SSS)$；<br>若添加$\\angle ACB=\\angle DFE$，<br>∴$\\triangle ABC\\cong \\triangle DEF(SAS)$；<br>若添加$DF\\parallel AC$，则$\\angle ACB=\\angle DFE$，<br>∴$\\triangle ABC\\cong \\triangle DEF(SAS)$．"
   },
   {
@@ -51436,9 +51436,9 @@ window.QUESTION_BANK = [
     "chapter": "14.1 全等三角形的判定与性质",
     "stem": "如图，在$\\triangle ABC$中，$BC=7$，$AD\\perp BC$于点$D$，$BE\\perp AC$于点$E$，$AD,BE$相交于点$O$，且$AE=BE$．<br><img src=\"assets/images/g8_lh_mid_q22_img32.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）$\\angle ACB+\\angle AOB=$______$^{\\circ}$；\n（2）试说明：$\\triangle AEO\\cong \\triangle BEC$；\n（3）点$F$是直线$AC$上的一点，且$CF=BO$，动点$P$从点$O$出发，沿线段$OA$以每秒1个单位长度的速度向终点A运动，动点$Q$从点$B$出发沿射线$BC$以每秒4个单位长度的速度运动，$P,Q$两点同时出发，当点$P$到达A点时，$P,Q$两点同时停止运动．设点$P$的运动时间是$t$秒，问是否存在$t$值，使以点$B,O,P$为顶点的三角形与以点$F,C,Q$为顶点的三角形全等？若存在，请在备用图中画出大致示意图，并求出符合条件的$t$值；若不存在，请说明理由．",
     "options": [],
-    "answer": "（1）180<br>（2）<br>证明：∵$AD$是高，<br>∴$\\angle ADC=90^{\\circ}$，<br>∵$BE$是高，<br>∴$\\angle AEB=\\angle BEC=90^{\\circ}$，<br>∴$\\angle EAO+\\angle ACD=90^{\\circ},\\angle EBC+\\angle ECB=90^{\\circ}$，<br>∴$\\angle EAO=\\angle EBC$，<br>在$\\triangle AOE$和$\\triangle BCE$中，<br>$\\begin{cases}\\angle EAO=\\angle EBC \\\\ AE=BE \\\\ \\angle AEO=\\angle BEC\\end{cases}$，<br>∴$\\triangle AEO\\cong \\triangle BEC(SAS)$．<br>（3）<img src=\"assets/images/g8_lh_mid_q22_img33.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><img src=\"assets/images/g8_lh_mid_q22_img34.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>当$t=1.4$或$\\frac{7}{3}$时，$\\triangle BOP$与$\\triangle FCQ$全等．",
-    "analysis": "本题主要考查了全等三角形的判定和性质、三角形外角的性质、三角形内角和定理、一元一次方程的应用等知识点，掌握分类讨论的思想以及利用参数构建方程解决问题成为解题的关键．<br>（1）三角形内角和定理以及外角的性质即可解答；<br>（2）根据$AAS$证明三角形全等即可；<br>（3）分两种情形：①当Q在边$BC$上时，如图2，$\\triangle BOP\\cong \\triangle FCQ$，②当Q在$BC$的延长线上时，如图3，$\\triangle BOP\\cong \\triangle FCQ$，分别构建方程求解即可．",
-    "detail": "（1）解：如图：∵$AD, BE$是$\\triangle ABC$的高，<br>∴$\\angle AEO=\\angle ADC=90^{\\circ}$，<br>∴$\\angle ACD+\\angle OAE=90^{\\circ}$，<br>∵$\\angle AOB=\\angle AEB+\\angle OAE$，<br>∴$\\angle AOB+\\angle ACD=\\angle AEO+\\angle OAE+\\angle ACD=90^{\\circ}+90^{\\circ}=180^{\\circ}$．<br>故答案为：180．<br>（2）证明：∵$AD$是高，∴$\\angle ADC=90^{\\circ}$；∵$BE$是高，∴$\\angle AEB=\\angle BEC=90^{\\circ}$，∴$\\angle EAO+\\angle ACD=90^{\\circ}$，$\\angle EBC+\\angle ECB=90^{\\circ}$，∴$\\angle EAO=\\angle EBC$．在$\\triangle AEO$和$\\triangle BEC$中，$\\angle EAO=\\angle EBC$，$AE=BE$，$\\angle AEO=\\angle BEC$，∴$\\triangle AEO\\cong \\triangle BEC\\ (\\text{ASA})$．<br>（3）解：存在．<br>∵$\\angle ACB+\\angle AOB=180^{\\circ}=\\angle ACB+\\angle DCF$，<br>∴$\\angle BOP=\\angle OCF$．<br>①如图2中，当$OP=CQ$时，<br>∵$OB=CF, \\angle POB=\\angle FCQ$，<br>∴$\\triangle BOP\\cong \\triangle FCQ$．<br><img src=\"assets/images/g8_lh_mid_q22_img35.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$CQ=OP$，<br>∴$7-4t=t$，解得：$t=1.4$；<br>②如图3中，当$OP=CQ$时，<br>∵$OB=CF, \\angle POB=\\angle FCQ$，<br>∴$\\triangle BOP\\cong \\triangle FCQ$．<br><img src=\"assets/images/g8_lh_mid_q22_img36.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$CQ=OP$，<br>∴$4t-7=t$，解得：$t=\\frac{7}{3}$．<br>综上所述，$t=1.4$或$\\frac{7}{3}$时，$\\triangle BOP$与$\\triangle FCQ$全等．"
+    "answer": "（1）180<br>（2）证明见解析<br>（3）当$t=1.4$或$\\frac{7}{3}$时，$\\triangle BOP$与$\\triangle FCQ$全等",
+    "analysis": "本题主要考查了全等三角形的判定和性质、三角形外角的性质、三角形内角和定理、一元一次方程的应用等知识点，掌握分类讨论的思想以及利用参数构建方程解决问题成为解题的关键．<br>（1）三角形内角和定理以及外角的性质即可解答；<br>（2）根据$ASA$证明三角形全等即可；<br>（3）分两种情形：①当Q在边$BC$上时，如图2，$\\triangle BOP\\cong \\triangle FCQ$，②当Q在$BC$的延长线上时，如图3，$\\triangle BOP\\cong \\triangle FCQ$，分别构建方程求解即可．",
+    "detail": "（1）解：如图：∵$AD, BE$是$\\triangle ABC$的高，<br>∴$\\angle AEO=\\angle ADC=90^{\\circ}$，<br>∴$\\angle ACD+\\angle OAE=90^{\\circ}$，<br>∵$\\angle AOB=\\angle AEB+\\angle OAE$，<br>∴$\\angle AOB+\\angle ACD=\\angle AEO+\\angle OAE+\\angle ACD=90^{\\circ}+90^{\\circ}=180^{\\circ}$．<br>故答案为：180．<br>（2）证明：∵$AD$是高，∴$\\angle ADC=90^{\\circ}$；∵$BE$是高，∴$\\angle AEB=\\angle BEC=90^{\\circ}$，∴$\\angle EAO+\\angle ACD=90^{\\circ}$，$\\angle EBC+\\angle ECB=90^{\\circ}$，∴$\\angle EAO=\\angle EBC$．在$\\triangle AEO$和$\\triangle BEC$中，$\\angle EAO=\\angle EBC$，$AE=BE$，$\\angle AEO=\\angle BEC$，∴$\\triangle AEO\\cong \\triangle BEC\\ (\\text{ASA})$．<br>（3）解：存在．<br>∵$\\angle ACB+\\angle AOB=180^{\\circ}=\\angle ACB+\\angle DCF$，<br>∴$\\angle BOP=\\angle QCF$．<br>①如图2中，当$OP=CQ$时，<br>∵$OB=CF, \\angle POB=\\angle FCQ$，<br>∴$\\triangle BOP\\cong \\triangle FCQ$．<br><img src=\"assets/images/g8_lh_mid_q22_img35.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$CQ=OP$，<br>∴$7-4t=t$，解得：$t=1.4$；<br>②如图3中，当$OP=CQ$时，<br>∵$OB=CF, \\angle POB=\\angle FCQ$，<br>∴$\\triangle BOP\\cong \\triangle FCQ$．<br><img src=\"assets/images/g8_lh_mid_q22_img36.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$CQ=OP$，<br>∴$4t-7=t$，解得：$t=\\frac{7}{3}$．<br>综上所述，$t=1.4$或$\\frac{7}{3}$时，$\\triangle BOP$与$\\triangle FCQ$全等．"
   },
   {
     "id": "g8_lh_mid_q23",
@@ -51559,7 +51559,7 @@ window.QUESTION_BANK = [
       "D. 三条角平分线的交点"
     ],
     "answer": "D",
-    "analysis": "D",
+    "analysis": "本题考查角平分线的性质定理，到三角形三条边距离相等的点是三角形三条内角平分线的交点，据此即可解答．",
     "detail": "解：∵三条疏港道路围成三角形场地，调度亭建在场内且到三条道路距离相等，<br>∴调度亭到三角形三边的距离相等，<br>∴调度亭的位置是三角形三条角平分线的交点．"
   },
   {
@@ -51592,8 +51592,8 @@ window.QUESTION_BANK = [
     "chapter": "14.2.1 角平分线的性质与尺规作图",
     "stem": "如图，已知$\\angle AOB$．<br><img src=\"assets/images/g8_df_mid_q19_img9.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）用尺规作$\\angle AOB$的平分线$OM$（保留作图痕迹，不写作法）；\n（2）在射线$OM$上任取一点P，过点P分别作$PQ\\perp OA$于点Q、$PN\\perp OB$于点N，用刻度尺度量$PQ$、$PN$的长度，并写出你发现的结论．",
     "options": [],
-    "answer": "（1）<img src=\"assets/images/g8_df_mid_q19_img10.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）<img src=\"assets/images/g8_df_mid_q19_img11.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">，$PQ=0.7cm$，$PN=0.7cm$，<br>结论：角平分线上的点到角两边的距离相等．",
-    "analysis": "（$1$）以$O$为圆心、任意长为半径画弧，分别交$OA、OB$于点$F、G$，分别以$F、G$为圆心、大于$\\frac{1}{2}FG$的长为半径画弧，两弧在$\\angle AOB$内部交于点$P$，作射线$OP$，则$OP$即为$\\angle AOB$的平分线；<br>（$2$）根据要求作图，用刻度尺度量$PQ$、$PN$的长度，写出结论即可．",
+    "answer": "（1）作图见解析<br>（2）作图见解析；结论：角平分线上的点到角两边的距离相等",
+    "analysis": "（$1$）以$O$为圆心、任意长为半径画弧，分别交$OA、OB$于点$F、G$，分别以$F、G$为圆心、大于$\\frac{1}{2}FG$的长为半径画弧，两弧在$\\angle AOB$内部交于点$M$，作射线$OM$，则$OM$即为$\\angle AOB$的平分线；<br>（$2$）根据要求作图，用刻度尺度量$PQ$、$PN$的长度，写出结论即可．",
     "detail": "（1）<img src=\"assets/images/g8_df_mid_q19_img10.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）<img src=\"assets/images/g8_df_mid_q19_img11.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">，$PQ=0.7cm$，$PN=0.7cm$，<br>结论：角平分线上的点到角两边的距离相等．"
   },
   {
@@ -103529,7 +103529,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据全等图形的定义：能够完全重合的两个图形叫做全等图形，全等图形的形状和大小都相同，对各选项进行判断即可．",
-    "detail": "A项：两图形形状不同，不能重合，不符合题意；<br>B项：两图形形状、大小相同，能够完全重合，符合题意；<br>C项：两图形大小不同，不能重合，不符合题意；<br>D项：两图形形状不同，不能重合，不符合题意．故选：B．"
+    "detail": "解：A项：两图形形状不同，不能重合，不符合题意；<br>B项：两图形形状、大小相同，能够完全重合，符合题意；<br>C项：两图形大小不同，不能重合，不符合题意；<br>D项：两图形形状不同，不能重合，不符合题意．故选：B．"
   },
   {
     "id": "ch14_1_b_q2",
@@ -103586,7 +103586,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "多边形内角和问题、图形的全等",
     "chapter": "14.1 全等三角形及其性质",
-    "stem": "如图，四边形$ABCD$≌四边形$A'B'C'D'$，若$\\angle B=90^{\\circ}$，$\\angle C=65^{\\circ}$，$\\angle D'=105^{\\circ}$，则$\\angle A'$= ______ ．<br><img src=\"assets/images/ch14_1_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，四边形$ABCD$$\\cong$四边形$A'B'C'D'$，若$\\angle B=90^{\\circ}$，$\\angle C=65^{\\circ}$，$\\angle D'=105^{\\circ}$，则$\\angle A'$= ______ ．<br><img src=\"assets/images/ch14_1_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$100^{\\circ}$",
     "analysis": "本题考查全等图形，四边形的内角和，根据全等图形的性质可得$\\angle A=\\angle A'$，$\\angle D=\\angle D'$，根据四边形的内角和可得$\\angle A$的度数，进一步可得$\\angle A'$的度数．解题的关键是掌握全等图形的性质：全等图形的对应边相等，对应角相等．",
@@ -103620,7 +103620,7 @@ window.QUESTION_BANK = [
     "difficulty": "容易",
     "knowledge": "图形的全等",
     "chapter": "14.1 全等三角形及其性质",
-    "stem": "如图，四边形$ABCD$中，$AB=5$、$BC=10$、$CD=6$、$AD=3$．若四边形$OPCE$≌四边形$ABCD$，则$PD$= ______ ．<br><img src=\"assets/images/ch14_1_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，四边形$ABCD$中，$AB=5$、$BC=10$、$CD=6$、$AD=3$．若四边形$OPCE$$\\cong$四边形$ABCD$，则$PD$= ______ ．<br><img src=\"assets/images/ch14_1_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "4",
     "analysis": "本题考查全等形的性质，掌握全等形的对应边相等是解题的关键．",
@@ -103707,7 +103707,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查全等三角形的性质，根据全等三角形的对应边相等、对应角相等逐项判断即可．",
-    "detail": "∵$\\triangle ABC\\cong \\triangle DEF$，<br>$\\therefore AB=DE$，$AC=DF$，$\\angle A=\\angle D$，$\\angle B=\\angle E$，$\\angle C=\\angle F$，<br>A选项$AB=DF$不符合对应边关系，<br>B选项$AD=CF$无法由全等性质得到，<br>D选项$\\angle C=\\angle D$不符合对应角关系，只有C选项符合结论．故选：C．"
+    "detail": "解：∵$\\triangle ABC\\cong \\triangle DEF$，<br>$\\therefore AB=DE$，$AC=DF$，$\\angle A=\\angle D$，$\\angle B=\\angle E$，$\\angle C=\\angle F$，<br>A选项$AB=DF$不符合对应边关系，<br>B选项$AD=CF$无法由全等性质得到，<br>D选项$\\angle C=\\angle D$不符合对应角关系，只有C选项符合结论．故选：C．"
   },
   {
     "id": "ch14_1_b_q12",
@@ -103924,7 +103924,7 @@ window.QUESTION_BANK = [
     "chapter": "14.1 全等三角形及其性质",
     "stem": "如图，$\\triangle ABC\\cong \\triangle DEB$，点$E$在边$AB$上，$DE$与$AC$相交于点$F$．<br><img src=\"assets/images/ch14_1_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$DE=13$，$BC=7$，求线段$AE$的长；<br>（2）若$\\angle AFE=50^{\\circ}$，$\\angle DEB=80^{\\circ}$，求$\\angle DBC$的度数．",
     "options": [],
-    "answer": "（1）$AE=6$；<br>（2）$\\angle DBC=10^{\\circ}$．",
+    "answer": "（1）$AE=6$；<br>（2）$\\angle DBC=10^{\\circ}$",
     "analysis": "本题考查的知识点是全等三角形的性质、外角性质、三角形内角和定理，解题关键是熟练掌握全等三角形的性质．<br>（1）根据全等三角形的性质可得$AB=DE=13$，$EB=BC=7$，再由$AE=AB-EB$即可得解；<br>（2）先由外角性质求出$\\angle A$，再结合全等三角形的性质、三角形内角和定理求出$\\angle ABC$、$\\angle DBE$即可求解．",
     "detail": "（1）解：$\\because \\triangle ABC\\cong \\triangle DEB$，<br>$\\therefore AB=DE=13$，$EB=BC=7$，<br>$\\therefore AE=AB-EB=13-7=6$；<br>（2）解：$\\because \\angle DEB$是$\\triangle AEF$的外角，<br>$\\therefore \\angle DEB=\\angle AFE+\\angle A$，<br>又$\\angle AFE=50^{\\circ}$，$\\angle DEB=80^{\\circ}$，<br>$\\therefore \\angle A=\\angle DEB-\\angle AFE=30^{\\circ}$，<br>$\\because \\triangle ABC\\cong \\triangle DEB$，<br>$\\therefore \\angle A=\\angle D=30^{\\circ}$，$\\angle DEB=\\angle ABC=80^{\\circ}$，<br>$\\therefore \\angle ACB=180^{\\circ}-\\angle A-\\angle ABC=70^{\\circ}=\\angle DBE$，<br>$\\therefore \\angle DBC=\\angle ABC-\\angle DBE=80^{\\circ}-70^{\\circ}=10^{\\circ}$．"
   },
@@ -103948,7 +103948,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "根据全等图形的定义：能够完全重合的两个图形叫全等图形，它们的形状、大小完全相同，逐一分析各选项即可．",
-    "detail": "选项$A$：两个图形形状相同，但大小不同，所以它们不是全等图形；<br>选项$B$：两个图形形状和大小都不相同，所以它们不是全等图形；<br>选项$C$：两个图形形状和大小都不相同，所以它们不是全等图形；<br>选项$D$：两个图形形状和大小都完全相同，所以它们是全等图形．故选：D．"
+    "detail": "解：选项$A$：两个图形形状相同，但大小不同，所以它们不是全等图形；<br>选项$B$：两个图形形状和大小都不相同，所以它们不是全等图形；<br>选项$C$：两个图形形状和大小都不相同，所以它们不是全等图形；<br>选项$D$：两个图形形状和大小都完全相同，所以它们是全等图形．故选：D．"
   },
   {
     "id": "ch14_1_g_q2",
@@ -103992,7 +103992,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查全等图形的定义，紧扣“能够完全重合（形状和大小都相同）的两个图形叫做全等图形”逐项判断即可．",
-    "detail": "能够完全重合的两个图形叫做全等图形，全等图形的形状和大小都相同．<br>∵形状相同的两个图形大小不一定相同，不一定能完全重合，∴A错误；<br>∵周长相等的两个图形形状和大小不一定都相同，不一定能完全重合，∴B错误；<br>∵两个正方形的边长不一定相等，大小不一定相同，不一定能完全重合，∴C错误；<br>∵全等图形能完全重合，∴两个全等图形的面积一定相等，D正确．故选：D．"
+    "detail": "解：能够完全重合的两个图形叫做全等图形，全等图形的形状和大小都相同．<br>∵形状相同的两个图形大小不一定相同，不一定能完全重合，∴A错误；<br>∵周长相等的两个图形形状和大小不一定都相同，不一定能完全重合，∴B错误；<br>∵两个正方形的边长不一定相等，大小不一定相同，不一定能完全重合，∴C错误；<br>∵全等图形能完全重合，∴两个全等图形的面积一定相等，D正确．故选：D．"
   },
   {
     "id": "ch14_1_g_q4",
@@ -104022,8 +104022,8 @@ window.QUESTION_BANK = [
     "origNumber": 5,
     "sectionNumber": 27,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "图形的全等",
     "chapter": "14.1 全等三角形及其性质",
@@ -104039,8 +104039,8 @@ window.QUESTION_BANK = [
     "origNumber": 6,
     "sectionNumber": 28,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "容易",
     "knowledge": "图形的全等",
     "chapter": "14.1 全等三角形及其性质",
@@ -104048,7 +104048,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）；（11）；（2）；（10）；（3）；（6）；（4）；（7）；（5）；（8）；（9）；（12）",
     "analysis": "本题主要考查了全等图形的识别，熟知全等图形的概念是解题的关键．",
-    "detail": "解：如图（1）~（12）中全等的图形是（1）和（11），（2）和（10），（3）和（6），（4）和（7），（5）和（8），（9）和（12），<br>故答案为：（1），（11），（2），（10），（3），（6），（4），（7），（5），（8），（9），（12），"
+    "detail": "解：如图（1）~（12）中全等的图形是（1）和（11），（2）和（10），（3）和（6），（4）和（7），（5）和（8），（9）和（12），<br>故答案为：（1），（11），（2），（10），（3），（6），（4），（7），（5），（8），（9），（12）．"
   },
   {
     "id": "ch14_1_g_q7",
@@ -104065,7 +104065,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "11；115",
     "analysis": "此题考查了全等多边形的性质，根据全等多边形对应边相等，对应角相等求解即可．",
-    "detail": "∵五边形$ABCDE$和五边形$GHIJF$全等<br>∴$e=de=11$，$\\beta =\\angle C=115^{\\circ}$<br>故答案为：11，115．"
+    "detail": "解：∵五边形$ABCDE$和五边形$GHIJF$全等<br>∴$e=DE=11$，$\\beta =\\angle G=115^{\\circ}$<br>故答案为：11，115．"
   },
   {
     "id": "ch14_1_g_q8",
@@ -104214,7 +104214,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "首先得到点P到达点B的时间为$4\\div 1=4(s)$，$AP=t$，然后分两种情况讨论，分别根据全等三角形的性质求解即可．",
-    "detail": "解：根据题意得，点P到达点B的时间为$4\\div 1=4(s)$，$AP=t$，<br>当$\\triangle ACP\\cong \\triangle BPQ$时，$PB=AC=3cm$，$QB=AP=t$，<br>∴$QB=AP=AB-PB=4-3=1(cm)$，<br>∴$t=1\\div 1=1(s)$，<br>∴点Q的运动速度为$t=1\\div 1=1(cm/s)$；<br>当$\\triangle ACP\\cong \\triangle BQP$时，$BQ=AC=3cm$，$PB=AP=t$，<br>∵$AB=PB+AP=4cm$，<br>∴$PB=AP=t=2cm$，<br>∴$t=2\\div 1=2(s)$，<br>∴点Q的运动速度为$t=3\\div 2=1.5(cm/s)$；<br>综上所述，点Q的运动速度为1或$1.5cm/s$．故选：D．"
+    "detail": "解：根据题意得，点P到达点B的时间为$4\\div 1=4(s)$，$AP=t$，<br>当$\\triangle ACP\\cong \\triangle BPQ$时，$PB=AC=3cm$，$QB=AP=t$，<br>∴$QB=AP=AB-PB=4-3=1(cm)$，<br>∴$t=1\\div 1=1(s)$，<br>∴点Q的运动速度为$1\\div 1=1(\\text{cm/s})$；<br>当$\\triangle ACP\\cong \\triangle BQP$时，$BQ=AC=3cm$，$PB=AP=t$，<br>∵$AB=PB+AP=4cm$，<br>∴$PB=AP=t=2cm$，<br>∴$t=2\\div 1=2(s)$，<br>∴点Q的运动速度为$3\\div 2=1.5(\\text{cm/s})$；<br>综上所述，点Q的运动速度为1或$1.5cm/s$．故选：D．"
   },
   {
     "id": "ch14_1_g_q15",
@@ -104282,7 +104282,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$70^{\\circ}$",
     "analysis": "本题主要考查了全等三角形的性质、三角形的内角和定理，熟练掌握全等三角形的性质是解题关键．根据全等三角形的对应角相等，结合三角形的内角和定理，即可获得答案．",
-    "detail": "解：∵$\\triangle ABC\\cong \\triangle DEF$，<br>∴$\\angle C=\\angle F$，<br>∵$\\angle A=65^{\\circ},\\angle B=45^{\\circ}$，<br>∴$\\angle C=180^{\\circ}-\\angle 65^{\\circ}-\\angle 45^{\\circ}=70^{\\circ}$，<br>∴$\\angle F=70^{\\circ}$．<br>故答案为：$70^{\\circ}$．"
+    "detail": "解：∵$\\triangle ABC\\cong \\triangle DEF$，<br>∴$\\angle C=\\angle F$，<br>∵$\\angle A=65^{\\circ},\\angle B=45^{\\circ}$，<br>∴$\\angle C=180^{\\circ}-65^{\\circ}-45^{\\circ}=70^{\\circ}$，<br>∴$\\angle F=70^{\\circ}$．<br>故答案为：$70^{\\circ}$．"
   },
   {
     "id": "ch14_1_g_q19",
@@ -104470,9 +104470,9 @@ window.QUESTION_BANK = [
     "chapter": "14.1 全等三角形及其性质",
     "stem": "如图，四边形$ABCD$与四边形$A'B'C'D'$全等，则$\\angle D'$= ______ ，$\\angle A$= ______ ，$B'C'$= ______ ，$AD$= ______ ．<br><img src=\"assets/images/ch14_1_t_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$120^{\\circ}$；；$70^{\\circ}$；；$12$；；$6$．",
+    "answer": "$120^{\\circ}$；$70^{\\circ}$；$12$；$6$",
     "analysis": "本题考查了全等图形的性质，如果两个图形全等，那么这两个图形的对应角相等、对应边相等．",
-    "detail": "解：$\\because$四边形$ABCD$与四边形$A'B'C'D'$全等，<br>$\\therefore \\angle D'=\\angle D=120^{\\circ}$，$\\angle A=\\angle A'=70^{\\circ}$，$B'C'=BC=12$，$AD=A'D'=6$．<br>故答案为：$①120^{\\circ}$；$②70^{\\circ}$；$③12$；$④6$ ．"
+    "detail": "解：$\\because$四边形$ABCD$与四边形$A'B'C'D'$全等，<br>$\\therefore \\angle D'=\\angle D=120^{\\circ}$，$\\angle A=\\angle A'=70^{\\circ}$，$B'C'=BC=12$，$AD=A'D'=6$．<br>故答案为：$120^{\\circ}$；$70^{\\circ}$；$12$；$6$．"
   },
   {
     "id": "ch14_1_t_q6",
@@ -104485,7 +104485,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "图形的全等",
     "chapter": "14.1 全等三角形及其性质",
-    "stem": "下列5个说法：<br>①两个形状相同的图形称为全等图形；<br>②两个圆是全等图形；<br>③两个正方形是全等图形；<br>④全等图形的形状和大小都相同；<br>④面积相等的两个三角形是全等图形．<br>其中，说法正确的是 ______ ．",
+    "stem": "下列5个说法：<br>①两个形状相同的图形称为全等图形；<br>②两个圆是全等图形；<br>③两个正方形是全等图形；<br>④全等图形的形状和大小都相同；<br>⑤面积相等的两个三角形是全等图形．<br>其中，说法正确的是 ______ ．",
     "options": [],
     "answer": "④",
     "analysis": "此题主要考查了全等形．根据全等形的概念：能够完全重合的两个图形叫做全等形进行分析即可．",
@@ -104502,7 +104502,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "图形的全等",
     "chapter": "14.1 全等三角形及其性质",
-    "stem": "下列说法正确的是 ______ （填写语句的序号）：<br>①形状相同的图形是全等图形； ______ ②边长相等的等边三角形是全等图形；<br>③面积相等的三角形是全等三角形；<br>④平移前后的两个图形一定是全等形；<br>⑤全等图形的对应边和对应角都相等．",
+    "stem": "下列说法正确的是 ______ （填写语句的序号）：<br>①形状相同的图形是全等图形；<br>②边长相等的等边三角形是全等图形；<br>③面积相等的三角形是全等三角形；<br>④平移前后的两个图形一定是全等形；<br>⑤全等图形的对应边和对应角都相等．",
     "options": [],
     "answer": "②④⑤",
     "analysis": "本题主要考查了全等形的定义与性质，掌握完全重合的两个图形是全等形成为解题的关键．<br>根据全等图形的定义和性质逐个判断即可．",
@@ -104702,11 +104702,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "全等三角形的性质",
     "chapter": "14.1 全等三角形及其性质",
-    "stem": "已知 $\\triangle ABC\\cong \\triangle DEF$，$\\triangle ABC$ 的周长为 $32\text{cm}$，$AB=9\text{cm}$，$BC=12\text{cm}$，则 $DF$ 的长为________$ext{cm}$．",
+    "stem": "已知 $\\triangle ABC\\cong \\triangle DEF$，$\\triangle ABC$ 的周长为 $32\\text{cm}$，$AB=9\\text{cm}$，$BC=12\\text{cm}$，则 $DF$ 的长为________$\\text{cm}$．",
     "options": [],
     "answer": "$11$",
     "analysis": "本题考查全等三角形的性质，先根据 $\\triangle ABC$ 的周长求出边 $AC$ 的长，再由全等三角形的对应边相等得出 $DF=AC$ 即可．",
-    "detail": "解：∵$\\triangle ABC$ 的周长为 $32\text{cm}$，$AB=9\text{cm}$，$BC=12\text{cm}$，<br>∴$AC=32-9-12=11(\text{cm})$．<br>∵$\\triangle ABC\\cong \\triangle DEF$，∴$DF=AC=11\text{cm}$．故答案为：$11$．"
+    "detail": "解：∵$\\triangle ABC$ 的周长为 $32\\text{cm}$，$AB=9\\text{cm}$，$BC=12\\text{cm}$，<br>∴$AC=32-9-12=11(\\text{cm})$．<br>∵$\\triangle ABC\\cong \\triangle DEF$，∴$DF=AC=11\\text{cm}$．故答案为：$11$．"
   },
   {
     "id": "ch14_1_t_q18",
@@ -104738,9 +104738,9 @@ window.QUESTION_BANK = [
     "chapter": "14.1 全等三角形及其性质",
     "stem": "在$\\triangle ABC$中，$AB=AC=8cm$，$BC=6cm$，点D为$AB$的中点．如果点P在线段$BC$上由点B向点C运动，同时，点Q在线段$CA$上由点C向A点运动．则当$CQ$= ______ 时，以点B，P，D为顶点的三角形与$\\triangle CQP$全等．<br><img src=\"assets/images/ch14_1_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "2或4",
+    "answer": "$2\\text{cm}$或$4\\text{cm}$",
     "analysis": "本题主要考查了等腰三角形的性质，全等三角形的性质，利用分类讨论思想解答是解题的关键．<br>根据等腰三角形的性质可得$\\angle B=\\angle C$，然后分两种情况讨论：当$\\triangle BPD\\cong \\triangle CQP$时，当$\\triangle BPD\\cong \\triangle CPQ$时，分别求解即可．",
-    "detail": "解：∵点D为$AB$的中点，<br>∴$BD=\\frac{1}{2}AB=4cm$，<br>∵在$\\triangle ABC$中，$AB=AC$，<br>∴$\\angle B=\\angle C$，<br>当$\\triangle BPD\\cong \\triangle CQP$时，$BP=CQ$，$BD=CP=4cm$，<br>∵$BC=6cm$，<br>∴$CQ=BP=BC-CP=6-4=2cm$；<br>当$\\triangle BPD\\cong \\triangle CPQ$时，<br>∴$BD=CQ=4cm$．<br>故答案为：2或4．"
+    "detail": "解：∵点D为$AB$的中点，<br>∴$BD=\\frac{1}{2}AB=4cm$，<br>∵在$\\triangle ABC$中，$AB=AC$，<br>∴$\\angle B=\\angle C$，<br>当$\\triangle BPD\\cong \\triangle CQP$时，$BP=CQ$，$BD=CP=4cm$，<br>∵$BC=6cm$，<br>∴$CQ=BP=BC-CP=6-4=2cm$；<br>当$\\triangle BPD\\cong \\triangle CPQ$时，<br>∴$BD=CQ=4cm$．<br>故答案为：$2\\text{cm}$或$4\\text{cm}$．"
   },
   {
     "id": "ch14_1_t_q20",
@@ -104757,7 +104757,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$3cm/s$或$\\frac{9}{2}cm/s$",
     "analysis": "先求出$BP$，$CP$，$BE$的长，以及$\\angle B=\\angle C$，再分六种情况：①$\\triangle BPE\\cong \\triangle CPQ$，②$\\triangle BPE\\cong \\triangle CQP$，③$\\triangle BPE\\cong \\triangle PCQ$，④$\\triangle BPE\\cong \\triangle PQC$，⑤$\\triangle BPE\\cong \\triangle QCP$，⑥$\\triangle BPE\\cong \\triangle QPC$，分别利用全等三角形的性质求解即可．",
-    "detail": "解：由题意得：$BP=3tcm$，<br>∵$BC=8cm$，<br>∴$CP=BC-BP=(8-3t)cm$，<br>∵$AB=AC=12cm$，<br>∴$\\angle B=\\angle C$，<br>∵$E$是$AB$中点，<br>∴$BE=\\frac{1}{2}AB=6cm$，<br>①当$\\triangle BPE\\cong \\triangle CPQ$时，<br>∴$BP=CP$，$CQ=BE=6cm$，<br>∴$3t=8-3t$，<br>解得$t=\\frac{4}{3}$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{6}{\\frac{4}{3}}=\\frac{9}{2}(cm/s)$；<br>②当$\\triangle BPE\\cong \\triangle CQP$时，<br>∴$CP=BE=6cm$，$CQ=BP=3tcm$，<br>∴$8-3t=6$，<br>解得$t=\\frac{2}{3}$，<br>∴$CQ=2cm$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{2}{\\frac{2}{3}}=3(cm/s)$；<br>③当$\\triangle BPE\\cong \\triangle PCQ$时，<br>∴$BP=PC$，$\\angle BPE=\\angle C$，$CQ=PE$，<br>∴$3t=8-3t$，$\\angle BPE=\\angle B$，<br>∴解得$t=\\frac{4}{3}$，$PE=BE=6cm$，<br>∴$CQ=6cm$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{6}{\\frac{4}{3}}=\\frac{9}{2}(cm/s)$；<br>④当$\\triangle BPE\\cong \\triangle PQC$时，<br>∴$CP=BE=6cm$，$CQ=PE$，$\\angle BEP=\\angle C$，<br>∴$8-3t=6$，$\\angle BEP=\\angle B$，<br>解得$t=\\frac{2}{3}$，$PE=BP$，<br>∴$CQ=BP=3t=3\\times \\frac{2}{3}=2(cm)$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{2}{\\frac{2}{3}}=3(cm/s)$；<br>⑤当$\\triangle BPE\\cong \\triangle QCP$时，<br>∴$PE=CP=(8-3t)cm$，$\\angle BPE=\\angle C$，$CQ=BP=3tcm$，<br>∴$\\angle BPE=\\angle B$，<br>∴$PE=BE=6cm$，<br>∴$8-3t=6$，<br>解得$t=\\frac{2}{3}$，<br>∴$CQ=3t=3\\times \\frac{2}{3}=2(cm)$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{2}{\\frac{2}{3}}=3(cm/s)$；<br>⑥当$\\triangle BPE\\cong \\triangle QPC$时，<br>∴$PE=CP=(8-3t)cm$，$\\angle BEP=\\angle C$，$CQ=BE=6cm$，<br>∴$\\angle BEP=\\angle B$，<br>∴$PE=BP=3tcm$，<br>∴$8-3t=3t$，<br>解得$t=\\frac{4}{3}$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{6}{\\frac{4}{3}}=\\frac{9}{2}(cm/s)$；<br>综上，当点$Q$的运动速度为$3cm/s$或$\\frac{9}{2}cm/s$时，能使$\\triangle BPE$与以$C$、$P$、$Q$三点为顶点所构成的三角形全等．故答案为：$3cm/s$或$\\frac{9}{2}cm/s$．"
+    "detail": "解：由题意得：$BP=3t\\text{cm}$，<br>∵$BC=8cm$，<br>∴$CP=BC-BP=(8-3t)cm$，<br>∵$AB=AC=12cm$，<br>∴$\\angle B=\\angle C$，<br>∵$E$是$AB$中点，<br>∴$BE=\\frac{1}{2}AB=6cm$，<br>①当$\\triangle BPE\\cong \\triangle CPQ$时，<br>∴$BP=CP$，$CQ=BE=6cm$，<br>∴$3t=8-3t$，<br>解得$t=\\frac{4}{3}$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{6}{\\frac{4}{3}}=\\frac{9}{2}(cm/s)$；<br>②当$\\triangle BPE\\cong \\triangle CQP$时，<br>∴$CP=BE=6cm$，$CQ=BP=3t\\text{cm}$，<br>∴$8-3t=6$，<br>解得$t=\\frac{2}{3}$，<br>∴$CQ=2cm$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{2}{\\frac{2}{3}}=3(cm/s)$；<br>③当$\\triangle BPE\\cong \\triangle PCQ$时，<br>∴$BP=PC$，$\\angle BPE=\\angle C$，$CQ=PE$，<br>∴$3t=8-3t$，$\\angle BPE=\\angle B$，<br>∴解得$t=\\frac{4}{3}$，$PE=BE=6cm$，<br>∴$CQ=6cm$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{6}{\\frac{4}{3}}=\\frac{9}{2}(cm/s)$；<br>④当$\\triangle BPE\\cong \\triangle PQC$时，<br>∴$CP=BE=6cm$，$CQ=PE$，$\\angle BEP=\\angle C$，<br>∴$8-3t=6$，$\\angle BEP=\\angle B$，<br>解得$t=\\frac{2}{3}$，$PE=BP$，<br>∴$CQ=BP=3t=3\\times \\frac{2}{3}=2(cm)$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{2}{\\frac{2}{3}}=3(cm/s)$；<br>⑤当$\\triangle BPE\\cong \\triangle QCP$时，<br>∴$PE=CP=(8-3t)cm$，$\\angle BPE=\\angle C$，$CQ=BP=3t\\text{cm}$，<br>∴$\\angle BPE=\\angle B$，<br>∴$PE=BE=6cm$，<br>∴$8-3t=6$，<br>解得$t=\\frac{2}{3}$，<br>∴$CQ=3t=3\\times \\frac{2}{3}=2(cm)$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{2}{\\frac{2}{3}}=3(cm/s)$；<br>⑥当$\\triangle BPE\\cong \\triangle QPC$时，<br>∴$PE=CP=(8-3t)cm$，$\\angle BEP=\\angle C$，$CQ=BE=6cm$，<br>∴$\\angle BEP=\\angle B$，<br>∴$PE=BP=3t\\text{cm}$，<br>∴$8-3t=3t$，<br>解得$t=\\frac{4}{3}$，<br>∴此时点$Q$的运动速度为$\\frac{CQ}{t}=\\frac{6}{\\frac{4}{3}}=\\frac{9}{2}(cm/s)$；<br>综上，当点$Q$的运动速度为$3cm/s$或$\\frac{9}{2}cm/s$时，能使$\\triangle BPE$与以$C$、$P$、$Q$三点为顶点所构成的三角形全等．故答案为：$3cm/s$或$\\frac{9}{2}cm/s$．"
   },
   {
     "id": "ch14_1_t_q21",
@@ -104918,7 +104918,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题主要考查了全等三角形的性质和判定，<br>先连接$A'B'$，再根据“边角边”证明$\\triangle AOB\\cong \\triangle A'OB'$，可得答案．",
-    "detail": "解：如图所示，连接$A'B'$，<br>∵点O是$AA',BB'$的中点，<br>∴$AO=A'O,BO=B'O$.<br>∵$\\angle AOB=\\angle A'OB'$，<br>∴$\\triangle AOB\\cong \\triangle A'OB'$，<br>∴$AB=A'B'=10cm$．<br>故选：A．<br><img src=\"assets/images/ch14_2_l1_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：A．"
+    "detail": "解：如图所示，连接$A'B'$，<br>∵点O是$AA',BB'$的中点，<br>∴$AO=A'O,BO=B'O$.<br>∵$\\angle AOB=\\angle A'OB'$，<br>∴$\\triangle AOB\\cong \\triangle A'OB'$，<br>∴$AB=A'B'=10cm$．<br><br><img src=\"assets/images/ch14_2_l1_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：A．"
   },
   {
     "id": "ch14_2_l1_b_q5",
@@ -105039,8 +105039,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$和$\\triangle DFE$中，$AC=DE$，$\\angle A=\\angle D=90^{\\circ}$，若要用“$SAS$”直接证$\\triangle ABC\\cong \\triangle DFE$，则还需补充的条件是 ______ ．<br><img src=\"assets/images/ch14_2_l1_b_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$AB=DF$",
-    "analysis": "本题考查直角三角形全等的判定，关键是掌握直角三角形全等的判定方法．由$AC=DE\\angle A=\\angle D=90^{\\circ}$，要用“$SAS$”直接证$\\triangle ABC\\cong \\triangle DFE$，则需要补充$AB=DF$即可．",
-    "detail": "解：补充$AB=DF$，<br>∵$AC=DE\\angle A=\\angle D=90^{\\circ}$，$AB=DF$，<br>∴$\\triangle ABC\\cong \\triangle DFE(SAS)$，<br>故答案为：$AB=DF$．"
+    "analysis": "本题考查直角三角形全等的判定，关键是掌握直角三角形全等的判定方法．由$AC=DE,\\angle A=\\angle D=90^{\\circ}$，要用“$SAS$”直接证$\\triangle ABC\\cong \\triangle DFE$，则需要补充$AB=DF$即可．",
+    "detail": "解：补充$AB=DF$，<br>∵$AC=DE,\\angle A=\\angle D=90^{\\circ}$，$AB=DF$，<br>∴$\\triangle ABC\\cong \\triangle DFE(SAS)$，<br>故答案为：$AB=DF$．"
   },
   {
     "id": "ch14_2_l1_b_q11",
@@ -105159,7 +105159,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "见解析",
     "analysis": "本题考查用 $SAS$ 判定三角形全等，由中点得出 $AE=BE$、$CE=DE$，结合对顶角相等即可证明 $\\triangle ACE\\cong \\triangle BDE$．",
-    "detail": "$\\triangle ACE$与$\\triangle BDE$全等，理由如下：<br>∵点$E$分别是线段$AB$、$CD$的中点<br>∴$CE=DE,AE=BE$<br>∵$\\angle DEB=\\angle CEA$<br>∴$\\triangle ACE\\cong \\triangle BDE(SAS)$．"
+    "detail": "解：$\\triangle ACE$与$\\triangle BDE$全等，理由如下：<br>∵点$E$分别是线段$AB$、$CD$的中点<br>∴$CE=DE,AE=BE$<br>∵$\\angle DEB=\\angle CEA$<br>∴$\\triangle ACE\\cong \\triangle BDE(SAS)$．"
   },
   {
     "id": "ch14_2_l1_b_q18",
@@ -105244,7 +105244,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "见解析",
     "analysis": "根据平行线的判定与性质结合证明$\\triangle ABC\\cong \\triangle DEF$即可．",
-    "detail": "两直线平行，内错角相等；$FC$；$FC$；$AC$；$DF$；$AC=DF$；$\\angle ACB=\\angle EFD$；$BC=EF$；$SAS$；全等三角形的对应角相等"
+    "detail": "解：两直线平行，内错角相等；$FC$；$FC$；$AC$；$DF$；$AC=DF$；$\\angle ACB=\\angle EFD$；$BC=EF$；$SAS$；全等三角形的对应角相等"
   },
   {
     "id": "ch14_2_l1_b_q23",
@@ -105371,7 +105371,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查了全等图形，准确识图并判断出全等的三角形是解题的关键，标注字母，利用“边角边”证明$\\triangle ABC$和$\\triangle DEA$全等，根据全等三角形对应角相等可得$\\angle 1=\\angle 4$，从而求出$\\angle 1+\\angle 3=90^{\\circ}$．",
-    "detail": "解：如图，在$\\triangle ABC$和$\\triangle DEA$中，<br>$\\begin{cases}AB=DE \\\\ \\angle ABC=\\angle E=90^{\\circ} \\\\ BC=AE\\end{cases}$，<br>$\\therefore \\triangle ABC\\cong \\triangle DEA(SAS)$，<br>$\\therefore \\angle 1=\\angle 4$，<br>$\\because \\angle 3+\\angle 4=90^{\\circ}$，<br>$\\therefore \\angle 1+\\angle 3=90^{\\circ}$，<br>故选：B．<br><img src=\"assets/images/ch14_2_l1_g_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   故选：B．"
+    "detail": "解：如图，在$\\triangle ABC$和$\\triangle DEA$中，<br>$\\begin{cases}AB=DE \\\\ \\angle ABC=\\angle E=90^{\\circ} \\\\ BC=AE\\end{cases}$，<br>$\\therefore \\triangle ABC\\cong \\triangle DEA(SAS)$，<br>$\\therefore \\angle 1=\\angle 4$，<br>$\\because \\angle 3+\\angle 4=90^{\\circ}$，<br>$\\therefore \\angle 1+\\angle 3=90^{\\circ}$，<br><br><img src=\"assets/images/ch14_2_l1_g_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   故选：B．"
   },
   {
     "id": "ch14_2_l1_g_q6",
@@ -105846,7 +105846,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "根据已知条件证明$\\triangle ADC\\cong \\triangle ABE(SAS)$，利用全等三角形的性质逐一判断各选项即可．",
-    "detail": "解：∵$AD\\perp AB$，$AE\\perp AC$，<br>∴$\\angle DAB=\\angle EAC=90^{\\circ}$，<br>∴$\\angle DAB+\\angle BAC=\\angle BAC+\\angle CAE$，<br>∴$\\angle DAC=\\angle BAE$，<br>在$\\triangle ADC$和$\\triangle ABE$中，<br>$\\begin{cases}AD=AB \\\\ \\angle DAC=\\angle BAE \\\\ AC=AE\\end{cases}$，<br>∴$\\triangle ADC\\cong \\triangle ABE(SAS)$，故A正确，不符合题意；<br>∵$\\triangle ADC\\cong \\triangle ABE(SAS)$，<br>∴$\\angle ADM=\\angle ABM$，故D正确，不符合题意；<br>∵$\\angle DAB=90^{\\circ}$，<br>∴$\\angle ADF+\\angle AFD=90^{\\circ}$，<br>又∵$\\angle AFD=\\angle BFM$，$\\angle ADF=\\angle ABM$，<br>∴$\\angle ABM+\\angle BFM=90^{\\circ}$，<br>∴$\\angle BMF=180^{\\circ}-(\\angle ABM+\\angle BFM)=90^{\\circ}$，<br>∴$DC\\perp BE$，故B正确，不符合题意；<br>∵$\\triangle ADF$是直角三角形，而$\\triangle GBA$不一定是直角三角形，无法证明$\\triangle ADF\\cong \\triangle GBA$，故C错误，符合题意．故选：C．"
+    "detail": "解：∵$AD\\perp AB$，$AE\\perp AC$，<br>∴$\\angle DAB=\\angle EAC=90^{\\circ}$，<br>∴$\\angle DAB+\\angle BAC=\\angle BAC+\\angle CAE$，<br>∴$\\angle DAC=\\angle BAE$，<br>在$\\triangle ADC$和$\\triangle ABE$中，<br>$\\begin{cases}AD=AB \\\\ \\angle DAC=\\angle BAE \\\\ AC=AE\\end{cases}$，<br>∴$\\triangle ADC\\cong \\triangle ABE(SAS)$，故A正确，不符合题意；<br>∵$\\triangle ADC\\cong \\triangle ABE(SAS)$，<br>∴$\\angle ADF=\\angle ABM$，故D正确，不符合题意；<br>∵$\\angle DAB=90^{\\circ}$，<br>∴$\\angle ADF+\\angle AFD=90^{\\circ}$，<br>又∵$\\angle AFD=\\angle BFM$，$\\angle ADF=\\angle ABM$，<br>∴$\\angle ABM+\\angle BFM=90^{\\circ}$，<br>∴$\\angle BMF=180^{\\circ}-(\\angle ABM+\\angle BFM)=90^{\\circ}$，<br>∴$DC\\perp BE$，故B正确，不符合题意；<br>∵$\\triangle ADF$是直角三角形，而$\\triangle GBA$不一定是直角三角形，无法证明$\\triangle ADF\\cong \\triangle GBA$，故C错误，符合题意．故选：C．"
   },
   {
     "id": "ch14_2_l1_t_q8",
@@ -105885,7 +105885,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$AD=AE$．",
     "analysis": "现有一边$AB=AC$和一公共角$\\angle A=\\angle A$，再找到夹这角的另一边即可．",
-    "detail": "$\\because AB=AC$，$\\angle A=\\angle A$，<br>$\\therefore$若以“$SAS$”得出$\\triangle ABE≅\\triangle ACD$，<br>则$AD=AE$．<br>故答案为：$AD=AE$．"
+    "detail": "解：$\\because AB=AC$，$\\angle A=\\angle A$，<br>$\\therefore$若以“$SAS$”得出$\\triangle ABE≅\\triangle ACD$，<br>则$AD=AE$．<br>故答案为：$AD=AE$．"
   },
   {
     "id": "ch14_2_l1_t_q10",
@@ -106102,11 +106102,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "全等的性质和SAS综合（SAS）、倍长中线模型(全等三角形的辅助线问题)、确定第三边的取值范围",
     "chapter": "14.2 三角形全等的判定（第1课时）",
-    "stem": "【探究】<br><img src=\"assets/images/ch14_2_l1_t_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）如图1，$AD$是$\\triangle ABC$ 的中线，且$AB \\gt AC$，延长$AD$至点$E$，使$ED=AD$，连接$BE$ ，可证得$\\triangle ADC\\cong \\triangle EDB$，其中判定两个三角形全等的依据为 ______ ．<br>$A.SSS$ ______ $B.SAS$ ______ $C.AAS$ ______ $D.ASA$<br>【应用】<br>（2）提示：解题时，条件若出现“中线”字样，可以考虑延长中线构造全等三角形．把分散的已知条件和所求证的结论转化到同一个三角形中．如图2，$EP$是$\\triangle DEF$ 的中线，若$EF=8$，$DE=6$，求出$2EP$的取值范围．<br>【拓展】<br>（3）根据以上经验，如图3，$OA=OB$，$OC=OD$，$\\angle AOB+\\angle COD=180^{\\circ}$，连接$AC$ 、 $BD$，$E$是$AC$的中点，证明：$OE=\\frac{1}{2}BD$．",
+    "stem": "【探究】<br><img src=\"assets/images/ch14_2_l1_t_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）如图1，$AD$是$\\triangle ABC$ 的中线，且$AB \\gt AC$，延长$AD$至点$E$，使$ED=AD$，连接$BE$ ，可证得$\\triangle ADC\\cong \\triangle EDB$，其中判定两个三角形全等的依据为 ______ ．<br>A．$SSS$　　B．$SAS$　　C．$AAS$　　D．$ASA$<br>【应用】<br>（2）提示：解题时，条件若出现“中线”字样，可以考虑延长中线构造全等三角形．把分散的已知条件和所求证的结论转化到同一个三角形中．如图2，$EP$是$\\triangle DEF$ 的中线，若$EF=8$，$DE=6$，求出$2EP$的取值范围．<br>【拓展】<br>（3）根据以上经验，如图3，$OA=OB$，$OC=OD$，$\\angle AOB+\\angle COD=180^{\\circ}$，连接$AC$ 、 $BD$，$E$是$AC$的中点，证明：$OE=\\frac{1}{2}BD$．",
     "options": [],
     "answer": "（1）$B$<br>（2）$2 \\lt 2EP \\lt 14$<br>（3）证明见解析",
     "analysis": "（1）按照边角边证明三角形全等即可．<br>（2）按照（1）中方法延长$EP$，使$EP=PQ$，利用三角形全等证明$DE=FQ=6$，再利用三角形两边之和大于第三边，两边之差小于第三边即可求出$2EP$的取值范围．<br>（3）按照（1）中方法延长$OE$，使$EH=OE=\\frac{1}{2}HO$，证明$\\triangle OEA\\cong \\triangle HEC$、$\\triangle HCO\\cong \\triangle BOD$即可证明出结论．",
-    "detail": "（1）解：∵$AD$是$\\triangle ABC$的中线，<br>∴$BD=CD$，<br>在$\\triangle ADC$和$\\triangle EDB$中，<br>$\\begin{cases}CD=BD \\\\ \\angle CDA=\\angle BDE \\\\ AD=ED\\end{cases}$<br>∴$\\triangle ADC\\cong \\triangle EDB(SAS)$，<br>（2）解：如图2，$EP$是$\\triangle DEF$ 的中线，$EF=8$，$DE=6$，延长$EP$至点$Q$，使$EP=PQ$，连接$FQ$，则$QE=2EP$，<br><img src=\"assets/images/ch14_2_l1_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>在$\\triangle EDP$和$\\triangle QFP$中，<br>$\\begin{cases}EP=PQ \\\\ \\angle EPD=\\angle QPF \\\\ DP=FP\\end{cases}$<br>∴$\\triangle EDP\\cong \\triangle QFP(SAS)$，<br>∴$DE=FQ=6$，<br>∵$EF=8$，<br>∴在$\\triangle EFQ$，根据三角形三边关系得，<br>∴$EF+FQ=8+6=14 \\gt EQ$，<br>∴$EF-FQ=8-6=2 \\lt EQ$，<br>∴$2 \\lt EQ \\lt 14$，<br>∵$QE=2EP$，<br>∴$2 \\lt 2EP \\lt 14$．<br>（3）证明：如图3，$E$是$AC$的中点，延长$OE$至点$H$，使$EH=OE=\\frac{1}{2}HO$，连接$CH$，<br><img src=\"assets/images/ch14_2_l1_t_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$AE=CE$，<br>在$\\triangle OEA$和$\\triangle HEC$中，<br>$\\begin{cases}OE=EH \\\\ \\angle OEA=\\angle HEC \\\\ AE=CE\\end{cases}$<br>∴$\\triangle OEA\\cong \\triangle HEC(SAS)$，<br>∴$OA=HC$，$\\angle EOA=\\angle EHC$，<br>∵$OA=OB$，<br>∴$HC=OB$，<br>在$\\triangle OCH$中，根据三角形内角和$180^{\\circ}$，<br>∴$\\angle HOC+\\angle OHC+\\angle HCO=180^{\\circ}$，<br>∴$\\angle HOC+\\angle EOA+\\angle HCO=180^{\\circ}$，<br>∵$\\angle HOC+\\angle EOA=\\angle COA$，<br>∴$\\angle COA+\\angle HCO=180^{\\circ}$，<br>∵$\\angle AOB+\\angle COD=180^{\\circ}$，$\\angle COA+\\angle DOB+\\angle AOB+\\angle COD=360^{\\circ}$，<br>∴$\\angle COA+\\angle DOB=180^{\\circ}$，<br>∴$\\angle HCO=\\angle DOB$，<br>∵$OC=OD$，<br>∴在$\\triangle HCO$和$\\triangle BOD$中，<br>$\\begin{cases}HC=OB \\\\ \\angle HCO=\\angle DOB \\\\ OC=OD\\end{cases}$，<br>∴$\\triangle HCO\\cong \\triangle BOD(SAS)$，<br>∴$HO=BD$，<br>∵$EH=OE=\\frac{1}{2}HO$，<br>∴$OE=\\frac{1}{2}BD$．"
+    "detail": "（1）解：∵$AD$是$\\triangle ABC$的中线，<br>∴$BD=CD$，<br>在$\\triangle ADC$和$\\triangle EDB$中，<br>$\\begin{cases}CD=BD \\\\ \\angle CDA=\\angle BDE \\\\ AD=ED\\end{cases}$<br>∴$\\triangle ADC\\cong \\triangle EDB(SAS)$，故选：B．<br>（2）解：如图2，$EP$是$\\triangle DEF$ 的中线，$EF=8$，$DE=6$，延长$EP$至点$Q$，使$EP=PQ$，连接$FQ$，则$QE=2EP$，<br><img src=\"assets/images/ch14_2_l1_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>在$\\triangle EDP$和$\\triangle QFP$中，<br>$\\begin{cases}EP=PQ \\\\ \\angle EPD=\\angle QPF \\\\ DP=FP\\end{cases}$<br>∴$\\triangle EDP\\cong \\triangle QFP(SAS)$，<br>∴$DE=FQ=6$，<br>∵$EF=8$，<br>∴在$\\triangle EFQ$，根据三角形三边关系得，<br>∴$EF+FQ=8+6=14 \\gt EQ$，<br>∴$EF-FQ=8-6=2 \\lt EQ$，<br>∴$2 \\lt EQ \\lt 14$，<br>∵$QE=2EP$，<br>∴$2 \\lt 2EP \\lt 14$．<br>（3）证明：如图3，$E$是$AC$的中点，延长$OE$至点$H$，使$EH=OE=\\frac{1}{2}HO$，连接$CH$，<br><img src=\"assets/images/ch14_2_l1_t_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$AE=CE$，<br>在$\\triangle OEA$和$\\triangle HEC$中，<br>$\\begin{cases}OE=EH \\\\ \\angle OEA=\\angle HEC \\\\ AE=CE\\end{cases}$<br>∴$\\triangle OEA\\cong \\triangle HEC(SAS)$，<br>∴$OA=HC$，$\\angle EOA=\\angle EHC$，<br>∵$OA=OB$，<br>∴$HC=OB$，<br>在$\\triangle OCH$中，根据三角形内角和$180^{\\circ}$，<br>∴$\\angle HOC+\\angle OHC+\\angle HCO=180^{\\circ}$，<br>∴$\\angle HOC+\\angle EOA+\\angle HCO=180^{\\circ}$，<br>∵$\\angle HOC+\\angle EOA=\\angle COA$，<br>∴$\\angle COA+\\angle HCO=180^{\\circ}$，<br>∵$\\angle AOB+\\angle COD=180^{\\circ}$，$\\angle COA+\\angle DOB+\\angle AOB+\\angle COD=360^{\\circ}$，<br>∴$\\angle COA+\\angle DOB=180^{\\circ}$，<br>∴$\\angle HCO=\\angle DOB$，<br>∵$OC=OD$，<br>∴在$\\triangle HCO$和$\\triangle BOD$中，<br>$\\begin{cases}HC=OB \\\\ \\angle HCO=\\angle DOB \\\\ OC=OD\\end{cases}$，<br>∴$\\triangle HCO\\cong \\triangle BOD(SAS)$，<br>∴$HO=BD$，<br>∵$EH=OE=\\frac{1}{2}HO$，<br>∴$OE=\\frac{1}{2}BD$．"
   },
   {
     "id": "ch14_2_l1_t_q23",
@@ -106119,11 +106119,11 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "用SAS证明三角形全等（SAS）、全等的性质和SAS综合（SAS）、确定第三边的取值范围、全等三角形的性质",
     "chapter": "14.2 三角形全等的判定（第1课时）",
-    "stem": "【探究与发现】<br><img src=\"assets/images/ch14_2_l1_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）如图1，$AD$是$\\triangle ABC$的中线，且$AB \\gt AC$，延长$AD$至点E，使$ED=AD$，连接$BE$，可证得$\\triangle ADC\\cong \\triangle EDB$，其中判定两个三角形全等的依据为________．<br>A．$SSS$ ______ B．$SAS$ ______ C．$AAS$ ______ D．$ASA$ <br>【变式与应用】<br>（2）数学活动课上，王老师提出了如下问题：如图1，$AB=6$，$AC=4$，中线$AD$的取值范围是多少？第一组经过合作交流，得到如下的解决方法，请同学们认真阅读，完成填空．<br>【探究方法】<br>①延长$AD$到E，使得$DE=AD$；<br>②连接$BE$，通过三角形全等把$AB、AC、2AD$转化在$\\triangle ABE$中；<br>③利用三角形的三边关系可得$AE$的取值范围为$AB-BE \\lt AE \\lt AB+BE$，从而得到$AD$的取值范围是________．<br>【感悟】解题时，条件中若出现“中点”“中线”字样，可以考虑延长中线构造全等三角形，把分散的已知条件和所求证的结论转化到同一个三角形中．<br>【问题拓展】<br>（3）如图2，$OA=OB$，$OC=OD$，$\\angle AOC$与$\\angle BOD$互补，连接$AC、BD$，E是$AC$的中点，试说明：$OE=\\frac{1}{2}BD$．<br>①根据上题总结的方法，我们考虑倍长中线构造全等三角形<br><img src=\"assets/images/ch14_2_l1_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>证明：如图，延长$OE$至H，使$EH=OE$，连接$CH$．<br>∵E是$AC$的中点<br>∴$AE=CE$<br>在$\\triangle AEO$和$\\triangle CEH$中$\\begin{cases}AE=CE \\\\ \\angle AEO=\\angle CEH \\\\ OE=EH\\end{cases}$<br>所以$\\triangle AEO\\cong \\triangle CEH(SAS)$<br>②根据①中的条件，可以得到$OE=EH$，下面只需说明$BD=OH$，就能得到$OE=\\frac{1}{2}BD$，请同学们根据提示补全证明过程．",
+    "stem": "【探究与发现】<br><img src=\"assets/images/ch14_2_l1_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）如图1，$AD$是$\\triangle ABC$的中线，且$AB \\gt AC$，延长$AD$至点E，使$ED=AD$，连接$BE$，可证得$\\triangle ADC\\cong \\triangle EDB$，其中判定两个三角形全等的依据为________．<br>A．$SSS$　　B．$SAS$　　C．$AAS$　　D．$ASA$ <br>【变式与应用】<br>（2）数学活动课上，王老师提出了如下问题：如图1，$AB=6$，$AC=4$，中线$AD$的取值范围是多少？第一组经过合作交流，得到如下的解决方法，请同学们认真阅读，完成填空．<br>【探究方法】<br>①延长$AD$到E，使得$DE=AD$；<br>②连接$BE$，通过三角形全等把$AB、AC、2AD$转化在$\\triangle ABE$中；<br>③利用三角形的三边关系可得$AE$的取值范围为$AB-BE \\lt AE \\lt AB+BE$，从而得到$AD$的取值范围是________．<br>【感悟】解题时，条件中若出现“中点”“中线”字样，可以考虑延长中线构造全等三角形，把分散的已知条件和所求证的结论转化到同一个三角形中．<br>【问题拓展】<br>（3）如图2，$OA=OB$，$OC=OD$，$\\angle AOC$与$\\angle BOD$互补，连接$AC、BD$，E是$AC$的中点，试说明：$OE=\\frac{1}{2}BD$．<br>①根据上题总结的方法，我们考虑倍长中线构造全等三角形<br><img src=\"assets/images/ch14_2_l1_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>证明：如图，延长$OE$至H，使$EH=OE$，连接$CH$．<br>∵E是$AC$的中点<br>∴$AE=CE$<br>在$\\triangle AEO$和$\\triangle CEH$中$\\begin{cases}AE=CE \\\\ \\angle AEO=\\angle CEH \\\\ OE=EH\\end{cases}$<br>所以$\\triangle AEO\\cong \\triangle CEH(SAS)$<br>②根据①中的条件，可以得到$OE=EH$，下面只需说明$BD=OH$，就能得到$OE=\\frac{1}{2}BD$，请同学们根据提示补全证明过程．",
     "options": [],
     "answer": "（1）B<br>（2）$1 \\lt AD \\lt 5$<br>（3）证明见解析",
     "analysis": "（1）由三角形中线的定义得到$BD=CD$，再根据$AD=ED,\\angle ADC=\\angle EDB$，可利用$SAS$证明$\\triangle ADC\\cong \\triangle EDB$；<br>（2）由全等三角形的性质得到$BE=AC$，根据三角形三边的关系求出$AE$的取值范围，则可求出$AD$的取值范围；<br>（3）由全等三角形的性质得到$CH=OA,\\angle EAO=\\angle ECH$，则可证明$CH\\parallel OA$，得到$\\angle OCH+\\angle AOC=180^{\\circ}$，据此可证明$\\angle OCH=\\angle BOD$；再证明$\\triangle OCH\\cong \\triangle DOB$，得到$BD=OH$，据此可证明$OE=\\frac{1}{2}BD$．",
-    "detail": "（1）解：∵$AD$是$\\triangle ABC$的中线，<br>∴$BD=CD$，<br>又∵$AD=ED,\\angle ADC=\\angle EDB$，<br>∴$\\triangle ADC\\cong \\triangle EDB(SAS)$；<br>（2）解：由（1）得$\\triangle ADC\\cong \\triangle EDB$，<br>∴$BE=AC$，<br>在$\\triangle ABE$中，由三角形的三边关系可得$AB-BE \\lt AE \\lt AB+BE$，<br>∴$6-4 \\lt AE \\lt 6+4$，<br>∴$2 \\lt AE \\lt 10$，<br>又∵$AE=AD+ED=2AD$，<br>∴$2 \\lt 2AD \\lt 10$，<br>∴$1 \\lt AD \\lt 5$；<br>（3）证明：如图，延长$OE$至H，使$EH=OE$，连接$CH$．<br>∵E是$AC$的中点，<br>∴$AE=CE$，<br>在$\\triangle AEO$和$\\triangle CEH$中，<br>$\\begin{cases}AE=CE \\\\ \\angle AEO=\\angle CEH \\\\ OE=EH\\end{cases}$，<br>∴$\\triangle AEO\\cong \\triangle CEH(SAS)$，<br>∴$CH=OA,\\angle EAO=\\angle ECH$，<br>∴$CH\\parallel OA$，<br>∴$\\angle OCH+\\angle AOC=180^{\\circ}$，<br>∵$\\angle AOC$与$\\angle BOD$互补，<br>∴$\\angle AOC+\\angle BOD=180^{\\circ}$，<br>∴$\\angle OCH=\\angle BOD$；<br>∵$OB=OA$，<br>∴$CH=OB$，<br>又∵$OC=OD$，<br>∴$\\triangle OCH\\cong \\triangle DOB(SAS)$，<br>∴$BD=OH$，<br>∵$OH=OE+HE=2OE$，<br>∴$OE=\\frac{1}{2}OH$，<br>∴$OE=\\frac{1}{2}BD$．"
+    "detail": "（1）解：∵$AD$是$\\triangle ABC$的中线，<br>∴$BD=CD$，<br>又∵$AD=ED,\\angle ADC=\\angle EDB$，<br>∴$\\triangle ADC\\cong \\triangle EDB(SAS)$，故选：B．<br>（2）解：由（1）得$\\triangle ADC\\cong \\triangle EDB$，<br>∴$BE=AC$，<br>在$\\triangle ABE$中，由三角形的三边关系可得$AB-BE \\lt AE \\lt AB+BE$，<br>∴$6-4 \\lt AE \\lt 6+4$，<br>∴$2 \\lt AE \\lt 10$，<br>又∵$AE=AD+ED=2AD$，<br>∴$2 \\lt 2AD \\lt 10$，<br>∴$1 \\lt AD \\lt 5$；<br>（3）证明：如图，延长$OE$至H，使$EH=OE$，连接$CH$．<br>∵E是$AC$的中点，<br>∴$AE=CE$，<br>在$\\triangle AEO$和$\\triangle CEH$中，<br>$\\begin{cases}AE=CE \\\\ \\angle AEO=\\angle CEH \\\\ OE=EH\\end{cases}$，<br>∴$\\triangle AEO\\cong \\triangle CEH(SAS)$，<br>∴$CH=OA,\\angle EAO=\\angle ECH$，<br>∴$CH\\parallel OA$，<br>∴$\\angle OCH+\\angle AOC=180^{\\circ}$，<br>∵$\\angle AOC$与$\\angle BOD$互补，<br>∴$\\angle AOC+\\angle BOD=180^{\\circ}$，<br>∴$\\angle OCH=\\angle BOD$；<br>∵$OB=OA$，<br>∴$CH=OB$，<br>又∵$OC=OD$，<br>∴$\\triangle OCH\\cong \\triangle DOB(SAS)$，<br>∴$BD=OH$，<br>∵$OH=OE+HE=2OE$，<br>∴$OE=\\frac{1}{2}OH$，<br>∴$OE=\\frac{1}{2}BD$．"
   },
   {
     "id": "ch14_2_l2_b_q1",
@@ -106189,7 +106189,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查全等三角形的应用.<br>根据$ASA$证明$\\triangle ABC\\cong \\triangle EDC$，即可推出$AB=DE=30$．",
-    "detail": "解：∵$AB\\perp BD$，$ED\\perp AB$，<br>∴$\\angle ABC=\\angle EDC=90^{\\circ}$，<br>在$\\triangle ABC$和$\\triangle EDC$中，<br>$\\begin{cases}\\angle ABC=\\angle EDC=90^{\\circ} \\\\ BC=CD \\\\ \\angle ACB=\\angle ECD\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle EDC(ASA)$，<br>∴$AB=ED=30$米，<br>故选：A．"
+    "detail": "解：∵$AB\\perp BD$，$ED\\perp BD$，<br>∴$\\angle ABC=\\angle EDC=90^{\\circ}$，<br>在$\\triangle ABC$和$\\triangle EDC$中，<br>$\\begin{cases}\\angle ABC=\\angle EDC=90^{\\circ} \\\\ BC=CD \\\\ \\angle ACB=\\angle ECD\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle EDC(ASA)$，<br>∴$AB=ED=30$米，<br>故选：A．"
   },
   {
     "id": "ch14_2_l2_b_q4",
@@ -106211,7 +106211,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了全等三角形的判定和性质．利用$ASA$证明$\\triangle ABC\\cong \\triangle EDC$即可求证．",
-    "detail": "证明：∵$AB\\perp BC$，$DE\\perp BF$，<br><img src=\"assets/images/ch14_2_l2_b_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle B=\\angle EDC=90^{\\circ}$，<br>在$\\triangle ABC$和$\\triangle EDC$中<br>$\\begin{cases}\\angle B=\\angle EDC \\\\ CB=CD \\\\ \\angle ACB=\\angle ECD\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle EDC(ASA)$，<br>∴$AB=ED$．<br>∴这时测得$ED$的长就是$AB$的长．<br>故选：C．"
+    "detail": "解：∵$AB\\perp BC$，$DE\\perp BF$，<br>∴$\\angle B=\\angle EDC=90^{\\circ}$，<br>在$\\triangle ABC$和$\\triangle EDC$中<br>$\\begin{cases}\\angle B=\\angle EDC \\\\ CB=CD \\\\ \\angle ACB=\\angle ECD\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle EDC(ASA)$，<br>∴$AB=ED$．<br>∴这时测得$ED$的长就是$AB$的长．<br>故选：C．"
   },
   {
     "id": "ch14_2_l2_b_q5",
@@ -106266,8 +106266,8 @@ window.QUESTION_BANK = [
     "stem": "如图，$AB\\parallel DE$，$AB=DE$，$\\angle A=\\angle D.$若$BF=8$，$CE=2$，则$BC$的长是 ______ ．<br><img src=\"assets/images/ch14_2_l2_b_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "5",
-    "analysis": "根据平行线的性质得$\\angle B=\\angle DEF$，结合已知条件可依据“$ASA$”判定$\\triangle ABC$和$\\triangle DEF$全等得$BC=EF$，由此得$BE=CF$，则$BF=2BE+CF$，再根据$BF=8$，$CE=2$得$BE=3$，据此即可得出$BC$的长．<br>此题主要考查了全等三角形的判定和性质，平行线的性质，理解平行线的性质，熟练掌握全等三角形的判定和性质是解决问题的关键．",
-    "detail": "解：$\\because AB\\parallel DE$，<br>$\\therefore \\angle B=\\angle DEF$，<br>在$\\triangle ABC$和$\\triangle DEF$中<br>$\\begin{cases}\\angle B=\\angle DEF \\\\ AB=DE \\\\ \\angle A=\\angle D\\end{cases}$，<br>$\\therefore \\triangle ABC\\cong \\triangle DEF(ASA)$，<br>$\\therefore BC=EF$，<br>$\\therefore BC-CE=EF-CE$，<br>$\\therefore BE=CF$，<br>$\\therefore BF=BE+CE+CF=2BE+CF$，<br>$\\because BF=8$，$CE=2$，<br>$\\therefore 8=2BE+2$，<br>$\\therefore BE=3$，<br>$\\therefore BC=BE+EC=5$，<br>即$BC$的长是$5.$<br>故答案为：$5$．"
+    "analysis": "根据平行线的性质得$\\angle B=\\angle DEF$，结合已知条件可依据“$ASA$”判定$\\triangle ABC$和$\\triangle DEF$全等得$BC=EF$，由此得$BE=CF$，则$BF=2BE+CE$，再根据$BF=8$，$CE=2$得$BE=3$，据此即可得出$BC$的长．<br>此题主要考查了全等三角形的判定和性质，平行线的性质，理解平行线的性质，熟练掌握全等三角形的判定和性质是解决问题的关键．",
+    "detail": "解：$\\because AB\\parallel DE$，<br>$\\therefore \\angle B=\\angle DEF$，<br>在$\\triangle ABC$和$\\triangle DEF$中<br>$\\begin{cases}\\angle B=\\angle DEF \\\\ AB=DE \\\\ \\angle A=\\angle D\\end{cases}$，<br>$\\therefore \\triangle ABC\\cong \\triangle DEF(ASA)$，<br>$\\therefore BC=EF$，<br>$\\therefore BC-CE=EF-CE$，<br>$\\therefore BE=CF$，<br>$\\therefore BF=BE+CE+CF=2BE+CE$，<br>$\\because BF=8$，$CE=2$，<br>$\\therefore 8=2BE+2$，<br>$\\therefore BE=3$，<br>$\\therefore BC=BE+EC=5$，<br>即$BC$的长是$5.$<br>故答案为：$5$．"
   },
   {
     "id": "ch14_2_l2_b_q8",
@@ -106397,7 +106397,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "全等的性质和ASA（AAS）综合（ASA或者AAS）",
     "chapter": "14.2 三角形全等的判定（第2课时）",
-    "stem": "如图，在$\\triangle ABC$中，$\\angle A=\\angle B=\\angle MPN$，$PM=PN$．若$AM=5$，$BN=2$，则$AB$=（）<br><img src=\"assets/images/ch14_2_l2_b_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$\\triangle ABC$中，$\\angle A=\\angle B=\\angle MPN$，$PM=PN$．若$AM=5$，$BN=2$，则$AB$=（　　）<br><img src=\"assets/images/ch14_2_l2_b_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. 6",
       "B. 7",
@@ -106405,8 +106405,8 @@ window.QUESTION_BANK = [
       "D. $10$"
     ],
     "answer": "B",
-    "analysis": "本题考查三角形全等的性质和判定，掌握相关知识是解决问题的关键．由题意可证$\\angle AMP=\\angle NPB$，进而可证明$APM\\cong BNP(AAS)$，可得$AP=BN=2$，$BP=AM=5$，则题目可解．",
-    "detail": "解：∵$\\angle AMP+\\angle APM=180-\\angle A$，$\\angle NPB+\\angle APM=180-\\angle MPN$，<br>且$\\angle A=\\angle MPN$，<br>∴$\\angle AMP+\\angle APM=\\angle NPB+\\angle APM$<br>∴$\\angle AMP=\\angle NPB$，<br>又∵$\\angle A=\\angle B$，$PM=PN$，<br>∴$APM\\cong BNP(AAS)$，<br>∴$AP=BN=2$，$BP=AM=5$，<br>∴$AB=AP+PB=5+2=7$．<br>故选：B．"
+    "analysis": "本题考查三角形全等的性质和判定，掌握相关知识是解决问题的关键．由题意可证$\\angle AMP=\\angle NPB$，进而可证明$\\triangle APM\\cong \\triangle BNP(AAS)$，可得$AP=BN=2$，$BP=AM=5$，则题目可解．",
+    "detail": "解：∵$\\angle AMP+\\angle APM=180^{\\circ}-\\angle A$，$\\angle NPB+\\angle APM=180^{\\circ}-\\angle MPN$，<br>且$\\angle A=\\angle MPN$，<br>∴$\\angle AMP+\\angle APM=\\angle NPB+\\angle APM$<br>∴$\\angle AMP=\\angle NPB$，<br>又∵$\\angle A=\\angle B$，$PM=PN$，<br>∴$\\triangle APM\\cong \\triangle BNP(AAS)$，<br>∴$AP=BN=2$，$BP=AM=5$，<br>∴$AB=AP+PB=5+2=7$．<br>故选：B．"
   },
   {
     "id": "ch14_2_l2_b_q15",
@@ -106530,7 +106530,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "见解析",
     "analysis": "因为已知$\\angle A=\\angle E$，$AD=EB$，且$\\angle C$是两个三角形的公共角，所以可通过$AAS$判定定理证明$\\triangle ACD\\cong \\triangle ECB$，那么对应边$AC$和$EC$相等．",
-    "detail": "在$\\triangle ACD$和$\\triangle ECB$中：$\\angle A=\\angle E$，$\\angle C=\\angle C$，$AD=EB$，<br>∴$\\triangle ACD\\cong \\triangle ECB(AAS)$．<br>∴$AC=EC$．"
+    "detail": "解：在$\\triangle ACD$和$\\triangle ECB$中：$\\angle A=\\angle E$，$\\angle C=\\angle C$，$AD=EB$，<br>∴$\\triangle ACD\\cong \\triangle ECB(AAS)$．<br>∴$AC=EC$．"
   },
   {
     "id": "ch14_2_l2_b_q22",
@@ -106564,7 +106564,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "见解析",
     "analysis": "由$AC\\parallel BE$可得$\\angle C=\\angle DBE$，结合已知可证$\\triangle ACB\\cong \\triangle DBE(AAS)$，即可得$AB=DE$．",
-    "detail": "$AB=DE$，理由如下：<br>∵$AC\\parallel BE$，<br>∴$\\angle C=\\angle DBE$，<br>在$\\triangle ACB$和$\\triangle DBE$中，<br>$\\begin{cases}\\angle A=\\angle BDE \\\\ \\angle C=\\angle DBE \\\\ BC=BE\\end{cases}$，<br>∴$\\triangle ACB\\cong \\triangle DBE(AAS)$，<br>∴$AB=DE$"
+    "detail": "解：$AB=DE$，理由如下：<br>∵$AC\\parallel BE$，<br>∴$\\angle C=\\angle DBE$，<br>在$\\triangle ACB$和$\\triangle DBE$中，<br>$\\begin{cases}\\angle A=\\angle BDE \\\\ \\angle C=\\angle DBE \\\\ BC=BE\\end{cases}$，<br>∴$\\triangle ACB\\cong \\triangle DBE(AAS)$，<br>∴$AB=DE$"
   },
   {
     "id": "ch14_2_l2_g_q1",
@@ -106651,8 +106651,8 @@ window.QUESTION_BANK = [
       "D. 18"
     ],
     "answer": "A",
-    "analysis": "根据题意可得 $\\angle B=\\angle D=90^{∘}$，利用同角的余角相等证明 $\\angle A=\\angle ECD$，从而证得 $\\triangle ABC\\cong \\triangle CDE$，利用全等三角形性质即可得出 $DE=BC$ ．",
-    "detail": "解：由题意可知 $AB\\perp BD$，$ED\\perp BD$，<br>$\\therefore \\angle B=\\angle D=90^{∘}$．<br>$\\because \\angle ACE=90^{∘}$，<br>$\\therefore \\angle ACB+\\angle ECD=90^{∘}$．<br>又 $\\because \\angle A+\\angle ACB=90^{∘}$，<br>$\\therefore \\angle A=\\angle ECD$．<br>又∵$AB=CD=3$<br>$\\therefore \\triangle ABC\\cong \\triangle CDE(ASA)$．<br>$\\therefore DE=BC$．<br>$\\because BD=18$，$CD=3$，<br>∴$BC=BD-CD=18-3=15$，<br>∴ $DE=15$．<br>即教学楼的高度是 15 米．故选：A．"
+    "analysis": "根据题意可得 $\\angle B=\\angle D=90^{\\circ}$，利用同角的余角相等证明 $\\angle A=\\angle ECD$，从而证得 $\\triangle ABC\\cong \\triangle CDE$，利用全等三角形性质即可得出 $DE=BC$ ．",
+    "detail": "解：由题意可知 $AB\\perp BD$，$ED\\perp BD$，<br>$\\therefore \\angle B=\\angle D=90^{\\circ}$．<br>$\\because \\angle ACE=90^{\\circ}$，<br>$\\therefore \\angle ACB+\\angle ECD=90^{\\circ}$．<br>又 $\\because \\angle A+\\angle ACB=90^{\\circ}$，<br>$\\therefore \\angle A=\\angle ECD$．<br>又∵$AB=CD=3$<br>$\\therefore \\triangle ABC\\cong \\triangle CDE(ASA)$．<br>$\\therefore DE=BC$．<br>$\\because BD=18$，$CD=3$，<br>∴$BC=BD-CD=18-3=15$，<br>∴ $DE=15$．<br>即教学楼的高度是 15 米．故选：A．"
   },
   {
     "id": "ch14_2_l2_g_q5",
@@ -106847,7 +106847,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查全等三角形的判定与性质以及平面直角坐标系中点的坐标．过点$C$作$CD\\perp x$轴于点$D$，构造全等三角形，利用全等三角形的性质求出点$C$到坐标轴的距离，进而得到点$C$的坐标．",
-    "detail": "解：如图，过点$C$作$CD\\perp x$轴于点$D$，<br><img src=\"assets/images/ch14_2_l2_g_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle BAC=90^{\\circ}$，<br>$\\therefore \\angle BAO+\\angle CAD=90^{∘}$，<br>又$\\because \\angle ACD+\\angle CAD=90^{∘}$，<br>$\\therefore \\angle BAO=\\angle ACD$，<br>在$\\triangle AOB$和$\\triangle CDA$中，<br>$\\begin{cases}\\angle AOB=\\angle CDA=90^{∘} \\\\ \\angle BAO=\\angle ACD \\\\ AB=AC\\end{cases}$，<br>$\\therefore \\triangle AOB\\cong \\triangle CDA(AAS)$，<br>$\\therefore OA=CD$，$OB=AD$<br>$\\because$点$A$的坐标为$(-5,0)$，点$B$的坐标为$(0,3)$，<br>$\\therefore OA=5$，$OB=3$，<br>$\\therefore CD=5$，$AD=3$，<br>$\\therefore OD=OA+AD=5+3=8$，<br>又$\\because$点$C$在第二象限，<br>$\\therefore$点$C$的坐标为$(-8,5)$，<br>故选：$D$．"
+    "detail": "解：如图，过点$C$作$CD\\perp x$轴于点$D$，<br><img src=\"assets/images/ch14_2_l2_g_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle BAC=90^{\\circ}$，<br>$\\therefore \\angle BAO+\\angle CAD=90^{\\circ}$，<br>又$\\because \\angle ACD+\\angle CAD=90^{\\circ}$，<br>$\\therefore \\angle BAO=\\angle ACD$，<br>在$\\triangle AOB$和$\\triangle CDA$中，<br>$\\begin{cases}\\angle AOB=\\angle CDA=90^{\\circ} \\\\ \\angle BAO=\\angle ACD \\\\ AB=AC\\end{cases}$，<br>$\\therefore \\triangle AOB\\cong \\triangle CDA(AAS)$，<br>$\\therefore OA=CD$，$OB=AD$<br>$\\because$点$A$的坐标为$(-5,0)$，点$B$的坐标为$(0,3)$，<br>$\\therefore OA=5$，$OB=3$，<br>$\\therefore CD=5$，$AD=3$，<br>$\\therefore OD=OA+AD=5+3=8$，<br>又$\\because$点$C$在第二象限，<br>$\\therefore$点$C$的坐标为$(-8,5)$，<br>故选：$D$．"
   },
   {
     "id": "ch14_2_l2_g_q15",
@@ -106971,7 +106971,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）证明见解析<br>（2）$67.5^{\\circ}$",
     "analysis": "（1）利用$AAS$证明$\\triangle AED\\cong \\triangle ACB$，即可证明$AC=AE$；<br>（2）根据（1）可证明$AC=BC$，则可推出$\\angle CAB=\\angle CBA=45^{\\circ}$，再由角平分线的定义得到$\\angle CAF=22.5^{\\circ}$，根据直角三角形两锐角互余可得答案．",
-    "detail": "（1）证明：$\\because \\angle EAC=\\angle DAB$，<br>$\\therefore \\angle EAC+\\angle CAF=\\angle DAB+\\angle CAF$，<br>$\\therefore \\angle EAD=\\angle CAB$，<br>在$\\triangle AED$与$\\triangle ACB$中，<br>$\\begin{cases}\\angle AED=\\angle ACB \\\\ \\angle EAD=\\angle CAB \\\\ AD=AB\\end{cases}$，<br>$\\therefore \\triangle AED\\cong \\triangle ACB(AAS)$，<br>$\\therefore AC=AE$；<br>（2）解：由（1）知$AC=AE$，<br>$\\because AE=BC$，<br>$\\therefore AC=BC$，<br>$\\therefore \\angle CAB=\\angle CBA$，<br>$\\because$在$\\triangle ABC$中，$\\angle CAB+\\angle CBA+\\angle C=180^{\\circ}$，且$\\angle C=90^{\\circ}$，<br>$\\therefore \\angle CAB=\\angle CBA=45^{\\circ}$，<br>$\\because AD$平分$\\angle CAB$，<br>$\\therefore \\angle CAF=22.5^{\\circ}$，<br>$\\therefore \\angle CFA=90^{\\circ}-22.5=67.5^{\\circ}$．"
+    "detail": "（1）证明：$\\because \\angle EAC=\\angle DAB$，<br>$\\therefore \\angle EAC+\\angle CAF=\\angle DAB+\\angle CAF$，<br>$\\therefore \\angle EAD=\\angle CAB$，<br>在$\\triangle AED$与$\\triangle ACB$中，<br>$\\begin{cases}\\angle AED=\\angle ACB \\\\ \\angle EAD=\\angle CAB \\\\ AD=AB\\end{cases}$，<br>$\\therefore \\triangle AED\\cong \\triangle ACB(AAS)$，<br>$\\therefore AC=AE$；<br>（2）解：由（1）知$AC=AE$，<br>$\\because AE=BC$，<br>$\\therefore AC=BC$，<br>$\\therefore \\angle CAB=\\angle CBA$，<br>$\\because$在$\\triangle ABC$中，$\\angle CAB+\\angle CBA+\\angle C=180^{\\circ}$，且$\\angle C=90^{\\circ}$，<br>$\\therefore \\angle CAB=\\angle CBA=45^{\\circ}$，<br>$\\because AD$平分$\\angle CAB$，<br>$\\therefore \\angle CAF=22.5^{\\circ}$，<br>$\\therefore \\angle CFA=90^{\\circ}-22.5^{\\circ}^{\\circ}=67.5^{\\circ}$．"
   },
   {
     "id": "ch14_2_l2_g_q22",
@@ -107003,9 +107003,9 @@ window.QUESTION_BANK = [
     "chapter": "14.2 三角形全等的判定（第2课时）",
     "stem": "在$\\triangle ABC$中，$AB=AC$，$D$，$A$，$E$三点都在直线$m$上．<br>（1）若$\\angle BDA=\\angle AEC=\\angle BAC$．<br>①如图1，若$AB\\perp AC$，则$BD$与$AE$的数量关系为__________，$CE$与$AD$的数量关系为__________；<br><img src=\"assets/images/ch14_2_l2_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②如图2，猜想$BD$，$CE$与$DE$的数量关系并说明理由．<br><img src=\"assets/images/ch14_2_l2_g_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）如图3，若$\\angle BDA=\\angle AEC$，$DE=9cm$，$BD=7cm$，其余条件不变．点$A$在线段$DE$上以$2cm/s$的速度由点$D$向点$E$运动，同时，点$C$在射线$EF$上以$xcm/s$的速度由点$E$向点$F$的方向运动，请直接写出使得$\\triangle ABD$与$\\triangle ACE$全等时$x$的值．<br><img src=\"assets/images/ch14_2_l2_g_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "（1）①$BD=AE$，$CE=AD$；<br>②$DE=CE+BD$，理由如下：<br>∵$\\angle B+\\angle BDA=\\angle BAE=\\angle BAC+\\angle CAE$，$\\angle BDA=\\angle BAC$，<br>∴$\\angle B=\\angle CAE$，<br>又∵$AB=AC$，$\\angle BDA=\\angle AEC$，<br>∴$\\triangle ABD\\cong \\triangle CAE(AAS)$，<br>∴$BD=AE$，$CE=AD$，<br>∴$DE=DA+AE=CE+BD$；<br>（2）$x=\\frac{28}{9}$或$x=2$",
+    "answer": "（1）①$BD=AE$，$CE=AD$；②$DE=CE+BD$，理由见解析<br>（2）$x=\\frac{28}{9}$或$x=2$",
     "analysis": "（1）①推出$\\angle ABD=\\angle CAE$，然后证明$\\triangle ABD\\cong \\triangle CAE(AAS)$，即可得到$BD=AE$，$CE=AD$；<br>②同①证明$\\triangle ABD\\cong \\triangle CAE(AAS)$，即可得到$BD=AE$，$CE=AD$，进而求解即可；<br>（2）设运动时间为$ts$，根据题意分两种情况讨论，分别根据全等三角形的性质求解即可．",
-    "detail": "（1）解：①∵$AB\\perp AC$，<br>∴$\\angle BDA=\\angle AEC=\\angle BAC=90^{\\circ}$，<br>∴$\\angle BAD+\\angle ABD=\\angle BAD+\\angle CAE=90^{\\circ}$，<br>∴$\\angle ABD=\\angle CAE$，<br>又∵$AB=AC$，<br>∴$\\triangle ABD\\cong \\triangle CAE(AAS)$，<br>∴$BD=AE$，$CE=AD$；<br>②略<br>（2）解：设运动时间为$ts$，<br>∵$\\angle BDA=\\angle AEC$，<br>∴当$\\triangle ABD\\cong \\triangle ACE$时，$BD=CE=7cm$，$AD=AE=\\frac{1}{2}DE=\\frac{9}{2}cm$，<br>∴$2t=\\frac{9}{2}$，$xt=7$，<br>∴$t=\\frac{9}{4}$，$x=\\frac{28}{9}$；<br>当$\\triangle ABD\\cong \\triangle CAE$时，$BD=AE=7cm$，$AD=CE$，<br>∴$2t=xt$，<br>∴$x=2$，<br>综上所述，$x=\\frac{28}{9}$或$x=2$．"
+    "detail": "（1）解：①∵$AB\\perp AC$，<br>∴$\\angle BDA=\\angle AEC=\\angle BAC=90^{\\circ}$，<br>∴$\\angle BAD+\\angle ABD=\\angle BAD+\\angle CAE=90^{\\circ}$，<br>∴$\\angle ABD=\\angle CAE$，<br>又∵$AB=AC$，<br>∴$\\triangle ABD\\cong \\triangle CAE(AAS)$，<br>∴$BD=AE$，$CE=AD$；<br>②$DE=CE+BD$，理由如下：<br>∵$\\angle B+\\angle BDA=\\angle BAE=\\angle BAC+\\angle CAE$，$\\angle BDA=\\angle BAC$，<br>∴$\\angle B=\\angle CAE$，<br>又∵$AB=AC$，$\\angle BDA=\\angle AEC$，<br>∴$\\triangle ABD\\cong \\triangle CAE(AAS)$，<br>∴$BD=AE$，$CE=AD$，<br>∴$DE=DA+AE=CE+BD$；<br>（2）解：设运动时间为$ts$，<br>∵$\\angle BDA=\\angle AEC$，<br>∴当$\\triangle ABD\\cong \\triangle ACE$时，$BD=CE=7cm$，$AD=AE=\\frac{1}{2}DE=\\frac{9}{2}cm$，<br>∴$2t=\\frac{9}{2}$，$xt=7$，<br>∴$t=\\frac{9}{4}$，$x=\\frac{28}{9}$；<br>当$\\triangle ABD\\cong \\triangle CAE$时，$BD=AE=7cm$，$AD=CE$，<br>∴$2t=xt$，<br>∴$x=2$，<br>综上所述，$x=\\frac{28}{9}$或$x=2$．"
   },
   {
     "id": "ch14_2_l2_t_q1",
@@ -107027,7 +107027,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查利用 $ASA$ 判定三角形全等，由垂直得出直角相等，结合已知角相等及其夹边 $AC=DF$ 即可确定判定依据．",
-    "detail": "根据题意整理已知条件：<br>由 $AC\\perp BE$，$DF\\perp BE$，可得 $\\angle ACB=\\angle DFE=90^{∘}$，<br>∵ $\\angle BAC=\\angle EDF$，$AC=DF$，<br>且$AC$ 恰好是 $\\angle BAC$ 和 $\\angle ACB$的夹边，$DF$恰好是 $\\angle EDF$和 $\\angle DFE$的夹边，<br>满足两角及其夹边对应相等，符合全等三角形的 $ASA$（角边角）判定依据．故选：C．"
+    "detail": "解：根据题意整理已知条件：<br>由 $AC\\perp BE$，$DF\\perp BE$，可得 $\\angle ACB=\\angle DFE=90^{\\circ}$，<br>∵ $\\angle BAC=\\angle EDF$，$AC=DF$，<br>且$AC$ 恰好是 $\\angle BAC$ 和 $\\angle ACB$的夹边，$DF$恰好是 $\\angle EDF$和 $\\angle DFE$的夹边，<br>满足两角及其夹边对应相等，符合全等三角形的 $ASA$（角边角）判定依据．故选：C．"
   },
   {
     "id": "ch14_2_l2_t_q2",
@@ -107148,8 +107148,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$\\angle ACB=90^{\\circ}$，$\\triangle ABC$的角平分线$AE$，$BD$交于点$F$，过点$F$作$GF\\perp BD$交$BC$于点$H$，交$AC$的延长线于点$G$．则$\\angle AFB$的度数为 ______ ；若$BD=8$，且$BF=3DF$，则$S_{\\triangle ADF}$= ______ ．<br><img src=\"assets/images/ch14_2_l2_t_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$135^{\\circ}$；$3$",
-    "analysis": "①根据角平分线的定义以及三角形的内角和即可求解；②延长$BD$，过点$A$作$AM\\perp BM$交延长线与点$M$,证明$\\triangle AFG\\cong \\triangle AFB$，根据线段的比例关系可知$DF=2,BF=FG=6$，根据面积构造方程即可知$AM$的长度，进而即可求解．",
-    "detail": "解：①∵$AE,DB$是$\\triangle ABC$的平分线，<br>∴$\\angle BAF=\\angle CAF=\\frac{1}{2}\\angle CAB,\\angle FBA=\\frac{1}{2}\\angle CBA$<br>∵$\\angle ACB=90^{\\circ}$<br>∴$\\angle CAB+\\angle CBA=90^{\\circ}$<br>∴$\\angle FBA+\\angle BAF=45^{\\circ}$，<br>∴$\\angle AFB=180^{\\circ}-45^{\\circ}=135^{\\circ}$，<br>②延长$BD$，过点$A$作$AM\\perp BM$交延长线与点$M$,<br><img src=\"assets/images/ch14_2_l2_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle AFB=135^{\\circ}$,<br>∴$\\angle AFD=45^{\\circ}$,<br>∵$GF\\perp BD$，<br>∴$\\angle DFG=90^{\\circ}$<br>∴$\\angle AFG=135^{\\circ}$<br>在$\\triangle AFG$和$\\triangle AFB$中，<br>$\\begin{cases}\\angle CAF=\\angle BAF \\\\ AF=AF \\\\ \\angle AFB=\\angle AFG\\end{cases}$<br>∴$\\triangle AFG\\cong \\triangle AFB(ASA)$，<br>∴$BF=FG$<br>∵$BD=8$，$BF=3DF$，<br>∴$DF=2,BF=FG=6$，<br>∴$S_{\\triangle AFB}=\\frac{1}{2}BF\\times AM=\\frac{1}{2}\\times 6\\times AM=3AM$,$S_{\\triangle AFG}=S_{\\triangle ADF}+S_{\\triangle DFG}=\\frac{1}{2}DF\\times AM+\\frac{1}{2}DF\\times FG=AM+6$<br>∴$3AM=AM+6$,<br>解得：$AM=3$,<br>∴$S_{\\triangle ADF}=\\frac{1}{2}DF\\times AM=3$．故答案为：$135^{\\circ}$ ______ $3$．"
+    "analysis": "①根据角平分线的定义以及三角形的内角和即可求解；②延长$BD$，过点$A$作$AM\\perp BD$交$BD$的延长线于点$M$,证明$\\triangle AFG\\cong \\triangle AFB$，根据线段的比例关系可知$DF=2,BF=FG=6$，根据面积构造方程即可知$AM$的长度，进而即可求解．",
+    "detail": "解：①∵$AE,DB$是$\\triangle ABC$的平分线，<br>∴$\\angle BAF=\\angle CAF=\\frac{1}{2}\\angle CAB,\\angle FBA=\\frac{1}{2}\\angle CBA$<br>∵$\\angle ACB=90^{\\circ}$<br>∴$\\angle CAB+\\angle CBA=90^{\\circ}$<br>∴$\\angle FBA+\\angle BAF=45^{\\circ}$，<br>∴$\\angle AFB=180^{\\circ}-45^{\\circ}=135^{\\circ}$，<br>②延长$BD$，过点$A$作$AM\\perp BD$交$BD$的延长线于点$M$,<br><img src=\"assets/images/ch14_2_l2_t_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle AFB=135^{\\circ}$,<br>∴$\\angle AFD=45^{\\circ}$,<br>∵$GF\\perp BD$，<br>∴$\\angle DFG=90^{\\circ}$<br>∴$\\angle AFG=135^{\\circ}$<br>在$\\triangle AFG$和$\\triangle AFB$中，<br>$\\begin{cases}\\angle CAF=\\angle BAF \\\\ AF=AF \\\\ \\angle AFB=\\angle AFG\\end{cases}$<br>∴$\\triangle AFG\\cong \\triangle AFB(ASA)$，<br>∴$BF=FG$<br>∵$BD=8$，$BF=3DF$，<br>∴$DF=2,BF=FG=6$，<br>∴$S_{\\triangle AFB}=\\frac{1}{2}BF\\times AM=\\frac{1}{2}\\times 6\\times AM=3AM$,$S_{\\triangle AFG}=S_{\\triangle ADF}+S_{\\triangle DFG}=\\frac{1}{2}DF\\times AM+\\frac{1}{2}DF\\times FG=AM+6$<br>∴$3AM=AM+6$,<br>解得：$AM=3$,<br>∴$S_{\\triangle ADF}=\\frac{1}{2}DF\\times AM=3$．故答案为：$135^{\\circ}$；$3$．"
   },
   {
     "id": "ch14_2_l2_t_q8",
@@ -107162,7 +107162,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据平行线的性质求角的度数、全等的性质和ASA（AAS）综合（ASA或者AAS）、三角形的外角的定义及性质、三角形内角和定理的应用",
     "chapter": "14.2 三角形全等的判定（第2课时）",
-    "stem": "在 $\\triangle ABC$ 和 $\\triangle DEF$ 中，点 $B,E,C,F$ 在同一条直线上，已知 $AB\\parallel DE$，$\\angle A=\\angle D$，$BC=EF$．<br>（1）求证：$\\triangle ABC\\cong \\triangle DEF$；<br>（2）若 $AB=7cm$，$\\angle B=55^{\\circ}$，$\\angle F=45^{\\circ}$，求 $DE$ 的长和 $\\angle A$ 的度数．",
+    "stem": "在 $\\triangle ABC$ 和 $\\triangle DEF$ 中，点 $B,E,C,F$ 在同一条直线上（点 $A,D$ 在直线 $BF$ 同侧），已知 $AB\\parallel DE$，$\\angle A=\\angle D$，$BC=EF$．<br>（1）求证：$\\triangle ABC\\cong \\triangle DEF$；<br>（2）若 $AB=7cm$，$\\angle B=55^{\\circ}$，$\\angle F=45^{\\circ}$，求 $DE$ 的长和 $\\angle A$ 的度数．",
     "options": [],
     "answer": "（1）证明见解析；（2）$DE=7cm$，$\\angle A=80^{\\circ}$",
     "analysis": "本题考查平行线的性质、三角形内角和定理及用 $AAS$ 判定三角形全等．（1）由 $AB\\parallel DE$ 得 $\\angle B=\\angle DEF$，结合 $\\angle A=\\angle D$ 与 $BC=EF$ 即可证全等；（2）由全等三角形的对应边、对应角相等及内角和定理求解即可．",
@@ -107221,7 +107221,7 @@ window.QUESTION_BANK = [
       "D. $\\angle A=\\angle D$"
     ],
     "answer": "C",
-    "analysis": "本题考查了对全等三角形的判定的应用，解题关键是掌握全等三角形的判断方法有$SAS$、$ASA$、$AAS$、$SSS$、$HL$．用“$AAS$”证明$\\triangle AOB\\cong \\triangle DOC$，即角边角证明三角形全等，题目已知$OA=OD$，$\\angle AOB=\\angle DOC$，那么添加条件$\\angle B=\\angle C$．",
+    "analysis": "本题考查了对全等三角形的判定的应用，解题关键是掌握全等三角形的判断方法有$SAS$、$ASA$、$AAS$、$SSS$、$HL$．用“$AAS$”证明$\\triangle AOB\\cong \\triangle DOC$，即角角边证明三角形全等，题目已知$OA=OD$，$\\angle AOB=\\angle DOC$，那么添加条件$\\angle B=\\angle C$．",
     "detail": "解：添加：$\\angle B=\\angle C$<br>∵$\\angle B=\\angle C$， $\\angle AOB=\\angle DOC$，$OA=OD$，<br>∴$\\triangle AOB\\cong \\triangle DOC(AAS)$，<br>故选：C．"
   },
   {
@@ -107360,7 +107360,7 @@ window.QUESTION_BANK = [
     "stem": "如图，$AD$是$\\triangle ABC$ 的中线，$BE\\perp AD$交$AD$的延长线于点$E$，$CF\\perp AD$于点$F$，$G$是$AF$ 上一点，连接$BG$ ．<br><img src=\"assets/images/ch14_2_l2_t_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）证明：$DE=DF$．<br>（2）若$\\angle CAF=\\angle BGE$，$DE=2$，求$AG$ 的长．",
     "options": [],
     "answer": "（1）证明见解析<br>（2）$AG=4$",
-    "analysis": "（1）证明$\\triangle BED\\cong \\triangle CFD$，对应边相等即可得到$DE=DF$．<br>（2）证明$\\triangle BEG\\cong \\triangle CFA$，则$AF=EG$，即$AG=EG$，则题目可解．",
+    "analysis": "（1）证明$\\triangle BED\\cong \\triangle CFD$，对应边相等即可得到$DE=DF$．<br>（2）证明$\\triangle BEG\\cong \\triangle CFA$，则$AF=EG$，即$AG=EF=4$，则题目可解．",
     "detail": "（1）证明：∵$AD$是$\\triangle ABC$ 的中线，<br>∴$BD=CD$，<br>∵$BE\\perp AD$，$CF\\perp AD$，<br>∴$\\angle BED=\\angle CFD=90^{\\circ}$，<br>在$\\triangle BED$和$\\triangle CFD$中，<br>$\\begin{cases}\\angle BED=\\angle CFD=90^{\\circ} \\\\ \\angle BDE=\\angle CDF \\\\ BD=CD\\end{cases}$<br>∴$\\triangle BED\\cong \\triangle CFD(AAS)$，<br>∴$DE=DF$．<br>（2）解：由（1）$\\triangle BED\\cong \\triangle CFD$，<br>∴$DE=DF$，$BE=CF$，<br>∵$BE\\perp AD$，$CF\\perp AD$，<br>∴$\\angle BEG=\\angle CFA=90^{\\circ}$，<br>∵$\\angle BGE=\\angle CAF$，<br>∴$\\triangle BEG\\cong \\triangle CFA(AAS)$，<br>∴$GE=AF$，<br>∵$DE=2$，<br>∴$GE=DE+DF+FG=4+FG$，<br>∴$AF=FG+AG$，<br>∴$4+FG=FG+AG$，<br>∴$AG=4$．"
   },
   {
@@ -107547,7 +107547,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "全等的性质和SSS综合（SSS）",
     "chapter": "14.2 三角形全等的判定（第3课时）",
-    "stem": "竹骨伞是传统手工艺品，如图是一把竹骨伞完全撑开时的平面示意图，伞骨$DE=DF$，伞面上的点E，F到伞顶A 的距离相等．若伞面与伞柄所成角$\\angle BAD$的度数为$55^{\\circ}$，则$\\angle BAC$的度数为 ______ （　　）<br><img src=\"assets/images/ch14_2_l3_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "竹骨伞是传统手工艺品，如图是一把竹骨伞完全撑开时的平面示意图，伞骨$DE=DF$，伞面上的点E，F到伞顶A 的距离相等．若伞面与伞柄所成角$\\angle BAD$的度数为$55^{\\circ}$，则$\\angle BAC$的度数为（　　）<br><img src=\"assets/images/ch14_2_l3_b_q5_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $105^{\\circ}$",
       "B. $110^{\\circ}$",
@@ -107595,7 +107595,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$BC=DC$或$\\angle BAC=\\angle DAC$；$SSS$或$SAS$",
     "analysis": "本题考查全等三角形的判定（$SSS$ 与 $SAS$），结合公共边 $AC=AC$ 与已知 $AB=AD$，添加第三组对应边 $BC=DC$ 或夹角 $\\angle BAC=\\angle DAC$ 即可判定全等．",
-    "detail": "解：已知$AB=AD$，需要条件（用图中的字母表示）为$BC=DC$，可得$\\triangle ABC\\cong \\triangle ADC$，根据是$SSS$．<br>理由如下：<br>∵$AB=AD$，$BC=DC$，$AC=AC$，<br>∴$\\triangle ABC\\cong \\triangle ADC(SSS)$，<br>已知$AB=AD$，需要条件（用图中的字母表示）为$\\angle BAC=\\angle DAC$，可得$\\triangle ABC\\cong \\triangle ADC$，根据是$SAS$．<br>理由如下：<br>∵$AB=AD$，$\\angle BAC=\\angle DAC$，$AC=AC$，<br>∴$\\triangle ABC\\cong \\triangle ADC(SAS)$，故答案为：$BC=DC$或$\\angle BAC=\\angle DAC$ ______ $SSS$或$SAS$．"
+    "detail": "解：已知$AB=AD$，需要条件（用图中的字母表示）为$BC=DC$，可得$\\triangle ABC\\cong \\triangle ADC$，根据是$SSS$．<br>理由如下：<br>∵$AB=AD$，$BC=DC$，$AC=AC$，<br>∴$\\triangle ABC\\cong \\triangle ADC(SSS)$，<br>已知$AB=AD$，需要条件（用图中的字母表示）为$\\angle BAC=\\angle DAC$，可得$\\triangle ABC\\cong \\triangle ADC$，根据是$SAS$．<br>理由如下：<br>∵$AB=AD$，$\\angle BAC=\\angle DAC$，$AC=AC$，<br>∴$\\triangle ABC\\cong \\triangle ADC(SAS)$，故答案为：$BC=DC$或$\\angle BAC=\\angle DAC$；$SSS$或$SAS$．"
   },
   {
     "id": "ch14_2_l3_b_q8",
@@ -107612,7 +107612,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "三边分别相等的两个三角形全等（或$SSS$）．",
     "analysis": "根据题意得出$OM=ON$，$CM=CN$，结合公共边$OC=OC$，利用全等三角形的判定定理即可求解．",
-    "detail": "解：由题意可知$OM=ON$．因为角尺两边相同的刻度分别与点$M$，$N$重合，<br>所以$CM=CN$．<br>在$\\triangle MOC$和$\\triangle NOC$中，<br>$\\begin{cases}OM=ON \\\\ CM=CN \\\\ OC=OC\\end{cases}$<br>所以$\\triangle MOC≅\\triangle NOC$．<br>判定依据是三边分别相等的两个三角形全等．故答案为：三边分别相等的两个三角形全等（或$SSS$）．．"
+    "detail": "解：由题意可知$OM=ON$．因为角尺两边相同的刻度分别与点$M$，$N$重合，<br>所以$CM=CN$．<br>在$\\triangle MOC$和$\\triangle NOC$中，<br>$\\begin{cases}OM=ON \\\\ CM=CN \\\\ OC=OC\\end{cases}$<br>所以$\\triangle MOC≅\\triangle NOC$．<br>判定依据是三边分别相等的两个三角形全等．故答案为：三边分别相等的两个三角形全等（或$SSS$）．"
   },
   {
     "id": "ch14_2_l3_b_q9",
@@ -107620,8 +107620,8 @@ window.QUESTION_BANK = [
     "origNumber": 9,
     "sectionNumber": 9,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "用SSS证明三角形全等（SSS）、用SAS证明三角形全等（SAS）、添加条件使三角形全等（全等三角形的判定综合）",
     "chapter": "14.2 三角形全等的判定（第3课时）",
@@ -107663,7 +107663,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$35^{\\circ}$",
     "analysis": "本题主要考查全等三角形的判定与性质，根据SSS证明$\\triangle ABC\\cong \\triangle EDC$，再根据全等的性质即可求解．",
-    "detail": "$\\because C$是$BD$的中点，<br>$\\therefore BC=DC$,<br>在$\\triangle ABC$和$\\triangle EDC$中，<br>$\\begin{cases}AB=ED \\\\ AC=EC \\\\ BC=DC\\end{cases}$，<br>$\\therefore \\triangle ABC\\cong \\triangle EDC(SSS)$，<br>$\\angle E=\\angle A=35^{\\circ}$．<br>故答案为：$35^{\\circ}$．"
+    "detail": "解：$\\because C$是$BD$的中点，<br>$\\therefore BC=DC$,<br>在$\\triangle ABC$和$\\triangle EDC$中，<br>$\\begin{cases}AB=ED \\\\ AC=EC \\\\ BC=DC\\end{cases}$，<br>$\\therefore \\triangle ABC\\cong \\triangle EDC(SSS)$，<br>$\\angle E=\\angle A=35^{\\circ}$．<br>故答案为：$35^{\\circ}$．"
   },
   {
     "id": "ch14_2_l3_b_q12",
@@ -107753,7 +107753,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "根据SSS证明三角形全等即可．",
-    "detail": "解：根据傻得，A′B′=AB，A′C′=AC；<br>在△A′B′C′和△ABC中，<br>$\\begin{cases}B'C'=BC \\\\ A'B'=AB \\\\ A'C'=AC\\end{cases}$，<br>∴△A'B'C′≌△ABC（SSS）．<br>故选：D．"
+    "detail": "解：根据作图得，A′B′=AB，A′C′=AC；<br>在△A′B′C′和△ABC中，<br>$\\begin{cases}B'C'=BC \\\\ A'B'=AB \\\\ A'C'=AC\\end{cases}$，<br>∴△A'B'C′≌△ABC（SSS）．<br>故选：D．"
   },
   {
     "id": "ch14_2_l3_b_q17",
@@ -107770,7 +107770,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$SSS$",
     "analysis": "此题考查了作图，全等三角形的判定方法．通过其作图的步骤来进行分析，作图时满足了三条边对应相等，于是可以判定是运用$SSS$，答案可得．",
-    "detail": "解：从作图可知$OD=OD'$，$OC=OC'$，$CD=C'D'$，<br>在$\\triangle OCD$与$\\triangle O'C'D'$，<br>$\\begin{cases}OD=OD' \\\\ OC=OC' \\\\ CD=C'D'\\end{cases}$，<br>∴$\\triangle OCD\\cong \\triangle O'C'D'(SSS)$，<br>∴判定的依据是$SSS$．<br>故答案为：$SSS$．"
+    "detail": "解：从作图可知$OD=O'D'$，$OC=O'C'$，$CD=C'D'$，<br>在$\\triangle OCD$与$\\triangle O'C'D'$，<br>$\\begin{cases}OD=O'D' \\\\ OC=O'C' \\\\ CD=C'D'\\end{cases}$，<br>∴$\\triangle OCD\\cong \\triangle O'C'D'(SSS)$，<br>∴判定的依据是$SSS$．<br>故答案为：$SSS$．"
   },
   {
     "id": "ch14_2_l3_b_q18",
@@ -107787,7 +107787,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "本题主要考查了尺规作图—作三角形，先作射线$AM$，再以点A为圆心，线段$a$的长为半径画弧交射线$AM$于D，接着以点D为圆心，线段b的长为半径画弧交射线$AM$于B，再接着作$\\angle MAN=\\angle \\alpha $，最后以点A为圆心，线段b的长为半径画弧交射线$AN$于C，连接$BC$，则$\\triangle ABC$即为所求．",
-    "detail": "如图所示，$\\triangle ABC$即为所求．<br><img src=\"assets/images/ch14_2_l3_b_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "解：如图所示，$\\triangle ABC$即为所求．<br><img src=\"assets/images/ch14_2_l3_b_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_2_l3_b_q19",
@@ -107821,7 +107821,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "如图所示，$\\triangle ABD$即为所求．<br><img src=\"assets/images/ch14_2_l3_b_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "analysis": "此题考查了尺规作图，全等三角形的性质和判定，解题的关键是掌握以上知识点．<br>以点B为圆心，$BC$为半径画弧，以点A为圆心，$AC$为半径画弧，两弧交于点D，连接$BD$，$AD$，则$\\triangle ABD$即为所求．",
-    "detail": "解：由作图得，$BC=BD$，$AC=AD$<br>又∵$AB=AB$<br>∴$\\triangle BAC\\cong \\triangle ABD(SSS)$<br>∴$\\angle BAD=\\angle BAC$，$AD=AC$．"
+    "detail": "解：由作图得，$BC=BD$，$AC=AD$<br>又∵$AB=AB$<br>∴$\\triangle BAC\\cong \\triangle BAD(SSS)$<br>∴$\\angle BAD=\\angle BAC$，$AD=AC$．"
   },
   {
     "id": "ch14_2_l3_b_q21",
@@ -107860,7 +107860,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "②③",
     "analysis": "本题考查了全等三角形的判定和性质，根据三角形的判定和性质进行判定即可求解．",
-    "detail": "解：①$AB=3$，$BC=4$，$AC=6$，根据“边边边”能画出唯一的$\\triangle ABC$；<br>②$AB=6$、$\\angle C=90^{\\circ}$，已知斜边和直角，不能确定两直角边的长度，不能画出唯一的$\\triangle ABC$；<br>③$AB=4$，$BC=3$，$\\angle A=30^{\\circ}$，不能运用“边边角”确定三角形的性质，即不能画出唯一的$\\triangle ABC$；<br>④$\\angle A=60^{\\circ}$，$\\angle B=45^{\\circ}$，$AB=4$，根据“角角边”能画出唯一的$\\triangle ABC$；<br>综上所述，不能画出唯一的$\\triangle ABC$的有②③，<br>故答案为：②③ ．"
+    "detail": "解：①$AB=3$，$BC=4$，$AC=6$，根据“边边边”能画出唯一的$\\triangle ABC$；<br>②$AB=6$、$\\angle C=90^{\\circ}$，已知斜边和直角，不能确定两直角边的长度，不能画出唯一的$\\triangle ABC$；<br>③$AB=4$，$BC=3$，$\\angle A=30^{\\circ}$，不能运用“边边角”确定三角形的性质，即不能画出唯一的$\\triangle ABC$；<br>④$\\angle A=60^{\\circ}$，$\\angle B=45^{\\circ}$，$AB=4$，根据“角边角”能画出唯一的$\\triangle ABC$；<br>综上所述，不能画出唯一的$\\triangle ABC$的有②③，<br>故答案为：②③ ．"
   },
   {
     "id": "ch14_2_l3_b_q23",
@@ -107877,7 +107877,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）①②→④，①④→②<br>（2）证明见解析",
     "analysis": "本题主要考查了全等三角形的判定及性质问题，能够熟练掌握．<br>（1）根据条件，则只要是由任两个条件推出结论，但必须保证结论的正确性即可，例如$①②→④$，$①④→②$；<br>（2）要证结论的正确性，例如由$①②→④$，则只需证$\\triangle ACD\\cong \\triangle ABE$，即可．",
-    "detail": "（1）解：假设由$①②$为条件，有$\\angle A$为公共角，由$SAS$可得$\\triangle ACD\\cong \\triangle ABE$，可得$\\angle B=\\angle C$，即结论$④$正确，<br>若$①④$为条件，则由$AAS$可得$\\triangle ACD\\cong \\triangle ABE$，得出$AB=AC$，结论$②$正确，<br>故答案为：$①②→④$，$①④→②$；<br>（2）<br>选$①②→④$<br>证明：$\\because AE=AD$，$\\angle A=\\angle A$，$AB=AC$，<br>∴$\\triangle ACD\\cong \\triangle ABE(SAS)$<br>$\\therefore \\angle B=\\angle C.$<br>选$①④→②$<br>证明：∵$\\angle A=\\angle A$，$\\angle B=\\angle C$，$AE=AD$；<br>∴$\\triangle ACD\\cong \\triangle ABE(AAS)$，<br>∴$AB=AC$，<br><img src=\"assets/images/ch14_2_l3_b_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "（1）解：假设由$①②$为条件，有$\\angle A$为公共角，由$SAS$可得$\\triangle ACD\\cong \\triangle ABE$，可得$\\angle B=\\angle C$，即结论$④$正确，<br>若$①④$为条件，则由$AAS$可得$\\triangle ACD\\cong \\triangle ABE$，得出$AB=AC$，结论$②$正确，<br>故答案为：$①②→④$，$①④→②$；<br>（2）<br>选$①②→④$<br>证明：$\\because AE=AD$，$\\angle A=\\angle A$，$AB=AC$，<br>∴$\\triangle ACD\\cong \\triangle ABE(SAS)$<br>$\\therefore \\angle B=\\angle C.$<br>选$①④→②$<br>证明：∵$\\angle A=\\angle A$，$\\angle B=\\angle C$，$AE=AD$；<br>∴$\\triangle ACD\\cong \\triangle ABE(AAS)$，<br>∴$AB=AC$，"
   },
   {
     "id": "ch14_2_l3_g_q1",
@@ -107965,7 +107965,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查三角形的判定及性质，关键利用全等三角形的判定定理$(SSS)$证明$\\triangle ABC\\cong \\triangle BDE$，然后利用全等三角形的性质求解$\\angle BFD$的度数．",
-    "detail": "在$\\triangle ABC$和$\\triangle BDE$中，<br>$\\begin{cases}AB=BD \\\\ AC=BE \\\\ BC=DE\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle BDE(SSS)$，<br>∴$\\angle ABC=\\angle BDE=50^{\\circ}$，<br>$\\therefore \\angle BFD=180^{\\circ}-(\\angle ABC+\\angle BDE)=80^{\\circ}$<br>故选：D．"
+    "detail": "解：在$\\triangle ABC$和$\\triangle BDE$中，<br>$\\begin{cases}AB=BD \\\\ AC=BE \\\\ BC=DE\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle BDE(SSS)$，<br>∴$\\angle ABC=\\angle BDE=50^{\\circ}$，<br>$\\therefore \\angle BFD=180^{\\circ}-(\\angle ABC+\\angle BDE)=80^{\\circ}$<br>故选：D．"
   },
   {
     "id": "ch14_2_l3_g_q5",
@@ -108037,7 +108037,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$AD=DE$，$AB=BE$，$\\angle A=70^{\\circ}$，则$\\angle CED$= ______ 度．<br><img src=\"assets/images/ch14_2_l3_g_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "110",
-    "analysis": "本题考查全等三角形的判定与性质，解题的关键是证明$\\triangle ADB\\cong \\triangle EDB$，进而利用平角的性质求解．<br>先证明$\\triangle ADB\\cong \\triangle EDB$，得出$\\angle CED$的度数，再根据平角的定义求出$\\angle CED$的度数．",
+    "analysis": "本题考查全等三角形的判定与性质，解题的关键是证明$\\triangle ADB\\cong \\triangle EDB$，进而利用平角的性质求解．<br>先证明$\\triangle ADB\\cong \\triangle EDB$，得出$\\angle DEB$的度数，再根据平角的定义求出$\\angle CED$的度数．",
     "detail": "解：在$\\triangle ADB$和$\\triangle EDB$中，<br>$\\begin{cases}AD=DE \\\\ AB=BE \\\\ DB=DB\\end{cases}$<br>$\\therefore \\triangle ADB\\cong \\triangle EDB(SSS)$．<br>$\\because \\angle DEB=\\angle A=70^{\\circ}$，<br>$\\therefore \\angle CED+\\angle DEB=180^{\\circ}$，<br>$\\therefore \\angle CED=180^{\\circ}-70^{\\circ}=110^{\\circ}$．<br>故答案为：110．"
   },
   {
@@ -108121,7 +108121,7 @@ window.QUESTION_BANK = [
     "chapter": "14.2 三角形全等的判定（第3课时）",
     "stem": "【初步探索】<br><img src=\"assets/images/ch14_2_l3_g_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）如图1：在四边形$ABCD$中，$AB=AD$，$\\angle B=\\angle ADC=90^{\\circ}$，E、F分别是$BC、CD$上的点，且$EF=BE+FD$，探究图中$\\angle BAE、\\angle FAD、\\angle EAF$之间的数量关系．小王同学探究此问题的方法是：延长$FD$到点G，使$DG=BE$，连接$AG$，先证明$\\triangle ABE\\cong \\triangle ADG$，再证明$\\triangle AEF\\cong \\triangle AGF$，可得出结论，他的结论应是_____；<br>【灵活运用】<br>（2）如图2，若在四边形$ABCD$中，$AB=AD$，$\\angle B+\\angle ADC=180^{\\circ}$，E、F分别是$BC、CD$上的点，且$EF=BE+FD$，上述结论是否仍然成立，并说明理由；",
     "options": [],
-    "answer": "（1）$\\angle BAE+\\angle FAD=\\angle EAF$<br>（2）作图见解析",
+    "answer": "（1）$\\angle BAE+\\angle FAD=\\angle EAF$<br>（2）成立，理由见解析",
     "analysis": "（1）延长$FD$到点G，使$DG=BE$，连接$AG$，可判定$\\triangle ABE\\cong \\triangle ADG$，进而得出$\\angle BAE=\\angle DAG$，$AE=AG$，再判定$\\triangle AEF\\cong \\triangle AGF$，可得出$\\angle EAF=\\angle GAF=\\angle BAE+\\angle DAF$，据此得出结论；<br>（2）延长$FD$到点G，使$DG=BE$，连接$AG$，先判定$\\triangle ABE\\cong \\triangle ADG$，进而得出$\\angle BAE=\\angle DAG$，$AE=AG$，再判定$\\triangle AEF\\cong \\triangle AGF$，可得出$\\angle EAF=\\angle GAF=\\angle BAE+\\angle DAF$．",
     "detail": "（1）解：$\\angle BAE+\\angle FAD=\\angle EAF$．理由如下：<br>如图1，延长$FD$到点G，使$DG=BE$，连接$AG$，<br><img src=\"assets/images/ch14_2_l3_g_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle B=\\angle ADC=90^{\\circ}$，<br>∴$\\angle ADG=\\angle B=90^{\\circ}$，<br>∵$DG=BE, AB=AD$，<br>∴$\\triangle ABE\\cong \\triangle ADG(SAS)$，<br>∴$\\angle BAE=\\angle DAG$，$AE=AG$，<br>∵$EF=BE+FD$，$DG=BE$，<br>∴$EF=DG+FD=GF$，且$AE=AG$，$AF=AF$，<br>∴$\\triangle AEF\\cong \\triangle AGF(SSS)$，<br>∴$\\angle EAF=\\angle GAF=\\angle DAG+\\angle DAF=\\angle BAE+\\angle DAF$；<br>（2）成立，理由如下：<br>如图2，延长$FD$到点G，使$DG=BE$，连接$AG$．<br><img src=\"assets/images/ch14_2_l3_g_q13_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle B+\\angle ADC=180^{\\circ}$，$\\angle ADG+\\angle ADF=180^{\\circ}$，<br>∴$\\angle B=\\angle ADG$，<br>又∵$AB=AD$，$DG=BE$，<br>∴$\\triangle ABE\\cong \\triangle ADG(SAS)$，<br>∴$\\angle BAE=\\angle DAG$，$AE=AG$，<br>∵$EF=BE+FD=DG+FD=GF$，$AF=AF$，<br>∴$\\triangle AEF\\cong \\triangle AGF(SSS)$，<br>∴$\\angle EAF=\\angle GAF=\\angle DAG+\\angle DAF=\\angle BAE+\\angle DAF$．"
   },
@@ -108136,7 +108136,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "全等的性质和SSS综合（SSS）、三线合一、作角平分线(尺规作图)",
     "chapter": "14.2 三角形全等的判定（第3课时）",
-    "stem": "如图，已知$\\angle AOB$，按照以下步骤作图：①以点$O$为圆心，以适当的长为半径作弧，分别交$\\angle AOB$的两边于$C$，$D$两点，连接$CD$．②分别以点$C$，$D$为圆心，以大于线段$CD$的长为半径作弧，两弧在$\\angle AOB$内交于点$E$，连接$CE$，$DE$．③连接$OE$交$CD$于点$M$．下列结论中错误的是（　　）<br><img src=\"assets/images/ch14_2_l3_g_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，已知$\\angle AOB$，按照以下步骤作图：①以点$O$为圆心，以适当的长为半径作弧，分别交$\\angle AOB$的两边于$C$，$D$两点，连接$CD$．②分别以点$C$，$D$为圆心，以大于$\\frac{1}{2}CD$的长为半径作弧，两弧在$\\angle AOB$内交于点$E$，连接$CE$，$DE$．③连接$OE$交$CD$于点$M$．下列结论中错误的是（　　）<br><img src=\"assets/images/ch14_2_l3_g_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $\\angle CEO=\\angle DEO$",
       "B. $CM=MD$",
@@ -108184,7 +108184,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据作一个角等于已知角的尺规作图法进行判断即可．",
-    "detail": "根据圆的半径相等有：OF=OD=CE=CM，DF=ME，<br>则有△OFD≌△CME，<br>根据全等的性质：对应角相等有∠FOD=∠MCE，<br>根据同位角相等，两直线平行有：$CM\\parallel OA$，<br>根据上述证明过程可知：B选项没有作为依据参与证明，<br>故选：B．"
+    "detail": "解：根据圆的半径相等有：OF=OD=CE=CM，DF=ME，<br>则有△OFD≌△CME，<br>根据全等的性质：对应角相等有∠FOD=∠MCE，<br>根据同位角相等，两直线平行有：$CM\\parallel OA$，<br>根据上述证明过程可知：B选项没有作为依据参与证明，<br>故选：B．"
   },
   {
     "id": "ch14_2_l3_g_q17",
@@ -108192,8 +108192,8 @@ window.QUESTION_BANK = [
     "origNumber": 17,
     "sectionNumber": 40,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "用SSS证明三角形全等（SSS）、尺规作图——作三角形",
     "chapter": "14.2 三角形全等的判定（第3课时）",
@@ -108248,11 +108248,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用SSS证明三角形全等（SSS）、用SAS证明三角形全等（SAS）、尺规作图——作三角形",
     "chapter": "14.2 三角形全等的判定（第3课时）",
-    "stem": "用直尺和圆规做一个三角形，使它和已知三角形全等（要求用两种方法做图，保留作图痕迹，不必写做法）．<br><img src=\"assets/images/ch14_2_l3_g_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "用直尺和圆规作一个三角形，使它和已知三角形全等（要求用两种方法作图，保留作图痕迹，不必写作法）．<br><img src=\"assets/images/ch14_2_l3_g_q20_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "作图见解析",
     "analysis": "本题主要考查了尺规作图—作三角形，全等三角形的判定，先作射线$DO$，再以D为圆心，$AC$的长为半径画弧交射线$DO$于F，以D为圆心，$AB$的长为半径画弧，以F为圆心，$BC$的长为半径画弧，二者交于E，连接$DE, FE$，则$\\triangle DEF$即为所求；先作射线$DO$，再以D为圆心，$AC$的长为半径画弧交射线$DO$于F，作$\\angle FDE=\\angle CAB$，以D为圆心，$AB$的长为半径画弧交$DE$于E，则$\\triangle DEF$即为所求．",
-    "detail": "如图所示，$\\triangle DEF$即为所求．<br><img src=\"assets/images/ch14_2_l3_g_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>如图所示，$\\triangle DEF$即为所求．<br><img src=\"assets/images/ch14_2_l3_g_q20_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "解：如图所示，$\\triangle DEF$即为所求．<br><img src=\"assets/images/ch14_2_l3_g_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>如图所示，$\\triangle DEF$即为所求．<br><img src=\"assets/images/ch14_2_l3_g_q20_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_2_l3_g_q21",
@@ -108268,9 +108268,9 @@ window.QUESTION_BANK = [
     "stem": "如图，图1是一个平分角的仪器，其中$OD=OE,FD=FE$．如图2，将仪器放置在$\\triangle ABC$上，使点O与顶点A重合，D，E分别在边$AB,AC$上，连接$AF$作一条射线$AP$，交$BC$于点P，则$AP$是$\\angle BAC$的平分线，其中$\\triangle ADF\\cong \\triangle AEF$的依据是（　　）<br><img src=\"assets/images/ch14_2_l3_g_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $SSS$",
-      "B. SAS",
-      "C. ASA",
-      "D. AAS"
+      "B. $SAS$",
+      "C. $ASA$",
+      "D. $AAS$"
     ],
     "answer": "A",
     "analysis": "本题主要考查三角形全等的判定；根据$SSS$判定三角形全等即可．",
@@ -108300,15 +108300,15 @@ window.QUESTION_BANK = [
     "sectionNumber": 46,
     "grade": "初二",
     "type": "calc",
-    "typeName": "作图题",
+    "typeName": "解答题",
     "difficulty": "较易",
     "knowledge": "灵活选用判定方法证全等（全等三角形的判定综合）、判断命题真假",
     "chapter": "14.2 三角形全等的判定（第3课时）",
     "stem": "如图，在$\\triangle ABC$和$\\triangle ABD$中，给出下列三个论断：①$AD=BC$；②$\\angle C=\\angle D$；③$\\angle 1=\\angle 2$．请选择其中两个论断作为条件，另一个论断作为结论构成一个命题．请写出你选择的一个真命题加以证明．<br><img src=\"assets/images/ch14_2_l3_g_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>已知：<br>求证：<br>证明：",
     "options": [],
-    "answer": "作图见解析",
+    "answer": "证明见解析",
     "analysis": "本题主要考查全等三角形的性质与判定，熟练掌握全等三角形的性质与判定是解题的关键；根据全等三角形的性质与判定可进行求解．",
-    "detail": "若选择①③作为条件，②作为结论，则有：<br>已知：如图，在$\\triangle ABC$和$\\triangle ABD$中，$AD=BC$，$\\angle 1=\\angle 2$．<br>求证：$\\angle C=\\angle D$．<br>证明：在$\\triangle ABC$和$\\triangle BAD$中，<br>$\\begin{cases}BC=AD \\\\ \\angle 2=\\angle 1 \\\\ AB=BA\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle BAD(SAS)$，<br>∴$\\angle C=\\angle D$．<br>若选择①②作为条件，③作为结论，是一个假命题，无法证明；<br>若选择②③作为条件，①作为结论，则有：<br>已知：如图，在$\\triangle ABC$和$\\triangle ABD$中，$\\angle C=\\angle D$，$\\angle 1=\\angle 2$．<br>求证：$AD=BC$．<br>证明：在$\\triangle ABC$和$\\triangle BAD$中，<br>$\\begin{cases}\\angle C=\\angle D \\\\ \\angle 2=\\angle 1 \\\\ AB=BA\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle BAD(AAS)$，<br>∴$AD=BC$．"
+    "detail": "解：若选择①③作为条件，②作为结论，则有：<br>已知：如图，在$\\triangle ABC$和$\\triangle ABD$中，$AD=BC$，$\\angle 1=\\angle 2$．<br>求证：$\\angle C=\\angle D$．<br>证明：在$\\triangle ABC$和$\\triangle BAD$中，<br>$\\begin{cases}BC=AD \\\\ \\angle 2=\\angle 1 \\\\ AB=BA\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle BAD(SAS)$，<br>∴$\\angle C=\\angle D$．<br>若选择①②作为条件，③作为结论，是一个假命题，无法证明；<br>若选择②③作为条件，①作为结论，则有：<br>已知：如图，在$\\triangle ABC$和$\\triangle ABD$中，$\\angle C=\\angle D$，$\\angle 1=\\angle 2$．<br>求证：$AD=BC$．<br>证明：在$\\triangle ABC$和$\\triangle BAD$中，<br>$\\begin{cases}\\angle C=\\angle D \\\\ \\angle 2=\\angle 1 \\\\ AB=BA\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle BAD(AAS)$，<br>∴$AD=BC$．"
   },
   {
     "id": "ch14_2_l3_t_q1",
@@ -108396,7 +108396,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查全等三角形的判定与性质以及三角形内角和，熟悉全等三角形的判定与性质以及三角形内角和为$180^{\\circ}$是解题的关键．<br>先根据全等判定定理证明$\\triangle ABD\\cong \\triangle CAE$，可得$\\angle ABD=\\angle CAE$，结合三角形内角和为$180^{\\circ}$即可求解．",
-    "detail": "$\\because \\angle ABC=\\angle ACB=70^{\\circ}$，<br>$\\therefore AB=AC,\\angle BAC=180^{\\circ}-70^{\\circ}-70^{\\circ}=40^{\\circ}$，<br>$\\because BD=AE$，$AD=CE$，<br>$\\therefore \\triangle ABD\\cong \\triangle CAE(SSS)$，<br>$\\therefore \\angle ABD=\\angle CAE$，<br>$\\because \\angle D=100^{\\circ}$，<br>$\\therefore \\angle ABD+\\angle BAD=180^{\\circ}-100^{\\circ}=80^{\\circ}$，<br>$\\therefore \\angle CAE+\\angle BAD=80^{\\circ}$，<br>$\\therefore \\angle DAE=\\angle BAD+\\angle CAE+\\angle BAC=80^{\\circ}+40^{\\circ}=120^{\\circ}$．<br>故选：C．"
+    "detail": "解：$\\because \\angle ABC=\\angle ACB=70^{\\circ}$，<br>$\\therefore AB=AC,\\angle BAC=180^{\\circ}-70^{\\circ}-70^{\\circ}=40^{\\circ}$，<br>$\\because BD=AE$，$AD=CE$，<br>$\\therefore \\triangle ABD\\cong \\triangle CAE(SSS)$，<br>$\\therefore \\angle ABD=\\angle CAE$，<br>$\\because \\angle D=100^{\\circ}$，<br>$\\therefore \\angle ABD+\\angle BAD=180^{\\circ}-100^{\\circ}=80^{\\circ}$，<br>$\\therefore \\angle CAE+\\angle BAD=80^{\\circ}$，<br>$\\therefore \\angle DAE=\\angle BAD+\\angle CAE+\\angle BAC=80^{\\circ}+40^{\\circ}=120^{\\circ}$．<br>故选：C．"
   },
   {
     "id": "ch14_2_l3_t_q5",
@@ -108418,7 +108418,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查了三角形全等的判定与性质，熟练掌握该知识点是解题的关键．先证明$\\triangle AEC\\cong \\triangle BCF$，从而得到$S_{\\triangle AEC}=S_{\\triangle BCF}$，通过$S_{四边形ABDE}+S_{\\triangle CDB}=S_{\\triangle CDF}+S_{\\triangle CDB}$，推出$S_{四边形ABDE}=S_{\\triangle CDF}$，从而得到答案．",
-    "detail": "$\\because AB=2$，$BC=AE=6$<br>$\\therefore AC=BC+AB=8$<br>$\\because BF=8$<br>$\\therefore AC=BF$<br>又$\\because CE=FC$，$AE=BC$<br>$\\therefore \\triangle AEC\\cong \\triangle BCF(SSS)$<br>$\\therefore S_{\\triangle AEC}=S_{\\triangle BCF}$<br>$\\therefore S_{四边形ABDE}+S_{\\triangle CDB}=S_{\\triangle CDF}+S_{\\triangle CDB}$<br>$\\therefore S_{四边形ABDE}=S_{\\triangle CDF}$<br>$\\therefore$四边形$ABDE$与$\\triangle CDF$面积的比值是1<br>故选：D．"
+    "detail": "解：$\\because AB=2$，$BC=AE=6$<br>$\\therefore AC=BC+AB=8$<br>$\\because BF=8$<br>$\\therefore AC=BF$<br>又$\\because CE=FC$，$AE=BC$<br>$\\therefore \\triangle AEC\\cong \\triangle BCF(SSS)$<br>$\\therefore S_{\\triangle AEC}=S_{\\triangle BCF}$<br>$\\therefore S_{四边形ABDE}+S_{\\triangle CDB}=S_{\\triangle CDF}+S_{\\triangle CDB}$<br>$\\therefore S_{四边形ABDE}=S_{\\triangle CDF}$<br>$\\therefore$四边形$ABDE$与$\\triangle CDF$面积的比值是1<br>故选：D．"
   },
   {
     "id": "ch14_2_l3_t_q6",
@@ -108524,8 +108524,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$和$\\triangle ADE$中，$AB=AD$，$BC=DE$，$AC=AE$，且$\\angle CAD=10^{\\circ}$，$\\angle EAB=110^{\\circ}$，延长$BC$分别与$AD$、$DE$交于点$F$、$G$，则$\\angle DGB$的度数为 ______ °．<br><img src=\"assets/images/ch14_2_l3_t_q11_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "60",
-    "analysis": "本题考查全等三角形的判定和性质，由已知可证$\\triangle ABC\\cong \\triangle ADE(SSS)$，推出$\\angle CAB=\\angle EAD$，$\\angle B=\\angle D$，结合$\\angle CAD=10^{∘}$，$\\angle EAB=110^{∘}$，可求出$\\angle CAB$，$\\angle FAB$的度数，再证$\\angle DGF=\\angle FAB$即可求解．",
-    "detail": "解：$\\because$在$\\triangle ABC$和$\\triangle ADE$中，$AB=AD$，$BC=DE$，$AC=AE$，<br>$\\therefore \\triangle ABC\\cong \\triangle ADE(SSS)$，<br>$\\therefore \\angle CAB=\\angle EAD$，$\\angle B=\\angle D$，<br>$\\because \\angle CAD=10^{∘}$，$\\angle EAB=110^{∘}$，<br>$\\therefore \\angle CAB+\\angle EAD=\\angle EAB-\\angle CAD=110^{\\circ}-10^{\\circ}=100^{\\circ}$，<br>$\\therefore \\angle CAB=\\frac{1}{2}\\times 100^{\\circ}=50^{\\circ}$，<br>$\\therefore \\angle FAB=\\angle CAB+\\angle CAD=\\frac{1}{2}\\times 100^{\\circ}=50^{\\circ}+10^{\\circ}=60^{\\circ}$，<br>$\\because$在$\\triangle DGF$和$\\triangle BAF$中，$\\angle B=\\angle D$，$\\angle DFG=\\angle BFA$，<br>$\\therefore \\angle DGF=\\angle FAB=60^{\\circ}$，<br>即$\\angle DGB=60^{\\circ}$，<br>故答案为：60．"
+    "analysis": "本题考查全等三角形的判定和性质，由已知可证$\\triangle ABC\\cong \\triangle ADE(SSS)$，推出$\\angle CAB=\\angle EAD$，$\\angle B=\\angle D$，结合$\\angle CAD=10^{\\circ}$，$\\angle EAB=110^{\\circ}$，可求出$\\angle CAB$，$\\angle FAB$的度数，再证$\\angle DGF=\\angle FAB$即可求解．",
+    "detail": "解：$\\because$在$\\triangle ABC$和$\\triangle ADE$中，$AB=AD$，$BC=DE$，$AC=AE$，<br>$\\therefore \\triangle ABC\\cong \\triangle ADE(SSS)$，<br>$\\therefore \\angle CAB=\\angle EAD$，$\\angle B=\\angle D$，<br>$\\because \\angle CAD=10^{\\circ}$，$\\angle EAB=110^{\\circ}$，<br>$\\therefore \\angle CAB+\\angle EAD=\\angle EAB-\\angle CAD=110^{\\circ}-10^{\\circ}=100^{\\circ}$，<br>$\\therefore \\angle CAB=\\frac{1}{2}\\times 100^{\\circ}=50^{\\circ}$，<br>$\\therefore \\angle FAB=\\angle CAB+\\angle CAD=50^{\\circ}+10^{\\circ}=60^{\\circ}$，<br>$\\because$在$\\triangle DGF$和$\\triangle BAF$中，$\\angle B=\\angle D$，$\\angle DFG=\\angle BFA$，<br>$\\therefore \\angle DGF=\\angle FAB=60^{\\circ}$，<br>即$\\angle DGB=60^{\\circ}$，<br>故答案为：60．"
   },
   {
     "id": "ch14_2_l3_t_q12",
@@ -108654,7 +108654,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "本题考查作一个与已知三角形全等的三角形，先作线段$BC=EF$，再分别以$E$、$F$为圆心，$AB$、$AC$为半径画弧交于点$D$，此时$AB=DE$，$AC=DF$，则$\\triangle DEF\\cong \\triangle ABC(SSS)$．",
-    "detail": "使得$\\triangle DEF\\cong \\triangle ABC$的$\\triangle DEF$如图所示：<br><img src=\"assets/images/ch14_2_l3_t_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "解：使得$\\triangle DEF\\cong \\triangle ABC$的$\\triangle DEF$如图所示：<br><img src=\"assets/images/ch14_2_l3_t_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_2_l3_t_q19",
@@ -108671,7 +108671,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "本题主要考查全等三角形的判定，作全等三角形，根据题意方法一利用作一条线段等于已知线段，根据边边边可得出全等三角形；方法二，根据作一条线段等于已知线段及作一个角等于已知角，作图即可，利用边角边可得出全等三角形，熟练掌握全等三角形的判定和基本的作图方法是解题关键．",
-    "detail": "<img src=\"assets/images/ch14_2_l3_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><table class=\"my-2 border-collapse border border-slate-300 text-sm text-center\"><tr><td class=\"border border-slate-300 px-2 py-1\">方法一</td><td class=\"border border-slate-300 px-2 py-1\">方法二</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">作图区域：</td><td class=\"border border-slate-300 px-2 py-1\">作图区域：</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\"><img src=\"assets/images/ch14_2_l3_t_q19_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td class=\"border border-slate-300 px-2 py-1\"><img src=\"assets/images/ch14_2_l3_t_q19_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">结论：如图，$\\triangle A'B'C'$为所求</td><td class=\"border border-slate-300 px-2 py-1\">结论：如图，$\\triangle A'B'C'$为所求</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">作图依据：边边边或$SSS$．</td><td class=\"border border-slate-300 px-2 py-1\">作图依据：边角边或$SAS$．</td></tr></table>"
+    "detail": "解：作图如下（图中$\\triangle A_1B_1C_1$即为所求作的$\\triangle A'B'C'$）：<br><table class=\"my-2 border-collapse border border-slate-300 text-sm text-center\"><tr><td class=\"border border-slate-300 px-2 py-1\">方法一</td><td class=\"border border-slate-300 px-2 py-1\">方法二</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">作图区域：</td><td class=\"border border-slate-300 px-2 py-1\">作图区域：</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\"><img src=\"assets/images/ch14_2_l3_t_q19_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td><td class=\"border border-slate-300 px-2 py-1\"><img src=\"assets/images/ch14_2_l3_t_q19_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"></td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">结论：如图，$\\triangle A'B'C'$为所求</td><td class=\"border border-slate-300 px-2 py-1\">结论：如图，$\\triangle A'B'C'$为所求</td></tr><tr><td class=\"border border-slate-300 px-2 py-1\">作图依据：边边边或$SSS$．</td><td class=\"border border-slate-300 px-2 py-1\">作图依据：边角边或$SAS$．</td></tr></table>"
   },
   {
     "id": "ch14_2_l3_t_q20",
@@ -108744,7 +108744,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析<br>（2）7",
     "analysis": "本题考查了新定义，全等三角形的性质，理解新定义是解答关键.<br>（1）根据新定义画出图形即可；<br>（2）根据新定义和全等三角形的性质画出图形来求解．",
-    "detail": "（1）<br>如图$\\triangle ABC_{1}$,$\\triangle ABC_{2}$,$\\triangle ABC_{3}$为所求．<br><img src=\"assets/images/ch14_2_l3_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：根据题意画图如下，$\\triangle ABC$的“友好格点三角形”有$\\triangle ABC_{1}$,$\\triangle ABC_{2}$,$\\triangle ABC_{3}$，$\\triangle ACC_{4}$，$\\triangle ACC_{5}$，$\\triangle ACC_{3}$，$\\triangle BCC_{3}$共7个．<br><img src=\"assets/images/ch14_2_l3_t_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故答案为：7．"
+    "detail": "（1）解：如图$\\triangle ABC_{1}$,$\\triangle ABC_{2}$,$\\triangle ABC_{3}$为所求．<br><img src=\"assets/images/ch14_2_l3_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：根据题意画图如下，$\\triangle ABC$的“友好格点三角形”有$\\triangle ABC_{1}$,$\\triangle ABC_{2}$,$\\triangle ABC_{3}$，$\\triangle ACC_{4}$，$\\triangle ACC_{5}$，$\\triangle ACC_{3}$，$\\triangle BCC_{3}$共7个．<br><img src=\"assets/images/ch14_2_l3_t_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故答案为：7．"
   },
   {
     "id": "ch14_2_l4_b_q1",
@@ -108787,7 +108787,7 @@ window.QUESTION_BANK = [
       "D. 以点$G$为圆心，以$DE$长为半径的弧"
     ],
     "answer": "D",
-    "analysis": "本题主要考查了作一个角等于已知角，<br>先以点B为圆心，以$BE$为半径画弧，交$AB,AC$于点D，E，再以点F为圆心，以$BE$为半径画弧，交$FP$于点G，然后以点G为圆心，以$DE$为半径画弧，交前弧于点H，作射线$FH$，则$\\angle HFG=\\angle ABC$，可得答案．",
+    "analysis": "本题主要考查了作一个角等于已知角，<br>先以点B为圆心，以$BE$为半径画弧，交$BA,BC$于点D，E，再以点F为圆心，以$BE$为半径画弧，交$FP$于点G，然后以点G为圆心，以$DE$为半径画弧，交前弧于点H，作射线$FH$，则$\\angle HFG=\\angle ABC$，可得答案．",
     "detail": "解：作图痕迹中弧$MN$是以点G为圆心，以$DE$为半径画弧．<br>故选：D．"
   },
   {
@@ -108921,8 +108921,8 @@ window.QUESTION_BANK = [
     "stem": "现有直线$AB$和直线外一点C，如图是小明同学利用“过直线外一点作已知直线的平行线”的作图痕迹，请问该同学这样作平行线依据的判定定理是： ______ ．<br><img src=\"assets/images/ch14_2_l4_b_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "同位角相等，两直线平行",
-    "analysis": "本题考查了过直线外一点作已知直线的平行线，同位角相等，两直线平行，正确掌握相关性质内容是解题的关键．先理解题意，观察作图过程，得出$\\angle FCD=\\angle CAB$，又因为$\\angle FCD,\\angle CAB$是一组同位角，即该同学这样作平行线依据的判定定理是同位角相等，两直线平行．",
-    "detail": "解：依题意，<br><img src=\"assets/images/ch14_2_l4_b_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>观察作图过程，得出$\\angle FCD=\\angle CAB$，<br>∵$\\angle FCD,\\angle CAB$是一组同位角，<br>即该同学这样作平行线依据的判定定理是同位角相等，两直线平行，<br>故答案为：同位角相等，两直线平行．"
+    "analysis": "本题考查了过直线外一点作已知直线的平行线，同位角相等，两直线平行，正确掌握相关性质内容是解题的关键．先理解题意，观察作图过程，通过过点$C$作截线并作一个角等于已知角，得到一组相等的同位角，即该同学这样作平行线依据的判定定理是同位角相等，两直线平行．",
+    "detail": "解：依题意，<br><img src=\"assets/images/ch14_2_l4_b_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>观察作图过程可知，该作法通过过点$C$作直线$AB$的截线，并作一个角等于该截线与$AB$所成的同位角，得到一组相等的同位角，<br>即该同学这样作平行线依据的判定定理是同位角相等，两直线平行，<br>故答案为：同位角相等，两直线平行．"
   },
   {
     "id": "ch14_2_l4_b_q10",
@@ -108939,7 +108939,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$70^{\\circ}$",
     "analysis": "本题主要考查尺规作图“作一个角等于已知角”，根据题意可知$\\angle AOB=\\angle AOE=35^{\\circ}$．",
-    "detail": "根据题意可知，$\\angle AOB=\\angle AOE=35^{\\circ}$，<br>所以$\\angle BOE=2\\angle AOB=70^{\\circ}$．<br>故答案为：$70^{\\circ}$"
+    "detail": "解：根据题意可知，$\\angle AOB=\\angle AOE=35^{\\circ}$，<br>所以$\\angle BOE=2\\angle AOB=70^{\\circ}$．<br>故答案为：$70^{\\circ}$"
   },
   {
     "id": "ch14_2_l4_b_q11",
@@ -109039,7 +109039,7 @@ window.QUESTION_BANK = [
     "chapter": "14.2 三角形全等的判定（第4课时）",
     "stem": "用直尺和圆规作两个全等三角形，如图，能得到$\\triangle COD\\cong \\triangle C'O'D'$的依据是（　　）<br><img src=\"assets/images/ch14_2_l4_b_q16_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
-      "A. $SAA$",
+      "A. $SAS$",
       "B. $ASA$",
       "C. $SSS$",
       "D. $AAS$"
@@ -109139,9 +109139,9 @@ window.QUESTION_BANK = [
     "chapter": "14.2 三角形全等的判定（第4课时）",
     "stem": "作一个$\\triangle ABC$，使$AB=c,\\angle A=\\alpha ,\\angle B=\\beta $．<br><img src=\"assets/images/ch14_2_l4_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "如图所示，作所$\\triangle ABC$即为所求：<br><img src=\"assets/images/ch14_2_l4_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "answer": "如图所示，所作$\\triangle ABC$即为所求：<br><img src=\"assets/images/ch14_2_l4_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "analysis": "本题考查基本尺规作图，作一角等于已知角，运用基本作图知识来作复杂图形是解题的关键：先作一个角等于已知角，再在角的一边作一线段等于已知线段，最后作一个角等于已知角即可完成．",
-    "detail": "解：首先作$\\angle DAE=\\alpha $；<br>其次，在射线$AE$上截取$AB=c$；<br>最后，以点B为顶点在$AB$的同侧作$\\angle B=\\beta ,BF$交$AD$于点C，"
+    "detail": "解：首先作$\\angle DAE=\\alpha $；<br>其次，在射线$AE$上截取$AB=c$；<br>最后，以点B为顶点在$AB$的同侧作$\\angle B=\\beta ,BF$交$AD$于点C，则$\\triangle ABC$即为所求作的三角形．"
   },
   {
     "id": "ch14_2_l4_b_q22",
@@ -109158,7 +109158,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "本题主要考查了尺规作三角形，熟练掌握作一个角等于已知角的方法，是解题的关键．先作$\\angle EAM=\\angle \\alpha $，再作$AB=a$，然后以点B为角的顶点，$BA$为角的一条边，作$\\angle ABF=\\angle \\beta $，$BF$与$AE$交于点C，则$\\triangle ABC$即为所求．",
-    "detail": "$\\triangle ABC$即为所求：<br><img src=\"assets/images/ch14_2_l4_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "解：$\\triangle ABC$即为所求：<br><img src=\"assets/images/ch14_2_l4_b_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_2_l4_b_q23",
@@ -109315,7 +109315,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "尺规作一个角等于已知角、几何图形中角度计算问题",
     "chapter": "14.2 三角形全等的判定（第4课时）",
-    "stem": "如图，$\\angle \\alpha =27^{\\circ}$，根据尺规作图的痕迹，$\\angle AOB$的度数为 ______ ∘．<br><img src=\"assets/images/ch14_2_l4_g_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$\\angle \\alpha =27^{\\circ}$，根据尺规作图的痕迹，$\\angle AOB$的度数为 ______ $^{\\circ}$．<br><img src=\"assets/images/ch14_2_l4_g_q7_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "54",
     "analysis": "本题考查了作一个角等于已知角，根据观察作图过程，得出$\\angle AOC=\\angle BOC$，又因为$\\angle \\alpha =27^{\\circ}$，则$\\angle AOC=\\angle BOC=\\angle \\alpha =27^{\\circ}$，然后计算$\\angle AOB$的度数，即可作答．",
@@ -109403,8 +109403,8 @@ window.QUESTION_BANK = [
     "stem": "如图，$\\angle AOB=\\alpha $，以$O$为圆心，任意长为半径画弧，分别交$OA$、$OB$于点$C$、$D$；画射线$O'A'$，以点$O'$为圆心，$OC$为半径画弧交$O'A'$于点$C'$；依次截取$C'E=EF=FG=CD$，分别交前弧于点$E$、$F$、$G$；画射线$O'G$，反向延长$O'A'$至点$H$；画出$\\angle HO'G$的角平分线$O'M$，则$\\angle MO'H$= ______ ．（结果用含$\\alpha $的代数式表示）<br><img src=\"assets/images/ch14_2_l4_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$90^{\\circ}-\\frac{3}{2}\\alpha $",
-    "analysis": "本题主要考查了几何图形中角度的计算，角平分线的定义，尺规作图—作与已知角相等的角，根据作图方法可得$\\angle C'OE=\\angle EO'F=\\angle FO'G=\\angle AOB=\\alpha $，据此根据平角的定义求出$\\angle HO'G$的度数，再由角平分线的定义可得答案．",
-    "detail": "解：如图所示，作射线$OE, OF$，<br>由作图方法可知，$\\angle C'OE=\\angle EO'F=\\angle FO'G=\\angle AOB=\\alpha $，<br><img src=\"assets/images/ch14_2_l4_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle HO'G=180^{\\circ}-\\angle C'OE-\\angle EO'F-\\angle FO'G=180^{\\circ}-\\alpha -\\alpha -\\alpha =180^{\\circ}-3\\alpha $，<br>∵$O'M$平分$\\angle HO'G$，<br>∴$\\angle MO'H=\\frac{1}{2}\\angle HO'G=90^{\\circ}-\\frac{3}{2}\\alpha $，<br>故答案为：$90^{\\circ}-\\frac{3}{2}\\alpha $．"
+    "analysis": "本题主要考查了几何图形中角度的计算，角平分线的定义，尺规作图—作与已知角相等的角，根据作图方法可得$\\angle C'O'E=\\angle EO'F=\\angle FO'G=\\angle AOB=\\alpha $，据此根据平角的定义求出$\\angle HO'G$的度数，再由角平分线的定义可得答案．",
+    "detail": "解：如图所示，作射线$O'E, O'F$，<br>由作图方法可知，$\\angle C'O'E=\\angle EO'F=\\angle FO'G=\\angle AOB=\\alpha $，<br><img src=\"assets/images/ch14_2_l4_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴$\\angle HO'G=180^{\\circ}-\\angle C'O'E-\\angle EO'F-\\angle FO'G=180^{\\circ}-\\alpha -\\alpha -\\alpha =180^{\\circ}-3\\alpha $，<br>∵$O'M$平分$\\angle HO'G$，<br>∴$\\angle MO'H=\\frac{1}{2}\\angle HO'G=90^{\\circ}-\\frac{3}{2}\\alpha $，<br>故答案为：$90^{\\circ}-\\frac{3}{2}\\alpha $．"
   },
   {
     "id": "ch14_2_l4_g_q13",
@@ -109477,7 +109477,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据基本作图，先作射线并在射线上截取$BC=a$,再作$\\angle DBC=\\alpha $，接着在$BD$上截取$AB=c$，最后连接$CA$即可．",
-    "detail": "∵根据基本作图，先作射线并在射线上截取$BC=a$,再作$\\angle DBC=\\alpha $，接着在$BD$上截取$AB=c$，最后连接$CA$，<br>则$\\triangle ABC$即为所求．<br>故选：B．"
+    "detail": "解：∵根据基本作图，先作射线并在射线上截取$BC=a$,再作$\\angle DBC=\\alpha $，接着在$BD$上截取$AB=c$，最后连接$CA$，<br>则$\\triangle ABC$即为所求．<br>故选：B．"
   },
   {
     "id": "ch14_2_l4_g_q17",
@@ -109521,7 +109521,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查直角三角形$30^{\\circ}$角所对直角边等于斜边一半，根据以B点为圆心，6为半径画圆弧即可得到答案；",
-    "detail": "解：∵$\\angle A=30^{\\circ}$，$AB=10$，<br>∴$DB=\\frac{1}{2}AB=5$，<br>∵以点$B$为圆心，以6为半径画弧交射线$AN$于点$C$如图所示交于两点，<br><img src=\"assets/images/ch14_2_l4_g_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：C．"
+    "detail": "解：∵$\\angle A=30^{\\circ}$，$AB=10$，<br>∴过点$B$作$BD\\perp AN$于点$D$，则$DB=\\frac{1}{2}AB=5$，<br>∵以点$B$为圆心，以6为半径画弧交射线$AN$于点$C$如图所示交于两点，<br><img src=\"assets/images/ch14_2_l4_g_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>故选：C．"
   },
   {
     "id": "ch14_2_l4_g_q19",
@@ -109555,7 +109555,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "本题考查作图-基本作图，用到的知识点为：边角边可判定两三角形全等；注意先画一个角等于已知角．可做$\\angle A=\\angle \\alpha $，然后在$\\angle A$的两边上分别截取$AB=AC=a$，连接$BC$即可．",
-    "detail": "如图所示．<br><img src=\"assets/images/ch14_2_l4_g_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "解：如图所示．<br><img src=\"assets/images/ch14_2_l4_g_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_2_l4_g_q21",
@@ -109585,11 +109585,11 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "作垂线(尺规作图)、尺规作一个角等于已知角、作线段(尺规作图)、尺规作图——作三角形",
     "chapter": "14.2 三角形全等的判定（第4课时）",
-    "stem": "如图，已知$\\angle \\alpha 、\\angle \\beta $和线段a．<br><img src=\"assets/images/ch14_2_l4_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求作$\\triangle ABC$，使$\\angle A=\\angle \\alpha ,AB=\\alpha ,\\angle B=\\angle \\beta $（不写作法，保留作图痕迹）；<br>（2）在第（1）题所作的$\\triangle ABC$中，画出$\\triangle ABC$的边$BC$上的高$AD$．",
+    "stem": "如图，已知$\\angle \\alpha 、\\angle \\beta $和线段a．<br><img src=\"assets/images/ch14_2_l4_g_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求作$\\triangle ABC$，使$\\angle A=\\angle \\alpha ,AB=a,\\angle B=\\angle \\beta $（不写作法，保留作图痕迹）；<br>（2）在第（1）题所作的$\\triangle ABC$中，画出$\\triangle ABC$的边$BC$上的高$AD$．",
     "options": [],
     "answer": "（1）作图见解析<br>（2）作图见解析",
-    "analysis": "本题主要考查了尺规作一个角等于已知角，尺规作线段等于已知线段，尺规作线段的垂直平分线，<br>对于（1），作射线$AM$，以点F为圆心，$EF$为半径画弧，再以点A为圆心，$EF$为半径画弧，再以点G为圆心，$ER$为半径画弧，两弧交于点H，作射线$AH$，然后在射线$AM$上截取$AB=\\alpha $，同理作$\\angle ABC=\\angle \\beta $，交$AH$于点C，可知$\\triangle ABC$即为所求作的三角形；<br>对于（2），以点A为圆心，以$AI$为半径画弧，交$BC$的延长线于点I，J，再以点I，J为圆心，以$IJ$为半径画弧，两弧交于点L，作射线$AL$，交$BC$的延长线于点D，则$AD$即为所求作．",
-    "detail": "（1）<br>如图所示，$\\triangle ABC$即为所求作的三角形；<br><img src=\"assets/images/ch14_2_l4_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）<br>如图所示，$AD$即为所求作．<br><img src=\"assets/images/ch14_2_l4_g_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "analysis": "本题主要考查了尺规作一个角等于已知角，尺规作线段等于已知线段，尺规作线段的垂直平分线，<br>对于（1），作射线$AM$，以点F为圆心，$EF$为半径画弧，再以点A为圆心，$EF$为半径画弧，再以点G为圆心，$ER$为半径画弧，两弧交于点H，作射线$AH$，然后在射线$AM$上截取$AB=a$，同理作$\\angle ABC=\\angle \\beta $，交$AH$于点C，可知$\\triangle ABC$即为所求作的三角形；<br>对于（2），以点A为圆心，以$AI$为半径画弧，交$BC$的延长线于点I，J，再以点I，J为圆心，以$IJ$为半径画弧，两弧交于点L，作射线$AL$，交$BC$的延长线于点D，则$AD$即为所求作．",
+    "detail": "（1）解：如图所示，$\\triangle ABC$即为所求作的三角形；<br><img src=\"assets/images/ch14_2_l4_g_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：如图所示，$AD$即为所求作．<br><img src=\"assets/images/ch14_2_l4_g_q22_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_2_l4_g_q23",
@@ -109597,8 +109597,8 @@ window.QUESTION_BANK = [
     "origNumber": 23,
     "sectionNumber": 46,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "尺规作一个角等于已知角、作线段(尺规作图)、尺规作图——作三角形",
     "chapter": "14.2 三角形全等的判定（第4课时）",
@@ -109628,7 +109628,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查尺规作一个角等于已知角的原理，由作图痕迹可得三组对应边分别相等，因此判定 $\\triangle CMN\\cong \\triangle EFG$ 的依据是 $SSS$．",
-    "detail": "由尺规作图可知，<br>$EG=EF=CM=CN$,且$MN=GF$．<br>$\\because$在$\\triangle EFG$和$\\triangle CMN$中<br>$\\begin{cases}EF=CM \\\\ EG=CN \\\\ GF=MN\\end{cases}$<br>$\\therefore \\triangle CMN\\cong \\triangle EFG(SSS)$．<br>$\\therefore \\angle FEG=\\angle MCN$，<br>∴$CD\\parallel AB$．故选：C．"
+    "detail": "解：由尺规作图可知，<br>$EG=EF=CM=CN$,且$MN=GF$．<br>$\\because$在$\\triangle EFG$和$\\triangle CMN$中<br>$\\begin{cases}EF=CM \\\\ EG=CN \\\\ GF=MN\\end{cases}$<br>$\\therefore \\triangle CMN\\cong \\triangle EFG(SSS)$．<br>$\\therefore \\angle FEG=\\angle MCN$，<br>∴$CD\\parallel AB$．故选：C．"
   },
   {
     "id": "ch14_2_l4_t_q2",
@@ -109741,8 +109741,8 @@ window.QUESTION_BANK = [
     "origNumber": 7,
     "sectionNumber": 53,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "根据平行线判定与性质证明、尺规作一个角等于已知角",
     "chapter": "14.2 三角形全等的判定（第4课时）",
@@ -109784,7 +109784,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$60^{\\circ}$",
     "analysis": "本题主要考查了尺规作图——作与已知角相等的角，掌握基本的尺规作图方法是解题的关键．<br>根据作图方法可得$\\angle AOB=2\\angle \\alpha $，据此即可解答．",
-    "detail": "解：由作图方法可知，$\\angle AOB=2\\angle \\alpha $，<br>∵$\\angle \\alpha =30^{\\circ}$，<br>∴$\\angle AOB=2\\angle \\alpha =60^{\\circ}$．<br>故答案为：60．"
+    "detail": "解：由作图方法可知，$\\angle AOB=2\\angle \\alpha $，<br>∵$\\angle \\alpha =30^{\\circ}$，<br>∴$\\angle AOB=2\\angle \\alpha =60^{\\circ}$．<br>故答案为：$60^{\\circ}$．"
   },
   {
     "id": "ch14_2_l4_t_q10",
@@ -109792,8 +109792,8 @@ window.QUESTION_BANK = [
     "origNumber": 10,
     "sectionNumber": 56,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "中等",
     "knowledge": "尺规作一个角等于已知角、几何图形中角度计算问题",
     "chapter": "14.2 三角形全等的判定（第4课时）",
@@ -109818,7 +109818,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$140^{\\circ}$",
     "analysis": "本题考查的知识点是尺规作等角的方法及角的和差运算；通过尺规作图得$\\angle HAG=\\angle EAF$，再利用已知角的度数，结合角的和差关系求出所求角的度数．",
-    "detail": "解：由尺规作图可知，$\\angle HAG=\\angle EAF$(以$A$为圆心画弧，再以$G$为圆心、$EF$长为半径画弧得到点$H$，这种作图方法是作角平分线的方法)，<br>∵$\\angle BAC=80^{\\circ}$，$\\angle CAD=20^{\\circ}$，<br>∴$\\angle BAD=\\angle BAC-\\angle CAD=80^{\\circ}-20^{\\circ}=60^{\\circ}$，<br>即$\\angle EAF=60^{\\circ}$，<br>∵$\\angle HAG=\\angle EAF$，<br>∴$\\angle HAG=\\angle EAF=60^{\\circ}$，<br>∴$\\angle BAM=\\angle HAG+\\angle BAC=60^{\\circ}+80^{\\circ}=140^{\\circ}$．<br>故答案为：$140^{\\circ}$．"
+    "detail": "解：由尺规作图可知，$\\angle HAG=\\angle EAF$(以$A$为圆心画弧，再以$G$为圆心、$EF$长为半径画弧得到点$H$，这种作图方法是作一个角等于已知角的方法)，<br>∵$\\angle BAC=80^{\\circ}$，$\\angle CAD=20^{\\circ}$，<br>∴$\\angle BAD=\\angle BAC-\\angle CAD=80^{\\circ}-20^{\\circ}=60^{\\circ}$，<br>即$\\angle EAF=60^{\\circ}$，<br>∵$\\angle HAG=\\angle EAF$，<br>∴$\\angle HAG=\\angle EAF=60^{\\circ}$，<br>∴$\\angle BAM=\\angle HAG+\\angle BAC=60^{\\circ}+80^{\\circ}=140^{\\circ}$．<br>故答案为：$140^{\\circ}$．"
   },
   {
     "id": "ch14_2_l4_t_q12",
@@ -109833,7 +109833,7 @@ window.QUESTION_BANK = [
     "chapter": "14.2 三角形全等的判定（第4课时）",
     "stem": "如图，$\\angle AOB=\\alpha $ ，以$O$ 为圆心，任意长为半径画弧，分别交$OA$ ，$OB$ 于点$C$ ，$D$ ，画射线$O'A'$ ，以点$O'$ 为圆心，$OC$ 为半径画弧交$O'A'$ 于点$C'$ ，以点$C'$ 为圆心，$CD$ 长为半径画弧，交上一步所画弧于点$E$ ，再以点$E$ 为圆心，$CD$ 长为半径画弧，交弧$C'E$ 于点$F$ ，再以点$F$ 为圆心，$CD$ 长为半径画弧，交弧$C'E$ 于点$G$ ，画射线$O'G$ ，反向延长$O'A'$ ，得到射线$O'H$ ，画出$\\angle HO'G$ 的平分线$O'M$ ，则$\\angle MO'H$= ______ ．（用含$\\alpha $ 的代数式表示）<br><img src=\"assets/images/ch14_2_l4_t_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$90^{∘}-\\frac{3}{2}\\alpha $",
+    "answer": "$90^{\\circ}-\\frac{3}{2}\\alpha $",
     "analysis": "本题考查了尺规基本作图-作角等于已知角、作角的平分线，与角平分线相关的角的运算，关键是掌握利用角平分线的定义和角的和差的计算．<br>根据题意可知$\\angle A'O'G=3\\angle AOB=3\\alpha $，推出$\\angle HO'G$，根据角平分线的性质，即可得到$\\angle MO'H$．",
     "detail": "解：由作法可得，$\\angle A'O'G=3\\angle AOB=3\\alpha $，<br>$\\therefore \\angle HO'G=180^{\\circ}-3\\alpha $，<br>$\\because O'M$为$\\angle HO'G$的角平分线，<br>$\\therefore \\angle MO'H=\\frac{1}{2}\\angle HO'G=\\frac{1}{2}(180^{\\circ}-3\\alpha )=90^{\\circ}-\\frac{3}{2}\\alpha $，<br>故答案为：$90^{\\circ}-\\frac{3}{2}\\alpha $．"
   },
@@ -109851,8 +109851,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，已知点$D$为$BC$边上中点，点$E$为$AB$边上一点，连接$DE$．<br><img src=\"assets/images/ch14_2_l4_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）尺规作图：过点$C$作$CF\\parallel AB$交$ED$延长线于点$F$（不写作法，保留作图痕迹）；<br>（2）在（1）的条件下，若$AB=12$，$AE=4$，请求出$CF$的长度．",
     "options": [],
     "answer": "（1）作图见解析<br>（2）8",
-    "analysis": "（1）作$\\angle FCD=\\angle EBD$即可；<br>（2）由作图可知$\\angle FCD=\\angle EBD$，证明$\\triangle EBD\\cong \\triangle FCD(AAS)$，得到$BE=CF=8$即可．",
-    "detail": "（1）如图，$CF$即为所求；<br><img src=\"assets/images/ch14_2_l4_t_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由作图可知$\\angle FCD=\\angle EBD$，<br>$\\because AB=12$，$AE=4$，<br>$\\therefore BE=12-4=8$，<br>$\\because$点$D$为$BC$边上中点，<br>$\\therefore BD=CD$，<br>$\\because CF\\parallel AB$，<br>$\\therefore \\angle EBD=\\angle FCD$，<br>∵$\\angle FCD=\\angle EBD$，<br>$\\therefore \\triangle EBD\\cong \\triangle FCD(AAS)$，<br>$\\therefore BE=CF=8$，<br>即$CF$的长度为8．"
+    "analysis": "（1）作$\\angle FCD=\\angle EBD$即可；<br>（2）由作图可知$\\angle FCD=\\angle EBD$，证明$\\triangle EBD\\cong \\triangle FCD(ASA)$，得到$BE=CF=8$即可．",
+    "detail": "（1）解：如图，$CF$即为所求；<br><img src=\"assets/images/ch14_2_l4_t_q13_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：由作图可知$\\angle FCD=\\angle EBD$，<br>$\\because AB=12$，$AE=4$，<br>$\\therefore BE=12-4=8$，<br>$\\because$点$D$为$BC$边上中点，<br>$\\therefore BD=CD$，<br>又$\\because \\angle BDE=\\angle CDF$（对顶角相等），<br>$\\therefore \\triangle EBD\\cong \\triangle FCD(ASA)$，<br>$\\therefore BE=CF=8$，<br>即$CF$的长度为8．"
   },
   {
     "id": "ch14_2_l4_t_q14",
@@ -109867,7 +109867,7 @@ window.QUESTION_BANK = [
     "chapter": "14.2 三角形全等的判定（第4课时）",
     "stem": "如图，已知$\\triangle ABC$，$P$是$BC$边上的一点．<br><img src=\"assets/images/ch14_2_l4_t_q14_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）请以$P$为顶点，$PC$为一边作$\\angle QPC=\\angle B$，点$Q$在$AC$边上；（尺规作图，保留作图痕迹，不写作法）<br>（2）在（1）的条件下，$PQ$与$AB$的位置关系是________，理由是________；<br>（3）画出点$Q$到$BC$的垂线段$QD$，比较$QD$和$QP$的大小并说明理由．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）$PQ\\parallel AB$；同位角相等，两直线平行<br>（3）作图见解析",
+    "answer": "（1）作图见解析<br>（2）$PQ\\parallel AB$；同位角相等，两直线平行<br>（3）作图见解析，$QD<QP$",
     "analysis": "（1）按照作一个角等于已知角的尺规作图流程进行作图即可；<br>（2）根据平行线的判定定理得出结论；<br>（3）作出垂线，结合垂线段最短比较两条线段的大小即可．",
     "detail": "（1）<br>解：$\\angle QPC$如图所示：<br><img src=\"assets/images/ch14_2_l4_t_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：∵$\\angle QPC=\\angle B$，<br>∴$PQ\\parallel AB$（同位角相等，两直线平行）；<br>（3）<br>解：垂线段$QD$如图所示：<br><img src=\"assets/images/ch14_2_l4_t_q14_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵垂线段最短，<br>又∵点$P$与点$D$不重合，<br>∴$QD \\lt QP$．"
   },
@@ -109903,8 +109903,8 @@ window.QUESTION_BANK = [
     "options": [
       "A. 已知三边",
       "B. 已知两边及其夹角",
-      "C. ①③④②",
-      "D. ①②④③"
+      "C. 已知两角及其夹边",
+      "D. 已知三个内角"
     ],
     "answer": "D",
     "analysis": "本题考查尺规作三角形与全等三角形的判定条件，能唯一确定一个三角形的条件须满足 $SSS$、$SAS$、$ASA$ 或 $AAS$，而已知三个内角无法确定三角形的边长大小．",
@@ -109930,7 +109930,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题尺规作图的步骤以及全等三角形的判定定理，熟悉掌握尺规作图原理是解决本题的关键．<br>根据作图痕迹可得，先在射线上截取$BC=a$，再分别以B，C为顶点，在线段$BC$的两端，利用作一个角等于已知角的方法，作$\\angle ABC=\\angle BCA=\\angle 1$，从而可得出所要求的三角形，",
-    "detail": "A、根据作图知，$BC=a$，$\\angle ABC=\\angle 1$，$\\angle BCA=\\angle 1$，这里$\\angle ABC$，$\\angle BCA$，及夹边$BC$来作$\\triangle ABC$，所以依据为$ASA$，故选项正确，符合题意；<br>B、弧$EF$是以点B为圆心，$OD$长为半径画的，故选项错误，不符合题意；<br>C、弧$MN$是以B为圆心，$a$为半径画的，故选项错误，不符合题意；<br>D、弧$GH$是以$QH$长为半径画的，故选项错误，不符合题意．<br>故选：A．"
+    "detail": "解：A、根据作图知，$BC=a$，$\\angle ABC=\\angle 1$，$\\angle BCA=\\angle 1$，这里$\\angle ABC$，$\\angle BCA$，及夹边$BC$来作$\\triangle ABC$，所以依据为$ASA$，故选项正确，符合题意；<br>B、弧$EF$是以点B为圆心，$OD$长为半径画的，故选项错误，不符合题意；<br>C、弧$MN$是以B为圆心，$a$为半径画的，故选项错误，不符合题意；<br>D、弧$GH$是以$QH$长为半径画的，故选项错误，不符合题意．<br>故选：A．"
   },
   {
     "id": "ch14_2_l4_t_q18",
@@ -109952,7 +109952,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "本题考查尺规作三角形与全等三角形的判定（$ASA$），分别结合甲、乙两人的作图条件判断是否满足全等判定定理即可．",
-    "detail": "解：甲：如解图①，∵$\\angle A=60^{\\circ}$，$\\angle B=58^{\\circ}$，∴$\\angle ACB=62^{\\circ}$，∴$AB\\neq BC\\neq CA$，由甲的作法可知 $BC=BD$，故 $\\triangle ABC$ 和 $\\triangle DCB$ 不可能全等，甲的作法错误；乙：如解图②，∵$BD\\parallel AC$，$CD\\parallel AB$，∴$\\angle ABC=\\angle DCB$，$\\angle ACB=\\angle DBC$，在 $\\triangle ABC$ 和 $\\triangle DCB$ 中，$\\angle ABC=\\angle DCB$，$BC=CB$，$\\angle ACB=\\angle DBC$，∴$\\triangle ABC\\cong \\triangle DCB(ASA)$，故乙的作法正确．故选：D．<br><img src=\"assets/images/ch14_2_l4_t_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   <img src=\"assets/images/ch14_2_l4_t_q18_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：D．"
+    "detail": "解：甲：如解图①，∵$\\angle A=60^{\\circ}$，$\\angle B=58^{\\circ}$，∴$\\angle ACB=62^{\\circ}$，∴$AB\\neq BC\\neq CA$，由甲的作法可知 $BC=BD$，故 $\\triangle ABC$ 和 $\\triangle DCB$ 不可能全等，甲的作法错误；乙：如解图②，∵$BD\\parallel AC$，$CD\\parallel AB$，∴$\\angle ABC=\\angle DCB$，$\\angle ACB=\\angle DBC$，在 $\\triangle ABC$ 和 $\\triangle DCB$ 中，$\\angle ABC=\\angle DCB$，$BC=CB$，$\\angle ACB=\\angle DBC$，∴$\\triangle ABC\\cong \\triangle DCB(ASA)$，故乙的作法正确．<br><img src=\"assets/images/ch14_2_l4_t_q18_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   <img src=\"assets/images/ch14_2_l4_t_q18_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：D．"
   },
   {
     "id": "ch14_2_l4_t_q19",
@@ -109968,8 +109968,8 @@ window.QUESTION_BANK = [
     "stem": "作图题（要求：用尺规作图，保留作图痕迹，不写作法）．<br>已知：如图，线段a和$\\angle \\alpha $．<br>求作：$\\triangle ABC$，使$\\angle B=\\angle \\alpha ,\\angle C=2\\angle \\alpha ,BC=a$．<br><img src=\"assets/images/ch14_2_l4_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "作图见解析",
-    "analysis": "此题考查了三角形的作图，熟练掌握作图方法是解题的关键．<br>作射线$BM$，在射线$BM$上截去$BC=a$，尺规作出$\\angle B=\\angle \\alpha ,\\angle C=2\\angle \\alpha $，两线相交于点A，连接$AB,AC$，则$\\triangle ABC$即为所求．",
-    "detail": "如图，$\\triangle ABC$即为所求．<br><img src=\"assets/images/ch14_2_l4_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "analysis": "此题考查了三角形的作图，熟练掌握作图方法是解题的关键．<br>作射线$BM$，在射线$BM$上截取$BC=a$，尺规作出$\\angle B=\\angle \\alpha ,\\angle C=2\\angle \\alpha $，两线相交于点A，连接$AB,AC$，则$\\triangle ABC$即为所求．",
+    "detail": "解：如图，$\\triangle ABC$即为所求．<br><img src=\"assets/images/ch14_2_l4_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_2_l4_t_q20",
@@ -110002,8 +110002,8 @@ window.QUESTION_BANK = [
     "stem": "尺规作图<br>（1）作图题：已知：线段a、c和$\\angle \\beta $（如图），利用直尺和圆规作$\\triangle ABC$，使$BC=a,AB=c,\\angle ABC=\\angle \\beta $．（不写作法，保留作图痕迹）．<br><img src=\"assets/images/ch14_2_l4_t_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）已知：如图，四边形$ABCD$．<br>求作：点$P$，使点$P$在四边形$ABCD$内部，$PA=PB$，并且点$P$到$\\angle BCD$两边的距离相等．<br><img src=\"assets/images/ch14_2_l4_t_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "（1）作图见解析<br>（2）作图见解析",
-    "analysis": "本题主要考查了尺规作三角形，尺规作线段的垂直平分线，尺规作角平分线，<br>对于（1），先作射线$BM$，截取$BC=a$，再作$\\angle B=\\angle D$，然后截取$BA=c$，连接$AC$，则$\\triangle ABC$即为所求作的三角形；<br>对于（2），作线段$AB$的垂直平分线，再作$\\angle BCD$的平分线，可知$PA=PB$，点P到$\\angle BCD$的两边的距离相等，则点P就是所求作的点．",
-    "detail": "（1）<br>如图所示，$\\triangle ABC$即为所求作的三角形；<br><img src=\"assets/images/ch14_2_l4_t_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br><img src=\"assets/images/ch14_2_l4_t_q21_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）<br>如图所示，点P就是所求作的点．<br><img src=\"assets/images/ch14_2_l4_t_q21_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "analysis": "本题主要考查了尺规作三角形，尺规作线段的垂直平分线，尺规作角平分线，<br>对于（1），先作射线$BM$，截取$BC=a$，再作$\\angle B=\\angle \\beta$，然后截取$BA=c$，连接$AC$，则$\\triangle ABC$即为所求作的三角形；<br>对于（2），作线段$AB$的垂直平分线，再作$\\angle BCD$的平分线，可知$PA=PB$，点P到$\\angle BCD$的两边的距离相等，则点P就是所求作的点．",
+    "detail": "（1）解：如图所示，$\\triangle ABC$即为所求作的三角形；<br><img src=\"assets/images/ch14_2_l4_t_q21_img4.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：如图所示，点P就是所求作的点．<br><img src=\"assets/images/ch14_2_l4_t_q21_img5.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_2_l4_t_q22",
@@ -110035,9 +110035,9 @@ window.QUESTION_BANK = [
     "chapter": "14.2 三角形全等的判定（第4课时）",
     "stem": "如图1，$D$为$\\triangle ABC$外部一点，连接$AD,CD$，已知$\\angle B=50^{\\circ},\\angle D=100^{\\circ}$．现在要求用尺规作图“在$\\triangle ABC$内求作一点$M$，使$\\triangle AMC\\cong \\triangle ADC$．”下面是两位同学的过程．<br><img src=\"assets/images/ch14_2_l4_t_q23_img1.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）嘉嘉采用了图2的尺规作图，根据作图痕迹，得到$\\triangle AMC\\cong \\triangle ADC$的判定依据是__________；（用字母表示）<br>（2）琪琪想通过“$SSS$”得到$\\triangle AMC\\cong \\triangle ADC$，<br>①请你帮助她在图1中用尺规作图进行实现；（保留作图痕迹，不写作法）<br>②求证：$\\angle B=\\angle BAM+\\angle BCM$．",
     "options": [],
-    "answer": "（1）$ASA$<br>（2）<br>①如图，点M即为所求．<br><img src=\"assets/images/ch14_2_l4_t_q23_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②证明：在$\\triangle ABM$中，$\\angle BAM=180^{\\circ}-\\angle ABM-\\angle AMB$，<br>在$\\triangle BCM$中，$\\angle BCM=180^{\\circ}-\\angle CBM-\\angle CMB$．<br>∵$\\triangle AMC\\cong \\triangle ADC$，<br>∴$\\angle AMC=\\angle D=100^{\\circ}$．<br>∴$\\angle BAM+\\angle BCM$<br>=$180^{\\circ}-\\angle ABM-\\angle AMB+180^{\\circ}-\\angle CBM-\\angle CMB$<br>=$360^{\\circ}-\\angle ABC-(\\angle AMB+\\angle CMB)$<br>=$360^{\\circ}-\\angle ABC-(360^{\\circ}-\\angle AMC)$<br>=$360^{\\circ}-50^{\\circ}-(360^{\\circ}-100^{\\circ})$<br>=$50^{\\circ}=\\angle ABC$．<br>∴$\\angle B=\\angle BAM+\\angle BCM$．",
+    "answer": "（1）$ASA$<br>（2）①作图见解析；②证明见解析",
     "analysis": "（1）由作图知，$\\angle MAC=\\angle DAC$，$\\angle MCA=\\angle DCA$，根据$ASA$即可证明$\\triangle AMC\\cong \\triangle ADC$；<br>（2）①根据题意，以点A为圆心，$AD$为半径画弧，再以点C为圆心，$CD$为半径画弧，两弧交于点M，连接$AM,CM$，故$AM=AD,MC=DC,AC=AC$，所以利用“$SSS$”得到$\\triangle AMC\\cong \\triangle ADC$；<br>②结合全等三角形的判定可得$\\angle AMC=\\angle D=100^{\\circ}$，在$\\triangle ABM$和$\\triangle BCM$中，利用三角形内角和定理可得$\\angle B=\\angle BAM+\\angle BCM$．",
-    "detail": "（1）解：由作图知，$\\angle MAC=\\angle DAC$，$\\angle MCA=\\angle DCA$，又$AC=AC$，<br>∴$\\triangle AMC\\cong \\triangle ADC(ASA)$，<br>故答案为：$ASA$；<br>（2）解：①略；<br>②略．"
+    "detail": "（1）解：由作图知，$\\angle MAC=\\angle DAC$，$\\angle MCA=\\angle DCA$，又$AC=AC$，<br>∴$\\triangle AMC\\cong \\triangle ADC(ASA)$，<br>故答案为：$ASA$；<br>（2）解：①如图，点M即为所求．<br><img src=\"assets/images/ch14_2_l4_t_q23_img2.jpeg\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>②证明：在$\\triangle ABM$中，$\\angle BAM=180^{\\circ}-\\angle ABM-\\angle AMB$，<br>在$\\triangle BCM$中，$\\angle BCM=180^{\\circ}-\\angle CBM-\\angle CMB$．<br>∵$\\triangle AMC\\cong \\triangle ADC$，<br>∴$\\angle AMC=\\angle D=100^{\\circ}$．<br>∴$\\angle BAM+\\angle BCM$<br>=$180^{\\circ}-\\angle ABM-\\angle AMB+180^{\\circ}-\\angle CBM-\\angle CMB$<br>=$360^{\\circ}-\\angle ABC-(\\angle AMB+\\angle CMB)$<br>=$360^{\\circ}-\\angle ABC-(360^{\\circ}-\\angle AMC)$<br>=$360^{\\circ}-50^{\\circ}-(360^{\\circ}-100^{\\circ})$<br>=$50^{\\circ}=\\angle ABC$．<br>∴$\\angle B=\\angle BAM+\\angle BCM$．"
   },
   {
     "id": "ch14_2_l5_b_q1",
@@ -110059,7 +110059,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了直角三角形全等的判定，掌握$HL$定理是解题的关键．<br>观察两个直角三角形，已知斜边相等且有一条公共直角边，符合$HL$定理的条件．",
-    "detail": "解：在$Rt\\triangle ACB$和$Rt\\triangle CAD$中：<br>∵$\\angle ACB=\\angle CAD=90^{∘}$<br>∴$\\triangle ACB$和$\\triangle CAD$是直角三角形<br>在$Rt\\triangle ACB$和$Rt\\triangle CAD$<br>$\\begin{cases}AB=CD \\\\ AC=CA\\end{cases}$<br>∴ $Rt\\triangle ACB\\cong Rt\\triangle CAD (HL)$．<br>故选：C．"
+    "detail": "解：在$Rt\\triangle ACB$和$Rt\\triangle CAD$中：<br>∵$\\angle ACB=\\angle CAD=90^{\\circ}$<br>∴$\\triangle ACB$和$\\triangle CAD$是直角三角形<br>在$Rt\\triangle ACB$和$Rt\\triangle CAD$<br>$\\begin{cases}AB=CD \\\\ AC=CA\\end{cases}$<br>∴ $Rt\\triangle ACB\\cong Rt\\triangle CAD (HL)$．<br>故选：C．"
   },
   {
     "id": "ch14_2_l5_b_q2",
@@ -110124,7 +110124,7 @@ window.QUESTION_BANK = [
       "D. 6"
     ],
     "answer": "A",
-    "analysis": "此题主要考查了三角形全等的判定和性质．根据“$HL$”可判定$\\triangle ABC\\cong \\triangle BAD$，利用全等三角形的性质即可求解．",
+    "analysis": "此题主要考查了三角形全等的判定和性质．根据“$HL$”可判定$\\triangle ABC\\cong \\triangle ABD$，利用全等三角形的性质即可求解．",
     "detail": "解：$\\because AC\\perp BC$，$AD\\perp BD$，<br>$\\therefore \\angle C=\\angle D=90^{\\circ}$，<br>在$Rt\\triangle ABC$和$Rt\\triangle ABD$中，<br>$\\begin{cases}AB=BA \\\\ AC=AD\\end{cases}$，<br>$\\therefore Rt\\triangle ABC\\cong Rt\\triangle ABD(HL)$，<br>∴$BD=BC=3$，<br>故选：A．"
   },
   {
@@ -110169,7 +110169,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查全等三角形的判定与性质，得到$Rt\\triangle BDE\\cong Rt\\triangle BDF$是解答本题的关键．<br>连接$BD$，证明$Rt\\triangle BDE\\cong Rt\\triangle BDF$，即可解决问题．",
-    "detail": "解：如图，连接$BD$，<br>∵$DE\\perp BE$，$DF\\perp BF$，<br>∴$\\angle E=\\angle F=90^{\\circ}$，<br>在$Rt\\triangle BDE$和$Rt\\triangle BDF$中，<br>$\\begin{cases}BD=BD \\\\ DE=DF\\end{cases}$，<br>∴$Rt\\triangle BDE\\cong Rt\\triangle BDF(HL)$，<br>∴$BE=BF=3$，<br>故选：C．<br><img src=\"assets/images/ch14_2_l5_b_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：C．"
+    "detail": "解：如图，连接$BD$，<br>∵$DE\\perp BE$，$DF\\perp BF$，<br>∴$\\angle E=\\angle F=90^{\\circ}$，<br>在$Rt\\triangle BDE$和$Rt\\triangle BDF$中，<br>$\\begin{cases}BD=BD \\\\ DE=DF\\end{cases}$，<br>∴$Rt\\triangle BDE\\cong Rt\\triangle BDF(HL)$，<br>∴$BE=BF=3$，<br><br><img src=\"assets/images/ch14_2_l5_b_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">故选：C．"
   },
   {
     "id": "ch14_2_l5_b_q7",
@@ -110252,7 +110252,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$HL$；=$BB'$",
     "analysis": "用数学方法解决生活中有关的实际问题，转化为全等三角形解决问题．",
-    "detail": "解：由题可知，$A'A\\perp AB$,$B'B\\perp AB$,$AB'=A'B$,<br>$\\therefore \\angle A'AB=\\angle B'BA=90^{\\circ}$,<br>在$Rt\\triangle AA'B$和$Rt\\triangle B'BA$中，<br>$\\begin{cases}AB'=A'B \\\\ AB=BA\\end{cases}$,<br>$\\therefore \\triangle AA'B\\cong \\triangle BB'A(HL)$,<br>$\\therefore AA'=BB'$故答案为：$HL$ ______ =$BB'$．"
+    "detail": "解：由题可知，$A'A\\perp AB$,$B'B\\perp AB$,$AB'=A'B$,<br>$\\therefore \\angle A'AB=\\angle B'BA=90^{\\circ}$,<br>在$Rt\\triangle AA'B$和$Rt\\triangle B'BA$中，<br>$\\begin{cases}AB'=A'B \\\\ AB=BA\\end{cases}$,<br>$\\therefore \\triangle AA'B\\cong \\triangle BB'A(HL)$,<br>$\\therefore AA'=BB'$．<br>故答案为：$HL$；$AA'=BB'$．"
   },
   {
     "id": "ch14_2_l5_b_q11",
@@ -110286,7 +110286,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$AD=EB$",
     "analysis": "本题主要考查了全等三角形的判定，根据题意可得已有一条直角边对应相等，要根据“$HL$”证明$Rt\\triangle ACD\\cong Rt\\triangle ECB$，则需要两个直角三角形的斜边对应相等，据此可得答案．",
-    "detail": "解：添加的条件为$AD=EB$，证明如下：<br>∵$CD\\perp AB$，<br>∴$\\angle ACD=\\angle CB=90^{\\circ}$，<br>又∵$AC=EC$，$AD=EB$，<br>∴$Rt\\triangle ACD\\cong Rt\\triangle ECB(HL)$，<br>故答案为：$AD=EB$．"
+    "detail": "解：添加的条件为$AD=EB$，证明如下：<br>∵$CD\\perp AB$，<br>∴$\\angle ACD=\\angle ECB=90^{\\circ}$，<br>又∵$AC=EC$，$AD=EB$，<br>∴$Rt\\triangle ACD\\cong Rt\\triangle ECB(HL)$，<br>故答案为：$AD=EB$．"
   },
   {
     "id": "ch14_2_l5_b_q13",
@@ -110539,7 +110539,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查了全等三角形的判定，根据全等三角形的判定方法即可解答，掌握全等三角形的判定方法是解题的关键．",
-    "detail": "证明：∵$\\angle A=\\angle D=90^{\\circ}$，<br>∴在$Rt\\triangle ABC$和$Rt\\triangle DEF$中，<br>$\\begin{cases}AC=DF \\\\ BC=EF\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle DEF(HL)$，<br>故选：A．"
+    "detail": "解：∵$\\angle A=\\angle D=90^{\\circ}$，<br>∴在$Rt\\triangle ABC$和$Rt\\triangle DEF$中，<br>$\\begin{cases}AC=DF \\\\ BC=EF\\end{cases}$，<br>∴$\\triangle ABC\\cong \\triangle DEF(HL)$，<br>故选：A．"
   },
   {
     "id": "ch14_2_l5_g_q4",
@@ -110718,7 +110718,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "用HL证全等（HL）",
     "chapter": "14.2 三角形全等的判定（第5课时）",
-    "stem": "如图，$MN$为一面垂直于地面$DN$的墙，梯子$AB$斜靠在墙面上，为了方便测量梯子顶部A距离地面的高度$AN$，小明设计的方案如下：①测量$BN$的长度；②使梯子缓慢下滑，使得$CN=BN$，标记此时梯子的底端点D；③此时的长度即为梯子顶部A距离地面的高度$AN$，这个设计方案的根据是 ______ ．<br><img src=\"assets/images/ch14_2_l5_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$MN$为一面垂直于地面$DN$的墙，梯子$AB$斜靠在墙面上，为了方便测量梯子顶部A距离地面的高度$AN$，小明设计的方案如下：①测量$BN$的长度；②使梯子缓慢下滑，使得$CN=BN$，标记此时梯子的底端点D；③此时$DN$的长度即为梯子顶部A距离地面的高度$AN$，这个设计方案的根据是 ______ ．<br><img src=\"assets/images/ch14_2_l5_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$HL$",
     "analysis": "本题考查了全等三角形的判定，分析题意，得出梯子长度不发生变化，即$AB=CD$，又因为$CN=BN$，$\\angle ANB=\\angle DNC=90^{\\circ}$，故$\\triangle ANB\\cong \\triangle DNC(HL)$，即可作答．",
@@ -110858,7 +110858,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "证明见解析",
     "analysis": "本题考查直角三角形全等的判定$(HL)$以及平行线的判定定理，关键是通过线段的和差关系得到全等所需的斜边相等，再利用全等三角形的性质得到对应角相等，进而推出内错角相等来证明两直线平行．",
-    "detail": "证明：∵$AC=BD$，<br>∴$AC+CD=BD+CD$，即$AD=BC$；<br>∵$\\angle E=\\angle F=90^{∘}$，<br>∴$\\triangle AED$和$\\triangle BFC$都是直角三角形；<br>在$Rt\\triangle AED$和$Rt\\triangle BFC$中，$\\begin{cases}AD=BC \\\\ AE=BF\\end{cases}$，<br>∴$Rt\\triangle AED≅Rt\\triangle BFC(HL)$；<br>∴$\\angle ADE=\\angle BCF$；<br>∵$\\angle ADE+\\angle EDC=180^{∘}$，$\\angle BCF+\\angle FCD=180^{∘}$，<br>∴$\\angle EDC=\\angle FCD$；<br>∴$DE\\parallel CF$．"
+    "detail": "证明：∵$AC=BD$，<br>∴$AC+CD=BD+CD$，即$AD=BC$；<br>∵$\\angle E=\\angle F=90^{\\circ}$，<br>∴$\\triangle AED$和$\\triangle BFC$都是直角三角形；<br>在$Rt\\triangle AED$和$Rt\\triangle BFC$中，$\\begin{cases}AD=BC \\\\ AE=BF\\end{cases}$，<br>∴$Rt\\triangle AED≅Rt\\triangle BFC(HL)$；<br>∴$\\angle ADE=\\angle BCF$；<br>∵$\\angle ADE+\\angle EDC=180^{\\circ}$，$\\angle BCF+\\angle FCD=180^{\\circ}$，<br>∴$\\angle EDC=\\angle FCD$；<br>∴$DE\\parallel CF$．"
   },
   {
     "id": "ch14_2_l5_g_q21",
@@ -110875,7 +110875,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）证明见解析<br>（2）证明见解析",
     "analysis": "本题考查了全等三角形的性质和判定，熟练掌握以上知识点是解题的关键．<br>（1）根据全等三角形的判定定理证明即可；<br>（2）根据全等三角形的性质证明即可．",
-    "detail": "（1）<br>证明：由题意可得：$\\angle BAD=\\angle ABD=45^{∘}$，<br>在$Rt\\triangle ADC$与$Rt\\triangle BDF$中，<br>$\\begin{cases}AC=BF \\\\ AD=BD\\end{cases}$<br>∴$Rt\\triangle ADC$≌$Rt\\triangle BDF(HL)$；<br>（2）<br>证明：∵$Rt\\triangle ADC$≌$Rt\\triangle BDF$；<br>∴$\\angle DBF=\\angle DAC$，<br>∵$\\angle C+\\angle DAC=90^{\\circ}$，<br>∴$\\angle DBF+\\angle C=90^{\\circ}$，<br>∴$\\angle BEC=180^{\\circ}-90^{\\circ}=90^{\\circ}$，<br>即$BE\\perp AC$．"
+    "detail": "（1）<br>证明：由题意可得：$\\angle BAD=\\angle ABD=45^{\\circ}$，<br>在$Rt\\triangle ADC$与$Rt\\triangle BDF$中，<br>$\\begin{cases}AC=BF \\\\ AD=BD\\end{cases}$<br>∴$Rt\\triangle ADC$≌$Rt\\triangle BDF(HL)$；<br>（2）<br>证明：∵$Rt\\triangle ADC$≌$Rt\\triangle BDF$；<br>∴$\\angle DBF=\\angle DAC$，<br>∵$\\angle C+\\angle DAC=90^{\\circ}$，<br>∴$\\angle DBF+\\angle C=90^{\\circ}$，<br>∴$\\angle BEC=180^{\\circ}-90^{\\circ}=90^{\\circ}$，<br>即$BE\\perp AC$．"
   },
   {
     "id": "ch14_2_l5_g_q22",
@@ -110953,7 +110953,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查直角三角形全等的判定条件，掌握直角三角形全等的判定条件是解答本题的关键．<br>根据直角三角形全等的判定条件逐个判断即可解答．",
-    "detail": "解： 根据直角三角形全等的判定条件“$HL$”，即斜边和一条直角边对应相等，<br>$\\therefore②AD=CE$和$④CD=BE$满足定理“$HL$”，<br>①满足AAS定理可证明$Rt\\triangle ADC\\cong Rt\\triangle CEB$<br>故选：C．"
+    "detail": "解：∵$\\angle D=\\angle E=\\angle ACB=90^{\\circ}$，∴$\\angle DAC+\\angle ACD=90^{\\circ}$，$\\angle ACD+\\angle BCE=90^{\\circ}$，∴$\\angle DAC=\\angle BCE$，同理$\\angle ACD=\\angle CBE$．<br>①若$\\angle ABC=45^{\\circ}$，结合$\\angle ACB=90^{\\circ}$得$\\triangle ABC$是等腰直角三角形，即$AC=BC$，再由$\\text{AAS}$可证$Rt\\triangle ADC\\cong Rt\\triangle CEB$；<br>②若$AD=CE$，结合$\\angle D=\\angle E=90^{\\circ}$、$\\angle DAC=\\angle BCE$，由$\\text{ASA}$可证$Rt\\triangle ADC\\cong Rt\\triangle CEB$；<br>③仅$AC=2AD$无法确定两三角形对应边相等，不能判定全等；<br>④若$CD=BE$，结合$\\angle D=\\angle E=90^{\\circ}$、$\\angle DAC=\\angle BCE$，由$\\text{AAS}$可证$Rt\\triangle ADC\\cong Rt\\triangle CEB$．<br>综上，①②④能保证全等．<br>故选：C．"
   },
   {
     "id": "ch14_2_l5_t_q3",
@@ -111058,8 +111058,8 @@ window.QUESTION_BANK = [
     "options": [
       "A. $AB=DE$，$AC=DF$",
       "B. $AC=DF$，$BC=EF$",
-      "C. ④①⑤②③",
-      "D. ①③④⑤②"
+      "C. $\\angle A=\\angle D$，$AB=DE$",
+      "D. $\\angle A=\\angle D$，$\\angle B=\\angle E$"
     ],
     "answer": "D",
     "analysis": "本题考查直角三角形全等的判定（$HL$、$SAS$、$AAS$ 等），三个角对应相等不能判定两个三角形全等，据此逐项判断即可．",
@@ -111173,9 +111173,9 @@ window.QUESTION_BANK = [
     "chapter": "14.2 三角形全等的判定（第5课时）",
     "stem": "如图，在$Rt\\triangle ABC$中，$\\angle C=90^{\\circ}$，$AC=12cm$，$BC=6cm$，一条线段$PQ=AB$，$P$、$Q$两点分别在$AC$和过点$A$且垂直于$AC$的射线$AX$上运动，要使$\\triangle ABC$和$\\triangle QPA$全等，则$AP$= ______ ；若$\\angle B=60^{\\circ}$，则$\\angle BAQ$= ______ ．<br><img src=\"assets/images/ch14_2_l5_t_q13_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "$BC$ 或 $AC$；$60^{\\circ}$",
+    "answer": "$6\\text{cm}$或$12\\text{cm}$；$60^{\\circ}$",
     "analysis": "本题考查了直角三角形的判定“如果两个直角三角形的斜边和一条直角边分别对应相等，则这两个直角三角形全等”，理解并掌握这个知识点是解题的关键，本题容易忽略两种情况，要注意分类讨论．<br>本题要使$\\triangle ABC$和$\\triangle QPA$全等，已知$\\angle C=\\angle PAQ=90^{\\circ}$和斜边$PQ=AB$，要想证明全等，还需要一个直角边相等条件，即$AP=AC$或$AP=BC$．当$\\angle B=60^{\\circ}$，根据$\\triangle ABC$内角和为$180^{\\circ}$，且$\\angle C=90^{\\circ}$，可求得$\\angle BAQ$．",
-    "detail": "解：当 $AP=AC$时，点$P$和点$C$重合，<br>在$Rt\\triangle ABC$和$Rt\\triangle PQA$中，<br>$\\begin{cases}AB=PQ \\\\ AC=PA\\end{cases}$，<br>∴$Rt\\triangle ABC≅Rt\\triangle PQA(HL)$．<br>当 $AP=BC$时，在$Rt\\triangle ABC$和$Rt\\triangle QPA$中，<br>$\\begin{cases}AB=PQ \\\\ CB=AP\\end{cases}$，<br>∴$Rt\\triangle ABC≅Rt\\triangle QPA(HL)$．<br>在$\\triangle ABC$中，<br>∵$\\angle B+\\angle C+\\angle BAC=180^{\\circ}$，$\\angle B=60^{\\circ}$，$\\angle C=90^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle B-\\angle C=180^{\\circ}-60^{\\circ}-90^{\\circ}=30^{\\circ}$，<br>∵$\\angle BAC+\\angle BAQ=\\angle CAQ=90^{\\circ}$，<br>∴$\\angle BAQ=90^{\\circ}-\\angle BAC=90^{\\circ}-30^{\\circ}=60^{\\circ}$，<br>故答案为：$BC$或$AC$；$60^{\\circ}$．"
+    "detail": "解：当 $AP=AC$时，点$P$和点$C$重合，<br>在$Rt\\triangle ABC$和$Rt\\triangle PQA$中，<br>$\\begin{cases}AB=PQ \\\\ AC=PA\\end{cases}$，<br>∴$Rt\\triangle ABC≅Rt\\triangle PQA(HL)$．<br>当 $AP=BC$时，在$Rt\\triangle ABC$和$Rt\\triangle QPA$中，<br>$\\begin{cases}AB=PQ \\\\ CB=AP\\end{cases}$，<br>∴$Rt\\triangle ABC≅Rt\\triangle QPA(HL)$．<br>在$\\triangle ABC$中，<br>∵$\\angle B+\\angle C+\\angle BAC=180^{\\circ}$，$\\angle B=60^{\\circ}$，$\\angle C=90^{\\circ}$，<br>∴$\\angle BAC=180^{\\circ}-\\angle B-\\angle C=180^{\\circ}-60^{\\circ}-90^{\\circ}=30^{\\circ}$，<br>∵$\\angle BAC+\\angle BAQ=\\angle CAQ=90^{\\circ}$，<br>∴$\\angle BAQ=90^{\\circ}-\\angle BAC=90^{\\circ}-30^{\\circ}=60^{\\circ}$，<br>∵$AC=12\\text{cm}$，$BC=6\\text{cm}$，∴$AP=6\\text{cm}$或$12\\text{cm}$．<br>故答案为：$6\\text{cm}$或$12\\text{cm}$；$60^{\\circ}$．"
   },
   {
     "id": "ch14_2_l5_t_q14",
@@ -111192,7 +111192,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "2",
     "analysis": "本题考查了全等三角形的判定与性质，利用直角三角形的特殊判定方法“$HL$”求解更加简便．根据垂直的定义可得$\\angle ADB=\\angle BEC=90^{\\circ}$，再根据同角的余角相等求出$\\angle A=\\angle CBE$，然后利用“$HL$”证明$\\triangle ABD$和$\\triangle BCE$全等，根据全等三角形对应边相等可得$DB=EC=2$，$AD=BE=4$即可解决问题．",
-    "detail": "解：$\\because AD\\perp BP$，$CE\\perp PB$，<br>$\\therefore \\angle ADB=\\angle BEC=90^{\\circ}$，<br>在$Rt\\triangle ABD$和$Rt\\triangle BCE$中，<br>$\\begin{cases}AB=BC \\\\ BE=AD\\end{cases}$，<br>$\\therefore Rt\\triangle ABD\\cong Rt\\triangle BCE(HL)$，<br>$\\therefore AD=BE=4$，$DB=EC=2$，<br>$\\therefore DE=BE=BD=4-2=2$，<br>故答案为：2．"
+    "detail": "解：∵$AD\\perp BP$，$CE\\perp PB$，∴$\\angle ADB=\\angle BEC=90^{\\circ}$．<br>∵$\\angle ABC=90^{\\circ}$，∴$\\angle ABD+\\angle CBE=90^{\\circ}$，又$\\angle ABD+\\angle BAD=90^{\\circ}$，∴$\\angle BAD=\\angle CBE$．<br>在$\\triangle ABD$和$\\triangle BCE$中，$\\begin{cases}\\angle ADB=\\angle BEC=90^{\\circ} \\\\ \\angle BAD=\\angle CBE \\\\ AB=BC\\end{cases}$，<br>∴$\\triangle ABD\\cong \\triangle BCE(\\text{AAS})$，<br>∴$BE=AD=4$，$BD=CE=2$，<br>∴$DE=BE-BD=4-2=2$．<br>故答案为：2．"
   },
   {
     "id": "ch14_2_l5_t_q15",
@@ -111208,7 +111208,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$Rt\\triangle ABC$中，$\\angle C=90^{\\circ}$，$AC=12$，$BC=7$，一条线段$PQ=AB$，$P$、$Q$两点分别在$AC$和过点$A$且垂直于$AC$的射线$AX$上运动，要使$\\triangle ABC$和$\\triangle QPA$全等，则$AP$= ______ ．<br><img src=\"assets/images/ch14_2_l5_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$7$或$12$",
-    "analysis": "本题考查三角形全等的判定方法和全等三角形的性质，分类讨论是解题的关键；分情况讨论：①$Rt\\triangle APQ\\cong Rt\\triangle CBA$，此时$AP=BC=7$，可据此求出$P$点的位置．②$Rt\\triangle QAP\\cong Rt\\triangle BA$，此时$AP=AC=12$，$P$、$C$重合．",
+    "analysis": "本题考查三角形全等的判定方法和全等三角形的性质，分类讨论是解题的关键；分情况讨论：①$Rt\\triangle APQ\\cong Rt\\triangle CBA$，此时$AP=BC=7$，可据此求出$P$点的位置．②$Rt\\triangle QAP\\cong Rt\\triangle BCA$，此时$AP=AC=12$，$P$、$C$重合．",
     "detail": "解：①当$AP=CB$时，<br>$\\because \\angle C=\\angle QAP=90^{\\circ}$，<br>在$Rt\\triangle ABC$与$Rt\\triangle QPA$中，<br>$\\begin{cases}AP=CB \\\\ AB=QP\\end{cases}$<br>$\\therefore Rt\\triangle ABC\\cong Rt\\triangle QPA(HL)$，<br>即$AP=BC=7$；<br>②当$P$运动到与$C$点重合时，$AP=AC$，<br>在$Rt\\triangle ABC$与$Rt\\triangle QPA$中，<br>$\\begin{cases}AP=AC \\\\ AB=QP\\end{cases}$<br>$\\therefore Rt\\triangle QAP\\cong Rt\\triangle BCA(HL)$，<br>即$AP=AC=12$，<br>$\\therefore$当点$P$与点$C$重合时，$\\triangle ABC$才能和$\\triangle APQ$全等．<br>综上所述，$AP=7$或$12$．<br>故答案为：$7$或$12$．"
   },
   {
@@ -111344,8 +111344,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$\\angle C=90^{\\circ}$，$AD$平分$\\angle BAC$，$DE\\perp AB$于点E，点F在$AC$上且满足$FD=BD$．<br><img src=\"assets/images/ch14_2_l5_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$\\triangle ACD\\cong \\triangle AED$；<br>（2）求证：$CF=EB$；<br>（3）若$AE=9$，$CD=6$，求四边形$AFDB$的面积．",
     "options": [],
     "answer": "（1）证明见解析<br>（2）证明见解析<br>（3）54",
-    "analysis": "（1）利用$AAS$证明$\\triangle ACD\\cong \\triangle AED$；<br>（2）$\\triangle ACD\\cong \\triangle AED$得到$DC=DE$，再利用$HL$证明$Rt\\triangle CDF\\cong Rt\\triangle EDB$可证明$CF=EB$；<br>（3）由全等三角形的性质得到$AC=AE=9$，$S_{\\triangle EDB}=S_{\\triangle CDE}$，则可证明$S_{四边形ABDF}=S_{四边形ACDE}=S_{\\triangle ACD}+S_{\\triangle AED}$，据此计算求解即可．",
-    "detail": "（1）<br>证明：∵$AD$平分$\\angle BAC$，<br>∴$\\angle CAD=\\angle BAD$<br>∵$\\angle C=90^{\\circ}$，$DE\\perp AB$，<br>∴$\\angle ACD=\\angle AED=90^{\\circ}$，<br>∵$AD=AD$，<br>∴$\\triangle ACD\\cong \\triangle AED(AAS)$，<br>（2）<br>证明：∵$\\triangle ACD\\cong \\triangle AED(AAS)$，<br>∴$DC=DE$，<br>∵$BD=DF$，<br>∴$Rt\\triangle CDF\\cong Rt\\triangle EDB(HL)$，<br>∴$CF=EB$；<br>（3）解：∵$\\triangle ACD\\cong \\triangle AED$，<br>∴$AC=AE=9$；<br>∵$Rt\\triangle CDF\\cong Rt\\triangle EDB$，<br>∴$S_{\\triangle EDB}=S_{\\triangle CDE}$，<br>∴$S_{四边形ABDF}=S_{四边形AEDF}+S_{\\triangle EDB}=S_{四边形AEDF}+S_{\\triangle CDF}=S_{四边形ACDE}$，<br>∴$S_{四边形ABDF}=S_{四边形ACDE}=S_{\\triangle ACD}+S_{\\triangle AED}=\\frac{1}{2}\\times 9\\times 6+\\frac{1}{2}\\times 9\\times 6=54$．"
+    "analysis": "（1）利用$AAS$证明$\\triangle ACD\\cong \\triangle AED$；<br>（2）$\\triangle ACD\\cong \\triangle AED$得到$DC=DE$，再利用$HL$证明$Rt\\triangle CDF\\cong Rt\\triangle EDB$可证明$CF=EB$；<br>（3）由全等三角形的性质得到$AC=AE=9$，$S_{\\triangle EDB}=S_{\\triangle CDF}$，则可证明$S_{四边形ABDF}=S_{四边形ACDE}=S_{\\triangle ACD}+S_{\\triangle AED}$，据此计算求解即可．",
+    "detail": "（1）<br>证明：∵$AD$平分$\\angle BAC$，<br>∴$\\angle CAD=\\angle BAD$<br>∵$\\angle C=90^{\\circ}$，$DE\\perp AB$，<br>∴$\\angle ACD=\\angle AED=90^{\\circ}$，<br>∵$AD=AD$，<br>∴$\\triangle ACD\\cong \\triangle AED(AAS)$，<br>（2）<br>证明：∵$\\triangle ACD\\cong \\triangle AED(AAS)$，<br>∴$DC=DE$，<br>∵$BD=DF$，<br>∴$Rt\\triangle CDF\\cong Rt\\triangle EDB(HL)$，<br>∴$CF=EB$；<br>（3）解：∵$\\triangle ACD\\cong \\triangle AED$，<br>∴$AC=AE=9$；<br>∵$Rt\\triangle CDF\\cong Rt\\triangle EDB$，<br>∴$S_{\\triangle EDB}=S_{\\triangle CDF}$，<br>∴$S_{四边形ABDF}=S_{四边形AEDF}+S_{\\triangle EDB}=S_{四边形AEDF}+S_{\\triangle CDF}=S_{四边形ACDE}$，<br>∴$S_{四边形ABDF}=S_{四边形ACDE}=S_{\\triangle ACD}+S_{\\triangle AED}=\\frac{1}{2}\\times 9\\times 6+\\frac{1}{2}\\times 9\\times 6=54$．"
   },
   {
     "id": "ch14_3_l1_b_q1",
@@ -111402,7 +111402,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "根据平行线的性质求角的度数、三角形角平分线的定义、作角平分线(尺规作图)、三角形内角和定理的应用",
     "chapter": "14.3 角的平分线（第1课时）",
-    "stem": "如图，直线$a\\parallel b$，直线$c$分别交$a$，$b$于点$A$，$B$．以点$A$为圆心，以适当长为半径作弧，分别交$a$，$c$于点$M$，$N$；再分别以点$M$，$N$为圆心，以大于$MN$的长为半径作弧，两弧在$\\angle MAN$的内部交于点$C$；作射线$AC$交$b$于点$D$．若$\\angle ABD=54^{\\circ}$，则$\\angle ADB$的度数是（　　）<br><img src=\"assets/images/ch14_3_l1_b_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，直线$a\\parallel b$，直线$c$分别交$a$，$b$于点$A$，$B$．以点$A$为圆心，以适当长为半径作弧，分别交$a$，$c$于点$M$，$N$；再分别以点$M$，$N$为圆心，以大于$\\frac{1}{2}MN$的长为半径作弧，两弧在$\\angle MAN$的内部交于点$C$；作射线$AC$交$b$于点$D$．若$\\angle ABD=54^{\\circ}$，则$\\angle ADB$的度数是（　　）<br><img src=\"assets/images/ch14_3_l1_b_q3_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. $36^{\\circ}$",
       "B. $54^{\\circ}$",
@@ -111445,7 +111445,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$110^{\\circ}$",
     "analysis": "本题考查了尺规作角平分线，三角形内角和定理，解题的关键是掌握以上知识点．<br>首先由三角形内角和定理求出$\\angle ABC$，然后由尺规作图得到$\\angle CBD=\\frac{1}{2}\\angle ABC=30^{\\circ}$，进而求解即可．",
-    "detail": "在$\\triangle ABC$中，$\\angle A=80^{\\circ}$，$\\angle C=40^{\\circ}$，<br>∴$\\angle ABC=180^{\\circ}-\\angle A-\\angle C=60^{\\circ}$，<br>由作图方法知$BD$平分$\\angle ABC$，<br>∴$\\angle CBD=\\frac{1}{2}\\angle ABC=30^{\\circ}$，<br>∴$\\angle BDC=180^{\\circ}-\\angle CBD-\\angle C=110^{\\circ}$．<br>故答案为：$110^{\\circ}$．"
+    "detail": "解：在$\\triangle ABC$中，$\\angle A=80^{\\circ}$，$\\angle C=40^{\\circ}$，<br>∴$\\angle ABC=180^{\\circ}-\\angle A-\\angle C=60^{\\circ}$，<br>由作图方法知$BD$平分$\\angle ABC$，<br>∴$\\angle CBD=\\frac{1}{2}\\angle ABC=30^{\\circ}$，<br>∴$\\angle BDC=180^{\\circ}-\\angle CBD-\\angle C=110^{\\circ}$．<br>故答案为：$110^{\\circ}$．"
   },
   {
     "id": "ch14_3_l1_b_q6",
@@ -111479,7 +111479,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "作出$\\angle ABC$的角平分线即可．",
-    "detail": "如图，点$D$即为所求．<br><img src=\"assets/images/ch14_3_l1_b_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "解：如图，点$D$即为所求．<br><img src=\"assets/images/ch14_3_l1_b_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_3_l1_b_q8",
@@ -111803,7 +111803,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "本题考查尺规作图——作角平分线．根据作图痕迹可知射线$OC$是$\\angle MON$的平分线，利用角平分线的定义即可求解．",
-    "detail": "解：由作图痕迹可知，射线$OC$是$\\angle MON$的平分线，<br>$\\therefore \\angle AOC=\\frac{1}{2}\\angle MON$．<br>$\\because \\angle MON=100^{∘}$，<br>$\\therefore \\angle AOC=\\frac{1}{2}\\times 100^{∘}=50^{∘}$．<br>故选：A．"
+    "detail": "解：由作图痕迹可知，射线$OC$是$\\angle MON$的平分线，<br>$\\therefore \\angle AOC=\\frac{1}{2}\\angle MON$．<br>$\\because \\angle MON=100^{\\circ}$，<br>$\\therefore \\angle AOC=\\frac{1}{2}\\times 100^{\\circ}=50^{\\circ}$．<br>故选：A．"
   },
   {
     "id": "ch14_3_l1_g_q2",
@@ -111898,7 +111898,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "15",
     "analysis": "本题主要考查作图-基本作图、角平分线的性质等知识点，熟练掌握角平分线的性质是解题的关键．过点G作$GH\\perp AB$于点H，由作图可得，$AF$为$\\angle BAC$的平分线，由角平分线的性质可得$CG=GH=3$，再利用三角形的面积公式求解即可．",
-    "detail": "解：如图：过点G作$GH\\perp AB$于点H，<br><img src=\"assets/images/ch14_3_l1_g_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由作图可得，$AF$为$\\angle BAC$的平分线，<br>∵$\\angle C=90^{\\circ}$，<br>∴$CG=GH=3$，<br>∴$\\triangle ABG$的面积为=$\\frac{1}{2}AB\\cdot GH=\\frac{1}{2}\\times 10\\times 3=15$．<br>故答案为：15．"
+    "detail": "解：如图：过点G作$GH\\perp AB$于点H，<br><img src=\"assets/images/ch14_3_l1_g_q6_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>由作图可得，$AF$为$\\angle BAC$的平分线，<br>∵$\\angle C=90^{\\circ}$，<br>∴$CG=GH=3$，<br>∴$\\triangle ABG$的面积为$\\frac{1}{2}AB\\cdot GH=\\frac{1}{2}\\times 10\\times 3=15$．<br>故答案为：15．"
   },
   {
     "id": "ch14_3_l1_g_q7",
@@ -111915,7 +111915,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "作一个角的角平分线：先以角的顶点为圆心，任意长为半径画弧，交角的两边于两点；再分别以这两个交点为圆心，大于两交点距离一半的长度为半径画弧，在这个角的内部两弧相交于一点；最后过角的顶点和这个交点作射线，这条射线就是角的平分线．",
-    "detail": "如图所示：<br><img src=\"assets/images/ch14_3_l1_g_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">．"
+    "detail": "解：如图所示：<br><img src=\"assets/images/ch14_3_l1_g_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">．"
   },
   {
     "id": "ch14_3_l1_g_q8",
@@ -111948,7 +111948,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$\\angle BAC=60^{\\circ}$，$\\angle B=45^{\\circ}$．<br><img src=\"assets/images/ch14_3_l1_g_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）画出$\\triangle ABC$的角平分线$AD$；<br>（2）求$\\angle ADB$的度数．",
     "options": [],
     "answer": "（1）作图见解析<br>（2）$105^{\\circ}$",
-    "analysis": "1）根据尺规作角平分线的方法作图即可；<br>（2）根据角平分线的定义，求出$\\angle BAD$的度数，再根据三角形的内角和定理，进行求解即可.",
+    "analysis": "（1）根据尺规作角平分线的方法作图即可；<br>（2）根据角平分线的定义，求出$\\angle BAD$的度数，再根据三角形的内角和定理，进行求解即可.",
     "detail": "（1）<br>由题意，画图如下：<br><img src=\"assets/images/ch14_3_l1_g_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）解：∵$\\angle BAC=60^{\\circ}$，$\\angle B=45^{\\circ}$，$AD$为$\\triangle ABC$的角平分线，<br>∴$\\angle BAD=\\frac{1}{2}\\angle BAC=30^{\\circ}$，<br>∴$\\angle ADB=180^{\\circ}-45^{\\circ}-30^{\\circ}=105^{\\circ}$．"
   },
   {
@@ -112059,7 +112059,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "本题考查角平分线的性质，等高的三角形，能够熟练运用角平分线的性质是解决本题的关键．过P点作$PD\\perp AB$于D，$PE\\perp BC$于E，$PF\\perp AC$于F，根据角平分线的性质可知三个三角形的高相等，故底之比等于面积之比，由此可得答案．",
-    "detail": "解：过P点作$PD\\perp AB$于D，$PE\\perp BC$于E，$PF\\perp AC$于F，如图，<br><img src=\"assets/images/ch14_3_l1_g_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>设$\\triangle PAB$、$\\triangle PBC$、$\\triangle PAC$的面积分别为$S_{1}$、$S_{2}$、$S_{3}$，<br>∵$\\angle CAB$和$\\angle CBA$ 的角平分线交于点P，<br>∴$PD=PF$，$PD=PE$（角平分线的性质），<br>∴$PD=PE=PF$，<br>设$PD=PE=PF=t$，<br>∵根据三角形的面积公式得，<br>$S_{1}=\\frac{1}{2}PD\\cdot AB=\\frac{t}{2}\\cdot AB$,<br>$S_{2}=\\frac{1}{2}PE\\cdot BC=\\frac{t}{2}\\cdot BC$，<br>$S_{3}=\\frac{1}{2}PF\\cdot AC=\\frac{t}{2}\\cdot AC$，<br>$AB:BC:AC=5:4:3$，<br>∴$\\triangle PAB$、$\\triangle PBC$、$\\triangle PAC$的面积之比为$5:4:3$．故选：B．"
+    "detail": "解：过P点作$PD\\perp AB$于D，$PE\\perp BC$于E，$PF\\perp AC$于F，如图，<br><img src=\"assets/images/ch14_3_l1_g_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>设$\\triangle PAB$、$\\triangle PBC$、$\\triangle PAC$的面积分别为$S_{1}$、$S_{2}$、$S_{3}$，<br>∵$\\angle CAB$和$\\angle CBA$ 的角平分线交于点P，<br>∴$PD=PF$，$PD=PE$（角平分线的性质），<br>∴$PD=PE=PF$，<br>设$PD=PE=PF=t$，<br>根据三角形的面积公式得，<br>$S_{1}=\\frac{1}{2}PD\\cdot AB=\\frac{t}{2}\\cdot AB$,<br>$S_{2}=\\frac{1}{2}PE\\cdot BC=\\frac{t}{2}\\cdot BC$，<br>$S_{3}=\\frac{1}{2}PF\\cdot AC=\\frac{t}{2}\\cdot AC$，<br>$AB:BC:AC=5:4:3$，<br>∴$\\triangle PAB$、$\\triangle PBC$、$\\triangle PAC$的面积之比为$5:4:3$．故选：B．"
   },
   {
     "id": "ch14_3_l1_g_q15",
@@ -112081,7 +112081,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "B",
     "analysis": "根据角平分线上的点到两边的距离相等即可求解．",
-    "detail": "∵$AD$平分$\\angle BAC$，$\\angle ABC=90^{\\circ}$，$DE\\perp AC$，<br>∴$BD=DE$．故选：B．"
+    "detail": "解：∵$AD$平分$\\angle BAC$，$\\angle ABC=90^{\\circ}$，$DE\\perp AC$，<br>∴$BD=DE$．故选：B．"
   },
   {
     "id": "ch14_3_l1_g_q16",
@@ -112128,7 +112128,7 @@ window.QUESTION_BANK = [
     "difficulty": "较易",
     "knowledge": "角平分线的性质定理",
     "chapter": "14.3 角的平分线（第1课时）",
-    "stem": "如图，$\\triangle ABC$的两个外角的平分线$AD$，$CE$相交于点$O$，连接$OB$若点$O$到$BC$的距离为7，$AB=8$，则$\\triangle ABO$的面积为 ______ ．<br><img src=\"assets/images/ch14_3_l1_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，$\\triangle ABC$的两个外角的平分线$AD$，$CE$相交于点$O$，连接$OB$，若点$O$到$BC$的距离为7，$AB=8$，则$\\triangle ABO$的面积为 ______ ．<br><img src=\"assets/images/ch14_3_l1_g_q18_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "28",
     "analysis": "根据角平分线的性质定理，推出点$O$到$AB$的距离，再根据三角形的面积公式进行求解即可.",
@@ -112295,7 +112295,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$45^{\\circ}$",
     "analysis": "本题主要考查了角平分线的尺规作图，角平分线的定义，三角形外角的性质，根据作图方法可得$BP$平分$\\angle ABN$，据此求出$\\angle PBN$，根据$OG$平分$\\angle MON$求出$\\angle BOG$，进而利用$\\angle PBN=\\angle POB+\\angle OPB$即可求出答案．",
-    "detail": "解：由作图方法可得$BP$平分$\\angle ABN$<br>$\\therefore \\angle PBN=\\frac{1}{2}\\angle ABN=\\frac{1}{2}\\times 140^{\\circ}=70^{\\circ}$，<br>∵$OG$平分$\\angle MON$，<br>∴$\\angle POB=\\frac{1}{2}\\angle MON=\\frac{1}{2}\\times 50^{\\circ}=25^{\\circ}$<br>$\\because \\angle PBN=\\angle POB+\\angle OPB$，<br>$\\therefore \\angle OPB=\\angle POB-\\angle PBN=70^{\\circ}-25^{\\circ}=45^{\\circ}$，<br>故答案为：$45^{\\circ}$．"
+    "detail": "解：由作图方法可得$BP$平分$\\angle ABN$<br>$\\therefore \\angle PBN=\\frac{1}{2}\\angle ABN=\\frac{1}{2}\\times 140^{\\circ}=70^{\\circ}$，<br>∵$OG$平分$\\angle MON$，<br>∴$\\angle POB=\\frac{1}{2}\\angle MON=\\frac{1}{2}\\times 50^{\\circ}=25^{\\circ}$<br>$\\because \\angle PBN=\\angle POB+\\angle OPB$，<br>$\\therefore \\angle OPB=\\angle PBN-\\angle POB=70^{\\circ}-25^{\\circ}=45^{\\circ}$，<br>故答案为：$45^{\\circ}$．"
   },
   {
     "id": "ch14_3_l1_t_q5",
@@ -112303,8 +112303,8 @@ window.QUESTION_BANK = [
     "origNumber": 5,
     "sectionNumber": 51,
     "grade": "初二",
-    "type": "calc",
-    "typeName": "解答题",
+    "type": "blank",
+    "typeName": "填空题",
     "difficulty": "较易",
     "knowledge": "全等的性质和SSS综合（SSS）、作角平分线(尺规作图)",
     "chapter": "14.3 角的平分线（第1课时）",
@@ -112361,9 +112361,9 @@ window.QUESTION_BANK = [
     "chapter": "14.3 角的平分线（第1课时）",
     "stem": "如图，在$\\triangle ABC$中，$\\angle B=60^{\\circ},\\angle C=40^{\\circ},AD\\perp BC$，垂足为点$D$．<br><img src=\"assets/images/ch14_3_l1_t_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）尺规作图：（保留作图痕迹，不写作法）<br>①在$AC$上截取$AE=AB$；<br>②作$\\angle BAC$的平分线，交$BC$于点$M$，在$BC$下方的射线$AM$上任取一点$N$，连接$BN,EN$；<br>（2）求证：$BN=EN$；<br>（3）求$\\angle DAM$的度数．",
     "options": [],
-    "answer": "（1）①<img src=\"assets/images/ch14_3_l1_t_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">；②<img src=\"assets/images/ch14_3_l1_t_q8_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）证明见解析<br>（3）$10^{\\circ}$",
+    "answer": "（1）作图见解析<br>（2）证明见解析<br>（3）$10^{\\circ}$",
     "analysis": "（1）①以点A为圆心，$AB$的长为半径画弧，交$AC$于点E，则点E即为所求；②根据角平分线的尺规作图方法以及题意作图即可；<br>（2）证明$\\triangle ABN\\cong \\triangle AEN(SAS)$，即可证明$BN=EN$；<br>（3）由三角形内角和定理和角平分线的定义可求出$\\angle CAM$的度数，再由垂线的定义和三角形内角和定理求出$\\angle CAD$的度数即可得到答案．",
-    "detail": "（1）①略；<br>②略；<br>（2）证明：∵$AN$平分$\\angle BAC$，<br>∴$\\angle BAN=\\angle EAN$，<br>又∵$AB=AE,AN=AN$，<br>∴$\\triangle ABN\\cong \\triangle AEN(SAS)$，<br>∴$BN=EN$；<br>（3）解：∵$\\angle B=60^{\\circ},\\angle C=40^{\\circ},\\angle BAC+\\angle B+\\angle C=180^{\\circ}$，<br>∴$\\angle BAC=80^{\\circ}$，<br>∵$AM$平分$\\angle BAC$，<br>∴$\\angle CAM=\\frac{1}{2}\\angle BAC=40^{\\circ}$，<br>∵$AD\\perp BC$，<br>∴$\\angle ADC=90^{\\circ}$，<br>∴$\\angle CAD=180^{\\circ}-\\angle C-\\angle ADC=50^{\\circ}$，<br>∴$\\angle DAM=\\angle CAD-\\angle CAM=10^{\\circ}$．"
+    "detail": "（1）解：①<img src=\"assets/images/ch14_3_l1_t_q8_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">；②<img src=\"assets/images/ch14_3_l1_t_q8_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">；<br>（2）证明：∵$AN$平分$\\angle BAC$，<br>∴$\\angle BAN=\\angle EAN$，<br>又∵$AB=AE,AN=AN$，<br>∴$\\triangle ABN\\cong \\triangle AEN(SAS)$，<br>∴$BN=EN$；<br>（3）解：∵$\\angle B=60^{\\circ},\\angle C=40^{\\circ},\\angle BAC+\\angle B+\\angle C=180^{\\circ}$，<br>∴$\\angle BAC=80^{\\circ}$，<br>∵$AM$平分$\\angle BAC$，<br>∴$\\angle CAM=\\frac{1}{2}\\angle BAC=40^{\\circ}$，<br>∵$AD\\perp BC$，<br>∴$\\angle ADC=90^{\\circ}$，<br>∴$\\angle CAD=180^{\\circ}-\\angle C-\\angle ADC=50^{\\circ}$，<br>∴$\\angle DAM=\\angle CAD-\\angle CAM=10^{\\circ}$．"
   },
   {
     "id": "ch14_3_l1_t_q9",
@@ -112446,7 +112446,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "A",
     "analysis": "过点$D$作$DH\\perp AC$，利用角平分线的性质，证得$\\triangle ADF\\cong \\triangle ADH$和$Rt\\triangle DEF\\cong Rt\\triangle DGH$，根据等量代换进行求解．",
-    "detail": "解：如图所示，过点$D$作$DH\\perp AC$交$AC$于点$H$，<br><img src=\"assets/images/ch14_3_l1_t_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$AD$平分$\\angle BAC$，$DF\\perp AB$，$DH\\perp AC$，<br>∴$\\angle FAD=\\angle HAD,\\angle AFD=\\angle AHD=90^{\\circ}$，<br>在$\\triangle ADF$和$\\triangle ADH$中，$\\begin{cases}\\angle AFD=\\angle AHD \\\\ \\angle FAD=\\angle HAD \\\\ AD=AD\\end{cases}$，<br>∴$\\triangle ADF\\cong \\triangle ADH(AAS)$，<br>∴$S_{\\triangle ADF}=S_{\\triangle ADH}$，<br>∵$AD$平分$\\angle BAC$，$DF\\perp AB$，$DH\\perp AC$，<br>∴$DF=DH$，<br>在$Rt\\triangle DEF$和$Rt\\triangle DHG$中，$\\begin{cases}DE=DG \\\\ DF=DH\\end{cases}$，<br>∴$Rt\\triangle DEF\\cong Rt\\triangle DGH(HL)$，<br>∴$S_{\\triangle DEF}=S_{\\triangle DHG}$，，<br>∵$S_{\\triangle AED}=S_{\\triangle ADF}-S_{\\triangle DEF}=16,S_{\\triangle ADG}=S_{\\triangle ADH}+S_{\\triangle DGH}=24$，<br>∴$S_{\\triangle ADF}-S_{\\triangle DEF}=16,S_{\\triangle ADG}=S_{\\triangle ADF}+S_{\\triangle DEF}=24$，<br>解得$S_{\\triangle DEF}=4$．故选：A．"
+    "detail": "解：如图所示，过点$D$作$DH\\perp AC$交$AC$于点$H$，<br><img src=\"assets/images/ch14_3_l1_t_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$AD$平分$\\angle BAC$，$DF\\perp AB$，$DH\\perp AC$，<br>∴$\\angle FAD=\\angle HAD,\\angle AFD=\\angle AHD=90^{\\circ}$，<br>在$\\triangle ADF$和$\\triangle ADH$中，$\\begin{cases}\\angle AFD=\\angle AHD \\\\ \\angle FAD=\\angle HAD \\\\ AD=AD\\end{cases}$，<br>∴$\\triangle ADF\\cong \\triangle ADH(AAS)$，<br>∴$S_{\\triangle ADF}=S_{\\triangle ADH}$，<br>∵$AD$平分$\\angle BAC$，$DF\\perp AB$，$DH\\perp AC$，<br>∴$DF=DH$，<br>在$Rt\\triangle DEF$和$Rt\\triangle DHG$中，$\\begin{cases}DE=DG \\\\ DF=DH\\end{cases}$，<br>∴$Rt\\triangle DEF\\cong Rt\\triangle DGH(HL)$，<br>∴$S_{\\triangle DEF}=S_{\\triangle DHG}$，<br>∵$S_{\\triangle AED}=S_{\\triangle ADF}-S_{\\triangle DEF}=16,S_{\\triangle ADG}=S_{\\triangle ADH}+S_{\\triangle DGH}=24$，<br>∴$S_{\\triangle ADF}-S_{\\triangle DEF}=16,S_{\\triangle ADG}=S_{\\triangle ADF}+S_{\\triangle DEF}=24$，<br>解得$S_{\\triangle DEF}=4$．故选：A．"
   },
   {
     "id": "ch14_3_l1_t_q13",
@@ -112467,7 +112467,7 @@ window.QUESTION_BANK = [
       "D. $2:3$"
     ],
     "answer": "A",
-    "analysis": "根据三角形的中位线平分面积，得到$S_{\\triangle DEC}=S_{\\triangle DEA}=\\frac{1}{2}S_{\\triangle ADC}$，根据角平分线的性质得到$S_{\\triangle ABD}:S_{\\triangle ADC}=\\frac{AB}{AC}=\\frac{5}{6}$，综合可得结果．",
+    "analysis": "根据三角形的中线平分面积，得到$S_{\\triangle DEC}=S_{\\triangle DEA}=\\frac{1}{2}S_{\\triangle ADC}$，根据角平分线的性质得到$S_{\\triangle ABD}:S_{\\triangle ADC}=\\frac{AB}{AC}=\\frac{5}{6}$，综合可得结果．",
     "detail": "解：$\\because$点$E$是$AC$边上的中点，<br>$\\therefore S_{\\triangle DEC}=S_{\\triangle DEA}=\\frac{1}{2}S_{\\triangle ADC}$，<br>$\\because AD$是$\\triangle ABC$的角平分线，<br>$\\therefore$点$D$到$AB$、$AC$的距离相等，设点$D$到$AB$、$AC$的距离为$h$，<br>则$S_{\\triangle ABD}:S_{\\triangle ADC}=\\frac{\\frac{1}{2}AB\\cdot h}{\\frac{1}{2}AC\\cdot h}=\\frac{AB}{AC}=\\frac{5}{6}$，<br>又$S_{\\triangle ADC}=2S_{\\triangle DEC}$，<br>$\\therefore S_{\\triangle ABD}:S_{\\triangle DEC}=5:3$．故选：A．"
   },
   {
@@ -112489,7 +112489,7 @@ window.QUESTION_BANK = [
       "D. 15"
     ],
     "answer": "D",
-    "analysis": "因为$BD$是$\\angle ABC$的角平分线，所以可根据角平分线的性质，得到点$D$到$AB$、$BC$的距离相等，即$\\triangle ABD$和$\\triangle BCD$的高相等；因为两个三角形高相等，所以面积比等于对应底$AB$和$BC$的长度比，结合已知$BC$与$AB$的比例，可得到$\\triangle ABD$和$\\triangle BCD$的面积比；因为$\\triangle ABC$的面积是$\\triangle ABD$和$\\triangle ABD$的面积之和，所以结合总面积和两个三角形的面积比，可求出$\\triangle BCD$的面积．",
+    "analysis": "因为$BD$是$\\angle ABC$的角平分线，所以可根据角平分线的性质，得到点$D$到$AB$、$BC$的距离相等，即$\\triangle ABD$和$\\triangle BCD$的高相等；因为两个三角形高相等，所以面积比等于对应底$AB$和$BC$的长度比，结合已知$BC$与$AB$的比例，可得到$\\triangle ABD$和$\\triangle BCD$的面积比；因为$\\triangle ABC$的面积是$\\triangle ABD$和$\\triangle BCD$的面积之和，所以结合总面积和两个三角形的面积比，可求出$\\triangle BCD$的面积．",
     "detail": "解：过点$D$作$DE\\perp AB,DF\\perp BC$，<br><img src=\"assets/images/ch14_3_l1_t_q14_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$BD$平分$\\angle ABC$，<br>∴$DE=DF$，<br>∵$BC=\\frac{3}{2}AB$，<br>即$\\frac{AB}{BC}=\\frac{2}{3}$ ，<br>∴$\\frac{S_{\\triangle ABD}}{S_{\\triangle BCD}}=\\frac{\\frac{1}{2}\\times AB\\times DE}{\\frac{1}{2}\\times BC\\times DF}=\\frac{AB}{BC}=\\frac{2}{3}$，<br>∴$S_{\\triangle ABD}=\\frac{2}{3}S_{\\triangle BCD}$，<br>又∵$\\triangle ABC$的总面积$25$，<br>∴$S_{\\triangle ABC}=S_{\\triangle ABD}+S_{\\triangle BCD}=25$，<br>∴$\\frac{2}{3}S_{\\triangle BCD}+S_{\\triangle BCD}=25$，<br>解得$S_{\\triangle BCD}=15$．故选：D．"
   },
   {
@@ -112503,7 +112503,7 @@ window.QUESTION_BANK = [
     "difficulty": "较难",
     "knowledge": "用SAS间接证明三角形全等（SAS）、全等的性质和ASA（AAS）综合（ASA或者AAS）、角平分线的性质定理、三角形的外角的定义及性质、与角平分线有关的三角形内角和问题",
     "chapter": "14.3 角的平分线（第1课时）",
-    "stem": "如图，在$\\triangle ABC$中，$\\angle BAC$和$\\angle ABC$的平分线$AE,BF$相交于点O，过点O作$OD\\perp BC$于D，下列三个结论：①$\\angle AOB=90^{\\circ}+\\frac{1}{2}\\angle C$；②当$\\angle C=60^{\\circ}$时，$AF+BE=AB$；③若$OD=a$，$AB+BC+CA=2b$，则$S_{\\triangle ABC}=ab$．．其中正确的是（　　）<br><img src=\"assets/images/ch14_3_l1_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
+    "stem": "如图，在$\\triangle ABC$中，$\\angle BAC$和$\\angle ABC$的平分线$AE,BF$相交于点O，过点O作$OD\\perp BC$于D，下列三个结论：①$\\angle AOB=90^{\\circ}+\\frac{1}{2}\\angle C$；②当$\\angle C=60^{\\circ}$时，$AF+BE=AB$；③若$OD=a$，$AB+BC+CA=2b$，则$S_{\\triangle ABC}=ab$．其中正确的是（　　）<br><img src=\"assets/images/ch14_3_l1_t_q15_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [
       "A. ①②",
       "B. ②③",
@@ -112511,7 +112511,7 @@ window.QUESTION_BANK = [
       "D. ①③"
     ],
     "answer": "C",
-    "analysis": "由角平分线的定义和三角形内角和定理可求解$\\angle AOB$和$\\angle C$的关系，进而判断①；根据$\\angle C=60^{\\circ}$得$\\angle BAC+\\angle BCA=120^{\\circ}$，根据角平分线和三角形内角和定理得$\\angle BOE=60^{\\circ}$，在$AB$上取一点H，使$BH=BE$，利用$SAS$证明$\\triangle HBO\\cong \\triangle EBO$可得$\\angle AOH=\\angle AOF=60^{\\circ}$，利用$ASA$可证明$\\triangle HAO\\cong \\triangle FAO$得$AF=AH$，进而可判断②；作$OH\\perp AC$于H，$OM\\perp AB$于M，根据题意得$OH=OM=OD=a$，根据$AB+BC+CA=2b$，利用三角形面积即可判断③，即可得．",
+    "analysis": "由角平分线的定义和三角形内角和定理可求解$\\angle AOB$和$\\angle C$的关系，进而判断①；根据$\\angle C=60^{\\circ}$得$\\angle BAC+\\angle ABC=120^{\\circ}$，根据角平分线和三角形内角和定理得$\\angle BOE=60^{\\circ}$，在$AB$上取一点H，使$BH=BE$，利用$SAS$证明$\\triangle HBO\\cong \\triangle EBO$可得$\\angle AOH=\\angle AOF=60^{\\circ}$，利用$ASA$可证明$\\triangle HAO\\cong \\triangle FAO$得$AF=AH$，进而可判断②；作$OH\\perp AC$于H，$OM\\perp AB$于M，根据题意得$OH=OM=OD=a$，根据$AB+BC+CA=2b$，利用三角形面积即可判断③，即可得．",
     "detail": "解：∵$\\angle BAC$和$\\angle ABC$的平分线$AE$，$BF$相交于点O，<br>∴$\\angle OBA=\\frac{1}{2}\\angle CBA$，$\\angle OAB=\\frac{1}{2}\\angle CAB$，<br>∴$\\angle AOB=180^{\\circ}-\\angle OBA-\\angle OAB$<br>=$180^{\\circ}-\\frac{1}{2}\\angle CBA-\\frac{1}{2}\\angle CAB$<br>=$180^{\\circ}-\\frac{1}{2}(\\angle CBA+\\angle CAB)$<br>=$180^{\\circ}-\\frac{1}{2}(180^{\\circ}-\\angle C)$<br>=$90^{\\circ}+\\frac{1}{2}\\angle C$，故①正确；<br>∵$\\angle C=60^{\\circ}$，<br>∴$\\angle BAC+\\angle ABC=120^{\\circ}$，<br>∵$AE$，$BF$分别是$\\angle BAC$和$\\angle ABC$的平分线，<br>∴$\\angle OAB+\\angle OBA=\\frac{1}{2}(\\angle BAC+\\angle ABC)=60^{\\circ}$，<br>∴$\\angle AOB=120^{\\circ}$，<br>∴$\\angle AOF=60^{\\circ}$，<br>∴$\\angle BOE=60^{\\circ}$，<br>如图所示，在$AB$上取一点H，使$BH=BE$，<br><img src=\"assets/images/ch14_3_l1_t_q15_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$BF$是$\\angle ABC$的角平分线，<br>∴$\\angle HBO=\\angle EBO$，<br>在$\\triangle HBO$和$\\triangle EBO$中，<br>$\\begin{cases}BH=BE \\\\ \\angle HBO=\\angle EBO \\\\ BO=BO\\end{cases}$<br>∴$\\triangle HBO\\cong \\triangle EBO(SAS)$，<br>∴$\\angle BOH=\\angle BOE=60^{\\circ}$，<br>∴$\\angle AOH=60^{\\circ}$，<br>∴$\\angle AOH=\\angle AOF=60^{\\circ}$，<br>在$\\triangle HAO$和$\\triangle FAO$中，<br>$\\begin{cases}\\angle HAO=\\angle FAO \\\\ AO=AO \\\\ \\angle AOH=\\angle AOF\\end{cases}$<br>∴$\\triangle HAO\\cong \\triangle FAO(ASA)$，<br>∴$AF=AH$，<br>∴$AB=BH+AH=BE+AF$，故②正确；<br>如图所示，作$OH\\perp AC$于H，$OM\\perp AB$于M，<br><img src=\"assets/images/ch14_3_l1_t_q15_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle BAC$和$\\angle ABC$的平分线相交于点O，<br>∴点O在$\\angle C$的平分线上，<br>∴$OH=OM=OD=a$，<br>∵$AB+BC+CA=2b$，<br>∴$S_{\\triangle ABC}=\\frac{1}{2}AB\\cdot OM+\\frac{1}{2}AC\\cdot OH+\\frac{1}{2}BC\\cdot OD$<br>=$\\frac{1}{2}(AB+AC+BC)\\cdot a$<br>=$ab$，故③正确；<br>综上，其中正确的有①②③．故选：C．"
   },
   {
@@ -112579,7 +112579,7 @@ window.QUESTION_BANK = [
     "stem": "如图，在$\\triangle ABC$中，$\\angle BAC=90^{\\circ}$，$AD$是$\\triangle ABC$的高，$BE$是$\\triangle ABC$的中线，$CF$平分$\\angle ACB,CF$交$AD$于点$G$，交$BE$于点$H$，给出以下结论：①$BF=AF$；②$\\angle ACF+\\angle AFC=90^{\\circ}$；③$\\angle AFG=\\angle AGF$；④$S_{\\triangle ABE}=S_{\\triangle BCE}$，上述结论中，所有正确结论的序号是 ______ ．<br><img src=\"assets/images/ch14_3_l1_t_q19_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "②③④",
-    "analysis": "作$FM\\perp BC$于点M，结合角平分线的性质定理和垂心段最短可判断①错误；根据直角三角形两锐角互余判断②；根据角平分线的定义、等角的余角相等及对顶角相等判断③；根据三角形中线的性质判断④．",
+    "analysis": "作$FM\\perp BC$于点M，结合角平分线的性质定理和垂线段最短可判断①错误；根据直角三角形两锐角互余判断②；根据角平分线的定义、等角的余角相等及对顶角相等判断③；根据三角形中线的性质判断④．",
     "detail": "解：如图，作$FM\\perp BC$于点M，<br>$\\because CF$平分$\\angle ACB$，<br>∴$AF=FM$，<br>∵$BF \\gt FM$，<br>∴$BF \\gt AF$，故①错误；<br><img src=\"assets/images/ch14_3_l1_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because \\angle BAC=90^{\\circ}$，<br>$\\therefore$在$Rt\\triangle ACF$中，$\\angle ACF+\\angle AFC=90^{\\circ}$，故②正确；<br>$\\because AD\\perp BC$，<br>$\\therefore \\angle ADC=90^{\\circ}$，<br>$\\therefore \\angle CGD+\\angle BCF=90^{\\circ}$，<br>$\\because \\angle BAC=90^{\\circ}$，<br>$\\therefore \\angle AFC+\\angle ACF=90^{\\circ}$，<br>$\\because CF$平分$\\angle ACB$，<br>$\\therefore \\angle ACF=\\angle BCF$，<br>$\\therefore \\angle CGD=\\angle AFC$，<br>$\\because \\angle AGF=\\angle CGD$，<br>$\\therefore \\angle AFG=\\angle AGF$，故③正确；<br>$\\because BE$是$\\triangle ABC$的中线，<br>$\\therefore AE=CE$，<br>$\\therefore S_{\\triangle ABE}=S_{\\triangle BCE}$，故④正确；<br>综上所述，正确的结论是②③④．故答案为：②③④．"
   },
   {
@@ -112631,7 +112631,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）作图见解析<br>（2）证明见解析<br>（3）证明见解析",
     "analysis": "（1）根据角平分线的作图方法作图即可；<br>（2）由已知求出$\\angle BDE=\\angle B=45^{\\circ}$，则$BE=DE$，再根据角平分线的性质得$CD=DE$，即可证明；<br>（3）证明$Rt\\triangle ACD\\cong Rt\\triangle AED(HL)$得到$AE=AC$，再结合（2）的结论即可证明．",
-    "detail": "（1）如图，射线$AD$即为所求；<br><img src=\"assets/images/ch14_3_l1_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）证明：∵在$\\triangle ABC$中，$AC=BC$，$\\angle C=90^{\\circ}$，<br>∴$\\angle B=\\angle BAC=\\frac{180^{\\circ}-90^{\\circ}}{2}=45^{\\circ}$，<br>∵$DE\\perp AB$，<br>∴$\\angle BDE=90^{\\circ}-45^{\\circ}=45^{\\circ}$，<br>∴$\\angle BDE=\\angle B$，<br>∴$BE=DE$，<br>∵$AD$平分$\\angle CAB$，$DC\\perp AC$，$DE\\perp AB$，<br>∴$CD=DE$，<br>∴$CD=BE$；<br>（3）证明：在$Rt\\triangle ACD$和$Rt\\triangle AED$中，<br>$\\begin{cases}AD=AD \\\\ CD=ED\\end{cases}$，<br>∴$Rt\\triangle ACD\\cong Rt\\triangle AED(HL)$，<br>∴$AE=AC$，<br>由（2）得$CD=BE$，<br>∴$AB=AE+BE=AC+CD$．"
+    "detail": "（1）解：如图，射线$AD$即为所求；<br><img src=\"assets/images/ch14_3_l1_t_q22_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（2）证明：∵在$\\triangle ABC$中，$AC=BC$，$\\angle C=90^{\\circ}$，<br>∴$\\angle B=\\angle BAC=\\frac{180^{\\circ}-90^{\\circ}}{2}=45^{\\circ}$，<br>∵$DE\\perp AB$，<br>∴$\\angle BDE=90^{\\circ}-45^{\\circ}=45^{\\circ}$，<br>∴$\\angle BDE=\\angle B$，<br>∴$BE=DE$，<br>∵$AD$平分$\\angle CAB$，$DC\\perp AC$，$DE\\perp AB$，<br>∴$CD=DE$，<br>∴$CD=BE$；<br>（3）证明：在$Rt\\triangle ACD$和$Rt\\triangle AED$中，<br>$\\begin{cases}AD=AD \\\\ CD=ED\\end{cases}$，<br>∴$Rt\\triangle ACD\\cong Rt\\triangle AED(HL)$，<br>∴$AE=AC$，<br>由（2）得$CD=BE$，<br>∴$AB=AE+BE=AC+CD$．"
   },
   {
     "id": "ch14_3_l1_t_q23",
@@ -112646,9 +112646,9 @@ window.QUESTION_BANK = [
     "chapter": "14.3 角的平分线（第1课时）",
     "stem": "已知点$C$是$\\angle MAN$平分线上一点，$\\angle BCD$的两边$CB$，$CD$分别与射线$AM$，$AN$相交于$B$，$D$两点，过点$C$作$CE\\perp AB$，垂足为$E$，$\\angle ABC+\\angle ADC=180^{\\circ}$．<br><img src=\"assets/images/ch14_3_l1_t_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）若$CE=4$，则点$C$到$AN$的距离是________；<br>（2）如图1，当点$E$在线段$AB$上时，则$BC$和$CD$满足什么数量关系？请说明理由；<br>（3）如图2，当点$E$在线段$AB$的延长线上时，若$AE=5$，$AD=6$，$CE=3$，求$S_{\\triangle BCE}$．",
     "options": [],
-    "answer": "（1）4<br>（2）<br>$BC=CD$理由：如图1，过点$C$作$CF\\perp AN$于点$F$，则$\\angle CEB=\\angle CFA=90^{\\circ}$，<br><img src=\"assets/images/ch14_3_l1_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵点$C$是$\\angle MAN$平分线上一点，<br>$\\therefore CF=CE$，<br>$\\because \\angle ABC+\\angle ADC=180^{\\circ}$，$\\angle ADC+\\angle CDF=180^{\\circ}$，<br>$\\therefore \\angle ABC=\\angle CDF$，<br>在$\\triangle CBE$和$\\triangle CDF$中，$\\begin{cases}\\angle CEB=\\angle CFD \\\\ \\angle ABC=\\angle CDF \\\\ CE=CF\\end{cases}$，<br>$\\therefore \\triangle CBE\\cong \\triangle CDF(AAS)$，<br>$\\therefore BC=CD$；<br>（3）$\\frac{3}{2}$",
+    "answer": "（1）4<br>（2）$BC=CD$，理由见解析<br>（3）$\\frac{3}{2}$",
     "analysis": "（1）根据角平分线的性质定理即可求解；<br>（2）过点$C$作$CF\\perp AN$于点$F$，利用角平分线的性质定理证明$\\triangle CBE\\cong \\triangle CDF$即可；<br>（3）过点$C$作$CF\\perp AN$于点$F$，利用角平分线的性质定理证明$\\triangle CBE\\cong \\triangle CDF$，再证明$Rt\\triangle ACE\\cong Rt\\triangle ACF$即可求解．",
-    "detail": "（1）解：∵点$C$是$\\angle MAN$平分线上一点，$CE\\perp AB$，$CE=4$，<br>∴点$C$到$AN$的距离是4；<br>（2）解：$BC=CD$；<br>理由略；<br>（3）解：过点$C$作$CF\\perp AN$于点$F$，如图，<br><img src=\"assets/images/ch14_3_l1_t_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则$\\angle CEB=\\angle CFA=90^{\\circ}$，<br>∵点$C$是$\\angle MAN$平分线上一点，<br>$\\therefore CF=CE=3$，<br>$\\because \\angle ABC+\\angle ADC=180^{\\circ}$，$\\angle ABC+\\angle CBE=180^{\\circ}$，<br>$\\therefore \\angle CBE=\\angle CDF$，<br>在$\\triangle CBE$和$\\triangle CDF$中，$\\begin{cases}\\angle CEB=\\angle CFD \\\\ \\angle CBE=\\angle CDF \\\\ CE=CF\\end{cases}$，<br>$\\therefore \\triangle CBE\\cong \\triangle CDF(AAS)$，<br>∴$BE=DF$，<br>∵$AC=AC, CE=CF$，<br>∴$Rt\\triangle ACE\\cong Rt\\triangle ACF(HL)$，<br>∴$AF=AE=5$，<br>∴$BE=DF=AD-AF=6-5=1$，<br>∴$S_{\\triangle BCE}=\\frac{1}{2}BE\\cdot CE=\\frac{1}{2}\\times 1\\times 3=\\frac{3}{2}$．"
+    "detail": "（1）解：∵点$C$是$\\angle MAN$平分线上一点，$CE\\perp AB$，$CE=4$，<br>∴点$C$到$AN$的距离是4；<br>（2）解：$BC=CD$理由：如图1，过点$C$作$CF\\perp AN$于点$F$，则$\\angle CEB=\\angle CFA=90^{\\circ}$，<br><img src=\"assets/images/ch14_3_l1_t_q23_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵点$C$是$\\angle MAN$平分线上一点，<br>$\\therefore CF=CE$，<br>$\\because \\angle ABC+\\angle ADC=180^{\\circ}$，$\\angle ADC+\\angle CDF=180^{\\circ}$，<br>$\\therefore \\angle ABC=\\angle CDF$，<br>在$\\triangle CBE$和$\\triangle CDF$中，$\\begin{cases}\\angle CEB=\\angle CFD \\\\ \\angle ABC=\\angle CDF \\\\ CE=CF\\end{cases}$，<br>$\\therefore \\triangle CBE\\cong \\triangle CDF(AAS)$，<br>$\\therefore BC=CD$；<br>（3）解：过点$C$作$CF\\perp AN$于点$F$，如图，<br><img src=\"assets/images/ch14_3_l1_t_q23_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>则$\\angle CEB=\\angle CFA=90^{\\circ}$，<br>∵点$C$是$\\angle MAN$平分线上一点，<br>$\\therefore CF=CE=3$，<br>$\\because \\angle ABC+\\angle ADC=180^{\\circ}$，$\\angle ABC+\\angle CBE=180^{\\circ}$，<br>$\\therefore \\angle CBE=\\angle CDF$，<br>在$\\triangle CBE$和$\\triangle CDF$中，$\\begin{cases}\\angle CEB=\\angle CFD \\\\ \\angle CBE=\\angle CDF \\\\ CE=CF\\end{cases}$，<br>$\\therefore \\triangle CBE\\cong \\triangle CDF(AAS)$，<br>∴$BE=DF$，<br>∵$AC=AC, CE=CF$，<br>∴$Rt\\triangle ACE\\cong Rt\\triangle ACF(HL)$，<br>∴$AF=AE=5$，<br>∴$BE=DF=AD-AF=6-5=1$，<br>∴$S_{\\triangle BCE}=\\frac{1}{2}BE\\cdot CE=\\frac{1}{2}\\times 1\\times 3=\\frac{3}{2}$．"
   },
   {
     "id": "ch14_3_l2_b_q1",
@@ -112870,7 +112870,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$40^{\\circ}$",
     "analysis": "本题考查了角平分线的判定和性质，掌握角的平分线上的点到角的两边的距离相等是解题的关键．作$MN\\perp AD$于$N$，根据平行线的性质求出$\\angle DAB$，根据角平分线的判定定理得到$\\angle MAB$=$\\frac{1}{2}\\angle DAB$，计算即可．",
-    "detail": "解：作$MN\\perp AD$于$N$．<br><img src=\"assets/images/ch14_3_l2_b_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle B=\\angle C=90^{\\circ}$，<br>∴$\\angle B+\\angle C=180^{\\circ}, MN\\perp AD$，$MC\\perp CD$<br>∴$AB\\parallel CD$，<br>∴$\\angle DAB=180^{\\circ}-\\angle ADC=70^{\\circ}$．<br>∵$DM$平分$\\angle ADC$，$MN\\perp AD$，$MC\\perp CD$，<br>∴$MN=MC$．<br>∵$M$是$BC$的中点，<br>∴$MC=MB$，<br>∴$MN=MB$，<br>又$MN\\perp AD$，$MB\\perp AB$，<br>∴$\\angle MAB$=$\\frac{1}{2}\\angle DAB=40^{\\circ}$．<br>故答案为：:$40^{\\circ}$．"
+    "detail": "解：作$MN\\perp AD$于$N$．<br><img src=\"assets/images/ch14_3_l2_b_q11_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle B=\\angle C=90^{\\circ}$，<br>∴$\\angle B+\\angle C=180^{\\circ}, MN\\perp AD$，$MC\\perp CD$<br>∴$AB\\parallel CD$，<br>∴$\\angle DAB=180^{\\circ}-\\angle ADC=80^{\\circ}$．<br>∵$DM$平分$\\angle ADC$，$MN\\perp AD$，$MC\\perp CD$，<br>∴$MN=MC$．<br>∵$M$是$BC$的中点，<br>∴$MC=MB$，<br>∴$MN=MB$，<br>又$MN\\perp AD$，$MB\\perp AB$，<br>∴$\\angle MAB$=$\\frac{1}{2}\\angle DAB=40^{\\circ}$．<br>故答案为：$40^{\\circ}$．"
   },
   {
     "id": "ch14_3_l2_b_q12",
@@ -112904,7 +112904,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "见解析",
     "analysis": "本题考查了全等三角形的判定与性质，角平分线的判定，正确掌握相关性质内容是解题的关键．先根据$BD\\perp AC,CE\\perp AB,$得$\\angle CDF=\\angle BEF=90^{\\circ}$，又因为$CD=BE,\\angle BFE=\\angle CFD$，证明$\\triangle BFE\\cong \\triangle CFD(AAS)$，结合到角的两边距离相等的点在角的平分线上，进行作答即可．",
-    "detail": "解：∵$BD\\perp AC,CE\\perp AB,$<br>∴$\\angle CDF=\\angle BEF=90^{\\circ}$，<br>∵$CD=BE,\\angle BFE=\\angle CFD$，<br>∴$\\triangle BFE\\cong \\triangle CFD(AAS)$，<br>∴$EF=FD$，<br>∵$BD\\perp AC,CE\\perp AB,$<br>∴$AF$平分$\\angle BAC$．"
+    "detail": "证明：∵$BD\\perp AC,CE\\perp AB,$<br>∴$\\angle CDF=\\angle BEF=90^{\\circ}$，<br>∵$CD=BE,\\angle BFE=\\angle CFD$，<br>∴$\\triangle BFE\\cong \\triangle CFD(AAS)$，<br>∴$EF=FD$，<br>∵$BD\\perp AC,CE\\perp AB,$<br>∴$AF$平分$\\angle BAC$．"
   },
   {
     "id": "ch14_3_l2_b_q14",
@@ -112986,7 +112986,7 @@ window.QUESTION_BANK = [
     "stem": "三条公路两两相交，要在该平面内修建一个加油站，使加油站到三条公路的距离都相等，则满足条件的加油站可以建 ______ 处．",
     "options": [],
     "answer": "$4$",
-    "analysis": "本题考查了角平分线的性质，依照题意画出图形，利用数形结合解决问题是解题的关键．<br>根据角平分的性质，即可得出油库的位置在角平分线的交点处，依此画出图形，由此即可得出结论．",
+    "analysis": "本题考查了角平分线的性质，依照题意画出图形，利用数形结合解决问题是解题的关键．<br>根据角平分线的性质，即可得出加油站的位置在角平分线的交点处，依此画出图形，由此即可得出结论．",
     "detail": "解：∵三条公路两两相交，要求加油站到这三条公路的距离都相等，<br><img src=\"assets/images/ch14_3_l2_b_q17_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∴加油站在角平分线的交点处，画出加油站位置如图所示，$O_{1},O_{2},O_{3}.O_{4}$共4处．<br>故答案为：4．"
   },
   {
@@ -113038,7 +113038,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "根据尺规作一个角的平分线的方法，作出$\\angle BAC$、$\\angle ABC$的平分线，两条角平分线的交点即为超市的位置．",
-    "detail": "如图所示，超市应建在点O处．<br><img src=\"assets/images/ch14_3_l2_b_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "解：如图所示，超市应建在点O处．<br><img src=\"assets/images/ch14_3_l2_b_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_3_l2_b_q21",
@@ -113053,9 +113053,9 @@ window.QUESTION_BANK = [
     "chapter": "14.3 角的平分线（第2课时）",
     "stem": "如图，在$\\triangle ABC$中，$\\angle ABC$，$\\angle EAC$的平分线$BP$，$AP$交于点$P$，延长$BA$，$BC$，$PM\\perp BE$，$PN\\perp BF$．求证：<br><img src=\"assets/images/ch14_3_l2_b_q21_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）$CP$平分$\\angle ACF$；<br>（2）$\\angle ABC+2\\angle APC=180^{\\circ}$．",
     "options": [],
-    "answer": "（1）作图见解析<br>（2）见解析",
+    "answer": "（1）证明见解析<br>（2）见解析",
     "analysis": "（1）过点$P$作$PD\\perp AC$于$D$，根据角平分线的性质定理得到$PM=PN$，$PM=PD$，进而得到$PN=PD$，从而得到结论；<br>（2）易证得$\\triangle PAM\\cong \\triangle PAD(HL)$和$\\triangle PCD\\cong \\triangle PCN(HL)$，进而得到$\\angle APM=\\angle APD$和$\\angle CPD=\\angle CPN$，从而得到结论．",
-    "detail": "（1）<br>如图，过点$P$作$PD\\perp AC$于$D$，<br><img src=\"assets/images/ch14_3_l2_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because PB$平分$\\angle ABC$，$PA$平分$\\angle EAC$，$PM\\perp BE$，$PN\\perp BF$，$PD\\perp AC$，<br>$\\therefore PM=PN$，$PM=PD$，<br>$\\therefore PN=PD$，<br>$\\because PN\\perp BF$，$PD\\perp AC$，<br>$\\therefore$点$P$在$\\angle ACF$的角平分线上，<br>∴$CP$平分$\\angle ACF$；<br>（2）<br>$\\because PM\\perp BE$，$PN\\perp BF$，<br>$\\therefore \\angle ABC+90^{\\circ}+\\angle MPN+90^{\\circ}=360^{\\circ}$，<br>$\\therefore \\angle ABC+\\angle MPN=180^{\\circ}$，<br>在$Rt\\triangle PAM$和$Rt\\triangle PAD$中，<br>$\\begin{cases}PA=PA \\\\ PM=PD\\end{cases}$，<br>$\\therefore \\triangle PAM\\cong \\triangle PAD(HL)$，<br>$\\therefore \\angle APM=\\angle APD$，<br>在$Rt\\triangle PCD$和$Rt\\triangle PCN$中，<br>$\\begin{cases}PC=PC \\\\ PD=PN\\end{cases}$，<br>$\\therefore \\triangle PCD\\cong \\triangle PCN(HL)$，<br>$\\therefore \\angle CPD=\\angle CPN$，<br>$\\therefore \\angle MPN=2\\angle APC$，<br>$\\therefore \\angle ABC+2\\angle APC=180^{\\circ}$．"
+    "detail": "（1）证明：如图，过点$P$作$PD\\perp AC$于$D$，<br><img src=\"assets/images/ch14_3_l2_b_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because PB$平分$\\angle ABC$，$PA$平分$\\angle EAC$，$PM\\perp BE$，$PN\\perp BF$，$PD\\perp AC$，<br>$\\therefore PM=PN$，$PM=PD$，<br>$\\therefore PN=PD$，<br>$\\because PN\\perp BF$，$PD\\perp AC$，<br>$\\therefore$点$P$在$\\angle ACF$的角平分线上，<br>∴$CP$平分$\\angle ACF$；<br>（2）证明：$\\because PM\\perp BE$，$PN\\perp BF$，<br>$\\therefore \\angle ABC+90^{\\circ}+\\angle MPN+90^{\\circ}=360^{\\circ}$，<br>$\\therefore \\angle ABC+\\angle MPN=180^{\\circ}$，<br>在$Rt\\triangle PAM$和$Rt\\triangle PAD$中，<br>$\\begin{cases}PA=PA \\\\ PM=PD\\end{cases}$，<br>$\\therefore \\triangle PAM\\cong \\triangle PAD(HL)$，<br>$\\therefore \\angle APM=\\angle APD$，<br>在$Rt\\triangle PCD$和$Rt\\triangle PCN$中，<br>$\\begin{cases}PC=PC \\\\ PD=PN\\end{cases}$，<br>$\\therefore \\triangle PCD\\cong \\triangle PCN(HL)$，<br>$\\therefore \\angle CPD=\\angle CPN$，<br>$\\therefore \\angle MPN=2\\angle APC$，<br>$\\therefore \\angle ABC+2\\angle APC=180^{\\circ}$．"
   },
   {
     "id": "ch14_3_l2_b_q22",
@@ -113071,7 +113071,7 @@ window.QUESTION_BANK = [
     "stem": "如图，$A$、$B$两点分别在射线$OM$，$ON$上，点$C$在$\\angle MON$的内部，且$AC=BC$，$CD\\perp OM$，$CE\\perp ON$，垂足分别为$D$，$E$，且$AD=BE$．<br><img src=\"assets/images/ch14_3_l2_b_q22_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$OC$平分$\\angle MON$；<br>（2）若$AD=4$，$BO=6$，求$AO$的长．",
     "options": [],
     "answer": "（1）证明见解析<br>（2）$14$",
-    "analysis": "本题主要考查了角平分线的判定，全等三角形的判定与性质，解题的关键是掌握以上知识点．<br>（1）利用$HL$可证$Rt\\triangle ADC\\cong Rt\\triangle BEC$，根据全等三角形的性质可证$CD=CE$，根据到角两边距离相等的点在角平分线上可证结论成立；<br>（2）根据全等三角形的性质可知$BE=AD=6$，根据线段之间的关系可以求出$OE=10$，利用$HL$可证$Rt\\triangle ODC\\cong Rt\\triangle OEC$，根据全等三角形的性质可知$OD=OE=10$，根据线段之间的关系可得$AO$的长度．",
+    "analysis": "本题主要考查了角平分线的判定，全等三角形的判定与性质，解题的关键是掌握以上知识点．<br>（1）利用$HL$可证$Rt\\triangle ADC\\cong Rt\\triangle BEC$，根据全等三角形的性质可证$CD=CE$，根据到角两边距离相等的点在角平分线上可证结论成立；<br>（2）根据全等三角形的性质可知$BE=AD=4$，根据线段之间的关系可以求出$OE=10$，利用$HL$可证$Rt\\triangle ODC\\cong Rt\\triangle OEC$，根据全等三角形的性质可知$OD=OE=10$，根据线段之间的关系可得$AO$的长度．",
     "detail": "（1）<br>证明：$\\because CD\\perp OM$，$CE\\perp ON$，<br>$\\therefore \\angle CDA=\\angle CEB=90^{\\circ}$，<br>在$Rt\\triangle ADC$和$Rt\\triangle BEC$中，<br>$\\begin{cases}AC=BC \\\\ AD=BE\\end{cases}$，<br>$\\therefore Rt\\triangle ADC\\cong Rt\\triangle BEC(HL)$，<br>$\\therefore CD=CE$，<br>$\\therefore OC$平分$\\angle MON$；<br>（2）解：$\\because Rt\\triangle ADC\\cong Rt\\triangle BEC$，$AD=4$，<br>$\\therefore BE=AD=4$，<br>$\\because BO=6$，<br>$\\therefore OE=OB+BE=6+4=10$，<br>在$Rt\\triangle ODC$和$Rt\\triangle OEC$中，<br>$\\begin{cases}OC=OC \\\\ CD=CE\\end{cases}$，<br>$\\therefore Rt\\triangle ODC\\cong Rt\\triangle OEC(HL)$，<br>$\\therefore OD=OE=10$，<br>$\\therefore OA=OD+AD=10+4=14$．"
   },
   {
@@ -113085,7 +113085,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "角平分线的性质定理、角平分线的判定定理、与角平分线有关的三角形内角和问题",
     "chapter": "14.3 角的平分线（第2课时）",
-    "stem": "如图，$\\triangle ABC$的外角$\\angle CBD$，$\\angle BCH$的平分线$BP$，$CP$相交于点$F$．<br><img src=\"assets/images/ch14_3_l2_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$PE=PF$；<br>（2）连接$AP$，若$\\angle PAH=18^{\\circ}$，求$\\angle BPC$的度数．",
+    "stem": "如图，$\\triangle ABC$的外角$\\angle CBD$，$\\angle BCH$的平分线$BP$，$CP$相交于点$P$，过点$P$作$PE\\perp BD$于点$E$，$PF\\perp CH$于点$F$．<br><img src=\"assets/images/ch14_3_l2_b_q23_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>（1）求证：$PE=PF$；<br>（2）连接$AP$，若$\\angle PAH=18^{\\circ}$，求$\\angle BPC$的度数．",
     "options": [],
     "answer": "（1）证明见解析<br>（2）$72^{\\circ}$",
     "analysis": "（1）过P作$PG\\perp BC$于G，根据角平分线的性质定理，结合等量代换证明即可；<br>（2）先证明$AP$平分$\\angle BAC$，再由三角形内角和定理以及角平分线进行计算即可．",
@@ -113154,7 +113154,7 @@ window.QUESTION_BANK = [
       "D. $45^{\\circ}$"
     ],
     "answer": "C",
-    "analysis": "本题考查角平分线的判定定理，过点$D$作$DE$，$DF$分别垂直于$E$，$F$，根据$\\triangle ABD$与$\\triangle ACD$的面积之比为$2:1$，证的$DE=DF$，可知$AD$平分$\\angle BAC$，进而即可求解．",
+    "analysis": "本题考查角平分线的判定定理，过点$D$作$DE$，$DF$分别垂直于$E$，$F$，根据$\\triangle ABD$与$\\triangle ACD$的面积之比为$2:1$，证得$DE=DF$，可知$AD$平分$\\angle BAC$，进而即可求解．",
     "detail": "解：过点$D$作$DE$，$DF$分别垂直于$E$，$F$，<br><img src=\"assets/images/ch14_3_l2_g_q3_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\triangle ABD$与$\\triangle ACD$的面积之比为$2:1$，<br>∴$\\frac{\\frac{1}{2}AB\\cdot DE}{\\frac{1}{2}AC\\cdot DF}=\\frac{\\frac{1}{2}\\times 14DE}{\\frac{1}{2}\\times 7DF}=\\frac{2DE}{DF}=2$，<br>∴$DE=DF$，<br>∴$AD$平分$\\angle BAC$，<br>又∵$\\angle BAC=80^{\\circ}$，<br>∴$\\angle BAD=40^{\\circ}$，<br>故选：C．"
   },
   {
@@ -113243,7 +113243,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查角平分线的性质与判定．过点$E$作$AB$、$AC$、$BC$所在直线的垂线，利用角平分线的性质定理可得点$E$到$AB$、$AC$的距离相等，进而判定$AE$平分$\\angle FAG$，建立$\\angle CAE$与$\\angle BAC$的数量关系即可求解．",
-    "detail": "解：过点$E$作$EF\\perp AB$交$BA$的延长线于点$F$，$EG\\perp AC$交$AC$于点$G$，$EH\\perp BC$交$BC$的延长线于点$H$．<br><img src=\"assets/images/ch14_3_l2_g_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BE$平分$\\angle ABC$，$EF\\perp AB$，$EH\\perp BC$，<br>$\\therefore EF=EH$．<br>$\\because CE$平分$\\angle ACD$，$EG\\perp AC$，$EH\\perp BC$（$D$、$B$、$C$共线），<br>$\\therefore EG=EH$．<br>$\\therefore EF=EG$．<br>$\\because EF\\perp AB$，$EG\\perp AC$，<br>$\\therefore AE$平分$\\angle FAG$．<br>$\\therefore \\angle CAE=\\frac{1}{2}\\angle FAG=\\frac{1}{2}(180^{∘}-\\angle BAC)$．<br>$\\therefore$只要求出$\\angle CAE$的度数，只需知道$\\angle BAC$的度数．故选：C．"
+    "detail": "解：过点$E$作$EF\\perp AB$交$BA$的延长线于点$F$，$EG\\perp AC$交$AC$于点$G$，$EH\\perp BC$交$BC$的延长线于点$H$．<br><img src=\"assets/images/ch14_3_l2_g_q7_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BE$平分$\\angle ABC$，$EF\\perp AB$，$EH\\perp BC$，<br>$\\therefore EF=EH$．<br>$\\because CE$平分$\\angle ACD$，$EG\\perp AC$，$EH\\perp BC$（$D$、$B$、$C$共线），<br>$\\therefore EG=EH$．<br>$\\therefore EF=EG$．<br>$\\because EF\\perp AB$，$EG\\perp AC$，<br>$\\therefore AE$平分$\\angle FAG$．<br>$\\therefore \\angle CAE=\\frac{1}{2}\\angle FAG=\\frac{1}{2}(180^{\\circ}-\\angle BAC)$．<br>$\\therefore$只要求出$\\angle CAE$的度数，只需知道$\\angle BAC$的度数．故选：C．"
   },
   {
     "id": "ch14_3_l2_g_q8",
@@ -113259,7 +113259,7 @@ window.QUESTION_BANK = [
     "stem": "如图，$PA\\perp OA$，$PB\\perp OB$，$PA=PB$，$\\angle POB=26^{\\circ}$，则$\\angle APO$= ______ °．<br><img src=\"assets/images/ch14_3_l2_g_q8_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "64",
-    "analysis": "主要考查了查角平分线的判定，掌握到角两边距离相等的点在角的平分线上是解题的关键．由角平分线的判定可求得$OC$是$\\angle AOB$的平分线，则可求得答案．",
+    "analysis": "主要考查了角平分线的判定，掌握到角两边距离相等的点在角的平分线上是解题的关键．由角平分线的判定可求得$OC$是$\\angle AOB$的平分线，则可求得答案．",
     "detail": "解：∵$PA\\perp OA$，$PB\\perp OB$，$PA=PB$，<br>∴点P在$\\angle AOB$的平分线上，<br>即$OP$平分$\\angle AOB$，<br>∵$\\angle POB=26^{\\circ}$，<br>∴$\\angle AOP=\\angle POB=26^{\\circ}$，<br>∵$\\angle OAP=90^{\\circ}$，<br>∴$\\angle APO=90^{\\circ}-26^{\\circ}=64^{\\circ}$．<br>故答案是：$64$．故答案为：64．"
   },
   {
@@ -113293,8 +113293,8 @@ window.QUESTION_BANK = [
     "stem": "如图，$O$ 是$\\triangle ABC$ 内一点，且$O$ 到三边$AB、BC、CA$ 的距离$OF=OD=OE$ ，若$\\angle BAC=70^{\\circ},\\angle BOC$= ______ ．<br><img src=\"assets/images/ch14_3_l2_g_q10_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$125^{\\circ}$",
-    "analysis": "本题考查了角平分的判定、三角形内角和定理等知识，掌握在角的内部到一个角两边距离相等的点在这个角的平分线上是解题的关键．根据角平分线的判定定理得出$BO$ 平分$\\angle ABC$，$CO$ 平分$\\angle ACB$ ，然后根据三角形内角和定理求出$\\angle ABC+\\angle ACB=100^{\\circ}$，进而求出$\\angle OBC+\\angle OCB$的度数，最后根据三角形内角和定理求出$\\angle BOC$的度数即可．",
-    "detail": "$\\because O$ 到三边$AB、BC、CA$ 的距离$OF=OD=OE$ ，<br>$\\therefore BO$ 平分$\\angle ABC$，$CO$ 平分$\\angle ACB$ ，<br>$\\therefore \\angle OBC=\\frac{1}{2}\\angle ABC,\\angle OCB=\\frac{1}{2}\\angle ACB$ ，<br>$\\because \\angle BAC=70^{\\circ}$ ，<br>$\\therefore \\angle ABC+\\angle ACB=110^{\\circ}$ ，<br>$\\therefore \\angle OBC+\\angle OCB=55^{\\circ}$ ，<br>$\\therefore \\angle BOC=180^{\\circ}-(\\angle OBC+\\angle OCB)=125^{\\circ}$ ．<br>故答案为：$125^{\\circ}$．"
+    "analysis": "本题考查了角平分的判定、三角形内角和定理等知识，掌握在角的内部到一个角两边距离相等的点在这个角的平分线上是解题的关键．根据角平分线的判定定理得出$BO$ 平分$\\angle ABC$，$CO$ 平分$\\angle ACB$ ，然后根据三角形内角和定理求出$\\angle ABC+\\angle ACB=110^{\\circ}$，进而求出$\\angle OBC+\\angle OCB$的度数，最后根据三角形内角和定理求出$\\angle BOC$的度数即可．",
+    "detail": "解：$\\because O$ 到三边$AB、BC、CA$ 的距离$OF=OD=OE$ ，<br>$\\therefore BO$ 平分$\\angle ABC$，$CO$ 平分$\\angle ACB$ ，<br>$\\therefore \\angle OBC=\\frac{1}{2}\\angle ABC,\\angle OCB=\\frac{1}{2}\\angle ACB$ ，<br>$\\because \\angle BAC=70^{\\circ}$ ，<br>$\\therefore \\angle ABC+\\angle ACB=110^{\\circ}$ ，<br>$\\therefore \\angle OBC+\\angle OCB=55^{\\circ}$ ，<br>$\\therefore \\angle BOC=180^{\\circ}-(\\angle OBC+\\angle OCB)=125^{\\circ}$ ．<br>故答案为：$125^{\\circ}$．"
   },
   {
     "id": "ch14_3_l2_g_q11",
@@ -113311,7 +113311,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "①②③④",
     "analysis": "本题考查了角平分线的性质，角平分线的判定，全等三角形的证明，灵活运用所学知识是关键．根据角平分线的性质即可判断①；根据角平分线的判定即可判断②；根据条件证明$Rt\\triangle ODP\\cong Rt\\triangle OEP(HL)$即可判断③；根据条件证明$Rt\\triangle ODP\\cong Rt\\triangle OEP(AAS)$即可判断④．",
-    "detail": "∵$\\angle AOC=\\angle BOC$，<br>∴$OC$是$\\angle AOB$的平分线，故①正确；<br>∵$PD\\perp OA, PE\\perp OB$，$PD=PE$<br>∴$OC$是$\\angle AOB$的平分线，故②正确；<br>∵$PD\\perp OA, PE\\perp OB$，<br>∴$\\angle ODP=\\angle OEP=90^{\\circ}$<br>∵$OD=OE$，$OP=OP$<br>∴$Rt\\triangle ODP\\cong Rt\\triangle OEP(HL)$<br>∴$\\angle DOP=\\angle EOP$<br>∴$OC$是$\\angle AOB$的平分线，故③正确；<br>∵$PD\\perp OA, PE\\perp OB$，<br>∴$\\angle ODP=\\angle OEP=90^{\\circ}$<br>∵$\\angle DPO=\\angle EPO$，$OP=OP$<br>∴$Rt\\triangle ODP\\cong Rt\\triangle OEP(AAS)$<br>∴$\\angle DOP=\\angle EOP$<br>∴$OC$是$\\angle AOB$的平分线，故④正确；<br>故答案为：①②③④．"
+    "detail": "解：∵$\\angle AOC=\\angle BOC$，<br>∴$OC$是$\\angle AOB$的平分线，故①正确；<br>∵$PD\\perp OA, PE\\perp OB$，$PD=PE$<br>∴$OC$是$\\angle AOB$的平分线，故②正确；<br>∵$PD\\perp OA, PE\\perp OB$，<br>∴$\\angle ODP=\\angle OEP=90^{\\circ}$<br>∵$OD=OE$，$OP=OP$<br>∴$Rt\\triangle ODP\\cong Rt\\triangle OEP(HL)$<br>∴$\\angle DOP=\\angle EOP$<br>∴$OC$是$\\angle AOB$的平分线，故③正确；<br>∵$PD\\perp OA, PE\\perp OB$，<br>∴$\\angle ODP=\\angle OEP=90^{\\circ}$<br>∵$\\angle DPO=\\angle EPO$，$OP=OP$<br>∴$Rt\\triangle ODP\\cong Rt\\triangle OEP(AAS)$<br>∴$\\angle DOP=\\angle EOP$<br>∴$OC$是$\\angle AOB$的平分线，故④正确；<br>故答案为：①②③④．"
   },
   {
     "id": "ch14_3_l2_g_q12",
@@ -113320,15 +113320,15 @@ window.QUESTION_BANK = [
     "sectionNumber": 35,
     "grade": "初二",
     "type": "calc",
-    "typeName": "作图题",
+    "typeName": "解答题",
     "difficulty": "较易",
     "knowledge": "角平分线的性质定理、角平分线的判定定理",
     "chapter": "14.3 角的平分线（第2课时）",
     "stem": "如图，$\\triangle AOB$中，点$C$为$\\angle AOB$的角平分线与外角$\\angle DAB$的角平分线的交点，连接$CB$．求证：$BC$平分外角$\\angle ABE$．<br><img src=\"assets/images/ch14_3_l2_g_q12_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
-    "answer": "作图见解析",
+    "answer": "证明见解析",
     "analysis": "本题考查了角平分线的性质：角的平分线上的点到角的两边的距离相等；在角的内部，到角的两边的距离相等的点在角的平分线上．<br>作$CH\\perp AB$于$H$，$CM\\perp OD$于$M$，$CN\\perp OE$于$N$，先根据角平分线的性质得到$CM=CN$，$CH=CM$，利用等量代换得到$CH=CN$，然后根据角平分线定理的逆定理可得结论．",
-    "detail": "解：如图，作$CH\\perp AB$于$H$，$CM\\perp OD$于$M$，$CN\\perp OE$于$N$，<br>$\\because$点$C$为$\\angle AOB$的角平分线与外角$\\angle DAB$的角平分线的交点，<br>$\\therefore CM=CN$，$CH=CM$，<br>$\\therefore CH=CN$，<br>$\\therefore BC$平分外角$\\angle ABE$．<br><img src=\"assets/images/ch14_3_l2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "证明：如图，作$CH\\perp AB$于$H$，$CM\\perp OD$于$M$，$CN\\perp OE$于$N$，<br>$\\because$点$C$为$\\angle AOB$的角平分线与外角$\\angle DAB$的角平分线的交点，<br>$\\therefore CM=CN$，$CH=CM$，<br>$\\therefore CH=CN$，<br>$\\therefore BC$平分外角$\\angle ABE$．<br><img src=\"assets/images/ch14_3_l2_g_q12_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_3_l2_g_q13",
@@ -113410,8 +113410,8 @@ window.QUESTION_BANK = [
       "D. ①②③④"
     ],
     "answer": "D",
-    "analysis": "本题主要考查了角平分线的性质定理以及逆定理，全等三角形的判定和性质，直角三角形的性质．作$PM\\perp BC$于M，$PN\\perp BA$于N，根据角平分线的性质定理可得$PN=PM$，从而得到$\\angle ABP=\\frac{1}{2}\\angle ABC=30^{\\circ}$，故①正确；再证明$Rt\\triangle PAN\\cong Rt\\triangle PAH$，$Rt\\triangle PCM\\cong Rt\\triangle PCH$，可得$\\angle APN=\\angle APH,\\angle CPM=\\angle CPH$，从而得到$\\angle APC=\\frac{1}{2}\\angle MPN=60^{\\circ}$，故②正确；再根据直角三角形的性质可得$PB=2PN=2PH$，故③正确；然后根据$\\angle BPN=90^{\\circ}-PBN=\\angle CPA=60^{\\circ}$，可得$\\angle CPB=\\angle APN=\\angle APH$，故④正确．",
-    "detail": "解：如图，作$PM\\perp BC$于M，$PN\\perp BA$于N．<br><img src=\"assets/images/ch14_3_l2_g_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle PAH=\\angle PAN,PN\\perp AD,PH\\perp AC$，<br>∴$PN=PH$，<br>同理$PM=PH$，<br>∴$PN=PM$，<br>∴$PB$平分$\\angle ABC$，<br>∴$\\angle ABP=\\frac{1}{2}\\angle ABC=30^{\\circ}$，故①正确；<br>∵在$Rt\\triangle PAH$和$Rt\\triangle PAN$中，<br>∵$PA=PA,PN=PH$，<br>∴$Rt\\triangle PAN\\cong Rt\\triangle PAH(HL)$，<br>同理，$Rt\\triangle PCM\\cong Rt\\triangle PCH$，<br>∴$\\angle APN=\\angle APH,\\angle CPM=\\angle CPH$，<br>∵$\\angle MPN=360^{\\circ}-\\angle BNP-\\angle BMP-\\angle ABC=120^{\\circ}$，<br>∴$\\angle APC=\\frac{1}{2}\\angle MPN=60^{\\circ}$，故②正确；<br>在$Rt\\triangle PBN$中，∵$\\angle PBN=30^{\\circ}$，<br>$\\therefore PB=2PN=2PH$，故③正确，<br>∵$\\angle BPN=90^{\\circ}-PBN=\\angle CPA=60^{\\circ}$，<br>$\\therefore \\angle CPB=\\angle APN=\\angle APH$，故④正确，<br>综上所述，正确的有①②③④．<br>故选：D．"
+    "analysis": "本题主要考查了角平分线的性质定理以及逆定理，全等三角形的判定和性质，直角三角形的性质．作$PM\\perp BC$于M，$PN\\perp BA$于N，根据角平分线的性质定理可得$PN=PM$，从而得到$\\angle ABP=\\frac{1}{2}\\angle ABC=30^{\\circ}$，故①正确；再证明$Rt\\triangle PAN\\cong Rt\\triangle PAH$，$Rt\\triangle PCM\\cong Rt\\triangle PCH$，可得$\\angle APN=\\angle APH,\\angle CPM=\\angle CPH$，从而得到$\\angle APC=\\frac{1}{2}\\angle MPN=60^{\\circ}$，故②正确；再根据直角三角形的性质可得$PB=2PN=2PH$，故③正确；然后根据$\\angle BPN=90^{\\circ}-\\angle PBN=\\angle CPA=60^{\\circ}$，可得$\\angle CPB=\\angle APN=\\angle APH$，故④正确．",
+    "detail": "解：如图，作$PM\\perp BC$于M，$PN\\perp BA$于N．<br><img src=\"assets/images/ch14_3_l2_g_q16_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\angle PAH=\\angle PAN,PN\\perp AD,PH\\perp AC$，<br>∴$PN=PH$，<br>同理$PM=PH$，<br>∴$PN=PM$，<br>∴$PB$平分$\\angle ABC$，<br>∴$\\angle ABP=\\frac{1}{2}\\angle ABC=30^{\\circ}$，故①正确；<br>∵在$Rt\\triangle PAH$和$Rt\\triangle PAN$中，<br>∵$PA=PA,PN=PH$，<br>∴$Rt\\triangle PAN\\cong Rt\\triangle PAH(HL)$，<br>同理，$Rt\\triangle PCM\\cong Rt\\triangle PCH$，<br>∴$\\angle APN=\\angle APH,\\angle CPM=\\angle CPH$，<br>∵$\\angle MPN=360^{\\circ}-\\angle BNP-\\angle BMP-\\angle ABC=120^{\\circ}$，<br>∴$\\angle APC=\\frac{1}{2}\\angle MPN=60^{\\circ}$，故②正确；<br>在$Rt\\triangle PBN$中，∵$\\angle PBN=30^{\\circ}$，<br>$\\therefore PB=2PN=2PH$，故③正确，<br>∵$\\angle BPN=90^{\\circ}-\\angle PBN=\\angle CPA=60^{\\circ}$，<br>$\\therefore \\angle CPB=\\angle APN=\\angle APH$，故④正确，<br>综上所述，正确的有①②③④．<br>故选：D．"
   },
   {
     "id": "ch14_3_l2_g_q17",
@@ -113462,7 +113462,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$55^{\\circ}$",
     "analysis": "本题考查角平分线的性质和判定，三角形外角的性质，正确掌握角平分线的性质和判定是解题的关键．<br>根据角平分线的性质，可得$DM=DO=DN$，从而得$AD$是$\\angle EAC$的平分线，再根据三角形外角的性质，可求$\\angle BAC=70^{\\circ}$，进而$\\angle EAC=110^{\\circ}$，最后根据角平分线的定义，计算即可求解．",
-    "detail": "解：如图，过点$D$作$DM\\perp BE$，$DN\\perp AC$，$DO\\perp BF$，垂足分别为$M$，$N$，$O$，<br><img src=\"assets/images/ch14_3_l2_g_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BD$是$\\angle ABC$的平分线，$DM\\perp BE$，$DO\\perp BF$，<br>$\\therefore \\angle 1=\\frac{1}{2}\\angle ABC$，$DM=DO$，<br>同理可得$\\angle 2=\\frac{1}{2}\\angle ACF$，$DM=DO$，<br>$\\therefore DM=DN$，<br>$\\because DM\\perp BE$，$DN\\perp AC$，<br>$\\therefore AD$是$\\angle EAC$的平分线，<br>$\\therefore \\angle 3=\\frac{1}{2}\\angle EAC$，<br>$\\because \\angle 2=\\angle 1+\\angle BDC$，$\\angle BDC=35^{\\circ}$<br>$\\therefore \\frac{1}{2}\\angle ACF=\\frac{1}{2}\\angle ABC+35^{\\circ}$，即$\\angle ACF=\\angle ABC+70^{\\circ}$<br>$\\because \\angle ACF=\\angle ABC+\\angle BAC$，<br>$\\therefore \\angle BAC=70^{\\circ}$，<br>$\\therefore \\angle EAC=180^{\\circ}-\\angle BAC=110^{\\circ}$，<br>$\\therefore \\angle 3=\\frac{1}{2}\\angle EAC=\\frac{1}{2}\\times 110^{\\circ}=55^{\\circ}$，<br>即$\\angle DAC=55^{\\circ}$．<br>故答案为：$55^{\\circ}$．"
+    "detail": "解：如图，过点$D$作$DM\\perp BE$，$DN\\perp AC$，$DO\\perp BF$，垂足分别为$M$，$N$，$O$，<br><img src=\"assets/images/ch14_3_l2_g_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BD$是$\\angle ABC$的平分线，$DM\\perp BE$，$DO\\perp BF$，<br>$\\therefore \\angle 1=\\frac{1}{2}\\angle ABC$，$DM=DO$，<br>同理可得$\\angle 2=\\frac{1}{2}\\angle ACF$，$DN=DO$，<br>$\\therefore DM=DN$，<br>$\\because DM\\perp BE$，$DN\\perp AC$，<br>$\\therefore AD$是$\\angle EAC$的平分线，<br>$\\therefore \\angle 3=\\frac{1}{2}\\angle EAC$，<br>$\\because \\angle 2=\\angle 1+\\angle BDC$，$\\angle BDC=35^{\\circ}$<br>$\\therefore \\frac{1}{2}\\angle ACF=\\frac{1}{2}\\angle ABC+35^{\\circ}$，即$\\angle ACF=\\angle ABC+70^{\\circ}$<br>$\\because \\angle ACF=\\angle ABC+\\angle BAC$，<br>$\\therefore \\angle BAC=70^{\\circ}$，<br>$\\therefore \\angle EAC=180^{\\circ}-\\angle BAC=110^{\\circ}$，<br>$\\therefore \\angle 3=\\frac{1}{2}\\angle EAC=\\frac{1}{2}\\times 110^{\\circ}=55^{\\circ}$，<br>即$\\angle DAC=55^{\\circ}$．<br>故答案为：$55^{\\circ}$．"
   },
   {
     "id": "ch14_3_l2_g_q20",
@@ -113479,7 +113479,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "先根据角平分线的尺规作图方法作出图，再根据角平分线的性质即可得到答案．",
-    "detail": "如图，以点$A$为圆心，适当长为半径画弧，分别交$AE、AF$于点$B、C$，分别以点$B、C$为圆心，大于$\\frac{1}{2}BC$的长度为半径画弧，两弧交$\\angle EAF$内部于点$P$，作射线$AP$，以点$A$为圆心，$1cm$的长为半径画弧，交$AP$于点$D$，则点$D$即为所求，<br><img src=\"assets/images/ch14_3_l2_g_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   ，<br>理由：$\\because$由作图步骤可知，$AP$是$\\angle EAF$的角平分线，角的平分线上的点到角的两边的距离相等，<br>$\\therefore AP$上的点到$AE、AF$的距离相等，<br>$\\because AD=1cm$，<br>$\\therefore$工厂应该选在点$D$处．"
+    "detail": "解：如图，以点$A$为圆心，适当长为半径画弧，分别交$AE、AF$于点$B、C$，分别以点$B、C$为圆心，大于$\\frac{1}{2}BC$的长度为半径画弧，两弧交$\\angle EAF$内部于点$P$，作射线$AP$，以点$A$为圆心，$1cm$的长为半径画弧，交$AP$于点$D$，则点$D$即为所求，<br><img src=\"assets/images/ch14_3_l2_g_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">   ，<br>理由：$\\because$由作图步骤可知，$AP$是$\\angle EAF$的角平分线，角的平分线上的点到角的两边的距离相等，<br>$\\therefore AP$上的点到$AE、AF$的距离相等，<br>$\\because AD=1cm$，<br>$\\therefore$工厂应该选在点$D$处．"
   },
   {
     "id": "ch14_3_l2_g_q21",
@@ -113618,7 +113618,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "D",
     "analysis": "根据角平分线的性质，可得$DM=DO=DN$，从而得$AD$是$\\angle EAC$的平分线，计算即可求解．",
-    "detail": "如图，过点$D$作$DM\\perp BE$，$DN\\perp AC$，$DO\\perp BF$，垂足分别为$M$，$N$，$O$，<br><img src=\"assets/images/ch14_3_l2_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BD$是$\\angle ABC$的平分线，$DM\\perp BE$，$DO\\perp BF$，<br>$\\therefore DM=DO$，<br>同理可得$DN=DO$，<br>$\\therefore DM=DN$，<br>$\\because DM\\perp BE$，$DN\\perp AC$，<br>$\\therefore AD$是$\\angle EAC$的平分线，<br>$\\therefore \\angle CAD=\\frac{1}{2}\\angle CAE=55^{\\circ}$．故选：D．"
+    "detail": "解：如图，过点$D$作$DM\\perp BE$，$DN\\perp AC$，$DO\\perp BF$，垂足分别为$M$，$N$，$O$，<br><img src=\"assets/images/ch14_3_l2_t_q4_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because BD$是$\\angle ABC$的平分线，$DM\\perp BE$，$DO\\perp BF$，<br>$\\therefore DM=DO$，<br>同理可得$DN=DO$，<br>$\\therefore DM=DN$，<br>$\\because DM\\perp BE$，$DN\\perp AC$，<br>$\\therefore AD$是$\\angle EAC$的平分线，<br>$\\therefore \\angle CAD=\\frac{1}{2}\\angle CAE=55^{\\circ}$．故选：D．"
   },
   {
     "id": "ch14_3_l2_t_q5",
@@ -113639,8 +113639,8 @@ window.QUESTION_BANK = [
       "D. 不能确定"
     ],
     "answer": "B",
-    "analysis": "此题考查了角平分线的判定定理，三角形内角和定理，解题的关键是掌握以上知识点．<br>如图所示，过点O作$OD\\perp AB$于点D，过点O作$OE\\perp AC$于点E，过点O作$OF\\perp BC$于点F，根据$S_{\\triangle AOB}:S_{\\triangle AOC}:S_{\\triangle BOC}=2:3:4$得到$OD=OE=OF$，求出$\\angle 1=\\angle OAC=\\frac{1}{2}\\angle BAC$，$\\angle 2=\\angle OBA=\\frac{1}{2}\\angle ACB$，$\\angle 3=\\angle OCB=\\frac{1}{2}\\angle ABC$，然后利用三角形内角和定理求解即可．",
-    "detail": "解：如图所示，过点O作$OD\\perp AB$于点D，过点O作$OE\\perp AC$于点E，过点O作$OF\\perp BC$于点F，<br><img src=\"assets/images/ch14_3_l2_t_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\triangle ABC$的三边$AB$，$AC$，$BC$的长分别是$10$，$15$，$20$，且$S_{\\triangle AOB}:S_{\\triangle AOC}:S_{\\triangle BOC}=2:3:4$，<br>∴$\\frac{\\frac{1}{2}AB\\cdot OD}{\\frac{1}{2}AC\\cdot OE}=\\frac{2}{3}$，$\\frac{\\frac{1}{2}AC\\cdot OE}{\\frac{1}{2}BC\\cdot OF}=\\frac{3}{4}$<br>∴$\\frac{\\frac{1}{2}\\times 10OD}{\\frac{1}{2}\\times 15OE}=\\frac{2}{3}$，$\\frac{\\frac{1}{2}\\times 15OE}{\\frac{1}{2}\\times 20OF}=\\frac{3}{4}$，<br>∴$OD=OE$，$OE=OF$，<br>∴$OD=OE=OF$，<br>又∵$OD\\perp AB$，$OE\\perp AC$，$OF\\perp BC$<br>∴$\\angle 1=\\angle OAC=\\frac{1}{2}\\angle BAC$，$\\angle 2=\\angle OBA=\\frac{1}{2}\\angle ACB$，$\\angle 3=\\angle OCB=\\frac{1}{2}\\angle ABC$<br>∴$\\angle 1+\\angle 2+\\angle 3=\\frac{1}{2}(\\angle BAC+\\angle ACB+\\angle ABC)=\\frac{1}{2}\\times 180^{\\circ}=90^{\\circ}$．<br>故选：B．"
+    "analysis": "此题考查了角平分线的判定定理，三角形内角和定理，解题的关键是掌握以上知识点．<br>如图所示，过点O作$OD\\perp AB$于点D，过点O作$OE\\perp AC$于点E，过点O作$OF\\perp BC$于点F，根据$S_{\\triangle AOB}:S_{\\triangle AOC}:S_{\\triangle BOC}=2:3:4$得到$OD=OE=OF$，求出$\\angle 1=\\angle OAC=\\frac{1}{2}\\angle BAC$，$\\angle 2=\\angle OBA=\\frac{1}{2}\\angle ABC$，$\\angle 3=\\angle OCB=\\frac{1}{2}\\angle ACB$，然后利用三角形内角和定理求解即可．",
+    "detail": "解：如图所示，过点O作$OD\\perp AB$于点D，过点O作$OE\\perp AC$于点E，过点O作$OF\\perp BC$于点F，<br><img src=\"assets/images/ch14_3_l2_t_q5_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$\\triangle ABC$的三边$AB$，$AC$，$BC$的长分别是$10$，$15$，$20$，且$S_{\\triangle AOB}:S_{\\triangle AOC}:S_{\\triangle BOC}=2:3:4$，<br>∴$\\frac{\\frac{1}{2}AB\\cdot OD}{\\frac{1}{2}AC\\cdot OE}=\\frac{2}{3}$，$\\frac{\\frac{1}{2}AC\\cdot OE}{\\frac{1}{2}BC\\cdot OF}=\\frac{3}{4}$<br>∴$\\frac{\\frac{1}{2}\\times 10OD}{\\frac{1}{2}\\times 15OE}=\\frac{2}{3}$，$\\frac{\\frac{1}{2}\\times 15OE}{\\frac{1}{2}\\times 20OF}=\\frac{3}{4}$，<br>∴$OD=OE$，$OE=OF$，<br>∴$OD=OE=OF$，<br>又∵$OD\\perp AB$，$OE\\perp AC$，$OF\\perp BC$<br>∴$\\angle 1=\\angle OAC=\\frac{1}{2}\\angle BAC$，$\\angle 2=\\angle OBA=\\frac{1}{2}\\angle ABC$，$\\angle 3=\\angle OCB=\\frac{1}{2}\\angle ACB$<br>∴$\\angle 1+\\angle 2+\\angle 3=\\frac{1}{2}(\\angle BAC+\\angle ACB+\\angle ABC)=\\frac{1}{2}\\times 180^{\\circ}=90^{\\circ}$．<br>故选：B．"
   },
   {
     "id": "ch14_3_l2_t_q6",
@@ -113653,7 +113653,7 @@ window.QUESTION_BANK = [
     "difficulty": "中等",
     "knowledge": "全等的性质和HL综合（HL）、角平分线的性质定理、角平分线的判定定理",
     "chapter": "14.3 角的平分线（第2课时）",
-    "stem": "如图，$\\angle ABC、\\angle EAC$的平分线$BP、AP$交于点$P$，$PM\\perp BE$，$PN\\perp BF$，则下列结论中正确的个数是（　　）<br><img src=\"assets/images/ch14_3_l2_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$①CP$平分$\\angle ACF$； ______ ②$\\angle ABC+2\\angle APC=180^{\\circ}$；<br>$③\\angle ACB=2\\angle APB$； ______ ④$S_{\\triangle PAC}=S_{\\triangle PAM}+S_{\\triangle PCN}$．",
+    "stem": "如图，$\\angle ABC、\\angle EAC$的平分线$BP、AP$交于点$P$，$PM\\perp BE$，$PN\\perp BF$，则下列结论中正确的个数是（　　）<br><img src=\"assets/images/ch14_3_l2_t_q6_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$①CP$平分$\\angle ACF$；②$\\angle ABC+2\\angle APC=180^{\\circ}$；<br>$③\\angle ACB=2\\angle APB$；④$S_{\\triangle PAC}=S_{\\triangle PAM}+S_{\\triangle PCN}$．",
     "options": [
       "A. $1$",
       "B. $2$",
@@ -113717,8 +113717,8 @@ window.QUESTION_BANK = [
     "stem": "如图，在四边形$ABCD$中，对角线$BD$平分$\\angle ABC$，$\\angle BCD=140^{\\circ},\\angle ACD=40^{\\circ}$，则$\\angle ADB$= ______ ．<br><img src=\"assets/images/ch14_3_l2_t_q9_img1.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">",
     "options": [],
     "answer": "$50^{\\circ}$",
-    "analysis": "本题主要考查了角平分线的性质和角平分线的判定，三角形外角的性质，如图所示，过点D作$DE\\perp AB, DF\\perp BC$分别交$BA, BC$延长线于E、F，过点D作$DH\\perp AC$于H，先求出$\\angle DCF=40^{\\circ}$，$\\angle ACB=100^{\\circ}$，进而证明$CD$平分$\\angle ACF$，得到$DH=DF$，同理得到$DE=DF$，则$DE=DH$，由此可得$AD$平分$\\angle EAH$，可利用三角形外角的性质可证明$\\angle ADB=\\frac{1}{2}ACB=50^{\\circ}$．",
-    "detail": "解：如图所示，过点D作$DE\\perp AB, DF\\perp BC$分别交$BA, BC$延长线于E、F，过点D作$DH\\perp AC$于H，<br>∵$\\angle BCD=140^{\\circ}$，<br>∴$\\angle DCF=40^{\\circ}$，$\\angle ACB=100^{\\circ}$，<br>∴$\\angle DCF=\\angle ACD$，<br>∴$CD$平分$\\angle ACF$，<br>∵$DF\\perp BC, DH\\perp AC$，<br>∴$DH=DF$，<br>同理可得$DE=DF$，<br>∴$DE=DH$，<br>∴$AD$平分$\\angle EAH$，<br>∴$\\angle DAE=\\frac{1}{2}\\angle CAE$，<br>∴$\\angle ADB=\\angle DAE-\\angle ABD=\\frac{1}{2}\\angle CAE-\\frac{1}{2}\\angle ABC=\\frac{1}{2}(\\angle ABC+\\angle ACB)-\\frac{1}{2}\\angle ABC=\\frac{1}{2}ACB=50^{\\circ}$ ，<br>故答案为：$50^{\\circ}$．<br><img src=\"assets/images/ch14_3_l2_t_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "analysis": "本题主要考查了角平分线的性质和角平分线的判定，三角形外角的性质，如图所示，过点D作$DE\\perp AB, DF\\perp BC$分别交$BA, BC$延长线于E、F，过点D作$DH\\perp AC$于H，先求出$\\angle DCF=40^{\\circ}$，$\\angle ACB=100^{\\circ}$，进而证明$CD$平分$\\angle ACF$，得到$DH=DF$，同理得到$DE=DF$，则$DE=DH$，由此可得$AD$平分$\\angle EAH$，可利用三角形外角的性质可证明$\\angle ADB=\\frac{1}{2}\\angle ACB=50^{\\circ}$．",
+    "detail": "解：如图所示，过点D作$DE\\perp AB, DF\\perp BC$分别交$BA, BC$延长线于E、F，过点D作$DH\\perp AC$于H，<br>∵$\\angle BCD=140^{\\circ}$，<br>∴$\\angle DCF=40^{\\circ}$，$\\angle ACB=100^{\\circ}$，<br>∴$\\angle DCF=\\angle ACD$，<br>∴$CD$平分$\\angle ACF$，<br>∵$DF\\perp BC, DH\\perp AC$，<br>∴$DH=DF$，<br>同理可得$DE=DF$，<br>∴$DE=DH$，<br>∴$AD$平分$\\angle EAH$，<br>∴$\\angle DAE=\\frac{1}{2}\\angle CAE$，<br>∴$\\angle ADB=\\angle DAE-\\angle ABD=\\frac{1}{2}\\angle CAE-\\frac{1}{2}\\angle ABC=\\frac{1}{2}(\\angle ABC+\\angle ACB)-\\frac{1}{2}\\angle ABC=\\frac{1}{2}\\angle ACB=50^{\\circ}$ ，<br>故答案为：$50^{\\circ}$．<br><img src=\"assets/images/ch14_3_l2_t_q9_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_3_l2_t_q10",
@@ -113830,7 +113830,7 @@ window.QUESTION_BANK = [
     ],
     "answer": "C",
     "analysis": "本题考查了角平分线的判定与性质、三角形内角和定理以及三角形外角性质，解题关键是利用角平分线的判定定理得出角平分线，再结合三角形内角和与外角性质进行角度计算．<br>利用角平分线判定定理得出相关角的平分线，再结合三角形外角性质和角的和差关系求出$\\angle BPC$的度数．",
-    "detail": "解：∵$PD\\perp AB$，$PF\\perp BC$，且$PD=PF$，<br>∴$PB$平分$\\angle DBC$．即：$\\angle PBC=\\frac{1}{2}\\angle ABC$，<br>同理可得：$\\angle PCF=\\frac{1}{2}\\angle ACF$，<br>又∵$\\angle ACF=\\angle ABC+\\angle BAC$，$\\angle PCF=\\angle PBC+\\angle BPC=\\frac{1}{2}\\angle ABC+\\angle BPC$，<br>∴$\\frac{1}{2}\\angle ABC+\\angle BPC=\\frac{1}{2}(\\angle ABC+\\angle BAC)$，<br>∴$\\angle BPC=\\frac{1}{2}\\angle BAC$<br>在$\\triangle ABC$中，$\\angle BAC=70^{\\circ}$，<br>∴$\\angle BPC=35^{\\circ}$．<br>故选为：C．故选：C．"
+    "detail": "解：∵$PD\\perp AB$，$PF\\perp BC$，且$PD=PF$，<br>∴$PB$平分$\\angle DBC$．即：$\\angle PBC=\\frac{1}{2}\\angle ABC$，<br>同理可得：$\\angle PCF=\\frac{1}{2}\\angle ACF$，<br>又∵$\\angle ACF=\\angle ABC+\\angle BAC$，$\\angle PCF=\\angle PBC+\\angle BPC=\\frac{1}{2}\\angle ABC+\\angle BPC$，<br>∴$\\frac{1}{2}\\angle ABC+\\angle BPC=\\frac{1}{2}(\\angle ABC+\\angle BAC)$，<br>∴$\\angle BPC=\\frac{1}{2}\\angle BAC$<br>在$\\triangle ABC$中，$\\angle BAC=70^{\\circ}$，<br>∴$\\angle BPC=35^{\\circ}$．<br>故选：C．"
   },
   {
     "id": "ch14_3_l2_t_q16",
@@ -113886,7 +113886,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "①②③④",
     "analysis": "本题考查了角平分线的性质与全等三角形的判定与性质，根据题意先判定$PA$是$\\angle BAC$的角平分线；进而证明$Rt\\triangle BPR\\cong Rt\\triangle CPS$，得出②④正确，根据三角形的外角的性质得出$\\angle CQP=2\\angle APQ=60^{\\circ}$可得$\\triangle PQC$是等边三角形进而判断③．",
-    "detail": "解：$\\because \\triangle ABC$是等边三角形，$PR\\perp AB$，$PS\\perp AC$，且$PR=PS$，<br>$\\therefore P$在$\\angle BAC$的平分线上，故①正确；<br>由①可知，$PB=PC$， $PS=PR$，<br>$\\therefore Rt\\triangle BPR\\cong Rt\\triangle CPS$，故④正确，<br>$\\therefore BR=CS$，<br>$\\therefore AS=AR$，故②正确；<br>$\\because AQ=PQ$，<br>$\\therefore \\angle APQ=\\angle PAC$，$\\angle CQP=2\\angle PAQ=60^{\\circ}=\\angle BAC$，<br>$\\therefore QP\\parallel AB$，故③正确；<br>故答案为：①②③④．"
+    "detail": "解：$\\because \\triangle ABC$是等边三角形，$PR\\perp AB$，$PS\\perp AC$，且$PR=PS$，<br>$\\therefore P$在$\\angle BAC$的平分线上，故①正确；<br>连接$AP$，∵$AB=AC$，$\\angle BAP=\\angle CAP$，$AP=AP$，∴$\\triangle ABP\\cong \\triangle ACP(\\text{SAS})$，∴$PB=PC$， $PS=PR$，<br>$\\therefore Rt\\triangle BPR\\cong Rt\\triangle CPS$，故④正确，<br>$\\therefore BR=CS$，<br>$\\therefore AS=AR$，故②正确；<br>$\\because AQ=PQ$，<br>$\\therefore \\angle APQ=\\angle PAC$，$\\angle CQP=2\\angle PAQ=60^{\\circ}=\\angle BAC$，<br>$\\therefore QP\\parallel AB$，故③正确；<br>故答案为：①②③④．"
   },
   {
     "id": "ch14_3_l2_t_q19",
@@ -113903,7 +113903,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "$①③④$",
     "analysis": "本题考查了全等三角形的判定与性质，角平分线的判定与性质等知识，过点$D$作$DN\\perp AC$于点$N$，由角平分线的性质得到$DH=DG$，即可判断$①$，假设$\\angle ACB=\\angle ADB$，进一步得到$\\angle DAG=\\angle ABD$，与题意矛盾，可判断$②$，由$Rt\\triangle CHD\\cong Rt\\triangle CND(HL)$，$Rt\\triangle ADN\\cong Rt\\triangle ADG(HL)$，得到$S_{\\triangle CHD}=S_{\\triangle CND},S_{\\triangle ADN}=S_{\\triangle ADG}$，可判断$③$，由$\\triangle CHD\\cong \\triangle CND,\\triangle ADN\\cong \\triangle ADG$，<br>得到$\\angle HDC=\\angle CDN$，$\\angle ADN=\\angle ADG$，进而得到$\\angle ADC=\\angle CDN+\\angle ADN=\\frac{1}{2}\\angle HDG$，可判断$④$，掌握相关知识是解题的关键．",
-    "detail": "解：$①$过点$D$作$DN\\perp AC$于点$N$，如图：<br><img src=\"assets/images/ch14_3_l2_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$AD$平分$\\angle CAE$，$BD$平分$\\angle ABC$，$DG\\perp BE,DH\\perp BF$，<br>∴$DN=DG,DH=DN$，<br>∴$DH=DG$，<br>∴点$D$在$\\angle ACF$平分线上，<br>∴$CD$平分$\\angle ACF$，故$①$符合题意；<br>$②$假设$\\angle ACB=\\angle ADB$，<br>∵$\\angle ADB+\\angle DAC=\\angle ACB+\\angle CBD$，<br>∴$\\angle DAC=\\angle CBD$，<br>∵$BD$平分$\\angle ABC,AD$平分$\\angle EAC$，<br>∴$\\angle CBD=\\angle ABD,\\angle DAC=\\angle DAG$，<br>∴$\\angle DAG=\\angle ABD$，<br>∵$\\angle DAG \\gt \\angle ABD$，<br>∴假设不成立，故$②$不符合题意；<br>$③$由$①$可知，$DH=DN=DG$，<br>∴$Rt\\triangle CHD\\cong Rt\\triangle CND(HL)$，$Rt\\triangle ADN\\cong Rt\\triangle ADG(HL)$<br>∴$S_{\\triangle CHD}=S_{\\triangle CND},S_{\\triangle ADN}=S_{\\triangle ADG}$，<br>∴$S_{\\triangle ADC}=S_{\\triangle CND}+S_{\\triangle ADN}=S_{\\triangle DHC}+S_{\\triangle DGA}$，故$③$符合题意；<br>$④$由$③$得，$\\triangle CHD\\cong \\triangle CND,\\triangle ADN\\cong \\triangle ADG$，<br>∴$\\angle HDC=\\angle CDN$，$\\angle ADN=\\angle ADG$，<br>∴$\\angle ADC=\\angle CDN+\\angle ADN=\\frac{1}{2}\\angle HDG$，<br>∵$\\angle HDG+\\angle ABC=180^{\\circ}$，<br>∴$2\\angle ADC+\\angle ABC=180^{\\circ}$，故$④$符合题意；<br>故答案为：$①③④$．"
+    "detail": "解：$①$过点$D$作$DN\\perp AC$于点$N$，如图：<br><img src=\"assets/images/ch14_3_l2_t_q19_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>∵$AD$平分$\\angle CAE$，$BD$平分$\\angle ABC$，$DG\\perp BE,DH\\perp BF$，<br>∴$DH=DG,DN=DG$，<br>∴$DH=DN$，<br>∴点$D$在$\\angle ACF$平分线上，<br>∴$CD$平分$\\angle ACF$，故$①$符合题意；<br>$②$假设$\\angle ACB=\\angle ADB$，<br>∵$\\angle ADB+\\angle DAC=\\angle ACB+\\angle CBD$，<br>∴$\\angle DAC=\\angle CBD$，<br>∵$BD$平分$\\angle ABC,AD$平分$\\angle EAC$，<br>∴$\\angle CBD=\\angle ABD,\\angle DAC=\\angle DAG$，<br>∴$\\angle DAG=\\angle ABD$，<br>∵$\\angle DAG \\gt \\angle ABD$，<br>∴假设不成立，故$②$不符合题意；<br>$③$由$①$可知，$DH=DN=DG$，<br>∴$Rt\\triangle CHD\\cong Rt\\triangle CND(HL)$，$Rt\\triangle ADN\\cong Rt\\triangle ADG(HL)$<br>∴$S_{\\triangle CHD}=S_{\\triangle CND},S_{\\triangle ADN}=S_{\\triangle ADG}$，<br>∴$S_{\\triangle ADC}=S_{\\triangle CND}+S_{\\triangle ADN}=S_{\\triangle DHC}+S_{\\triangle DGA}$，故$③$符合题意；<br>$④$由$③$得，$\\triangle CHD\\cong \\triangle CND,\\triangle ADN\\cong \\triangle ADG$，<br>∴$\\angle HDC=\\angle CDN$，$\\angle ADN=\\angle ADG$，<br>∴$\\angle ADC=\\angle CDN+\\angle ADN=\\frac{1}{2}\\angle HDG$，<br>∵$\\angle HDG+\\angle ABC=180^{\\circ}$，<br>∴$2\\angle ADC+\\angle ABC=180^{\\circ}$，故$④$符合题意；<br>故答案为：$①③④$．"
   },
   {
     "id": "ch14_3_l2_t_q20",
@@ -113920,7 +113920,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "作图见解析",
     "analysis": "作$\\angle AOB$的角平分线$OD$，$OD$与$MN$的交点到$\\angle AOB$的两边$OA$，$OB$的距离相等．",
-    "detail": "如图所示：作$\\angle AOB$的平分线交$MN$于点$P$，点$P$即为该超市的位置．<br><img src=\"assets/images/ch14_3_l2_t_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
+    "detail": "解：如图所示：作$\\angle AOB$的平分线交$MN$于点$P$，点$P$即为该超市的位置．<br><img src=\"assets/images/ch14_3_l2_t_q20_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\">"
   },
   {
     "id": "ch14_3_l2_t_q21",
@@ -113937,7 +113937,7 @@ window.QUESTION_BANK = [
     "options": [],
     "answer": "（1）见解析<br>（2）3",
     "analysis": "（1）过点$O$分别作$OD\\perp AC$于点$D$，$OE\\perp AB$于点$E,OF\\perp BC$于点$F$，根据角平分线的判定定理得$\\angle ABC=2\\angle OBC,\\angle ACB=2\\angle OCB$，再根据三角形内角和定理求解即可；<br>（2）连接$OA$，根据$S_{\\triangle ABC}=S_{\\triangle ABO}+S_{\\triangle BCO}+S_{\\triangle ACO}$即可求解",
-    "detail": "（1）证明：过点$O$分别作$OD\\perp AC$于点$D$，$OE\\perp AB$于点$E,OF\\perp BC$于点$F$，如图．<br><img src=\"assets/images/ch14_3_l2_t_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because OE=OF$，$\\therefore BO$平分$\\angle ABC$，<br>$\\therefore \\angle ABC=2\\angle OBC$，<br>$\\because OD=OF$<br>$\\therefore CO$平分$\\angle ACB$，<br>$\\therefore \\angle ACB=2\\angle OCB$．<br>$\\because \\angle ABC+\\angle ACB=180^{∘}-\\angle BAC$，<br>$\\therefore 2\\angle OBC+2\\angle OCB=180^{∘}-\\angle BAC$，<br>$\\therefore \\angle OBC+\\angle OCB=90^{∘}-\\frac{\\angle BAC}{2}$，<br>$\\therefore \\angle BOC=180^{∘}-(\\angle OBC+\\angle OCB)$<br>=$180^{∘}-\\left(90^{∘}-\\frac{\\angle BAC}{2}\\right)$<br>=$90^{∘}+\\frac{1}{2}\\angle BAC$．<br>（2）解：连接$OA$，如图．<br><img src=\"assets/images/ch14_3_l2_t_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据题意，得$S_{\\triangle ABC}=S_{\\triangle ABO}+S_{\\triangle BCO}+S_{\\triangle ACO}=\\frac{1}{2}\\times AB\\times OE+\\frac{1}{2}\\times BC\\times OF+\\frac{1}{2}\\times AC\\times OD$<br>=$\\frac{1}{2}\\times (AB+BC+AC)\\times OD,$<br>$\\because AB+BC+AC=12,S_{\\triangle ABC}=18$，<br>$\\therefore \\frac{1}{2}\\times 12\\times OD=18$，<br>$\\therefore OD=3$．<br>$\\therefore$点$O$到$\\triangle ABC$三边的距离为3."
+    "detail": "（1）证明：过点$O$分别作$OD\\perp AC$于点$D$，$OE\\perp AB$于点$E,OF\\perp BC$于点$F$，如图．<br><img src=\"assets/images/ch14_3_l2_t_q21_img2.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>$\\because OE=OF$，$\\therefore BO$平分$\\angle ABC$，<br>$\\therefore \\angle ABC=2\\angle OBC$，<br>$\\because OD=OF$<br>$\\therefore CO$平分$\\angle ACB$，<br>$\\therefore \\angle ACB=2\\angle OCB$．<br>$\\because \\angle ABC+\\angle ACB=180^{\\circ}-\\angle BAC$，<br>$\\therefore 2\\angle OBC+2\\angle OCB=180^{\\circ}-\\angle BAC$，<br>$\\therefore \\angle OBC+\\angle OCB=90^{\\circ}-\\frac{\\angle BAC}{2}$，<br>$\\therefore \\angle BOC=180^{\\circ}-(\\angle OBC+\\angle OCB)$<br>=$180^{\\circ}-\\left(90^{\\circ}-\\frac{\\angle BAC}{2}\\right)$<br>=$90^{\\circ}+\\frac{1}{2}\\angle BAC$．<br>（2）解：连接$OA$，如图．<br><img src=\"assets/images/ch14_3_l2_t_q21_img3.png\" class=\"my-2 max-w-xs h-auto rounded\" alt=\"题目配图\"><br>根据题意，得$S_{\\triangle ABC}=S_{\\triangle ABO}+S_{\\triangle BCO}+S_{\\triangle ACO}=\\frac{1}{2}\\times AB\\times OE+\\frac{1}{2}\\times BC\\times OF+\\frac{1}{2}\\times AC\\times OD$<br>=$\\frac{1}{2}\\times (AB+BC+AC)\\times OD,$<br>$\\because AB+BC+AC=12,S_{\\triangle ABC}=18$，<br>$\\therefore \\frac{1}{2}\\times 12\\times OD=18$，<br>$\\therefore OD=3$．<br>$\\therefore$点$O$到$\\triangle ABC$三边的距离为3."
   },
   {
     "id": "ch14_3_l2_t_q22",

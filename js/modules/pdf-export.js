@@ -69,7 +69,7 @@
     const abViewMode = (typeof state !== 'undefined' && state.abViewMode === 'student_print') ? 'student_print' : 'research';
     const abActiveSheet = (typeof state !== 'undefined' && state.abActiveSheet === 'B') ? 'B' : 'A';
     const abFileName = isAbPaper
-      ? `${String(effectiveTitle || 'AB间隔双卷').replace(/[\\/:*?"<>|]+/g, '_').trim().slice(0, 60)}_${abViewMode === 'student_print' ? '学生实印版' : '教研标注版'}`
+      ? `${String(effectiveTitle || 'AB间隔双卷').replace(/[\\/:*?"<>|]+/g, '_').trim().slice(0, 60)}_${abViewMode === 'student_print' ? '学生版' : '教研版'}`
       : sanitizeFileName(effectiveTitle, isTeacher);
 
     return {
@@ -352,6 +352,9 @@
 
   function buildAbCleanPrintDocumentHtml(sheetEls, ctx, exportOpts = {}) {
     const isStudentClean = (exportOpts.abPrintMode || ctx.abViewMode) === 'student_print';
+    const includeFeedback = typeof exportOpts.abIncludeFeedback === 'boolean'
+      ? exportOpts.abIncludeFeedback
+      : !isStudentClean;
     const stylesHtml = collectStylesheetsHtml();
     const safeDocTitle = escapeHtml(ctx.fileName);
 
@@ -360,9 +363,29 @@
       clone.classList.add('is-active');
       clone.classList.toggle('is-mode-print', isStudentClean);
       clone.classList.toggle('is-mode-research', !isStudentClean);
-      clone.querySelectorAll('.no-print, .paper-q-action-bar, .ab-inline-edit-btn, .ab-gate-strip, .ab-bridge-card, .ab-feedback-toggle').forEach(el => el.remove());
+      clone.querySelectorAll('.no-print, .paper-q-action-bar, .ab-inline-edit-btn, .ab-gate-strip, .ab-bridge-card, .ab-feedback-toggle, .ab-score-bar, .ab-meta-badge, .ab-rem-card, .ab-se-explain').forEach(el => el.remove());
       if (isStudentClean) {
         clone.querySelectorAll('.ab-research-only').forEach(el => el.remove());
+      }
+      // 清除网页在线试做的高亮涂选状态，避免把试做痕迹印到纸面 PDF
+      clone.querySelectorAll('.is-selected, .is-correct, .is-wrong, .is-picked, .is-hit, .is-miss, .is-ans, .is-ok, .is-err').forEach(el => {
+        el.classList.remove('is-selected', 'is-correct', 'is-wrong', 'is-picked', 'is-hit', 'is-miss', 'is-ans', 'is-ok', 'is-err');
+      });
+      // 将网页交互 <input class="ab-blank-input"> 替换为干净的印刷级手写下划线留白（不印出灰色 placeholder 提示词）
+      clone.querySelectorAll('input.ab-blank-input').forEach(inp => {
+        const lineSpan = document.createElement('span');
+        const isWide = inp.classList.contains('is-wide');
+        lineSpan.className = `ab-print-blank-line${isWide ? ' is-wide' : ''}`;
+        lineSpan.innerHTML = '&nbsp;';
+        inp.replaceWith(lineSpan);
+      });
+      // 控制卷尾延迟反馈核对与防踩坑决策表显隐
+      const fbWrap = clone.querySelector('.ab-feedback-wrap');
+      const fbBody = clone.querySelector('.ab-feedback-body');
+      if (!includeFeedback) {
+        fbWrap?.remove();
+      } else if (fbBody) {
+        fbBody.classList.add('is-open');
       }
       const origImgs = Array.from(sheetEl.querySelectorAll('img'));
       const cloneImgs = Array.from(clone.querySelectorAll('img'));
@@ -413,6 +436,17 @@
       #printArea .ab-q-card {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
+      }
+      #printArea .ab-print-blank-line {
+        display: inline-block !important;
+        min-width: 78px !important;
+        border-bottom: 1.25px solid #1E293B !important;
+        height: 1.15em !important;
+        vertical-align: bottom !important;
+        margin: 0 3px !important;
+      }
+      #printArea .ab-print-blank-line.is-wide {
+        min-width: 126px !important;
       }
     }
   </style>
@@ -488,7 +522,7 @@
     const initialCtx = getCurrentPaperContext();
     if (initialCtx.questionCount === 0) {
       if (typeof showToast === 'function') {
-        showToast('当前试卷暂无题目，请先选题后再导出 PDF', 'warn');
+        showToast('试卷为空，请先选题', 'warn');
       }
       return;
     }
@@ -608,7 +642,7 @@
         });
         setButtonsBusy(false);
         if (typeof showToast === 'function') {
-          showToast(`A/B 双卷已就绪（${scope === 'both' ? 'A + B 双卷连打' : `当前 ${ctx.abActiveSheet} 卷`}），目标打印机选「另存为 PDF」即可保存`, 'info', { duration: 4500 });
+          showToast(`双卷已就绪（${scope === 'both' ? 'A + B 双卷' : `${ctx.abActiveSheet} 卷`}），目标打印机请选择「另存为 PDF」`, 'info', { duration: 4500 });
         }
         frameWin.addEventListener('afterprint', () => setTimeout(cleanupIframe, 400), { once: true });
         frameWin.focus();
@@ -695,7 +729,7 @@
       setButtonsBusy(false);
 
       if (typeof showToast === 'function') {
-        showToast(`已就绪（共 ${pages.length} 页 · ${ctx.isLandscape ? 'A4 横向双栏' : 'A4 纵向'}），目标打印机选「另存为 PDF」即可保存`, 'info', { duration: 4800 });
+        showToast(`共 ${pages.length} 页（${ctx.isLandscape ? 'A4 横向双栏' : 'A4 纵向'}），目标打印机请选择「另存为 PDF」`, 'info', { duration: 4800 });
       }
 
       const afterPrintCleanup = () => {
@@ -746,7 +780,7 @@
     const ctx = getCurrentPaperContext();
     if (ctx.questionCount === 0) {
       if (typeof showToast === 'function') {
-        showToast('当前试卷暂无题目，请先选题后再导出 PDF', 'warn');
+        showToast('试卷为空，请先选题', 'warn');
       }
       return;
     }
@@ -756,6 +790,8 @@
     if (ctx.isAbPaper) {
       let abScope = 'both';
       let abPrintMode = ctx.abViewMode || 'student_print';
+      let abIncludeFeedback = abPrintMode !== 'student_print';
+      let abNameEdited = false;
       const modal = document.createElement('div');
       modal.id = 'paperPdfExportModal';
       modal.className = 'fixed inset-0 z-[75] flex items-center justify-center bg-black/45 backdrop-blur-sm p-3 sm:p-6 no-print';
@@ -763,8 +799,8 @@
         <div class="tidian-modal-card relative w-full max-w-md rounded-[20px] shadow-2xl border overflow-hidden" style="background:var(--color-card-bg);border-color:var(--color-border)">
           <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--color-border-light)">
             <div>
-              <h3 class="font-semibold text-[16px]" style="color:var(--color-text-main)">导出 A/B 间隔双卷 PDF</h3>
-              <p class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">矢量高清公式与学案卡片 · A4 纵向分页</p>
+              <h3 class="font-semibold text-[16px]" style="color:var(--color-text-main)">导出 A/B 双卷 PDF</h3>
+              <p class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">矢量高清排版 · 自动清理作答痕迹</p>
             </div>
             <button type="button" class="pdf-modal-close p-1.5 rounded-full" style="color:var(--color-text-secondary)">✕</button>
           </div>
@@ -776,26 +812,39 @@
             <div class="space-y-1.5">
               <div class="font-semibold" style="color:var(--color-text-main)">导出卷范围</div>
               <div class="grid grid-cols-2 apple-seg-track">
-                <button type="button" data-ab-scope="both" class="seg-btn is-active py-1.5 rounded-[8px] text-center">A + B 双卷连打</button>
-                <button type="button" data-ab-scope="active" class="seg-btn py-1.5 rounded-[8px] text-center">仅当前 ${ctx.abActiveSheet} 卷</button>
+                <button type="button" data-ab-scope="both" class="seg-btn is-active py-1.5 rounded-[8px] text-center">A + B 双卷</button>
+                <button type="button" data-ab-scope="active" class="seg-btn py-1.5 rounded-[8px] text-center">仅 ${ctx.abActiveSheet} 卷</button>
               </div>
             </div>
             <div class="space-y-1.5">
               <div class="font-semibold" style="color:var(--color-text-main)">版面模式</div>
               <div class="grid grid-cols-2 apple-seg-track">
-                <button type="button" data-ab-pmode="student_print" class="seg-btn ${abPrintMode === 'student_print' ? 'is-active' : ''} py-1.5 rounded-[8px] text-center">学生实印版（纯净）</button>
-                <button type="button" data-ab-pmode="research" class="seg-btn ${abPrintMode === 'research' ? 'is-active' : ''} py-1.5 rounded-[8px] text-center">教研标注版</button>
+                <button type="button" data-ab-pmode="student_print" class="seg-btn ${abPrintMode === 'student_print' ? 'is-active' : ''} py-1.5 rounded-[8px] text-center">学生版</button>
+                <button type="button" data-ab-pmode="research" class="seg-btn ${abPrintMode === 'research' ? 'is-active' : ''} py-1.5 rounded-[8px] text-center">教研版</button>
               </div>
+            </div>
+            <div class="pt-2 border-t" style="border-color:var(--color-border-light)">
+              <label class="flex items-center justify-between gap-2 py-0.5 cursor-pointer select-none" style="color:var(--color-text-main)">
+                <span>附带答案解析与易错总结</span>
+                <span class="ios-switch">
+                  <input type="checkbox" id="pdfAbIncludeFeedbackToggle" ${abIncludeFeedback ? 'checked' : ''}>
+                  <span class="ios-switch-slider"></span>
+                </span>
+              </label>
             </div>
           </div>
           <div class="px-5 py-3.5 border-t flex items-center justify-end gap-2 text-xs" style="border-color:var(--color-border-light)">
             <button type="button" class="pdf-modal-close btn-secondary px-4 py-2 font-medium">取消</button>
-            <button type="button" id="btnConfirmPdfModalExport" class="btn-primary px-4 py-2 font-semibold">生成并导出 PDF</button>
+            <button type="button" id="btnConfirmPdfModalExport" class="btn-primary px-4 py-2 font-semibold">导出 PDF</button>
           </div>
         </div>
       `;
       document.body.appendChild(modal);
       const closeModal = () => modal.remove();
+      const nameInput = modal.querySelector('#pdfExportFileNameInput');
+      const fbToggle = modal.querySelector('#pdfAbIncludeFeedbackToggle');
+      nameInput?.addEventListener('input', () => { abNameEdited = true; });
+      fbToggle?.addEventListener('change', (e) => { abIncludeFeedback = Boolean(e.target.checked); });
       modal.querySelectorAll('.pdf-modal-close').forEach(b => b.addEventListener('click', closeModal));
       modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
       modal.querySelectorAll('[data-ab-scope]').forEach(btn => {
@@ -808,12 +857,18 @@
         btn.addEventListener('click', () => {
           abPrintMode = btn.getAttribute('data-ab-pmode') || 'student_print';
           modal.querySelectorAll('[data-ab-pmode]').forEach(b => b.classList.toggle('is-active', b === btn));
+          abIncludeFeedback = abPrintMode !== 'student_print';
+          if (fbToggle) fbToggle.checked = abIncludeFeedback;
+          if (!abNameEdited && nameInput) {
+            const base = String(ctx.title || 'AB间隔双卷').replace(/[\\/:*?"<>|]+/g, '_').trim().slice(0, 60);
+            nameInput.value = `${base}_${abPrintMode === 'student_print' ? '学生版' : '教研版'}`;
+          }
         });
       });
       modal.querySelector('#btnConfirmPdfModalExport')?.addEventListener('click', async () => {
-        const customFileName = (modal.querySelector('#pdfExportFileNameInput')?.value || '').replace(/\.pdf$/i, '').trim();
+        const customFileName = (nameInput?.value || '').replace(/\.pdf$/i, '').trim();
         closeModal();
-        await runDirectPdfPrint({ abSheetScope: abScope, abPrintMode, customFileName });
+        await runDirectPdfPrint({ abSheetScope: abScope, abPrintMode, abIncludeFeedback, customFileName });
       });
       return;
     }
@@ -843,7 +898,7 @@
             </span>
             <div>
               <h3 class="font-semibold text-[16px] text-[#1D1D1F] leading-tight">导出 PDF / 打印试卷</h3>
-              <p class="text-[11px] text-[#6E6E73] mt-0.5">矢量高清公式与插图 · 自动匹配 A4 纸张不截断</p>
+              <p class="text-[11px] text-[#6E6E73] mt-0.5">矢量高清排版 · 自动适配 A4 纸张</p>
             </div>
           </div>
           <button type="button" class="pdf-modal-close text-[#6E6E73] hover:text-[#1D1D1F] p-1.5 rounded-full hover:bg-black/5 transition" aria-label="关闭">
@@ -882,14 +937,14 @@
           <!-- 细节开关 -->
           <div class="pt-2 border-t border-black/[0.06] space-y-2.5">
             <label class="flex items-center justify-between gap-2 py-0.5 text-[#1D1D1F] cursor-pointer select-none">
-              <span>显示左侧试卷装订线（密封线）</span>
+              <span>显示左侧装订线</span>
               <span class="ios-switch">
                 <input type="checkbox" id="pdfModalBindingToggle" ${selBinding ? 'checked' : ''}>
                 <span class="ios-switch-slider"></span>
               </span>
             </label>
             <label id="pdfModalCleanBoxesRow" class="flex items-center justify-between gap-2 py-0.5 text-[#1D1D1F] cursor-pointer select-none ${selMode === 'teacher' ? 'opacity-45 pointer-events-none' : ''}">
-              <span>隐藏解答题作答区虚线框与提示字</span>
+              <span>隐藏作答区虚线框</span>
               <span class="ios-switch">
                 <input type="checkbox" id="pdfModalCleanBoxesToggle" ${selCleanBoxes ? 'checked' : ''}>
                 <span class="ios-switch-slider"></span>
@@ -901,7 +956,7 @@
           <div class="p-3 rounded-[12px] bg-[#F2F7FF] border border-[#C7E0FF]/70 text-[11.5px] text-[#1D1D1F] leading-relaxed flex items-start gap-2">
             <svg class="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <div>
-              当前共 <b>${ctx.questionCount}</b> ${unit}${ctx.isTeacher === (selMode === 'teacher') && ctx.isDouble === selDouble ? `（预计 <b>${totalPages}</b> 页）` : ''}。在弹出的系统窗口中将「目标打印机」选为 <b>另存为 PDF</b> 即可保存矢量高清 PDF（边距保持默认或无均可自动适配）。
+              共 <b>${ctx.questionCount}</b> ${unit}${ctx.isTeacher === (selMode === 'teacher') && ctx.isDouble === selDouble ? `（预计 <b>${totalPages}</b> 页）` : ''}。在打印窗口将「目标打印机」选为 <b>另存为 PDF</b> 即可保存。
             </div>
           </div>
         </div>
@@ -910,7 +965,7 @@
           <button type="button" class="pdf-modal-close btn-secondary px-4 py-2 font-medium">取消</button>
           <button type="button" id="btnConfirmPdfModalExport" class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 font-semibold">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="pdf-export-btn-text">生成并导出 PDF</span>
+            <span class="pdf-export-btn-text">导出 PDF</span>
           </button>
         </div>
       </div>

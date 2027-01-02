@@ -85,6 +85,16 @@
     }
   }
 
+  function syncItemFeedbackSlotPrefix(it) {
+    if (!it || !it.slotCode || !it.feedbackHeadHtml) return;
+    const raw = String(it.feedbackHeadHtml);
+    if (raw.startsWith(' — ')) {
+      it.feedbackHeadHtml = `${it.slotCode}${raw}`;
+    } else if (/^[AB]\d+(?=\s*(?:—|[-:：]|（|\())/.test(raw)) {
+      it.feedbackHeadHtml = raw.replace(/^[AB]\d+/, it.slotCode);
+    }
+  }
+
   function relabelSlotCodes(abConfig) {
     if (!abConfig || !abConfig.sheets) return;
     ['A', 'B'].forEach(sk => {
@@ -94,15 +104,102 @@
       sheet.parts.forEach(part => {
         (part.items || []).forEach(it => {
           it.slotCode = `${sk}${idx++}`;
+          syncItemFeedbackSlotPrefix(it);
         });
       });
       const total = idx - 1;
       if (sk === 'A') {
-        sheet.tabLabel = `A 卷 · Day 1 新授立模（${total} 题）`;
+        sheet.tabLabel = `A 卷 · 新授（${total} 题）`;
       } else {
-        sheet.tabLabel = `B 卷 · Day 2–3 隔日交错（${total} 题）`;
+        sheet.tabLabel = `B 卷 · 隔日巩固（${total} 题）`;
       }
     });
+  }
+
+  function reconcileWithSelectedIds(options = {}) {
+    if (typeof state === 'undefined' || !state.activeAbConfig || !state.activeAbConfig.sheets) return false;
+    if ((typeof isEnglishSubject === 'function' && isEnglishSubject()) || (typeof isPhysicsSubject === 'function' && isPhysicsSubject())) {
+      return false;
+    }
+    const selectedArr = [...(state.selectedIds || [])];
+    if (selectedArr.length === 0) {
+      clearActiveAbConfig();
+      return true;
+    }
+    const selectedSet = new Set(selectedArr);
+    let changed = false;
+
+    ['A', 'B'].forEach(sk => {
+      const parts = state.activeAbConfig.sheets[sk]?.parts;
+      if (!Array.isArray(parts)) return;
+      parts.forEach(p => {
+        if (!Array.isArray(p.items)) return;
+        const beforeLen = p.items.length;
+        p.items = p.items.filter(it => it && selectedSet.has(it.questionId));
+        if (p.items.length !== beforeLen) changed = true;
+      });
+    });
+
+    const remainingIds = typeof global.extractQuestionIdsFromAbConfig === 'function'
+      ? global.extractQuestionIdsFromAbConfig(state.activeAbConfig)
+      : [];
+    const remainingSet = new Set(remainingIds);
+    const addedIds = selectedArr.filter(id => !remainingSet.has(id));
+
+    if (addedIds.length > 0) {
+      const targetSk = state.abActiveSheet === 'B' ? 'B' : 'A';
+      let parts = state.activeAbConfig.sheets[targetSk]?.parts;
+      if (!Array.isArray(parts) || parts.length === 0) {
+        state.activeAbConfig.sheets[targetSk] = state.activeAbConfig.sheets[targetSk] || {};
+        state.activeAbConfig.sheets[targetSk].parts = [{
+          id: `${targetSk.toLowerCase()}_extra`,
+          tone: targetSk === 'B' ? 'emerald' : 'indigo',
+          title: '补充选入题目',
+          researchSub: '',
+          schemaCardHtml: '',
+          items: []
+        }];
+        parts = state.activeAbConfig.sheets[targetSk].parts;
+      }
+      const lastPart = parts[parts.length - 1];
+      lastPart.items = lastPart.items || [];
+      const byId = getMathBankMap();
+      addedIds.forEach(id => {
+        const qObj = byId.get(id);
+        const isCalc = qObj && (qObj.type === 'calc' || qObj.typeName === '解答题');
+        const fb = qObj ? buildFeedbackFromQuestion('', qObj) : { headHtml: '', bodyHtml: '' };
+        lastPart.items.push({
+          slotCode: '',
+          questionId: id,
+          partLabel: '',
+          procTag: '',
+          role: targetSk === 'B' ? 'extension' : 'transfer',
+          badge: targetSk === 'B' ? '' : '补充选入',
+          researchBadge: qObj?.difficulty || '',
+          writeSpace: isCalc ? { headHtml: '解答过程：', lines: 4 } : null,
+          feedbackHeadHtml: fb.headHtml,
+          feedbackBodyHtml: fb.bodyHtml
+        });
+      });
+      changed = true;
+    }
+
+    const counts = typeof global.countAbConfigSlots === 'function'
+      ? global.countAbConfigSlots(state.activeAbConfig)
+      : { countA: 1, countB: 1, total: 2 };
+    if (counts.total === 0) {
+      clearActiveAbConfig();
+      return true;
+    }
+
+    if (changed) {
+      relabelSlotCodes(state.activeAbConfig);
+      if (typeof global.saveActiveAbConfigToStorage === 'function') global.saveActiveAbConfigToStorage();
+      if (!options.silent && global.MyPapersModule && typeof global.MyPapersModule.syncSaveButtonState === 'function') {
+        global.MyPapersModule.syncSaveButtonState();
+      }
+    }
+    return changed;
   }
 
   function syncWorkspaceFromActiveAbConfig() {
@@ -132,11 +229,47 @@
   // =========================================================================
   // 答案归一化与行内填空解析
   // =========================================================================
+  function splitAcceptedBlankCandidates(acceptedRaw) {
+    const out = [];
+    String(acceptedRaw || '').split('|').forEach(seg => {
+      const trimmed = seg.trim();
+      if (!trimmed) return;
+      out.push(trimmed);
+      // 题库中常见形如 "105^\circ/105度" 或 "x=1或x=2" 的多解分隔（避免误拆 3/2 等代数分数）
+      if (/\/(?=[^/]*(?:\\circ|°|度|[\u4e00-\u9fff]))/.test(trimmed) || /(?:\\circ|°|度)\s*\//.test(trimmed)) {
+        trimmed.split('/').map(s => s.trim()).filter(Boolean).forEach(s => out.push(s));
+      }
+    });
+    return out;
+  }
+
   function normalizeMathAnswerToken(raw) {
-    return String(raw || '')
-      .trim()
-      .replace(/\$/g, '')
+    let s = String(raw || '').trim().replace(/\$/g, '');
+    // Strip \text{...}, \mathrm{...}, \mathbf{...} wrappers
+    for (let k = 0; k < 3; k++) {
+      s = s.replace(/\\(?:text|mathrm|mathbf)\s*\{([^{}]*)\}/g, '$1');
+    }
+    s = s
+      .replace(/\^\s*\{\s*\\circ\s*\}/g, '°')
+      .replace(/\^\s*\\circ\b/g, '°')
+      .replace(/\\circ\b/g, '°')
+      .replace(/度/g, '°')
       .replace(/\\(?:dfrac|tfrac|frac)\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '($1)/($2)')
+      .replace(/\\sqrt\s*\{([^{}]+)\}/g, '√($1)')
+      .replace(/√\s*(\d+|[a-zA-Z])/g, '√($1)')
+      .replace(/\\pi\b/g, 'π')
+      .replace(/\\angle\b/g, '∠')
+      .replace(/\\triangle\b/g, '△')
+      .replace(/\\(?:leq|le)\b/g, '<=')
+      .replace(/≤/g, '<=')
+      .replace(/\\(?:geq|ge)\b/g, '>=')
+      .replace(/≥/g, '>=')
+      .replace(/\\(?:neq|ne)\b/g, '!=')
+      .replace(/≠/g, '!=')
+      .replace(/\\lt\b/g, '<')
+      .replace(/\\gt\b/g, '>')
+      .replace(/＜/g, '<')
+      .replace(/＞/g, '>')
       .replace(/^\(([^()]+)\)\/\(([^()]+)\)$/, '$1/$2')
       .replace(/^-\(([^()]+)\)\/\(([^()]+)\)$/, '-$1/$2')
       .replace(/[−–—－]/g, '-')
@@ -144,18 +277,26 @@
       .replace(/\\times\b/g, '*')
       .replace(/\\cdot\b/g, '*')
       .replace(/\s+/g, '')
+      .replace(/^\+(?=\d|\()/, '')
       .replace(/[。．.]+$/, '')
       .toLowerCase();
+    return s;
+  }
+
+  function parseNumericTokenValue(normStr) {
+    if (/^-?\d+(?:\.\d+)?$/.test(normStr)) return Number(normStr);
+    const fracM = normStr.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+    if (fracM && Number(fracM[2]) !== 0) return Number(fracM[1]) / Number(fracM[2]);
+    return NaN;
   }
 
   function isBlankAnswerMatch(userInput, acceptedRaw) {
     const cleanUser = normalizeMathAnswerToken(userInput);
     if (!cleanUser) return false;
-    const candidates = String(acceptedRaw || '')
-      .split('|')
-      .map(s => s.trim())
-      .filter(Boolean);
+    const candidates = splitAcceptedBlankCandidates(acceptedRaw);
     if (candidates.length === 0) return true;
+
+    const stripTrailingUnit = (t) => t.replace(/(?:°|cm|mm|m|km|kg|g|s|h|min|元|个|只|人|天|次)$/, '');
 
     for (const cand of candidates) {
       const cleanCand = normalizeMathAnswerToken(cand);
@@ -166,6 +307,14 @@
       if (eqMatch && cleanUser === eqMatch[1]) return true;
       const userEqMatch = cleanUser.match(/^[a-z]=(.+)$/);
       if (userEqMatch && userEqMatch[1] === cleanCand) return true;
+      // Numeric equivalence (e.g. 3/2 vs 1.5 vs \frac{3}{2})
+      const uNum = parseNumericTokenValue(cleanUser);
+      const cNum = parseNumericTokenValue(cleanCand);
+      if (Number.isFinite(uNum) && Number.isFinite(cNum) && Math.abs(uNum - cNum) < 1e-9) return true;
+      // Unit / degree leniency (e.g. stem or candidate has 40° / 2.2cm and student enters 40 or 40°)
+      const uBare = stripTrailingUnit(cleanUser);
+      const cBare = stripTrailingUnit(cleanCand);
+      if (uBare && uBare === cBare && (uBare !== cleanCand || uBare !== cleanUser)) return true;
     }
     return false;
   }
@@ -259,6 +408,58 @@
       .trim();
   }
 
+  // 安全转义数学富文本中的孤立 "<"（如答案 "<" 或 "$AE<AB$" 外的比较符），保留合法 HTML 标签与 $...$ 公式块
+  function sanitizeMathRichHtml(raw) {
+    if (!raw) return '';
+    const allowedTagRe = /^<\/?(?:br|b|strong|i|em|u|sub|sup|span|div|p|table|thead|tbody|tr|th|td|img|code)\b[^>]*>$/i;
+    const parts = String(raw).split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+    return parts.map((seg, idx) => {
+      if (idx % 2 === 1) return seg;
+      return seg.replace(/<[^>]*>|<(?!\s*\/?[a-zA-Z])/g, (m) => {
+        if (m.length > 1 && allowedTagRe.test(m)) return m;
+        return '&lt;' + m.slice(1);
+      });
+    }).join('');
+  }
+
+  // LaTeX 感知安全截断：绝不在 $...$ 公式内部劈断，自动清理尾部未闭合半边括号/引导词
+  function truncateRichMathText(raw, maxVisibleChars = 20) {
+    const plain = stripHtmlPlain(raw);
+    if (!plain) return '';
+    const tokens = plain.match(/\$\$[^$]+\$\$|\$[^$]+\$|[\s\S]/g) || [];
+    let out = '';
+    let visCount = 0;
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      if (tok.startsWith('$') && tok.endsWith('$') && tok.length >= 3) {
+        const inner = tok.replace(/^\$+|\$+$/g, '');
+        const approxLen = Math.max(2, inner.replace(/\\[a-zA-Z]+/g, 'X').replace(/[{}^_\s]/g, '').length);
+        if (visCount > 0 && visCount + approxLen > maxVisibleChars + 8) {
+          break;
+        }
+        out += tok;
+        visCount += Math.min(approxLen, 8);
+      } else {
+        if (visCount >= maxVisibleChars) break;
+        if (tok === '$') continue; // Skip stray unmatched dollar sign
+        out += tok;
+        visCount += 1;
+      }
+    }
+    // Trim dangling trailing example prefixes or unclosed open brackets caused by truncation
+    out = out
+      .replace(/[（(【「『][^）)】」』]*$/, '')
+      .replace(/(?:例如|比如|如将|如把|误将|误把|即把|：|:|，|,|、)\s*$/, '')
+      .trim();
+    return out || plain.replace(/\$/g, '').slice(0, maxVisibleChars).trim();
+  }
+
+  // 将可能含 $LaTeX$ 的纯文本标签安全格式化为 HTML（先转义 HTML，再渲染内联公式）
+  function renderEscapedWithMath(text) {
+    const escaped = escHtml(text || '');
+    return typeof global.formatMathHtml === 'function' ? global.formatMathHtml(escaped) : escaped;
+  }
+
   function cleanSubTypeLabel(subType, fallbackIdx) {
     if (!subType) return `核心考法 ${fallbackIdx}`;
     const raw = String(subType).replace(/^P\d+_(?:G\d+_)?/, '');
@@ -300,7 +501,7 @@
         const code = procStep
           ? `步骤 ${idx + 1}`
           : (pickedLines.length === 1 ? '规范示范' : `第 ${idx + 1} 步`);
-        steps.push({ code, html: ln });
+        steps.push({ code, html: sanitizeMathRichHtml(ln) });
       });
     }
 
@@ -308,7 +509,7 @@
       steps.push({ code: '关键思路', html: escHtml(qpEntry.operationSummary) });
     }
     if (steps.length === 0 && q && q.answer) {
-      steps.push({ code: '示范结论', html: `标准结果：<b>${q.answer}</b>` });
+      steps.push({ code: '示范结论', html: `标准结果：<b>${sanitizeMathRichHtml(q.answer)}</b>` });
     }
     return steps;
   }
@@ -319,25 +520,27 @@
     const opSum = qpEntry && qpEntry.operationSummary ? String(qpEntry.operationSummary).split(/[，。；]/)[0].trim() : '';
 
     let rightOpt = step0
-      ? `遵循「${stripHtmlPlain(step0.title).slice(0, 18)}」做等价变形`
-      : (opSum ? `紧扣「${stripHtmlPlain(opSum).slice(0, 18)}」规范推进` : '依据定义与等价变形法则逐步推导');
+      ? `遵循「${truncateRichMathText(step0.title, 18)}」做等价变形`
+      : (opSum ? `紧扣「${truncateRichMathText(opSum, 18)}」规范推进` : '依据定义与等价变形法则逐步推导');
 
     let wrongOpt = '仅凭表面数字直觉跳步或照抄原符号';
     if (pit0) {
       const pitClause = stripHtmlPlain(pit0.split(/[，。；]|导致/)[0]).replace(/^易错点[:：]?\s*/, '').trim();
-      if (pitClause.length >= 4) {
-        wrongOpt = pitClause.slice(0, 22);
+      const safePit = truncateRichMathText(pitClause, 22);
+      if (safePit.length >= 4) {
+        wrongOpt = safePit;
       }
     }
 
     const ansIndex = (seedIdx % 2 === 1) ? 1 : 0;
     const options = ansIndex === 0 ? [rightOpt, wrongOpt] : [wrongOpt, rightOpt];
-    const explainHtml = pit0
-      ? `防错核心：${pit0.split(/。/)[0]}．`
-      : (step0 && step0.description ? step0.description.split(/。/)[0] + '．' : '观摩样例时须盯紧每一步变形依据，避免“看懂就会、下手就错”的流利度错觉．');
+    const rawExplain = pit0
+      ? `注意：${truncateRichMathText(pit0.split(/。/)[0], 80)}．`
+      : (step0 && step0.description ? truncateRichMathText(step0.description.split(/。/)[0], 80) + '．' : '看清每一步变形依据，避免跳步或错符号．');
+    const explainHtml = sanitizeMathRichHtml(rawExplain);
 
     return {
-      promptHtml: '原理微核验：上述样例示范得以成立的关键操作准则在于：',
+      promptHtml: '关键追问：上述步骤成立的依据是：',
       options,
       ansIndex,
       explainHtml
@@ -399,7 +602,7 @@
         pickedPids.add(prePid);
         excluded.add(best.q.id);
         const shortName = preProc
-          ? preProc.name.replace(/^利用|^运用|^根据/, '').slice(0, 12)
+          ? truncateRichMathText(preProc.name.replace(/^利用|^运用|^根据/, ''), 12)
           : prePid;
         results.push({
           question: best.q,
@@ -433,7 +636,7 @@
         if (prevItems.length > 0) {
           const picked = prevItems[0];
           excluded.add(picked.question.id);
-          const shortTitle = prevSec.title.replace(/^[0-9.–-]+\s*/, '').slice(0, 12);
+          const shortTitle = truncateRichMathText(prevSec.title.replace(/^[0-9.–-]+\s*/, ''), 12);
           results.push({
             question: picked.question,
             procId: (picked.procedureIds && picked.procedureIds[0]) || (prevSec.procedureIds && prevSec.procedureIds[0]) || '',
@@ -464,7 +667,7 @@
     }
     let preOpt = sheetB.strategyOptions.find(o => o.id === 'PRE');
     if (!preOpt) {
-      const labelSuffix = cands.length === 1 ? cands[0].prereqShortName.slice(0, 10) : '旧知迁移辨析';
+      const labelSuffix = cands.length === 1 ? truncateRichMathText(cands[0].prereqShortName, 10) : '旧知迁移辨析';
       preOpt = { id: 'PRE', label: `先修旧知（${labelSuffix}）` };
       sheetB.strategyOptions.push(preOpt);
     }
@@ -482,9 +685,9 @@
         isPrereqInterleave: true,
         role: 'interleaved',
         badge: '',
-        researchBadge: `跨节先修穿插 · ${cand.prereqShortName}`,
+        researchBadge: `前序易混 · ${cand.prereqShortName}`,
         strategyAnswer: 'PRE',
-        writeSpace: isCalc ? { headHtml: '独立规范书写解题过程：', lines: 3 } : null,
+        writeSpace: isCalc ? { headHtml: '解答过程：', lines: 3 } : null,
         feedbackHeadHtml: fb.headHtml,
         feedbackBodyHtml: fb.bodyHtml
       };
@@ -496,18 +699,11 @@
     // 更新模块标题中的题数提示（若含“X 题”）
     part1.title = String(part1.title || '').replace(/（\d+\s*题/, `（${part1.items.length} 题`);
     if (sheetB.theoryBanner && Array.isArray(sheetB.theoryBanner.pills)) {
-      if (!sheetB.theoryBanner.pills.some(p => /先修穿插/.test(p.text || ''))) {
-        sheetB.theoryBanner.pills.push({ text: `跨节先修穿插（${cands.length} 题破定势）`, tone: 'indigo' });
+      if (!sheetB.theoryBanner.pills.some(p => /穿插旧知|先修穿插/.test(p.text || ''))) {
+        sheetB.theoryBanner.pills.push({ text: `穿插旧知（${cands.length} 题）`, tone: 'indigo' });
       }
     }
     relabelSlotCodes(abConfig);
-    (part1.items || []).forEach(it => {
-      if (it.feedbackHeadHtml && it.feedbackHeadHtml.startsWith(' — ')) {
-        it.feedbackHeadHtml = `${it.slotCode}${it.feedbackHeadHtml}`;
-      } else if (/^B\d+\s*—/.test(it.feedbackHeadHtml || '')) {
-        it.feedbackHeadHtml = it.feedbackHeadHtml.replace(/^B\d+/, it.slotCode);
-      }
-    });
     return cands.length;
   }
 
@@ -638,7 +834,7 @@
     if (!procedureId) return;
     try {
       if ((!global.ProceduralView || !global._proceduralModulesInitialized) && typeof global.ensureProceduralModulesLoaded === 'function') {
-        if (typeof showToast === 'function') showToast(`正在加载 ${procedureId} 动态黑板演示引擎…`, 'info');
+        if (typeof showToast === 'function') showToast(`正在加载 ${procedureId} 动态板书…`, 'info');
         await global.ensureProceduralModulesLoaded();
       }
       if (!(global.PROCEDURAL_DYNAMIC_DEMOS && global.PROCEDURAL_DYNAMIC_DEMOS[procedureId]) && typeof global.loadProceduralDemoById === 'function') {
@@ -648,23 +844,23 @@
         const opened = global.ProceduralView.openFullscreenDemoOverlay(procedureId);
         if (opened) {
           const backTxt = document.getElementById('procWbFullscreenText');
-          if (backTxt) backTxt.textContent = '← 返回双卷核对（Esc）';
+          if (backTxt) backTxt.textContent = '← 返回双卷（Esc）';
           return;
         }
       }
-      if (typeof showToast === 'function') showToast(`程序卡 ${procedureId} 暂未配置动态白板演示`, 'info');
+      if (typeof showToast === 'function') showToast(`${procedureId} 暂无动态演示`, 'info');
     } catch (err) {
       console.error(err);
-      if (typeof showToast === 'function') showToast('动态黑板演示打开失败，请稍后重试', 'warn');
+      if (typeof showToast === 'function') showToast('动态演示加载失败，请重试', 'warn');
     }
   }
 
   function buildFadedBoxFromQuestion(q, qpEntry, procCard, tone) {
     const hintTitle = (qpEntry && qpEntry.operationSummary)
-      ? `【关键步支架】${escHtml(qpEntry.operationSummary.split(/[，。；]/)[0])}，请补全最终结论：`
+      ? `【补全步骤】${escHtml(truncateRichMathText(qpEntry.operationSummary.split(/[，。；]/)[0], 26))}：`
       : (procCard && Array.isArray(procCard.steps) && procCard.steps[0]
-          ? `【半成品补全】对照「${escHtml(procCard.steps[0].title.slice(0, 18))}」操作规范完成推导：`
-          : '【半成品补全】请先梳理关键变形步骤，再核对结果：');
+          ? `【补全步骤】按「${escHtml(truncateRichMathText(procCard.steps[0].title, 18))}」完成推导：`
+          : '【补全步骤】先梳理关键变形，再核对结果：');
     const steps = [];
     const ansStr = String((q && q.answer) || '').trim();
     const isChoice = q && (q.type === 'choice' || q.typeName === '单选题');
@@ -672,8 +868,8 @@
     if (isSimpleAns && (q.type === 'calc' || q.typeName === '解答题')) {
       const cleanAns = ansStr.replace(/\$/g, '').replace(/[。．.]+$/, '').trim();
       steps.push({
-        code: '核对结论',
-        html: `按上述步骤化简后，最终结果应为 [[blank:填写结果|${cleanAns}]]．`
+        code: '结论',
+        html: `最终结果为 [[blank:填结果|${cleanAns}]]．`
       });
     }
     return {
@@ -686,7 +882,8 @@
   function buildFeedbackFromQuestion(slotCode, q, strategyLabel = '') {
     const isChoice = q && (q.type === 'choice' || q.typeName === '单选题');
     const letter = isChoice ? extractChoiceAnswerLetter(q) : '';
-    const ansDisplay = letter ? `选 ${letter}` : (q?.answer ? String(q.answer).replace(/<br\s*\/?>/gi, '；') : '见解析');
+    const rawAns = letter ? `选 ${letter}` : (q?.answer ? String(q.answer).replace(/<br\s*\/?>/gi, '；') : '见解析');
+    const ansDisplay = sanitizeMathRichHtml(rawAns);
     const stratSuffix = strategyLabel ? `（策略：${escHtml(strategyLabel)}）` : '';
     const headHtml = `${escHtml(slotCode)} — ${ansDisplay}${stratSuffix}`;
 
@@ -695,13 +892,14 @@
       : { analysis: q?.analysis || '', detail: q?.detail || '' };
     let body = String(parsed.detail || parsed.analysis || '').trim();
     if (!body || body === '略') {
-      body = q?.answer ? `参考答案：${q.answer}` : '请对照本节核心图式核对每一步符号与变形依据。';
+      body = q?.answer ? `参考答案：${sanitizeMathRichHtml(q.answer)}` : '请对照本节核心图式核对每一步符号与变形依据。';
     } else {
-      // Keep feedback concise (first 2 sentences/lines if overly long)
+      // Keep feedback concise (first 3 lines if overly long, preserving balanced math/HTML)
       const lines = body.split(/<br\s*\/?>|\r?\n/i).map(s => s.trim()).filter(Boolean);
       if (lines.length > 3) {
         body = lines.slice(0, 3).join('<br>');
       }
+      body = sanitizeMathRichHtml(body);
     }
     return { headHtml, bodyHtml: body };
   }
@@ -712,7 +910,7 @@
     const found = catSvc && typeof catSvc.getSectionById === 'function' ? catSvc.getSectionById(sectionId) : null;
     const secData = catSvc && typeof catSvc.getSectionItems === 'function' ? catSvc.getSectionItems(sectionId) : null;
     if (!found || !secData || !Array.isArray(secData.items) || secData.items.length === 0) {
-      throw new Error('当前小节题量不足，暂无法自动生成双卷');
+      throw new Error('本节题量不足，暂无法生成双卷');
     }
 
     const { section, chapter } = found;
@@ -740,7 +938,7 @@
 
     const allSorted = [...procItems, ...compItems];
     if (allSorted.length < 4) {
-      throw new Error(`「${section.title}」仅有 ${allSorted.length} 道题，建议至少 4 题以上再生成 A/B 双卷`);
+      throw new Error(`「${section.title}」仅 ${allSorted.length} 题，至少需 4 题才能生成双卷`);
     }
 
     const targetACount = scaleMode === 'compact' ? 6 : Math.min(10, Math.max(5, Math.floor(allSorted.length * 0.55)));
@@ -777,7 +975,7 @@
     const pathAGroup = sortedGroups[0] || { key: 'g1', name: '核心路径 A', proc: secProcs[0] || null, list: sourceForClusters };
     const pathBGroup = sortedGroups[1] || {
       key: 'g2',
-      name: (secProcs[0]?.steps?.[1]?.title || '变式与逆向应用').slice(0, 18),
+      name: truncateRichMathText(secProcs[0]?.steps?.[1]?.title || '变式与逆向应用', 18),
       proc: secProcs[1] || secProcs[0] || null,
       list: []
     };
@@ -824,39 +1022,39 @@
         const isChoice = q.type === 'choice' || q.typeName === '单选题';
         const isCalc = q.type === 'calc' || q.typeName === '解答题';
         let role = 'transfer';
-        let badge = '独立迁移';
+        let badge = '独立练习';
         let workedBox = null;
         let writeSpace = null;
 
         if (idx === 0 && rawItems.length >= 3 && isChoice) {
           role = 'warmup';
-          badge = '概念辨析热身';
+          badge = '热身';
         } else if ((idx === 0 && !isChoice) || (idx === 1 && rawItems.length >= 2)) {
           if (!rawItems._hasWorked) {
             rawItems._hasWorked = true;
             role = 'worked';
-            badge = '完整样例 · 规范步骤示范';
+            badge = '例题示范';
             workedBox = {
               tone,
-              labelHtml: `【完整样例示范】对照标准步骤立稳解题图式`,
+              labelHtml: `【例题示范】`,
               steps: buildWorkedStepsFromQuestion(q, qp, procCard),
               selfExplain: buildSelfExplainForWorked(q, qp, procCard, idx)
             };
           } else if (!rawItems._hasFaded) {
             rawItems._hasFaded = true;
             role = 'faded';
-            badge = '半成品补全 · 关键步褪去';
+            badge = '步骤补全';
             workedBox = buildFadedBoxFromQuestion(q, qp, procCard, tone);
           }
         } else if (!rawItems._hasFaded && idx === rawItems.length - 2) {
           rawItems._hasFaded = true;
           role = 'faded';
-          badge = '半成品补全 · 关键步褪去';
+          badge = '步骤补全';
           workedBox = buildFadedBoxFromQuestion(q, qp, procCard, tone);
         }
 
         if (role === 'transfer' && isCalc) {
-          writeSpace = { headHtml: '请按本模块规范步骤独立书写：', lines: 4 };
+          writeSpace = { headHtml: '解答过程：', lines: 4 };
         }
         const fb = buildFeedbackFromQuestion('', q);
         return {
@@ -877,14 +1075,14 @@
 
     const buildSchemaCardFromProc = (procCard, fallbackTitle) => {
       if (!procCard || !Array.isArray(procCard.steps) || procCard.steps.length === 0) {
-        return `<strong>${escHtml(fallbackTitle)}核心图式：</strong>先审清条件结构与符号限制，严格按标准变形步骤逐步推进，最后代入或逆向核验结果。`;
+        return `<strong>${escHtml(fallbackTitle)}要点：</strong>审清条件与符号限制，按标准步骤变形，最后代入检验。`;
       }
       const stepSummaries = procCard.steps.slice(0, 3).map((s, i) => {
         const num = ['①', '②', '③'][i] || `${i + 1}.`;
         const fml = s.formula ? `（${s.formula}）` : '';
         return `${num} <b>${escHtml(s.title)}</b>${fml}`;
       }).join('；');
-      return `<strong>${escHtml(procCard.name)}图式：</strong>${stepSummaries}．`;
+      return `<strong>${escHtml(procCard.name)}要点：</strong>${stepSummaries}．`;
     };
 
     const sheetAParts = [];
@@ -892,8 +1090,8 @@
       sheetAParts.push({
         id: 'a_p1',
         tone: 'indigo',
-        title: `一、路径 A 立模：${pathAGroup.name}（${a1Raw.length} 题）`,
-        researchSub: '成对引导褪去：完整样例 → 半成品支架 → 独立迁移',
+        title: `一、${pathAGroup.name}（${a1Raw.length} 题）`,
+        researchSub: '例题示范 → 步骤补全 → 独立练习',
         schemaCardHtml: buildSchemaCardFromProc(pathAGroup.proc, pathAGroup.name),
         items: buildPartItems(a1Raw, 'indigo', pathAGroup.proc)
       });
@@ -902,11 +1100,11 @@
       sheetAParts.push({
         id: 'a_p2',
         tone: 'amber',
-        title: `二、路径 B 立模：${pathBGroup.name}（${a2Raw.length} 题）`,
-        researchSub: '第二子图式建构与易错边界辨析',
+        title: `二、${pathBGroup.name}（${a2Raw.length} 题）`,
+        researchSub: '变式应用与易错辨析',
         schemaCardHtml: pathBGroup.proc !== pathAGroup.proc
           ? buildSchemaCardFromProc(pathBGroup.proc, pathBGroup.name)
-          : (pathAGroup.proc?.pitfalls?.[0] ? `<strong>高频雷区警报：</strong>${pathAGroup.proc.pitfalls[0]}` : ''),
+          : (pathAGroup.proc?.pitfalls?.[0] ? `<strong>易错提醒：</strong>${pathAGroup.proc.pitfalls[0]}` : ''),
         items: buildPartItems(a2Raw, 'amber', pathBGroup.proc)
       });
     }
@@ -915,8 +1113,8 @@
       sheetAParts.push({
         id: 'a_p3',
         tone: 'emerald',
-        title: `${pNo}、当堂联用过渡与巩固检验（${a3Raw.length} 题）`,
-        researchSub: '打通完整解题链路，为隔日 B 卷交错做铺垫',
+        title: `${pNo}、当堂巩固（${a3Raw.length} 题）`,
+        researchSub: '综合运用本节方法',
         schemaCardHtml: '',
         items: buildPartItems(a3Raw, 'emerald', secProcs[0] || null)
       });
@@ -924,8 +1122,8 @@
 
     // Build Sheet B (0% overlap with Sheet A!)
     const strategyOptions = [
-      { id: 'S1', label: pathAGroup.name.slice(0, 14) },
-      { id: 'S2', label: (pathBGroup.list.length > 0 ? pathBGroup.name : '逆向求参/变式辨析').slice(0, 14) },
+      { id: 'S1', label: truncateRichMathText(pathAGroup.name, 14) },
+      { id: 'S2', label: truncateRichMathText(pathBGroup.list.length > 0 ? pathBGroup.name : '逆向求参/变式辨析', 14) },
       { id: 'MIX', label: '多步联用/综合策略' }
     ];
 
@@ -978,8 +1176,8 @@
       sheetBParts.push({
         id: 'b_p1',
         tone: 'amber',
-        title: `一、去标签交错判别区（${bInterleavedRaw.length} 题 · 先判解法策略，再作答）`,
-        researchSub: '撤除分类标题与样例支架，跨子题型无标签混排',
+        title: `一、混排辨析（${bInterleavedRaw.length} 题 · 先选思路，再作答）`,
+        researchSub: '隐藏分类提示，跨考法混排',
         schemaCardHtml: '',
         items: bInterleavedRaw.map(({ it, stratId, stratLabel }) => {
           const q = it.question;
@@ -993,9 +1191,9 @@
             procTag: (it.procedureIds && it.procedureIds[0]) || '',
             role: 'interleaved',
             badge: '',
-            researchBadge: qp && qp.subType ? cleanSubTypeLabel(qp.subType, 1) : '交错辨析',
+            researchBadge: qp && qp.subType ? cleanSubTypeLabel(qp.subType, 1) : '混排辨析',
             strategyAnswer: stratId,
-            writeSpace: isCalc ? { headHtml: '独立规范书写解题过程：', lines: 3 } : null,
+            writeSpace: isCalc ? { headHtml: '解答过程：', lines: 3 } : null,
             feedbackHeadHtml: fb.headHtml,
             feedbackBodyHtml: fb.bodyHtml
           };
@@ -1008,8 +1206,8 @@
       sheetBParts.push({
         id: 'b_p2',
         tone: 'emerald',
-        title: `${bExtPartNo}、深层合意困难：综合拓展区（${bExtRaw.length} 题 · 结构迁移）`,
-        researchSub: '情境建模、逆向推理与多考点综合压轴',
+        title: `${bExtPartNo}、综合拓展（${bExtRaw.length} 题）`,
+        researchSub: '情境应用与多考点综合',
         schemaCardHtml: '',
         items: bExtRaw.map(it => {
           const q = it.question;
@@ -1023,7 +1221,7 @@
             role: 'extension',
             badge: '',
             researchBadge: `综合拓展 · ${q.difficulty || '中等'}`,
-            writeSpace: isCalc ? { headHtml: '书写完整推导与分析过程：', lines: 4 } : null,
+            writeSpace: isCalc ? { headHtml: '解答过程：', lines: 4 } : null,
             feedbackHeadHtml: fb.headHtml,
             feedbackBodyHtml: fb.bodyHtml
           };
@@ -1035,11 +1233,19 @@
     const dtRows = [];
     secProcs.forEach(p => {
       (p.pitfalls || []).slice(0, 2).forEach((pit, pIdx) => {
-        const parts = String(pit).split(/[：:]/);
-        const head = parts.length > 1 ? parts[0].trim() : `${p.name.slice(0, 12)}易错点 ${pIdx + 1}`;
-        const detail = parts.length > 1 ? parts.slice(1).join('：').trim() : pit;
+        const pitStr = String(pit);
+        // Only split on colon when the colon is NOT inside a $...$ formula and the prefix is a concise title
+        let head = '';
+        let detail = pitStr;
+        const colonMatch = pitStr.match(/^([^$：:]{2,22})[：:]([\s\S]+)$/);
+        if (colonMatch) {
+          head = colonMatch[1].trim();
+          detail = colonMatch[2].trim();
+        } else {
+          head = `${truncateRichMathText(p.name, 12)}易错点 ${pIdx + 1}`;
+        }
         const fixStep = (p.steps && p.steps[pIdx]) ? p.steps[pIdx].title : '严格核对每步符号、限制条件与等价变形依据';
-        dtRows.push([`<b>${escHtml(head)}</b>`, detail, escHtml(fixStep)]);
+        dtRows.push([`<b>${escHtml(head)}</b>`, sanitizeMathRichHtml(detail), escHtml(fixStep)]);
       });
     });
     if (dtRows.length === 0) {
@@ -1051,7 +1257,7 @@
 
     const cleanSecName = section.title.replace(/^[0-9.–-]+\s*/, '').trim() || section.title;
     const gatePitfall = secProcs[0]?.pitfalls?.[0]
-      ? stripHtmlPlain(secProcs[0].pitfalls[0]).slice(0, 72)
+      ? truncateRichMathText(secProcs[0].pitfalls[0], 68)
       : `已熟练掌握「${cleanSecName}」的核心步骤与易错边界`;
 
     const abConfig = {
@@ -1061,49 +1267,49 @@
       kickerLeft: `${chapter.procGrade || chapter.grade}数学 · ${chapter.chapterGroup} ${section.title}`,
       sheets: {
         A: {
-          tabLabel: 'A 卷 · Day 1 新授立模',
-          kickerRight: 'A 卷 · 新授立模卷（Day 1）· 建议用时 20–25 min',
-          title: `${cleanSecName}（A 卷：核心图式建立与引导褪去）`,
-          selfEvalText: `A 卷自评：□ 「${cleanSecName}」核心步骤已稳，可隔日进 B 卷`,
+          tabLabel: 'A 卷 · 新授',
+          kickerRight: 'A 卷 · 新授卷 · 建议 20–25 分钟',
+          title: `${cleanSecName}（A 卷：基础立模）`,
+          selfEvalText: `自评：□ 已掌握「${cleanSecName}」基本解法`,
           theoryBanner: {
-            heading: 'A 卷教研说明（间隔效应 Day 1 · 分路径成对引导褪去）',
-            bodyHtml: `本卷围绕<b>${escHtml(section.title)}</b>的核心程序性技能分块建构，采用「完整样例示范 → 半成品关键步补全 → 独立规范迁移」梯度降低新授期外在认知负荷，并设置专长反转分流闸门。题目全部实选自题典网原库。`,
+            heading: 'A 卷教研说明（新授示范与梯度练习）',
+            bodyHtml: `围绕<b>${escHtml(section.title)}</b>核心方法分块编排，按「例题示范 → 步骤补全 → 独立练习」循序渐进，题目全部选自题典网原库。`,
             pills: [
-              { text: `${pathAGroup.name.slice(0, 16)}（${a1Raw.length} 题）`, tone: 'indigo' },
-              ...(a2Raw.length ? [{ text: `${pathBGroup.name.slice(0, 16)}（${a2Raw.length} 题）`, tone: 'amber' }] : []),
-              ...(a3Raw.length ? [{ text: `联用巩固（${a3Raw.length} 题）`, tone: 'emerald' }] : [])
+              { text: `${truncateRichMathText(pathAGroup.name, 16)}（${a1Raw.length} 题）`, tone: 'indigo' },
+              ...(a2Raw.length ? [{ text: `${truncateRichMathText(pathBGroup.name, 16)}（${a2Raw.length} 题）`, tone: 'amber' }] : []),
+              ...(a3Raw.length ? [{ text: `当堂巩固（${a3Raw.length} 题）`, tone: 'emerald' }] : [])
             ]
           },
           gate0: {
             enabled: true,
-            promptHtml: `<strong>专长反转分流（Gate 0）：</strong>如果你已熟练掌握本节基本解法，且能清晰避开“${gatePitfall}”，建议跳过样例支架直奔 B 卷。`,
-            ctaLabel: '进阶直通 B 卷 →'
+            promptHtml: `<strong>基础自测：</strong>若已熟练掌握本节基本解法，且能避开“${sanitizeMathRichHtml(gatePitfall)}”，可直接做 B 卷。`,
+            ctaLabel: '直达 B 卷 →'
           },
           parts: sheetAParts,
           bridgeCard: {
-            html: `<strong>间隔效应衔接提示：</strong>A 卷已把「${escHtml(cleanSecName)}」基础图式立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签交错与综合变式中检验真实迁移力。`,
-            ctaLabel: '切换到 B 卷（隔日交错卷） →'
+            html: `<strong>温故提示：</strong>建议<b>间隔 1–2 天</b>再做 B 卷，检验独立解题能力。`,
+            ctaLabel: '前往 B 卷 →'
           },
           decisionTable: null
         },
         B: {
-          tabLabel: 'B 卷 · Day 2–3 隔日交错',
-          kickerRight: 'B 卷 · 隔日交错与综合卷（Day 2–3）· 建议用时 20–25 min',
-          title: `${cleanSecName}（B 卷：去标签交错判别与综合拓展）`,
-          selfEvalText: '要求：先点选「策略预判」，全卷做完再展开核对',
+          tabLabel: 'B 卷 · 隔日巩固',
+          kickerRight: 'B 卷 · 隔日巩固卷 · 建议 20–25 分钟',
+          title: `${cleanSecName}（B 卷：混排辨析与拓展）`,
+          selfEvalText: '提示：先选思路，整卷做完再核对答案',
           theoryBanner: {
-            heading: 'B 卷教研说明（间隔效应 Day 2–3 · 去标签交错 + 合意困难）',
-            bodyHtml: `间隔 1–2 天后撤除全部样例与步骤提示，将不同子题型无标签打乱混排并强制前置<b>「策略预判」</b>，终局以综合拓展题触发深层合意困难。全卷与 A 卷严格零重叠。`,
+            heading: 'B 卷教研说明（隔日混练与综合拓展）',
+            bodyHtml: `间隔 1–2 天后移除例题提示，将不同考法打乱混排并先做<b>「思路预判」</b>，最后以综合题巩固迁移（与 A 卷零重叠）。`,
             pills: [
-              { text: '专长反转：零样例、零提示', tone: 'amber' },
-              { text: '去标签交错 + 策略预判', tone: 'indigo' },
-              { text: '合意困难综合拓展', tone: 'emerald' }
+              { text: '零例题、无分类提示', tone: 'amber' },
+              { text: '混排辨析 + 思路预判', tone: 'indigo' },
+              { text: '综合拓展', tone: 'emerald' }
             ]
           },
           strategyOptions,
           parts: sheetBParts,
           decisionTable: {
-            headers: ['高频陷阱 / 题型特征', '典型表现', '正确判别与操作规则'],
+            headers: ['易错点 / 题型特征', '典型表现', '正确做法'],
             rows: dtRows
           }
         }
@@ -1139,8 +1345,8 @@
       grade: chapter.grade || '初一',
       semester: chapter.semester || '上册',
       title: `${chapter.procGrade || chapter.grade} ${section.title} · A/B 间隔双卷`,
-      subtitle: `Day 1 新授立模（${counts.countA} 题） + Day 2–3 隔日交错（${counts.countB} 题）`,
-      tags: ['A/B 间隔双卷', '新授+隔日交错', '智能组卷'],
+      subtitle: `A 卷新授（${counts.countA} 题） + B 卷隔日巩固（${counts.countB} 题）`,
+      tags: ['A/B 间隔双卷', '新授+巩固', '智能组卷'],
       questionIds: global.extractQuestionIdsFromAbConfig(abConfig),
       abConfig
     };
@@ -1164,7 +1370,7 @@
       tasks.push(global.ensureAbSpacedDataLoaded());
     }
     if (tasks.length > 0) {
-      if (typeof showToast === 'function') showToast('正在准备标准小节目录与程序性题池…', 'info');
+      if (typeof showToast === 'function') showToast('正在加载小节题库…', 'info');
       await Promise.all(tasks);
     }
   }
@@ -1246,6 +1452,13 @@
     let selCuratedId = '';
     let selIncludePrereq = !curatedList.some(p => p.sectionId === selSecId);
 
+    const getSecCount = (sid) => {
+      if (!sid || !global.CurriculumCatalogService) return 0;
+      const d = global.CurriculumCatalogService.getSectionItems(sid);
+      return d && d.counts ? (d.counts.all || 0) : 0;
+    };
+    const isSecReady = (sid) => curatedList.some(p => p.sectionId === sid) || getSecCount(sid) >= 4;
+
     function renderForm() {
       const chapsForGrade = catalog.filter(c => c.grade === selGrade);
       if (!chapsForGrade.some(c => c.id === selChapId)) {
@@ -1254,7 +1467,8 @@
       const activeChap = chapsForGrade.find(c => c.id === selChapId) || chapsForGrade[0];
       const secsForChap = (activeChap?.sections || []).filter(s => !s.fallback);
       if (!secsForChap.some(s => s.id === selSecId)) {
-        selSecId = secsForChap[0]?.id || '';
+        const firstReady = secsForChap.find(s => isSecReady(s.id));
+        selSecId = (firstReady || secsForChap[0])?.id || '';
       }
 
       const matchedCurated = curatedList.filter(p => p.sectionId === selSecId);
@@ -1266,16 +1480,17 @@
         ? global.CurriculumCatalogService.getSectionItems(selSecId)
         : null;
       const counts = secStats ? secStats.counts : { all: 0, procedural_featured: 0, procedural_bank: 0, comprehensive: 0 };
+      const canGenerateCurrent = (matchedCurated.length > 0 && selTrack === 'curated_first') || counts.all >= 4;
 
       bodyEl.innerHTML = `
         <div class="space-y-4 text-xs">
           <!-- 1. 年级选择 -->
           <div class="space-y-1.5">
-            <label class="font-semibold block" style="color:var(--color-text-main)">1. 选择年级与章节小节</label>
+            <label class="font-semibold block" style="color:var(--color-text-main)">1. 选择章节小节</label>
             <div class="grid grid-cols-4 gap-1 apple-seg-track">
               ${grades.map(g => `
                 <button type="button" class="ab-gen-grade-btn seg-btn py-1.5 rounded-[8px] font-semibold ${g === selGrade ? 'is-active' : ''}" data-grade="${escHtml(g)}">
-                  ${escHtml(g === '初一' ? '七年级 (初一)' : (g === '初二' ? '八年级 (初二)' : (g === '初三' ? '九年级 (初三)' : g)))}
+                  ${escHtml(g === '初一' ? '七年级' : (g === '初二' ? '八年级' : (g === '初三' ? '九年级' : g)))}
                 </button>
               `).join('')}
             </div>
@@ -1284,17 +1499,19 @@
           <!-- 2. 章节与标准小节级联 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="space-y-1">
-              <span style="color:var(--color-text-secondary)">所属章节</span>
+              <span style="color:var(--color-text-secondary)">章节</span>
               <select id="abGenChapterSelect" class="tidian-select w-full py-2 text-xs font-medium">
                 ${chapsForGrade.map(c => `<option value="${escHtml(c.id)}" ${c.id === selChapId ? 'selected' : ''}>${escHtml(c.chapterGroup)}（${escHtml(c.semester)}）</option>`).join('')}
               </select>
             </div>
             <div class="space-y-1">
-              <span style="color:var(--color-text-secondary)">目标标准小节（共 136 节）</span>
+              <span style="color:var(--color-text-secondary)">小节</span>
               <select id="abGenSectionSelect" class="tidian-select w-full py-2 text-xs font-medium">
                 ${secsForChap.map(s => {
                   const hasCur = curatedList.some(p => p.sectionId === s.id);
-                  return `<option value="${escHtml(s.id)}" ${s.id === selSecId ? 'selected' : ''}>${escHtml(s.title)}${hasCur ? ' ★精编' : ''}</option>`;
+                  const sCnt = getSecCount(s.id);
+                  const lowTag = (!hasCur && sCnt < 4) ? `（仅 ${sCnt} 题）` : '';
+                  return `<option value="${escHtml(s.id)}" ${s.id === selSecId ? 'selected' : ''}>${escHtml(s.title)}${hasCur ? ' ★精编' : lowTag}</option>`;
                 }).join('')}
               </select>
             </div>
@@ -1303,34 +1520,34 @@
           <!-- 本节题池统计面板 -->
           <div class="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2" style="background:var(--color-subtle-bg);border-color:var(--color-border-light)">
             <div class="space-y-0.5">
-              <div class="font-semibold" style="color:var(--color-text-main)">本节可用题池：共 <span class="text-[#0071E3]">${counts.all}</span> 题</div>
+              <div class="font-semibold" style="color:var(--color-text-main)">本节共 <span class="text-[#0071E3]">${counts.all}</span> 题</div>
               <div style="color:var(--color-text-secondary)">
-                程序性精选 <b>${counts.procedural_featured}</b> 题 · 程序性扩充 <b>${counts.procedural_bank}</b> 题 · 综合拓展 <b>${counts.comprehensive}</b> 题
+                精选 <b>${counts.procedural_featured}</b> · 扩充 <b>${counts.procedural_bank}</b> · 拓展 <b>${counts.comprehensive}</b>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full font-semibold text-[11px] bg-[#E8F2FF] text-[#0071E3]">A/B 严格 0 重叠</span>
+            <span class="px-2.5 py-1 rounded-full font-semibold text-[11px] bg-[#E8F2FF] text-[#0071E3]">A/B 零重叠</span>
           </div>
 
           <!-- 3. 混合双轨模式选择 -->
           ${matchedCurated.length > 0 ? `
             <div class="p-3.5 rounded-xl border space-y-2.5" style="background:var(--color-primary-bg);border-color:var(--color-primary-border)">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-[#0071E3]">★ 本节内置教研精编示范双卷</span>
-                <span class="text-[11px]" style="color:var(--color-text-secondary)">含精修样例示范、半成品行内挖空与防踩坑决策表</span>
+                <span class="font-bold text-[#0071E3]">★ 内置精编双卷</span>
+                <span class="text-[11px]" style="color:var(--color-text-secondary)">含例题示范、步骤填空与易错总结表</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button type="button" class="ab-gen-track-btn text-left p-2.5 rounded-lg border transition ${selTrack === 'curated_first' ? 'border-[#0071E3] ring-1 ring-[#0071E3]' : ''}" style="background:var(--color-card-bg);border-color:${selTrack === 'curated_first' ? '#0071E3' : 'var(--color-border)'}" data-track="curated_first">
-                  <div class="font-semibold" style="color:var(--color-text-main)">载入教研精编示范版（推荐）</div>
+                  <div class="font-semibold" style="color:var(--color-text-main)">使用精编卷（推荐）</div>
                   <div class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">${escHtml((matchedCurated.find(p => p.id === selCuratedId) || matchedCurated[0]).title)}</div>
                 </button>
                 <button type="button" class="ab-gen-track-btn text-left p-2.5 rounded-lg border transition ${selTrack === 'algo' ? 'border-[#0071E3] ring-1 ring-[#0071E3]' : ''}" style="background:var(--color-card-bg);border-color:${selTrack === 'algo' ? '#0071E3' : 'var(--color-border)'}" data-track="algo">
-                  <div class="font-semibold" style="color:var(--color-text-main)">按题库算法全新组卷</div>
-                  <div class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">从本节 ${counts.all} 道原题自动重抽一套 A/B 初稿</div>
+                  <div class="font-semibold" style="color:var(--color-text-main)">自动重新抽题</div>
+                  <div class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">从本节 ${counts.all} 题自动生成新双卷</div>
                 </button>
               </div>
               ${matchedCurated.length > 1 && selTrack === 'curated_first' ? `
                 <div class="pt-1 flex flex-wrap items-center gap-1.5">
-                  <span class="text-[11px]" style="color:var(--color-text-secondary)">选择精编课时子卷：</span>
+                  <span class="text-[11px]" style="color:var(--color-text-secondary)">选择课时：</span>
                   ${matchedCurated.map(cp => `
                     <button type="button" class="ab-gen-curated-id-btn px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition" style="background:var(--color-card-bg);border-color:${cp.id === selCuratedId ? '#0071E3' : 'var(--color-border)'};color:${cp.id === selCuratedId ? '#0071E3' : 'var(--color-text-main)'}" data-curated-id="${escHtml(cp.id)}">${escHtml(cp.title.replace(/^.*?30\.1\.2\s*/, ''))}</button>
                   `).join('')}
@@ -1341,21 +1558,21 @@
 
           <!-- 4. 算法题量配比（仅算法轨道显示） -->
           <div class="${matchedCurated.length > 0 && selTrack === 'curated_first' ? 'hidden' : ''} space-y-1.5">
-            <label class="font-semibold block" style="color:var(--color-text-main)">2. 双卷题量规模与认知结构</label>
+            <label class="font-semibold block" style="color:var(--color-text-main)">2. 题量配置</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button type="button" class="ab-gen-scale-btn text-left p-3 rounded-xl border transition" style="background:var(--color-card-bg);border-color:${selScale === 'standard' ? '#0071E3' : 'var(--color-border)'}" data-scale="standard">
                 <div class="font-semibold flex items-center justify-between" style="color:var(--color-text-main)">
-                  <span>标准课时双卷（推荐）</span>
+                  <span>标准版（推荐）</span>
                   ${selScale === 'standard' ? '<span class="text-[#0071E3]">✓</span>' : ''}
                 </div>
-                <div class="text-[11px] mt-1" style="color:var(--color-text-secondary)">A 卷 8–10 题（分路径成对褪去立模） + B 卷 6–8 题（去标签交错预判 + 综合压轴）</div>
+                <div class="text-[11px] mt-1" style="color:var(--color-text-secondary)">A 卷 8–10 题（新授示范） + B 卷 6–8 题（混排巩固 + 拓展）</div>
               </button>
               <button type="button" class="ab-gen-scale-btn text-left p-3 rounded-xl border transition" style="background:var(--color-card-bg);border-color:${selScale === 'compact' ? '#0071E3' : 'var(--color-border)'}" data-scale="compact">
                 <div class="font-semibold flex items-center justify-between" style="color:var(--color-text-main)">
-                  <span>紧凑堂测双卷（15 min）</span>
+                  <span>精简版（约 15 分钟）</span>
                   ${selScale === 'compact' ? '<span class="text-[#0071E3]">✓</span>' : ''}
                 </div>
-                <div class="text-[11px] mt-1" style="color:var(--color-text-secondary)">A 卷 6 题（快速立模） + B 卷 5 题（精炼隔日微测）</div>
+                <div class="text-[11px] mt-1" style="color:var(--color-text-secondary)">A 卷 6 题 + B 卷 5 题，适合随堂小测</div>
               </button>
             </div>
           </div>
@@ -1364,10 +1581,10 @@
           <label class="p-3 rounded-xl border flex items-start justify-between gap-3 cursor-pointer transition" style="background:var(--color-subtle-bg);border-color:${selIncludePrereq ? '#0071E3' : 'var(--color-border-light)'}">
             <div class="space-y-0.5">
               <div class="font-semibold flex items-center gap-1.5" style="color:var(--color-text-main)">
-                <span>跨节先修易混穿插（Prerequisite Interleaving）</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#E8F2FF] text-[#0071E3]">破除定势</span>
+                <span>穿插 1 道前序易混题</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#E8F2FF] text-[#0071E3]">防定势</span>
               </div>
-              <div class="text-[11px]" style="color:var(--color-text-secondary)">在 B 卷去标签交错区自动混入 1 道前序小节/先修程序真题，防止学生“不审条件盲套本节新公式”（预览页也可随时一键增删）。</div>
+              <div class="text-[11px]" style="color:var(--color-text-secondary)">在 B 卷混入 1 道前序旧知真题，避免盲套新公式。</div>
             </div>
             <input id="abGenIncludePrereq" type="checkbox" class="mt-1 h-4 w-4 accent-[#0071E3] shrink-0" ${selIncludePrereq ? 'checked' : ''}>
           </label>
@@ -1375,11 +1592,19 @@
       `;
 
       const summaryEl = document.getElementById('abGeneratorModalSummary');
+      const confirmBtnEl = document.getElementById('btnConfirmAbGenerate');
+      if (confirmBtnEl) {
+        confirmBtnEl.disabled = !canGenerateCurrent;
+        confirmBtnEl.classList.toggle('opacity-50', !canGenerateCurrent);
+        confirmBtnEl.classList.toggle('cursor-not-allowed', !canGenerateCurrent);
+      }
       if (summaryEl) {
-        if (matchedCurated.length > 0 && selTrack === 'curated_first') {
-          summaryEl.textContent = '将载入教研精编版（载入后仍可自由换题或微调任何支架）';
+        if (!canGenerateCurrent) {
+          summaryEl.textContent = `本节仅 ${counts.all} 题（至少需 4 题），请换其他小节`;
+        } else if (matchedCurated.length > 0 && selTrack === 'curated_first') {
+          summaryEl.textContent = '载入精编双卷，生成后可换题或编辑';
         } else {
-          summaryEl.textContent = `将基于 Pxx 步骤与三档定位自动生成（生成后可自由换题与编辑支架）`;
+          summaryEl.textContent = '自动生成双卷，生成后可换题或编辑';
         }
       }
 
@@ -1443,7 +1668,7 @@
                 generatedPaper.questionIds = global.extractQuestionIdsFromAbConfig(generatedPaper.abConfig);
                 const c = typeof global.countAbConfigSlots === 'function' ? global.countAbConfigSlots(generatedPaper.abConfig) : null;
                 if (c) {
-                  generatedPaper.subtitle = `Day 1 新授立模（${c.countA} 题） + Day 2–3 隔日交错含先修穿插（${c.countB} 题）`;
+                  generatedPaper.subtitle = `A 卷新授（${c.countA} 题） + B 卷隔日巩固（${c.countB} 题）`;
                 }
               }
             }
@@ -1481,7 +1706,7 @@
       renderPaper();
     }
     if (typeof showToast === 'function') {
-      showToast(`已生成「${state.paperTitle}」，可在线试做、微调支架或导出`, 'success');
+      showToast(`已生成「${state.paperTitle}」`, 'success');
     }
   }
 
@@ -1505,7 +1730,7 @@
         <div class="ab-theory-body">${typeof global.formatMathHtml === 'function' ? global.formatMathHtml(tb.bodyHtml || '') : (tb.bodyHtml || '')}</div>
         ${Array.isArray(tb.pills) && tb.pills.length > 0 ? `
           <div class="ab-theory-pills">
-            ${tb.pills.map(p => `<span class="ab-pill is-${escHtml(p.tone || 'indigo')}">${escHtml(p.text || '')}</span>`).join('')}
+            ${tb.pills.map(p => `<span class="ab-pill is-${escHtml(p.tone || 'indigo')}">${renderEscapedWithMath(p.text || '')}</span>`).join('')}
           </div>
         ` : ''}
       </div>
@@ -1534,7 +1759,7 @@
     const gateHtml = (!isB && sheet.gate0 && sheet.gate0.enabled && sheet.gate0.promptHtml) ? `
       <div class="ab-gate-strip no-print-student">
         <div class="ab-gate-text">${typeof global.formatMathHtml === 'function' ? global.formatMathHtml(sheet.gate0.promptHtml) : sheet.gate0.promptHtml}</div>
-        <button type="button" class="ab-gate-btn no-print" data-ab-goto-sheet="B">${escHtml(sheet.gate0.ctaLabel || '进阶直通 B 卷 →')}</button>
+        <button type="button" class="ab-gate-btn no-print" data-ab-goto-sheet="B">${escHtml(sheet.gate0.ctaLabel || '直达 B 卷 →')}</button>
       </div>
     ` : '';
 
@@ -1557,7 +1782,7 @@
     const buildConfGroupHtml = (slotCode) => {
       const confVal = abTrialState.confPicks[slotCode] || '';
       return `
-        <span class="ab-conf-group no-print" data-ab-conf-slot="${escHtml(slotCode)}" title="把握度自评：卷尾自动诊断“笃定却错”高危盲区与“犹豫做对”未稳图式">
+        <span class="ab-conf-group no-print" data-ab-conf-slot="${escHtml(slotCode)}" title="标记作答把握度，核对时自动提示易错盲区">
           <span class="ab-conf-label">把握：</span>
           <button type="button" class="ab-conf-btn${confVal === 'sure' ? ' is-sure' : ''}" data-ab-conf-val="sure">笃定</button>
           <button type="button" class="ab-conf-btn${confVal === 'unsure' ? ' is-unsure' : ''}" data-ab-conf-val="unsure">犹豫</button>
@@ -1607,30 +1832,30 @@
         const inpCls = remPassed === true ? ' is-ok' : (remPassed === false ? ' is-err' : '');
         controlHtml = `
           <div class="ab-rem-blank-row">
-            <input type="text" class="ab-blank-input is-wide${inpCls}" data-ab-rem-blank-inp="${escHtml(slotCode)}" value="${escHtml(remVal)}" placeholder="输入补救题答案">
-            <button type="button" class="ab-rem-check-btn" data-ab-rem-blank-check="${escHtml(slotCode)}">核对补救</button>
+            <input type="text" class="ab-blank-input is-wide${inpCls}" data-ab-rem-blank-inp="${escHtml(slotCode)}" value="${escHtml(remVal)}" placeholder="输入答案">
+            <button type="button" class="ab-rem-check-btn" data-ab-rem-blank-check="${escHtml(slotCode)}">核对</button>
           </div>
         `;
       } else {
         const subjShown = Boolean(abTrialState.remediationSubjReveal[slotCode]);
         controlHtml = `
           <div class="ab-rem-blank-row">
-            <button type="button" class="ab-rem-check-btn" data-ab-rem-subj-btn="${escHtml(slotCode)}">${subjShown ? '收起参考答案' : '作答完毕 · 核对参考答案'}</button>
+            <button type="button" class="ab-rem-check-btn" data-ab-rem-subj-btn="${escHtml(slotCode)}">${subjShown ? '收起答案' : '查看答案'}</button>
           </div>
         `;
         if (subjShown) remPassed = true;
       }
 
-      const remFb = buildFeedbackFromQuestion('补救变式', remQ);
+      const remFb = buildFeedbackFromQuestion('巩固题', remQ);
       const showRemExp = remPassed !== null;
       const statusHtml = remPassed === true
-        ? '<span class="ab-rem-status is-pass">✓ 补救过关！图式已校准</span>'
-        : (remPassed === false ? '<span class="ab-rem-status is-retry">✗ 仍需留意变形细节，请看下方解析</span>' : '<span>做对 1 道同程序变式即可消除当前盲区</span>');
+        ? '<span class="ab-rem-status is-pass">✓ 回答正确</span>'
+        : (remPassed === false ? '<span class="ab-rem-status is-retry">✗ 答案有误，请看解析</span>' : '<span>再练 1 道同类题巩固</span>');
 
       return `
         <div class="ab-rem-card no-print">
           <div class="ab-rem-kicker">
-            <span>🎯 靶向补救变式（${procId ? `同程序 ${escHtml(procId)} · ` : ''}原库 ID：${escHtml(remQ.id)}）</span>
+            <span>🎯 同类巩固题（${procId ? `${escHtml(procId)} · ` : ''}${escHtml(remQ.id)}）</span>
             ${statusHtml}
           </div>
           <div class="${remExt.figureSrc ? 'ab-q-body-grid' : ''}">
@@ -1638,9 +1863,9 @@
               <div class="ab-q-stem">${fmtMath(plainRemStem)}</div>
               ${controlHtml}
             </div>
-            ${remExt.figureSrc ? `<div class="ab-q-fig"><img src="${escHtml(remExt.figureSrc)}" alt="补救变式配图"></div>` : ''}
+            ${remExt.figureSrc ? `<div class="ab-q-fig"><img src="${escHtml(remExt.figureSrc)}" alt="巩固题配图"></div>` : ''}
           </div>
-          ${showRemExp ? `<div class="ab-rem-exp"><b>参考核对：</b>${fmtMath(remFb.headHtml.replace(/^补救变式\s*—\s*/, ''))}．${fmtMath(remFb.bodyHtml)}</div>` : ''}
+          ${showRemExp ? `<div class="ab-rem-exp"><b>解析：</b>${fmtMath(remFb.headHtml.replace(/^巩固题\s*—\s*/, ''))}．${fmtMath(remFb.bodyHtml)}</div>` : ''}
         </div>
       `;
     };
@@ -1671,7 +1896,7 @@
           if (pickedPath && pickedPath === item.strategyAnswer) pathHit++;
           pathGateHtml = `
             <div class="ab-path-gate" data-ab-path-slot="${escHtml(slotCode)}">
-              <span class="ab-path-label">策略预判：</span>
+              <span class="ab-path-label">思路预判：</span>
               ${strategyOptions.map(opt => {
                 let cls = 'ab-path-chip';
                 if (!reveal) {
@@ -1680,7 +1905,7 @@
                   if (opt.id === item.strategyAnswer) cls += ' is-hit';
                   else if (pickedPath === opt.id && pickedPath !== item.strategyAnswer) cls += ' is-miss';
                 }
-                return `<button type="button" class="${cls}" data-ab-path-val="${escHtml(opt.id)}">${escHtml(opt.label)}</button>`;
+                return `<button type="button" class="${cls}" data-ab-path-val="${escHtml(opt.id)}">${renderEscapedWithMath(opt.label)}</button>`;
               }).join('')}
               ${buildConfGroupHtml(slotCode)}
             </div>
@@ -1755,7 +1980,7 @@
                   </div>
                 </div>
                 ${hasPickedSe && se.explainHtml ? `
-                  <div class="ab-se-explain${isSeHit ? '' : ' is-miss'}">${isSeHit ? '✓ 原理校准：' : '✗ 留神错觉：'}${fmtMath(se.explainHtml)}</div>
+                  <div class="ab-se-explain${isSeHit ? '' : ' is-miss'}">${isSeHit ? '✓ ' : '✗ '}${fmtMath(se.explainHtml)}</div>
                 ` : ''}
               </div>
             `;
@@ -1797,9 +2022,9 @@
           <div data-html2canvas-ignore="true" class="paper-q-action-bar no-print opacity-0 pointer-events-none group-hover/qcard:opacity-100 group-hover/qcard:pointer-events-auto transition-opacity absolute -top-3 right-3 z-20 inline-flex items-center gap-0.5">
             <button type="button" class="paper-q-act-btn ab-btn-q-move" data-sheet="${sheetKey}" data-part="${partIdx}" data-idx="${itemIdx}" data-offset="-1" title="上移" ${isFirstInPart ? 'disabled' : ''}>↑</button>
             <button type="button" class="paper-q-act-btn ab-btn-q-move" data-sheet="${sheetKey}" data-part="${partIdx}" data-idx="${itemIdx}" data-offset="1" title="下移" ${isLastInPart ? 'disabled' : ''}>↓</button>
-            <button type="button" class="paper-q-act-btn ab-btn-q-edit text-[#0071E3]" data-sheet="${sheetKey}" data-part="${partIdx}" data-idx="${itemIdx}" title="编辑本题角色、样例步骤、挖空或留白">✏️ 编辑支架</button>
-            <button type="button" class="paper-q-act-btn ab-btn-q-replace text-[#0071E3]" data-sheet="${sheetKey}" data-part="${partIdx}" data-idx="${itemIdx}" data-qid="${escHtml(item.questionId)}" data-slot="${escHtml(slotCode)}" title="用同考点/同程序变式题原位替换">⇄ 换一题</button>
-            <button type="button" class="paper-q-act-btn ab-btn-q-spotlight" data-qid="${escHtml(item.questionId)}" title="课堂投屏讲题">投屏</button>
+            <button type="button" class="paper-q-act-btn ab-btn-q-edit text-[#0071E3]" data-sheet="${sheetKey}" data-part="${partIdx}" data-idx="${itemIdx}" title="编辑本题角色、步骤与留白">✏️ 编辑</button>
+            <button type="button" class="paper-q-act-btn ab-btn-q-replace text-[#0071E3]" data-sheet="${sheetKey}" data-part="${partIdx}" data-idx="${itemIdx}" data-qid="${escHtml(item.questionId)}" data-slot="${escHtml(slotCode)}" title="替换为同类变式题">⇄ 换题</button>
+            <button type="button" class="paper-q-act-btn ab-btn-q-spotlight" data-qid="${escHtml(item.questionId)}" title="课堂投屏">投屏</button>
             <button type="button" class="paper-q-act-btn is-danger ab-btn-q-remove" data-sheet="${sheetKey}" data-part="${partIdx}" data-idx="${itemIdx}" title="从本卷移除">✕</button>
           </div>
         `;
@@ -1823,13 +2048,13 @@
         let metaBadgeHtml = '';
         if (isB && reveal && confVal) {
           if (confVal === 'sure' && outcome === 'wrong') {
-            metaBadgeHtml = '<span class="ab-meta-badge is-blindspot">🔴 高危盲区（笃定却错）</span>';
+            metaBadgeHtml = '<span class="ab-meta-badge is-blindspot">🔴 易错盲区</span>';
           } else if (confVal === 'unsure' && outcome === 'correct') {
-            metaBadgeHtml = '<span class="ab-meta-badge is-fragile">🟡 图式未稳（犹豫做对）</span>';
+            metaBadgeHtml = '<span class="ab-meta-badge is-fragile">🟡 待巩固</span>';
           } else if (confVal === 'sure' && outcome === 'correct') {
-            metaBadgeHtml = '<span class="ab-meta-badge is-mastered">🟢 稳固掌握</span>';
+            metaBadgeHtml = '<span class="ab-meta-badge is-mastered">🟢 已掌握</span>';
           } else if (confVal === 'unsure') {
-            metaBadgeHtml = '<span class="ab-meta-badge is-needs-fix">🟠 待补救校准</span>';
+            metaBadgeHtml = '<span class="ab-meta-badge is-needs-fix">🟠 待订正</span>';
           }
         }
 
@@ -1847,8 +2072,8 @@
                 ${metaBadgeHtml}
               </div>
               <div class="ab-ans-actions no-print">
-                ${procId ? `<button type="button" class="ab-demo-pill" data-ab-open-demo="${escHtml(procId)}" title="打开 60fps 程序性动态黑板分步演示">▶ 动态板书 (${escHtml(procId)})</button>` : ''}
-                ${remQ ? `<button type="button" class="ab-rem-toggle-pill${isRemOpen ? ' is-open' : ''}" data-ab-toggle-rem="${escHtml(slotCode)}">🎯 同型补救变式 ${isRemOpen ? '▲' : '▼'}</button>` : ''}
+                ${procId ? `<button type="button" class="ab-demo-pill" data-ab-open-demo="${escHtml(procId)}" title="观看分步动态板书">▶ 动态板书 (${escHtml(procId)})</button>` : ''}
+                ${remQ ? `<button type="button" class="ab-rem-toggle-pill${isRemOpen ? ' is-open' : ''}" data-ab-toggle-rem="${escHtml(slotCode)}">🎯 同类巩固 ${isRemOpen ? '▲' : '▼'}</button>` : ''}
               </div>
             </div>
             <div class="ab-ans-body">${fmtMath(fb.bodyHtml)}</div>
@@ -1865,8 +2090,8 @@
             <div class="ab-q-top">
               <div class="ab-q-num-wrap">
                 <span class="ab-q-num${numToneCls}">${escHtml(slotCode)}</span>
-                ${item.badge ? `<span class="ab-q-badge${badgeToneCls}">${escHtml(item.badge)}</span>` : ''}
-                ${item.researchBadge ? `<span class="ab-q-badge is-slate ab-research-only">${escHtml(item.researchBadge)}</span>` : ''}
+                ${item.badge ? `<span class="ab-q-badge${badgeToneCls}">${renderEscapedWithMath(item.badge)}</span>` : ''}
+                ${item.researchBadge ? `<span class="ab-q-badge is-slate ab-research-only">${renderEscapedWithMath(item.researchBadge)}</span>` : ''}
               </div>
               <div class="flex items-center gap-2 ml-auto">
                 ${isB && !hasPathGate ? buildConfGroupHtml(slotCode) : ''}
@@ -1894,11 +2119,11 @@
       return `
         <section class="ab-part-block">
           <div class="ab-part-header is-${escHtml(tone)} group/part relative">
-            <h3 class="ab-part-title">${escHtml(part.title || '')}</h3>
+            <h3 class="ab-part-title">${renderEscapedWithMath(part.title || '')}</h3>
             <div class="flex items-center gap-2 flex-wrap">
-              ${part.researchSub ? `<span class="ab-part-sub ab-research-only">${escHtml(part.researchSub)}</span>` : ''}
-              ${!isShared && isB && partIdx === 0 ? `<button type="button" class="ab-inline-edit-btn no-print" data-ab-inject-prereq="1" title="从先修程序/前序小节混入 1 道易混旧知真题，打破单节做题定势">➕ 混入先修易混题</button>` : ''}
-              ${!isShared ? `<button type="button" class="ab-inline-edit-btn no-print" data-ab-edit-part="${sheetKey}:${partIdx}" title="编辑模块标题与图式锚点卡">✏️ 模块设置</button>` : ''}
+              ${part.researchSub ? `<span class="ab-part-sub ab-research-only">${renderEscapedWithMath(part.researchSub)}</span>` : ''}
+              ${!isShared && isB && partIdx === 0 ? `<button type="button" class="ab-inline-edit-btn no-print" data-ab-inject-prereq="1" title="混入 1 道前序易混真题">➕ 穿插旧知题</button>` : ''}
+              ${!isShared ? `<button type="button" class="ab-inline-edit-btn no-print" data-ab-edit-part="${sheetKey}:${partIdx}" title="编辑模块标题与要点">✏️ 编辑模块</button>` : ''}
             </div>
           </div>
           ${schemaHtml}
@@ -1937,25 +2162,25 @@
     // Score Summary Bar & Decision Table inside Delayed Feedback
     const scoreSegments = [];
     if (isB && pathTotal > 0) {
-      scoreSegments.push(`<span>策略预判命中：<b>${pathHit}/${pathTotal}</b> 题</span>`);
+      scoreSegments.push(`<span>思路命中 <b>${pathHit}/${pathTotal}</b></span>`);
     }
     if (mcqTotal > 0) {
-      scoreSegments.push(`<span>选择题核对：答对 <b>${mcqCorrect}/${mcqTotal}</b> 题（已答 ${mcqAnswered}/${mcqTotal}）</span>`);
+      scoreSegments.push(`<span>单选 <b>${mcqCorrect}/${mcqTotal}</b>（已答 ${mcqAnswered}）</span>`);
     }
     if (blankScoredTotal > 0) {
-      scoreSegments.push(`<span>填空核对：答对 <b>${blankScoredOk}/${blankScoredTotal}</b> 空（已填 ${blankScoredFilled}/${blankScoredTotal}）</span>`);
+      scoreSegments.push(`<span>填空 <b>${blankScoredOk}/${blankScoredTotal}</b>（已填 ${blankScoredFilled}）</span>`);
     }
     if (isB && confCount > 0) {
-      scoreSegments.push(`<span>元认知校准：高危盲区 <b style="color:#be123c">${blindSpotCount}</b> · 图式未稳 <b style="color:#b45309">${fragileCount}</b></span>`);
+      scoreSegments.push(`<span>盲区 <b style="color:#be123c">${blindSpotCount}</b> · 待巩固 <b style="color:#b45309">${fragileCount}</b></span>`);
     }
     if (scoreSegments.length === 0) {
-      scoreSegments.push('<span>主观解答卷：请对照下方分步核对解析自评</span>');
+      scoreSegments.push('<span>请对照下方解析自评</span>');
     }
 
     const dt = sheet.decisionTable;
     const dtHtml = (dt && Array.isArray(dt.headers) && Array.isArray(dt.rows) && dt.rows.length > 0) ? `
       <div class="ab-dt-wrap relative">
-        ${!isShared ? `<button type="button" class="ab-inline-edit-btn no-print mb-1.5" data-ab-edit-dt="${sheetKey}">✏️ 编辑决策表</button>` : ''}
+        ${!isShared ? `<button type="button" class="ab-inline-edit-btn no-print mb-1.5" data-ab-edit-dt="${sheetKey}">✏️ 编辑表格</button>` : ''}
         <table class="ab-dt-table">
           <thead>
             <tr>${dt.headers.map(h => `<th>${escHtml(h)}</th>`).join('')}</tr>
@@ -1969,8 +2194,8 @@
 
     const totalItemsCount = (sheet.parts || []).reduce((s, p) => s + ((p.items || []).length), 0);
     const feedbackToggleText = isB
-      ? '展开 B 卷延迟反馈、策略预判核对与防踩坑决策表'
-      : `展开 A 卷卷尾延迟反馈与核对（完成全部 ${totalItemsCount} 题后再查看）`;
+      ? '展开 B 卷答案与易错总结'
+      : `展开 A 卷答案与解析（做完 ${totalItemsCount} 题后查看）`;
 
     const feedbackSectionHtml = `
       <section class="ab-feedback-wrap no-print-clean">
@@ -1989,7 +2214,7 @@
     const bridgeHtml = (!isB && sheet.bridgeCard && sheet.bridgeCard.html) ? `
       <div class="ab-bridge-card no-print">
         <div class="ab-bridge-text">${typeof global.formatMathHtml === 'function' ? global.formatMathHtml(sheet.bridgeCard.html) : sheet.bridgeCard.html}</div>
-        <button type="button" class="ab-bridge-btn" data-ab-goto-sheet="B">${escHtml(sheet.bridgeCard.ctaLabel || '切换到 B 卷（隔日交错卷） →')}</button>
+        <button type="button" class="ab-bridge-btn" data-ab-goto-sheet="B">${escHtml(sheet.bridgeCard.ctaLabel || '前往 B 卷 →')}</button>
       </div>
     ` : '';
 
@@ -2041,11 +2266,11 @@
     const tabBBtn = document.getElementById('btnAbTabB');
     if (tabABtn) {
       tabABtn.classList.toggle('is-active', activeSheet === 'A');
-      tabABtn.textContent = `A 卷 · 立模 (${counts.countA})`;
+      tabABtn.textContent = `A 卷 (${counts.countA})`;
     }
     if (tabBBtn) {
       tabBBtn.classList.toggle('is-active', activeSheet === 'B');
-      tabBBtn.textContent = `B 卷 · 交错 (${counts.countB})`;
+      tabBBtn.textContent = `B 卷 (${counts.countB})`;
     }
 
     const btnModeRes = document.getElementById('btnAbModeResearch');
@@ -2056,20 +2281,23 @@
     const statusPageEl = document.getElementById('wordStatusPageText');
     const statusMetaEl = document.getElementById('wordStatusMetaText');
     if (statusPageEl) {
-      statusPageEl.textContent = activeSheet === 'A' ? '当前：A 卷（Day 1 新授立模）' : '当前：B 卷（Day 2–3 隔日交错）';
+      statusPageEl.textContent = activeSheet === 'A' ? 'A 卷 · 新授' : 'B 卷 · 隔日巩固';
     }
     if (statusMetaEl) {
-      statusMetaEl.textContent = `A 卷 ${counts.countA} 题 + B 卷 ${counts.countB} 题 · ${isResearch ? '教研标注版' : '学生实印版'}`;
+      statusMetaEl.textContent = `A 卷 ${counts.countA} 题 + B 卷 ${counts.countB} 题 · ${isResearch ? '教研版' : '学生版'}`;
     }
   }
 
   function renderInPaperPreview(shared = null) {
+    const isShared = Boolean(shared);
+    if (!isShared) {
+      reconcileWithSelectedIds({ silent: true });
+    }
     const abConfig = getActiveAbConfig(shared);
     const printArea = document.getElementById('printArea');
     const zoomStage = document.getElementById('paperZoomStage');
     if (!abConfig || !printArea) return;
 
-    const isShared = Boolean(shared);
     resetTrialStateIfNeeded(abConfig);
 
     // Ensure full math bank, procedural mappings & explanations are loaded so stems/options/feedback/demos are complete
@@ -2091,10 +2319,17 @@
 
     syncToolbarForAbMode(true, shared);
     printArea.classList.add('is-ab-stage');
+    // Clear any inline fixed width/scale left behind by standard PaperWordPaginator
+    printArea.style.width = '';
+    printArea.style.transform = '';
     if (zoomStage) {
       zoomStage.classList.add('is-ab-zoom-stage');
+      zoomStage.style.width = '';
       zoomStage.style.transform = '';
       zoomStage.style.height = 'auto';
+    }
+    if (global.PaperWordPaginator && typeof global.PaperWordPaginator.applyZoom === 'function') {
+      global.PaperWordPaginator.applyZoom();
     }
 
     // Rescue #paperHeaderSection back into #paperSourceStaging before replacing #printArea.innerHTML,
@@ -2235,19 +2470,23 @@
       });
     });
 
-    // Inline Blank Inputs (preserve focus while typing; re-grade on blur if feedback panel is open)
-    root.querySelectorAll('.ab-blank-input').forEach(inp => {
+    // Inline Blank Inputs (only main-sheet blank tokens; update classes in-place so blur never destroys DOM during a button click)
+    root.querySelectorAll('.ab-blank-input[data-ab-blank-key]').forEach(inp => {
       const key = inp.getAttribute('data-ab-blank-key');
-      inp.addEventListener('input', () => {
-        if (key) abTrialState.blankInputs[key] = inp.value;
-      });
-      inp.addEventListener('change', () => {
+      const syncBlankDomState = () => {
+        if (!key) return;
+        abTrialState.blankInputs[key] = inp.value;
         const sheetEl = inp.closest('[data-ab-sheet]');
         const sk = sheetEl ? sheetEl.getAttribute('data-ab-sheet') : 'A';
-        if (abTrialState.ansOpen[sk]) {
-          renderInPaperPreview(isShared ? state.sharedPaperSession : null);
+        if (!abTrialState.ansOpen[sk]) return;
+        const accepted = inp.getAttribute('data-ab-ans') || '';
+        inp.classList.remove('is-ok', 'is-err');
+        if (accepted && inp.value.trim()) {
+          inp.classList.add(isBlankAnswerMatch(inp.value, accepted) ? 'is-ok' : 'is-err');
         }
-      });
+      };
+      inp.addEventListener('input', syncBlankDomState);
+      inp.addEventListener('change', syncBlankDomState);
     });
 
     // Delayed Feedback Accordion Toggle
@@ -2352,13 +2591,13 @@
         const prevSnap = cloneJson(state.activeAbConfig);
         const added = injectPrerequisiteItemIntoAbConfig(state.activeAbConfig, 1);
         if (added <= 0) {
-          if (typeof showToast === 'function') showToast('暂无更多未使用的先修易混候选真题', 'info');
+          if (typeof showToast === 'function') showToast('暂无更多可用的前序易混题', 'info');
           return;
         }
         syncWorkspaceFromActiveAbConfig();
         renderInPaperPreview();
         if (typeof showToast === 'function') {
-          showToast('已在 B 卷交错区混入 1 道跨节先修易混题（含「先修旧知」策略选项）', 'success', {
+          showToast('已在 B 卷穿插 1 道前序旧知题', 'success', {
             actionText: '撤销',
             onAction: () => {
               state.activeAbConfig = prevSnap;
@@ -2419,7 +2658,7 @@
     if (item.role === 'worked') {
       item.workedBox = {
         tone: partTone,
-        labelHtml: '【完整样例示范】对照标准步骤立稳解题图式',
+        labelHtml: '【例题示范】',
         steps: buildWorkedStepsFromQuestion(newQ, null, null),
         selfExplain: buildSelfExplainForWorked(newQ, null, null, itemIdx)
       };
@@ -2429,7 +2668,7 @@
       item.workedBox = null;
     }
     item.writeSpace = (item.role !== 'worked' && isCalc)
-      ? { headHtml: '独立规范书写解题过程：', lines: 4 }
+      ? { headHtml: '解答过程：', lines: 4 }
       : null;
     const fb = buildFeedbackFromQuestion(slotCode, newQ);
     item.feedbackHeadHtml = fb.headHtml;
@@ -2438,7 +2677,7 @@
     syncWorkspaceFromActiveAbConfig();
     renderInPaperPreview();
     if (typeof showToast === 'function') {
-      showToast(`已替换 ${slotCode} 为新变式题，并同步更新教学支架`, 'success', {
+      showToast(`已替换 ${slotCode}`, 'success', {
         actionText: '撤销',
         onAction: () => {
           state.activeAbConfig = prevSnapshot;
@@ -2541,9 +2780,9 @@
 
         ${sheetKey === 'B' && stratOpts.length > 0 ? `
           <div class="space-y-1">
-            <label class="font-semibold block" style="color:var(--color-text-main)">B 卷前置「策略预判」标准答案</label>
+            <label class="font-semibold block" style="color:var(--color-text-main)">B 卷「思路预判」标准答案</label>
             <select id="abEditStrategyAns" class="tidian-select w-full py-1.5 text-xs">
-              <option value="" ${!item.strategyAnswer ? 'selected' : ''}>不显示策略预判条（如综合压轴区）</option>
+              <option value="" ${!item.strategyAnswer ? 'selected' : ''}>不显示思路预判（如综合拓展区）</option>
               ${stratOpts.map(o => `<option value="${escHtml(o.id)}" ${item.strategyAnswer === o.id ? 'selected' : ''}>${escHtml(o.label)} (${escHtml(o.id)})</option>`).join('')}
             </select>
           </div>
@@ -2563,19 +2802,19 @@
 
         <div class="p-3 rounded-xl border space-y-2" style="background:var(--color-subtle-bg);border-color:var(--color-border-light)">
           <div class="flex items-center justify-between gap-2">
-            <label class="font-semibold" style="color:var(--color-text-main)">样例示范 / 半成品补全支架框（留空则不显示支架框）</label>
+            <label class="font-semibold" style="color:var(--color-text-main)">例题示范 / 步骤补全框（留空不显示）</label>
             <button type="button" id="btnAbInsertBlankSteps" class="px-2 py-0.5 rounded bg-[#E8F2FF] text-[#0071E3] font-semibold">+ 插入步骤挖空</button>
           </div>
-          <input id="abEditWorkedLabel" type="text" value="${escHtml(item.workedBox?.labelHtml || '')}" placeholder="支架框顶部标题，如：【补全关键步】注意负因数乘遍每一项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+          <input id="abEditWorkedLabel" type="text" value="${escHtml(item.workedBox?.labelHtml || '')}" placeholder="顶部标题，如：【步骤补全】注意负因数乘遍每一项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
           <textarea id="abEditWorkedSteps" rows="3" placeholder="每行一步，格式：步骤标签 :: 步骤内容（如：去括号 :: $6 - 2x +$ [[blank:填数字|6]] $= x$）" class="w-full p-2.5 rounded-lg border text-xs font-mono leading-relaxed" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">${escHtml(stepsText)}</textarea>
           <div class="pt-2 border-t space-y-1.5" style="border-color:var(--color-border-light)">
-            <label class="font-semibold block text-[11px]" style="color:var(--color-text-secondary)">💡 样例末行「自我解释微追问」（可选，留空不显示）</label>
-            <input id="abEditSePrompt" type="text" value="${escHtml(existingSe?.promptHtml || '')}" placeholder="一行原理微追问，如：原理微核验：第（2）步两边同加 3x 的依据是：" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+            <label class="font-semibold block text-[11px]" style="color:var(--color-text-secondary)">💡 末行「关键追问」（可选，留空不显示）</label>
+            <input id="abEditSePrompt" type="text" value="${escHtml(existingSe?.promptHtml || '')}" placeholder="如：关键追问：第（2）步两边同加 3x 的依据是：" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="abEditSeRight" type="text" value="${escHtml(seRightVal)}" placeholder="正确原理解释选项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
-              <input id="abEditSeWrong" type="text" value="${escHtml(seWrongVal)}" placeholder="常见错觉干扰选项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+              <input id="abEditSeRight" type="text" value="${escHtml(seRightVal)}" placeholder="正确选项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+              <input id="abEditSeWrong" type="text" value="${escHtml(seWrongVal)}" placeholder="易错干扰项" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
             </div>
-            <input id="abEditSeExplain" type="text" value="${escHtml(existingSe?.explainHtml || '')}" placeholder="点选后即刻展示的一句话点拨解析（可选）" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
+            <input id="abEditSeExplain" type="text" value="${escHtml(existingSe?.explainHtml || '')}" placeholder="点选后的一句话解析（可选）" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
           </div>
         </div>
 
@@ -2592,11 +2831,11 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="space-y-1">
-            <label class="font-semibold block" style="color:var(--color-text-main)">卷尾延迟反馈标题</label>
+            <label class="font-semibold block" style="color:var(--color-text-main)">卷尾解析标题</label>
             <input id="abEditFbHead" type="text" value="${escHtml(item.feedbackHeadHtml || '')}" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
           </div>
           <div class="sm:col-span-2 space-y-1">
-            <label class="font-semibold block" style="color:var(--color-text-main)">卷尾精炼核对解析</label>
+            <label class="font-semibold block" style="color:var(--color-text-main)">卷尾解析内容</label>
             <input id="abEditFbBody" type="text" value="${escHtml(item.feedbackBodyHtml || '')}" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
           </div>
         </div>
@@ -2701,23 +2940,23 @@
           </div>
         </div>
         <div class="space-y-1">
-          <label class="font-semibold block" style="color:var(--color-text-main)">教研副标题（仅教研标注版显示）</label>
+          <label class="font-semibold block" style="color:var(--color-text-main)">教研副标题（仅教研版显示）</label>
           <input id="abPartSub" type="text" value="${escHtml(part.researchSub || '')}" class="w-full px-2.5 py-1.5 rounded-lg border text-xs" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">
         </div>
         <div class="space-y-1">
-          <label class="font-semibold block" style="color:var(--color-text-main)">图式锚点卡内容（支持 &lt;strong&gt;、&lt;b&gt; 与 $LaTeX$，留空则不显示图式卡）</label>
+          <label class="font-semibold block" style="color:var(--color-text-main)">方法要点卡（支持 &lt;strong&gt;、&lt;b&gt; 与 $LaTeX$，留空不显示）</label>
           <textarea id="abPartSchema" rows="4" class="w-full p-2.5 rounded-lg border text-xs leading-relaxed" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">${escHtml(part.schemaCardHtml || '')}</textarea>
         </div>
       </div>
     `;
-    openScaffoldModalShell(`编辑 ${sheetKey} 卷模块与图式锚点卡`, html, (rootEl) => {
+    openScaffoldModalShell(`编辑 ${sheetKey} 卷模块与方法要点卡`, html, (rootEl) => {
       part.title = (rootEl.querySelector('#abPartTitle')?.value || '').trim() || part.title;
       part.tone = rootEl.querySelector('#abPartTone')?.value || part.tone;
       part.researchSub = (rootEl.querySelector('#abPartSub')?.value || '').trim();
       part.schemaCardHtml = (rootEl.querySelector('#abPartSchema')?.value || '').trim();
       syncWorkspaceFromActiveAbConfig();
       renderInPaperPreview();
-      if (typeof showToast === 'function') showToast('已更新模块标题与图式锚点卡', 'success');
+      if (typeof showToast === 'function') showToast('已更新模块与方法要点卡', 'success');
       return true;
     });
   }
@@ -2749,12 +2988,12 @@
         </div>
         ${sheetKey === 'A' ? `
           <div class="space-y-1">
-            <label class="font-semibold block" style="color:var(--color-text-main)">专长反转闸门（Gate 0）提示语（留空关闭）</label>
+            <label class="font-semibold block" style="color:var(--color-text-main)">基础自测提示语（留空关闭）</label>
             <textarea id="abHdrGate0" rows="2" class="w-full p-2.5 rounded-lg border text-xs leading-relaxed" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">${escHtml(sheet.gate0?.promptHtml || '')}</textarea>
           </div>
         ` : `
           <div class="space-y-1">
-            <label class="font-semibold block" style="color:var(--color-text-main)">B 卷前置「策略预判」胶囊选项（每行一项：编码 :: 显示名称）</label>
+            <label class="font-semibold block" style="color:var(--color-text-main)">B 卷「思路预判」选项（每行一项：编码 :: 显示名称）</label>
             <textarea id="abHdrStrats" rows="3" class="w-full p-2.5 rounded-lg border text-xs font-mono leading-relaxed" style="background:var(--color-card-bg);border-color:var(--color-border);color:var(--color-text-main)">${escHtml(stratText)}</textarea>
           </div>
         `}
@@ -2768,7 +3007,7 @@
       sheet.theoryBanner.bodyHtml = (rootEl.querySelector('#abHdrBannerBody')?.value || '').trim();
       if (sheetKey === 'A') {
         const gPrompt = (rootEl.querySelector('#abHdrGate0')?.value || '').trim();
-        sheet.gate0 = { enabled: Boolean(gPrompt), promptHtml: gPrompt, ctaLabel: sheet.gate0?.ctaLabel || '进阶直通 B 卷 →' };
+        sheet.gate0 = { enabled: Boolean(gPrompt), promptHtml: gPrompt, ctaLabel: sheet.gate0?.ctaLabel || '直接做 B 卷 →' };
       } else {
         const lines = (rootEl.querySelector('#abHdrStrats')?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
         if (lines.length > 0) {
@@ -2890,9 +3129,52 @@
           i = arg.next;
           continue;
         }
-        if (s.startsWith('\\overline', i)) {
+        if (s.startsWith('\\overline', i) && !/[A-Za-z]/.test(s[i + 9] || '')) {
           const arg = readBraced(s, i + 9);
           out += `<span style="text-decoration:overline">${parseSegment(arg.content)}</span>`;
+          i = arg.next;
+          continue;
+        }
+        if (s.startsWith('\\underline', i) && !/[A-Za-z]/.test(s[i + 10] || '')) {
+          const arg = readBraced(s, i + 10);
+          out += `<span style="text-decoration:underline">${parseSegment(arg.content)}</span>`;
+          i = arg.next;
+          continue;
+        }
+        if (s.startsWith('\\overset', i) && !/[A-Za-z]/.test(s[i + 8] || '')) {
+          const topArg = readBraced(s, i + 8);
+          const baseArg = readBraced(s, topArg.next);
+          if (/^\\(?:frown|smile)$/.test(topArg.content.trim())) {
+            out += `<span class="arc">${parseSegment(baseArg.content)}</span>`;
+          } else {
+            out += `<span class="overset"><span class="ov-top">${parseSegment(topArg.content)}</span><span>${parseSegment(baseArg.content)}</span></span>`;
+          }
+          i = baseArg.next;
+          continue;
+        }
+        if ((s.startsWith('\\widehat', i) || s.startsWith('\\widetilde', i)) && !/[A-Za-z]/.test(s[i + (s.startsWith('\\widehat', i) ? 8 : 10)] || '')) {
+          const cmdLen = s.startsWith('\\widehat', i) ? 8 : 10;
+          const arg = readBraced(s, i + cmdLen);
+          out += `<span class="arc">${parseSegment(arg.content)}</span>`;
+          i = arg.next;
+          continue;
+        }
+        if ((s.startsWith('\\overrightarrow', i) || s.startsWith('\\vec', i)) && !/[A-Za-z]/.test(s[i + (s.startsWith('\\overrightarrow', i) ? 15 : 4)] || '')) {
+          const cmdLen = s.startsWith('\\overrightarrow', i) ? 15 : 4;
+          const arg = readBraced(s, i + cmdLen);
+          out += `<span class="overset"><span class="ov-top">→</span><span>${parseSegment(arg.content)}</span></span>`;
+          i = arg.next;
+          continue;
+        }
+        if (s.startsWith('\\bar', i) && !/[A-Za-z]/.test(s[i + 4] || '')) {
+          const arg = readBraced(s, i + 4);
+          out += `<span style="text-decoration:overline">${parseSegment(arg.content)}</span>`;
+          i = arg.next;
+          continue;
+        }
+        if (s.startsWith('\\dot', i) && !/[A-Za-z]/.test(s[i + 4] || '')) {
+          const arg = readBraced(s, i + 4);
+          out += `<span class="overset"><span class="ov-top">·</span><span>${parseSegment(arg.content)}</span></span>`;
           i = arg.next;
           continue;
         }
@@ -2907,19 +3189,30 @@
           const m = s.slice(i).match(/^\\([A-Za-z]+|[{}_%&# ])/);
           if (m) {
             const cmd = m[1];
+            const opSet = new Set(['sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'log', 'ln', 'lg', 'min', 'max', 'lim', 'mod']);
+            if (opSet.has(cmd)) {
+              out += `<span class="op">${escHtml(cmd)}</span>`;
+              i += m[0].length;
+              if (s[i] === ' ') out += ' ';
+              while (i < s.length && s[i] === ' ') i++;
+              continue;
+            }
             const symMap = {
-              left: '', right: '', ',': ' ', ';': ' ', quad: '　', qquad: '　　',
+              left: '', right: '', ',': ' ', ';': ' ', '!': '', quad: '　', qquad: '　　',
               times: ' × ', div: ' ÷ ', cdot: ' · ', pm: ' ± ', mp: ' ∓ ',
               neq: ' ≠ ', ne: ' ≠ ', leq: ' ≤ ', le: ' ≤ ', geq: ' ≥ ', ge: ' ≥ ',
               lt: ' < ', gt: ' > ', approx: ' ≈ ', equiv: ' ≡ ', cong: ' ≌ ', sim: ' ∽ ',
-              to: ' → ', rightarrow: ' → ', Rightarrow: ' ⇒ ', implies: ' ⇒ ',
+              to: ' → ', rightarrow: ' → ', leftarrow: ' ← ', uparrow: ' ↑ ', downarrow: ' ↓ ',
+              leftrightarrow: ' ↔ ', Rightarrow: ' ⇒ ', Leftarrow: ' ⇐ ', Leftrightarrow: ' ⇔ ', implies: ' ⇒ ',
               cdots: '…', ldots: '…', dots: '…',
               because: '∵ ', therefore: '∴ ',
-              angle: '∠', triangle: '△', perp: '⊥', parallel: '∥', circ: '°',
-              pi: 'π', alpha: 'α', beta: 'β', gamma: 'γ', theta: 'θ', lambda: 'λ', Delta: 'Δ',
-              otimes: ' ⊗ ', oplus: ' ⊕ ', square: '□', boxed: '',
-              in: ' ∈ ', subset: ' ⊂ ', subseteq: ' ⊆ ', cup: ' ∪ ', cap: ' ∩ ',
-              '{': '{', '}': '}', ' ': ' '
+              angle: '∠', triangle: '△', perp: '⊥', parallel: '∥', nparallel: '∦', circ: '°',
+              odot: '⊙', frown: '⌒', smile: '⌣', checkmark: '✓', infty: '∞',
+              varnothing: '∅', emptyset: '∅', mid: ' | ', forall: '∀', exists: '∃',
+              pi: 'π', alpha: 'α', beta: 'β', gamma: 'γ', theta: 'θ', lambda: 'λ', mu: 'μ', omega: 'ω', rho: 'ρ', sigma: 'σ', phi: 'φ', Delta: 'Δ', Omega: 'Ω',
+              otimes: ' ⊗ ', oplus: ' ⊕ ', square: '□', diamond: '◇', star: '★', boxed: '',
+              in: ' ∈ ', notin: ' ∉ ', subset: ' ⊂ ', subseteq: ' ⊆ ', cup: ' ∪ ', cap: ' ∩ ',
+              '{': '{', '}': '}', '%': '%', '&': '&', '#': '#', '_': '_', ' ': ' '
             };
             if (Object.prototype.hasOwnProperty.call(symMap, cmd)) {
               out += escHtml(symMap[cmd]);
@@ -3105,31 +3398,31 @@
       } else if (isRemAutoBlank) {
         ctrlHtml = `
             <div class="rem-blank-row">
-              <input type="text" class="rem-blank-inp" data-rem-blank="${escHtml(slotCode)}" data-ans="${escHtml(cleanRemAns)}" placeholder="输入补救题答案">
-              <button type="button" class="rem-check-btn" data-rem-check="${escHtml(slotCode)}">核对补救</button>
+              <input type="text" class="rem-blank-inp" data-rem-blank="${escHtml(slotCode)}" data-ans="${escHtml(cleanRemAns)}" placeholder="输入答案">
+              <button type="button" class="rem-check-btn" data-rem-check="${escHtml(slotCode)}">核对</button>
             </div>`;
       } else {
         ctrlHtml = `
             <div class="rem-blank-row">
-              <button type="button" class="rem-check-btn" data-rem-subj="${escHtml(slotCode)}">作答完毕 · 查看参考答案</button>
+              <button type="button" class="rem-check-btn" data-rem-subj="${escHtml(slotCode)}">查看答案</button>
             </div>`;
       }
 
-      const remFb = buildFeedbackFromQuestion('补救变式', remQ);
-      const expHtml = `<b>参考核对：</b>${convertRichTextToOfflineHtml(remFb.headHtml.replace(/^补救变式\s*—\s*/, ''), `${slotCode}_rem`, [])}．${replaceImgSrcs(convertRichTextToOfflineHtml(remFb.bodyHtml, `${slotCode}_rem`, []))}`;
+      const remFb = buildFeedbackFromQuestion('巩固题', remQ);
+      const expHtml = `<b>解析：</b>${convertRichTextToOfflineHtml(remFb.headHtml.replace(/^巩固题\s*—\s*/, ''), `${slotCode}_rem`, [])}．${replaceImgSrcs(convertRichTextToOfflineHtml(remFb.bodyHtml, `${slotCode}_rem`, []))}`;
 
       return `
           <div class="rem-card" data-rem-card="${escHtml(slotCode)}">
             <div class="rem-kicker">
-              <span>🎯 靶向补救变式（${procId ? `同程序 ${escHtml(procId)} · ` : ''}原库 ID：${escHtml(remQ.id)}）</span>
-              <span class="rem-status" data-rem-status="${escHtml(slotCode)}">做对 1 道同程序变式即可消除当前盲区</span>
+              <span>🎯 同类巩固题（${procId ? `${escHtml(procId)} · ` : ''}${escHtml(remQ.id)}）</span>
+              <span class="rem-status" data-rem-status="${escHtml(slotCode)}">再练 1 道同类题巩固</span>
             </div>
             <div class="${resolvedRemFig ? 'q-body-grid' : ''}">
               <div class="q-text">
                 <div>${plainRemStem}</div>
                 ${ctrlHtml}
               </div>
-              ${resolvedRemFig ? `<div class="q-fig"><img src="${escHtml(resolvedRemFig)}" alt="补救变式配图"></div>` : ''}
+              ${resolvedRemFig ? `<div class="q-fig"><img src="${escHtml(resolvedRemFig)}" alt="巩固题配图"></div>` : ''}
             </div>
             <div class="rem-exp" data-rem-exp="${escHtml(slotCode)}">${expHtml}</div>
           </div>`;
@@ -3156,14 +3449,14 @@
       <div>${convertRichTextToOfflineHtml(tb.bodyHtml || '', sk, blankRegistry)}</div>
       ${Array.isArray(tb.pills) && tb.pills.length ? `
       <div class="theory-pills">
-        ${tb.pills.map(p => `<span class="pill pill-${escHtml(p.tone || 'indigo')}">${escHtml(p.text || '')}</span>`).join('')}
+        ${tb.pills.map(p => `<span class="pill pill-${escHtml(p.tone || 'indigo')}">${convertRichTextToOfflineHtml(escHtml(p.text || ''), sk, [])}</span>`).join('')}
       </div>` : ''}
     </div>` : '';
 
       const gateHtml = (!isB && sheet.gate0 && sheet.gate0.enabled && sheet.gate0.promptHtml) ? `
     <div class="gate-strip">
       <div>${convertRichTextToOfflineHtml(sheet.gate0.promptHtml, 'GATE0', blankRegistry)}</div>
-      <button type="button" id="btn-gate-b" class="gate-btn">${escHtml(sheet.gate0.ctaLabel || '进阶直通 B 卷 →')}</button>
+      <button type="button" id="btn-gate-b" class="gate-btn">${escHtml(sheet.gate0.ctaLabel || '直达 B 卷 →')}</button>
     </div>` : '';
 
       const partsHtml = (sheet.parts || []).map(part => {
@@ -3187,8 +3480,8 @@
           const hasPathGate = Boolean(isB && item.strategyAnswer && stratOpts.length);
           const pathGateHtml = hasPathGate ? `
         <div class="path-gate" data-path-q="${escHtml(slotCode)}" data-path-ans="${escHtml(item.strategyAnswer)}">
-          <span class="path-gate-label">策略预判：</span>
-          ${stratOpts.map(o => `<button type="button" class="path-chip" data-path="${escHtml(o.id)}">${escHtml(o.label)}</button>`).join('')}
+          <span class="path-gate-label">思路预判：</span>
+          ${stratOpts.map(o => `<button type="button" class="path-chip" data-path="${escHtml(o.id)}">${convertRichTextToOfflineHtml(escHtml(o.label), slotCode, [])}</button>`).join('')}
           ${buildOfflineConfHtml(slotCode)}
         </div>` : '';
 
@@ -3260,7 +3553,7 @@
               <span class="ans-head">${convertRichTextToOfflineHtml(fb.headHtml, slotCode, [])}</span>
               ${isB ? `<span class="meta-holder" data-meta-slot="${escHtml(slotCode)}"></span>` : ''}
             </div>
-            ${remQ ? `<button type="button" class="rem-toggle-btn" data-rem-toggle="${escHtml(slotCode)}">🎯 同型补救变式 ▼</button>` : ''}
+            ${remQ ? `<button type="button" class="rem-toggle-btn" data-rem-toggle="${escHtml(slotCode)}">🎯 同类巩固 ▼</button>` : ''}
           </div>
           <div>${replaceImgSrcs(convertRichTextToOfflineHtml(fb.bodyHtml, slotCode, []))}</div>
           ${remQ ? buildOfflineRemCardHtml(slotCode, remQ, procId) : ''}
@@ -3272,8 +3565,8 @@
         <div class="q-top">
           <div class="q-num-wrap">
             <span class="q-num${numCls}">${escHtml(slotCode)}</span>
-            ${item.badge ? `<span class="q-badge${bdgCls}">${escHtml(item.badge)}</span>` : ''}
-            ${item.researchBadge ? `<span class="q-badge slate research-only">${escHtml(item.researchBadge)}</span>` : ''}
+            ${item.badge ? `<span class="q-badge${bdgCls}">${convertRichTextToOfflineHtml(escHtml(item.badge), slotCode, [])}</span>` : ''}
+            ${item.researchBadge ? `<span class="q-badge slate research-only">${convertRichTextToOfflineHtml(escHtml(item.researchBadge), slotCode, [])}</span>` : ''}
           </div>
           <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
             ${isB && !hasPathGate ? buildOfflineConfHtml(slotCode) : ''}
@@ -3296,8 +3589,8 @@
         return `
     <section class="part-block">
       <div class="part-header${hdrCls}">
-        <h2 class="part-title">${escHtml(part.title || '')}</h2>
-        ${part.researchSub ? `<span class="part-sub research-only">${escHtml(part.researchSub)}</span>` : ''}
+        <h2 class="part-title">${convertRichTextToOfflineHtml(escHtml(part.title || ''), sk, [])}</h2>
+        ${part.researchSub ? `<span class="part-sub research-only">${convertRichTextToOfflineHtml(escHtml(part.researchSub), sk, [])}</span>` : ''}
       </div>
       ${schemaHtml}
       ${itemsHtml}
@@ -3317,7 +3610,7 @@
       const bridgeHtml = (!isB && sheet.bridgeCard && sheet.bridgeCard.html) ? `
     <div class="bridge-card">
       <div>${convertRichTextToOfflineHtml(sheet.bridgeCard.html, 'BRIDGE', [])}</div>
-      <button type="button" id="btn-goto-b" class="bridge-btn">${escHtml(sheet.bridgeCard.ctaLabel || '切换到 B 卷（隔日交错卷） →')}</button>
+      <button type="button" id="btn-goto-b" class="bridge-btn">${escHtml(sheet.bridgeCard.ctaLabel || '前往 B 卷 →')}</button>
     </div>` : '';
 
       return `
@@ -3340,7 +3633,7 @@
     ${partsHtml}
     <section class="feedback-wrap">
       <button type="button" id="toggle-ans-${sk.toLowerCase()}" class="feedback-toggle${isB ? ' amber' : ''}" aria-expanded="false">
-        <span>${escHtml(isB ? '展开 B 卷延迟反馈、策略预判核对与防踩坑决策表' : `展开 A 卷卷尾延迟反馈与核对（完成全部 ${totalQ} 题后再查看）`)}</span>
+        <span>${escHtml(isB ? '展开 B 卷答案与易错总结' : `展开 A 卷答案与解析（做完 ${totalQ} 题后查看）`)}</span>
         <span id="arrow-ans-${sk.toLowerCase()}">▼</span>
       </button>
       <div id="panel-ans-${sk.toLowerCase()}" class="feedback-body">
@@ -3376,8 +3669,13 @@
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   .m { font-family: var(--font-math); font-style: normal; white-space: nowrap; }
   .m var { font-style: italic; font-family: var(--font-math); }
+  .m .op { font-style: normal; font-family: var(--font-math); }
   .m sup, .m sub { font-size: 0.72em; line-height: 0; }
   .m .rad { border-top: 1px solid currentColor; padding: 0 2px; }
+  .m .arc { position: relative; display: inline-block; padding-top: 0.18em; }
+  .m .arc::before { content: "⌒"; position: absolute; left: 0; right: 0; top: -0.52em; text-align: center; font-size: 0.78em; line-height: 1; pointer-events: none; }
+  .m .overset { display: inline-flex; flex-direction: column; align-items: center; vertical-align: bottom; line-height: 1.02; }
+  .m .overset .ov-top { font-size: 0.68em; line-height: 0.85; }
   .cases-wrap { display: inline-flex; align-items: center; vertical-align: middle; gap: 3px; }
   .cases-rows { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.35; font-size: 0.92em; }
   .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; font-size: 0.85em; line-height: 1.05; }
@@ -3539,6 +3837,7 @@
     .sheet:not(.active) { display: none !important; }
     .q-card { border-color: #cbd5e1; page-break-inside: avoid; }
     .feedback-toggle, .conf-group, .rem-toggle-btn, .rem-card { display: none !important; }
+    .blank-input::placeholder, .rem-blank-inp::placeholder { color: transparent !important; }
   }
 </style>
 </head>
@@ -3546,13 +3845,13 @@
 <header class="toolbar">
   <div class="toolbar-inner">
     <div class="seg-group" role="tablist" aria-label="A/B 双卷切换">
-      <button type="button" id="tab-a" class="seg-btn active" role="tab" aria-selected="true">${escHtml(abConfig.sheets.A.tabLabel || 'A 卷 · Day 1 新授立模')}</button>
-      <button type="button" id="tab-b" class="seg-btn sheet-b-tab" role="tab" aria-selected="false">${escHtml(abConfig.sheets.B.tabLabel || 'B 卷 · Day 2–3 隔日交错')}</button>
+      <button type="button" id="tab-a" class="seg-btn active" role="tab" aria-selected="true">${escHtml(abConfig.sheets.A.tabLabel || 'A 卷 · 新授')}</button>
+      <button type="button" id="tab-b" class="seg-btn sheet-b-tab" role="tab" aria-selected="false">${escHtml(abConfig.sheets.B.tabLabel || 'B 卷 · 隔日巩固')}</button>
     </div>
     <div class="toolbar-right">
       <div class="seg-group" role="group" aria-label="视图模式">
-        <button type="button" id="btn-research" class="seg-btn active">教研标注版</button>
-        <button type="button" id="btn-print-view" class="seg-btn">学生实印版</button>
+        <button type="button" id="btn-research" class="seg-btn active">教研版</button>
+        <button type="button" id="btn-print-view" class="seg-btn">学生版</button>
       </div>
       <button type="button" id="btn-reset" class="btn-print" title="清空本地暂存的作答进度">清空重做</button>
       <button type="button" id="btn-print" class="btn-print">打印当前卷</button>
@@ -3587,24 +3886,11 @@ ${buildSheetExportHtml('B')}
   var sheetA = document.getElementById('sheet-a'), sheetB = document.getElementById('sheet-b');
   var btnRes = document.getElementById('btn-research'), btnPrv = document.getElementById('btn-print-view');
 
-  function normAns(s) {
-    return String(s || '').trim().replace(/[−–—－]/g, '-').replace(/\\s+/g, '').replace(/[。．.]+$/, '').toLowerCase();
-  }
-  function matchBlank(user, raw) {
-    var u = normAns(user);
-    if (!u) return false;
-    var list = String(raw || '').split('|').map(normAns).filter(Boolean);
-    if (!list.length) return true;
-    for (var i = 0; i < list.length; i++) {
-      var c = list[i];
-      if (u === c) return true;
-      var m1 = c.match(/^[a-z]=(.+)$/);
-      if (m1 && u === m1[1]) return true;
-      var m2 = u.match(/^[a-z]=(.+)$/);
-      if (m2 && m2[1] === c) return true;
-    }
-    return false;
-  }
+  ${splitAcceptedBlankCandidates.toString()}
+  ${normalizeMathAnswerToken.toString()}
+  ${parseNumericTokenValue.toString()}
+  ${isBlankAnswerMatch.toString()}
+  var matchBlank = isBlankAnswerMatch;
   function setMode(m) {
     st.mode = m === 'print' ? 'print' : 'research';
     document.body.className = st.mode === 'print' ? 'mode-print' : 'mode-research';
@@ -3732,10 +4018,10 @@ ${buildSheetExportHtml('B')}
         var holder = root.querySelector('[data-meta-slot="' + slot + '"]');
         if (holder) {
           if (!rev || !cv) holder.innerHTML = '';
-          else if (cv === 'sure' && out === 'wrong') holder.innerHTML = '<span class="meta-badge meta-blind">🔴 高危盲区（笃定却错）</span>';
-          else if (cv === 'unsure' && out === 'correct') holder.innerHTML = '<span class="meta-badge meta-fragile">🟡 图式未稳（犹豫做对）</span>';
-          else if (cv === 'sure' && out === 'correct') holder.innerHTML = '<span class="meta-badge meta-master">🟢 稳固掌握</span>';
-          else holder.innerHTML = '<span class="meta-badge meta-fix">🟠 待补救校准</span>';
+          else if (cv === 'sure' && out === 'wrong') holder.innerHTML = '<span class="meta-badge meta-blind">🔴 易错盲区</span>';
+          else if (cv === 'unsure' && out === 'correct') holder.innerHTML = '<span class="meta-badge meta-fragile">🟡 待巩固</span>';
+          else if (cv === 'sure' && out === 'correct') holder.innerHTML = '<span class="meta-badge meta-master">🟢 已掌握</span>';
+          else holder.innerHTML = '<span class="meta-badge meta-fix">🟠 待订正</span>';
         }
         var remCard = root.querySelector('[data-rem-card="' + slot + '"]');
         var remBtn = root.querySelector('[data-rem-toggle="' + slot + '"]');
@@ -3744,7 +4030,7 @@ ${buildSheetExportHtml('B')}
           var isOpen = st.remOpen[slot] !== undefined ? Boolean(st.remOpen[slot]) : autoOpen;
           remCard.classList.toggle('open', isOpen);
           remBtn.classList.toggle('open', isOpen);
-          remBtn.textContent = '🎯 同型补救变式 ' + (isOpen ? '▲' : '▼');
+          remBtn.textContent = '🎯 同类巩固 ' + (isOpen ? '▲' : '▼');
 
           // Grade remediation variant
           var remPass = null;
@@ -3773,7 +4059,7 @@ ${buildSheetExportHtml('B')}
           var stEl = remCard.querySelector('[data-rem-status]');
           if (stEl) {
             stEl.className = 'rem-status' + (remPass === true ? ' pass' : (remPass === false ? ' retry' : ''));
-            stEl.textContent = remPass === true ? '✓ 补救过关！图式已校准' : (remPass === false ? '✗ 仍需留意变形细节，请看下方解析' : '做对 1 道同程序变式即可消除当前盲区');
+            stEl.textContent = remPass === true ? '✓ 回答正确' : (remPass === false ? '✗ 答案有误，请看解析' : '再练 1 道同类题巩固');
           }
           var expEl = remCard.querySelector('[data-rem-exp]');
           if (expEl) expEl.classList.toggle('open', remPass !== null);
@@ -3782,11 +4068,11 @@ ${buildSheetExportHtml('B')}
     }
 
     var segs = [];
-    if (pTot > 0) segs.push('<span>策略预判命中：' + pHit + '/' + pTot + ' 题</span>');
-    if (mcqTot > 0) segs.push('<span>选择题核对：答对 ' + mcqOk + '/' + mcqTot + ' 题（已答 ' + mcqAns + '/' + mcqTot + '）</span>');
-    if (bTot > 0) segs.push('<span>填空核对：答对 ' + bOk + '/' + bTot + ' 空（已填 ' + bFill + '/' + bTot + '）</span>');
-    if (k === 'B' && confCnt > 0) segs.push('<span>元认知校准：高危盲区 <b style="color:#be123c">' + blindCnt + '</b> · 图式未稳 <b style="color:#b45309">' + fragileCnt + '</b></span>');
-    if (!segs.length) segs.push('<span>请对照下方分步解析自评核对</span>');
+    if (pTot > 0) segs.push('<span>思路命中 ' + pHit + '/' + pTot + '</span>');
+    if (mcqTot > 0) segs.push('<span>单选 ' + mcqOk + '/' + mcqTot + '（已答 ' + mcqAns + '）</span>');
+    if (bTot > 0) segs.push('<span>填空 ' + bOk + '/' + bTot + '（已填 ' + bFill + '）</span>');
+    if (k === 'B' && confCnt > 0) segs.push('<span>盲区 <b style="color:#be123c">' + blindCnt + '</b> · 待巩固 <b style="color:#b45309">' + fragileCnt + '</b></span>');
+    if (!segs.length) segs.push('<span>请对照下方解析自评</span>');
     document.getElementById('score-' + k.toLowerCase()).innerHTML = segs.join('');
   }
 
@@ -3798,7 +4084,7 @@ ${buildSheetExportHtml('B')}
   btnPrv.onclick = function () { setMode('print'); };
   document.getElementById('btn-print').onclick = function () { window.print(); };
   document.getElementById('btn-reset').onclick = function () {
-    if (!window.confirm('确定清空当前试卷的作答、把握度标记与补救进度吗？')) return;
+    if (!window.confirm('确定清空当前作答进度吗？')) return;
     st = defaultState();
     try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
     document.querySelectorAll('.blank-input, .rem-blank-inp').forEach(function (inp) { inp.value = ''; });
@@ -3911,15 +4197,46 @@ ${buildSheetExportHtml('B')}
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     if (typeof showToast === 'function') {
-      showToast('已导出零依赖单文件交互式 HTML（平板离线做题与直接打印均可用）！', 'success');
+      showToast('已导出单文件交互 HTML', 'success');
     }
+  }
+
+  function getSpotlightPayload(sharedOverride = null, preferredQid = null) {
+    const abConfig = getActiveAbConfig(sharedOverride);
+    if (!abConfig || !abConfig.sheets) return null;
+    const byId = getMathBankMap();
+    const orderedIds = [];
+    const seen = new Set();
+    let firstSheetBId = '';
+    ['A', 'B'].forEach(sk => {
+      const sheet = abConfig.sheets[sk];
+      (sheet?.parts || []).forEach(part => {
+        (part.items || []).forEach(it => {
+          const qid = it && typeof it.questionId === 'string' ? it.questionId.trim() : '';
+          if (!qid || (byId.size > 0 && !byId.has(qid))) return;
+          if (sk === 'B' && !firstSheetBId) firstSheetBId = qid;
+          if (!seen.has(qid)) {
+            seen.add(qid);
+            orderedIds.push(qid);
+          }
+        });
+      });
+    });
+    if (orderedIds.length === 0) return null;
+    const activeSheet = (typeof state !== 'undefined' && state.abActiveSheet === 'B') ? 'B' : 'A';
+    const startId = (preferredQid && orderedIds.includes(preferredQid))
+      ? preferredQid
+      : (activeSheet === 'B' && firstSheetBId && orderedIds.includes(firstSheetBId) ? firstSheetBId : orderedIds[0]);
+    return { startId, orderedIds };
   }
 
   global.ABPaperModule = {
     isAbModeActive,
     getActiveAbConfig,
     clearActiveAbConfig,
+    reconcileWithSelectedIds,
     syncWorkspaceFromActiveAbConfig,
+    getSpotlightPayload,
     openGeneratorModal,
     closeGeneratorModal,
     closeScaffoldModal,
@@ -3938,6 +4255,7 @@ ${buildSheetExportHtml('B')}
     injectPrerequisiteItemIntoAbConfig,
     pickRemediationVariantsForSheetB,
     resolveSlotProcedureId,
-    openAbEmbeddedProcDemo
+    openAbEmbeddedProcDemo,
+    isBlankAnswerMatch
   };
 })(window);

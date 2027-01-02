@@ -6333,9 +6333,13 @@
   #printArea .ab-bridge-card,
   #printArea .ab-feedback-toggle,
   #printArea .ab-inline-edit-btn,
+  #printArea .ab-conf-group,
   #printArea .ab-ans-actions,
   #printArea .ab-rem-card {
     display: none !important;
+  }
+  #printArea .ab-blank-input::placeholder {
+    color: transparent !important;
   }
   #printArea .ab-paper-sheet.is-mode-print .ab-research-only {
     display: none !important;

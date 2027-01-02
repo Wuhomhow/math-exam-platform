@@ -951,7 +951,7 @@
           </button>
           <button type="button" id="btnProcDrawerScreenshot" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 text-[#0071E3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-            <span class="screenshot-btn-text">截图复制</span>
+            <span class="screenshot-btn-text">截图</span>
           </button>
         </div>
         <button type="button" id="btnProcDrawerToggleCart" class="btn-toggle-cart ${isSelected ? 'is-remove' : ''} px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
@@ -1461,7 +1461,7 @@
       const hasScratchpads = Array.isArray(demoData.scratchpadCards) && demoData.scratchpadCards.length > 0;
       const hasRightPanel = hasDiagramOverlay || hasGeoDiagram || hasScratchpads;
       const idleFormulaHtml = renderMathText(demoData.exampleFormula || demoData.exampleTitle || '');
-      const scratchpadHintText = demoData.scratchpadIdleHint || '旁白草稿演算区（关键演算步骤将在此同步展开）';
+      const scratchpadHintText = demoData.scratchpadIdleHint || '演算草稿区';
 
       const stepExplanationsHtml = demoData.steps.map(st => `
         <span class="proc-wb-step-exp ${st.step === curStep ? 'inline' : 'hidden'}" data-exp-step="${st.step}">
@@ -1689,7 +1689,7 @@
                 </div>
 
                 <div id="prac1FeedbackWrong" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-2">
-                  <div class="font-bold">${escapeHtml(prac1.wrongTitle || '提示：请留意当前步骤的核心法则')}</div>
+                  <div class="font-bold">${escapeHtml(prac1.wrongTitle || '请留意本步法则')}</div>
                   <div>${renderMathText(prac1.wrongFeedback)}</div>
                   <button type="button" id="btnPrac1ReviewDemo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-800 hover:bg-amber-100/70 text-xs font-semibold transition">
                     <span>↺ 回看白板演示</span>
@@ -1743,7 +1743,7 @@
                 </div>
 
                 <div id="prac2FeedbackWrong" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 space-y-2">
-                  <div class="font-bold">提示：请再检查一下</div>
+                  <div class="font-bold">再检查一下</div>
                   <div id="prac2WrongHintText">${renderMathText(prac2.wrongFeedback)}</div>
                   <button type="button" id="btnPrac2ReviewDemo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-800 hover:bg-amber-100/70 text-xs font-semibold transition">
                     <span>↺ 回看白板演示</span>
@@ -2766,15 +2766,15 @@
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <button type="button" class="btn-proc-toggle-analysis q-aux-btn" data-id="${escapeHtml(q.id)}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                  <span class="analysis-btn-text">${isAnalysisOpen ? '收起答案' : '查看答案'}</span>
+                  <span class="analysis-btn-text">${isAnalysisOpen ? '收起解析' : '答案解析'}</span>
                 </button>
                 <button type="button" class="btn-proc-spotlight q-aux-btn" data-id="${escapeHtml(q.id)}" title="全屏课堂投屏讲题（支持数位板批注与演算板）">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                  <span>投屏讲题</span>
+                  <span>投屏</span>
                 </button>
                 <button type="button" class="btn-proc-screenshot q-aux-btn" data-id="${escapeHtml(q.id)}" data-number="${seqNum}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                  <span class="screenshot-btn-text">截图复制</span>
+                  <span class="screenshot-btn-text">截图</span>
                 </button>
                 ${(typeof window.hasSimilarQuestionsFor === 'function'
                   ? window.hasSimilarQuestionsFor(q.id)
@@ -2819,7 +2819,7 @@
               <span class="proc-block-count-pill">共 ${allItems.length} 题</span>
             </div>
             <button type="button" id="btnProcAddAllToBasket" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-              + ${filteredItems.length < allItems.length ? `当前筛选 ${filteredItems.length} 题入篮` : '全部选入试题篮'}
+              + ${filteredItems.length < allItems.length ? `筛选 ${filteredItems.length} 题入篮` : '全部入篮'}
             </button>
           </div>
 
@@ -2861,11 +2861,14 @@
       blockEl.querySelector('#btnProcAddAllToBasket')?.addEventListener('click', () => {
         const targets = filteredItems.length > 0 ? filteredItems : allItems;
         targets.forEach(it => state.selectedIds.add(it.question.id));
+        if (window.ABPaperModule && typeof window.ABPaperModule.reconcileWithSelectedIds === 'function') {
+          window.ABPaperModule.reconcileWithSelectedIds();
+        }
         if (typeof updateStats === 'function') updateStats();
         if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
         this.renderRelatedQuestionsBlock();
         if (typeof showToast === 'function') {
-          showToast(`已将「${col.procedure.name}」的 ${targets.length} 道精选代表题加入试题篮！`, 'success');
+          showToast(`已加入 ${targets.length} 道代表题`, 'success');
         }
       });
 
@@ -2877,7 +2880,7 @@
           if (!panel) return;
           const isHidden = panel.classList.contains('hidden');
           panel.classList.toggle('hidden', !isHidden);
-          if (txt) txt.textContent = isHidden ? '收起答案' : '查看答案';
+          if (txt) txt.textContent = isHidden ? '收起解析' : '答案解析';
           if (qid) {
             if (isHidden) {
               if (!ProceduralState.expandedAnalysisIds.includes(qid)) {

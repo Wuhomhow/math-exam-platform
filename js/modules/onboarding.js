@@ -4,38 +4,38 @@
 const guideSteps = [
   {
     step: 1,
-    title: "第一步：多学科切换与精准筛题",
-    desc: "顶部可一键切换「数学 | 物理 | 英语」三学科工作台。数学与物理按年级、章节、考点图谱、程序性知识与题型精准筛选；英语支持按 7 大题型、年级册次、广东名校真题卷与关键词快速筛题。",
+    title: "1. 切换学科与筛题",
+    desc: "顶部切换数学、物理、英语；支持按章节、考点图谱、程序性知识或关键词找题。",
     icon: `<div class="w-14 h-14 rounded-2xl bg-[#F0F7FF] text-[#0071E3] border border-[#C7E0FF] flex items-center justify-center mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>`,
-    tip: "提示：按 / 可快速聚焦搜索框，按 ⌘K 打开全局命令面板。"
+    tip: "按 / 聚焦搜索框，按 ⌘K 打开命令面板"
   },
   {
     step: 2,
-    title: "第二步：公式/插图/语篇预览与加入试卷",
-    desc: "数理题支持 KaTeX 实时排版与高清电路/光路/几何插图，英语题支持语篇/表格/词库框原貌预览。浏览满意后点击【加入试题篮】（数、英、物三科试题篮完全独立）。",
+    title: "2. 预览与加入试题篮",
+    desc: "查看公式、插图与解析，点击「加入试题篮」选题（三科试题篮独立保存）。",
     icon: `<div class="w-14 h-14 rounded-2xl bg-[#F0F7FF] text-[#0071E3] border border-[#C7E0FF] flex items-center justify-center mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></div>`,
-    tip: "提示：试题篮角标会实时更新已选总题数，并支持键盘 J/K 切题、A 入篮。"
+    tip: "支持键盘 J/K 切题、A 入篮、E 看解析"
   },
   {
     step: 3,
-    title: "第三步：试题篮调整与排序",
-    desc: "打开试题篮，你可以按住手柄上下拖拽调整题目排序、切换排列模式或移除不合适试题。",
+    title: "3. 调整题序",
+    desc: "在试题篮中拖拽手柄调序、切换分组方式或删减题目。",
     icon: `<div class="w-14 h-14 rounded-2xl bg-[#F0F7FF] text-[#0071E3] border border-[#C7E0FF] flex items-center justify-center mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>`,
-    tip: "提示：支持按加入顺序、按题型分组或按考点编排。"
+    tip: "支持按加入、按题型或按考点排序"
   },
   {
     step: 4,
-    title: "第四步：试卷排版与预览",
-    desc: "点击【排版预览】，自由切换单栏/双栏、装订线及教师解析版，体验所见即所得的 A4 打印级效果。",
+    title: "4. 排版预览与投屏",
+    desc: "进入「排版预览」，切换单双栏、装订线与教师版，所见即所得。",
     icon: `<div class="w-14 h-14 rounded-2xl bg-[#F0F7FF] text-[#0071E3] border border-[#C7E0FF] flex items-center justify-center mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>`,
-    tip: "提示：支持预览标准解答步骤与参考答案，并可直接课堂投屏。"
+    tip: "支持一键开启全屏课堂投屏讲题"
   },
   {
     step: 5,
-    title: "第五步：一键导出与高清打印",
-    desc: "点击【导出 Word】或【打印 / 另存 PDF】，可一键生成规范文档或直接调用打印机。",
+    title: "5. 导出与打印",
+    desc: "一键导出高清 PDF 或原生 Word (.docx)，也可直接打印或截图。",
     icon: `<div class="w-14 h-14 rounded-2xl bg-[#F0F7FF] text-[#0071E3] border border-[#C7E0FF] flex items-center justify-center mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg></div>`,
-    tip: "你已掌握完整流程，马上开始组装你的第一份试卷吧！"
+    tip: "准备就绪，开始组卷吧"
   }
 ];
 

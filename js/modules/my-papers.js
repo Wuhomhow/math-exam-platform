@@ -387,6 +387,9 @@
 
     if (merge) {
       validIds.forEach(id => state.selectedIds.add(id));
+      if (nonEnTargetSub === 'math' && window.ABPaperModule && typeof window.ABPaperModule.reconcileWithSelectedIds === 'function') {
+        window.ABPaperModule.reconcileWithSelectedIds();
+      }
       if (paper.answerSpaceHeights && typeof paper.answerSpaceHeights === 'object') {
         Object.entries(paper.answerSpaceHeights).forEach(([qid, h]) => {
           if (Number.isFinite(h) && h >= 56 && h <= 600) state.answerSpaceHeights[qid] = h;
@@ -434,7 +437,7 @@
     syncSaveButtonState();
 
     if (missingCount > 0 && typeof showToast === 'function') {
-      showToast(`已载入「${paper.title}」（有 ${missingCount} 题已从题库下架并自动跳过）`, 'warn');
+      showToast(`已载入「${paper.title}」（跳过 ${missingCount} 道已下架旧题）`, 'warn');
     } else if (typeof showToast === 'function') {
       showToast(merge ? `已将「${paper.title}」的题目合并至试题篮` : `已载入组卷「${paper.title}」`, 'success');
     }
@@ -471,16 +474,16 @@
     modal.innerHTML = `
       <div class="bg-white rounded-2xl border border-black/10 shadow-2xl max-w-md w-full overflow-hidden">
         <div class="px-5 py-3.5 bg-[#F5F5F7] border-b border-black/10 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-[#1D1D1F]">当前试题篮有未保存的选题</h3>
+          <h3 class="text-sm font-bold text-[#1D1D1F]">试题篮有未保存题目</h3>
           <button type="button" class="mp-modal-close text-[#6E6E73] hover:text-[#6E6E73] text-lg leading-none px-1">✕</button>
         </div>
         <div class="p-5 space-y-3 text-xs sm:text-sm text-[#6E6E73]">
-          <p>当前${isEnPaperObj(paper) ? "英语" : ""}试题篮中已有 <b class="text-[#0071E3]">${(isEnPaperObj(paper) ? state.englishSelectedIds.size : state.selectedIds.size)}</b> ${isEnPaperObj(paper) ? "个题组" : "道题"}尚未保存，载入「<b class="text-[#1D1D1F]">${escapeHtml(paper.title)}</b>」前请选择处理方式：</p>
+          <p>${isEnPaperObj(paper) ? "英语" : ""}试题篮中有 <b class="text-[#0071E3]">${(isEnPaperObj(paper) ? state.englishSelectedIds.size : state.selectedIds.size)}</b> ${isEnPaperObj(paper) ? "个题组" : "道题"}未保存，载入「<b class="text-[#1D1D1F]">${escapeHtml(paper.title)}</b>」前请选择：</p>
         </div>
         <div class="px-5 py-3.5 bg-[#F5F5F7] border-t border-black/10 flex flex-col sm:flex-row justify-end gap-2">
-          <button type="button" id="mpConflictSaveFirst" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold transition">先保存当前再切换</button>
-          <button type="button" id="mpConflictMerge" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-semibold transition">合并追加到试题篮</button>
-          <button type="button" id="mpConflictReplace" class="btn-danger-outline px-3.5 py-2 rounded-lg text-xs font-semibold transition">直接替换试题篮</button>
+          <button type="button" id="mpConflictSaveFirst" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold transition">保存后再载入</button>
+          <button type="button" id="mpConflictMerge" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-semibold transition">合并到试题篮</button>
+          <button type="button" id="mpConflictReplace" class="btn-danger-outline px-3.5 py-2 rounded-lg text-xs font-semibold transition">直接替换</button>
         </div>
       </div>
     `;
@@ -786,7 +789,7 @@
       : (mode === 'save' ? getActivePaper(targetSubject) : null);
 
     if (mode === 'save' && activeBasketSet.size === 0) {
-      if (typeof showToast === 'function') showToast('试题篮为空，请先选择题目后再保存组卷', 'warn');
+      if (typeof showToast === 'function') showToast('试题篮为空，请先选题', 'warn');
       return;
     }
     if (mode === 'edit' && !editingPaper) return;
@@ -854,11 +857,11 @@
             <div class="p-2.5 rounded-lg bg-[#F2F7FF] border border-[#E8F2FF] flex flex-wrap items-center gap-4 text-xs">
               <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-[#005BB5]">
                 <input type="radio" name="mpSaveAction" value="new" checked>
-                <span>另存为新组卷（默认）</span>
+                <span>另存为新卷</span>
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer text-[#1D1D1F]">
                 <input type="radio" name="mpSaveAction" value="overwrite">
-                <span>覆盖更新「${escapeHtml(editingPaper.title)}」</span>
+                <span>覆盖「${escapeHtml(editingPaper.title)}」</span>
               </label>
             </div>
           ` : ''}
@@ -1270,7 +1273,7 @@
             <button type="button" id="mpQuickPeekClose" class="text-[#6E6E73] hover:text-[#1D1D1F] p-1.5 rounded-lg hover:bg-[#F5F5F7] transition text-lg leading-none shrink-0" title="关闭 (Esc)">✕</button>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1 text-xs">
-            <span class="text-[#6E6E73]">只读速览不覆盖当前试题篮，可单题挑入篮中</span>
+            <span class="text-[#6E6E73]">速览不影响当前试题篮，可单题加入</span>
             <label class="inline-flex items-center gap-1.5 text-[#1D1D1F] font-medium cursor-pointer select-none shrink-0">
               <input type="checkbox" id="mpQuickPeekAnswerToggle" class="rounded border-black/15">
               <span>显示答案与解析</span>
@@ -1287,7 +1290,7 @@
             <button type="button" id="mpQuickPeekShareBtn" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium transition">分享试卷</button>
             <button type="button" id="mpQuickPeekSpotlightBtn" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition">课堂投屏</button>
           </div>
-          <button type="button" id="mpQuickPeekPreviewBtn" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold transition">进入完整排版预览 &rarr;</button>
+          <button type="button" id="mpQuickPeekPreviewBtn" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold transition">排版预览 &rarr;</button>
         </div>
       </div>
     `;
@@ -1670,7 +1673,7 @@
               </div>
             ` : ''}
             ${analysis.missingCount > 0 ? `
-              <div class="text-amber-600 font-medium">提示：有 ${analysis.missingCount} 道旧题已从题库下架，载入时将自动跳过</div>
+              <div class="text-amber-600 font-medium">含 ${analysis.missingCount} 道已下架旧题，载入时自动跳过</div>
             ` : ''}
           </div>
         </div>
@@ -1821,15 +1824,15 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-[22px] sm:text-[26px] font-semibold tracking-tight text-[#1D1D1F] leading-tight">我的组卷</h2>
-          <p class="text-xs text-[#6E6E73] mt-0.5">管理个人试卷、文件夹归档与平台精选真题卷</p>
+          <p class="text-xs text-[#6E6E73] mt-0.5">个人组卷归档与平台精选套卷</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="mpBtnNewAbPaper" class="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-[#0071E3]">
-            <span>✨ 新建 A/B 间隔双卷</span>
+            <span>✨ A/B 间隔组卷</span>
           </button>
           <button type="button" onclick="document.getElementById('navBankBtn')?.click()" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-[13px] font-semibold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            <span>新建组卷（去选题）</span>
+            <span>去题库选题</span>
           </button>
         </div>
       </div>
@@ -1846,7 +1849,7 @@
                 平台精选 (${featuredPapers.length})
               </button>
             </div>
-            ${isFeaturedTab ? '<p class="w-full basis-full text-xs text-[#6E6E73]">精选卷只读，复制后可自由调整题目。</p>' : ''}
+            ${isFeaturedTab ? '<p class="w-full basis-full text-xs text-[#6E6E73]">精选卷只读，复制后可改题。</p>' : ''}
             <div class="inline-flex apple-seg-track text-xs" role="tablist" aria-label="按学科筛选组卷">
               <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-[8px] font-medium transition ${mpState.subjectFilter === 'all' ? 'is-active' : ''}" data-mp-subject="all">全部学科</button>
               <button type="button" class="mp-subject-filter-btn seg-btn px-2.5 py-1 rounded-[8px] font-medium transition ${mpState.subjectFilter === 'math' ? 'is-active' : ''}" data-mp-subject="math">数学</button>
@@ -1952,17 +1955,17 @@
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
           </div>
           <div class="text-sm font-semibold text-[#1D1D1F]">
-            ${sourceList.length === 0 ? '还没有保存过个人组卷' : '当前条件下暂无匹配试卷'}
+            ${sourceList.length === 0 ? '暂无个人组卷' : '暂无匹配试卷'}
           </div>
           <p class="text-xs text-[#6E6E73] max-w-md mx-auto">
             ${sourceList.length === 0
-              ? '在题库挑好题后，点击右上角「试题篮 → 保存组卷」即可永久保存；也可以先去「平台精选」复制现成好卷。'
-              : (mpState.activeFolderId !== 'all' ? '当前文件夹下暂无符合条件的试卷，可切换至「全部试卷」查看或拖拽试卷至此文件夹。' : '试试清空搜索关键词或切换年级、标签筛选条件。')}
+              ? '从题库选题后在试题篮保存，或前往「平台精选」复制套卷。'
+              : (mpState.activeFolderId !== 'all' ? '该文件夹暂无匹配试卷，可切换至「全部试卷」或拖拽卡片归档。' : '可尝试清空关键词或调整筛选条件。')}
           </p>
           <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
             ${!isFeaturedTab && mpState.activeFolderId !== 'all' ? '<button type="button" id="mpEmptyShowAllFolders" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">查看全部试卷</button>' : ''}
             ${sourceList.length === 0 && state.selectedIds.size > 0 ? '<button type="button" id="mpEmptySaveNow" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">保存当前试题篮</button>' : ''}
-            ${sourceList.length === 0 ? `<button type="button" id="mpEmptySwitchFeatured" class="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold">看看平台精选 (${featuredPapers.length})</button>` : ''}
+            ${sourceList.length === 0 ? `<button type="button" id="mpEmptySwitchFeatured" class="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold">平台精选 (${featuredPapers.length})</button>` : ''}
           </div>
         </div>
       `}
@@ -2320,6 +2323,8 @@
           await window.ensureEnglishBankLoaded();
         } else if (pSub === 'physics' && typeof window.ensurePhysicsDataLoaded === 'function') {
           await window.ensurePhysicsDataLoaded();
+        } else if (pSub === 'math' && !window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+          await window.ensureFullMathBankLoaded();
         }
         const validIds = isEn
           ? paper.questionIds.filter(id => Boolean(getEnglishQuestionById(id)))
@@ -2398,17 +2403,17 @@
         <div class="px-5 py-4 border-b border-black/5 flex items-center justify-between">
           <div class="min-w-0">
             <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">批量导入分享链接</h3>
-            <p class="text-xs text-[#6E6E73] mt-0.5">粘贴 1 条或多条题典网分享链接 / 微信文案，批量存入「我的组卷」并自动计入题目引用</p>
+            <p class="text-xs text-[#6E6E73] mt-0.5">粘贴分享链接或微信文案，批量存入「我的组卷」</p>
           </div>
           <button type="button" class="mp-modal-close text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition text-lg leading-none shrink-0">✕</button>
         </div>
         <form id="mpBatchShareForm" class="p-5 space-y-4 text-xs">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
-              <label class="font-semibold text-[#1D1D1F]">粘贴分享链接或完整微信文案</label>
+              <label class="font-semibold text-[#1D1D1F]">分享链接或文案</label>
               <span id="mpBatchShareCount" class="text-[#6E6E73]">已识别 <b class="text-[#0071E3]">0</b> 条链接</span>
             </div>
-            <textarea id="mpBatchShareInput" rows="6" required placeholder="支持一次粘贴多段微信分享文案或多条 #/share/... 链接，系统将自动提取并去重导入..." class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs leading-relaxed focus:outline-none focus:border-[#0071E3] resize-y"></textarea>
+            <textarea id="mpBatchShareInput" rows="6" required placeholder="粘贴 1 条或多条 #/share/... 链接或分享文案，自动提取并去重..." class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs leading-relaxed focus:outline-none focus:border-[#0071E3] resize-y"></textarea>
           </div>
           <div class="space-y-1.5">
             <label class="block font-semibold text-[#1D1D1F]">导入到文件夹</label>

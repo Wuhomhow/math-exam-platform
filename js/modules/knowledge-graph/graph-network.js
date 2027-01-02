@@ -305,7 +305,7 @@
       // Update depth toggle button text
       const hopBtn = document.getElementById('btnGraphToggleHop');
       if (hopBtn) {
-        hopBtn.textContent = window.GraphState.networkHopDepth === 2 ? '收起至直接关系 (1跳)' : '扩展二度关系 (2跳)';
+        hopBtn.textContent = window.GraphState.networkHopDepth === 2 ? '收起二度关系' : '扩展二度关系';
         hopBtn.classList.toggle('bg-[#F2F7FF]', window.GraphState.networkHopDepth === 2);
         hopBtn.classList.toggle('text-[#0071E3]', window.GraphState.networkHopDepth === 2);
       }
@@ -317,7 +317,7 @@
       const edge = window.GraphState.activeRelationEdge;
       if (!edge) {
         banner.innerHTML = `
-          <span class="text-[#6E6E73]">提示：点击节点可切换中心知识点；拖动节点可调整位置；点击连线标签可查看具体教学关系依据。</span>
+          <span class="text-[#6E6E73]">点击节点切换中心，拖动调整位置，点击连线查看关系</span>
         `;
         return;
       }

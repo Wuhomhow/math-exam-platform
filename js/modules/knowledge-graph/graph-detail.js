@@ -39,7 +39,7 @@
         if (diffStat[d] !== undefined) diffStat[d]++;
       });
 
-      const levelBadge = node.level === 1 ? '一级知识领域' : node.level === 2 ? '二级教材章节/板块' : '三级核心知识点';
+      const levelBadge = node.level === 1 ? '知识领域' : node.level === 2 ? '章节板块' : '核心考点';
       const gradeStr = Array.isArray(node.grade) ? node.grade.map(g => window.GraphData.formatGradeDisplay(g)).join(' / ') : '';
       const isStudent = window.GraphState.userRoleMode === 'student';
 
@@ -88,12 +88,12 @@
           <!-- Stats Bar (Teacher vs Student Mode Focus) -->
           <div class="p-3 rounded-xl bg-[var(--color-subtle-bg)] border border-black/10 space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#1D1D1F] inline-flex items-center gap-1.5">${isStudent ? `${icon('student', 15)} 学习与练习概览` : `${icon('chart', 15)} 关联题目与考查角色分布`}</span>
-              <a href="#graphRelatedQuestionsSection" class="text-[#0071E3] font-bold hover:underline">查看 ${allQEntries.length} 道题目 &darr;</a>
+              <span class="font-bold text-[#1D1D1F] inline-flex items-center gap-1.5">${isStudent ? `${icon('student', 15)} 练习概览` : `${icon('chart', 15)} 题目分布`}</span>
+              <a href="#graphRelatedQuestionsSection" class="text-[#0071E3] font-bold hover:underline">查看 ${allQEntries.length} 题 &darr;</a>
             </div>
             <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
               <div class="p-1.5 rounded-lg bg-[var(--color-card-bg)] border border-black/10">
-                <div class="text-xs text-[#6E6E73]">关联总题数</div>
+                <div class="text-xs text-[#6E6E73]">总题数</div>
                 <div class="text-sm font-bold text-[#1D1D1F]">${allQEntries.length}</div>
               </div>
               <div class="p-1.5 rounded-lg bg-[var(--color-card-bg)] border border-black/10">
@@ -140,10 +140,9 @@
             <div>
               <div class="text-[#6E6E73] font-semibold mb-1.5 flex items-center gap-1">
                 <span class="inline-flex items-center gap-1.5">${icon('chevron-left', 14)} 前置知识</span>
-                <span class="text-xs text-[#6E6E73] font-normal">(建议先掌握)</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${renderNodePills(rels.prerequisites, '无特定前置知识点（可直接学习）', 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100/70')}
+                ${renderNodePills(rels.prerequisites, '无前置要求', 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100/70')}
               </div>
               ${isStudent && rels.prerequisites.length > 0 ? `
                 <div class="mt-1.5 p-2 rounded-lg bg-amber-50/60 border border-amber-200/70 text-xs text-amber-900 leading-relaxed">
@@ -155,19 +154,18 @@
             <!-- Subsequent / Dependents -->
             <div>
               <div class="text-[#6E6E73] font-semibold mb-1.5 flex items-center gap-1">
-                <span class="inline-flex items-center gap-1.5">${icon('chevron-right', 14)} 后续进阶知识</span>
-                <span class="text-xs text-[#6E6E73] font-normal">(本知识点的延伸)</span>
+                <span class="inline-flex items-center gap-1.5">${icon('chevron-right', 14)} 后续进阶</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${renderNodePills(rels.dependents, '当前已为该分支高阶应用节点', 'bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100/70')}
+                ${renderNodePills(rels.dependents, '无后续节点', 'bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100/70')}
               </div>
             </div>
 
             <!-- Lateral Related -->
             <div>
-              <div class="text-[#6E6E73] font-semibold mb-1.5 inline-flex items-center gap-1.5">${icon('link', 14)} 横向关联知识</div>
+              <div class="text-[#6E6E73] font-semibold mb-1.5 inline-flex items-center gap-1.5">${icon('link', 14)} 横向关联</div>
               <div class="flex flex-wrap gap-1.5">
-                ${renderNodePills(rels.related, '暂无直接横向关联节点', 'bg-pink-50 text-pink-900 border-pink-200 hover:bg-pink-100/70')}
+                ${renderNodePills(rels.related, '无横向关联', 'bg-pink-50 text-pink-900 border-pink-200 hover:bg-pink-100/70')}
               </div>
             </div>
           </div>
@@ -175,10 +173,10 @@
           <!-- Quick Action Buttons -->
           <div class="pt-3 border-t border-black/5 flex flex-wrap items-center gap-2">
             <button type="button" id="btnDetailSwitchView" class="btn-secondary flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition">
-              ${window.GraphState.viewMode === 'tree' ? '在网络图中探索关系' : '在树状图中查看位置'}
+              ${window.GraphState.viewMode === 'tree' ? '切换网络视图' : '切换树状视图'}
             </button>
             <button type="button" id="btnDetailBatchAddPrimary" class="btn-primary flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition">
-              ➕ 将核心题选入试题篮
+              ➕ 核心题入篮
             </button>
           </div>
         </div>
@@ -205,12 +203,15 @@
           return;
         }
         targetList.slice(0, 15).forEach(q => state.selectedIds.add(q.id));
+        if (window.ABPaperModule && typeof window.ABPaperModule.reconcileWithSelectedIds === 'function') {
+          window.ABPaperModule.reconcileWithSelectedIds();
+        }
         if (typeof updateStats === 'function') updateStats();
         if (typeof renderBasketDrawer === 'function') renderBasketDrawer();
         if (typeof renderQuestionList === 'function') renderQuestionList();
         this.renderQuestionListSection(node);
         if (typeof showToast === 'function') {
-          showToast(`已将「${node.name}」的 ${Math.min(15, targetList.length)} 道题目加入试题篮！`, 'success');
+          showToast(`已加入「${node.name}」${Math.min(15, targetList.length)} 题`, 'success');
         }
       });
     },
@@ -319,11 +320,11 @@
 
         if (selectedKpSet.size > 0) {
           const modeHint = selectedKpSet.size === 1
-            ? '单选模式：仅显示独立考查该知识点的题目（不含其他知识点）'
-            : `多选模式：已组合选中 ${selectedKpSet.size} 个知识点`;
+            ? '单选：仅独立考查该考点'
+            : `多选：${selectedKpSet.size} 个考点组合`;
           pillsHtml += `
             <span class="text-xs text-[#0071E3] bg-[var(--color-primary-bg)] border border-[#E8F2FF] px-2 py-0.5 rounded-md font-medium ml-1">${modeHint}</span>
-            <button type="button" id="btnGraphClearKpFilter" class="text-xs text-[#6E6E73] hover:text-rose-600 underline px-1.5 py-0.5">重置知识点</button>
+            <button type="button" id="btnGraphClearKpFilter" class="text-xs text-[#6E6E73] hover:text-rose-600 underline px-1.5 py-0.5">重置</button>
           `;
         }
 
@@ -417,7 +418,7 @@
         const countText = selectedKpSet.size > 0 || window.GraphState.qTypeFilter !== 'all' || window.GraphState.qDiffFilter !== 'all'
           ? `${filteredEntries.length} / ${allEntries.length} 题`
           : `${allEntries.length} 题`;
-        titleEl.innerHTML = `「${escapeHtml(node.name)}」关联题目列表 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-primary-bg)] text-[#0071E3] border border-[#E8F2FF] ml-1">${countText}</span>`;
+        titleEl.innerHTML = `「${escapeHtml(node.name)}」关联题目 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--color-primary-bg)] text-[#0071E3] border border-[#E8F2FF] ml-1">${countText}</span>`;
       }
 
       // Sync filter pill UI in question section
@@ -431,7 +432,7 @@
       if (filteredEntries.length === 0) {
         listEl.innerHTML = `
           <div class="py-12 text-center text-[#6E6E73] text-xs ui-card">
-            当前筛选条件下暂无符合要求的题目（单选知识点时仅显示不含其他知识点的独立考查题，您可点击多个知识点组合筛选或点击「全部」）。
+            暂无匹配题目。单选考点仅展示纯考点题，可多选组合或切回「全部」。
           </div>
         `;
         if (pagEl) pagEl.classList.add('hidden');
@@ -507,15 +508,15 @@
               <div class="flex flex-wrap items-center gap-1 sm:gap-2 text-xs">
                 <button class="btn-graph-toggle-analysis q-aux-btn" data-id="${q.id}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                  <span class="analysis-btn-text">查看答案解析</span>
+                  <span class="analysis-btn-text">答案解析</span>
                 </button>
                 <button class="btn-graph-spotlight q-aux-btn" data-id="${q.id}" title="全屏课堂投屏讲题（支持数位板批注与演算板）">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                  <span>投屏讲题</span>
+                  <span>投屏</span>
                 </button>
                 <button class="btn-graph-screenshot q-aux-btn" data-id="${q.id}" data-number="${qNumber}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                  <span class="screenshot-btn-text">截图复制</span>
+                  <span class="screenshot-btn-text">截图</span>
                 </button>
                 ${(typeof window.hasSimilarQuestionsFor === 'function'
                   ? window.hasSimilarQuestionsFor(q.id)
@@ -562,7 +563,7 @@
             }).catch(() => {});
           }
           panel.classList.toggle('hidden', !isHidden);
-          if (textSpan) textSpan.textContent = isHidden ? '收起答案解析' : '查看答案解析';
+          if (textSpan) textSpan.textContent = isHidden ? '收起解析' : '答案解析';
         });
       });
 

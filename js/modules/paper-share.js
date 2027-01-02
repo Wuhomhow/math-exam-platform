@@ -404,7 +404,7 @@
     const { total, unit, summary } = summarizePaperTypes(paper.questionIds, paper.subject || 'math');
     const gradePrefix = paper.grade && paper.grade !== '综合' ? `${paper.grade} ` : '';
     const subTag = paper.subject === 'english' ? '[英语] ' : (paper.subject === 'physics' ? '[物理] ' : '');
-    const wechatText = `【题典网组卷分享】${subTag}${gradePrefix}《${paper.title}》（共 ${total} ${unit || '题'}${summary ? `：${summary}` : ''}）\n点击链接免登录直达预览 / 课堂投屏 / 导出 Word：\n${shareUrl}`;
+    const wechatText = `【题典网分享】${subTag}${gradePrefix}《${paper.title}》（共 ${total} ${unit || '题'}${summary ? `：${summary}` : ''}）\n免登录预览 / 投屏 / 导出：\n${shareUrl}`;
 
     const modal = document.createElement('div');
     modal.id = 'paperShareModal';
@@ -417,8 +417,8 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
             </span>
             <div class="min-w-0">
-              <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] truncate">分享试卷直达链接</h3>
-              <p class="text-xs text-[#6E6E73] truncate">对方打开 URL 即可免登录预览、投屏、导出 Word 或存入个人组卷</p>
+              <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] truncate">分享试卷</h3>
+              <p class="text-xs text-[#6E6E73] truncate">免登录即可预览、投屏、导出或存入组卷</p>
             </div>
           </div>
           <button type="button" class="ps-modal-close text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition text-lg leading-none">✕</button>
@@ -438,14 +438,14 @@
               </div>
               <div class="text-sm font-bold text-[#1D1D1F] leading-snug break-words">${escapeHtml(paper.title)}</div>
               ${summary ? `<div class="text-xs text-[#6E6E73]">${escapeHtml(summary)}</div>` : ''}
-              <div class="text-xs text-[#6E6E73] pt-0.5">微信 / 教室平板扫码可直接打开预览与投屏</div>
+              <div class="text-xs text-[#6E6E73] pt-0.5">微信或平板扫码直达</div>
             </div>
           </div>
 
           <!-- 直达链接 -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-[#1D1D1F]">直达 URL 链接</span>
+              <span class="font-semibold text-[#1D1D1F]">分享链接</span>
               <span class="text-xs text-[#6E6E73]">${shareUrl.length} 字符 · 永久有效</span>
             </div>
             <div class="flex items-center gap-2">
@@ -457,15 +457,15 @@
           <!-- 教研群分享文案 -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-[#1D1D1F]">教研群 / 微信推荐文案</span>
-              <button type="button" id="psCopyWechatBtn" class="text-xs font-semibold text-[#0071E3] hover:underline">一键复制文案</button>
+              <span class="font-semibold text-[#1D1D1F]">分享文案</span>
+              <button type="button" id="psCopyWechatBtn" class="text-xs font-semibold text-[#0071E3] hover:underline">复制文案</button>
             </div>
             <textarea id="psWechatTextarea" readonly rows="3" class="w-full px-3 py-2 rounded-lg border border-black/10 bg-[#F5F5F7] text-xs text-[#6E6E73] leading-relaxed resize-none focus:outline-none">${escapeHtml(wechatText)}</textarea>
           </div>
         </div>
 
         <div class="px-5 py-3 bg-[#F5F5F7] border-t border-black/5 flex items-center justify-between gap-2">
-          <button type="button" id="psOpenPreviewTestBtn" class="text-xs font-medium text-[#0071E3] hover:underline">预览对方打开效果 &rarr;</button>
+          <button type="button" id="psOpenPreviewTestBtn" class="text-xs font-medium text-[#0071E3] hover:underline">预览效果 &rarr;</button>
           <button type="button" class="ps-modal-close btn-secondary px-4 py-1.5 rounded-lg text-xs font-semibold">完成</button>
         </div>
       </div>
@@ -477,8 +477,8 @@
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
 
     modal.querySelector('#psShareUrlInput')?.addEventListener('click', e => e.target.select());
-    modal.querySelector('#psCopyUrlBtn')?.addEventListener('click', () => copyText(shareUrl, '直达链接已复制，发给对方即可直接打开！'));
-    modal.querySelector('#psCopyWechatBtn')?.addEventListener('click', () => copyText(wechatText, '教研群分享文案已复制！'));
+    modal.querySelector('#psCopyUrlBtn')?.addEventListener('click', () => copyText(shareUrl, '链接已复制'));
+    modal.querySelector('#psCopyWechatBtn')?.addEventListener('click', () => copyText(wechatText, '分享文案已复制'));
     modal.querySelector('#psOpenPreviewTestBtn')?.addEventListener('click', () => {
       close();
       openSharedHash(shareUrl);
@@ -498,8 +498,8 @@
         }
       } else {
         qrBox.innerHTML = shareUrl.length > 2600
-          ? '<span class="text-xs text-[#6E6E73] text-center leading-snug">双卷支架信息丰富<br>请复制右侧链接分享</span>'
-          : '<span class="text-xs text-[#6E6E73] text-center leading-snug">二维码离线暂不可用<br>请复制右侧链接</span>';
+          ? '<span class="text-xs text-[#6E6E73] text-center leading-snug">链接较长<br>请复制链接分享</span>'
+          : '<span class="text-xs text-[#6E6E73] text-center leading-snug">二维码暂不可用<br>请复制链接</span>';
       }
     }
   }
@@ -512,15 +512,15 @@
     modal.innerHTML = `
       <div class="bg-white rounded-2xl border border-black/10 shadow-2xl max-w-md w-full overflow-hidden">
         <div class="px-5 py-4 border-b border-black/5 flex items-center justify-between">
-          <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">打开好友分享的试卷</h3>
+          <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">打开分享链接</h3>
           <button type="button" class="ps-modal-close text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition text-lg leading-none">✕</button>
         </div>
         <form id="psReceiveForm" class="p-5 space-y-3.5">
-          <p class="text-xs text-[#6E6E73] leading-relaxed">粘贴对方发来的完整分享链接或整段微信分享文案，系统将自动识别并在独立只读模式下预览（不会覆盖您当前的试题篮）。</p>
+          <p class="text-xs text-[#6E6E73] leading-relaxed">粘贴分享链接或文案，将以只读模式打开，不影响当前试题篮。</p>
           <textarea id="psReceiveInput" rows="4" required placeholder="粘贴包含 #/share/... 的链接或分享文案..." class="w-full px-3 py-2 rounded-xl border border-black/10 text-xs focus:outline-none focus:border-[#0071E3] resize-none"></textarea>
           <div class="flex items-center justify-end gap-2 pt-1">
             <button type="button" class="ps-modal-close btn-secondary px-4 py-1.5 rounded-lg text-xs font-semibold">取消</button>
-            <button type="submit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">立即打开预览</button>
+            <button type="submit" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">打开预览</button>
           </div>
         </form>
       </div>
@@ -564,9 +564,9 @@
         switchView('paper', { keepSharedSession: true, skipHashSync: true });
       }
       if (decoded.missingCount > 0 && typeof showToast === 'function') {
-        showToast(`已打开分享试卷「${decoded.title}」（${decoded.missingCount} 题已下架自动跳过）`, 'warn');
+        showToast(`已打开分享试卷「${decoded.title}」（跳过 ${decoded.missingCount} 道已下架旧题）`, 'warn');
       } else if (!options.silent && typeof showToast === 'function') {
-        showToast(`已打开分享试卷「${decoded.title}」（只读预览，未影响您的试题篮）`, 'success');
+        showToast(`已打开「${decoded.title}」（只读预览）`, 'success');
       }
       return true;
     } catch (err) {

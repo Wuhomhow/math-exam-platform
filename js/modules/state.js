@@ -553,8 +553,8 @@
         grade: '初一',
         semester: '上册',
         title: '七年级 5.1.2 等式的性质 · A/B 间隔双卷',
-        subtitle: 'Day 1 双性质成对褪去立模（10 题） + Day 2–3 去标签交错与综合拓展（8 题）',
-        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        subtitle: 'A 卷新授立模（10 题） + B 卷隔日混练与拓展（8 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
         sheetACount: 10,
         sheetBCount: 8,
         questionIds: [
@@ -574,8 +574,8 @@
         grade: '初一',
         semester: '上册',
         title: '七年级 5.2 含括号的一元一次方程 · A/B 间隔双卷',
-        subtitle: 'Day 1 双路径立模防双坑（10 题） + Day 2–3 交错判别与策略反转（8 题）',
-        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        subtitle: 'A 卷双路径立模（10 题） + B 卷隔日混练与拓展（8 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
         sheetACount: 10,
         sheetBCount: 8,
         questionIds: [
@@ -595,8 +595,8 @@
         grade: '初一',
         semester: '上册',
         title: '七年级 5.3 实际问题与一元一次方程 · A/B 间隔双卷',
-        subtitle: 'Day 1 配套工程+销售盈亏+球赛积分三路径立模（10 题） + Day 2–3 去标签交错与分段计费拓展（9 题）',
-        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        subtitle: 'A 卷三类建模立模（10 题） + B 卷隔日混练与拓展（9 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
         sheetACount: 10,
         sheetBCount: 9,
         questionIds: [
@@ -617,8 +617,8 @@
         grade: '初三',
         semester: '上册',
         title: '九年级 30.1.2 切线的性质 · A/B 间隔双卷',
-        subtitle: 'Day 1 连半径得垂直·双路径立模（10 题） + Day 2–3 去标签交错判别与综合拓展（8 题）',
-        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        subtitle: 'A 卷连半径双路径（10 题） + B 卷隔日混练与拓展（8 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
         sheetACount: 10,
         sheetBCount: 8,
         questionIds: [
@@ -638,8 +638,8 @@
         grade: '初三',
         semester: '上册',
         title: '九年级 30.1.2 切线的判定 · A/B 间隔双卷',
-        subtitle: 'Day 1 双路径立模（连半径证垂直 + 作垂直证 d=r，10 题） + Day 2–3 去标签交错判别与综合拓展（8 题）',
-        tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+        subtitle: 'A 卷两种判定立模（10 题） + B 卷隔日混练与拓展（8 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
         sheetACount: 10,
         sheetBCount: 8,
         questionIds: [
@@ -647,6 +647,28 @@
           'ch30_1_1_g_q7', 'ch30_1_1_g_q3', 'ch30_1_2_l1_g_q15', 'ch30_1_2_l1_b_q1', 'ch30_1_2_l1_b_q9',
           'ch30_1_2_l1_t_q1', 'ch30_1_2_l1_b_q8', 'ch30_1_1_g_q13', 'ch30_1_2_l1_b_q7', 'ch30_1_2_l1_t_q8',
           'ch30_1_2_l1_g_q9', 'ch30_1_2_l1_g_q12', 'ch30_1_2_l1_t_q11'
+        ]
+      },
+      {
+        id: 'featured_ab_g9_30_2',
+        paperType: 'ab_spaced',
+        subject: 'math',
+        sourceType: 'featured',
+        sectionId: 'g9_c30_s2',
+        sectionCode: '30.2',
+        grade: '初三',
+        semester: '上册',
+        title: '九年级 30.2 三角形的内切圆 · A/B 间隔双卷',
+        subtitle: 'A 卷半径与内心求角（10 题） + B 卷隔日混练与拓展（9 题）',
+        tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
+        sheetACount: 10,
+        sheetBCount: 9,
+        questionIds: [
+          'ch30_2_b_q4', 'ch30_2_b_q8', 'ch30_2_g_q5', 'ch30_2_b_q7',
+          'ch30_2_b_q1', 'ch30_2_b_q6', 'ch30_2_g_q2',
+          'ch30_2_b_q9', 'ch30_2_b_q12', 'ch30_2_b_q13',
+          'ch30_2_g_q3', 'ch30_2_b_q3', 'ch30_1_2_l2_b_q6', 'ch30_2_b_q2', 'ch30_2_b_q11', 'ch30_2_b_q5',
+          'ch30_2_b_q10', 'ch30_2_b_q14', 'ch30_2_b_q15'
         ]
       }
     ];

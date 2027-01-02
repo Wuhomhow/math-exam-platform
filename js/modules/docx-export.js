@@ -1144,6 +1144,19 @@
       const isOverridePhysics = hasOverride && paperOverride.subject === 'physics';
       if (isOverridePhysics && typeof window.ensurePhysicsDataLoaded === 'function') {
         try { await window.ensurePhysicsDataLoaded(); } catch (_) {}
+      } else if (!isOverridePhysics && !(typeof isPhysicsSubject === 'function' && isPhysicsSubject() && !hasOverride)) {
+        if (!window.__MATH_FULL_BANK_LOADED__ && typeof window.ensureFullMathBankLoaded === 'function') {
+          try { await window.ensureFullMathBankLoaded(); } catch (_) {}
+        }
+        if (hasOverride && paperOverride.paperType === 'ab_spaced' && !paperOverride.abConfig && typeof window.ensureAbSpacedDataLoaded === 'function') {
+          try {
+            await window.ensureAbSpacedDataLoaded();
+            const hydrated = (window.AB_SPACED_CURATED_PAPERS || []).find(p => p.id === paperOverride.id);
+            if (hydrated && hydrated.abConfig) {
+              paperOverride.abConfig = JSON.parse(JSON.stringify(hydrated.abConfig));
+            }
+          } catch (_) {}
+        }
       }
       let selected = [];
       if (hasOverride) {
@@ -1158,7 +1171,7 @@
         selected = getSelectedQuestions();
       }
       if (selected.length === 0) {
-        showToast('暂无可导出的题目，请先选择题目后再导出！', 'warn');
+        showToast('试卷为空，请先选题', 'warn');
         return;
       }
 
@@ -2275,14 +2288,14 @@
 
               // B 卷前置策略预判栏 + 元认知把握度勾选
               if (isB && item.strategyAnswer && stratOpts.length > 0) {
-                const stratCheckLine = `【策略预判】 ${stratOpts.map(o => `□ ${o.label}`).join('　')}　｜　把握：□笃定 □犹豫`;
+                const stratCheckLine = `【思路预判】 ${stratOpts.map(o => `□ ${o.label}`).join('　')}　｜　把握：□笃定 □犹豫`;
                 abBodyXml += makeParagraph(
                   textWithMathAndImgToRuns(stratCheckLine, { sz: 18, bold: true, color: 'B45309' }),
                   { before: 110, after: 30, keepNext: true }
                 );
               } else if (isB) {
                 abBodyXml += makeParagraph(
-                  textWithMathAndImgToRuns('【把握度自评】 □ 笃定　□ 犹豫（做完核对时重点标记“笃定却错”盲区）', { sz: 18, color: '64748B' }),
+                  textWithMathAndImgToRuns('【把握自评】 □ 笃定　□ 犹豫', { sz: 18, color: '64748B' }),
                   { before: 110, after: 24, keepNext: true }
                 );
               }
@@ -2330,7 +2343,7 @@
                 const se = item.workedBox.selfExplain;
                 if (se && se.promptHtml && Array.isArray(se.options) && se.options.length >= 2) {
                   const seLine = `${se.promptHtml}　□ ${se.options[0]}　　□ ${se.options[1]}`;
-                  const sePrefix = textWithMathAndImgToRuns('【自我解释微追问】', { sz: 18, bold: true, color: wbPal.text });
+                  const sePrefix = textWithMathAndImgToRuns('【思考】', { sz: 18, bold: true, color: wbPal.text });
                   wbParas += renderRichContentToWordXml(seLine, sePrefix, '', { sz: 18, color: '334155' }, { before: 40, after: 16, line: 270 });
                 }
                 abBodyXml += makeAbCalloutTable(wbParas, wbPal.border, wbPal.fill, 'single', '18');
@@ -2357,10 +2370,10 @@
           });
         });
 
-        // 独立分页输出「A/B 卷延迟反馈核对与防踩坑决策表」
+        // 独立分页输出「A/B 卷答案解析与易错总结」
         abBodyXml += `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
         abBodyXml += makeParagraph(
-          textWithMathAndImgToRuns(`${paperTitle} · 延迟反馈核对与防踩坑决策表`, { sz: 28, bold: true, font: '黑体' }),
+          textWithMathAndImgToRuns(`${paperTitle} · 答案解析与易错总结`, { sz: 28, bold: true, font: '黑体' }),
           { align: 'center', before: 60, after: 120 }
         );
 
@@ -2673,7 +2686,7 @@
       a.href = url;
       const fileTimeStr = `${year}${month}${date}_${hours}${minutes}`;
       const suffix = activeAbConfig
-        ? (isAbResearchMode ? '_AB双卷_教研标注版' : '_AB双卷_学生实印版')
+        ? (isAbResearchMode ? '_AB双卷_教研版' : '_AB双卷_学生版')
         : (isTeacher ? '_教师解析版' : '_学生用卷');
       const effectiveBaseTitle = (customTitle || autoKpTitle || '').trim();
       const safeBaseName = effectiveBaseTitle
@@ -2684,6 +2697,6 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('已导出标准 Word (.docx) 试卷（含原生公式与高清插图）！', 'success');
+      showToast('已导出 Word 试卷 (.docx)', 'success');
     }
 

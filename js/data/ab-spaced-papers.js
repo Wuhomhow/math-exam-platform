@@ -19,8 +19,8 @@
       grade: '初一',
       semester: '上册',
       title: '七年级 5.1.2 等式的性质 · A/B 间隔双卷',
-      subtitle: 'Day 1 双性质成对褪去立模（10 题） + Day 2–3 去标签交错与综合拓展（8 题）',
-      tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+      subtitle: 'A 卷新授立模（10 题） + B 卷隔日混练与拓展（8 题）',
+      tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
       questionIds: [
         'ch5_1_2_g_q3', 'ch5_1_2_b_q14', 'ch5_1_2_b_q6', 'ch5_1_2_b_q9',
         'ch5_1_2_q13', 'ch5_1_2_b_q13', 'ch5_1_2_b_q1', 'ch5_1_2_b_q15', 'ch5_1_2_g_q14',
@@ -34,7 +34,7 @@
         kickerLeft: '七年级数学 · 第五章 5.1.2 等式的性质',
         sheets: {
           A: {
-            tabLabel: 'A 卷 · Day 1 新授立模（10 题）',
+            tabLabel: 'A 卷 · 新授（10 题）',
             kickerRight: 'A 卷 · 新授立模卷（Day 1）· 建议用时 20–25 min',
             title: '等式的性质（A 卷：双性质基础图式建立）',
             selfEvalText: 'A 卷自评：□ 两条性质与“除数不为 0”已稳，可隔日进 B 卷',
@@ -49,8 +49,8 @@
             },
             gate0: {
               enabled: true,
-              promptHtml: '<strong>专长反转分流（Gate 0）：</strong>如果你小学已熟练解方程，且能立刻说清“为何 $ax = ay$ 不能直接推 $x = y$，而 $\\frac{x}{c} = \\frac{y}{c}$ 却能推 $x = y$”，说明你已越过立模期，建议跳过样例直奔 B 卷。',
-              ctaLabel: '进阶直通 B 卷 →'
+              promptHtml: '<strong>基础自测：</strong>如果你小学已熟练解方程，且能立刻说清“为何 $ax = ay$ 不能直接推 $x = y$，而 $\\frac{x}{c} = \\frac{y}{c}$ 却能推 $x = y$”，说明你已越过立模期，建议跳过样例直奔 B 卷。',
+              ctaLabel: '直达 B 卷 →'
             },
             parts: [
               {
@@ -91,7 +91,7 @@
                         { code: '（2）', html: '两边同时加 $3x$，得 $-2x + 3x = -3x + 8 + 3x$，即 <b>$x = 8$</b>．<span class="ab-step-note">（消去右边的 $-3x$）</span>' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：第（2）题为消去右边的 $-3x$，两边执行的运算必须是：',
+                        promptHtml: '关键追问：第（2）题为消去右边的 $-3x$，两边执行的运算必须是：',
                         options: ['同加 $3x$（做相反运算凑 $0$）', '同减 $3x$（直接照抄原项符号）'],
                         ansIndex: 0,
                         explainHtml: '消项必做相反加减：$(-3x) + 3x = 0$，若同减 $3x$ 右边会变成 $-6x$．'
@@ -155,7 +155,7 @@
                         { code: '（2）', html: '两边同时乘 $-6$，得 $-\\frac{1}{6}x \\cdot (-6) = -2 \\times (-6)$，即 <b>$x = 12$</b>．<span class="ab-step-note">（连同负号一起变 1）</span>' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：第（2）题两边同乘 $-6$（而非 $+6$）的核心原因是：',
+                        promptHtml: '关键追问：第（2）题两边同乘 $-6$（而非 $+6$）的核心原因是：',
                         options: ['与 $-\\frac{1}{6}$ 相乘直接得 $+1x$', '等式性质 2 只能乘负数'],
                         ansIndex: 0,
                         explainHtml: '分数系数化为 $1$ 时，同乘包含符号的倒数 $(-6)$ 可一步化为 $+x$，减少二次变号出错．'
@@ -252,14 +252,14 @@
               }
             ],
             bridgeCard: {
-              html: '<strong>间隔效应衔接提示：</strong>A 卷已把性质 1、性质 2 与“除数不为 0”铁律各自立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签混排中检验真正的辨别力与迁移力。',
-              ctaLabel: '切换到 B 卷（隔日交错卷） →'
+              html: '<strong>温故提示：</strong>A 卷已把性质 1、性质 2 与“除数不为 0”铁律各自立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签混排中检验真正的辨别力与迁移力。',
+              ctaLabel: '前往 B 卷 →'
             },
             decisionTable: null
           },
 
           B: {
-            tabLabel: 'B 卷 · Day 2–3 隔日交错（8 题）',
+            tabLabel: 'B 卷 · 隔日巩固（8 题）',
             kickerRight: 'B 卷 · 隔日交错与综合卷（Day 2–3）· 建议用时 20–25 min',
             title: '等式的性质（B 卷：去标签交错判别与综合拓展）',
             selfEvalText: '要求：先点选「策略预判」，全卷做完再对答案',
@@ -281,7 +281,7 @@
               {
                 id: 'b_p1',
                 tone: 'amber',
-                title: '一、去标签任务交错判别区（5 题 · 先判依据，再作答）',
+                title: '一、混排辨析（5 题 · 先判依据，再作答）',
                 researchSub: '混合隐含非零 / 恒正除数 / 除零谬误 / 非等式性质剥离 / 错解诊断',
                 schemaCardHtml: '',
                 items: [
@@ -356,7 +356,7 @@
               {
                 id: 'b_p2',
                 tone: 'emerald',
-                title: '二、深层合意困难：综合拓展区（3 题 · 整体观与代数结构迁移）',
+                title: '二、综合拓展（3 题 · 整体观与结构迁移）',
                 researchSub: '查表取反 · 作差比大小 · 不解方程整体缩放',
                 schemaCardHtml: '',
                 items: [
@@ -433,8 +433,8 @@
       grade: '初一',
       semester: '上册',
       title: '七年级 5.2 含括号的一元一次方程 · A/B 间隔双卷',
-      subtitle: 'Day 1 双路径立模防双坑（10 题） + Day 2–3 交错判别与策略反转（8 题）',
-      tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+      subtitle: 'A 卷双路径立模（10 题） + B 卷隔日混练与拓展（8 题）',
+      tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
       questionIds: [
         'ch5_2_l2_b_q1', 'ch5_2_l2_b_q12', 'ch5_2_2_q12', 'ch5_2_l2_g_q1', 'ch5_2_l2_b_q13',
         'ch5_2_l2_b_q9', 'ch5_2_l2_b_q11', 'ch5_2_l2_b_q6', 'ch5_2_l2_b_q3', 'ch5_2_l2_b_q14',
@@ -448,7 +448,7 @@
         kickerLeft: '七年级数学 · 第五章 5.2 解一元一次方程（去括号）',
         sheets: {
           A: {
-            tabLabel: 'A 卷 · Day 1 新授立模（10 题）',
+            tabLabel: 'A 卷 · 新授（10 题）',
             kickerRight: 'A 卷 · 新授立模卷（Day 1）· 建议用时 25 min',
             title: '含括号的一元一次方程（A 卷：双路径基础图式建立）',
             selfEvalText: 'A 卷自评：□ 去括号零漏乘、零变号错，可隔日进 B 卷',
@@ -463,8 +463,8 @@
             },
             gate0: {
               enabled: true,
-              promptHtml: '<strong>专长反转分流（Gate 0）：</strong>如果你能口算判出 $2(x - 1) - 3(2x - 3) = 5$ 去括号后的每一项符号，且知道 $3(y + 1) - a = 4$ 可以不拆括号直接整体换元，建议跳过样例直奔 B 卷。',
-              ctaLabel: '进阶直通 B 卷 →'
+              promptHtml: '<strong>基础自测：</strong>如果你能口算判出 $2(x - 1) - 3(2x - 3) = 5$ 去括号后的每一项符号，且知道 $3(y + 1) - a = 4$ 可以不拆括号直接整体换元，建议跳过样例直奔 B 卷。',
+              ctaLabel: '直达 B 卷 →'
             },
             parts: [
               {
@@ -503,7 +503,7 @@
                         { code: '合并', html: '$-5x = -10$；系数化为 1，得 <b>$x = 2$</b>．' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：第一步将 $2(4x - 6)$ 化为 $8x - 12$，所依据的法则是：',
+                        promptHtml: '关键追问：第一步将 $2(4x - 6)$ 化为 $8x - 12$，所依据的法则是：',
                         options: ['乘法分配律（单侧恒等变形）', '等式的性质 2（等式两边同乘 2）'],
                         ansIndex: 0,
                         explainHtml: '去括号只改变等号右侧自身的书写形式，依据乘法分配律，故左侧 $3x - 2$ 无需乘 $2$．'
@@ -584,7 +584,7 @@
                         { code: '列方程', html: '$3x + 6 = 6(x - 2) \\to$ 去括号得 $3x + 6 = 6x - 12 \\to$ 移项合并得 $-3x = -18$，故 <b>$x = 6$</b>．' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：移项时 $+6x$ 移到左边变为 $-6x$、$+6$ 移到右边变为 $-6$，本质依据是：',
+                        promptHtml: '关键追问：移项时 $+6x$ 移到左边变为 $-6x$、$+6$ 移到右边变为 $-6$，本质依据是：',
                         options: ['等式的性质 1（两边同减 $6x$ 与 $6$）', '去括号法则（括号前负号变号）'],
                         ansIndex: 0,
                         explainHtml: '跨等号移项变号的本质是在等式两边同时减去该项（等式的性质 1）．'
@@ -663,14 +663,14 @@
               }
             ],
             bridgeCard: {
-              html: '<strong>间隔效应衔接提示：</strong>A 卷已把“常规去括号防双坑”与“隐式加括号建模”两条图式立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，体验策略反转（整体换元 + 四层括号由外向内剥离）。',
-              ctaLabel: '切换到 B 卷（隔日交错卷） →'
+              html: '<strong>温故提示：</strong>A 卷已把“常规去括号防双坑”与“隐式加括号建模”两条图式立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，体验策略反转（整体换元 + 四层括号由外向内剥离）。',
+              ctaLabel: '前往 B 卷 →'
             },
             decisionTable: null
           },
 
           B: {
-            tabLabel: 'B 卷 · Day 2–3 隔日交错（8 题）',
+            tabLabel: 'B 卷 · 隔日巩固（8 题）',
             kickerRight: 'B 卷 · 隔日交错与综合卷（Day 2–3）· 建议用时 25 min',
             title: '含括号的一元一次方程（B 卷：去标签交错与策略反转）',
             selfEvalText: '要求：先点选「策略预判」，全卷做完再对答案',
@@ -692,7 +692,7 @@
               {
                 id: 'b_p1',
                 tone: 'amber',
-                title: '一、去标签交错判别区（5 题 · 先判解法策略，再动笔）',
+                title: '一、混排辨析（5 题 · 先选思路，再动笔）',
                 researchSub: '混合错解定位 / 污损反代 / 分数双括号 / 整体换元 / 错解反求参',
                 schemaCardHtml: '',
                 items: [
@@ -763,7 +763,7 @@
               {
                 id: 'b_p2',
                 tone: 'emerald',
-                title: '二、深层合意困难：新定义隐式括号与多层括号策略反转（3 题 · 综合拓展）',
+                title: '二、综合拓展（3 题 · 新定义与多层括号）',
                 researchSub: '打破“见括号就从里往外拆”的思维定势',
                 schemaCardHtml: '',
                 items: [
@@ -835,8 +835,8 @@
       grade: '初一',
       semester: '上册',
       title: '七年级 5.3 实际问题与一元一次方程 · A/B 间隔双卷',
-      subtitle: 'Day 1 配套工程+销售盈亏+球赛积分三路径立模（10 题） + Day 2–3 去标签交错与分段计费拓展（9 题）',
-      tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+      subtitle: 'A 卷三类建模立模（10 题） + B 卷隔日混练与拓展（9 题）',
+      tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
       questionIds: [
         'ch5_3_l1_b_q10', 'ch5_3_l1_b_q11', 'ch5_3_l1_b_q3', 'ch5_3_l1_b_q4',
         'ch5_3_l2_b_q1', 'ch5_3_l2_b_q5', 'ch5_3_l2_g_q4',
@@ -851,7 +851,7 @@
         kickerLeft: '七年级数学（上）· 第五章 5.3 实际问题与一元一次方程',
         sheets: {
           A: {
-            tabLabel: 'A 卷 · Day 1 新授立模（10 题）',
+            tabLabel: 'A 卷 · 新授（10 题）',
             kickerRight: 'A 卷 · 新授立模卷（Day 1）· 建议用时 25–30 min',
             title: '实际问题与一元一次方程（A 卷：三大高频建模图式建立）',
             selfEvalText: 'A 卷自评：□ 配套/工程、销售打折、球赛积分三类等量关系已稳，可隔日进 B 卷',
@@ -866,8 +866,8 @@
             },
             gate0: {
               enabled: true,
-              promptHtml: '<strong>专长反转分流（Gate 0）：</strong>如果你已能一眼识别配套问题“$1$ 个茶壶配 $4$ 只茶杯”应列 $4\\times\\text{茶壶数}=1\\times\\text{茶杯数}$（而非反乘），且熟练掌握工程设“$1$”、打折销售与积分建模，建议跳过样例直奔 B 卷。',
-              ctaLabel: '进阶直通 B 卷 →'
+              promptHtml: '<strong>基础自测：</strong>如果你已能一眼识别配套问题“$1$ 个茶壶配 $4$ 只茶杯”应列 $4\\times\\text{茶壶数}=1\\times\\text{茶杯数}$（而非反乘），且熟练掌握工程设“$1$”、打折销售与积分建模，建议跳过样例直奔 B 卷。',
+              ctaLabel: '直达 B 卷 →'
             },
             parts: [
               {
@@ -906,7 +906,7 @@
                         { code: '列方程', html: '由“两阶段工作量之和 $= 1$”得 <b>$\\frac{1}{12} + \\left(\\frac{1}{12} + \\frac{1}{8}\\right)x = 1$</b>．' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：列方程 $\\frac{1}{12} + \\left(\\frac{1}{12} + \\frac{1}{8}\\right)x = 1$ 时，方程右边写 $1$ 而不是 $12 + 8$ 的依据是：',
+                        promptHtml: '关键追问：列方程 $\\frac{1}{12} + \\left(\\frac{1}{12} + \\frac{1}{8}\\right)x = 1$ 时，方程右边写 $1$ 而不是 $12 + 8$ 的依据是：',
                         options: ['把整项工程的总工作量抽象为单位“$1$”，各阶段完成占比之和等于 $1$', '甲、乙两队合作时间必须等于 $1$ 天'],
                         ansIndex: 0,
                         explainHtml: '工程问题未给具体工作总量时，统一把总工作量记为“$1$”，各队工作效率分别为 $\\frac{1}{12}$ 与 $\\frac{1}{8}$，各阶段工作量之和等于总工作量 $1$．'
@@ -987,7 +987,7 @@
                         { code: '算实付', html: '实际用了 $0.8x = 0.8\\times 125 =$ <b>$100$ 元</b>（或 $125 - 25 = 100$ 元），故选 <b>D</b>．' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：解出 $x = 125$ 后不能直接选 B，必须再算 $0.8x = 100$ 的原因是：',
+                        promptHtml: '关键追问：解出 $x = 125$ 后不能直接选 B，必须再算 $0.8x = 100$ 的原因是：',
                         options: ['$x$ 设的是服装原价，而题目问的是打 $8$ 折后实际用的钱数', '省下的 $25$ 元需要从 $125$ 元里再减去两次'],
                         ansIndex: 0,
                         explainHtml: '间接设元时最易掉进“求出 $x$ 就直接选答案”的干扰项（如 B 项 $125$ 元），落笔前必须回看题干所求量．'
@@ -1044,7 +1044,7 @@
                         { code: '解与答', html: '化简得 $2x + 11 = 25 \\Rightarrow 2x = 14 \\Rightarrow x = 7$．答：该队胜了 <b>$7$ 场</b>．' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：本题能用 $(11 - x)$ 直接表示平场数，关键在于把题干哪句信息转化为了数学条件？',
+                        promptHtml: '关键追问：本题能用 $(11 - x)$ 直接表示平场数，关键在于把题干哪句信息转化为了数学条件？',
                         options: ['“保持不败” $\\Rightarrow$ 负场数为 $0$，所以 $\\text{胜场} + \\text{平场} = 11$', '负 $1$ 场得 $0$ 分，所以无论负几场都可以按 $0$ 场算'],
                         ansIndex: 0,
                         explainHtml: '负场虽得 $0$ 分，但会占用总场次；只有“保持不败（负 $0$ 场）”才保证 $\\text{平场} = 11 - x$．若负 $k$ 场，平场应为 $11 - k - x$．'
@@ -1068,14 +1068,14 @@
               }
             ],
             bridgeCard: {
-              html: '<strong>间隔效应衔接提示：</strong>A 卷已把配套/工程、销售打折、球赛积分三条核心建模图式分别立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签混排中检验“读题识别模型”的真本事，并挑战分段计费与多批盈亏综合题。',
-              ctaLabel: '切换到 B 卷（隔日交错卷） →'
+              html: '<strong>温故提示：</strong>A 卷已把配套/工程、销售打折、球赛积分三条核心建模图式分别立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签混排中检验“读题识别模型”的真本事，并挑战分段计费与多批盈亏综合题。',
+              ctaLabel: '前往 B 卷 →'
             },
             decisionTable: null
           },
 
           B: {
-            tabLabel: 'B 卷 · Day 2–3 隔日交错（9 题）',
+            tabLabel: 'B 卷 · 隔日巩固（9 题）',
             kickerRight: 'B 卷 · 隔日交错与综合拓展卷（Day 2–3）· 建议用时 25–30 min',
             title: '实际问题与一元一次方程（B 卷：去标签交错判别与分段计费拓展）',
             selfEvalText: '要求：先点选「策略预判」与「把握度」，全卷做完再展开核对',
@@ -1098,7 +1098,7 @@
               {
                 id: 'b_p1',
                 tone: 'amber',
-                title: '一、去标签交错判别区（6 题 · 先判模型类型，再动笔列式）',
+                title: '一、混排辨析（6 题 · 先判模型，再列式）',
                 researchSub: '混合工程 / 利润率 / 先修连续偶数 / 球赛积分 / 阶梯水费 / 配套问题',
                 schemaCardHtml: '',
                 items: [
@@ -1181,7 +1181,7 @@
               {
                 id: 'b_p2',
                 tone: 'emerald',
-                title: '二、深层合意困难：综合拓展区（3 题 · 跨档分段 + 损耗盈亏 + 总分守恒）',
+                title: '二、综合拓展（3 题 · 分段计费 + 损耗盈亏 + 总分守恒）',
                 researchSub: '检验复杂情境下的信息提炼与多步方程建模',
                 schemaCardHtml: '',
                 items: [
@@ -1262,8 +1262,8 @@
       grade: '初三',
       semester: '上册',
       title: '九年级 30.1.2 切线的性质 · A/B 间隔双卷',
-      subtitle: 'Day 1 连半径得垂直·双路径立模（10 题） + Day 2–3 去标签交错判别与综合拓展（8 题）',
-      tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+      subtitle: 'A 卷连半径双路径（10 题） + B 卷隔日混练与拓展（8 题）',
+      tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
       questionIds: [
         'ch30_1_2_l1_g_q14', 'ch30_1_2_l1_b_q2', 'ch30_1_2_l1_b_q13', 'ch30_1_2_l1_b_q4', 'ch30_1_2_l1_b_q5',
         'ch30_1_2_l1_b_q3', 'ch30_1_2_l1_b_q6', 'ch30_1_2_l1_g_q5', 'ch30_1_2_l1_g_q2', 'ch30_1_2_l1_t_q5',
@@ -1277,7 +1277,7 @@
         kickerLeft: '九年级数学（上）· 第三十章 30.1.2 圆的切线',
         sheets: {
           A: {
-            tabLabel: 'A 卷 · Day 1 新授立模（10 题）',
+            tabLabel: 'A 卷 · 新授（10 题）',
             kickerRight: 'A 卷 · 新授立模卷（Day 1）· 建议用时 25 min',
             title: '切线的性质（A 卷：连半径得垂直·双路径立模）',
             selfEvalText: 'A 卷自评：□ “见切点，连半径，得垂直”与双路径已稳，可隔日进 B 卷',
@@ -1292,8 +1292,8 @@
             },
             gate0: {
               enabled: true,
-              promptHtml: '<strong>0 号进阶通道（专长反转分流）：</strong>如果你已经熟练掌握“连半径得直角”并能独立完成弦切角证明与勾股求半径，可直接跳过 A 卷样例，进入隔日去标签交错与多结论辨析卷。',
-              ctaLabel: '进阶直通 B 卷 →'
+              promptHtml: '<strong>基础自测：</strong>如果你已经熟练掌握“连半径得直角”并能独立完成弦切角证明与勾股求半径，可直接跳过 A 卷样例，进入隔日去标签交错与多结论辨析卷。',
+              ctaLabel: '直达 B 卷 →'
             },
             parts: [
               {
@@ -1337,7 +1337,7 @@
                         { code: '③ 圆周角定理转化', html: '同弧 $\\overset{\\frown}{AC}$ 所对圆周角 $\\angle ADB = \\frac{1}{2}\\angle AOB = 26^{\\circ}$，故选 <b>C</b>．' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：第③步由 $\\angle AOB = 52^{\\circ}$ 直接得 $\\angle ADB = 26^{\\circ}$ 的几何依据是：',
+                        promptHtml: '关键追问：第③步由 $\\angle AOB = 52^{\\circ}$ 直接得 $\\angle ADB = 26^{\\circ}$ 的几何依据是：',
                         options: ['同弧 $\\overset{\\frown}{AC}$ 所对圆周角等于圆心角的一半', '直角三角形斜边中线等于斜边一半'],
                         ansIndex: 0,
                         explainHtml: '$\\angle AOB$ 与 $\\angle ADB$ 同对 $\\overset{\\frown}{AC}$，连半径求出圆心角后优先看同弧圆周角折半．'
@@ -1427,7 +1427,7 @@
                         { code: '③ 代入弧长公式', html: '$l = \\frac{60\\pi \\times 2}{180} = \\frac{2\\pi}{3}$．' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：在 $\\text{Rt}\\triangle ODC$ 中能由 $OC = 4$ 推出 $OD = 2$，是因为 $OC$ 恰好充当了：',
+                        promptHtml: '关键追问：在 $\\text{Rt}\\triangle ODC$ 中能由 $OC = 4$ 推出 $OD = 2$，是因为 $OC$ 恰好充当了：',
                         options: ['直角边（切点 $O$ 处为直角）', '斜边（切点 $D$ 处 $\\angle ODC = 90^{\\circ}$）'],
                         ansIndex: 1,
                         explainHtml: '切线垂直于过切点的半径，直角顶点必在切点 $D$ 而非圆心 $O$，故 $OC$ 是斜边，$30^{\\circ}$ 所对直角边 $OD = \\frac{1}{2}OC$．'
@@ -1523,14 +1523,14 @@
               }
             ],
             bridgeCard: {
-              html: '<strong>间隔效应衔接提示：</strong>A 卷已把“见切点连半径得垂直”后的倒角证明与勾股定量两条图式立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签交错与多结论辨析中检验真实迁移力。',
-              ctaLabel: '切换到 B 卷（隔日交错卷） →'
+              html: '<strong>温故提示：</strong>A 卷已把“见切点连半径得垂直”后的倒角证明与勾股定量两条图式立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签交错与多结论辨析中检验真实迁移力。',
+              ctaLabel: '前往 B 卷 →'
             },
             decisionTable: null
           },
 
           B: {
-            tabLabel: 'B 卷 · Day 2–3 隔日交错（8 题）',
+            tabLabel: 'B 卷 · 隔日巩固（8 题）',
             kickerRight: 'B 卷 · 隔日交错与综合卷（Day 2–3）· 建议用时 25 min',
             title: '切线的性质（B 卷：去标签交错判别与综合拓展）',
             selfEvalText: '要求：先点选「策略预判」，全卷做完再展开核对',
@@ -1552,7 +1552,7 @@
               {
                 id: 'b_p1',
                 tone: 'amber',
-                title: '一、去标签交错判别区（5 题 · 先预判连半径后的核心路径，再动笔求解）',
+                title: '一、混排辨析（5 题 · 先选思路，再求解）',
                 researchSub: '交错混排 · 前置策略检索',
                 schemaCardHtml: '',
                 items: [
@@ -1640,7 +1640,7 @@
               {
                 id: 'b_p2',
                 tone: 'emerald',
-                title: '二、深层合意困难：性质与判定联用·多结论辨析与综合压轴（3 题）',
+                title: '二、综合拓展（3 题 · 多结论辨析与综合证明）',
                 researchSub: '多条件综合提取 · 辨伪与等边构造',
                 schemaCardHtml: '',
                 items: [
@@ -1717,8 +1717,8 @@
       grade: '初三',
       semester: '上册',
       title: '九年级 30.1.2 切线的判定 · A/B 间隔双卷',
-      subtitle: 'Day 1 双路径立模（连半径证垂直 + 作垂直证 d=r，10 题） + Day 2–3 去标签交错判别与综合拓展（8 题）',
-      tags: ['平台精选', 'A/B 间隔双卷', '新授+隔日交错', '同步学案'],
+      subtitle: 'A 卷两种判定立模（10 题） + B 卷隔日混练与拓展（8 题）',
+      tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
       questionIds: [
         'ch30_1_2_l1_b_q12', 'ch30_1_2_l1_b_q15', 'ch30_1_2_l1_t_q15', 'ch30_1_2_l1_g_q11', 'ch30_1_2_l1_t_q12',
         'ch30_1_1_g_q7', 'ch30_1_1_g_q3', 'ch30_1_2_l1_g_q15', 'ch30_1_2_l1_b_q1', 'ch30_1_2_l1_b_q9',
@@ -1732,7 +1732,7 @@
         kickerLeft: '九年级数学 · 第三十章 30.1.2 圆的切线',
         sheets: {
           A: {
-            tabLabel: 'A 卷 · Day 1 新授立模（10 题）',
+            tabLabel: 'A 卷 · 新授（10 题）',
             kickerRight: 'A 卷 · 新授立模卷（Day 1）· 建议用时 25–30 min',
             title: '切线的判定（A 卷：双路径基础图式建立）',
             selfEvalText: 'A 卷自评：□ 图式已稳，可隔日进 B 卷',
@@ -1776,7 +1776,7 @@
                         { code: '步骤 3', html: '又 $\\because$ 点 $C$ 在 $\\odot O$ 上，$OC$ 为 $\\odot O$ 的半径，$\\therefore$ 直线 $AB$ 是 $\\odot O$ 的切线．<span class="ab-step-note">（写全双条件）</span>' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：本题起手可以直接“连接 $OC$”走路径 A（而非过 $O$ 作垂线），前提条件是：',
+                        promptHtml: '关键追问：本题起手可以直接“连接 $OC$”走路径 A（而非过 $O$ 作垂线），前提条件是：',
                         options: ['题干已明确“直线 $AB$ 经过 $\\odot O$ 上的点 $C$”', '只要证切线都可以先假设切点存在再连接'],
                         ansIndex: 0,
                         explainHtml: '仅当已知直线过圆上某一定点时才能“连半径，证垂直”；若未指明公共点，严禁先连未知交点！'
@@ -1895,7 +1895,7 @@
                         { code: '步骤 3', html: '$\\because d = MC = 2\\text{ cm} = r$，$\\therefore \\odot M$ 与直线 $OA$ <b>相切</b>．<span class="ab-step-note">（证 $d = r$）</span>' }
                       ],
                       selfExplain: {
-                        promptHtml: '原理微核验：此处不能写“设切点为 $C$，连 $MC$ 得 $MC \\perp OA$”的原因是：',
+                        promptHtml: '关键追问：此处不能写“设切点为 $C$，连 $MC$ 得 $MC \\perp OA$”的原因是：',
                         options: ['相切是待证结论，直线与圆尚无已知公共点', '含 $30^{\\circ}$ 角的三角形不能连半径'],
                         ansIndex: 0,
                         explainHtml: '未标明公共点时若先设切点再得垂直属于“循环论证”，必须先作垂线段 $MC \\perp OA$，再算 $MC = r$．'
@@ -1980,14 +1980,14 @@
               }
             ],
             bridgeCard: {
-              html: '<strong>间隔效应衔接提示：</strong>A 卷已把路径 A、B 两套图式立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在轻微遗忘的状态下启动去标签交错提取，记忆固化效果最佳。',
-              ctaLabel: '切换到 B 卷（隔日交错卷） →'
+              html: '<strong>温故提示：</strong>A 卷已把路径 A、B 两套图式立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在轻微遗忘的状态下启动去标签交错提取，记忆固化效果最佳。',
+              ctaLabel: '前往 B 卷 →'
             },
             decisionTable: null
           },
 
           B: {
-            tabLabel: 'B 卷 · Day 2–3 隔日交错（8 题）',
+            tabLabel: 'B 卷 · 隔日巩固（8 题）',
             kickerRight: 'B 卷 · 隔日交错与综合卷（Day 2–3）· 建议用时 25 min',
             title: '切线的判定（B 卷：去标签交错判别与综合拓展）',
             selfEvalText: '要求：先点选「路径预判」，全卷做完再对答案',
@@ -2009,7 +2009,7 @@
               {
                 id: 'b_p1',
                 tone: 'amber',
-                title: '一、去标签交错判别区（6 题 · 不标注路径，先预判再作答）',
+                title: '一、混排辨析（6 题 · 先选路径，再作答）',
                 researchSub: '混合概念 / 勾股逆定理 / 路径 B / 平行导角 / 开放补条件',
                 schemaCardHtml: '',
                 items: [
@@ -2106,7 +2106,7 @@
               {
                 id: 'b_p2',
                 tone: 'emerald',
-                title: '二、深层合意困难：多模型综合证明区（2 题 · 综合拓展）',
+                title: '二、综合拓展（2 题 · 多模型综合证明）',
                 researchSub: '垂径 / 垂直平分线 / 相似三角形与切线判定综合',
                 schemaCardHtml: '',
                 items: [
@@ -2154,6 +2154,481 @@
               rows: [
                 ['直线经过圆上已知点（有公共点）', '<b>路径 A：连半径，证垂直</b>', '三线合一、全等传直角、勾股逆定理、平行传直角、互余转角', '半径 + 垂直 $\\Rightarrow$ 切线'],
                 ['未标明直线与圆的公共点', '<b>路径 B：作垂直，证 $d = r$</b>', '含 $30^{\\circ}$ 直角三角形、等面积法求高、角平分线 / AAS 全等证垂线段等于半径', '$OD \\perp l$ 且 $OD = r \\Rightarrow$ 相切']
+              ]
+            }
+          }
+        }
+      }
+    },
+
+    // ========================================================================
+    // 6. 九年级 30.2 三角形的内切圆 · A/B 间隔双卷（题典网实选 19 题，A/B 零重叠）
+    // ========================================================================
+    {
+      id: 'featured_ab_g9_30_2',
+      paperType: 'ab_spaced',
+      subject: 'math',
+      sourceType: 'featured',
+      sectionId: 'g9_c30_s2',
+      sectionCode: '30.2',
+      grade: '初三',
+      semester: '上册',
+      title: '九年级 30.2 三角形的内切圆 · A/B 间隔双卷',
+      subtitle: 'A 卷半径与内心求角（10 题） + B 卷隔日混练与拓展（9 题）',
+      tags: ['平台精选', 'A/B 间隔双卷', '新授+巩固', '同步学案'],
+      questionIds: [
+        'ch30_2_b_q4', 'ch30_2_b_q8', 'ch30_2_g_q5', 'ch30_2_b_q7',
+        'ch30_2_b_q1', 'ch30_2_b_q6', 'ch30_2_g_q2',
+        'ch30_2_b_q9', 'ch30_2_b_q12', 'ch30_2_b_q13',
+        'ch30_2_g_q3', 'ch30_2_b_q3', 'ch30_1_2_l2_b_q6', 'ch30_2_b_q2', 'ch30_2_b_q11', 'ch30_2_b_q5',
+        'ch30_2_b_q10', 'ch30_2_b_q14', 'ch30_2_b_q15'
+      ],
+      abConfig: {
+        version: 1,
+        sectionId: 'g9_c30_s2',
+        sectionCode: '30.2',
+        kickerLeft: '九年级数学 · 第三十章 30.2 三角形的内切圆',
+        sheets: {
+          A: {
+            tabLabel: 'A 卷 · 新授（10 题）',
+            kickerRight: 'A 卷 · 新授立模卷（Day 1）· 建议用时 25 min',
+            title: '三角形的内切圆（A 卷：半径面积周长与内心求角立模）',
+            selfEvalText: 'A 卷自评：□ 面积公式 $S=\\frac{1}{2}Cr$、直角半径公式与内心张角已稳，可隔日进 B 卷',
+            theoryBanner: {
+              heading: 'A 卷教研说明（间隔效应 Day 1 · 分路径成对引导褪去）',
+              bodyHtml: '本卷围绕 <b>30.2 三角形的内切圆</b> 的两条核心程序性技能分块建构：先以 4 题立稳<b>路径 A（求内切圆半径与面积周长关系）</b>，再以 3 题立稳<b>路径 B（利用内心角平分线性质求角，专防与外心圆心角混淆）</b>，最后用 3 题完成“切线剪角 + 切线长设元 + 直角半径公式推导”当堂联用巩固。题目全部实选自题典网 30.2 原库。',
+              pills: [
+                { text: '求内切圆半径与面积周长关系（4 题）', tone: 'indigo' },
+                { text: '利用内心角平分线性质求角（3 题）', tone: 'amber' },
+                { text: '当堂联用巩固（3 题）', tone: 'emerald' }
+              ]
+            },
+            gate0: {
+              enabled: true,
+              promptHtml: '<strong>基础自测：</strong>如果你已熟练掌握 $S = \\frac{1}{2}Cr$ 与 $r = \\frac{a + b - c}{2}$，且能清晰避开“将内心张角 $\\angle BIC = 90^{\\circ} + \\frac{1}{2}\\angle A$ 与外心圆心角 $\\angle BOC = 2\\angle A$ 混淆”，建议跳过样例支架直奔 B 卷。',
+              ctaLabel: '直达 B 卷 →'
+            },
+            parts: [
+              {
+                id: 'a_p1',
+                tone: 'indigo',
+                title: '一、路径 A 立模：求三角形内切圆半径与面积周长关系（4 题）',
+                researchSub: '引导褪去：面积公式热身 → 切线长+面积样例 → 直角半径补全 → 外切四边形迁移',
+                schemaCardHtml: '<strong>内切圆半径与面积周长图式：</strong>① 见内切圆求面积或半径，连圆心与三顶点拆成三个小三角形，套用 <b>$S = \\frac{1}{2}Cr$</b>（$C$ 为周长，$r$ 为内切圆半径）；② 见直角三角形内切圆，直接用 <b>$r = \\frac{a + b - c}{2}$</b>（或等面积法 $r = \\frac{ab}{a + b + c}$）；③ 见切点线段长或外切四边形周长，用<b>切线长定理</b>设元等量代换．',
+                items: [
+                  {
+                    slotCode: 'A1',
+                    questionId: 'ch30_2_b_q4',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'warmup',
+                    badge: '热身',
+                    researchBadge: '面积公式 S = 1/2 Cr',
+                    figureSrc: 'assets/images/ch30_2_b_q4_img1.png',
+                    figureAlt: 'A1内切圆面积配图',
+                    feedbackHeadHtml: 'A1 — 选 C（$26$）',
+                    feedbackBodyHtml: '连接 $OA$、$OB$、$OC$ 及切点半径 $OD$、$OE$、$OF$，由面积分割公式得 $S_{\\triangle ABC} = \\frac{1}{2}Cr = \\frac{1}{2} \\times 26 \\times 2 = 26$．'
+                  },
+                  {
+                    slotCode: 'A2',
+                    questionId: 'ch30_2_b_q8',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'worked',
+                    badge: '例题示范',
+                    researchBadge: '切线长定周长 + 面积公式',
+                    figureSrc: 'assets/images/ch30_2_b_q8_img1.png',
+                    figureAlt: 'A2切线长求面积配图',
+                    stemOverrideHtml: '如图，半径为 $1$ 的 $\\odot O$ 与 $\\triangle ABC$ 的边分别相切于点 $D$、$E$、$F$，若 $AD = 2$，$BE = 4$，$CE = 3$，则 $\\triangle ABC$ 的面积为 [[blank:填数字|9]]．',
+                    workedBox: {
+                      tone: 'indigo',
+                      labelHtml: '【完整样例示范】先用切线长定理凑齐周长 $C$，再套用 $S = \\frac{1}{2}Cr$',
+                      steps: [
+                        { code: '切线长转换', html: '由切线长定理得 $AF = AD = 2$，$BD = BE = 4$，$CF = CE = 3$．' },
+                        { code: '求周长', html: '$\\triangle ABC$ 的周长 $C = 2(AD + BE + CE) = 2 \\times (2 + 4 + 3) = 18$．' },
+                        { code: '套公式', html: '由 $S = \\frac{1}{2}Cr$ 得 $S_{\\triangle ABC} = \\frac{1}{2} \\times 18 \\times 1 =$ <b>$9$</b>．' }
+                      ],
+                      selfExplain: {
+                        promptHtml: '关键追问：计算周长 $C = 2(AD + BE + CE)$ 后再套用 $S = \\frac{1}{2}Cr$ 的核心依据是：',
+                        options: ['从各顶点引出的两条切线长相等，且内切圆半径是拆出的三个小三角形的高', '内切圆的半径等于三角形三条边长的平均值'],
+                        ansIndex: 0,
+                        explainHtml: '连接圆心与三顶点可将 $\\triangle ABC$ 拆成三个以三边为底、以内切圆半径 $r$ 为高的小三角形，故 $S = \\frac{1}{2}Cr$．'
+                      }
+                    },
+                    feedbackHeadHtml: 'A2（完整样例）— 填 $9$',
+                    feedbackBodyHtml: '由切线长定理得周长 $C = 2(2 + 4 + 3) = 18$，再由 $S = \\frac{1}{2}Cr = \\frac{1}{2} \\times 18 \\times 1 = 9$．'
+                  },
+                  {
+                    slotCode: 'A3',
+                    questionId: 'ch30_2_g_q5',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'faded',
+                    badge: '步骤补全',
+                    researchBadge: '直角三角形内切圆半径',
+                    figureSrc: 'assets/images/ch30_2_g_q5_img1.png',
+                    figureAlt: 'A3直角三角形内切圆配图',
+                    workedBox: {
+                      tone: 'indigo',
+                      labelHtml: '【补全关键步】先由勾股定理求斜边，再套用 $r = \\frac{a + b - c}{2}$',
+                      steps: [
+                        { code: '算斜边', html: '在 $\\text{Rt}\\triangle ABC$ 中，$\\angle C = 90^{\\circ}$，$AC = 6$，$BC = 8$，由勾股定理得 $AB =$ [[blank:填斜边|10]]；' },
+                        { code: '求半径', html: '代入直角三角形内切圆半径公式 $r = \\frac{AC + BC - AB}{2} =$ [[blank:填半径|2]]（或等面积法 $r = \\frac{6 \\times 8}{6 + 8 + 10} = 2$）．' }
+                      ]
+                    },
+                    feedbackHeadHtml: 'A3 — 选 B（填空依次为 $10$、$2$）',
+                    feedbackBodyHtml: '由勾股定理得斜边 $AB = \\sqrt{6^{2} + 8^{2}} = 10$，故内切圆半径 $r = \\frac{6 + 8 - 10}{2} = 2$．'
+                  },
+                  {
+                    slotCode: 'A4',
+                    questionId: 'ch30_2_b_q7',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'transfer',
+                    badge: '独立练习',
+                    researchBadge: '圆外切四边形对边和相等',
+                    figureSrc: 'assets/images/ch30_2_b_q7_img1.png',
+                    figureAlt: 'A4外切四边形配图',
+                    stemOverrideHtml: '如图，$\\odot O$ 的外切四边形 $ABCD$ 中相邻的三条边 $AB:BC:CD = 3:4:5$，周长为 $32$，则 $AD =$ [[blank:填数字|8]]．',
+                    feedbackHeadHtml: 'A4 — 填 $8$',
+                    feedbackBodyHtml: '由切线长定理知圆外切四边形两组对边之和相等，即 $AB + CD = BC + AD = \\frac{1}{2} \\times 32 = 16$．设 $AB = 3k$、$BC = 4k$、$CD = 5k$，则 $3k + 5k = 16 \\Rightarrow k = 2$，故 $BC = 8$，$AD = 16 - 8 = 8$．'
+                  }
+                ]
+              },
+              {
+                id: 'a_p2',
+                tone: 'amber',
+                title: '二、路径 B 立模：利用内心角平分线性质求角（3 题）',
+                researchSub: '引导褪去：正向张角热身 → 内心定义样例 → 逆向反推顶角迁移',
+                schemaCardHtml: '<strong>内心角平分线求角图式：</strong>① 三角形的内心 $I$ 是三条<b>内角平分线的交点</b>（到三边距离相等）；② 核心张角公式：<b>$\\angle BIC = 90^{\\circ} + \\frac{1}{2}\\angle A$</b>（既可正向求 $\\angle BIC$，也可逆向反推 $\\angle A$）．<br><strong>高频雷区警报：</strong>严防将内心张角 <b>$\\angle BIC = 90^{\\circ} + \\frac{1}{2}\\angle A$</b> 与外心圆心角 <b>$\\angle BOC = 2\\angle A$</b> 混淆！',
+                items: [
+                  {
+                    slotCode: 'A5',
+                    questionId: 'ch30_2_b_q1',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'warmup',
+                    badge: '热身',
+                    researchBadge: '正向套用内心张角公式',
+                    figureSrc: 'assets/images/ch30_2_b_q1_img1.png',
+                    figureAlt: 'A5内心求角配图',
+                    feedbackHeadHtml: 'A5 — 选 B（$120^{\\circ}$）',
+                    feedbackBodyHtml: '点 $I$ 为 $\\triangle ABC$ 的内心，故 $BI$、$CI$ 平分 $\\angle ABC$、$\\angle ACB$，直接得 $\\angle BIC = 90^{\\circ} + \\frac{1}{2}\\angle A = 90^{\\circ} + 30^{\\circ} = 120^{\\circ}$．'
+                  },
+                  {
+                    slotCode: 'A6',
+                    questionId: 'ch30_2_b_q6',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'worked',
+                    badge: '例题示范',
+                    researchBadge: '内心即内角平分线交点',
+                    figureSrc: 'assets/images/ch30_2_b_q6_img1.png',
+                    figureAlt: 'A6内心角平分线配图',
+                    stemOverrideHtml: '如图，点 $I$ 为 $\\triangle ABC$ 的内心，若 $\\angle BAC = 80^{\\circ}$，则 $\\angle BAI$ 的度数为 [[blank:填度数|40°|40]]．',
+                    workedBox: {
+                      tone: 'amber',
+                      labelHtml: '【完整样例示范】回归定义：内心 = 三条内角平分线的交点',
+                      steps: [
+                        { code: '定性质', html: '$\\because$ 点 $I$ 是 $\\triangle ABC$ 的内心，$\\therefore AI$ 平分 $\\angle BAC$．' },
+                        { code: '求角度', html: '$\\therefore \\angle BAI = \\frac{1}{2}\\angle BAC = \\frac{1}{2} \\times 80^{\\circ} =$ <b>$40^{\\circ}$</b>．' }
+                      ],
+                      selfExplain: {
+                        promptHtml: '关键追问：点 $I$ 为 $\\triangle ABC$ 的内心时，连线 $AI$、$BI$、$CI$ 具备的几何性质是：',
+                        options: ['分别平分三角形的三个内角（内心是角平分线交点）', '分别垂直平分三角形的三条边（外心是垂直平分线交点）'],
+                        ansIndex: 0,
+                        explainHtml: '内心是三条内角平分线的交点（到三边距离相等），外心才是三边垂直平分线的交点（到三顶点距离相等），切勿混淆．'
+                      }
+                    },
+                    feedbackHeadHtml: 'A6（完整样例）— 填 $40^{\\circ}$',
+                    feedbackBodyHtml: '点 $I$ 为内心，故 $AI$ 平分 $\\angle BAC$，$\\angle BAI = \\frac{1}{2}\\angle BAC = 40^{\\circ}$．'
+                  },
+                  {
+                    slotCode: 'A7',
+                    questionId: 'ch30_2_g_q2',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'transfer',
+                    badge: '独立练习',
+                    researchBadge: '识破“点 O 实为内心”+ 逆推顶角',
+                    figureSrc: 'assets/images/ch30_2_g_q2_img1.png',
+                    figureAlt: 'A7内心逆推顶角配图',
+                    feedbackHeadHtml: 'A7 — 选 A（$54^{\\circ}$）',
+                    feedbackBodyHtml: '注意本题 $O$ 是<b>内切圆</b>圆心（即内心，非外心），故 $\\angle BOC = 90^{\\circ} + \\frac{1}{2}\\angle A = 117^{\\circ}$，解得 $\\angle A = 2(117^{\\circ} - 90^{\\circ}) = 54^{\\circ}$．'
+                  }
+                ]
+              },
+              {
+                id: 'a_p3',
+                tone: 'emerald',
+                title: '三、当堂联用过渡与巩固检验（3 题）',
+                researchSub: '切线剪角母型 → 切线长设元+面积法补全 → 直角内切圆公式推导',
+                schemaCardHtml: '',
+                items: [
+                  {
+                    slotCode: 'A8',
+                    questionId: 'ch30_2_b_q9',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'worked',
+                    badge: '例题示范',
+                    researchBadge: '切线剪角 · 折线周长翻折',
+                    figureSrc: 'assets/images/ch30_2_b_q9_img1.png',
+                    figureAlt: 'A8切线剪角配图',
+                    stemOverrideHtml: '如图所示的是周长为 $15\\text{ cm}$ 的三角形纸片 $ABC$，小刚想用剪刀剪出它的内切圆 $\\odot O$，他先沿着与 $\\odot O$ 相切的 $DE$ 剪下了一个三角形纸片 $BDE$．若 $AC = 4\\text{ cm}$，则三角形纸片 $BDE$ 的周长为 [[blank:填数字|7]] $\\text{cm}$．',
+                    workedBox: {
+                      tone: 'emerald',
+                      labelHtml: '【完整样例示范】“沿切线剪一刀”母型：把折线 $DE$ 翻折为两条切线长',
+                      steps: [
+                        { code: '切线翻折', html: '设 $\\odot O$ 与 $AB$、$BC$、$DE$、$AC$ 分别切于 $M$、$N$、$P$、$Q$．由切线长定理得 $DM = DP$，$EN = EP$，故 $C_{\\triangle BDE} = BD + DE + BE = (BD + DM) + (BE + EN) = BM + BN$．' },
+                        { code: '整体扣减', html: '又 $AM = AQ$，$CN = CQ$，得 $AM + CN = AC = 4\\text{ cm}$，故 $C_{\\triangle BDE} = C_{\\triangle ABC} - 2AC = 15 - 2 \\times 4 =$ <b>$7\\text{ cm}$</b>．' }
+                      ],
+                      selfExplain: {
+                        promptHtml: '关键追问：沿内切圆任意切线 $DE$ 剪下 $\\triangle BDE$，其周长恒等于 $C_{\\triangle ABC} - 2AC$ 而与切线倾角无关，原因是：',
+                        options: ['切线 $DE$ 被切点分成的两段恰好等于 $DM$、$EN$，周长恒等于定值 $BM + BN$', '剪下的 $\\triangle BDE$ 一定与原 $\\triangle ABC$ 相似'],
+                        ansIndex: 0,
+                        explainHtml: '无论切线 $DE$ 如何摆动，利用切线长定理折叠后，$\\triangle BDE$ 的周长恒等于从顶点 $B$ 到内切圆的两条切线长之和 $BM + BN = C_{\\triangle ABC} - 2AC$．'
+                      }
+                    },
+                    feedbackHeadHtml: 'A8（完整样例）— 填 $7$',
+                    feedbackBodyHtml: '由切线长定理翻折 $DE$，得 $C_{\\triangle BDE} = C_{\\triangle ABC} - 2AC = 15 - 8 = 7\\text{ cm}$．'
+                  },
+                  {
+                    slotCode: 'A9',
+                    questionId: 'ch30_2_b_q12',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'faded',
+                    badge: '步骤补全',
+                    researchBadge: '切线长设元 + 等面积法求半径',
+                    figureSrc: 'assets/images/ch30_2_b_q12_img1.png',
+                    figureAlt: 'A9切线长设元与半径配图',
+                    workedBox: {
+                      tone: 'emerald',
+                      labelHtml: '【补全关键步】第（1）问用切线长设元，第（2）问用 $S = \\frac{1}{2}Cr$',
+                      steps: [
+                        { code: '（1）求 AF', html: '设 $AF = AE = x$，则 $BD = 13 - x$，$CD = 15 - x$，由 $(13 - x) + (15 - x) = 14$ 解得 $AF =$ [[blank:填数字|7|7cm]] $\\text{cm}$；' },
+                        { code: '（2）求 OD', html: '半周长 $\\frac{C}{2} = \\frac{13 + 14 + 15}{2} =$ [[blank:填半周长|21|21cm]] $\\text{cm}$，由 $S = \\frac{1}{2}C \\cdot OD$ 得 $OD = 84 \\div 21 =$ [[blank:填半径|4|4cm]] $\\text{cm}$．' }
+                      ]
+                    },
+                    writeSpace: {
+                      headHtml: '规范书写（1）（2）完整解答过程：',
+                      lines: 3
+                    },
+                    feedbackHeadHtml: 'A9 —（1）$7\\text{ cm}$；（2）$4\\text{ cm}$',
+                    feedbackBodyHtml: '（1）设 $AF = AE = x$，则 $BF = BD = 13 - x$，$CE = CD = 15 - x$，由 $(13 - x) + (15 - x) = 14$ 解得 $x = 7$，即 $AF = 7\\text{ cm}$；<br>（2）连接 $OA$、$OB$、$OC$ 及切点半径 $OD$、$OE$、$OF$，周长 $C = 42\\text{ cm}$，由 $S_{\\triangle ABC} = \\frac{1}{2}C \\cdot OD = 84$ 得 $OD = 4\\text{ cm}$．'
+                  },
+                  {
+                    slotCode: 'A10',
+                    questionId: 'ch30_2_b_q13',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'transfer',
+                    badge: '独立练习',
+                    researchBadge: '直角三角形内切圆半径公式推导与应用',
+                    figureSrc: 'assets/images/ch30_2_b_q13_img1.png',
+                    figureAlt: 'A10直角内切圆公式推导配图',
+                    writeSpace: {
+                      headHtml: '独立规范书写（1）证明与（2）求解过程：',
+                      lines: 4
+                    },
+                    feedbackHeadHtml: 'A10 —（1）见解析；（2）$r = 2$',
+                    feedbackBodyHtml: '（1）连接 $OD$、$OE$．由切线性质与 $\\angle C = 90^{\\circ}$ 得四边形 $ODCE$ 为矩形，又 $OD = OE = r$，故为正方形，得 $CD = CE = r$．由切线长定理得 $BD = BF = a - r$，$AE = AF = b - r$，相加得 $c = a + b - 2r$，即证 $r = \\frac{a + b - c}{2}$；<br>（2）由勾股定理得 $c = \\sqrt{5^{2} + 12^{2}} = 13$，故 $r = \\frac{5 + 12 - 13}{2} = 2$．'
+                  }
+                ]
+              }
+            ],
+            bridgeCard: {
+              html: '<strong>温故提示：</strong>A 卷已把「三角形的内切圆」面积半径公式与内心求角两条基础图式立稳。建议<b>间隔 1–2 天</b>后再做 B 卷，在去标签交错与内心/外心综合变式中检验真实迁移力。',
+              ctaLabel: '前往 B 卷 →'
+            },
+            decisionTable: null
+          },
+
+          B: {
+            tabLabel: 'B 卷 · 隔日巩固（9 题）',
+            kickerRight: 'B 卷 · 隔日交错与综合卷（Day 2–3）· 建议用时 25 min',
+            title: '三角形的内切圆（B 卷：去标签交错判别与综合拓展）',
+            selfEvalText: '要求：先点选「策略预判」，全卷做完再核对答案',
+            theoryBanner: {
+              heading: 'B 卷教研说明（间隔效应 Day 2–3 · 去标签交错 + 跨节先修穿插 + 合意困难）',
+              bodyHtml: '间隔 1–2 天后撤除全部样例与步骤提示，将<b>切线剪角、内心求角、先修旧知（切线长定理求周长）、折叠+内心、尺规作内切圆与设元、双等边内外圆边长比</b> 6 道题无标签交错混排并强制前置<b>「策略预判」</b>；终局以<b>外接圆+内心倒角、直角三角形外心内心距离 $OI$、尺规作外接圆+圆周角</b> 3 道内心/外心对比综合题触发深层合意困难。全卷与 A 卷严格零重叠。',
+              pills: [
+                { text: '专长反转：零样例、零提示', tone: 'amber' },
+                { text: '去标签交错 + 策略预判', tone: 'indigo' },
+                { text: '跨节先修穿插（P115 切线长定理）', tone: 'emerald' }
+              ]
+            },
+            strategyOptions: [
+              { id: 'S1', label: '求内切圆半径/面积周长' },
+              { id: 'S2', label: '利用内心角平分线求角' },
+              { id: 'MIX', label: '多步联用/综合策略' },
+              { id: 'PRE', label: '先修旧知（切线长定理）' }
+            ],
+            parts: [
+              {
+                id: 'b_p1',
+                tone: 'amber',
+                title: '一、混排辨析（6 题 · 先选思路，再作答）',
+                researchSub: '混合剪角周长 / 内心求角 / 先修切线长 / 折叠内心 / 尺规作图 / 等边内外圆',
+                schemaCardHtml: '',
+                items: [
+                  {
+                    slotCode: 'B1',
+                    questionId: 'ch30_2_g_q3',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '切线剪角周长 · 隔日独立提取',
+                    strategyAnswer: 'S1',
+                    figureSrc: 'assets/images/ch30_2_g_q3_img1.png',
+                    figureAlt: 'B1切线剪角配图',
+                    feedbackHeadHtml: 'B1 — 选 C（$10\\text{ cm}$，策略：求内切圆半径/面积周长）',
+                    feedbackBodyHtml: '由切线长定理将切线 $DE$ 翻折到 $CA$、$CB$ 边上，得 $C_{\\triangle CDE} = C_{\\triangle ABC} - 2AB = 22 - 2 \\times 6 = 10\\text{ cm}$．'
+                  },
+                  {
+                    slotCode: 'B2',
+                    questionId: 'ch30_2_b_q3',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '内心角平分线直接求张角',
+                    strategyAnswer: 'S2',
+                    figureSrc: 'assets/images/ch30_2_b_q3_img1.png',
+                    figureAlt: 'B2内心求角配图',
+                    feedbackHeadHtml: 'B2 — 选 C（$115^{\\circ}$，策略：利用内心角平分线求角）',
+                    feedbackBodyHtml: '点 $O$ 为内切圆圆心（内心），故 $\\angle OBC = \\frac{1}{2} \\times 46^{\\circ} = 23^{\\circ}$，$\\angle OCB = \\frac{1}{2} \\times 84^{\\circ} = 42^{\\circ}$，从而 $\\angle BOC = 180^{\\circ} - 23^{\\circ} - 42^{\\circ} = 115^{\\circ}$．'
+                  },
+                  {
+                    slotCode: 'B3',
+                    questionId: 'ch30_1_2_l2_b_q6',
+                    partLabel: '',
+                    procTag: 'P115',
+                    role: 'interleaved',
+                    isPrereqInterleave: true,
+                    badge: '',
+                    researchBadge: '跨节先修穿插 · 切线长定理求周长',
+                    strategyAnswer: 'PRE',
+                    figureSrc: 'assets/images/ch30_1_2_l2_b_q6_img1.png',
+                    figureAlt: 'B3切线长求周长配图',
+                    feedbackHeadHtml: 'B3 — 选 C（$26$，策略：先修旧知·切线长定理）',
+                    feedbackBodyHtml: '由切线长定理得 $AD = AF$、$BD = BE$、$CF = CE = 6$，故 $\\triangle ABC$ 的周长 $= 2AB + 2CE = 2 \\times 7 + 2 \\times 6 = 26$．'
+                  },
+                  {
+                    slotCode: 'B4',
+                    questionId: 'ch30_2_b_q2',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '折叠翻折 + 内心张角 + 周角求解',
+                    strategyAnswer: 'MIX',
+                    figureSrc: 'assets/images/ch30_2_b_q2_img1.png',
+                    figureAlt: 'B4折叠与内心配图',
+                    feedbackHeadHtml: 'B4 — 选 A（$210^{\\circ}$，策略：多步联用/综合策略）',
+                    feedbackBodyHtml: '由折叠性质得 $\\angle EIF = \\angle ACB = 40^{\\circ}$；由 $I$ 为内心得 $\\angle AIB = 90^{\\circ} + \\frac{1}{2}\\angle ACB = 110^{\\circ}$；故 $\\angle EIA + \\angle FIB = 360^{\\circ} - 40^{\\circ} - 110^{\\circ} = 210^{\\circ}$．'
+                  },
+                  {
+                    slotCode: 'B5',
+                    questionId: 'ch30_2_b_q11',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '尺规作内切圆 + 切线长设元求线段',
+                    strategyAnswer: 'MIX',
+                    figureSrc: 'assets/images/ch30_2_b_q11_img1.png',
+                    figureAlt: 'B5尺规作内切圆配图',
+                    writeSpace: {
+                      headHtml: '（1）在图上尺规作两内角平分线定圆心 $O$，过 $O$ 作一边垂线定半径；（2）下方计算 $AF$：',
+                      lines: 3
+                    },
+                    feedbackHeadHtml: 'B5 —（1）作图见解析；（2）$AF = 2\\text{ cm}$（策略：多步联用/综合策略）',
+                    feedbackBodyHtml: '（1）分别作 $\\angle A$、$\\angle B$ 的角平分线交于点 $O$，过 $O$ 作 $OD \\perp BC$ 于 $D$，以 $O$ 为圆心、$OD$ 为半径画圆即为所求；<br>（2）设 $AF = AE = x$，则 $BF = BD = 5 - x$，$CE = CD = 6 - x$，由 $(5 - x) + (6 - x) = 7$ 解得 $x = 2$，即 $AF = 2\\text{ cm}$．'
+                  },
+                  {
+                    slotCode: 'B6',
+                    questionId: 'ch30_2_b_q5',
+                    partLabel: '',
+                    procTag: 'P116',
+                    role: 'interleaved',
+                    badge: '',
+                    researchBadge: '等边三角形内切圆与内接等边边长比',
+                    strategyAnswer: 'MIX',
+                    figureSrc: 'assets/images/ch30_2_b_q5_img1.png',
+                    figureAlt: 'B6双等边三角形配图',
+                    feedbackHeadHtml: 'B6 — 选 A（$\\frac{1}{2}$，策略：多步联用/综合策略）',
+                    feedbackBodyHtml: '设该圆半径为 $r$．该圆是等边 $\\triangle ABC$ 的内切圆，故 $AB = 2\\sqrt{3}r$；同时又是等边 $\\triangle A_{1}B_{1}C_{1}$ 的外接圆，故 $A_{1}B_{1} = \\sqrt{3}r$，因此 $\\frac{A_{1}B_{1}}{AB} = \\frac{1}{2}$．'
+                  }
+                ]
+              },
+              {
+                id: 'b_p2',
+                tone: 'emerald',
+                title: '二、综合拓展（3 题 · 内心与外心对比）',
+                researchSub: '外接圆+内心倒角 · 直角三角形两心距 OI · 尺规作外接圆',
+                schemaCardHtml: '',
+                items: [
+                  {
+                    slotCode: 'B7',
+                    questionId: 'ch30_2_b_q10',
+                    partLabel: '',
+                    procTag: '',
+                    role: 'extension',
+                    badge: '',
+                    researchBadge: '内心 + 外接圆同弧圆周角倒角',
+                    figureSrc: 'assets/images/ch30_2_b_q10_img1.png',
+                    figureAlt: 'B7内心与外接圆配图',
+                    stemOverrideHtml: '如图，$\\odot O$ 为 $\\triangle ABC$ 的外接圆，其中 $\\angle B = 50^{\\circ}$，点 $I$ 为 $\\triangle ABC$ 的内心，连接 $AI$ 并延长交 $\\odot O$ 于点 $D$，连接 $IC$、$CD$，则 $\\angle ICD =$ [[blank:填度数|65|65°]] $^{\\circ}$．',
+                    feedbackHeadHtml: 'B7 — 填 $65$',
+                    feedbackBodyHtml: '由 $I$ 为内心得 $\\angle AIC = 90^{\\circ} + \\frac{1}{2}\\angle B = 115^{\\circ}$；由同弧 $\\overset{\\frown}{AC}$ 所对圆周角相等得 $\\angle ADC = \\angle B = 50^{\\circ}$；由三角形外角性质得 $\\angle ICD = \\angle AIC - \\angle ADC = 115^{\\circ} - 50^{\\circ} = 65^{\\circ}$．'
+                  },
+                  {
+                    slotCode: 'B8',
+                    questionId: 'ch30_2_b_q14',
+                    partLabel: '',
+                    procTag: '',
+                    role: 'extension',
+                    badge: '',
+                    researchBadge: '尺规作外接圆 + 直角三角形两心距 OI',
+                    figureSrc: 'assets/images/ch30_2_b_q14_img1.jpeg',
+                    figureAlt: 'B8直角三角形两心距配图',
+                    writeSpace: {
+                      headHtml: '（1）尺规作斜边 $AB$ 垂直平分线定外心 $O$；（2）利用切点构造直角三角形求 $OI$：',
+                      lines: 4
+                    },
+                    feedbackHeadHtml: 'B8 —（1）作图见解析；（2）$OI = \\sqrt{5}$',
+                    feedbackBodyHtml: '（1）作斜边 $AB$ 的垂直平分线交 $AB$ 于中点 $O$，以 $O$ 为圆心、$OA$ 为半径画圆即得外接圆；<br>（2）由勾股定理得 $AB = 10$，外接圆半径 $OA = 5$；内切圆半径 $r = \\frac{6 + 8 - 10}{2} = 2$．设内切圆切 $AB$ 于 $D$、切 $AC$ 于 $E$，则 $AD = AE = 6 - 2 = 4$，故 $OD = OA - AD = 5 - 4 = 1$．在 $\\text{Rt}\\triangle OID$ 中，$OI = \\sqrt{OD^{2} + ID^{2}} = \\sqrt{1^{2} + 2^{2}} = \\sqrt{5}$．'
+                  },
+                  {
+                    slotCode: 'B9',
+                    questionId: 'ch30_2_b_q15',
+                    partLabel: '',
+                    procTag: '',
+                    role: 'extension',
+                    badge: '',
+                    researchBadge: '尺规作外接圆 + 30° 圆周角构等边求半径',
+                    figureSrc: 'assets/images/ch30_2_b_q15_img1.png',
+                    figureAlt: 'B9尺规作外接圆配图',
+                    writeSpace: {
+                      headHtml: '（1）尺规作两边垂直平分线定外心 $O$；（2）连接 $OB$、$OC$ 求半径：',
+                      lines: 4
+                    },
+                    feedbackHeadHtml: 'B9 —（1）作图见解析；（2）$6$',
+                    feedbackBodyHtml: '（1）分别作 $AB$、$AC$ 的垂直平分线交于点 $O$，以 $O$ 为圆心、$OA$ 为半径画圆即为 $\\triangle ABC$ 的外接圆；<br>（2）连接 $OB$、$OC$，由圆周角定理得 $\\angle BOC = 2\\angle A = 60^{\\circ}$；又 $OB = OC$，故 $\\triangle OBC$ 为等边三角形，$\\odot O$ 的半径 $OB = BC = 6$．'
+                  }
+                ]
+              }
+            ],
+            decisionTable: {
+              headers: ['高频陷阱 / 题型特征', '典型表现', '正确判别与操作规则'],
+              rows: [
+                ['<b>内心与外心张角混淆</b>', '见圆心角就直接套 $\\angle BOC = 2\\angle A$', '先确认圆心定义：<b>内切圆圆心（内心）</b>用 $\\angle BIC = 90^{\\circ} + \\frac{1}{2}\\angle A$；<b>外接圆圆心（外心）</b>才用 $\\angle BOC = 2\\angle A$'],
+                ['<b>内切圆求面积 / 半径</b>', '已知三边或周长求 $r$ 或 $S$', '一般三角形用 <b>$S = \\frac{1}{2}Cr$</b>；直角三角形优先用 <b>$r = \\frac{a + b - c}{2}$</b>；已知三边求切点段用 $AF = \\frac{AB + AC - BC}{2}$'],
+                ['<b>切线剪角 / 外切多边形</b>', '沿内切圆切线剪下小三角形求周长', '切线长定理翻折：剪下小三角形周长 $= C_{\\triangle ABC} - 2\\times\\text{对边}$；外切四边形两组对边之和相等'],
+                ['<b>尺规作图混淆两心</b>', '求作内切圆却画垂直平分线', '<b>内心</b>作两条<b>内角平分线</b>交点 + 垂线段作半径；<b>外心</b>作两条<b>边垂直平分线</b>交点（直角三角形直接取斜边中点）']
               ]
             }
           }

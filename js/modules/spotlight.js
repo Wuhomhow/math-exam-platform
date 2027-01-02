@@ -1290,7 +1290,7 @@
   function setInkTool(tool) {
     if (isAnyReplayActive() && tool !== 'hand' && tool !== 'laser' && tool !== 'cursor') {
       if (typeof showToast === 'function') {
-        showToast('回放防误触保护中（触屏默认为激光笔），点回放栏「✎ 续写」即可退出并修改', 'info');
+        showToast('回放保护中，点「✎ 续写」可退出并修改', 'info');
       }
       return;
     }
@@ -1355,7 +1355,7 @@
     saveSpotlightPrefs();
     syncInkToolbarUi();
     if (typeof showToast === 'function') {
-      showToast(spState.holdToShape ? '已开启“一笔成型”：画完图形停顿 0.55s 自动规整（支持撤回原笔迹）' : '已关闭一笔成型', 'info');
+      showToast(spState.holdToShape ? '已开启一笔成型（画完停顿自动规整）' : '已关闭一笔成型', 'info');
     }
   }
 
@@ -1364,7 +1364,7 @@
     saveSpotlightPrefs();
     syncInkToolbarUi();
     if (typeof showToast === 'function') {
-      showToast(spState.snapToGrid ? '已开启网格交点吸附（方格/点阵下画图形自动对齐）' : '已关闭网格吸附', 'info');
+      showToast(spState.snapToGrid ? '已开启网格吸附' : '已关闭网格吸附', 'info');
     }
   }
 
@@ -1402,7 +1402,7 @@
       spState.scratchSurface.addPinnedImage(src, w, h, localDropPt);
       setInkTool('lasso');
       if (typeof showToast === 'function') {
-        showToast('已贴入演算板！可拖拽四角调整大小，调好后点击书写笔 (P) 即可在图上标注', 'success');
+        showToast('已贴入演算板，可缩放后切书写笔 (P) 标注', 'success');
       }
     };
 
@@ -1592,7 +1592,7 @@
       bar.querySelector('#spFuncLockBtn')?.addEventListener('click', () => {
         surface.updateFuncPlot(fp.id, { locked: true }, true);
         if (typeof showToast === 'function') {
-          showToast('已锁定函数图像，套索不会误拖（点击右下角 🔒 可随时解锁）', 'info');
+          showToast('已锁定函数图（点右下角 🔒 解锁）', 'info');
         }
       });
       bar.querySelector('#spLassoDupBtn')?.addEventListener('click', () => surface.duplicateSelection());
@@ -1633,7 +1633,7 @@
       bar.querySelector('#spImgLockBtn')?.addEventListener('click', () => {
         surface.updateSelectedImageProps({ locked: true });
         if (typeof showToast === 'function') {
-          showToast('已锁定底图，套索不会误拖（点击图片右下角 🔒 可随时解锁）', 'info');
+          showToast('已锁定底图（点右下角 🔒 解锁）', 'info');
         }
       });
       bar.querySelector('#spLassoDupBtn')?.addEventListener('click', () => surface.duplicateSelection());
@@ -1798,7 +1798,7 @@
       reconcileFuncPlotEditor();
       syncInkToolbarUi();
       if (typeof showToast === 'function') {
-        showToast('已清空当前画板（按 Ctrl+Z 可一键撤回）', 'info');
+        showToast('已清空画板（Ctrl+Z 可撤回）', 'info');
       }
     }
   }
@@ -1971,13 +1971,13 @@
           pDiagEl.textContent = '● 已连接数位板硬件压感（轻重按压实时调节粗细）';
           pDiagEl.className = `text-[11px] leading-snug font-medium ${isDarkUi ? 'text-emerald-400' : 'text-emerald-600'}`;
         } else if (dg.penTypedStrokeCount > 0) {
-          pDiagEl.textContent = '检测到数位笔落笔但压感恒为 0.5（当前为顺滑微压感；如需轻重压感请检查数位板驱动压感开关）';
+          pDiagEl.textContent = '检测到数位笔但无硬件压感，请检查驱动压感开关';
           pDiagEl.className = `text-[11px] leading-snug ${isDarkUi ? 'text-amber-300' : 'text-amber-700'}`;
         } else if (dg.mouseTypedStrokeCount > 0) {
-          pDiagEl.textContent = '当前为鼠标/触控板顺滑微压感（接入数位板落笔即可自动激活硬件轻重压感）';
+          pDiagEl.textContent = '当前为模拟笔锋（接入数位板自动启用压感）';
           pDiagEl.className = 'text-[11px] leading-snug opacity-65';
         } else {
-          pDiagEl.textContent = '支持数位板硬件轻重压感；无压感设备自动启用顺滑微压感';
+          pDiagEl.textContent = '支持硬件压感，普通设备自动模拟笔锋';
           pDiagEl.className = 'text-[11px] leading-snug opacity-60';
         }
       }
@@ -2199,8 +2199,8 @@
             <div class="flex items-center gap-2">
               <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl ${isDark ? 'bg-[#0A84FF]/25 text-[#64D2FF]' : 'bg-[#E8F2FF] text-[#0071E3]'}">${SVG_ICONS.doc}</span>
               <div>
-                <h3 class="text-sm font-bold leading-tight">导出整课板书讲义（PDF / 打印）</h3>
-                <p class="text-[11px] opacity-65 mt-0.5">题目与公式采用 KaTeX 矢量排版，演算板自动按包围盒 2× 高清裁切</p>
+                <h3 class="text-sm font-bold leading-tight">导出板书讲义</h3>
+                <p class="text-[11px] opacity-65 mt-0.5">公式矢量排版 · 板书自动高清裁切</p>
               </div>
             </div>
             <button type="button" id="spCloseHandoutModal" class="text-xs opacity-60 hover:opacity-100 px-1.5 py-0.5">✕</button>
@@ -2213,13 +2213,13 @@
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${optCls(scopeAnnotated)} ${annotatedCount === 0 ? 'opacity-50 pointer-events-none' : ''}">
                 <input type="radio" name="spHandoutScope" value="annotated" ${scopeAnnotated ? 'checked' : ''} ${annotatedCount === 0 ? 'disabled' : ''}>
                 <div class="text-xs">
-                  <div class="font-semibold">（推荐）仅导出本场有手写板书的题目（共 ${annotatedCount} 题）</div>
-                  ${annotatedCount === 0 ? '<div class="text-[11px] opacity-70">当前队列尚无手写板书，将默认导出全部题目</div>' : ''}
+                  <div class="font-semibold">仅导出有板书的题目（${annotatedCount} 题 · 推荐）</div>
+                  ${annotatedCount === 0 ? '<div class="text-[11px] opacity-70">当前暂无手写板书，默认导出全部题目</div>' : ''}
                 </div>
               </label>
               <label class="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${optCls(!scopeAnnotated)}">
                 <input type="radio" name="spHandoutScope" value="all" ${!scopeAnnotated ? 'checked' : ''}>
-                <div class="text-xs font-semibold">导出当前队列全部题目（共 ${totalCount} 题）</div>
+                <div class="text-xs font-semibold">导出全部题目（${totalCount} 题）</div>
               </label>
             </div>
           </div>
@@ -2231,14 +2231,14 @@
               <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${optCls(spState.handoutInkSaving)}">
                 <input type="radio" name="spHandoutTheme" value="inkSaving" class="mt-0.5" ${spState.handoutInkSaving ? 'checked' : ''}>
                 <div class="text-xs">
-                  <div class="font-semibold">（推荐）自动转白底省墨印刷版</div>
-                  <div class="text-[11px] opacity-70 mt-0.5">深色黑板自动转白底浅灰格、粉笔白字转深黑墨迹，反色几何图自动还原白底黑线</div>
+                  <div class="font-semibold">白底省墨版（推荐）</div>
+                  <div class="text-[11px] opacity-70 mt-0.5">黑板自动转白底黑字，适合纸质打印</div>
                 </div>
               </label>
               <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${optCls(!spState.handoutInkSaving)}">
                 <input type="radio" name="spHandoutTheme" value="original" class="mt-0.5" ${!spState.handoutInkSaving ? 'checked' : ''}>
                 <div class="text-xs">
-                  <div class="font-semibold">保持深色黑板原貌（适合平板电子版阅读）</div>
+                  <div class="font-semibold">保留黑板原色（适合平板阅读）</div>
                 </div>
               </label>
             </div>
@@ -2247,12 +2247,12 @@
           <!-- 解析附带 -->
           <label class="flex items-center gap-2 text-xs font-medium cursor-pointer select-none pt-1">
             <input type="checkbox" id="spHandoutIncludeAnswer" ${spState.handoutIncludeAnswer ? 'checked' : ''}>
-            <span>附带标准答案与规范解析</span>
+            <span>附带答案与解析</span>
           </label>
 
           <div class="flex items-center justify-end gap-2 pt-2 border-t ${isDark ? 'border-white/10' : 'border-black/5'}">
             <button type="button" id="spCancelHandoutBtn" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${isDark ? 'bg-white/10 hover:bg-white/15 text-zinc-200' : 'bg-black/[0.06] hover:bg-black/10 text-[#1D1D1F]'} transition">取消</button>
-            <button type="button" id="spConfirmHandoutBtn" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">生成讲义并打印 / 存 PDF</button>
+            <button type="button" id="spConfirmHandoutBtn" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition">生成并打印 / 存 PDF</button>
           </div>
         </div>
       </div>
@@ -4759,7 +4759,7 @@
                 <span>数位板压感笔锋</span>
                 <span class="sp-ios-switch"></span>
               </button>
-              <div id="spPressureDiagHint" class="text-[11px] leading-snug opacity-55">支持数位板硬件轻重压感；无压感时自动启用顺滑微压感</div>
+              <div id="spPressureDiagHint" class="text-[11px] leading-snug opacity-55">支持硬件压感，普通设备自动模拟笔锋</div>
               <button type="button" id="spToggleHoldShape" class="sp-switch-row w-full flex items-center justify-between ${spState.holdToShape ? 'is-on' : ''}">
                 <span>停顿一笔成型</span>
                 <span class="sp-ios-switch"></span>

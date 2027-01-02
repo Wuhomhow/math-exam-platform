@@ -199,8 +199,8 @@ class HandInHandTour {
     this.steps = [
       {
         target: '#subjectSwitcher',
-        title: '1. 切换数学 / 物理 / 英语学科',
-        desc: '顶部可一键切换初中数学、物理与英语多学科题库（英语学科内置「高频词句」学习模块），各科试题篮与组卷管理自动隔离。',
+        title: '1. 切换学科',
+        desc: '一键切换数学、物理、英语，各科试题篮独立保存。',
         actionBefore: () => {
           switchView('bank');
           closeDrawerGlobal();
@@ -209,7 +209,7 @@ class HandInHandTour {
       {
         target: '#typeFilters',
         title: '2. 筛选题目',
-        desc: '按题型、难度或左侧目录树快速找题，英语支持一键智能随机组卷。',
+        desc: '按目录、题型或难度找题，也支持一键智能组卷。',
         actionBefore: () => {
           switchView('bank');
           closeDrawerGlobal();
@@ -217,8 +217,8 @@ class HandInHandTour {
       },
       {
         target: '#btnSelectAll',
-        title: '3. 加入试卷',
-        desc: '点击题目下方的【加入试题篮】或直接【全选入篮】。',
+        title: '3. 加入试题篮',
+        desc: '单题加入试题篮，或一键全选本页。',
         actionBefore: () => {
           switchView('bank');
           closeDrawerGlobal();
@@ -227,7 +227,7 @@ class HandInHandTour {
       {
         target: '#btnOpenBasket',
         title: '4. 查看试题篮',
-        desc: '点击此处打开抽屉，核对或删减已选题。',
+        desc: '拖拽调整题序，或删减已选题目。',
         actionBefore: () => {
           switchView('bank');
           closeDrawerGlobal();
@@ -235,8 +235,8 @@ class HandInHandTour {
       },
       {
         target: '#btnDrawerGoPaper',
-        title: '5. 生成试卷',
-        desc: '核对好题目后，点此自动完成试卷排版。',
+        title: '5. 排版预览',
+        desc: '进入 A4 试卷预览，调整版式与标题。',
         actionBefore: () => {
           switchView('bank');
           openDrawerGlobal();
@@ -244,8 +244,8 @@ class HandInHandTour {
       },
       {
         target: '#paperExportSplitGroup',
-        title: '6. 导出 PDF / Word 与打印',
-        desc: '支持一键导出矢量高清 PDF 与原生 Word，点右侧箭头可配置导出版本或整卷高清截图。',
+        title: '6. 导出与打印',
+        desc: '一键导出 PDF 或 Word，也支持直接打印与整卷截图。',
         actionBefore: () => {
           closeDrawerGlobal();
           switchView('paper');
@@ -901,7 +901,7 @@ function initEvents() {
     else state.pageAnalysisExpanded = !state.pageAnalysisExpanded;
     const expand = isEn ? state.englishPageAnalysisExpanded : state.pageAnalysisExpanded;
     const labelEl = document.getElementById('togglePageAnalysisText');
-    if (labelEl) labelEl.textContent = expand ? '收起本页解析' : '展开本页解析';
+    if (labelEl) labelEl.textContent = expand ? '收起解析' : '展开解析';
     const isPhy = typeof isPhysicsSubject === 'function' && isPhysicsSubject();
     const hydrateDomPanels = () => {
       document.querySelectorAll('#questionList .question-card').forEach(card => {
@@ -916,7 +916,7 @@ function initEvents() {
           }
         }
         if (panel) panel.classList.toggle('hidden', !expand);
-        if (btnText) btnText.textContent = expand ? '收起答案解析' : '查看答案解析';
+        if (btnText) btnText.textContent = expand ? '收起解析' : '答案解析';
       });
       if (!isEn) renderMath();
     };
@@ -951,7 +951,7 @@ function initEvents() {
       });
       updateStats({ bump: added > 0 });
       renderBasketDrawer();
-      showToast(added > 0 ? `已将本页 ${added} 个题组加入英语试题篮` : '本页题组已全部在英语试题篮中', added > 0 ? 'success' : 'info');
+      showToast(added > 0 ? `已加入本页 ${added} 个题组` : '本页题组均已在试题篮中', added > 0 ? 'success' : 'info');
       return;
     }
     const { pageQuestions } = getCurrentPageQuestions();
@@ -969,12 +969,15 @@ function initEvents() {
         syncQuestionCardCartDom(q.id);
       }
     });
+    if (addedCount > 0 && window.ABPaperModule && typeof window.ABPaperModule.reconcileWithSelectedIds === 'function') {
+      window.ABPaperModule.reconcileWithSelectedIds();
+    }
     updateStats({ bump: addedCount > 0 });
     renderBasketDrawer();
     if (addedCount > 0) {
-      showToast(`已将本页 ${addedCount} 道题目加入试题篮`, 'success');
+      showToast(`已加入本页 ${addedCount} 题`, 'success');
     } else {
-      showToast('本页题目已全部在试题篮中', 'info');
+      showToast('本页题目均已在试题篮中', 'info');
     }
   });
 
@@ -1159,9 +1162,9 @@ function initEvents() {
   function setPaperOrderMode(mode) {
     const nextMode = (mode === 'type' || mode === 'kp') ? mode : 'added';
     const modeMsgMap = {
-      added: '已切换为：按加入顺序排列',
-      type: '已切换为：按题型分组排列',
-      kp: '已切换为：按考点顺序排列（同考点由易到难）'
+      added: '已按加入顺序排列',
+      type: '已按题型分组排列',
+      kp: '已按考点顺序排列'
     };
     if (state.sharedPaperSession && state.currentView === 'paper') {
       state.sharedPaperSession.paperOrderMode = nextMode;
@@ -1203,7 +1206,7 @@ function initEvents() {
     if (window.MyPapersModule && typeof window.MyPapersModule.syncSaveButtonState === 'function') {
       window.MyPapersModule.syncSaveButtonState();
     }
-    showToast(checked ? '已在试卷上显示考点标注' : '已隐藏试卷考点标注', 'info');
+    showToast(checked ? '已显示考点标注' : '已隐藏考点标注', 'info');
   });
 
   // 左侧装订线 / 密封线开关
@@ -1212,7 +1215,7 @@ function initEvents() {
     state.showBindingLine = checked;
     saveUiPreferences();
     renderPaper();
-    showToast(checked ? '已开启左侧装订线（密封线）' : '已关闭左侧装订线', 'info');
+    showToast(checked ? '已开启左侧装订线' : '已关闭左侧装订线', 'info');
   });
 
   // 课堂投屏讲题（支持数学与英语双科试卷）
@@ -1224,7 +1227,7 @@ function initEvents() {
         ? (shared.questionIds || []).map(id => getEnglishQuestionById(id)).filter(Boolean)
         : (typeof getSelectedEnglishQuestions === 'function' ? getSelectedEnglishQuestions() : []);
       if (!enSelected.length) {
-        if (typeof showToast === 'function') showToast('当前英语试卷暂无题组，请先选题后再开启课堂投屏', 'warn');
+        if (typeof showToast === 'function') showToast('试卷为空，请先选题', 'warn');
         return;
       }
       const orderMode = shared ? shared.paperOrderMode : state.englishPaperOrderMode;
@@ -1242,6 +1245,20 @@ function initEvents() {
     const isPhyPaper = shared
       ? (shared.subject === 'physics')
       : (typeof isPhysicsSubject === 'function' && isPhysicsSubject());
+    if (!isPhyPaper && window.ABPaperModule && typeof window.ABPaperModule.isAbModeActive === 'function' && window.ABPaperModule.isAbModeActive(shared)) {
+      const abPayload = typeof window.ABPaperModule.getSpotlightPayload === 'function'
+        ? window.ABPaperModule.getSpotlightPayload(shared)
+        : null;
+      if (!abPayload || !abPayload.orderedIds.length) {
+        if (typeof showToast === 'function') showToast('当前双卷暂无可投屏题目', 'warn');
+        return;
+      }
+      if (window.ClassroomSpotlight && typeof window.ClassroomSpotlight.open === 'function') {
+        window.ClassroomSpotlight.open(abPayload.startId, abPayload.orderedIds, { scopeKey: 'ab:paper', subject: 'math' });
+      }
+      return;
+    }
+
     const srcBank = shared
       ? (isPhyPaper
           ? (window.PHYSICS_QUESTION_BANK || window.QUESTION_BANK || [])
@@ -1254,7 +1271,7 @@ function initEvents() {
       ? (shared.questionIds || []).map(id => byId.get(id)).filter(Boolean)
       : (typeof getSelectedQuestions === 'function' ? getSelectedQuestions() : []);
     if (!selected.length) {
-      if (typeof showToast === 'function') showToast('当前试卷暂无题目，请先选题后再开启课堂投屏', 'warn');
+      if (typeof showToast === 'function') showToast('试卷为空，请先选题', 'warn');
       return;
     }
     const orderMode = shared ? shared.paperOrderMode : state.paperOrderMode;
@@ -1293,7 +1310,7 @@ function initEvents() {
       ? (shared.questionIds || []).length > 0
       : (typeof getSelectedQuestions === 'function' && getSelectedQuestions().length > 0);
     if (!hasQuestions) {
-      if (typeof showToast === 'function') showToast('试题篮为空，请先选题后再截图', 'warn');
+      if (typeof showToast === 'function') showToast('试卷为空，请先选题', 'warn');
       return;
     }
     const printArea = document.getElementById('printArea');
@@ -1304,11 +1321,20 @@ function initEvents() {
       ? window.resolveEffectivePaperTitle({ sharedPaper: shared, subject: isEnPaper ? 'english' : (isPhyPaper ? 'physics' : 'math') })
       : (((shared ? shared.title : (isEnPaper ? state.englishPaperTitle : state.paperTitle)) || '').trim());
     const baseName = effectiveTitle ? effectiveTitle.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40) : '排版试卷';
+    const isAbPaper = Boolean(!isEnPaper && !isPhyPaper && window.ABPaperModule && typeof window.ABPaperModule.isAbModeActive === 'function' && window.ABPaperModule.isAbModeActive(shared));
+    const abSheetKey = state.abActiveSheet === 'B' ? 'B' : 'A';
+    const abIsResearch = state.abViewMode !== 'student_print';
+    const modeLabel = isAbPaper
+      ? `（${abSheetKey}卷·${abIsResearch ? '教研版' : '学生版'}）`
+      : (isTeacher ? '（教师版）' : '（学生版）');
+    const fileSuffix = isAbPaper
+      ? `${abSheetKey}卷_${abIsResearch ? '教研版' : '学生版'}`
+      : (isTeacher ? '教师版' : '学生版');
     if (printArea && typeof window.captureElementScreenshot === 'function') {
       window.captureElementScreenshot(printArea, btn, {
         label: effectiveTitle || '排版试卷',
-        modeLabel: isTeacher ? '（教师解析版）' : '（学生版）',
-        fileName: `${baseName}_${isTeacher ? '教师版' : '学生版'}.png`
+        modeLabel,
+        fileName: `${baseName}_${fileSuffix}.png`
       });
     }
   });
@@ -1357,7 +1383,7 @@ function initEvents() {
     if (window.ABPaperModule) window.ABPaperModule.clearActiveAbConfig();
     renderPaper();
     if (typeof showToast === 'function') {
-      showToast('已切换为普通考卷排版（保留全部题目）', 'info', {
+      showToast('已转为普通试卷排版', 'info', {
         actionText: '还原双卷',
         onAction: () => {
           state.activeAbConfig = backup;

@@ -169,11 +169,11 @@
       : (typeof getSelectedEnglishQuestions === 'function' ? getSelectedEnglishQuestions() : []);
 
     if (!items.length) {
-      if (typeof showToast === 'function') showToast('英语试题篮为空，请先选题后再导出 Word', 'warn');
+      if (typeof showToast === 'function') showToast('英语试题篮为空，请先选题', 'warn');
       return;
     }
 
-    if (typeof showToast === 'function') showToast('正在生成标准中考版式英语 Word 试卷...', 'info');
+    if (typeof showToast === 'function') showToast('正在生成英语 Word 试卷…', 'info');
 
     const isTeacher = (isShared ? shared.paperViewMode : state.englishPaperViewMode) === 'teacher';
     const isDouble = Boolean(isShared ? shared.isDoubleColumn : state.englishIsDoubleColumn);
@@ -769,7 +769,7 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2500);
     if (typeof showToast === 'function') {
-      showToast(`已导出《${safeName}${suffix}.docx》（共 ${items.length} 题组 / ${EB.getTotalSubCount(items)} 小题）`, 'success');
+      showToast(`已导出《${safeName}${suffix}.docx》`, 'success');
     }
   }
 

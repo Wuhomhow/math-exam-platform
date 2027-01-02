@@ -891,8 +891,8 @@ function getDifficultyBadgeClass(diff) {
       if (gTitle) gTitle.textContent = isPhy ? '物理题目知识图谱' : '数学题目知识图谱';
       if (gSub) {
         gSub.textContent = isPhy
-          ? '覆盖人教版八至九年级 132 个知识节点（4 大领域 · 92 个核心考点）· 123 条先修关系 · 全 22 章双向关联'
-          : '覆盖六至九年级 432 个知识节点（363 个核心考点）· 637 条先修关系 · 6,160 道题目双向关联';
+          ? '人教版八至九年级 · 132 个知识节点 · 123 条先修关系'
+          : '六至九年级 · 432 个知识节点 · 637 条先修关系 · 6,160 题';
       }
       const gGrade = document.getElementById('graphFilterGrade');
       if (gGrade) {
@@ -1509,9 +1509,9 @@ function getDifficultyBadgeClass(diff) {
       bar.classList.remove('hidden');
       bar.innerHTML = `
         <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-          <span class="text-[#86868B]">当前筛选（共 <b class="text-[#1D1D1F]">${matchCount}</b> 题）：</span>
+          <span class="text-[#86868B]">已筛选 <b class="text-[#1D1D1F]">${matchCount}</b> 题：</span>
           ${tags.map(t => `
-            <button type="button" class="btn-remove-filter-chip inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F2F7FF] text-[#0071E3] hover:bg-[#E8F2FF] font-medium transition" data-reset-key="${t.resetKey}" title="点击移除该条件">
+            <button type="button" class="btn-remove-filter-chip inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F2F7FF] text-[#0071E3] hover:bg-[#E8F2FF] font-medium transition" data-reset-key="${t.resetKey}" title="移除">
               <span class="truncate max-w-[180px]">${escapeNavText(t.label)}</span>
               <span class="text-xs leading-none opacity-75">×</span>
             </button>
@@ -1714,10 +1714,10 @@ function getDifficultyBadgeClass(diff) {
         if (bootstrapMeta) {
           if (isDefaultBootstrapPage) {
             summaryEl.removeAttribute('aria-busy');
-            summaryEl.innerHTML = `共 <b class="text-[#1D1D1F]">${bootstrapMeta.totalCount.toLocaleString()}</b> 题 · 首屏已就绪，完整题库后台加载中…`;
+            summaryEl.innerHTML = `共 <b class="text-[#1D1D1F]">${bootstrapMeta.totalCount.toLocaleString()}</b> 题 · 完整题库加载中…`;
           } else {
             summaryEl.setAttribute('aria-busy', 'true');
-            summaryEl.innerHTML = '正在同步完整题库以匹配筛选条件…';
+            summaryEl.innerHTML = '正在加载完整题库…';
           }
           if (typeof window.ensureFullMathBankLoaded === 'function') {
             window.ensureFullMathBankLoaded().catch(() => {});
@@ -1740,7 +1740,7 @@ function getDifficultyBadgeClass(diff) {
       const searchInputDom = document.getElementById('searchInput');
       if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !(searchInputDom ? searchInputDom.value : state.searchKeyword));
       const toggleAnaText = document.getElementById('togglePageAnalysisText');
-      if (toggleAnaText) toggleAnaText.textContent = state.pageAnalysisExpanded ? '收起本页解析' : '展开本页解析';
+      if (toggleAnaText) toggleAnaText.textContent = state.pageAnalysisExpanded ? '收起解析' : '展开解析';
       renderActiveFilterSummaryBar(bootstrapMeta && isDefaultBootstrapPage ? bootstrapMeta.totalCount : filtered.length);
 
       if (filtered.length === 0) {
@@ -1944,16 +1944,16 @@ function getDifficultyBadgeClass(diff) {
               <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs">
                 <button class="btn-toggle-analysis q-aux-btn" data-id="${q.id}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                  <span class="analysis-btn-text">${state.pageAnalysisExpanded ? '收起答案解析' : '查看答案解析'}</span>
+                  <span class="analysis-btn-text">${state.pageAnalysisExpanded ? '收起解析' : '答案解析'}</span>
                 </button>
                 <button class="btn-spotlight-question q-aux-btn" data-id="${q.id}" title="全屏课堂投屏讲题（支持白板/黑板切换）">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                  <span>投屏讲题</span>
+                  <span>投屏</span>
                 </button>
                 ${boardDemoBtnHtml}
                 <button class="btn-screenshot-question q-aux-btn" data-id="${q.id}" data-number="${qNumber}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                  <span class="screenshot-btn-text">截图复制</span>
+                  <span class="screenshot-btn-text">截图</span>
                 </button>
                 ${similarBtnHtml}
               </div>
@@ -2013,7 +2013,7 @@ function getDifficultyBadgeClass(diff) {
               if (qObj && !qObj.analysis && !qObj.detail) {
                 panel.innerHTML = `<div class="text-xs text-[#6E6E73]">参考答案：<b class="text-[#0071E3]">${formatMathHtml(qObj.answer || '')}</b> · 正在加载详解…</div>`;
                 panel.classList.remove('hidden');
-                if (textSpan) textSpan.textContent = '收起答案解析';
+                if (textSpan) textSpan.textContent = '收起解析';
                 renderMath(panel);
                 window.ensureMathExplanationsLoaded().then(() => {
                   if (!panel.classList.contains('hidden')) renderOnePanel();
@@ -2028,7 +2028,7 @@ function getDifficultyBadgeClass(diff) {
             }
           }
           panel.classList.toggle('hidden', !isHidden);
-          if (textSpan) textSpan.textContent = isHidden ? '收起答案解析' : '查看答案解析';
+          if (textSpan) textSpan.textContent = isHidden ? '收起解析' : '答案解析';
         });
       });
 
@@ -2124,7 +2124,7 @@ function getDifficultyBadgeClass(diff) {
         ? window.getSimilarQuestionsFor(questionId, 3)
         : [];
       if (similarItems.length === 0) {
-        if (typeof showToast === 'function') showToast('当前题目暂无使用完全相同程序性知识的变式题', 'info');
+        if (typeof showToast === 'function') showToast('本题暂无同考法变式题', 'info');
         return;
       }
 
@@ -2244,15 +2244,15 @@ function getDifficultyBadgeClass(diff) {
               <div class="flex flex-wrap items-center gap-1 sm:gap-2 text-xs">
                 <button class="btn-sim-toggle-analysis q-aux-btn" data-id="${sq.id}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                  <span class="sim-analysis-btn-text">查看答案解析</span>
+                  <span class="sim-analysis-btn-text">答案解析</span>
                 </button>
                 <button class="btn-sim-spotlight q-aux-btn" data-id="${sq.id}" title="全屏课堂投屏讲题（支持数位板批注与演算板）">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                  <span>投屏讲题</span>
+                  <span>投屏</span>
                 </button>
                 <button class="btn-sim-screenshot q-aux-btn" data-id="${sq.id}" data-label="变式 ${idx + 1}">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                  <span class="screenshot-btn-text">截图复制</span>
+                  <span class="screenshot-btn-text">截图</span>
                 </button>
               </div>
 
@@ -2273,7 +2273,7 @@ function getDifficultyBadgeClass(diff) {
           if (!panel) return;
           const isHidden = panel.classList.contains('hidden');
           panel.classList.toggle('hidden', !isHidden);
-          if (textSpan) textSpan.textContent = isHidden ? '收起答案解析' : '查看答案解析';
+          if (textSpan) textSpan.textContent = isHidden ? '收起解析' : '答案解析';
         });
       });
 
@@ -2995,13 +2995,13 @@ function getDifficultyBadgeClass(diff) {
             <img src="${url}" alt="${safeTitle}" class="max-w-full h-auto rounded-lg shadow-sm border border-black/10 bg-white">
           </div>
           <div class="px-5 py-3 bg-[#F5F5F7] border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6E73]">
-            <span>提示：点击右侧【复制到剪贴板】或在图片上右键选择【复制图片】</span>
+            <span>点击「复制图片」或右键图片即可复制</span>
             <div class="flex items-center gap-2">
               <button id="copyModalImageBtn" class="px-3.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-[#F5F5F7] font-semibold text-[#1D1D1F] transition flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-[#6E6E73]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-                <span>复制到剪贴板</span>
+                <span>复制图片</span>
               </button>
-              <a href="${url}" download="${safeFileName}" class="btn-primary px-3.5 py-1.5 rounded-lg font-semibold transition">下载保存图片</a>
+              <a href="${url}" download="${safeFileName}" class="btn-primary px-3.5 py-1.5 rounded-lg font-semibold transition">下载图片</a>
             </div>
           </div>
         </div>
@@ -3025,14 +3025,14 @@ function getDifficultyBadgeClass(diff) {
             await navigator.clipboard.write([
               new ClipboardItem({ 'image/png': blob })
             ]);
-            showToast('已复制高清截图到剪贴板！可直接粘贴至微信或文档', 'success');
+            showToast('截图已复制，可直接粘贴', 'success');
             if (copyBtn) copyBtn.innerHTML = '<span>✓ 已复制</span>';
           } else {
-            showToast('当前浏览器限制剪贴板，请直接右键图片选择“复制图片”', 'info');
+            showToast('请右键图片选择“复制图片”', 'info');
           }
         } catch (clipErr) {
           console.warn('Modal manual copy failed:', clipErr);
-          showToast('复制受限，请在图片上右键选择【复制图片】', 'info');
+          showToast('请右键图片选择“复制图片”', 'info');
         }
       });
     }
@@ -3042,7 +3042,7 @@ function getDifficultyBadgeClass(diff) {
       if (!targetEl) return;
       if (btnEl && btnEl.disabled) return;
       const textSpan = btnEl ? btnEl.querySelector('.screenshot-btn-text') : null;
-      const origText = textSpan ? textSpan.textContent : '截图复制';
+      const origText = textSpan ? textSpan.textContent : '截图';
       if (btnEl) btnEl.disabled = true;
       if (textSpan) textSpan.textContent = '截图中...';
 
@@ -3083,11 +3083,11 @@ function getDifficultyBadgeClass(diff) {
         }
 
         if (copied) {
-          showToast(`${label}高清截图${modeLabel}已成功复制到剪贴板！可直接粘贴`, 'success');
+          showToast(`${label}截图${modeLabel}已复制`, 'success');
         } else {
           // If browser blocks clipboard API (e.g. strict file:// restriction), open preview modal for 1-click right-click copy & download
-          showScreenshotPreviewModal(blob, `${label}高清截图预览`, fileName);
-          showToast(`已生成${label}高清截图，右键图片即可复制或下载！`, 'info');
+          showScreenshotPreviewModal(blob, `${label}截图预览`, fileName);
+          showToast(`已生成${label}截图，可右键复制或下载`, 'info');
         }
       } catch (err) {
         console.error('Screenshot capture failed:', err);
@@ -3298,11 +3298,11 @@ function getDifficultyBadgeClass(diff) {
             <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-black/5 text-[#86868B] flex items-center justify-center mx-auto">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
             </div>
-            <div class="text-sm font-semibold text-[#1D1D1F]">试题篮还是空的</div>
-            <p class="text-xs text-[#86868B] leading-relaxed">在题库点击「加入试题篮」，或直接前往「我的组卷 → 平台精选」复用现成好卷。</p>
+            <div class="text-sm font-semibold text-[#1D1D1F]">试题篮为空</div>
+            <p class="text-xs text-[#86868B] leading-relaxed">从题库选题，或直接选用平台精选卷。</p>
             <div class="pt-1 flex items-center justify-center gap-2">
               <button type="button" id="btnEmptyDrawerGoBank" class="btn-primary px-3.5 py-1.5 text-xs font-semibold">去题库选题</button>
-              <button type="button" id="btnEmptyDrawerGoFeatured" class="btn-secondary px-3.5 py-1.5 text-xs font-medium text-[#0071E3]">浏览平台精选卷</button>
+              <button type="button" id="btnEmptyDrawerGoFeatured" class="btn-secondary px-3.5 py-1.5 text-xs font-medium text-[#0071E3]">平台精选卷</button>
             </div>
           </div>
         `;
@@ -3486,19 +3486,19 @@ function getDifficultyBadgeClass(diff) {
             </div>
             <div class="min-w-0">
               <div class="flex items-center flex-wrap gap-1.5">
-                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#0071E3] text-white">收到分享试卷 · 只读预览</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#0071E3] text-white">分享预览 · 只读</span>
                 <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-white border border-[#C7E0FF] text-[#0071E3]">${(shared.questionIds || []).length} ${shared.subject === 'english' ? '个题组' : '题'}</span>
                 ${shared.grade ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-white border border-black/10 text-[#1D1D1F]">${escapeNavText(shared.grade)}</span>` : ''}
                 ${tagsHtml}
               </div>
               <p class="text-xs text-[#6E6E73] mt-1">
-                当前处于独立只读预览态，不会覆盖您本地${shared.subject === 'english' ? '英语' : (shared.subject === 'physics' ? '物理' : '')}试题篮（现有 ${shared.subject === 'english' ? state.englishSelectedIds.size : (shared.subject === 'physics' ? (typeof window.getPhysicsBasketCount === 'function' ? window.getPhysicsBasketCount() : 0) : (typeof window.getMathBasketCount === 'function' ? window.getMathBasketCount() : state.selectedIds.size))} ${shared.subject === 'english' ? '个题组' : '题'}）。可直接投屏、导出 Word、打印，或一键存入「我的组卷」。
+                不影响本地${shared.subject === 'english' ? '英语' : (shared.subject === 'physics' ? '物理' : '')}试题篮（现有 ${shared.subject === 'english' ? state.englishSelectedIds.size : (shared.subject === 'physics' ? (typeof window.getPhysicsBasketCount === 'function' ? window.getPhysicsBasketCount() : 0) : (typeof window.getMathBasketCount === 'function' ? window.getMathBasketCount() : state.selectedIds.size))} ${shared.subject === 'english' ? '个题组' : '题'}），可直接投屏、导出或存入组卷。
               </p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" id="btnSharedSaveToMine" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">保存到我的组卷</button>
-            <button type="button" id="btnSharedLoadToBasket" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition">载入试题篮改题</button>
+            <button type="button" id="btnSharedLoadToBasket" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold text-[#0071E3] transition">载入改题</button>
             <button type="button" id="btnSharedExitPreview" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/5 transition">退出预览</button>
           </div>
         </div>
@@ -3548,14 +3548,14 @@ function getDifficultyBadgeClass(diff) {
       headerEl.innerHTML = `
         <div class="relative group">
           <div class="inline-flex items-center justify-center gap-2 max-w-full flex-wrap">
-            <h1 id="paperEditableTitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" title="${isShared ? '分享试卷只读预览（存入我的组卷后可自由编辑）' : '点击可直接修改试卷主标题（同步应用于打印和 Word 导出）'}" class="text-xl sm:text-2xl font-bold text-[#1D1D1F] tracking-wide outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'}">${safeTitle}</h1>
+            <h1 id="paperEditableTitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" title="${isShared ? '只读预览（存入我的组卷后可编辑）' : '点击修改主标题'}" class="text-xl sm:text-2xl font-bold text-[#1D1D1F] tracking-wide outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'}">${safeTitle}</h1>
             ${(!isShared && hasAnyQuestions) ? `
               <button type="button" id="btnAutoNamePaperByKp" data-html2canvas-ignore="true" class="no-print inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-sans font-medium bg-[#F2F7FF] hover:bg-[#E1EFFF] text-[#0071E3] border border-[#D8E8FF] transition opacity-75 group-hover:opacity-100" title="根据当前试题的考点自动生成试卷名称">
                 <span>✨ 按考点命名</span>
               </button>
             ` : ''}
           </div>
-          <p id="paperEditableSubtitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" data-placeholder="点击添加副标题或考试说明（如：满分100分 · 45分钟，留空则不打印）" title="${isShared ? '' : '点击可直接修改副标题'}" class="mt-1 text-xs sm:text-sm text-[#6E6E73] outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'} empty:before:content-[attr(data-placeholder)] empty:before:text-[#8E8E93] ${rawSubtitle ? '' : 'no-print'}" ${rawSubtitle ? '' : 'data-html2canvas-ignore="true"'}>${safeSubtitle}</p>
+          <p id="paperEditableSubtitle" ${isShared ? '' : 'contenteditable="true"'} spellcheck="false" data-placeholder="点击添加副标题（如：满分 100 分 · 45 分钟，留空不打印）" title="${isShared ? '' : '点击修改副标题'}" class="mt-1 text-xs sm:text-sm text-[#6E6E73] outline-none rounded-lg px-2 py-0.5 ${isShared ? '' : 'hover:bg-black/[0.03] focus:bg-[#F2F7FF] focus:ring-1 focus:ring-[#0071E3]/40 transition cursor-text'} empty:before:content-[attr(data-placeholder)] empty:before:text-[#8E8E93] ${rawSubtitle ? '' : 'no-print'}" ${rawSubtitle ? '' : 'data-html2canvas-ignore="true"'}>${safeSubtitle}</p>
         </div>
         <div class="paper-student-info-row pt-1.5 text-xs sm:text-sm text-[#1D1D1F] tracking-wider font-sans">
           学校：___________　姓名：___________　班级：___________　考号：___________
@@ -4122,7 +4122,7 @@ function getDifficultyBadgeClass(diff) {
         } else if (needCalcSpace && subSpaceHeightPx === 0) {
           bottomHtml = `
             <div class="answer-space-resizable border border-dashed border-black/10 rounded mt-1.5 p-2 pr-4 text-xs text-[#8E8E93] flex items-end justify-start" data-question-id="${q.id}" title="拖动答题框底边调整高度" style="height:${getWordCalcHeightPx(q.id)}px">
-              ${qType === "draw" ? "请在此空白区域内规范作图" : "请在此空白区域内书写解题过程与答案"}
+              ${qType === "draw" ? "作图区" : "答题区"}
             </div>
           `;
         }

@@ -591,6 +591,29 @@
     const zoomStage = document.getElementById('paperZoomStage');
     if (!printArea || !zoomStage) return;
 
+    // A/B 间隔双卷流式画布：默认保持响应式 100% 自适应，不强写 Word A4 定宽；手动数值缩放时仅做比例变换
+    if (printArea.classList.contains('is-ab-stage')) {
+      printArea.style.width = '';
+      zoomStage.style.width = '';
+      const manualScale = typeof zoomMode === 'number' ? Math.max(0.5, Math.min(1.6, zoomMode)) : 1;
+      currentScale = manualScale;
+      if (Math.abs(currentScale - 1) < 0.005) {
+        printArea.style.transform = '';
+        printArea.style.transformOrigin = '';
+        zoomStage.style.height = 'auto';
+      } else {
+        printArea.style.transformOrigin = 'top center';
+        printArea.style.transform = `scale(${currentScale})`;
+        const naturalH = printArea.scrollHeight || 600;
+        zoomStage.style.height = `${Math.ceil(naturalH * currentScale) + 24}px`;
+      }
+      const pctEl = document.getElementById('btnWordZoomReset');
+      if (pctEl) pctEl.textContent = `${Math.round(currentScale * 100)}%`;
+      const fitBtn = document.getElementById('btnWordZoomFit');
+      if (fitBtn) fitBtn.classList.toggle('is-active', Math.abs(currentScale - 1) < 0.005);
+      return;
+    }
+
     const isDouble = Boolean(lastPaginateOpts && lastPaginateOpts.isDouble);
     const isEnglish = Boolean(lastPaginateOpts && lastPaginateOpts.isEnglish);
     const spec = getSpec(isDouble, isEnglish);
@@ -599,6 +622,7 @@
       : (zoomMode === 'auto' ? computeFitScale(false) : zoomMode);
     currentScale = Math.max(0.42, Math.min(2.0, scale));
 
+    printArea.style.transformOrigin = '';
     printArea.style.width = `${spec.width}px`;
     if (Math.abs(currentScale - 1) < 0.005) {
       printArea.style.transform = '';

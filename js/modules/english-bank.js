@@ -750,15 +750,15 @@
             <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs">
               <button class="btn-toggle-analysis q-aux-btn" data-id="${esc(it.id)}">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                <span class="analysis-btn-text">${state.englishPageAnalysisExpanded ? '收起答案解析' : '查看答案解析'}</span>
+                <span class="analysis-btn-text">${state.englishPageAnalysisExpanded ? '收起解析' : '答案解析'}</span>
               </button>
-              <button class="btn-spotlight-question q-aux-btn" data-id="${esc(it.id)}" title="全屏课堂投屏讲题（默认左文右板分栏）">
+              <button class="btn-spotlight-question q-aux-btn" data-id="${esc(it.id)}" title="课堂投屏讲题">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                <span>课堂投屏</span>
+                <span>投屏</span>
               </button>
               <button class="btn-screenshot-question q-aux-btn" data-id="${esc(it.id)}" data-label="${esc(shortTitle(it))}">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"></path></svg>
-                <span class="screenshot-btn-text">截图复制</span>
+                <span class="screenshot-btn-text">截图</span>
               </button>
             </div>
 
@@ -785,11 +785,11 @@
       const allIn = ids.length > 0 && ids.every(id => state.englishSelectedIds.has(id));
       if (allIn) {
         ids.forEach(id => state.englishSelectedIds.delete(id));
-        if (typeof showToast === 'function') showToast(`已将《${paper.shortTitle || paper.title}》移出英语试题篮`, 'info');
+        if (typeof showToast === 'function') showToast(`已移出《${paper.shortTitle || paper.title}》`, 'info');
       } else {
         ids.forEach(id => state.englishSelectedIds.add(id));
         state.englishPaperTitle = paper.title;
-        if (typeof showToast === 'function') showToast(`已将《${paper.shortTitle || paper.title}》全卷 ${ids.length} 个题组加入英语试题篮`, 'success');
+        if (typeof showToast === 'function') showToast(`已加入《${paper.shortTitle || paper.title}》（${ids.length} 组）`, 'success');
       }
       updateStats({ bump: !allIn });
       renderBasketDrawer();
@@ -811,7 +811,7 @@
       updateStats({ bump: true });
       renderBasketDrawer();
       switchView('paper');
-      if (typeof showToast === 'function') showToast(`已载入《${paper.shortTitle || paper.title}》整卷，可直接导出 Word 或打印`, 'success');
+      if (typeof showToast === 'function') showToast(`已载入《${paper.shortTitle || paper.title}》`, 'success');
     });
 
     // Bind card interactions
@@ -830,7 +830,7 @@
         if (!panel) return;
         const isHidden = panel.classList.contains('hidden');
         panel.classList.toggle('hidden', !isHidden);
-        if (textSpan) textSpan.textContent = isHidden ? '收起答案解析' : '查看答案解析';
+        if (textSpan) textSpan.textContent = isHidden ? '收起解析' : '答案解析';
       });
     });
 
@@ -886,11 +886,11 @@
           <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-black/5 text-[#86868B] flex items-center justify-center mx-auto">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
           </div>
-          <div class="text-sm font-semibold text-[#1D1D1F]">英语试题篮还是空的</div>
-          <p class="text-xs text-[#86868B] leading-relaxed">在题库点击「加入试题篮」，或使用「⚡ 智能组卷」一键随机抽题组卷。</p>
+          <div class="text-sm font-semibold text-[#1D1D1F]">英语试题篮为空</div>
+          <p class="text-xs text-[#86868B] leading-relaxed">从题库选题加入，或使用「⚡ 智能组卷」随机抽题。</p>
           <div class="pt-1 flex items-center justify-center gap-2">
             <button type="button" id="btnEnEmptyDrawerAuto" class="btn-primary px-3.5 py-1.5 text-xs font-semibold">⚡ 智能组卷</button>
-            <button type="button" id="btnEnEmptyDrawerFeatured" class="btn-secondary px-3.5 py-1.5 text-xs font-medium text-[#0071E3]">浏览名校精选卷</button>
+            <button type="button" id="btnEnEmptyDrawerFeatured" class="btn-secondary px-3.5 py-1.5 text-xs font-medium text-[#0071E3]">名校精选卷</button>
           </div>
         </div>
       `;
@@ -1270,7 +1270,7 @@
         </div>
         <label class="inline-flex items-center gap-1.5 cursor-pointer">
           <input type="checkbox" id="enAutoIncludeUsed">
-          <span class="font-medium text-[#1D1D1F]">包含已组试卷中的题目（我的组卷）</span>
+          <span class="font-medium text-[#1D1D1F]">包含已用题</span>
         </label>
       </div>
     `;
@@ -1317,8 +1317,8 @@
       const sumEl = document.getElementById('englishAutoModalSummary');
       if (sumEl) {
         sumEl.innerHTML = totalPicked > 0
-          ? `预计随机抽取 <b class="text-emerald-700">${totalPicked}</b> 个题组${includeUsed ? '' : '（默认排除我的组卷已用题）'}`
-          : '请设置至少 1 个题组数量，或点击「标准套卷配比」';
+          ? `共抽取 <b class="text-emerald-700">${totalPicked}</b> 组${includeUsed ? '' : '（默认排除已用题）'}`
+          : '请设置题组数，或点「标准套卷配比」';
       }
     };
 
@@ -1388,7 +1388,7 @@
     closeAutoPaperModal();
     switchView('paper');
     if (typeof showToast === 'function') {
-      showToast(`已智能抽取 ${pickedIds.length} 个英语题组，可自由调整顺序或导出 Word`, 'success');
+      showToast(`已抽取 ${pickedIds.length} 个英语题组`, 'success');
     }
   }
 
@@ -1405,7 +1405,7 @@
           <button type="button" class="en-shortage-close text-amber-800/70 hover:text-amber-900 text-lg leading-none px-1">✕</button>
         </div>
         <div class="p-5 space-y-3 text-xs sm:text-sm text-[#424245]">
-          <p>当前未勾选「包含已组试卷中的题目」，以下题型的未用题数量少于设定值：</p>
+          <p>未勾选「包含已用题」，以下题型剩余未用题不足：</p>
           <ul class="space-y-1.5 bg-[#F5F5F7] rounded-xl p-3 text-xs">
             ${shortages.map(item => `
               <li class="flex items-center justify-between gap-2">

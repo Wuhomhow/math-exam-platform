@@ -134,7 +134,7 @@
       if (domains.length === 0) {
         container.innerHTML = `
           <div class="py-16 text-center text-[#6E6E73]">
-            <p class="text-sm">未找到符合当前筛选条件的知识树节点，请调整筛选条件。</p>
+            <p class="text-sm">暂无匹配的知识节点</p>
           </div>
         `;
         return;

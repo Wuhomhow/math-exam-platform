@@ -245,7 +245,7 @@
       this.syncToolbarUi();
       this.refreshAllViews({ keepNetworkTransform: true });
       if (typeof showToast === 'function') {
-        showToast(roleMode === 'teacher' ? '已切换至【教师模式】：侧重考点分布与组卷选题' : '已切换至【学生模式】：侧重前置基础与学习路径', 'info');
+        showToast(roleMode === 'teacher' ? '教师模式：侧重考点分布与组卷' : '学生模式：侧重前置基础与学习路径', 'info');
       }
     },
 
